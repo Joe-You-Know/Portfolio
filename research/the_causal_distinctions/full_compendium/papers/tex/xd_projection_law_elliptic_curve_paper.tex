@@ -1,0 +1,685 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{xcolor}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    citecolor=blue,
+    urlcolor=blue
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{definition}{Definition}
+\newtheorem{remark}{Remark}
+
+\title{The \texorpdfstring{$x,d$}{x,d} Projection Law of Elliptic-Curve Scalar Orbits:\\
+Delayed Reduction, \texorpdfstring{$y$}{y}-Elimination, and Phase Recovery in Generator-Seeded Recurrences}
+\author{Joey Fredrickson}
+\date{Working Technical Manuscript}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Elliptic-curve scalar multiplication is commonly presented through coordinate point arithmetic: a scalar $d$ acts on a generator $G=(G_x,G_y)$ to produce a point $Q=dG=(x_Q,y_Q)$. This notation often encourages the interpretation that the essential inverse problem is a two-coordinate problem in $(x,y)$. This paper argues that the constructive object of scalar multiplication is more naturally the scalar-indexed projection $d\mapsto x_d$, where $dG=(x_d,y_d)$, and that $y$ is not an independent causal component of the scalar relationship. On short Weierstrass curves, $y$ is determined by $x$ up to branch orientation, $y=\pm\sqrt{x^3+ax+b}$. For point doubling, this branch disappears entirely from the $x$-projection after substitution. For point addition by a fixed generator, the branch dependence can be absorbed into adjacent $x$-history, yielding a second-order $x$-only recurrence.
+
+This manuscript develops three linked results. First, the $x$-projection of the generator orbit can be generated from $G_x$ and $x(2G)$ by a second-order recurrence requiring only $x_{d-1}$, $x_d$, $G_x$, the field boundary, and curve constants. Second, the inverse scalar problem can be reframed as phase recovery on a closed generator-seeded recurrence cycle rather than as recovery from an arbitrary coordinate pair. Third, if modular reduction is delayed until the end of scalar multiplication, the unreduced $x$-coordinate of $dG$ is a rational function in $G_x$ whose dominant term follows the universal inverse-square projection law
+\[
+    x(dG)\sim \frac{G_x}{d^2}.
+\]
+For short Weierstrass curves $y^2=x^3+ax+b$, the early residual structure is governed by the curve constants $a$ and $b$. In the secp256k1-form case $a=0,b=7$, the first visible correction becomes especially simple:
+\[
+    x(dG)=\frac{x}{d^2}-\frac{d^6-1}{d^2x^2}+\text{higher structured residuals}.
+\]
+Thus modular reduction is not acting on arbitrary point updates but on a highly structured rational projection. This reframes scalar multiplication as a delayed-reduction ratio law plus field-boundary projection.
+\end{abstract}
+
+\tableofcontents
+
+\section{Introduction}
+
+Elliptic-curve cryptography is usually taught through point arithmetic. A point $P=(x,y)$ lies on a curve, and scalar multiplication repeatedly applies the group law:
+\[
+    Q=dG.
+\]
+The output $Q$ is represented as a coordinate pair:
+\[
+    Q=(x_Q,y_Q).
+\]
+This notation is useful computationally, but it can obscure the constructive relationship between scalar iteration and coordinate projection. In the scalar multiplication process, the scalar $d$ is not acting on arbitrary coordinates. It is indexing a generator orbit. The true constructive object is not simply the point $(x,y)$, but the indexed sequence
+\[
+    G,2G,3G,\dots,dG,\dots
+\]
+and its coordinate projection
+\[
+    d\mapsto x_d.
+\]
+
+This paper studies the scalar relationship through the pair $(x,d)$, rather than through the coordinate pair $(x,y)$. The central claim is not that standard elliptic-curve point arithmetic is incorrect, but that the standard representation gives too much apparent causal status to $y$. In short Weierstrass form,
+\[
+    E:y^2=x^3+ax+b,
+\]
+$y$ is determined by $x$ up to a branch:
+\[
+    y=\pm\sqrt{x^3+ax+b}.
+\]
+Therefore, $y$ is not a free coordinate in the constructive sense. It is a branch-resolved consequence of the $x$-state and curve boundary.
+
+The main practical question becomes:
+\begin{quote}
+What relationship does the scalar ledger $d$ have to the observable $x$-projection $x_d$?
+\end{quote}
+
+This reframing reveals three important structures:
+\begin{enumerate}[label=\arabic*.]
+    \item \textbf{Folded scalar projection:} since $x(dG)=x((-d)G)=x((n-d)G)$, the $x$-projection folds the scalar orbit.
+    \item \textbf{Second-order $x$-recurrence:} from $G_x$ and $x(2G)$, the orbit's $x$-projection can be generated without independent $y$-state.
+    \item \textbf{Delayed-reduction ratio law:} before modular reduction, $x(dG)$ follows a rational projection law whose dominant term is $G_x/d^2$, with structured residuals.
+\end{enumerate}
+
+\section{Preliminaries}
+
+Let $E$ be a short Weierstrass curve
+\[
+    E:y^2=x^3+ax+b
+\]
+over a field where the usual non-singularity condition holds:
+\[
+    4a^3+27b^2\ne 0.
+\]
+Over a finite field $\mathbb{F}_p$, all arithmetic is interpreted modulo $p$, except where explicitly stated otherwise for delayed-reduction symbolic analysis.
+
+Let $G$ be a generator or base point of order $n$:
+\[
+    G=(G_x,G_y),\qquad nG=\mathcal{O}.
+\]
+For each scalar $d$, define
+\[
+    P_d=dG=(x_d,y_d).
+\]
+The usual inverse problem is phrased as recovering $d$ from $P_d$, or from a compressed point encoding. This paper instead studies the projection
+\[
+    d\mapsto x_d.
+\]
+Because
+\[
+    P_{n-d}=-P_d=(x_d,-y_d),
+\]
+we have
+\[
+    x_{n-d}=x_d.
+\]
+Thus the $x$-projection identifies mirror scalar positions:
+\[
+    x_d\leftrightarrow\{d,n-d\}.
+\]
+The $y$-branch selects the side of the fold, but the underlying $x$-anchor already contains the folded scalar class.
+
+\section{$y$ as Branch, Not Independent Coordinate}
+
+For the curve
+\[
+    y^2=f(x)=x^3+ax+b,
+\]
+a valid $x$-coordinate determines a branch pair
+\[
+    y=\pm\sqrt{f(x)}.
+\]
+Thus $y$ is not independent of $x$. It is a branch-selected reconstruction from $x$. This is already reflected in compressed public-key formats, where a point can be represented by $x$ plus one bit of branch orientation.
+
+The coordinate notation
+\[
+    P=(x,y)
+\]
+therefore risks implying that $x$ and $y$ are equally primitive. Constructively, they are not. The more accurate hierarchy is:
+\[
+    d\rightarrow dG\rightarrow x_d\rightarrow y_d=\pm\sqrt{f(x_d)}.
+\]
+In this hierarchy, $x_d$ is the observable anchor of scalar progression, while $y_d$ is a branch marker.
+
+\section{Eliminating $y$ from Point Doubling}
+
+The standard doubling slope for $P=(x,y)$ is
+\[
+    \lambda=\frac{3x^2+a}{2y}.
+\]
+The doubled $x$-coordinate is
+\[
+    x_{2P}=\lambda^2-2x.
+\]
+Since $\lambda$ is squared, $y$ appears only as $y^2$:
+\[
+    \lambda^2=\frac{(3x^2+a)^2}{4y^2}.
+\]
+Substituting $y^2=x^3+ax+b$,
+\[
+    \lambda^2=\frac{(3x^2+a)^2}{4(x^3+ax+b)}.
+\]
+Therefore,
+\[
+    x_{2P}=\frac{(3x^2+a)^2}{4(x^3+ax+b)}-2x.
+\]
+Combining terms gives the $x$-only doubling map:
+\[
+    x_{2P}=\frac{x^4-2ax^2+a^2-8bx}{4(x^3+ax+b)}.
+\]
+For secp256k1-form curves, where $a=0,b=7$, this becomes
+\[
+    x_{2P}=\frac{x^4-56x}{4(x^3+7)}.
+\]
+This proves that the $x$-projection of point doubling does not require $y$ as an independent input. The square-root branch disappears.
+
+\section{Addition by a Fixed Generator}
+
+For point addition, let
+\[
+    P=(x_1,y_1), \qquad Q=(x_2,y_2).
+\]
+The usual slope is
+\[
+    \lambda=\frac{y_2-y_1}{x_2-x_1},
+\]
+and
+\[
+    x_{P+Q}=\lambda^2-x_1-x_2.
+\]
+Squaring the slope gives
+\[
+    \lambda^2=\frac{(y_2-y_1)^2}{(x_2-x_1)^2}.
+\]
+Expanding the numerator,
+\[
+    (y_2-y_1)^2=y_2^2+y_1^2-2y_1y_2.
+\]
+Using the curve equation,
+\[
+    y_1^2=f(x_1),\qquad y_2^2=f(x_2).
+\]
+Thus
+\[
+    \lambda^2=\frac{f(x_1)+f(x_2)-2y_1y_2}{(x_2-x_1)^2}.
+\]
+The individual $y$-coordinates are not independent variables; they can be written as branch-resolved roots:
+\[
+    y_1=\sigma_1\sqrt{f(x_1)},\qquad y_2=\sigma_2\sqrt{f(x_2)}.
+\]
+Then
+\[
+    y_1y_2=\sigma_1\sigma_2\sqrt{f(x_1)f(x_2)}.
+\]
+Thus addition depends on the $x$-anchors and relative branch orientation, not on two independent $y$-coordinates.
+
+For addition by a fixed generator $G=(G_x,G_y)$, the same decomposition applies:
+\[
+    G_y=\tau\sqrt{f(G_x)}.
+\]
+The changing state is therefore $x_d$ plus relative orientation against the fixed generator branch.
+
+\section{Second-Order $x$-Only Recurrence}
+
+The remaining branch orientation in addition can be removed as an independent state by using adjacent $x$-history.
+
+Let
+\[
+    P_d=dG.
+\]
+Then
+\[
+    P_d+G=P_{d+1},
+\]
+and
+\[
+    P_d-G=P_{d-1}.
+\]
+For the pair of additions $P_d+G$ and $P_d-G$, the branch-dependent cross terms cancel when their $x$-coordinates are summed. The resulting identity is
+\[
+    x_{d+1}+x_{d-1}
+    =
+    \frac{2(f(x_d)+f(G_x))}{(G_x-x_d)^2}
+    -2(x_d+G_x).
+\]
+Define
+\[
+    S(x_d,G_x)=
+    \frac{2(f(x_d)+f(G_x))}{(G_x-x_d)^2}
+    -2(x_d+G_x).
+\]
+Then the generator orbit satisfies
+\[
+    x_{d+1}=S(x_d,G_x)-x_{d-1}.
+\]
+Over $\mathbb{F}_p$, this is interpreted as
+\[
+    x_{d+1}\equiv S(x_d,G_x)-x_{d-1}\pmod p.
+\]
+For secp256k1-form curves,
+\[
+    f(x)=x^3+7,
+\]
+so
+\[
+    x_{d+1}\equiv
+    \frac{2(x_d^3+G_x^3+14)}{(G_x-x_d)^2}
+    -2(x_d+G_x)
+    -x_{d-1}
+    \pmod p.
+\]
+This recurrence requires no independent $y$-state. The ordered pair
+\[
+    (x_{d-1},x_d)
+\]
+carries causal direction along the orbit, much as two consecutive positions carry velocity in a discrete mechanical system.
+
+The generator-seeded recurrence begins with
+\[
+    x_1=G_x,
+\]
+and
+\[
+    x_2=x(2G),
+\]
+where $x(2G)$ is obtained from the $x$-only doubling map. From $d=2$ onward,
+\[
+    x_{d+1}=S(x_d,G_x)-x_{d-1}.
+\]
+Thus the $x$-projection of the generator orbit is recursively determined by $G_x$, $x(2G)$, and the curve boundary.
+
+\section{Toy-Curve Verification}
+
+The recurrence was tested on the toy curve
+\[
+    E:y^2=x^3+x+20\pmod{41},
+\]
+with generator
+\[
+    G=(20,39).
+\]
+This generator has order
+\[
+    n=53.
+\]
+The initial values are
+\[
+    x_1=20,
+\]
+and, using the $x$-only doubling formula,
+\[
+    x_2=x(2G)=10.
+\]
+The first half of the generated $x$-orbit is
+\[
+    20,10,3,39,19,34,32,40,24,7,6,23,21,16,14,25,38,26,11,9,30,27,33,13,29,0.
+\]
+The second half mirrors backward:
+\[
+    0,29,13,33,27,30,9,11,26,38,25,14,16,21,23,6,7,24,40,32,34,19,39,3,10,20.
+\]
+The second-order recurrence reproduced the ordinary scalar-multiplication $x$-sequence with zero mismatches.
+
+This confirms
+\[
+    x_d=x_{n-d},
+\]
+and shows that the generator orbit's $x$-projection is a folded recurrence cycle.
+
+\section{Phase Recovery on the Recurrence Cycle}
+
+Define the second-order state
+\[
+    s_d=(x_d,x_{d+1}).
+\]
+The transition map is
+\[
+    T(s_d)=s_{d+1}.
+\]
+Since the generator orbit is finite,
+\[
+    T^{n-1}(s_1)=s_1.
+\]
+For the toy curve, $n=53$, so the nonzero affine scalar cycle has length $52$. The scalar index is the phase of the state $s_d$ on this closed recurrence cycle.
+
+Define a phase coordinate
+\[
+    \Phi(s_d)=d.
+\]
+Then
+\[
+    \Phi(T(s_d))=\Phi(s_d)+1\pmod{n-1}.
+\]
+Equivalently, the return time to the generator state is
+\[
+    R(s_d)=(1-d)\pmod{n-1}.
+\]
+This reframes scalar recovery as phase recovery on a generator-seeded $x$-recurrence cycle.
+
+The coordinate pair $(x,y)$ is not the fundamental object. The state pair $(x_d,x_{d+1})$, or equivalently $(x_{d-1},x_d)$, carries orbit direction without independent $y$.
+
+\section{Delayed Modular Reduction and Rational Projection}
+
+Standard finite-field implementations reduce after nearly every operation. This is computationally practical because it keeps intermediate values small. But this implementation choice hides the unreduced symbolic relationship.
+
+If modular reduction is delayed, scalar multiplication produces a rational function in the starting coordinate. For a point $P=(x,y)$, the $x$-coordinate of $dP$ can be expressed as
+\[
+    x(dP)=\frac{\Phi_d(x)}{\Psi_d(x)^2},
+\]
+where $\Phi_d$ and $\Psi_d$ are division-polynomial-derived expressions.
+
+The degrees satisfy
+\[
+    \deg \Phi_d=d^2,
+\]
+and
+\[
+    \deg \Psi_d^2=d^2-1.
+\]
+Therefore, before modular projection, the leading behavior is controlled by the ratio of the leading terms:
+\[
+    x(dP)\sim \frac{x}{d^2}.
+\]
+This is the dominant inverse-square scalar projection law.
+
+The final finite-field coordinate is therefore not the result of arbitrary point noise. It is the modular projection of a structured rational expression:
+\[
+    x_d\equiv \frac{\Phi_d(G_x)}{\Psi_d(G_x)^2}\pmod p.
+\]
+The question is not merely ``what is the remainder modulo $p$?'' but rather:
+\begin{quote}
+The remainder of what structured rational relationship?
+\end{quote}
+The answer is: a delayed-reduction rational projection whose dominant term is $G_x/d^2$ and whose residual terms are structured by the curve parameters.
+
+\section{General Delayed-Reduction Expansion}
+
+For a short Weierstrass curve
+\[
+    E:y^2=x^3+ax+b,
+\]
+the delayed-reduction expansion near infinity begins with the universal dominant term
+\[
+    x(dP)\sim \frac{x}{d^2}.
+\]
+The first residual terms are governed by the curve constants. The expansion takes the form
+\[
+    x(dP)=
+    \frac{x}{d^2}
+    -
+    \frac{a(d^4-1)}{5d^2x}
+    -
+    \frac{b(d^6-1)}{7d^2x^2}
+    +
+    \text{higher structured residuals}.
+\]
+This shows that the curve constants do not erase the law. They populate structured residual channels.
+
+The universal skeleton is:
+\[
+    \text{dominant term: } \frac{x}{d^2},
+\]
+\[
+    \text{$a$-residual: } -\frac{a(d^4-1)}{5d^2x},
+\]
+\[
+    \text{$b$-residual: } -\frac{b(d^6-1)}{7d^2x^2}.
+\]
+For secp256k1-form curves,
+\[
+    a=0,\qquad b=7.
+\]
+Therefore the $1/x$ term vanishes, and the $b$-term simplifies:
+\[
+    -\frac{7(d^6-1)}{7d^2x^2}
+    =
+    -\frac{d^6-1}{d^2x^2}.
+\]
+Thus, for secp256k1-form curves,
+\[
+    x(dP)=\frac{x}{d^2}-\frac{d^6-1}{d^2x^2}+\text{higher structured residuals}.
+\]
+This is the clean projection law for the secp256k1-form case.
+
+\section{Explicit Examples for \texorpdfstring{$y^2=x^3+7$}{y2=x3+7}}
+
+Let
+\[
+    E:y^2=x^3+7.
+\]
+For $d=2$, the $x$-only doubling expression is
+\[
+    x(2P)=\frac{x(x^3-56)}{4(x^3+7)}.
+\]
+Expanding for large $x$,
+\[
+    x(2P)=\frac{x}{4}-\frac{63}{4x^2}+\cdots.
+\]
+Since
+\[
+    63=2^6-1,
+\]
+this agrees with
+\[
+    x(2P)=\frac{x}{2^2}-\frac{2^6-1}{2^2x^2}+\cdots.
+\]
+For $d=3$, the leading expansion is
+\[
+    x(3P)=\frac{x}{9}-\frac{728}{9x^2}+\cdots,
+\]
+and
+\[
+    728=3^6-1.
+\]
+For $d=4$,
+\[
+    x(4P)=\frac{x}{16}-\frac{4095}{16x^2}+\cdots,
+\]
+and
+\[
+    4095=4^6-1.
+\]
+For $d=5$,
+\[
+    x(5P)=\frac{x}{25}-\frac{15624}{25x^2}+\cdots,
+\]
+and
+\[
+    15624=5^6-1.
+\]
+For $d=10$,
+\[
+    x(10P)=\frac{x}{100}-\frac{999999}{100x^2}+\cdots,
+\]
+and
+\[
+    999999=10^6-1.
+\]
+For $d=100$, the predicted leading expansion is
+\[
+    x(100P)=\frac{x}{10000}-\frac{999999999999}{10000x^2}+\cdots.
+\]
+For $d=1000$,
+\[
+    x(1000P)=\frac{x}{1000000}-\frac{999999999999999999}{1000000x^2}+\cdots.
+\]
+Thus the nested scalar relationship has a clear ratio structure before modular projection.
+
+\section{Interpretation: Remainder of What?}
+
+Finite-field arithmetic emphasizes the final residue modulo $p$. But a residue is always the residue of some constructed object. In scalar multiplication, when reduction is delayed, the object is
+\[
+    \frac{\Phi_d(G_x)}{\Psi_d(G_x)^2}.
+\]
+The final coordinate is
+\[
+    x_d\equiv \frac{\Phi_d(G_x)}{\Psi_d(G_x)^2}\pmod p.
+\]
+Thus modular reduction is the final projection boundary applied to a highly structured rational ratio.
+
+The standard point-by-point view reduces early and repeatedly, so the ratio structure is hidden. The delayed-reduction view exposes:
+\[
+    \text{dominant inverse-square law}
+    +
+    \text{structured residuals}
+    +
+    \text{field projection}.
+\]
+This gives a more causally transparent account of scalar multiplication.
+
+\section{Implications for secp256k1 Thought}
+
+secp256k1 uses a curve of the form
+\[
+    y^2=x^3+7.
+\]
+Because $a=0$, the first residual channel vanishes. Because $b=7$, the next residual channel simplifies. This makes secp256k1 an unusually clean case for observing the projection law:
+\[
+    x(dG)=\frac{G_x}{d^2}-\frac{d^6-1}{d^2G_x^2}+\cdots.
+\]
+This does not by itself constitute a practical discrete-log attack. It does, however, significantly reframe the structure of the problem.
+
+The public point should not be viewed merely as an arbitrary coordinate pair. The scalar-generated $x$-coordinate is the final modular projection of a rational expression whose dominant behavior and residual structure are determined by $d$, $G_x$, and the curve boundary.
+
+The inverse problem can therefore be reframed as:
+\begin{enumerate}[label=\arabic*.]
+    \item Recover a folded scalar class from an $x$-projection.
+    \item Understand the final modular residue as projection of a delayed-reduction ratio.
+    \item Study the structured residuals rather than treating the coordinate as field-random by default.
+    \item Treat $y$ as branch/orientation metadata, not as an independent scalar driver.
+\end{enumerate}
+
+\section{Future Work}
+
+Several directions follow immediately.
+
+\subsection{Symbolic Expansion}
+
+Compute delayed-reduction expansions for general $a,b$ to higher order:
+\[
+    x(dP)=\frac{x}{d^2}
+    -\frac{a(d^4-1)}{5d^2x}
+    -\frac{b(d^6-1)}{7d^2x^2}
+    +\cdots.
+\]
+The next terms should reveal higher structured residual channels involving powers and products of $a$ and $b$.
+
+\subsection{Residual Laws}
+
+Define residuals such as
+\[
+    R_d(x)=d^2x(dP)-x,
+\]
+or in rational numerator form,
+\[
+    \mathcal{R}_d(x)=d^2\Phi_d(x)-x\Psi_d(x)^2.
+\]
+Analyze their degrees, factors, leading coefficients, and modular behavior.
+
+\subsection{Recurrence Phase Recovery}
+
+Study the second-order $x$-only recurrence
+\[
+    x_{d+1}=S(x_d,G_x)-x_{d-1}
+\]
+as a closed generator-seeded cycle. Search for phase coordinates $\Phi$ satisfying
+\[
+    \Phi(T(s))=\Phi(s)+1.
+\]
+
+\subsection{Toy-Curve Exhaustion}
+
+Run the recurrence and delayed-reduction tests across many toy curves and generator choices to determine which compression patterns are universal, which depend on curve parameters, and which depend on generator order.
+
+\subsection{secp256k1-Scale Residual Testing}
+
+Without attempting unsafe key recovery, evaluate the residual law on known public test scalars, controlled toy keys, and synthetic scalar samples. Compare predicted dominant and residual structure against actual finite-field outputs.
+
+\section{Conclusion}
+
+This paper reframes elliptic-curve scalar multiplication through the constructive projection pair $(x,d)$, rather than the coordinate pair $(x,y)$. On short Weierstrass curves, $y$ is not an independent scalar driver; it is a branch-selected consequence of $x$. Point doubling eliminates $y$ entirely from the $x$-projection, and point addition by a fixed generator can be expressed as a second-order $x$-only recurrence using adjacent $x$-history.
+
+The generator orbit is therefore a closed recurrence cycle in $x$, anchored by $G_x$ and $x(2G)$. Scalar recovery can be reframed as phase recovery on this cycle.
+
+When modular reduction is delayed, the $x$-coordinate of $dG$ is an unreduced rational function of $G_x$. Its leading behavior follows the universal inverse-square law
+\[
+    x(dG)\sim \frac{G_x}{d^2},
+\]
+with structured residual terms determined by the curve constants. For secp256k1-form curves, this becomes the especially clean expansion
+\[
+    x(dG)=\frac{G_x}{d^2}-\frac{d^6-1}{d^2G_x^2}+\cdots.
+\]
+Thus the visible finite-field coordinate is not merely the product of arbitrary point progression. It is the modular projection of a structured rational ratio. The central object of study is the $x,d$ projection law.
+
+\appendix
+
+\section{Core Formula Summary}
+
+\subsection{Curve}
+\[
+    E:y^2=f(x)=x^3+ax+b.
+\]
+
+\subsection{$x$-Only Doubling}
+\[
+    x_{2P}=\frac{x^4-2ax^2+a^2-8bx}{4(x^3+ax+b)}.
+\]
+
+\subsection{Second-Order Generator Recurrence}
+\[
+    x_{d+1}=S(x_d,G_x)-x_{d-1},
+\]
+where
+\[
+    S(x_d,G_x)=
+    \frac{2(f(x_d)+f(G_x))}{(G_x-x_d)^2}
+    -2(x_d+G_x).
+\]
+
+\subsection{secp256k1-Form Recurrence}
+\[
+    x_{d+1}=
+    \frac{2(x_d^3+G_x^3+14)}{(G_x-x_d)^2}
+    -2(x_d+G_x)
+    -x_{d-1}
+    \pmod p.
+\]
+
+\subsection{Delayed-Reduction Projection}
+\[
+    x(dP)=\frac{\Phi_d(x)}{\Psi_d(x)^2}.
+\]
+
+\subsection{Dominant Projection Law}
+\[
+    x(dP)\sim\frac{x}{d^2}.
+\]
+
+\subsection{General First Residuals}
+\[
+    x(dP)=
+    \frac{x}{d^2}
+    -
+    \frac{a(d^4-1)}{5d^2x}
+    -
+    \frac{b(d^6-1)}{7d^2x^2}
+    +
+    \cdots.
+\]
+
+\subsection{secp256k1-Form First Residual}
+\[
+    x(dP)=\frac{x}{d^2}-\frac{d^6-1}{d^2x^2}+\cdots.
+\]
+
+\section{Caution on Scope}
+
+The results in this manuscript reframe scalar multiplication structurally and algebraically. They do not, as written, constitute a practical discrete-logarithm attack. The primary contribution is the identification of a constructive $x,d$ projection viewpoint, an $x$-only recurrence representation, and a delayed-reduction inverse-square projection law with structured residuals.
+
+\end{document}

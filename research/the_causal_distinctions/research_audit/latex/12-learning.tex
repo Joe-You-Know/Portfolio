@@ -1,0 +1,261 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array,longtable,enumitem,mathtools}
+\usepackage[letterpaper,margin=1.04in,headheight=15pt]{geometry}
+\usepackage{graphicx,xcolor,fancyhdr,microtype}
+\definecolor{ink}{HTML}{162F43}
+\definecolor{accent}{HTML}{006D69}
+\usepackage[colorlinks=true,linkcolor=accent,urlcolor=accent,citecolor=accent,bookmarksnumbered=true]{hyperref}
+\setlength{\emergencystretch}{4em}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\setcounter{tocdepth}{1}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.13}
+\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{accent}CAUSAL MATHEMATICS\quad / \quad \vol}
+\fancyhead[R]{\sffamily\small\color{ink}\shortname}
+\fancyfoot[L]{\small\sffamily Joseph Fredrickson\quad / \quad Integrated edition}
+\fancyfoot[R]{\sffamily\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\opening}[2]{\hypersetup{pdftitle={#1},pdfauthor={Joseph Fredrickson, research compiled with Codex}}\thispagestyle{empty}
+\noindent{\color{accent}\large\sffamily\bfseries CAUSAL MATHEMATICS\hfill PAPER \vol}\par
+\vspace{9mm}\noindent{\color{ink}\sffamily\bfseries\huge #1\par}
+\vspace{3mm}\noindent{\large\color{accent}#2\par}
+\vspace{4mm}\noindent\textbf{Joseph Fredrickson}\quad Original research\par
+\noindent{\small Integrated with Codex \quad 21 December 2026 \quad Private research edition}\par
+\noindent{\color{ink}\rule{\linewidth}{0.7pt}}\par}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+
+
+\def\vol{12}
+\def\shortname{Causal learning}
+\begin{document}
+\opening{CausalGPT and Continuous Learning}{Evidence, questions and the limits of autonomous learning}
+\begin{abstract}
+A report that a switch enables a motor can support several operations. A reader can repeat the report, infer a consequence under stated conditions, recover the premise responsible for that inference, or ask which intervening mechanism is missing. CausalGPT develops these operations in a C++20 prototype. This paper reconstructs its progression from supervised lexical changes to the persistent question scheduler of Milestone 020. Two examples show how a change in the scope of a word and a change in the status of a guard alter what the system may infer. The result is an inspectable procedure for separating a gap in an explanation from disagreement with an observation. Verification of the underlying physical process remains an independent task.
+\end{abstract}
+
+\section{What changes when a system learns?}
+
+Suppose a system learned that the word \emph{paint} denotes a substance. A new lesson describes workers who paint boats. Overwriting the first answer with a verb label would destroy evidence that the lessons are compatible. Keeping both labels without the occasion of use would make a later answer ambiguous. A useful test of learning asks whether the second lesson enables the system to resolve a new occurrence while preserving its account of the first.
+
+The repository history identifies Primitive Constructive Logic v1.4 as a source of the design. A transition in a program can be inspected more directly than the transition in the world that the program describes. An executable explanation of an answer establishes which premises the program used. Establishing the truth of those premises requires further evidence.
+
+The C++ core in version 2.0 contains no pretrained weights. Learning takes place through changes to source records, instructional scope, provisional decisions and questions selected for investigation. Assistance in scheduling a search does not alter that description of the core. The mathematical notation below reconstructs distinctions from the implementation. It does not prescribe a new file format.
+
+\section{From observation to admissible premise}
+
+Represent a record as \(r=(d,v,\ell,k,x)\), where \(d\) identifies an origin, \(v\) a particular version, \(\ell\) the location in the lesson, \(k\) the role of the passage and \(x\) its content. Several records can have the same \(x\). A change of version can also change \(x\) at the same position. Let \(S\) designate the sources and roles admitted to an exercise. Represent the answer to question \(q\) by
+\[
+ A(q,S)=(a,\sigma,D,U).
+\]
+Here \(a\) is the answer when available, \(\sigma\) its status, \(D\) its supporting reports and \(U\) its unresolved conditions. One audit changes a source outside \(S\). If the answer changes under otherwise fixed conditions, an unrecorded dependency has entered the exercise.
+
+The development history separates stages that are easy to conflate in a demonstration. The early core supports records and language interpretation. Milestone 003 introduces a reasoning test, while 004 evaluates explicitly supervised adaptation. Milestones 005 and 006 turn failures of interpretation into discovery and bounded investigation. Milestones 007 through 009 preserve source provenance and connect proposed searches, document acquisition, evaluation and further research. A query plan can therefore exist before any request has been made. A retrieved document may still have no usable instructional statement.
+
+Record how many questions were generated, how many had an authorized concept, how many requests were attempted, how many revisions were recovered and how many passages yielded candidate explanations. Each count answers a different question. Zero recognized relations after several successful downloads could arise from a narrow grammar, irrelevant pages or genuinely missing statements. The observation alone cannot select among them.
+
+\section{Teaching, assessment and circular evidence}
+
+Milestones 010 and 011 introduce structured curricula and the import of recognized lessons from acquired material. The history distinguishes a retained document from an approved origin for instruction. Milestones 012 through 014 add prose recognition, assessment and reconstruction of an answer from local premises. These stages allow an evaluator to locate where a failure first enters.
+
+Consider an instruction placing a determiner before a subject noun in an admitted sentence form. A practice item lets the learner apply the rule. A later evaluation item has an expected answer. If that answer is itself admissible as a premise, the system can achieve perfect agreement by copying it. A useful test evaluates
+\[
+ \widehat a_i=A(q_i,S_{\rm instruction}),\qquad
+ e_i=\mathbf 1\{\widehat a_i\text{ gives the keyed answer }y_i\}.
+\]
+The role of \(y_i\) begins at assessment. The dependency trace for \(\widehat a_i\) should contain no path from \(y_i\). A different question using identical lesson vocabulary tests transfer within the lesson. It gives little evidence about unfamiliar syntax or independent correctness of the grammar.
+
+An explanation can narrow a discrepancy further. If two answers use the same grammatical rule but different lexical premises, changing the rule would affect both. A local overlay can test whether the disputed outcome depends on one reported role. The original report remains available if the diagnosis fails.
+
+\section{Correction as a finite counterfactual experiment}
+
+Milestone 015 documents a deliberately narrow correction procedure. The original lesson and typed semantic snapshot must match the recorded target. A diagnostic disagreement identifies a word to investigate. The candidate replacements come from the supported roles noun, verb and determiner. Each candidate changes a single premise in an identified overlay and the evaluator replays the exercises.
+
+Let \(C_0\) be the set of originally correct exercises and \(C_p\) those correct under candidate \(p\). A basic conservation condition is
+\[
+ C_0\subseteq C_p.
+\]
+A candidate that gains three answers and loses one may improve the total while destroying a previously supported ability. Such a trade fails the conservation test. The documented procedure additionally requires two distinct challenge improvements attributed to different origin families, agreement on the remaining diagnostic and challenge checks and rejection of automatic admission when repairs tie. Attribution of a family is itself a report. Two publishers may have copied a common source.
+
+The correction remains local and provisional. Consider two role assignments that both fit every existing question. Milestone 016 pursues discriminating exercises. Two candidates \(p_1,p_2\) can be separated only if an admissible question produces distinct predictions on a component for which evidence can be acquired. Generating that question establishes a difference in predictions. The independent answer is still needed to prefer one candidate. If no such question exists in the grammar, the tie can reflect a limitation of the available observations.
+
+\section{Context and occurrence identity}
+
+Milestone 017 changes the earlier exclusive-role treatment. In the project example, \emph{The paint dries} places \emph{paint} in the subject position, while \emph{The workers paint boats} places it in the verb position. The evidence can be represented by relations on occurrences
+\[
+ R(d,\ell,\text{paint},\text{noun}),\qquad
+ R(d,\ell',\text{paint},\text{verb}),\qquad \ell\ne\ell'.
+\]
+Removing the occurrence indices produces an apparent conflict if one presupposes exactly one role per word. That conflict was introduced by the reporting operation. Conversely, incompatible roles assigned to the same occurrence under the same rule warrant investigation.
+
+The history explicitly bounds the demonstration to a taught simple active sentence construction. It identifies ambiguity, missing vocabulary, source isolation, changed lessons and withheld assessment keys as regression concerns. Milestone 018 extends the representation to conditional consequences. A parser that cannot recognize a qualification should leave that use unresolved.
+
+\section{A motor, a guard and an incomplete mechanism}
+
+Milestone 019's mechanism fixture supplies five links in a workshop progression. The successive states are power connected, electrical supply, switching, energy transfer, mechanical operation and motor starts. Pressing the switch conditions the transition from supply to switching. A closed guard conditions the transition from switching to energy transfer.
+
+\begin{center}
+\begin{tabular}{@{}p{0.15\linewidth}p{0.34\linewidth}p{0.42\linewidth}@{}}
+\toprule
+Case & Retained distinction & Consequence for review\\
+\midrule
+Ready & Switch pressed, guard closed & The source supports the five-link path.\\
+Open & Guard explicitly reported open & The guard condition blocks the reported link.\\
+Unknown & No guard condition supplied & Request the missing condition report.\\
+Disagree & Preconditions reported and start denied & Investigate the discrepancy between the prediction and the occurrence report.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The open and unknown cases could yield the same blank answer on a screen. They call for different investigations. A missing observation can be supplied by inspecting the guard. A report that the guard is open already supplies a value. The next question concerns the consequence of that value under the claimed mechanism.
+
+A further test adds an unconditional alternative for the switching-to-transfer link. The guard still matters to one route. Necessity across all routes is now unsupported. An edge lying on one supported path need not lie on every path. Even a condition common to the recorded paths could cease to be necessary after a new mechanism is discovered.
+
+
+\subsection{Testing a claim of necessity}
+Fix a start occurrence \(u\), a target \(v\), a finite graph of reports
+and the conditions that are currently supported. Let \(G^+\) contain
+the enabled transitions. For a candidate condition \(g\), form \(G^{-g}\)
+by removing every transition that requires \(g\). If two sources
+support the same endpoints through different conditions, keep the
+two edges distinct. Collapsing them first can erase the bypass.
+
+\begin{proposition}
+Provided \(v\) is reachable from \(u\) in \(G^+\), every supported
+path requires \(g\) exactly when \(v\) becomes unreachable in
+\(G^{-g}\).
+\end{proposition}
+\begin{proof}
+A path that avoids the condition loses no edge under deletion.
+Conversely every surviving path uses only edges that avoid the
+condition. The initial reachability test excludes a vacuous claim
+when no mechanism was available at all.
+\end{proof}
+In the workshop example the protected path alone passes the deletion
+test. Adding an unconditional parallel edge restores reachability
+without changing the truth of the protected path. A witness for
+nonnecessity is a surviving path. A witness for necessity is the
+reachable set after deletion, with every outgoing edge accounted for.
+If a condition is unknown, a second graph admitting the unknown
+edges provides an upper bound. Disagreement between the two graphs
+identifies where additional observations matter. This is an audit of
+the recorded graph. It assumes a fixed start state and ordinary path
+semantics. Joint prerequisites require a transition that checks the
+entire prerequisite set before producing its target.
+
+\section{Recursive questioning and bounded acquisition}
+
+The Milestone 020 workshop fixture is a separate lesson. Its proposed progression omits the intermediate mechanical-operation label. Its initial reports leave a gap at the end. The regression first plans at least six questions, including questions about prerequisites and reported transitions. Planning again over the same lesson must add none. Reopening the persisted question ledger must preserve the earlier questions. This tests the identity of a research obligation across sessions.
+
+In the C++ selection routine, eligible questions with fewer attempts take precedence. A missing transition wins the corresponding tie against a different kind. The implementation distinguishes authorization for a particular concept from the number of requests available. The fixture expects zero calls when authorization is absent even with a positive request budget. An authorized zero-budget session also produces zero calls, for a different reason. With a positive budget and an authorized concept, the test transport records a call but returns an unavailable response. The resulting status still records an unverified search. An attempt counter cannot serve as an evidence counter.
+
+A second lesson then reports that energy transfer enables motor start. The test requires one resolved candidate and a retained evidence report. The new link itself motivates further questions. Resolution here means locating a reported candidate. The motor has never been observed by this program. The mechanism lesson and the question-planning lesson also differ in granularity. Replacing the two-step description by the shorter one without recording the change would erase an intermediate condition that a later inquiry might need.
+
+The scheduled Python workflow has a separate source queue and review dashboard. The continuous-learning guide describes a private state branch and a 25 MiB state cap. Source revision, rights and provenance require review. The state limit makes storage growth a measurable constraint. A longitudinal study could record new distinct questions per session, attempts per candidate, repeated origins, retained bytes and the share of candidates independently adjudicated.
+
+
+\subsection{What persists across a restart}
+The question tests provide a boundary case for any claim of
+autonomous continuation. One authored seed produces one new record.
+A second insertion of that seed produces zero new records. Its
+parent is the bootstrap report and its initial status is open.
+Three recorded search updates exhaust the tested allowance. Both
+the running ledger and the reopened ledger then return no eligible
+question for this isolated seed. A separate test changes a byte in
+a saved record and requires the reader to reject the altered state.
+
+For a frozen cohort with \(a_i\) counted attempts per question and
+limit three, define
+\[
+ L=\sum_i\max(0,3-a_i).
+\]
+Every counted retry on an eligible item reduces \(L\) by one.
+Removing a resolved item cannot increase it. Consequently a cohort
+of \(m\) fresh items has at most \(3m\) counted attempts without
+new admissions or resets. The bound is conditional on charging
+attempts. A denied request that leaves all counters unchanged can
+be revisited indefinitely unless the scheduler separately suspends
+it. A new source may also introduce new questions. With \(b\)
+fresh admissions and \(c\) charged attempts, the remaining allowance
+is at most \(L_0+3b-c\) under the same rules. Reporting admissions
+alongside resolutions distinguishes a growing inquiry from repeated
+failure on a fixed set.
+
+The candidate-resolution fixture exercises a different transition.
+The new report supplies a missing link and leaves an evidence
+identifier on the resulting candidate. Planning from that report
+must itself generate at least one further question. The two tests
+therefore measure termination of bounded retries and growth of
+the evidence graph separately.
+
+
+\subsection{Two retry policies give different answers}
+The C++ seed test above must be distinguished from the scheduled
+Python selector. In the latter, a question record establishes an
+identifier and initial count. An attempt increments a known record.
+A resolution replaces the previous status for that record.
+The selector excludes answered and rejected questions. For every
+other record \(i\) it minimizes the lexicographic key
+\[
+ (a_i,\ \mathbf 1\{\text{bootstrap source}\},\ \mathrm{id}_i).
+\]
+It writes an attempt before returning the selected query. Thus the
+attempt count measures selections. A network trace is needed to
+count actual requests.
+
+The candidate generator inspects the first 250 sorted source files,
+using the first 300,000 decoded characters of each and at most 30
+matches in that prefix. An explicit report of a transition in a
+context generates a question about its mechanism. If a condition
+is present, the question instead asks why the condition matters
+to the target. This gives at most \(250\cdot30+3=7503\) yields
+including the bootstrap questions per pass, before duplicate removal.
+This bounds neither bytes read nor the lifetime ledger. The script
+reads a whole file before taking its prefix and retains prior
+questions. Identity uses the source filename and generated question.
+Two different enabling origins in the same file with identical
+target, condition and context can generate the same conditional
+question even if the proposed queries differ. The first insertion
+then determines the retained query.
+
+\begin{proposition}
+For a fixed nonempty cohort with no new resolutions, admissions
+or interruptions, starting at zero attempts, after \(t=mq+r\)
+selections of \(m\) questions with \(0\le r<m\), exactly \(r\)
+questions have \(q+1\) attempts and the rest have \(q\).
+\end{proposition}
+\begin{proof}
+Initially all counts agree. Within each block of \(m\) selections,
+a chosen record has a strictly larger count than every record still
+waiting for its turn in the block. It cannot be selected again
+until all have been selected. The tie breakers order each block.
+Counting the complete blocks and the last partial block proves the
+claim.
+\end{proof}
+With only the three initial questions, nine selections bring all
+three counts to three. The tenth still selects a record, now for a
+fourth attempt. This is a counterexample to applying the three-attempt
+stopping statement in the guide to the Python selector in isolation.
+A fresh bootstrap question also precedes a source question that has
+already been attempted. The source preference holds only at equal
+counts. The result concerns the selection rule, without assuming a
+scheduled invocation occurred or succeeded.
+
+\section{Reproduction and evidence boundary}
+
+A local CMake build of the C++20 source followed by CTest exercises the registered milestone targets. For a diagnostic repeat, compare the two workshop fixtures separately, preserve the initial ledger, replay planning and inspect the selected question, its status, its source and the number of transport calls. Add an alternative path and check whether the explanation changes from a necessary condition on the given path to a condition on one alternative. These are source-derived checks. This edition inspected code and assertions without executing the build or querying private learning state.
+
+\paragraph{Versioned source record.}
+The repository is \texttt{Joe-You-Know/CausalGPT}. Identifiers are Git blob prefixes. The v2.0 overview is \texttt{README.md} (39ee29e1c), the target list is \texttt{CMakeLists.txt} (8f7bd9d78), and teaching and correction rules appear in \texttt{docs/HISTORY.md} (d330f1e8b). Workshop cases come from \texttt{tests/test\_mechanisms.cpp} (0ff21976a) and \texttt{tests/test\_why.cpp} (caae7499c). Selection and persistence are grounded in \texttt{src/why.cpp} (8a3228895). Scheduled behavior is described in \texttt{docs/CONTINUOUS\_LEARNING.md} (039c87123). The Python selector is \texttt{scripts/why\_engine.py} (a2aa89089). The equations, fixed-cohort proof and proposed evaluation measures are editorial reconstructions.
+
+
+\end{document}

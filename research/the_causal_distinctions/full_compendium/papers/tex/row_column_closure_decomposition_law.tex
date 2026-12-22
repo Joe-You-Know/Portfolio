@@ -1,0 +1,467 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{hyperref}
+\usepackage{microtype}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue
+}
+
+\title{The Row--Column Closure Decomposition Law:\
+A PCA/PCG Breakdown of Arbitrary $m\times n$ Matrices into Square Closure Cells}
+\author{Joseph Fredrickson}
+\date{\today}
+
+\newtheorem{definition}{Definition}
+\newtheorem{principle}{Principle}
+\newtheorem{law}{Law}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newtheorem{proposition}{Proposition}
+\newtheorem{example}{Example}
+\newtheorem{remark}{Remark}
+
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Mat}{\operatorname{Mat}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\minor}{\operatorname{minor}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This note formalizes a Primitive Constructive Algebra / Primitive Constructive Geometry (PCA/PCG) interpretation of matrix breakdown. A matrix is first treated as a two-dimensional row--column ledger, not as a geometric object whose displayed size automatically determines spatial dimension. Thus a $3\times 3$ matrix is a two-dimensional row--column construction with three row lanes and three column lanes. A third data dimension would require an additional depth index, such as a tensor $T_{ijk}$. The central claim is that every $m\times n$ matrix is susceptible to square closure decomposition: for every $k\leq \min(m,n)$, one may select $k$ row lanes and $k$ column lanes and form a $k\times k$ closure cell. The determinant of that cell reports its signed closure. For square matrices, principal closure cells assemble into the characteristic-root ledger. For rectangular matrices, there is no direct characteristic-root ledger until a closure repair is declared, such as $A^T A$, $AA^T$, or a selected square minor. This clarifies why principal minors are not merely computational artifacts: they are same-index row--column closure witnesses inside the larger matrix ledger.
+\end{abstract}
+
+\tableofcontents
+
+\section{Purpose}
+
+The purpose of this manuscript is to isolate a simple but useful law:
+
+\begin{quote}
+Any $m\times n$ matrix can be decomposed into square row--column closure cells. Square matrices have direct self-closure; rectangular matrices require selected square cells or an explicit closure repair.
+\end{quote}
+
+This matters because ordinary linear algebra often begins after projection: a matrix is introduced as a table of entries, and determinant, trace, rank, eigenvalues, and minors are then defined as separate operations. In a PCA/PCG reading, these operations are not isolated tricks. They are different reports of how row and column boundaries close, fail to close, or repair closure.
+
+The motivating observation is the $3\times3$ coefficient
+\begin{equation}
+C=ae+ai+ei-bd-cg-fh,
+\end{equation}
+for
+\begin{equation}
+A=\begin{bmatrix}
+ a&b&c\\
+ d&e&f\\
+ g&h&i
+\end{bmatrix}.
+\end{equation}
+This coefficient is the sum of the principal $2\times2$ minors:
+\begin{equation}
+C=(ae-bd)+(ai-cg)+(ei-fh).
+\end{equation}
+Therefore the coefficient below trace in the $3\times3$ characteristic polynomial is not arbitrary. It is the total same-index two-lane closure shell of the row--column ledger.
+
+\section{Two Meanings of Dimension}
+
+A common ambiguity must be removed at the start.
+
+\begin{definition}[Data dimension]
+A row--column matrix is a two-dimensional data object because it has two independent storage indices:
+\begin{equation}
+A=(A_{ij}),\qquad i\in\{1,\ldots,m\},\quad j\in\{1,\ldots,n\}.
+\end{equation}
+A three-dimensional data object has a third index:
+\begin{equation}
+T=(T_{ijk}),\qquad i\in I,\quad j\in J,\quad k\in K.
+\end{equation}
+\end{definition}
+
+\begin{definition}[Vector-space dimension]
+A square matrix $A\in\R^{n\times n}$ may act on an $n$-dimensional vector space. In that different sense, a $3\times3$ matrix acts on $\R^3$. This does not make the stored matrix itself a row--column--depth object.
+\end{definition}
+
+\begin{principle}[Index discipline]
+A matrix has row and column indices. A tensor has row, column, and depth indices. PCA/PCG should not conflate the displayed side length of a square matrix with the number of data indices.
+\end{principle}
+
+Thus a $3\times3$ matrix is a two-dimensional row--column ledger with three row lanes and three column lanes. Its determinant may report a three-component vector-space volume when the columns are interpreted as vectors in $\R^3$, but the ledger itself is still row--column indexed.
+
+\section{The Row--Column Ledger}
+
+Let $A\in\F^{m\times n}$ over a field or commutative ring where the following determinants are defined.
+
+\begin{definition}[Row--column ledger]
+The row--column ledger of $A$ is
+\begin{equation}
+\Lambda(A)=\left(R,C,E,\cC\right),
+\end{equation}
+where $R=\{1,\ldots,m\}$ is the row boundary, $C=\{1,\ldots,n\}$ is the column boundary, $E=\{A_{ij}\}$ is the entry report, and $\cC$ is the family of all square closure cells obtained by choosing equal numbers of rows and columns.
+\end{definition}
+
+For row set $I\subseteq R$ and column set $J\subseteq C$ with $|I|=|J|=k$, write
+\begin{equation}
+A[I,J]
+\end{equation}
+for the $k\times k$ submatrix using rows $I$ and columns $J$.
+
+\begin{definition}[Square closure cell]
+A square closure cell of order $k$ is the submatrix $A[I,J]$ with $|I|=|J|=k$. Its closure report is
+\begin{equation}
+\Delta_{I,J}(A)=\det(A[I,J]).
+\end{equation}
+\end{definition}
+
+For $k=1$, these are the individual entries. For $k=2$, these are all $2\times2$ row--column closures. For $k=r=\min(m,n)$, these are the largest square closures available inside the matrix.
+
+\section{The Main Law}
+
+\begin{law}[Row--Column Closure Decomposition Law]
+Let $A\in\F^{m\times n}$ and let $r=\min(m,n)$. Then $A$ admits a closure breakdown into square cells of every order
+\begin{equation}
+1\leq k\leq r.
+\end{equation}
+For each $k$, the complete order-$k$ closure layer is
+\begin{equation}
+\cC_k(A)=\left\{\det(A[I,J]) : I\subseteq\{1,\ldots,m\},\ J\subseteq\{1,\ldots,n\},\ |I|=|J|=k\right\}.
+\end{equation}
+The full square-closure breakdown is
+\begin{equation}
+\cC(A)=\bigcup_{k=1}^{r}\cC_k(A).
+\end{equation}
+\end{law}
+
+\begin{proof}
+A determinant requires equal row and column count. Given an $m\times n$ matrix, choose any $k$ row lanes and any $k$ column lanes with $k\leq\min(m,n)$. The resulting submatrix is $k\times k$, hence has a determinant. Repeating this for all admissible $k$, all row choices, and all column choices gives the stated decomposition. No assumption that $m=n$ is needed for the existence of square subcells. The square assumption is needed only for direct whole-matrix self-closure.
+\end{proof}
+
+\begin{corollary}[Rank as maximum surviving closure]
+The rank of $A$ is the largest order $k$ for which some order-$k$ closure cell is nonzero:
+\begin{equation}
+\rank(A)=\max\{k: \exists I,J,\ |I|=|J|=k,\ \det(A[I,J])\neq0\}.
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+This is the standard determinantal characterization of rank. In the row--column closure interpretation, it says that rank is the highest surviving square closure order in the matrix ledger.
+\end{proof}
+
+\section{Why Rectangles Break into Squares}
+
+A rectangular matrix has unequal row and column boundary counts:
+\begin{equation}
+A\in\F^{m\times n},\qquad m\neq n.
+\end{equation}
+Therefore the whole displayed object is not directly determinant-closed. It is still decomposable because square closure requires selecting matched row and column subsets.
+
+\begin{principle}[Rectangular breakdown]
+A rectangular row--column ledger is not closed as a whole, but every matched row--column subledger is a square closure candidate.
+\end{principle}
+
+This is the matrix-level version of breaking a rectangle into closure-compatible cells. The rectangle is the storage boundary. The square subcells are the determinant-compatible closure units. A rectangular matrix is therefore not outside closure analysis; it simply lacks whole-object determinant closure until one declares a square subcell or a repair map.
+
+\section{The $2\times2$ Closure Cell}
+
+Every order-two closure cell has the form
+\begin{equation}
+B=\begin{bmatrix}a&b\\c&d\end{bmatrix}.
+\end{equation}
+Its closure report is
+\begin{equation}
+\det(B)=ad-bc.
+\end{equation}
+
+\begin{definition}[Diagonal packing and cross-shear]
+For a $2\times2$ cell, the positive diagonal packing is $ad$, the crossing shear is $bc$, and the signed closure is
+\begin{equation}
+ad-bc.
+\end{equation}
+\end{definition}
+
+This gives the basic triangular or simplex interpretation. A two-lane square cell is not merely four entries. It contains two diagonal pairings whose difference reports whether the selected row--column patch carries oriented two-lane closure.
+
+If the two columns are interpreted as planar edge vectors
+\begin{equation}
+u=\begin{bmatrix}a\\c\end{bmatrix},\qquad v=\begin{bmatrix}b\\d\end{bmatrix},
+\end{equation}
+then
+\begin{equation}
+\det[u\ v]=ad-bc
+\end{equation}
+is the oriented parallelogram area, and the associated triangle area is
+\begin{equation}
+\frac12|ad-bc|.
+\end{equation}
+Thus the $2\times2$ determinant is the square-cell report whose geometric half is triangular closure.
+
+\section{Square Matrices and Self-Closure}
+
+A square matrix has matched row and column boundary counts:
+\begin{equation}
+A\in\F^{n\times n}.
+\end{equation}
+This permits direct self-composition:
+\begin{equation}
+A^2=AA,
+\end{equation}
+and direct whole-matrix closure:
+\begin{equation}
+\det(A).
+\end{equation}
+It also permits a characteristic-root ledger:
+\begin{equation}
+\chi_A(\lambda)=\det(\lambda I-A).
+\end{equation}
+
+\begin{definition}[Principal closure cell]
+A principal closure cell is a square cell $A[I,I]$ using the same index set for rows and columns.
+\end{definition}
+
+Principal cells matter because they assemble the coefficients of the characteristic polynomial.
+
+\begin{theorem}[Characteristic coefficients as principal closure sums]
+Let $A\in\F^{n\times n}$. Then
+\begin{equation}
+\chi_A(\lambda)=\det(\lambda I-A)=\sum_{k=0}^{n}(-1)^k e_k(A)\lambda^{n-k},
+\end{equation}
+where
+\begin{equation}
+e_0(A)=1
+\end{equation}
+and, for $1\leq k\leq n$,
+\begin{equation}
+e_k(A)=\sum_{I\subseteq\{1,\ldots,n\},\ |I|=k}\det(A[I,I]).
+\end{equation}
+Thus each coefficient is a sum of principal same-index square closures.
+\end{theorem}
+
+\begin{proof}
+This is the standard principal-minor expansion of the characteristic polynomial. Expanding $\det(\lambda I-A)$ by choosing which diagonal $\lambda$ terms survive shows that the coefficient of $\lambda^{n-k}$ is $(-1)^k$ times the sum of all $k\times k$ principal minors. In PCA/PCG terms, the characteristic polynomial records the ledger of principal closure layers.
+\end{proof}
+
+\section{The $3\times3$ Case}
+
+Let
+\begin{equation}
+A=\begin{bmatrix}
+ a&b&c\\
+ d&e&f\\
+ g&h&i
+\end{bmatrix}.
+\end{equation}
+The trace layer is
+\begin{equation}
+T=\tr(A)=a+e+i.
+\end{equation}
+The second principal closure layer is
+\begin{align}
+C&=\det\begin{bmatrix}a&b\\d&e\end{bmatrix}
+ +\det\begin{bmatrix}a&c\\g&i\end{bmatrix}
+ +\det\begin{bmatrix}e&f\\h&i\end{bmatrix}\\
+&=(ae-bd)+(ai-cg)+(ei-fh)\\
+&=ae+ai+ei-bd-cg-fh.
+\end{align}
+The full determinant layer is
+\begin{equation}
+D=\det(A).
+\end{equation}
+Therefore
+\begin{equation}
+\chi_A(\lambda)=\lambda^3-T\lambda^2+C\lambda-D.
+\end{equation}
+
+\subsection{Relation to $T^2$ and $\tr(A^2)$}
+
+Since
+\begin{equation}
+T^2=(a+e+i)^2=a^2+e^2+i^2+2ae+2ai+2ei,
+\end{equation}
+and
+\begin{equation}
+\tr(A^2)=a^2+e^2+i^2+2bd+2cg+2fh,
+\end{equation}
+we have
+\begin{equation}
+C=\frac12\left(T^2-\tr(A^2)\right).
+\end{equation}
+This identity shows that the $C$ layer can be recovered without computing the full determinant. It is the two-lane principal closure shell.
+
+\begin{remark}
+Here $A^2$ means matrix self-composition $AA$, not a vector cross product. The cross-like correction appears when $T^2$ is compared against $\tr(A^2)$, because that comparison separates diagonal pairings from off-diagonal return paths.
+\end{remark}
+
+\section{Rectangular Closure Repair}
+
+If $A\in\F^{m\times n}$ with $m\neq n$, then $\det(A)$ and $\chi_A(\lambda)$ are not defined for the whole object. This is not a failure of decomposition. It means direct self-closure has not been declared.
+
+Common closure repairs include
+\begin{equation}
+A^T A\in\F^{n\times n},
+\end{equation}
+and
+\begin{equation}
+AA^T\in\F^{m\times m}.
+\end{equation}
+These square matrices have characteristic polynomials. Over $\R$, the nonzero eigenvalues of $A^TA$ and $AA^T$ agree and are the squared singular values of $A$.
+
+\begin{definition}[Closure repair]
+A closure repair is a declared map from a rectangular row--column ledger to a square row--column ledger, such as
+\begin{equation}
+A\mapsto A^TA,
+\qquad
+A\mapsto AA^T,
+\end{equation}
+or a chosen square subledger $A[I,J]$.
+\end{definition}
+
+\begin{principle}[No undeclared rectangular roots]
+A rectangular matrix does not have eigen-roots as a whole until a square closure repair or square subledger is specified. However, it always has minor closures and rank closures.
+\end{principle}
+
+\section{Exterior-Power Interpretation}
+
+There is a compact conventional expression for the closure layers. For a square matrix $A\in\F^{n\times n}$,
+\begin{equation}
+e_k(A)=\tr(\wedge^k A),
+\end{equation}
+where $\wedge^k A$ is the induced action on $k$-fold exterior products.
+
+This is useful because it says the $k$th coefficient is not merely symbolic. It is the trace of the $k$-lane induced action. In PCA/PCG language:
+
+\begin{center}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.20\linewidth} >{\raggedright\arraybackslash}p{0.30\linewidth} >{\raggedright\arraybackslash}p{0.38\linewidth}}
+\toprule
+Layer & Conventional report & PCA/PCG reading\\
+\midrule
+$e_1(A)$ & $\tr(A)$ & one-lane return closure\\
+$e_2(A)$ & sum of principal $2\times2$ minors & two-lane square/face closure\\
+$e_3(A)$ & sum of principal $3\times3$ minors & three-lane closure layer\\
+$e_n(A)$ & $\det(A)$ & full principal closure of the square ledger\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Examples}
+
+\begin{example}[$2\times3$ rectangular ledger]
+Let
+\begin{equation}
+A=\begin{bmatrix}
+a&b&c\\ d&e&f
+\end{bmatrix}.
+\end{equation}
+This object has no whole determinant. However, it has three order-two square closures:
+\begin{equation}
+\det\begin{bmatrix}a&b\\d&e\end{bmatrix}=ae-bd,
+\end{equation}
+\begin{equation}
+\det\begin{bmatrix}a&c\\d&f\end{bmatrix}=af-cd,
+\end{equation}
+\begin{equation}
+\det\begin{bmatrix}b&c\\e&f\end{bmatrix}=bf-ce.
+\end{equation}
+The rectangular matrix is therefore susceptible to breakdown even though it has no direct whole-object determinant.
+\end{example}
+
+\begin{example}[$3\times3$ square ledger]
+For
+\begin{equation}
+A=\begin{bmatrix}
+3&4&2\\
+4&-9&-10\\
+-5&16&16
+\end{bmatrix},
+\end{equation}
+we compute
+\begin{equation}
+T=10,
+\qquad
+C=31,
+\qquad
+D=30.
+\end{equation}
+Thus
+\begin{equation}
+\chi_A(\lambda)=\lambda^3-10\lambda^2+31\lambda-30
+=(\lambda-2)(\lambda-3)(\lambda-5).
+\end{equation}
+The roots are
+\begin{equation}
+\lambda=2,3,5.
+\end{equation}
+The important point is that $C=31$ is obtained from the two-lane principal closure shell before the full determinant is required.
+\end{example}
+
+\section{A Named Form of the Law}
+
+The phrase ``Triangular Packing Law'' is suggestive, but for matrices the broader name should emphasize row--column closure rather than only triangle geometry. We propose the following naming hierarchy:
+
+\begin{enumerate}[label=\textbf{\arabic*.}]
+\item \textbf{Row--Column Closure Decomposition Law}: the formal matrix law for arbitrary $m\times n$ ledgers.
+\item \textbf{Square Closure Cell Law}: the local statement that determinant-compatible closure requires equal selected row and column counts.
+\item \textbf{Simplex Closure Interpretation}: the geometric interpretation of determinant closure as simplex-oriented measure when the selected square cell is interpreted as vectors.
+\item \textbf{Triangular Packing Rule}: the order-two case, where a $2\times2$ cell reports signed two-lane closure $ad-bc$, whose geometric half is triangular area.
+\end{enumerate}
+
+Thus the precise law is row--column closure decomposition, while triangular packing is the intuitive two-lane case.
+
+\section{Limits and Non-Claims}
+
+\begin{enumerate}[label=NC\arabic*.]
+\item This paper does not claim that rectangular matrices have determinants without an added closure choice.
+\item This paper does not claim that every matrix operation is reducible only to $2\times2$ cells. Higher-order closures are essential.
+\item This paper does not claim that ordinary linear algebra is wrong. It reinterprets standard minors, ranks, traces, and characteristic coefficients as closure reports.
+\item This paper does not claim that a $3\times3$ stored matrix is a row--column--depth object. It is a two-index object whose square side length is three.
+\item This paper does not claim that PCA/PCG replaces conventional proofs. It supplies a constructive ledger reading of conventional matrix invariants.
+\end{enumerate}
+
+\section{Conclusion}
+
+Every $m\times n$ matrix is susceptible to breakdown because every matched choice of $k$ rows and $k$ columns produces a square closure cell. Rectangular matrices break into these cells but do not have direct whole-object determinant closure. Square matrices have direct self-closure, and their principal square closure cells assemble into the characteristic-root ledger.
+
+The $3\times3$ identity
+\begin{equation}
+C=ae+ai+ei-bd-cg-fh
+\end{equation}
+is therefore not a loose algebraic coincidence. It is the sum of the same-index two-lane closures inside the square row--column ledger. The determinant is the final whole-square closure, but the principal minors already carry meaningful lower-order closure information.
+
+In PCA/PCG terms:
+\begin{equation}
+\boxed{\text{matrix invariants are closure reports over matched row--column subledgers.}}
+\end{equation}
+
+\begin{thebibliography}{9}
+
+\bibitem{fredrickson-pca}
+Joseph Fredrickson.
+\newblock \emph{Primitive Constructive Algebra: A Pre-Coordinate Algebra of Closure, Projection, Boundary, and Causal Trace}.
+\newblock Draft v0.4, 2026.
+
+\bibitem{fredrickson-pmt}
+Joseph Fredrickson.
+\newblock \emph{The Primitive Measure Theorem: Constructive Measure and Minimal Simplex Closure}.
+\newblock Revised June 11, 2026.
+
+\bibitem{standard-linear-algebra}
+Standard linear algebra references.
+\newblock Characteristic polynomials, minors, rank, Gram matrices, singular values, and exterior powers are used in their conventional meanings throughout this note.
+
+\end{thebibliography}
+
+\end{document}

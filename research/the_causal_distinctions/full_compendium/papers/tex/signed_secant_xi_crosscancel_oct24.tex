@@ -1,0 +1,153 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.80in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,tabularx,array}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{hyperref,fancyhdr,enumitem}
+\definecolor{navy}{HTML}{163651}
+\hypersetup{colorlinks=true,urlcolor=NavyBlue,linkcolor=NavyBlue,pdftitle={Complementary Signed Secants and Xi-Lift QR Cross-Cancellation},pdfauthor={Causal Mathematics research audit}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{remark}{Remark}
+\newcommand{\QR}{\operatorname{QR}}
+\newcommand{\OO}{\mathcal O}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\footnotesize Causal Mathematics | October 24, 2026}\fancyhead[R]{\footnotesize Composite-boundary QR audit}\fancyfoot[C]{\footnotesize\thepage}\setlength{\headheight}{14pt}
+\begin{document}
+\begin{center}
+{\large\bfseries\color{navy} Causal Mathematics: Independent Continuation Audit}\par\vspace{2mm}
+{\LARGE\bfseries Complementary Signed Secants and the Retained $\Xi$ Lift}\par\vspace{1mm}
+{\large Exact Quotient--Remainder Cross-Cancellation and a Nonselection Certificate}\par\vspace{2mm}
+October 24, 2026 --- reproducible Python controls and LaTeX proof
+\end{center}
+\begin{abstract}
+We test whether combining the two signed $+S/-S$ secant determinants, their integer curve-lift quotient certificates, and a nonneutral $\Xi=[n]S$ construction at nested composite bases separates the canonical scalar attachment of a public elliptic point. A direct integer identity shows that the signed secant norm is \emph{exactly} a difference of the two retained curve-equation quotient lanes. For the specific order-two $\Xi$ toggle in the near-infinity dyadic formal chart, the two signed numerator QR packets are identical and the common denominator has an invariant remainder; its complete quotient changes by an explicitly known value. The apparently new norm quotient simultaneously changes by the exactly forced curve quotient correction, so these are not independent selectors. A new audit on 210 fixture pairs, comprising 420 candidate circuits on four prime-order toy curves and secp256k1, reports zero algebraic or parent/child QR failures. Both variants survive every proposed public signed-norm constraint; no private-scalar inversion is demonstrated. The test evaluates a rigorously delimited $\Xi$ endpoint and its toggle, \emph{not} every intermediate operation of a literal $n$-step transcript.
+\end{abstract}
+
+\section{Exact producer grammar and the question}
+Let $E:y^2=x^3+7$ at an arithmetic boundary $B>0$, and let compatible, canonically represented, projective triples be
+\[ P=(X:Y:Z),\qquad S=(U:V:W). \]
+The actual retained curve-equation producer quotients are the integers satisfying
+\begin{equation}\label{curve}
+Y^2Z-X^3-7Z^3=Bq_P,\qquad V^2W-U^3-7W^3=Bq_S.
+\end{equation}
+No reduced remainder is substituted for either integer producer. Define the \emph{signed} secant denominator and two numerators
+\begin{equation}\label{secants}
+D=UZ-XW,\qquad N_+=VZ-YW,\qquad N_-=-VZ-YW.
+\end{equation}
+The negative sign in $N_-$ is retained as a signed integer-lift event; we do not secretly replace $-V$ by a positive canonical representative. Independently at each boundary, every producer $F$ has its complete Euclidean record $F=Q_F B+R_F$, $0\le R_F<B$ (even when $F<0$).
+
+The proposed \emph{public admissibility test} is the signed secant norm equation below, both curve producer certificates, and the complete paired $B/2\to B$ quotient/carry transport. Its test predicate is frozen independently of fixture source labels. Whether it selects between the two $\Xi$-related candidates is a separate question.
+
+\section{Source-curve cancellation of the signed pair}
+\begin{theorem}[Exact signed secant--curve quotient identity]\label{thm:norm}
+For the two signed numerators in \eqref{secants}, put
+\[
+ H=(UZ)^2+(UZ)(XW)+(XW)^2.
+\]
+Then the following is an exact identity of integers, not a remainder-only congruence:
+\begin{equation}\label{identity}
+\boxed{ZW\,N_+N_-+DH=B\bigl(W^3q_P-Z^3q_S\bigr).}
+\end{equation}
+\end{theorem}
+\begin{proof}
+Signed cross-cancellation gives $N_+N_-=Y^2W^2-V^2Z^2$. Multiplying by $ZW$ and retaining the two producer quotients in \eqref{curve} gives
+\[
+ZW N_+N_-=W^3X^3-Z^3U^3+B(W^3q_P-Z^3q_S).
+\]
+The two $7Z^3W^3$ terms cancel \emph{exactly}. Since
+$DH=(UZ)^3-(XW)^3$, the difference-of-cubes terms also cancel, proving \eqref{identity}.
+\end{proof}
+\noindent Two further exact signed relations are $N_+-N_-=2VZ$ and $N_++N_-=-2YW$. The identity does not assume the chord denominator is invertible. It is an integer producer theorem and does not, by itself, certify every exceptional projective group-operation output chart.
+
+\section{The public source, the composite-boundary $\Xi$, and the two lifts}
+Fix a public prime-order curve with generator $G$, odd order $n$, and public source $S_p=[(n+1)/2]G$. For each dyadic shell $L=2^i\le d<2L$, set $k=i+1$, $B_0=2^i p$, and $B=2^{i+1}p$. We use the Chinese-remainder representation at $p$ and $2^k$: $P_p=[d]S_p$ is the observed prime-field report; the dyadic component is a valid formal curve point.
+
+In the dyadic near-infinity chart, a point is $(t:-1:w)$ with
+\begin{equation}\label{formal}
+ w=t^3+7w^3\quad\text{over }\mathbb Z/2^k\mathbb Z,\qquad t\text{ even}.
+\end{equation}
+This equation uniquely determines the chart's $w$ for each even $t$ by its convergent finite-ring iteration. We choose the publicly fixed auxiliary source $S_2$ with $t=2$. In this chart its explicit doubling is
+\begin{equation}\label{double}
+ t(2P)=\frac{2t(1-63w^2)}{1+126w^2-1323w^4},
+\end{equation}
+where the denominator is odd, so the displayed quotient has an inverse over the declared dyadic ring. All arithmetic used in the audit is integer quotient--remainder arithmetic; a rational intermediary in its group-law derivation is reduced only after removing common powers of two.
+
+Let $\Xi=[n]S_2$ be calculated from the publicly known order $n$. Because $n$ is odd, and because $S_2$ has dyadic group order $2^i$ at the upper ring,
+\begin{equation}\label{toggle}
+ J=[L/2]\Xi=[L/2]S_2,\quad [2]J=\OO,\quad
+ t(J)=2^i\ (\text{at }2^{i+1}),
+\end{equation}
+where $J$ is neutral at the lower $2^i$ boundary. For a control scalar $d$ used \emph{only to make test fixtures}, define the two upper source components $P_0=[d]S_2$, $P_1=P_0+J$ and combine both with the \emph{same} $P_p$ by CRT. Thus the two high-ring points have identical prime-field and lower-dyadic reports but different high-dyadic source phases.
+
+\begin{proposition}[The exact $\Xi$-induced projective displacement]\label{prop:x}
+Use compatible canonical CRT triples for $P_0,P_1$ at $B=2B_0$. Their representatives satisfy
+\begin{equation}\label{delta}
+ (X_1,Y_1,Z_1)=(X_0+\delta,Y_0,Z_0),\quad
+ \delta\in\{-B_0,+B_0\}.
+\end{equation}
+The same canonical source $(U,V,W)$ is used for both, and $W$ is even.
+\end{proposition}
+\begin{proof}
+In the formal chart, adding the order-two $J$ changes $t$ by $2^i$ at $2^{i+1}$; the $w$-coordinate is unchanged because $t$ is even and its implicit cubic changes only beyond this ring precision. The chart $Y=-1$ is unchanged. Under CRT with the same prime-field point, $X_1-X_0$ has residue $2^i$ at the dyadic ring and zero at $p$, while both $X_j$ lie in $[0,B)$. The difference is therefore exactly $\pm p2^i=\pm B_0$. Since the auxiliary source has even $w$, its CRT $W$ is even.
+\end{proof}
+
+\section{Main cross-cancellation: exact quotient movement, no selection}
+\begin{theorem}[Nonindependent signed QR response under the $\Xi$ toggle]\label{thm:displacement}
+Under Proposition \ref{prop:x}, retain every upper producer's full $B$-QR. With $\delta=sB_0$ and $s\in\{-1,+1\}$:
+\begin{align}
+ N_{+,1}&=N_{+,0},&N_{-,1}&=N_{-,0},\label{eq:nums}\\
+ D_1-D_0&=-sB(W/2),& R_{D,1}&=R_{D,0},\label{eq:dquot}\\
+ \boxed{Q_{D,1}-Q_{D,0}}&=\boxed{-sW/2}.\label{eq:main}
+\end{align}
+Furthermore, writing $\mathcal E=ZW N_+N_-+DH$,
+\begin{equation}\label{eq:extra}
+ \boxed{Q_{\mathcal E,1}-Q_{\mathcal E,0}=W^3(q_{P,1}-q_{P,0}),\quad R_{\mathcal E,0}=R_{\mathcal E,1}=0.}
+\end{equation}
+In particular, the signed-pair norm is completely determined by the individual curve quotient producers: it cannot be an independent selector for the two candidates.
+\end{theorem}
+\begin{proof}
+The numerator producers depend on $Y,Z$ but not on $X$, so they are unchanged. The denominator differs by $-\delta W=-sBW/2$, an exact multiple of $B$, proving full remainder equality and quotient displacement. By Theorem \ref{thm:norm}, $\mathcal E_j=B(W^3q_{P,j}-Z^3q_S)$. Since $Z,W,q_S$ are fixed in the pair, subtracting these expressions proves \eqref{eq:extra}. Equivalently, the cubic producer difference is
+\[
+ \mathcal E_1-\mathcal E_0=-W^3\delta\bigl(3X_0^2+3X_0\delta+\delta^2\bigr)
+ =BW^3(q_{P,1}-q_{P,0}).
+\]
+Every candidate satisfies the same complete algebraic identities; the equations do not distinguish which high-ring source phase is attached to the unknown prime-field scalar.
+\end{proof}
+
+\section{Independent computational audit and deterministic selectors}
+We implemented \eqref{formal} in the dyadic formal group, retaining exact finite-ring $w$ solutions and testing its actual doubling and addition relations. CRT recombination is performed separately at $B_0$ and $B$, rather than redividing one prime-field producer. Signed curve, secant and norm producers are then constructed from the corresponding \emph{actual composite-ring} projective inputs. Every producer is QR-decomposed independently at its actual boundary. Parent/child comparisons retain the producer-change witness $K$ and the carry $c\in\{0,1\}$:
+\begin{equation}\label{transport}
+Z_B-Z_{B_0}=B_0K,\qquad Q_{B_0}+K=2Q_B+c,\qquad R_B=R_{B_0}+B_0c.
+\end{equation}
+Fixtures use the seven internal eighth-shell positions $d=L+jL/8$, $j=1,\ldots,7$, for $i=5,\ldots,10$ on each of five systems. The planted $d$ generates the prime-field point and canonical upper auxiliary fixture, but the tested criterion receives no $d$ or source label. Ground-truth prime-field attachment is checked \emph{afterward}; in particular, testing $[j]S_p=P_p$ is not part of the claimed public selector.
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X r@{}}\toprule
+
+\textbf{Reproducible outcome}&\textbf{Measured}\\
+\midrule
+Controls: 17-, 18-, 19-, 20-bit and secp256k1 & 5 systems\\
+Paired fixtures / two candidate circuits each & 210 / 420\\
+Both pass signed-norm, curve, and paired-QR checks & 210 / 210\\
+Changed upper denominator quotient, unchanged remainder & 210 / 210\\
+Unchanged upper signed numerator packets & 210 / 210\\
+High-rung canonical source phase selected by proposed rule & 0 / 210\\
+Unresolved candidate pairs & 210 / 210\\
+Choose smaller upper $X$: correct / incorrect & 116 / 94\\
+Planted source validation: exactly one phase returns prime $P$ & 210 / 210\\
+\bottomrule\end{tabularx}
+\end{center}
+The last two rows are \emph{scoring controls}, not proofs of blind inversion. A smaller-$X$ normalization is publicly computable from two supplied lifts, but it selected the wrong attachment in 94 tests.
+
+\paragraph{Concrete certificate.} In the 17-bit case $p=65647$, $i=5$, $d=40$, the upper boundary is $B=4{,}201{,}408$ and its parent is $B_0=2{,}100{,}704$. The canonical CRT source has $W=2{,}691{,}528$. Here $\delta=+B_0$ and the observed upper denominator quotient difference is $-1{,}345{,}764=-W/2$, with identical denominator remainders and identical signed numerator QR words. These values are not a proposed scalar-blind decoder; the printed scalar is a fixture label.
+
+\section{What was proved, and the remaining independent interface}
+Theorem \ref{thm:norm} is an unconditional polynomial integer identity for triples satisfying \eqref{curve}. Theorem \ref{thm:displacement} is exact for the specified CRT formal chart and $\Xi$-derived order-two toggle. The code's 420 candidate checks are implementation audits, not an exhaustive classification of all charts or scalars. The test carries the endpoint $\Xi=[n]S_2$ and computes $J$ via a finite public addition chain; it does \emph{not} reproduce an unreduced $n$-step path ledger in the meaning of the earlier complete $\Xi$ research, and does not certify all singular chord-output representatives.
+
+The new obstruction is sharper than merely observing two admissible lifts: the \emph{entire} signed secant norm quotient variation equals the induced curve-lift quotient variation. This proposed cross-cancellation consequently provides no independent information about canonical source order, even though its quotient witnesses expose the upper-bit difference. An additional publicly computable source-order normalizer, not a consequence of the same curve and secant producer identities, remains necessary. Any future candidate must be frozen before source labels are inspected and tested for sound elimination, false elimination, exceptional charts and arithmetic cost.
+
+\section*{Provenance and files}
+Historical context: \href{https://skynetlab-cortex.com/?m=f820569f-0462-4ad0-b297-c9c99fb6b338}{October 24 high-rung v21}, \href{https://skynetlab-cortex.com/?m=436398d3-d423-4d54-bc6f-b16b89ecdb2d}{retained-$\Xi$ result}, and \href{https://skynetlab-cortex.com/?m=24c6d765-8518-42a6-ae0e-6a87b75a15d3}{160-pair attachment control}. Today's source code, four small control curves, all 210 fixture results, and JSON summary accompany this document. Prior original experiment scripts were not available locally; no claim of independently reproducing their historical numeric audits is made.
+\end{document}

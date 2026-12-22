@@ -1,0 +1,705 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{microtype}
+\usepackage{xcolor}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue
+}
+
+\newtheorem{definition}{Definition}[section]
+\newtheorem{assumption}{Assumption}[section]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{principle}{Principle}[section]
+\newtheorem{remark}{Remark}[section]
+\newtheorem{conjecture}{Conjecture}[section]
+
+\DeclareMathOperator{\Cost}{Cost}
+\DeclareMathOperator{\topbits}{top}
+\DeclareMathOperator{\bitlen}{bitlen}
+\DeclareMathOperator{\Fib}{Fib}
+
+\newcommand{\Fp}{\mathbb F_p}
+\newcommand{\Zn}{\mathbb Z/n\mathbb Z}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\G}{G}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\CECC}{\mathrm{CECC}}
+
+\title{Constructive Elliptic-Curve Security under Inverse-Lift Shells:\
+Observable-Indexed Hardness, CRT-Lane Locators, and Paired Signature Shell Verification}
+\author{Joseph Fredrickson\\Independent Researcher\\Orem, Utah, USA\\\texttt{josephfredrickson@live.com}}
+\date{Draft v1.0 --- \today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Classical elliptic-curve security is normally stated as the hardness of recovering a scalar $d$ from $Q=dG$. Under Primitive Constructive Algebra (PCA), that statement is incomplete unless the observable is declared. The completed point $Q=(x_Q,y_Q)$ is a report of a generator-indexed constructive orbit, and different observables preserve different ledger coordinates. This paper updates the observable-indexed constructive ECC assumption with a concrete transition-shell object. For a public transition from a point $P$ by a step $S$, let $D=x_S-x_P\pmod p$ and $V=D^{-1}\pmod p$. The inverse-lift identity
+\[
+        D V = 1 + m p
+\]
+defines an integer shell whose factor-pair geometry is highly discriminating. The shell invariant
+\[
+        \HH_D^{(b)}(P;S)=\bigl(\bitlen(D)-\bitlen(V),\topbits_b(D),\topbits_b(V)\bigr)
+\]
+refines transition fibers without scalar-orbit enumeration. Empirical tests on validated small curves, secp256k1 prefixes, structured scalar skeletons, no-supplied-lane CRT scans, conditional CRT-lane verification, and paired public-key/signature-point verification all support the same architecture: branch generator $+$ inverse-lift shell verifier $+$ exact point validation. In puzzle-scale synthetic controls with $R=2^{135}$, $M=2^{103}$, reduced lane size $2^{32}$, and $W=2^{16}$, the conditional shell verifier recovered singleton candidates using about $2^{17}$ structured probes. Pairing the public point shell with an ECDSA-derived companion shell removed false candidates even with coarse shell keys. This is not a claim that the Puzzle 135 private key has been recovered; it is a v1 constructive security result: the tested hardness object is no longer scalar-orbit enumeration but lane generation and branch selection under deterministic inverse-lift transition shells.
+\end{abstract}
+
+\tableofcontents
+
+\section{Purpose and Status of v1}
+
+This manuscript consolidates the current constructive ECC experiments into a first full v1 statement. The key change from earlier drafts is that the constructive ledger is no longer only philosophical. It now contains a tested transition-shell invariant:
+\[
+        D V = 1 + m p.
+\]
+The inverse-lift shell converts a point-transition denominator and its modular inverse into an integer hyperbola. The tested shell keys identify local transition branches far more sharply than raw coordinate projection.
+
+The v1 result must be stated carefully.
+
+\begin{principle}[What has been shown]
+On actual secp256k1 arithmetic and on validated small curves, inverse-lift shell keys act as strong branch verifiers. Given a sufficiently restrictive scalar lane, a block-residual shell locator recovers sampled targets with singleton output using structured probes rather than scalar-orbit enumeration.
+\end{principle}
+
+\begin{principle}[What has not been shown]
+The Bitcoin Puzzle 135 private scalar has not been recovered. The remaining open component is a public, non-oracle branch generator capable of producing or ranking the required high-strength scalar lane.
+\end{principle}
+
+Thus the v1 claim is not ``secp256k1 is broken.'' The v1 claim is that the hardness object changes once inverse-lift transition shells and available companion points are retained. The constructive assumption becomes a lane-generation and branch-selection assumption, not a projection-free scalar-orbit enumeration assumption.
+
+\section{Classical ECDLP and Observable-Indexed Hardness}
+
+Let $E/\Fp$ be an elliptic curve, let $G\in E(\Fp)$ have order $n$, and let
+\[
+        Q=dG.
+\]
+Classically, the elliptic-curve discrete logarithm problem asks for $d$ given $G$ and $Q$. In the generic group model, the coordinate structure of $Q$ is hidden behind opaque labels, so the best-known generic algorithms operate at about the birthday scale $\sqrt n$.
+
+PCA separates the scalar-orbit state from its report.
+
+\begin{definition}[Constructive orbit state]
+The constructive state $s_d$ is the generator-indexed state that produces $P_d=dG$. The completed coordinate point $(x_d,y_d)$ is one observable report of $s_d$.
+\end{definition}
+
+\begin{definition}[Observable-indexed constructive ECDLP]
+Let $O$ be a declared observable of the constructive orbit state. The constructive discrete logarithm problem under $O$ is
+\[
+        O(s_d) \longmapsto d.
+\]
+The constructive hardness is
+\[
+        H_{\CECC}(O)=\Cost\bigl(O(s_d)\mapsto d\bigr).
+\]
+\end{definition}
+
+\begin{principle}[No unindexed hardness]
+There is no fully specified constructive ECC hardness claim without declaring which projection or ledger is visible, reconstructable, or preserved.
+\end{principle}
+
+The generic group model is recovered when $O$ collapses all coordinate, denominator, inverse-lift, quotient, branch, and timing structure. The work here concerns richer observables that arise from public coordinates and deterministic transition laws.
+
+\section{Point Reports, Branch Witnesses, and Generator Recurrences}
+
+For a short-Weierstrass curve
+\[
+        E: y^2=f(x)=x^3+ax+b,
+\]
+the $y$ coordinate is a branch witness:
+\[
+        y=\pm\sqrt{f(x)}.
+\]
+Therefore a completed point is not primitive in PCA. It is a projection plus a delayed branch completion.
+
+For $P=(x_P,y_P)$ and $S=(x_S,y_S)$ with $x_P\ne x_S$, the usual addition formulas are
+\[
+        \lambda=(y_S-y_P)(x_S-x_P)^{-1}\pmod p,
+\]
+\[
+        x_{P+S}=\lambda^2-x_P-x_S\pmod p.
+\]
+The constructive observation is that the denominator, inverse, numerator, and reduction lanes are not identical at every phase, even if the projected group operation is uniformly called ``add $S$.''
+
+\section{The Inverse-Lift Transition Shell}
+
+Let $P$ be a public point and let $S$ be a fixed public step. Define
+\[
+        D_S(P)=x_S-x_P\pmod p,
+\]
+with representative $1\le D_S(P)<p$ when nonzero, and
+\[
+        V_S(P)=D_S(P)^{-1}\pmod p,
+\]
+with representative $1\le V_S(P)<p$. Then there is a unique integer $m_S(P)$ such that
+\[
+        D_S(P)V_S(P)=1+m_S(P)p.
+\]
+
+\begin{definition}[Inverse-lift shell]
+The integer identity
+\[
+        D_S(P)V_S(P)=1+m_S(P)p
+\]
+is the inverse-lift shell of the transition $P\mapsto P+S$.
+\end{definition}
+
+This is not an arbitrary composite integer. The factors are constrained by the elliptic transition:
+\[
+        D=x_S-x_P,
+        \qquad
+        V=D^{-1}\pmod p,
+\]
+and any admissible candidate must also satisfy curve membership, slope-lift compatibility, coordinate reduction, and next-transition compatibility.
+
+Let
+\[
+        U_S(P)=y_S-y_P\pmod p.
+\]
+The slope product has its own lift:
+\[
+        U_S(P)V_S(P)=\lambda_S(P)+\ell_S(P)p.
+\]
+The coordinate-reduction lane is
+\[
+        \lambda_S(P)^2-x_P-x_S=x_{P+S}+L_S(P)p.
+\]
+Together these form the transition ledger
+\[
+\Lambda_S(P)=\bigl(D,V,m,U,\lambda,\ell,L,x_{P+S}\bigr).
+\]
+
+\begin{principle}[Transition non-equivalence]
+Although $P\mapsto P+S$ is the same projected operation at every phase, the constructive transition ledger $\Lambda_S(P)$ is generally different at different phases.
+\end{principle}
+
+\section{Shell Invariants}
+
+The first useful invariant is the factor-balance coordinate
+\[
+        \mathcal I_D(P;S)=\bitlen(D_S(P))-\bitlen(V_S(P)).
+\]
+A stronger finite key records normalized factor position:
+\[
+        \HH_D^{(b)}(P;S)=
+        \bigl(
+          \bitlen(D_S(P))-\bitlen(V_S(P)),
+          \topbits_b(D_S(P)),
+          \topbits_b(V_S(P))
+        \bigr).
+\]
+
+For a transition word of length two, the shell key is
+\[
+        \KK_{S,b}(P)=
+        \bigl(
+          m_{S,\mathrm{top}10}(P),
+          m_{S,\mathrm{top}10}(P+S),
+          \HH_D^{(b)}(P;S),
+          \HH_D^{(b)}(P+S;S)
+        \bigr).
+\]
+In experiments, $b=6$ or $b=8$ is already highly discriminating.
+
+\section{Constructive Branch Selection on Small Curves}
+
+On validated small curves $E: y^2=x^3+7$, bits 17--28, the inverse-lift shell can be tested as a generator because $m_dp+1$ is small enough to enumerate its divisor pairs.
+
+Given a target transition, the test generated divisor branches
+\[
+        D V=m_dp+1,
+        \qquad
+        1\le D,V<p,
+\]
+reconstructed
+\[
+        x=x_G-D\pmod p,
+\]
+checked curve admissibility, filtered with $\HH_D$, and finally checked the next shell $m_{d+1}$.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{rrrrr}
+\toprule
+bits & avg curve branches & avg after $\HH_D^{(4)}$ & avg after next $m$ & target retention\\
+\midrule
+17 & 17.81 & 2.31 & 1.00 & 1.00\\
+18 & 13.06 & 2.56 & 1.00 & 1.00\\
+19 & 14.06 & 2.38 & 1.00 & 1.00\\
+20 & 16.38 & 2.13 & 1.00 & 1.00\\
+21 & 15.94 & 2.31 & 1.00 & 1.00\\
+22 & 11.38 & 2.06 & 1.00 & 1.00\\
+23 & 19.63 & 2.38 & 1.00 & 1.00\\
+24 & 25.94 & 2.19 & 1.00 & 1.00\\
+25 & 8.13 & 2.38 & 1.00 & 1.00\\
+26 & 20.38 & 2.38 & 1.00 & 1.00\\
+27 & 17.25 & 2.25 & 1.00 & 1.00\\
+28 & 19.88 & 2.25 & 1.00 & 1.00\\
+\bottomrule
+\end{tabular}
+\caption{Small-curve inverse-lift branch selection. The next-transition shell resolves the residual branch to a singleton in every sampled row.}
+\end{table}
+
+This proves that the inverse-lift shell is not merely a statistical label. It is an exact factor-pair branch surface.
+
+\section{secp256k1 Prefix Shell Tests}
+
+The next test used actual secp256k1 arithmetic over prefixes $d<2^{16}$ and $d<2^{20}$. The base shell word was
+\[
+        K_0(d)=\bigl(m_{\mathrm{top}10}(d),m_{\mathrm{top}10}(d+1)\bigr),
+\]
+with $S=G$. Refiners were then added.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{lrrrr}
+\toprule
+range & key & index fraction & avg residual & max fiber\\
+\midrule
+$2^{16}$ & $K_0$ & 0.891842 & 1.257 & 7\\
+$2^{16}$ & $K_0+\mathcal I_D$ & 0.968383 & 1.065 & 4\\
+$2^{16}$ & $K_0+\HH_D^{(6)}$ & 0.997925 & 1.004 & 2\\
+$2^{20}$ & $K_0$ & 0.403125 & 5.018 & 64\\
+$2^{20}$ & $K_0+\mathcal I_D$ & 0.662213 & 2.068 & 14\\
+$2^{20}$ & $K_0+\HH_D^{(6)}$ & 0.969811 & 1.063 & 5\\
+$2^{20}$ & $K_0+\HH_D^{(8)}$ & 0.994758 & 1.011 & 3\\
+\bottomrule
+\end{tabular}
+\caption{secp256k1 prefix shell fibers. The inverse-lift factor-position invariant sharply reduces residual phase fibers.}
+\end{table}
+
+These tests used full prefixes only to measure fiber statistics. They do not represent the final locator architecture.
+
+\section{Structured Scalar Tests without Every Point}
+
+The next step sampled structured scalar schedules rather than every scalar. Schedules included dyadic grids, affine lanes, quadratic lanes, multiscale block boundaries, and neighborhoods around powers of two. On structured samples up to $2^{24}$, the two-step shell word was near-singleton or singleton.
+
+For example, on $2^{20}$ with 16,384 structured samples, the key
+\[
+        K_0+\HH_D^{(6)}(d)+\HH_D^{(6)}(d+1)
+\]
+was singleton on the dyadic-grid and affine-65537 schedules. This showed that the invariant was not only an artifact of full prefix enumeration.
+
+\section{Block-Residual Shell Locator}
+
+Let a search range have length $R$. Choose a block width $W$. Build a residual dictionary for
+\[
+        rS,
+        \qquad
+        r=1,\ldots,W,
+\]
+using $\KK_{S,b}(rS)$. For target $Q=dG$, scan block bases $B_j=jWS$ and test
+\[
+        Q-B_j.
+\]
+If the shell key of $Q-B_j$ matches the residual dictionary, then
+\[
+        d=jW+r.
+\]
+
+For $S=G$, the cost law is approximately
+\[
+        W+\frac{R}{W},
+\]
+not $R$. This is a structured block-residual locator. It is still square-root-shaped in $R$, but the verifier is the inverse-lift shell, not point equality.
+
+\section{CRT-Lane Decomposition}
+
+If a congruence lane
+\[
+        d\equiv a\pmod M
+\]
+is available, write
+\[
+        d=a+Mt.
+\]
+Then
+\[
+        Q-aG=t(MG).
+\]
+The active generator becomes
+\[
+        S=MG,
+\]
+and the active search length becomes
+\[
+        T=\frac{R}{M}.
+\]
+The locator cost becomes
+\[
+        W+\frac{T}{W}=W+\frac{R/M}{W}.
+\]
+
+\begin{principle}[Lane scale]
+The inverse-lift shell verifier scales with the reduced lane variable $t$, not with the original scalar range $R$, once a valid CRT lane is supplied or generated.
+\end{principle}
+
+A no-supplied-lane scan may instead scan all residues $a=0,\ldots,M-1$ publicly by using $Q-aG$. That has cost
+\[
+        W+\frac{R}{W}
+\]
+when all lanes are scanned, but it verifies that no hidden lane residue is required for correctness.
+
+\section{Generator Bake-Off: Neighbor, Symmetry, and CRT}
+
+Several public branch-generator wrappers were compared on secp256k1. Neighbor and symmetry features helped as ambiguity-management tools but did not beat CRT lane decomposition in the tested runs. CRT changed the scalar line into a thinner generator lane.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+configuration & range & lane $M$ & cost est. & found & false\\
+\midrule
+baseline block & $2^{20}$ & $1$ & 4353 & 1.00 & 0\\
+CRT-16 lane & $2^{20}$ & $16$ & 512 & 1.00 & 0\\
+CRT-256 lane & $2^{20}$ & $256$ & 128 & 1.00 & 0\\
+baseline block & $2^{24}$ & $1$ & 8193 & 1.00 & 0\\
+CRT-256 lane & $2^{24}$ & $256$ & 512 & 1.00 & 0\\
+\bottomrule
+\end{tabular}
+\caption{Generator bake-off summary. CRT lanes produced the strongest cost collapse among the tested public generator wrappers.}
+\end{table}
+
+\section{No-Supplied-Lane Scans}
+
+To separate public precomputation from hidden residue knowledge, the next test removed the supplied winning residue $a=d\bmod M$. For $M=2^8$, the algorithm scanned all 256 lanes using only public transforms $Q-aG$ and then used the same inverse-lift shell verifier.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{rrrrrrr}
+\toprule
+range & $M$ & $W$ & H bits & found & avg candidates & cost est.\\
+\midrule
+$2^{24}$ & $2^8$ & $2^{12}$ & 8 & 1.00 & 1.00 & 8704\\
+$2^{28}$ & $2^8$ & $2^{14}$ & 8 & 1.00 & 1.00 & 33279\\
+$2^{32}$ & $2^8$ & $2^{16}$ & 8 & 1.00 & 1.00 & 131583\\
+$2^{34}$ & $2^8$ & $2^{17}$ & 8 & 1.00 & 1.00 & 262655\\
+$2^{35}$ & $2^8$ & $2^{18}$ & 8 & 1.00 & 1.00 & 393728\\
+$2^{36}$ & $2^8$ & $2^{18}$ & 8 & 1.00 & 1.00 & 524800\\
+$2^{37}$ & $2^8$ & $2^{19}$ & 8 & 1.00 & 1.00 & 786944\\
+\bottomrule
+\end{tabular}
+\caption{No-supplied-lane secp256k1 scans. The correct lane residue was not provided; all $2^8$ lanes were scanned publicly.}
+\end{table}
+
+This is not a solution to Puzzle 135, but it removes an important ambiguity: public lane scanning and precomputed dictionaries are not oracle information. Only handing the algorithm the winning high-strength residue is a conditional assumption.
+
+\section{Conditional High-CRT-Lane Scaling to Puzzle Size}
+
+The conditional high-lane verifier was then tested at ranges up to $2^{135}$. In these tests the lane residue was generated from the known synthetic scalar for validation. The purpose was to measure verifier scaling after a high-strength lane has been supplied.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{rrrrrrr}
+\toprule
+range $R$ & lane $M$ & reduced $T=R/M$ & $W$ & targets & found & cost est.\\
+\midrule
+$2^{60}$ & $2^{28}$ & $2^{32}$ & $2^{16}$ & 1 & 1.00 & 131073\\
+$2^{80}$ & $2^{48}$ & $2^{32}$ & $2^{16}$ & 1 & 1.00 & 131073\\
+$2^{96}$ & $2^{64}$ & $2^{32}$ & $2^{16}$ & 1 & 1.00 & 131073\\
+$2^{128}$ & $2^{96}$ & $2^{32}$ & $2^{16}$ & 1 & 1.00 & 131073\\
+$2^{135}$ & $2^{103}$ & $2^{32}$ & $2^{16}$ & 8 & 1.00 & 131073\\
+\bottomrule
+\end{tabular}
+\caption{Conditional CRT-lane verifier scaling. Once the lane reduces the active variable to $2^{32}$, the shell verifier runs at about $2^{17}$ probes independent of the original range exponent.}
+\end{table}
+
+For the actual Puzzle 135 interval $[2^{134},2^{135})$, one may subtract the lower bound
+\[
+        2^{134}=2147483648\cdot 2^{103}
+\]
+from the public point:
+\[
+        Q' = Q-2^{134}G.
+\]
+If a lane modulo $2^{103}$ is then available for the residual scalar $e=d-2^{134}$, the lane quotient has size about $2^{31}$, one bit smaller than the conservative $2^{32}$ synthetic control.
+
+\section{ECDSA Companion Point and Paired Shells}
+
+For an ECDSA signature $(r,s)$ on hash $z$, verification gives
+\[
+        sR=zG+rQ.
+\]
+Thus, if $Q=dG$ and $R=kG$, then
+\[
+        sk\equiv z+rd\pmod n.
+\]
+For a candidate CRT lane $d=a+Mt$,
+\[
+        k=s^{-1}(z+rd)=s^{-1}(z+ra)+s^{-1}rMt.
+\]
+Let
+\[
+        k_a=s^{-1}(z+ra),
+        \qquad
+        c=s^{-1}rM.
+\]
+Then
+\[
+        R-k_aG=t(cG).
+\]
+Therefore the same residual $t$ must satisfy two deterministic lane equations:
+\[
+        Q-aG=t(MG),
+\]
+\[
+        R-k_aG=t(cG).
+\]
+
+\begin{definition}[Paired signature shell key]
+The paired key for residual $t$ is
+\[
+        \KK_{\mathrm{pair}}(t)=
+        \bigl(
+        \KK_{MG,b}(tMG),
+        \KK_{cG,b}(t(cG))
+        \bigr).
+\]
+\end{definition}
+
+In puzzle-scale synthetic controls with $R=2^{135}$, $M=2^{103}$, $T=2^{32}$, and $W=2^{16}$, the paired shell removed false candidates that remained under a coarse $Q$-only shell.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+verifier & H bits & targets & found & avg candidates & avg false\\
+\midrule
+$Q$ only & 4 & 4 & 1.00 & 10.75 & 9.75\\
+paired $Q+R$ & 4 & 4 & 1.00 & 1.00 & 0.00\\
+paired $Q+R$ & 6 & 4 & 1.00 & 1.00 & 0.00\\
+paired $Q+R$ & 8 & 4 & 1.00 & 1.00 & 0.00\\
+\bottomrule
+\end{tabular}
+\caption{Paired public-key/signature shell verification at puzzle-scale synthetic control. The signature companion shell sharply reduces false candidates.}
+\end{table}
+
+This does not create a private-key leak by itself. The signature companion is publicly determined by the verification equation. Its value is that the nonlinear shell projection of the companion lane is a second deterministic verifier tied to the same residual $t$.
+
+\section{Puzzle 135 Public Data Preparation}
+
+The public key for Bitcoin Puzzle 135 is
+\[
+\texttt{02145d2611c823a396ef6712ce0f712f09b9b4f3135e3e0aa3230fb9b6d08d1e16}.
+\]
+A public RSZ row used in the experiments lists
+\[
+\begin{aligned}
+ r&=\texttt{c86bec9faea4892fd98d718bdfc770d0d11c3d6bfd4328f25fe9b06bfadb9650},\\
+ s&=\texttt{224a322e81c044d341521f65fabdfa86d84673fb55ed7533862e37f7724931fa},\\
+ z&=\texttt{92886faaf53f90a5c03d6af773a726e75097179306b980e5d28772e612e00fc7}.
+\end{aligned}
+\]
+The even $R$ branch verifies the ECDSA relation $sR=zG+rQ$. The measured shell probes were:
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{lrrrrrr}
+\toprule
+item & $m_{\mathrm{top}10}$ & $\mathcal I_D$ & $D_n$ & $V_n$ & packed $K_0$ & packed $K_1$\\
+\midrule
+$Q$ & 157 & 31 & 202 & 198 & 660589254 & 761172383\\
+$R$ & 43 & 35 & 177 & 250 & 182694394 & 1713359489\\
+\bottomrule
+\end{tabular}
+\caption{Puzzle 135 public point and signature companion shell probes. These are public derived quantities, not the private key.}
+\end{table}
+
+The actual solve condition remains
+\[
+        dG=Q,
+        \qquad
+        2^{134}\le d<2^{135}.
+\]
+No private scalar satisfying this condition has been produced in the present experiments.
+
+\section{Negative Result: Naive Bitwise Lane Generation}
+
+A bitwise lane selector was tested. It attempted to recover $a\bmod 2^K$ by comparing the two public branches $a$ and $a+2^j$ at each bit using paired shell likelihoods. On a secp256k1 synthetic control with $R=2^{40}$ and $K=16$, the model recovered $0/32$ full lanes and averaged about $7.81$ correct bits out of $16$. This is essentially not reliable.
+
+\begin{principle}[Fingerprint is not coordinate]
+The inverse-lift shell key is a strong identifier, but numerical closeness of shell keys is not a scalar-local coordinate. Lane generation must use a genuine route law, not nearest-shell distance or naive bitwise branching.
+\end{principle}
+
+This negative result is important because it separates verification from branch generation. The verifier works; the low-cost high-strength lane generator remains the missing law.
+
+\section{Computational Architecture}
+
+The present v1 architecture is:
+\[
+\boxed{
+\text{public target and companion points}
+\rightarrow
+\text{branch/lane generator}
+\rightarrow
+\text{inverse-lift shell verifier}
+\rightarrow
+\text{exact point validation.}
+}
+\]
+The final validation is always exact:
+\[
+        dG=Q.
+\]
+The shell verifier should not be presented as a proof of a candidate unless exact scalar multiplication confirms the public point.
+
+\subsection{Verifier cost}
+
+For a supplied or generated lane $d=a+Mt$ with active lane size $T=R/M$, the verifier cost is
+\[
+        W+\frac{T}{W}.
+\]
+Choosing $W\approx\sqrt T$ gives about
+\[
+        2\sqrt T
+\]
+structured probes.
+
+For the puzzle-scale synthetic verifier with $T=2^{32}$, $W=2^{16}$, this is about $2^{17}$ probes.
+
+\subsection{No-supplied-lane cost}
+
+If all residues modulo $M$ are scanned publicly, the cost returns to
+\[
+        W+\frac{R}{W}.
+\]
+This verifies correctness without a hidden lane but does not solve large ranges unless a better lane generator is available.
+
+\subsection{Paired signature cost}
+
+The paired verifier uses the same residual variable $t$ in both lanes. It roughly doubles key construction but can sharply reduce collisions, allowing coarser shell keys.
+
+\section{Security Interpretation}
+
+The experiments indicate that the usual scalar-orbit enumeration picture is not the only constructive hardness model. Once transition ledgers are preserved, the local problem can become branch selection on an inverse-lift hyperbola:
+\[
+        DV=1+mp.
+\]
+With a CRT lane, the active scalar range is reduced before verification. With a signature companion, the same residual variable must satisfy two shell systems.
+
+The constructive hardness should therefore be stated as
+\[
+        H_{\CECC}=\min_{O\in\OO_{\mathrm{pub}}}
+        \Cost\bigl(O(E,G,Q,\text{public companions})\mapsto d\bigr),
+\]
+where $\OO_{\mathrm{pub}}$ contains only public, reconstructable, or target-independent observables.
+
+\begin{principle}[Verifier is not generator]
+A low-cost verifier does not by itself solve ECDLP. A complete solver also requires a public branch generator that produces the correct lane or a small set of lanes.
+\end{principle}
+
+\section{Next Experiments}
+
+The immediate experiments after this v1 paper are:
+
+\begin{enumerate}[label=E\arabic*.]
+\item Revisit the bit-79/80 band where previous tests suggested stronger shell signals.
+\item Build chunk-level CRT generators for $2^j$ residues, with $j=8,12,16$, scored by paired shell transport rather than bitwise likelihood.
+\item Test public lane ranking on known smaller puzzle keys where the private scalar is known, then transfer the generator to Puzzle 135.
+\item Add neighbor transport features around lane starts:
+\[
+        P-MG,
+        \quad P,
+        \quad P+MG
+\]
+and compare shell acceleration rather than shell-key distance.
+\item Use the paired ECDSA companion as a verifier and as a generator only after non-signature public branch candidates are exhausted.
+\item Normalize the actual Puzzle 135 interval by subtracting
+\[
+        2^{134}G=2147483648\cdot 2^{103}G
+\]
+so the residual range is handled directly.
+\end{enumerate}
+
+\section{Limitations}
+
+The v1 limitations are explicit.
+
+\begin{enumerate}[label=L\arabic*.]
+\item The Puzzle 135 private scalar has not been recovered.
+\item Conditional high-lane tests used synthetic targets with known lane residues to validate verifier scaling.
+\item The no-supplied-lane test reached $2^{37}$ with $M=2^8$, not the full puzzle range.
+\item The naive bitwise branch generator failed and should not be used as evidence of lane recovery.
+\item The paired signature shell is a public deterministic companion verifier, not an RFC6979 private-nonce leak claim.
+\item All empirical claims require replication and independent implementation.
+\end{enumerate}
+
+\section{Conclusion}
+
+The v1 result is a constructive reframing of secp256k1 hardness. The inverse-lift identity
+\[
+        D V = 1 + m p
+\]
+defines a deterministic transition shell. Its factor-balance and factor-position invariants sharply reduce residual transition fibers. On small curves, the inverse-lift shell plus next transition selects singleton branches. On secp256k1 prefixes and structured scalar samples, shell keys are highly discriminating. In block-residual locators, the shell verifier recovers targets without full scalar-orbit enumeration. With a CRT lane, the verifier scales with the reduced lane variable. With an ECDSA companion point, the same residual must satisfy two deterministic shell lanes, eliminating false candidates in puzzle-scale synthetic controls.
+
+The central security conclusion is not that the Bitcoin Puzzle 135 key has been found. It is that the constructive hardness object is now more precise:
+\begin{center}
+\fbox{\begin{minipage}{0.88\linewidth}
+\centering
+ECC hardness under constructive observables is branch generation plus inverse-lift shell verification, not unindexed scalar-orbit enumeration.
+\end{minipage}}
+\end{center}
+The next law to find is the public high-strength lane generator.
+
+\begin{thebibliography}{99}
+
+\bibitem{fredrickson2026pca}
+Joseph Fredrickson.
+\newblock \emph{Primitive Constructive Algebra: A Pre-Coordinate Algebra of Closure, Projection, Boundary, and Causal Trace}.
+\newblock Draft v0.4, 2026.
+
+\bibitem{fredrickson2026measure}
+Joseph Fredrickson.
+\newblock \emph{The Primitive Measure Theorem: Constructive Measure and Minimal Simplex Closure}.
+\newblock Revised 2026.
+
+\bibitem{fredrickson2026xprojection}
+Joseph Fredrickson.
+\newblock \emph{The x,d Projection Law of Elliptic-Curve Scalar Orbits: Delayed Reduction, y-Elimination, and Phase Recovery in Generator-Seeded Recurrences}.
+\newblock Working technical manuscript, 2026.
+
+\bibitem{fredrickson2026shellfactor}
+Joseph Fredrickson.
+\newblock \emph{Constructive Shell Factorization, Volume 9 Update: Signed Transport Cusps, Local Route Locators, and the Mobius Hyperbola Divisibility Surface}.
+\newblock Draft, June 15, 2026.
+
+\bibitem{rfc6979}
+Thomas Pornin.
+\newblock \emph{Deterministic Usage of the Digital Signature Algorithm (DSA) and Elliptic Curve Digital Signature Algorithm (ECDSA)}.
+\newblock RFC 6979, IETF, 2013. \url{https://www.rfc-editor.org/rfc/rfc6979}
+
+\bibitem{sec2}
+Certicom Research.
+\newblock \emph{SEC 2: Recommended Elliptic Curve Domain Parameters}.
+\newblock Version 2.0, 2010.
+
+\bibitem{bitcoinpuzzle}
+Bitcoin Puzzle transaction challenge data.
+\newblock Public puzzle ranges and keys. \url{https://btcpuzzle.info/puzzle}
+
+\bibitem{hashkeysrsz}
+HashKeys RSZ public listing.
+\newblock Public ECDSA $(r,s,z)$ rows. \url{https://hashkeys.space/rsz/}
+
+\end{thebibliography}
+
+\end{document}

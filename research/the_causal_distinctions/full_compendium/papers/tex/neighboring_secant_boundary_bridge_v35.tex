@@ -1,0 +1,142 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=0.72in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,microtype}
+\usepackage[T1]{fontenc}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue}
+\title{The Missing Generator-Order Carrier in Neighboring Secant QR Transport\\\large Sparse Public Boundary Impulses, Exact Cyclic Integration, and a Rational-Degree Obstruction (v35)}
+\author{Causal Mathematics --- exact constructive derivation and computational audit}
+\date{21 October 2026}
+\newcommand{\Rem}{\operatorname{Rem}}
+\newcommand{\1}{\mathbf 1}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\begin{document}
+\maketitle
+\begin{abstract}
+The v34 neighboring signed secant determinant gives exact public field-QR identities but does not determine the scalar remainder crossing $w=\1[r<2t]$ needed by the v33 carry inequality. We construct the missing \emph{derivative} of $w$ as a sparse, source-labelled family of publicly known generator anchors. Its support is generated from four integer remainder walls, including two nonzero walls, with a separate typed neutral-source endpoint. An exact weighted cyclic formula recovers $w$ from those impulses without inputting the target scalar, but this currently takes a complete generator-cycle traversal. We identify the non-telescoping scalar-wrap obstruction and prove a linear-degree lower bound for any rational point function that directly represents this Boolean crossing. Exhaustive integer checks, selected independent public-point QR certificate replays, and secp256k1 probes support the stated positive and negative results. No logarithmic-time scalar-band classifier is claimed.
+\end{abstract}
+
+\section{Literal scalar and public secant producer types}
+Let $E:y^2=x^3+7$ over an odd prime field with integer $p$-QR, $G$ have odd prime order $n$, and $P=[d]G$. The scalar label $d$ in this paragraph names the independent oracle, not an input to public evaluation. Fix an odd public integer scale $a\ge5$ and let
+\[
+ t=\lfloor a/4\rfloor,\qquad b=2t,\qquad
+ S_d=n-2d=q_da+r_d,\quad 0\le r_d<a,\quad
+ w_a([d]G)=\1[r_d<b]. \tag{1}
+\]
+In the v34 application, $a=|p-2y|$ for each three-point ordinate class, and its three $w_a$ reports sum to the count $h$. Do not equate the typed operator $S_d\mathrel{=\!@\!=}p-2y$ to numerical equality.
+
+Let $A=[t]G=(u,v)$ and $P=(x,y)$. On its regular chart, v34 established the independent public producer
+\[
+ \boxed{(x_{P+A}-x_{P-A})(u-x)^2+4vy=K_A(P)p.}\tag{2}
+\]
+The integer $K_A(P)$ records an exact field-coordinate quotient, not $q_d$. We seek a lawful source bridge rather than equating two distinct quotient types.
+
+\section{A sparse public derivative of the unknown crossing bit}
+Define the translation derivative $g_a(P)=w_a(P+G)-w_a(P)$, initially as a source-labelled scalar transport. The following eliminates every unknown scalar label from its \emph{evaluation}.
+
+\begin{theorem}[Four-wall generator derivative]
+For any $0\le d\le n-2$ write $S_d=q_da+r_d$. Then
+\begin{equation}
+\boxed{g_a([d]G)=\1[r_d=b]+\1[r_d=b+1]-\1[r_d=0]-\1[r_d=1].}\tag{3}
+\end{equation}
+At the last edge $[n-1]G\to\mathcal O$, the source correction is the known integer
+\[
+ \boxed{g_a([n-1]G)=w_a(\mathcal O)-w_a([n-1]G),\quad
+ w_a(\mathcal O)=\1[\Rem_a(n)<b].}\tag{4}
+\]
+All nonterminal supports in (3) are a known anchored family
+\begin{equation}
+\boxed{\mathcal I_a=\left\{\left(j,\sigma_\rho\right):
+ n-2j=ka+\rho,\quad j\in\{0,\ldots,n-2\},\quad
+ \rho\in\{0,1,b,b+1\}\right\},}\tag{5}
+\end{equation}
+where $k\in\mathbb Z$, $\sigma_0=\sigma_1=-1$ and $\sigma_b=\sigma_{b+1}=+1$. The group-order endpoint in (4) is attached separately. The number of candidate anchors is $O(1+n/a)$.
+\end{theorem}
+\begin{proof}
+For $d<n-1$ we have $S_{d+1}=S_d-2$ literally, and hence $r_{d+1}=\Rem_a(r_d-2)$. With $2\le b\le a-2$, the Boolean $\1[r<b]$ decreases only for $r=0,1$ and increases only for $r=b,b+1$. This proves (3). The canonical index after $d=n-1$ is $0$, not $n$, giving (4). Solving each remainder-wall condition yields $j=(n-ka-\rho)/2$, retaining the integer parity and range obligations; hence (5) is an explicit family from $n,a,G$, with no knowledge of the target $d$.
+\end{proof}
+
+For a field quadratic nonresidue $\nu$, define for regular affine $P,A$ the point-equality report
+\[
+ N_\nu(P,A)=(x_P-x_A)^2-\nu(y_P-y_A)^2,
+ \quad \chi_A(P)=1-\Rem_p\big(N_\nu(P,A)^{p-1}\big).
+\]
+It is exactly $1$ if $P=A$ and $0$ otherwise. The neutral point has its distinct chart. Thus the wholly public, source-preserving evaluation is
+\begin{equation}
+ \boxed{g_a(P)=\sum_{(j,\sigma)\in\mathcal I_a}\sigma\,\chi_{[j]G}(P)
+ +g_a([n-1]G)\,\chi_{[n-1]G}(P).}\tag{6}
+\end{equation}
+Each nonzero field-norm remainder and inverse, or zero meeting, has a standard retained $p$-QR witness. The construction uses $O(1+n/a)$ known anchored points, not a half-orbit family, when $a$ is large.
+
+\section{A complete public bridge --- and its integration cost}
+Define $W_a=\sum_{j=0}^{n-1}w_a([j]G)$, a count computable from the \emph{known} index range and public $n,a,b$, independent of the target point.
+\begin{theorem}[Exact cyclic Green identity]
+For every public subgroup point $P$,
+\begin{equation}
+\boxed{n\,w_a(P)=W_a+\sum_{k=0}^{n-1}k\,g_a(P+[k]G).}\tag{7}
+\end{equation}
+The right side is a public geometric construction using the known generator, signed secant point transport, and the anchored QR equality reports in (6). It contains no unknown scalar input.
+\end{theorem}
+\begin{proof}
+Writing $P=[d]G$ only in the proof, telescope $g_a([d+k]G)=w_a([d+k+1]G)-w_a([d+k]G)$ with cyclic indices. Collecting the coefficient of each $w_a([j]G)$ gives $n w_a([d]G)-W_a$, proving (7) as a literal integer identity. The sum of all $g_a$ over the orbit is zero, including the terminal source correction.
+\end{proof}
+
+Equation (7) is an \emph{exact bridge}, but not a cheap online evaluator: the direct construction traverses $n$ public generator translations. Compressing the support of $g_a$ to a few known anchors does not by itself identify at which unknown translation steps the public trajectory meets those anchors.
+
+\paragraph{Concrete 17-bit certificate.} With $p=65647$, $n=65173$, $y=52834$, $a=40021$, $b=20010$, the derivative has eight known anchored impulses and $W_a=32585$. Public-only cyclic evaluation on $P,\phi(P),\phi^2(P)$ gives signed weighted moments
+\[
+ (-32585,-32585,32588).
+\]
+Therefore the three crossing bits are $(0,0,1)$ in the chosen public endomorphism order, and $h=1$. This reproduces the independent scalar oracle without using any $d_i$ as an input; the evaluation still used $3n$ generator-edge traversals.
+
+\section{Why a short secant coboundary is not the integer wrap}
+Let $F(P)$ be any single-valued integer-lifted public coordinate report (for example canonical $x_P$, using a separate neutral chart). Its finite difference has the orbit sum
+\[
+ \sum_{d=0}^{n-1}\big(F([d+1]G)-F([d]G)\big)=0.
+\]
+But the canonical scalar-wrap bit for the $+G$ transport is $\omega_G([d]G)=\1[d=n-1]$, and
+\begin{equation}
+ \boxed{\sum_{d=0}^{n-1}\omega_G([d]G)=1.}\tag{8}
+\end{equation}
+Consequently $\omega_G$ cannot be identical to a difference of a globally defined integer-lifted point-coordinate function. This is a precise obstruction to a \emph{bare telescoping} identification of a coordinate secant and the missing scalar wrap; it does not exclude extra non-telescoping integer-QR producers.
+
+There is a second, algebraic obstruction. Suppose $f\in\mathbb F_p(E)$ is a nonconstant rational function regular at every subgroup point, and its evaluated field remainder is exactly the fixed-scale bit $w_a(P)\in\{0,1\}$ everywhere. If $N_0,N_1$ are the numbers of $0$ and $1$ reports on the $n$-point subgroup, then
+\begin{equation}
+ \boxed{\deg(f)\ge\max(N_0,N_1)\ge\lceil n/2\rceil.}\tag{9}
+\end{equation}
+Indeed, each of the distinct fibers $f^{-1}(0),f^{-1}(1)$ has at most $\deg f$ points (counting multiplicities) for a nonconstant rational map to the projective line. The same argument applies to any one-output finite-range scalar-order classifier. It does \emph{not} rule out a short straight-line circuit of high algebraic degree, or integer QR operations that are not rational maps.
+
+\section{Audits and interpretation}
+\begin{center}\small
+\begin{tabular}{lrrrr}
+\toprule
+Fixture & Full index-edge checks & Public sampled reports & Field-norm factors & Failures\\
+\midrule
+17-bit, 13 fixed scales & 847,249 & 387 & 606,494 & 0\\
+18-bit, 3 fixed scales & 391,737 & 96 & 7,776 & 0\\
+19-bit, 3 fixed scales & 787,701 & 87 & 2,062 & 0\\
+\midrule
+Total & 2,026,687 & 570 & 616,332 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+The independently selected public samples include impulse sources, nonimpulse sources and the neutral chart. A separate secp256k1 audit obtained 30/30 correct public derivative reports on ten known-scalar roots. The unknown-scalar Puzzle 140 public point had six wall anchors and public derivative reports $(0,0,0)$; these do not determine $h$.
+
+\begin{center}\small
+\begin{tabular}{lrrrr}
+\toprule
+Curve & Classes checked & With any impulse meeting & Carry narrowed without $\varepsilon$ & With $\varepsilon$\\
+\midrule
+17-bit & 21,724 & 30 & 4 & 14\\
+18-bit ($a\ge5$) & 43,524 & 37 & 1 & 19\\
+19-bit & 87,522 & 42 & 2 & 19\\
+\bottomrule
+\end{tabular}
+\end{center}
+A nonzero boundary impulse fixes the corresponding crossing bit ($g=+1$ means $w(P)=0$; $g=-1$ means $w(P)=1$), so the proven v33 remainder-capacity inequality may exclude a carry. This is exact but rare. These counts use scalar labels solely as an independent full-orbit oracle to check the consequences; the anchor equality witnesses themselves are public. The 18-bit test omits two scales with $t=0$, which have a trivial separate chart.
+
+For fixed $a=40021$ on the 17-bit orbit, $N_1=32585$ and $N_0=32588$, so any \emph{single nonconstant rational function} representing the complete Boolean crossing has degree at least $32588$. Again, this is a degree bound and \emph{not} an algorithmic lower bound for all integer-QR circuits.
+
+\paragraph{Result and next obligation.} We have an exact, cheap-to-evaluate \emph{local derivative} of the scalar remainder crossing, sourced by four known boundary residues and one endpoint correction. We also have an exact public integration formula, but it costs a full orbit traversal. The remaining search is for an independent integer-QR winding or antiderivative producer that evaluates (7) without enumerating the unknown target's generator distance. The v34 complementary secant quotient $K_A(P)$ alone has not been proved to supply that producer.
+\end{document}

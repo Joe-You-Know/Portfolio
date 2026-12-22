@@ -1,0 +1,103 @@
+{
+  "title": "H10/H11 factor-complete QR carrier test",
+  "exact_results": {
+    "controls": [
+      "qday17",
+      "qday18",
+      "qday19"
+    ],
+    "failures": {
+      "SL2_unit": 0,
+      "raw_determinant_factorization": 0,
+      "Hadamard_inverse": 0,
+      "QR_inverse_shell": 0,
+      "kappa_closure": 0,
+      "vector_transport": 0,
+      "gauge_invariance": 0
+    },
+    "Delta_zero_cases": 0
+  },
+  "carrier": {
+    "relative_frame": "R=F10^-1 F11=[[sigma,-Delta],[kappa,tau]]",
+    "unit": "sigma*tau+kappa*Delta=1",
+    "QR": "tau=q_tau D+r; sigma=q_sigma D+s; D=|Delta|",
+    "bounded_shell": "(eps_Delta,D,r,s,m), sr=1+mD",
+    "orientation_refinement": "o10 = sign(first nonzero component of primitive H10 mode)"
+  },
+  "purity": {
+    "unoriented_shell": {
+      "q17": {
+        "keys": 32582,
+        "ambiguous_z": 89,
+        "max_z_per_key": 2
+      },
+      "q18": {
+        "keys": 65285,
+        "ambiguous_z": 122,
+        "max_z_per_key": 2
+      },
+      "q19": {
+        "keys": 131280,
+        "ambiguous_z": 65429,
+        "max_z_per_key": 2
+      }
+    },
+    "shell_plus_one_orientation_bit": {
+      "q17": {
+        "keys": 32761,
+        "ambiguous_z": 0
+      },
+      "q18": {
+        "keys": 65529,
+        "ambiguous_z": 0
+      },
+      "q19": {
+        "keys": 262137,
+        "ambiguous_z": 0
+      }
+    },
+    "shell_plus_orientation_without_m": {
+      "q17": {
+        "ambiguous_z": 0
+      },
+      "q18": {
+        "ambiguous_z": 0
+      },
+      "q19": {
+        "ambiguous_z": 0
+      }
+    },
+    "orientation_eps_r_s": {
+      "q17": {
+        "keys": 32761,
+        "ambiguous_z": 0
+      },
+      "q18": {
+        "keys": 65529,
+        "ambiguous_z": 0
+      },
+      "q19": {
+        "keys": 262137,
+        "ambiguous_z": 0
+      }
+    }
+  },
+  "small_effect_search": {
+    "tested": [
+      "r,s versus D/2",
+      "r versus s",
+      "first 1-3 QR quotients of r:s with q=0 retained",
+      "r+s versus D",
+      "|r-s| versus D/2",
+      "sign(m)",
+      "q_tau=0 / q_sigma=0 typed faces"
+    ],
+    "result": "Every tested coarse projection still mixed all three z values on q17/q18/q19."
+  },
+  "interpretation": [
+    "The factor-complete two-mode QR relation is exactly correct.",
+    "The bounded shell is reflection-even; one retained absolute source-orientation bit is necessary to recover z.",
+    "After restoring that bit the carrier is z-pure, but it remains effectively state-injective on the tested controls.",
+    "The current unit shell is therefore a correct transport carrier, not yet the desired three-state attachment quotient."
+  ]
+}

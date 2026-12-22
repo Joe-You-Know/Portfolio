@@ -1,0 +1,1643 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!55!black,
+  citecolor=blue!55!black,
+  urlcolor=blue!55!black,
+  pdftitle={RSA Prime Carrier Laws I: Fixed-Length Carry Collapse, Fixed-Whole Ratio Realization, and Indexed Separation},
+  pdfauthor={Joseph Fredrickson}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\g}{\operatorname{gcd}}
+\newcommand{\QR}{\operatorname{QR}}
+\newcommand{\Tcal}{\mathcal T}
+\newcommand{\Scal}{\mathcal S}
+\newcommand{\Ccal}{\mathcal C}
+\newcommand{\Rcal}{\mathcal R}
+\newcommand{\Sep}{\operatorname{Sep}}
+
+\title{\textbf{RSA Prime Carrier Laws I}\\[0.4em]
+\large Root-Defined Product Length, Fixed-Length Carry Collapse,\\
+Fixed-Whole Ratio Realization, and Indexed Separation}
+\author{Joseph Fredrickson\\Independent Researcher}
+\date{September 3, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $N=pq$ be a two-prime RSA modulus with $p<q$ and primes chosen on the conventional comparable bit scale.  The public integer roots
+\[
+ c=\floor{N^{1/3}},\qquad s=\floor{\sqrt N}
+\]
+place the smaller prime in the finite root-defined carrier
+\[
+ c<p\le s,
+\]
+so
+\[
+ \boxed{L=s-c}
+\]
+is a known natural-number whole before either prime is recovered.  This paper develops exact quotient--remainder (QR) laws for reducing that fixed carrier while retaining product closure, ratio ancestry, and constructive zero.
+
+At the square endpoint write
+\[
+ N=s^2+\Delta_2,\qquad \Delta_2=ks+\rho,
+\]
+so $N=s(s+k)+\rho$.  For any complete product report
+\[
+ N=p(p+d)+r
+\]
+and any declared length $0\le L<p$, the Fixed-Length Carry Collapse Law gives
+\[
+ r+L(d+L)=\Gamma_L(p-L)+r_L
+\]
+and therefore
+\[
+ \boxed{N=(p-L)\bigl(p+d+L+\Gamma_L\bigr)+r_L.}
+\]
+The entire $L$-step carry family collapses to one polynomial evaluation and one QR normalization; for square/cubic root-shell reports, all quotient families reduce to closed power sums through degree three.
+
+The second central result is the Fixed-Whole Ratio Realization Law.  If a retained primitive ratio $\alpha{:}\beta$ is known to exhaust a declared whole $L$ through complementary legs $x+a=L$, then there is at most one realization:
+\[
+ \boxed{
+ x=\frac{L\alpha}{\alpha+\beta},\qquad
+ a=\frac{L\beta}{\alpha+\beta}.
+ }
+\]
+It exists exactly when $\alpha+\beta\mid L$.  Hence projection fibers that appear ambiguous after reducing to scalar residues are separated directly by their retained ratio ancestry.  If the retained ratio families are indexed by $i$, the realization map
+\[
+ \boxed{
+ \Sep_L(i)=
+ \left(
+ \frac{L\alpha_i}{\alpha_i+\beta_i},
+ \frac{L\beta_i}{\alpha_i+\beta_i}
+ \right)
+ }
+\]
+addresses the required member without evaluating preceding members.
+
+This ratio law also supplies exact reconstruction.  At an interior factor $p=s-a$, the square closure satisfies
+\[
+ \Delta_2+a^2=tp,\qquad t=p+q-2s.
+\]
+Once the recursively retained QR digits reconstruct $t$, the factor pair is unique:
+\[
+ \boxed{
+ p,q=\frac{2s+t\mp\sqrt{(2s+t)^2-4N}}{2}.
+ }
+\]
+Reverse reconstruction uses one multiply--add per retained QR level.  Under repeated square-root reduction of the known carrier, the exact number of reductions to unit scale is
+\[
+ \boxed{
+ m=\floor{\log_2\log_2 L}+1\qquad(L\ge2),
+ }
+\]
+so in the PCL primitive-operation model the structural operation count is a fixed per-level cost times this depth, rather than the cardinality of any projected family.
+
+The paper therefore corrects the earlier formulation in which low square/cubic residue compatibility was treated as a family requiring an additional selector.  Under Primitive Constructive Logic the scalar residue is a projection of a source-retaining ratio report; constructive zero is likewise typed by its source and extraction ancestry.  The ratio ancestry, not another transversal test, is what makes the recursively retained product closure single-valued and directly reconstructible.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+\section{Purpose and relation to earlier constructive factoring work}
+
+Constructive Factoring Laws I developed the square-shell product report
+\[
+N=x(x+k_x)+r_x
+\]
+and the exact zero-remainder factor criterion \cite{factoringlawsI}.  Earlier Constructive Shell Factorization work established exact residue-lane and linear-fractional divisor surfaces, while Primitive Constructive Logic supplied the retained quotient--remainder and ratio interpretation used here \cite{csfv9,pcl2026}.  The present paper isolates a more specific RSA-scale construction.
+
+The key change is conceptual.  The cubic and square roots are not treated as competing approximations to the unknown prime.  They are public endpoints of one finite natural-number carrier.  Once
+\[
+c=\floor{N^{1/3}},\qquad s=\floor{\sqrt N}
+\]
+are known, the length
+\[
+\boxed{L=s-c}
+\]
+is known exactly.  The purpose of the present work is to determine what product and carry information can be transported across that known carrier without expanding $L$ unit states, $\sqrt L$ child blocks, or any other transversal family.
+
+The central result is that the carry fan generated by the product geometry is polynomial in the fixed step index.  Its entire contribution therefore admits a closed sum.  In the square law this closed sum is simply $L(d+L)$.  In the cubic companion, fixed power sums through degree three suffice.  This removes a large class of apparent fan-out costs from the carrier-propagation problem.
+
+\section{Constructive QR setting}
+
+For positive integers $A,B$, complete QR extraction is written
+\[
+A=qB+r,\qquad 0\le r<B.
+\]
+The quotient $q$ and remainder $r$ are retained together with the divisor carrier $B$.  A ratio is likewise retained as a finite relation before any scalar decimal projection.  Exact closure is the typed zero-remainder event associated with the declared carrier.
+
+The present paper uses ordinary integer algebra for proofs.  Its constructive content lies in refusing to discard the carrier and remainder ancestry once an equality has been scalarized.
+
+\subsection{Retained ratios and source-complete zero}
+
+Primitive Constructive Logic treats a ratio as a source-retaining division report rather than as only its final scalar fraction \cite{pcl2026,modinv2026}.  For the present paper it is sufficient to retain the schematic object
+\[
+ \boxed{\Rcal(A,B)=(A,B;\,q,r,\gamma)},
+\]
+where
+\[
+ A=qB+r,\qquad 0\le r<B,
+\]
+and $\gamma$ denotes the declared grouping/extraction ancestry.  The scalar value $A/B$ is a projection of this report.  Ratio equality under cross multiplication therefore does not erase source identity or common-replication ancestry.
+
+Likewise, exact division produces a source-complete zero report
+\[
+ \boxed{0_{A:B,\gamma}}
+\]
+rather than an untyped occurrence of the scalar symbol $0$.  A scalar-zero projection may be used as a stronger closure predicate only when the stronger predicate is constant on that projection fiber; this is the same source-completeness distinction used elsewhere in the PCL framework \cite{rhzero2026}.
+
+\begin{definition}[Primitive retained ratio]
+A retained ratio is called primitive when its natural-number legs have no undeclared common replication carrier.  We write its primitive magnitude as
+\[
+ \boxed{\alpha:\beta,\qquad \g(\alpha,\beta)=1,}
+\]
+while any constructed common scale is retained separately as ancestry.
+\end{definition}
+
+\begin{remark}[Projection ambiguity is not constructive ambiguity]
+If several complete reports have the same low modular or scalar image, that coincidence does not make the reports identical.  In particular, a finite set of low residue solutions obtained after projecting away ratio ancestry is a projection fiber, not a family that must subsequently be searched.  The fixed-whole ratio laws below recover the unique realization directly from the retained ratio word.
+\end{remark}
+
+\begin{definition}[Complete product report]
+A complete product report is a tuple
+\[
+\boxed{\Ccal=(p,d,r)}
+\]
+satisfying
+\[
+\boxed{N=p(p+d)+r},\qquad 0\le r<p.
+\]
+Here $p$ is the lower carrier, $p+d$ is its whole quotient companion, and $r:p$ is the retained residual ratio.
+\end{definition}
+
+At exact factor closure, $r=0$ and
+\[
+N=p(p+d).
+\]
+Thus $d$ is the factor gap at the closing carrier.
+
+\section{The RSA root-carrier law}
+
+The cube-to-square carrier follows from a simple scale inequality.
+
+\begin{theorem}[Root bracket under the RSA scale condition]\label{thm:rootbracket}
+Let
+\[
+N=pq,\qquad 1<p<q,
+\]
+and assume
+\[
+\boxed{q<p^2.}
+\]
+Then
+\[
+\boxed{N^{1/3}<p<\sqrt N.}
+\]
+Consequently, with
+\[
+c=\floor{N^{1/3}},\qquad s=\floor{\sqrt N},
+\]
+one has
+\[
+\boxed{c<p\le s.}
+\]
+\end{theorem}
+
+\begin{proof}
+Because $q<p^2$,
+\[
+N=pq<p^3,
+\]
+so $N^{1/3}<p$.  Because $p<q$,
+\[
+p^2<pq=N,
+\]
+so $p<\sqrt N$.  Taking integer floors gives $c<p\le s$.
+\end{proof}
+
+\begin{corollary}[Same-bit-length RSA primes]
+Suppose $p$ and $q$ are distinct $m$-bit primes with $m\ge3$ and $p<q$.  Then $q<p^2$, so Theorem~\ref{thm:rootbracket} applies.
+\end{corollary}
+
+\begin{proof}
+An $m$-bit prime satisfies
+\[
+2^{m-1}\le p<q<2^m.
+\]
+Hence
+\[
+p^2\ge2^{2m-2}>2^m>q
+\]
+for $m\ge3$.
+\end{proof}
+
+\begin{definition}[RSA root carrier]
+For a modulus satisfying Theorem~\ref{thm:rootbracket}, define
+\[
+\boxed{L=s-c.}
+\]
+The smaller prime can be represented uniquely as
+\[
+\boxed{p=c+x=s-a}
+\]
+with
+\[
+\boxed{x+a=L},\qquad x,a\in\N_0.
+\]
+\end{definition}
+
+The important point is that $L$ is public.  The unknown factor does not create the carrier length; it is an interior whole closure of a carrier whose endpoints and total length are already fixed by $N$.
+
+\section{Square shell and normalized excess}
+
+Set
+\[
+\boxed{\Delta_2=N-s^2.}
+\]
+Since $s=\floor{\sqrt N}$,
+\[
+0\le\Delta_2\le2s.
+\]
+Resolve the square defect against $s$:
+\[
+\boxed{\Delta_2=ks+\rho},\qquad 0\le\rho<s.
+\]
+Then
+\[
+\boxed{N=s(s+k)+\rho.}
+\]
+
+The normalized square product is
+\[
+\boxed{\frac{N}{s^2}=1+\frac{\Delta_2}{s^2}.}
+\]
+If
+\[
+\mathcal R:=\frac{\Delta_2}{s^2},
+\]
+then the product ratio may be retained as
+\[
+\boxed{1:(1+\mathcal R).}
+\]
+For a true factorization $N=pq$,
+\[
+\boxed{1+\mathcal R=\frac{p}{s}\frac{q}{s}.}
+\]
+Thus the square shell normalizes the large product to a $1{:}1$ carrier plus one finite retained excess.
+
+\section{Crossed square and cubic reports on one interior carrier}
+
+Let
+\[
+p=c+x=s-a,
+\]
+so $x+a=L$.
+
+\begin{theorem}[Square interior report]\label{thm:squareinterior}
+For every interior carrier $p=s-a$,
+\[
+\boxed{N=p(s+a)+(\Delta_2+a^2).}
+\]
+\end{theorem}
+
+\begin{proof}
+Since
+\[
+(s-a)(s+a)=s^2-a^2,
+\]
+one has
+\[
+p(s+a)+(\Delta_2+a^2)=s^2+\Delta_2=N.
+\]
+\end{proof}
+
+Define
+\[
+\boxed{E_2(a):=\Delta_2+a^2.}
+\]
+At factor closure, $p\mid N$, so $p\mid E_2(a)$.
+
+Now set
+\[
+\boxed{\Delta_3=N-c^3.}
+\]
+
+\begin{theorem}[Cubic interior report]\label{thm:cubicinterior}
+For every interior carrier $p=c+x$,
+\[
+\boxed{N=p(c^2-cx+x^2)+(\Delta_3-x^3).}
+\]
+\end{theorem}
+
+\begin{proof}
+Use
+\[
+(c+x)(c^2-cx+x^2)=c^3+x^3.
+\]
+Then
+\[
+p(c^2-cx+x^2)+(\Delta_3-x^3)=c^3+\Delta_3=N.
+\]
+\end{proof}
+
+Define
+\[
+\boxed{E_3(x):=\Delta_3-x^3.}
+\]
+At factor closure, $p\mid E_3(x)$.
+
+\begin{theorem}[Crossed root-shell compatibility]\label{thm:crossed}
+With $x+a=L$ and $p=c+x=s-a$,
+\[
+\boxed{E_3(x)-E_2(a)=p\,H_L(x),}
+\]
+where
+\[
+\boxed{H_L(x)=2L-c^2+cx+c-x^2-x.}
+\]
+\end{theorem}
+
+\begin{proof}
+The two reports are
+\[
+N=pQ_2+E_2=pQ_3+E_3,
+\]
+with
+\[
+Q_2=s+a,\qquad Q_3=c^2-cx+x^2.
+\]
+Hence
+\[
+E_3-E_2=p(Q_2-Q_3).
+\]
+Substituting $s=c+L$ and $a=L-x$ gives the stated polynomial $H_L(x)$.
+\end{proof}
+
+Thus the square and cubic residuals are not independent branches.  They are two reports on the same carrier, with an exact public polynomial difference.
+
+\section{Fixed-Length Carry Collapse Law}
+
+We now isolate the main law independently of the roots.
+
+\begin{theorem}[Fixed-Length Carry Collapse Law]\label{thm:flcc}
+Suppose
+\[
+\boxed{N=p(p+d)+r},\qquad 0\le r<p,
+\]
+and let $L$ be a declared natural length satisfying $0\le L<p$.  Define
+\[
+\boxed{M_L=r+L(d+L).}
+\]
+QR-resolve
+\[
+\boxed{M_L=\Gamma_L(p-L)+r_L},\qquad 0\le r_L<p-L.
+\]
+Then
+\[
+\boxed{N=(p-L)\bigl(p+d+L+\Gamma_L\bigr)+r_L.}
+\]
+\end{theorem}
+
+\begin{proof}
+The symmetric displaced product satisfies
+\[
+(p-L)(p+d+L)=p(p+d)-L(d+L).
+\]
+Therefore
+\[
+\begin{aligned}
+N-(p-L)(p+d+L)
+&=p(p+d)+r-p(p+d)+L(d+L)\\
+&=r+L(d+L)=M_L.
+\end{aligned}
+\]
+Now substitute the QR decomposition
+\[
+M_L=\Gamma_L(p-L)+r_L.
+\]
+Then
+\[
+N=(p-L)(p+d+L)+\Gamma_L(p-L)+r_L,
+\]
+which factors as claimed.
+\end{proof}
+
+\begin{corollary}[Endpoint quotient and remainder]
+The canonical quotient and remainder of $N$ against $p-L$ are
+\[
+\boxed{\floor{N/(p-L)}=p+d+L+\Gamma_L},
+\]
+\[
+\boxed{N\bmod(p-L)=r_L.}
+\]
+\end{corollary}
+
+\begin{corollary}[Exact factor closure]
+The displaced carrier $p-L$ is a divisor of $N$ if and only if
+\[
+\boxed{r_L=0.}
+\]
+At closure the complementary factor is
+\[
+\boxed{q=p+d+L+\Gamma_L.}
+\]
+\end{corollary}
+
+\section{Why the carry fan collapses}
+
+The theorem may be viewed as the closed form of an apparently long sequence of unit transports.
+
+\begin{definition}[Raw symmetric defect]
+For $0\le t<p$, define
+\[
+\boxed{E_t:=N-(p-t)(p+d+t).}
+\]
+\end{definition}
+
+\begin{lemma}[Quadratic raw defect]\label{lem:Et}
+\[
+\boxed{E_t=r+t(d+t).}
+\]
+\end{lemma}
+
+\begin{proof}
+Apply the same product subtraction used in Theorem~\ref{thm:flcc} with $L=t$.
+\end{proof}
+
+\begin{lemma}[Arithmetic carry increment]
+The raw defect increments satisfy
+\[
+\boxed{E_{t+1}-E_t=d+2t+1.}
+\]
+\end{lemma}
+
+\begin{proof}
+From Lemma~\ref{lem:Et},
+\[
+\begin{aligned}
+E_{t+1}-E_t
+&=(t+1)(d+t+1)-t(d+t)\\
+&=d+2t+1.
+\end{aligned}
+\]
+\end{proof}
+
+\begin{theorem}[No-fan sum]\label{thm:nofan}
+For fixed $L$,
+\[
+\boxed{E_L-r=\sum_{t=0}^{L-1}(d+2t+1)=L(d+L).}
+\]
+\end{theorem}
+
+\begin{proof}
+Use
+\[
+\sum_{t=0}^{L-1}1=L,\qquad
+\sum_{t=0}^{L-1}t=\frac{L(L-1)}2.
+\]
+Then
+\[
+\sum_{t=0}^{L-1}(d+2t+1)
+=Ld+L(L-1)+L=L(d+L).
+\]
+\end{proof}
+
+The significance is computationally specific: the $L$ intermediate raw carry equations are not unrelated equations.  They are one arithmetic progression.  Their total contribution is determined by the known length $L$ and the initial product state.
+
+\section{Exact block collapse for a known QR length}
+
+Suppose the fixed length is itself QR-resolved as
+\[
+\boxed{L=AB+R},\qquad 0\le R<B.
+\]
+There is no need to materialize the $A$ complete $B$-blocks merely to accumulate their raw carry contribution.
+
+\begin{theorem}[Complete block fan collapse]\label{thm:blockfan}
+For $i=0,\ldots,A-1$,
+\[
+\boxed{E_{(i+1)B}-E_{iB}=B\bigl(d+(2i+1)B\bigr).}
+\]
+Consequently,
+\[
+\boxed{E_{AB}-r=AB(d+AB).}
+\]
+\end{theorem}
+
+\begin{proof}
+From $E_t=r+t(d+t)$,
+\[
+\begin{aligned}
+E_{(i+1)B}-E_{iB}
+&=(i+1)B\bigl(d+(i+1)B\bigr)-iB(d+iB)\\
+&=B\bigl(d+(2i+1)B\bigr).
+\end{aligned}
+\]
+Summing over $i$ gives
+\[
+ABd+B^2\sum_{i=0}^{A-1}(2i+1).
+\]
+Since
+\[
+\boxed{1+3+5+\cdots+(2A-1)=A^2,}
+\]
+the result is $ABd+A^2B^2=AB(d+AB)$.
+\end{proof}
+
+\begin{corollary}[Remainder tail]
+For $L=AB+R$,
+\[
+\boxed{E_L-r=AB(d+AB)+R(d+2AB+R).}
+\]
+Equivalently,
+\[
+\boxed{L(d+L)=AB(d+AB)+R(d+2AB+R).}
+\]
+\end{corollary}
+
+Thus the QR decomposition of a fixed length does not create $A$ unrelated carry problems.  The complete quotient fan is already a closed polynomial sum, followed by one bounded remainder tail.
+
+\section{Semigroup form of fixed-length transport}
+
+Define the endpoint transport
+\[
+\boxed{\Tcal_L(p,d,r)=(p_L,d_L,r_L)}
+\]
+by
+\[
+p_L=p-L,
+\]
+\[
+M_L=r+L(d+L)=\Gamma_Lp_L+r_L,
+\]
+\[
+d_L=d+2L+\Gamma_L.
+\]
+Then
+\[
+N=p_L(p_L+d_L)+r_L.
+\]
+
+\begin{theorem}[Composition law]\label{thm:composition}
+Whenever all involved carriers are positive,
+\[
+\boxed{\Tcal_{L_2}\!\left(\Tcal_{L_1}(p,d,r)\right)=\Tcal_{L_1+L_2}(p,d,r).}
+\]
+\end{theorem}
+
+\begin{proof}
+Both sides are complete QR product reports of the same integer $N$ against the same final lower carrier
+\[
+p-(L_1+L_2).
+\]
+The canonical quotient and remainder against a fixed positive divisor are unique.  Hence the reports coincide.
+\end{proof}
+
+This shows that fixed-length transport is compositional.  One may evaluate a declared length as a single block or through any QR decomposition of that length without changing the endpoint report.
+
+\section{Square-to-cube transport across the RSA root length}
+
+Return to
+\[
+N=s(s+k)+\rho
+\]
+and take the known root length
+\[
+\boxed{L=s-c.}
+\]
+Apply Theorem~\ref{thm:flcc} with
+\[
+p=s,\qquad d=k,\qquad r=\rho.
+\]
+Then
+\[
+\boxed{M_L=\rho+L(k+L).}
+\]
+Resolve
+\[
+\boxed{M_L=\Gamma_Lc+r_c},\qquad 0\le r_c<c.
+\]
+The transported endpoint is
+\[
+\boxed{N=c\bigl(s+k+L+\Gamma_L\bigr)+r_c.}
+\]
+
+Independently, the cubic shell is
+\[
+N=c^3+\Delta_3.
+\]
+Resolve
+\[
+\boxed{\Delta_3=\mu c+\rho_3},\qquad 0\le\rho_3<c.
+\]
+Then
+\[
+\boxed{N=c(c^2+\mu)+\rho_3.}
+\]
+
+\begin{theorem}[Crossed endpoint identity]\label{thm:endpoint}
+The square-to-cube transport and direct cubic shell have identical QR endpoint data:
+\[
+\boxed{r_c=\rho_3,}
+\]
+\[
+\boxed{s+k+L+\Gamma_L=c^2+\mu.}
+\]
+Hence
+\[
+\boxed{\Gamma_L=c^2+\mu-s-k-L.}
+\]
+\end{theorem}
+
+\begin{proof}
+Both expressions are canonical QR decompositions of $N$ against $c$.  Uniqueness gives equality of quotient and remainder.
+\end{proof}
+
+The total square-to-cube carry accumulation is therefore not an independent unknown.  It is fixed by the two public root-shell reports and the public length $L$.
+
+\section{Fixed-degree polynomial fan collapse}
+
+The preceding square law is a degree-two endpoint polynomial.  The cubic companion introduces degree three.  Fixed degree is enough to prevent quotient-length fanout in the aggregation stage.
+
+\begin{theorem}[Fixed-degree moment collapse]\label{thm:moments}
+Let
+\[
+f(t)=\sum_{j=0}^{m}\alpha_jt^j
+\]
+be a polynomial of fixed degree $m$.  For every known $A$,
+\[
+\boxed{\sum_{i=0}^{A-1}f(i)=\sum_{j=0}^{m}\alpha_jS_j(A),}
+\]
+where
+\[
+S_j(A)=\sum_{i=0}^{A-1}i^j.
+\]
+Thus aggregation of the full $A$-term fan requires only $m+1$ moment values, independent of $A$.
+\end{theorem}
+
+\begin{proof}
+Exchange the finite sums:
+\[
+\sum_{i=0}^{A-1}\sum_{j=0}^{m}\alpha_ji^j
+=\sum_{j=0}^{m}\alpha_j\sum_{i=0}^{A-1}i^j.
+\]
+\end{proof}
+
+For the square/cubic shell system only the first four moments are needed:
+\[
+\boxed{S_0(A)=A,}
+\]
+\[
+\boxed{S_1(A)=\frac{A(A-1)}2,}
+\]
+\[
+\boxed{S_2(A)=\frac{A(A-1)(2A-1)}6,}
+\]
+\[
+\boxed{S_3(A)=\left(\frac{A(A-1)}2\right)^2.}
+\]
+
+\begin{corollary}[Affine cubic fan]\label{cor:affinecubic}
+For fixed $B,y$,
+\[
+\begin{aligned}
+\sum_{i=0}^{A-1}(y+iB)^3
+={}&Ay^3
++3By^2S_1(A)\\
+&+3B^2yS_2(A)
++B^3S_3(A).
+\end{aligned}
+\]
+\end{corollary}
+
+No list of the $A$ cubic values is required.
+
+\section{Complement QR under one reduction of the root length}
+
+Let the known root length have QR decomposition
+\[
+\boxed{L=AB+R},\qquad 0\le R<B.
+\]
+The unknown interior coordinates remain one complementary pair, not $A$ child choices.
+
+\begin{lemma}[Complement QR law]\label{lem:complementqr}
+Write
+\[
+\boxed{x=jB+y},\qquad 0\le y<B,
+\]
+\[
+\boxed{a=hB+z},\qquad 0\le z<B.
+\]
+Because $x+a=L$, there is a single carry bit $\varepsilon\in\{0,1\}$ satisfying
+\[
+\boxed{j+h+\varepsilon=A,}
+\]
+\[
+\boxed{y+z=R+\varepsilon B.}
+\]
+\end{lemma}
+
+\begin{proof}
+From
+\[
+(j+h)B+(y+z)=AB+R
+\]
+and $0\le y+z<2B$, the low sum is either $R$ or $R+B$.  This determines $\varepsilon\in\{0,1\}$ and the corresponding quotient relation.
+\end{proof}
+
+Thus one QR reduction of $L$ produces a quotient pair, a remainder pair, and one bounded carry.  It does not intrinsically require $A$ separate interior reports.
+
+Moreover the low square/cubic shell coordinates reduce immediately:
+\[
+\boxed{E_2(a)\equiv\Delta_2+z^2\pmod B,}
+\]
+\[
+\boxed{E_3(x)\equiv\Delta_3-y^3\pmod B.}
+\]
+The large quotient coordinates $h,j$ disappear from these low shell residues.  These low residues are useful projections, but they are not the complete constructive state; the complementary ratio ancestry must remain attached.
+
+\section{Fixed-Whole Ratio Realization and indexed separation}
+
+The ratio law below is prior to the square/cubic shell projections.  It is the operation that prevents a projected residue fiber from becoming a search problem.
+
+\begin{theorem}[Fixed-Whole Ratio Realization Law]\label{thm:fixedwhole}
+Let $L\in\N$ be a declared whole and let $x,a\in\N$ satisfy
+\[
+ x+a=L.
+\]
+Assume their retained primitive ratio is
+\[
+ x:a=\alpha:\beta,
+\qquad \g(\alpha,\beta)=1.
+\]
+Then a realization exists if and only if
+\[
+ \boxed{\alpha+\beta\mid L.}
+\]
+When it exists, it is unique and equals
+\[
+ \boxed{
+ x=\frac{L\alpha}{\alpha+\beta},\qquad
+ a=\frac{L\beta}{\alpha+\beta}.
+ }
+\]
+\end{theorem}
+
+\begin{proof}
+Ratio equality gives
+\[
+ x\beta=a\alpha.
+\]
+Since $\alpha$ and $\beta$ are coprime, there is a unique natural common replication count $k$ such that
+\[
+ x=k\alpha,\qquad a=k\beta.
+\]
+The fixed whole gives
+\[
+ L=x+a=k(\alpha+\beta).
+\]
+Thus $\alpha+\beta$ divides $L$ and
+\[
+ k=\frac{L}{\alpha+\beta}.
+\]
+Substitution gives the stated realization.  The converse is immediate, and uniqueness follows from uniqueness of $k$.
+\end{proof}
+
+\begin{corollary}[No-fan ratio separation]\label{cor:nofanratio}
+A retained primitive ratio on a fixed whole $L$ determines at most one complementary interior pair.  Consequently no enumeration of scalar-compatible residue representatives is required to identify its realization.
+\end{corollary}
+
+\begin{definition}[Indexed ratio family]
+Let
+\[
+ \mathscr R=\{\mathscr R_i\}_{i\in I},\qquad
+ \mathscr R_i=\alpha_i:\beta_i,
+\]
+be an indexable family of retained primitive ratios.  Define the fixed-whole separation function
+\[
+ \boxed{
+ \Sep_L(i)=
+ \left(
+ \frac{L\alpha_i}{\alpha_i+\beta_i},
+ \frac{L\beta_i}{\alpha_i+\beta_i}
+ \right)
+ }
+\]
+whenever $\alpha_i+\beta_i\mid L$.
+\end{definition}
+
+\begin{theorem}[Indexed Separation Law]\label{thm:indexsep}
+For a declared index $i$, $\Sep_L(i)$ evaluates the unique realization of the retained ratio $\mathscr R_i$ on the fixed whole $L$ using a bounded number of arithmetic operations.  Its cost is independent of the number of other members of $\mathscr R$.
+\end{theorem}
+
+\begin{proof}
+Theorem~\ref{thm:fixedwhole} requires only the sum $\alpha_i+\beta_i$, one exact divisibility/quotient extraction by that sum, and scaling of the two legs.  No preceding index is evaluated.
+\end{proof}
+
+\begin{remark}[Direct family addressing]
+If an implementation stores a retained ratio family by an explicit formula $i\mapsto(\alpha_i,\beta_i)$, then the composite map
+\[
+ i\longmapsto(\alpha_i,\beta_i)\longmapsto\Sep_L(i)
+\]
+is a literal random-access separation formula.  Projection-fiber cardinality does not appear in its operation count.
+\end{remark}
+
+\subsection{Mixed-radix index of a recursive ratio word}
+Suppose recursion level $j$ has a known quotient count $A_j$ and retained local family index
+\[
+ 0\le i_j<A_j.
+\]
+The complete recursive address may be flattened into the mixed-radix integer
+\[
+ \boxed{
+ I=i_0+A_0i_1+A_0A_1i_2+\cdots+
+ \left(\prod_{h=0}^{m-2}A_h\right)i_{m-1}.
+ }
+\]
+Conversely, let
+\[
+ W_j=\prod_{h=0}^{j-1}A_h,\qquad W_0=1.
+\]
+Then every local index is recovered directly by
+\[
+ \boxed{
+ i_j=\floor{I/W_j}\bmod A_j.
+ }
+\]
+Thus a recursively retained ratio family possesses an explicit random-access address; unranking the address takes one quotient--remainder extraction per level, not evaluation of the members preceding $I$.
+
+\begin{theorem}[Recursive Index Separation Law]\label{thm:recursiveindex}
+Let $I$ be the mixed-radix address of a recursively retained ratio word, and let the indexed primitive ratio produced by that word be $\alpha_I:\beta_I$.  Then
+\[
+ \boxed{
+ I\longmapsto(\alpha_I,\beta_I)\longmapsto\Sep_L(I)
+ }
+\]
+recovers the unique complementary realization on the declared whole $L$ with $O(m)$ index-decoding operations and bounded ratio-realization work, independent of the total number $\prod_jA_j$ of possible scalar addresses.
+\end{theorem}
+
+\begin{proof}
+The displayed mixed-radix quotient--remainder formula recovers the local address tuple in $m$ steps.  The retained construction maps that tuple to its primitive ratio word without scanning other tuples, and Theorem~\ref{thm:indexsep} realizes the ratio on $L$ in bounded work.
+\end{proof}
+
+\subsection{Source-complete product zero}
+At factor closure the scalar statement $N-pq=0$ is only the final projection of a stronger retained report.  In the present notation the closure is typed by
+\[
+ \boxed{0_{N:p,q;\,\Rcal,\,\mathrm{QR}}},
+\]
+meaning that the declared ratio ancestry and QR extraction exhaust $N$ exactly with lower carrier $p$ and companion $q$.  Two low residue reports may both project to scalar zero only if their complete source obligations also agree before they can be identified as the same constructive zero.  This is why the ratio address is part of the closure data rather than an optional label.
+
+\subsection{Example: the apparent six-state fiber at carrier 18}
+For the worked modulus below, the projected low equations at $B=18$ admit low coordinates
+\[
+ y\in\{1,3,7,9,13,15\}.
+\]
+With $z=18-y$, their primitive complementary ratios are respectively
+\[
+ 1:17,\quad1:5,\quad7:11,\quad1:1,\quad13:5,\quad5:1.
+\]
+They are therefore not one constructive state.  If the retained ratio word is $1:5$, Theorem~\ref{thm:fixedwhole} gives
+\[
+ k=\frac{18}{1+5}=3,
+\]
+so
+\[
+ \boxed{(y,z)=(3,15)}
+\]
+directly.  The six-way ambiguity existed only after ratio ancestry was projected away.
+
+\section{Recursive fixed-length carrier grammar}
+
+Because $L$ is known, its reduction may be repeated without introducing an unknown length.  A canonical choice is
+\[
+B_0=L,
+\]
+\[
+B_{n+1}=\floor{\sqrt{B_n}}
+\]
+while $B_n>3$, together with the exact QR report
+\[
+B_n=A_nB_{n+1}+R_n,
+\qquad 0\le R_n<B_{n+1}.
+\]
+The small values $B_n\le3$ are terminal.
+
+\begin{theorem}[Exact root-depth law]\label{thm:depth}
+Let $L\ge2$, set $B_0=L$, and iterate
+\[
+ B_{n+1}=\floor{\sqrt{B_n}}
+\]
+until $B_m=1$.  Then the minimal number of reductions is
+\[
+ \boxed{
+ m=\floor{\log_2\log_2 L}+1.
+ }
+\]
+In particular $m=O(\log\log L)$, and the bit lengths satisfy
+\[
+ \boxed{b_{n+1}=\tfrac12 b_n+O(1).}
+\]
+\end{theorem}
+
+\begin{proof}
+Iterated integer square roots satisfy
+\[
+ B_n=\floor{L^{1/2^n}}.
+\]
+The terminal condition $B_n=1$ is equivalent to
+\[
+ 1\le L^{1/2^n}<2,
+\]
+that is,
+\[
+ \log_2 L<2^n.
+\]
+The least integer $n$ satisfying this strict inequality is
+\[
+ \floor{\log_2\log_2L}+1.
+\]
+The asymptotic statements follow immediately.
+\end{proof}
+
+\begin{theorem}[Bounded-width recursive aggregation]\label{thm:boundedwidth}
+For square/cubic shell expressions, every quotient fan introduced by a known reduction
+\[
+B_n=A_nB_{n+1}+R_n
+\]
+can be aggregated using a fixed number of power-sum coordinates through degree three, together with bounded QR carry data.  The number of aggregation coordinates required at a level is independent of $A_n$.
+\end{theorem}
+
+\begin{proof}
+Every square-shell expression is polynomial of degree at most two in the affine step coordinate; every cubic-shell expression is polynomial of degree at most three.  Under an affine substitution $t=iB_{n+1}+y$, degree does not increase.  Theorem~\ref{thm:moments} therefore reduces an $A_n$-term fan to the four moments $S_0,S_1,S_2,S_3$ at most.  QR normalization adds only quotient/remainder and finite carry coordinates, not an $A_n$-sized list.
+\end{proof}
+
+This theorem is the formal version of the fixed-sum observation: a known finite repetition count does not imply that all repeated polynomial contributions must be materialized individually.
+
+\section{Unique recursive reconstruction of the interior factor}
+
+The retained ratio law removes the projected family ambiguity.  The retained whole quotient in the square closure then provides an independent direct reconstruction of the factor pair.
+
+\begin{theorem}[Square-closure quotient identity]\label{thm:tidentity}
+Let $N=pq$ with $p<q$, set $s=\floor{\sqrt N}$, $\Delta_2=N-s^2$, and $a=s-p$.  Then
+\[
+ \boxed{\Delta_2+a^2=tp,}
+\]
+where
+\[
+ \boxed{t=p+q-2s.}
+\]
+\end{theorem}
+
+\begin{proof}
+\[
+\begin{aligned}
+\Delta_2+a^2
+&=N-s^2+(s-p)^2\\
+&=pq-2sp+p^2\\
+&=p(p+q-2s).
+\end{aligned}
+\]
+\end{proof}
+
+\begin{theorem}[Unique factor reconstruction from $t$]\label{thm:tfactor}
+The public pair $(N,s)$ together with the retained closure quotient $t$ uniquely determines the ordered factor pair:
+\[
+ \boxed{
+ p,q=\frac{2s+t\mp\sqrt{(2s+t)^2-4N}}{2}.
+ }
+\]
+Moreover
+\[
+ \boxed{a=s-p=\frac{\sqrt{(2s+t)^2-4N}-t}{2}.}
+\]
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{thm:tidentity}, $p+q=2s+t$ and $pq=N$.  Thus $p,q$ are the roots of
+\[
+ X^2-(2s+t)X+N=0.
+\]
+Its discriminant is
+\[
+ (2s+t)^2-4N=(p+q)^2-4pq=(q-p)^2.
+\]
+The ordered roots are therefore the displayed values.  The formula for $a$ follows from $a=s-p$.
+\end{proof}
+
+\subsection{Recursive QR digits and reverse Horner reconstruction}
+Let the known radix chain be $B_0,B_1,\ldots,B_{m-1}$.  QR-resolve the closure quotient recursively as
+\[
+ \boxed{t_j=B_jt_{j+1}+\nu_j,\qquad0\le\nu_j<B_j.}
+\]
+The retained digit packet is
+\[
+ \boxed{(\nu_0,\ldots,\nu_{m-1},t_m).}
+\]
+
+\begin{theorem}[Reverse-Horner reconstruction]\label{thm:horner}
+The retained digit packet uniquely reconstructs $t=t_0$ by
+\[
+ \boxed{t_j=B_jt_{j+1}+\nu_j}
+\]
+for $j=m-1,m-2,\ldots,0$.  Equivalently,
+\[
+ \boxed{
+ t=\nu_0+B_0\nu_1+B_0B_1\nu_2+\cdots+
+ \left(\prod_{j=0}^{m-1}B_j\right)t_m.
+ }
+\]
+The reverse work is one multiplication and one addition per level.
+\end{theorem}
+
+\begin{proof}
+Each equation is a canonical QR identity with known radix $B_j$.  Starting from $t_m$, substitution reconstructs $t_{m-1},\ldots,t_0$ uniquely.  The displayed mixed-radix expansion is the resulting nested Horner evaluation.
+\end{proof}
+
+\begin{corollary}[Recursive product-closure reconstruction]\label{cor:reconstruct}
+If the forward compression retains the primitive ratio ancestry and the QR digit packet of the closing product report, then the nontrivial interior factor is uniquely reconstructible with bounded work per level: reverse Horner recovers $t$, Theorem~\ref{thm:tfactor} recovers $(p,q)$, and Theorem~\ref{thm:fixedwhole} recovers the complementary interior coordinates from their retained ratio word.
+\end{corollary}
+
+\section{Exact structural operation-count law}
+
+We count primitive constructive arithmetic operations, not bit operations inside large-integer multiplication, division, or root extraction.  Let $C_{\rm carry}$ be the fixed number of primitive operations used to evaluate the square/cubic fixed-length moment packet and endpoint QR normalization at one level.  Let $C_{\rm ratio}$ be the fixed cost of a ratio realization.  For a primitive indexed ratio, one convenient implementation uses one addition, one exact quotient extraction, one multiplication, and one subtraction, so $C_{\rm ratio}=4$ in this model.
+
+\begin{theorem}[Fixed-width recursive operation count]\label{thm:opcount}
+Assume the ratio family at each level is retained/indexed rather than reconstructed by enumeration, and assume the fixed-degree carry packet is evaluated by the closed moment laws.  For $L\ge2$, let
+\[
+ m=\floor{\log_2\log_2L}+1.
+\]
+Then the structural forward-and-reconstruction cost has the form
+\[
+ \boxed{
+ T(L)=T_{\rm entry}+mC_{\rm level}+T_{\rm terminal},
+ }
+\]
+where $C_{\rm level}$ is independent of the quotient-family cardinalities.  In particular,
+\[
+ \boxed{T(L)=O(\log\log L)}
+\]
+in the primitive-operation model.
+\end{theorem}
+
+\begin{proof}
+Theorem~\ref{thm:nofan} and Theorem~\ref{thm:moments} replace every fixed-length square/cubic fan by a constant-width closed-form packet.  Theorem~\ref{thm:recursiveindex} decodes the recursive ratio address without evaluating other family members, and Theorem~\ref{thm:indexsep} realizes the resulting retained ratio on the fixed whole.  Thus every recursion level requires a fixed number of primitive operations.  The number of levels is exactly $m$ by Theorem~\ref{thm:depth}.  Reverse reconstruction is also constant work per level by Theorem~\ref{thm:horner}.  Summing the per-level costs gives the displayed law.
+\end{proof}
+
+\begin{corollary}[RSA bit-length depth]
+For an $n$-bit conventional two-prime RSA modulus, $L<\sqrt N<2^{n/2}$, so
+\[
+ \boxed{m\le\ceil{\log_2(n/2)}}
+\]
+up to the terminal convention.  The structural operation count therefore grows logarithmically in the RSA bit length rather than with the cardinality of the root interval.
+\end{corollary}
+
+\begin{remark}[Scope of the count]
+Theorem~\ref{thm:opcount} is an exact count in the stated PCL primitive-operation model.  It does not identify big-integer division, multiplication, gcd, or root extraction with unit-cost machine instructions; a bit-complexity theorem must multiply the fixed per-level count by the chosen cost model for those operations.
+\end{remark}
+
+\section{Why the quarter-power projection fan is not the operative count}
+
+For conventional RSA-size factors,
+\[
+ s=\Theta(N^{1/2}),\qquad c=\Theta(N^{1/3}),
+\]
+so
+\[
+ L=s-c=\Theta(N^{1/2}).
+\]
+A single square-root reduction of $L$ has principal scale $\Theta(N^{1/4})$.  That scale becomes an $N^{1/4}$ operation count only if the quotient classes or projection-fiber representatives at that scale are materialized individually.
+
+The present laws do not require that expansion.  Fixed-length square/cubic carry families collapse by closed power sums, while a retained ratio family is separated by the indexed map $\Sep_L$ rather than by evaluating all scalar-compatible members.  Therefore the relevant structural count is the recursion depth of the known carrier, not the cardinality of its first square-root projection.
+
+Within the primitive-operation model of Theorem~\ref{thm:opcount}, the resulting count is
+\[
+ \boxed{\Theta(\log\log L)}
+\]
+levels with fixed-width work at each level.  A separate bit-complexity analysis is required to translate this statement into conventional machine-operation complexity for a complete RSA implementation.
+
+\section{Worked example}
+
+Take
+\[
+\boxed{N=141733=271\cdot523.}
+\]
+The public root carriers are
+\[
+\boxed{s=\floor{\sqrt N}=376,}
+\]
+\[
+\boxed{c=\floor{N^{1/3}}=52,}
+\]
+so
+\[
+\boxed{L=s-c=324.}
+\]
+
+\subsection{Square shell and normalized excess}
+
+The square shell is
+\[
+141733=376^2+357.
+\]
+Thus
+\[
+\Delta_2=357=0(376)+357,
+\]
+so
+\[
+k=0,\qquad\rho=357.
+\]
+The normalized product is
+\[
+\boxed{\frac{141733}{376^2}=1+\frac{357}{376^2}.}
+\]
+
+\subsection{Fixed-length square-to-cube collapse}
+
+The complete $L=324$ raw carry is
+\[
+M_L=357+324^2=105333.
+\]
+One QR normalization against the endpoint $c=52$ gives
+\[
+\boxed{105333=2025(52)+33.}
+\]
+Hence
+\[
+\Gamma_L=2025,\qquad r_c=33.
+\]
+The transported quotient is
+\[
+376+324+2025=2725,
+\]
+so
+\[
+\boxed{141733=52(2725)+33.}
+\]
+
+The independent cubic shell is
+\[
+141733=52^3+1125
+\]
+and
+\[
+\boxed{1125=21(52)+33.}
+\]
+Therefore
+\[
+52^2+21=2704+21=2725,
+\]
+in exact agreement with Theorem~\ref{thm:endpoint}.
+
+\subsection{Interior crossed factor report}
+
+For the true smaller factor
+\[
+p=271,
+\]
+we have
+\[
+\boxed{x=p-c=219,}
+\]
+\[
+\boxed{a=s-p=105,}
+\]
+and indeed
+\[
+219+105=324=L.
+\]
+
+The square residual is
+\[
+E_2=357+105^2=11382,
+\]
+and
+\[
+\boxed{11382=42(271).}
+\]
+The cubic residual is
+\[
+E_3=1125-219^3=-10502334,
+\]
+and
+\[
+\boxed{-10502334=-38754(271).}
+\]
+Their difference is
+\[
+E_3-E_2=-10513716,
+\]
+while
+\[
+H_L(219)=-38796,
+\]
+so
+\[
+\boxed{E_3-E_2=271(-38796),}
+\]
+verifying the crossed root-shell law.
+
+\subsection{One recursive length reduction}
+
+The known length has the exact square decomposition
+\[
+\boxed{324=18\cdot18.}
+\]
+For the true interior coordinates,
+\[
+219=12(18)+3,
+\]
+\[
+105=5(18)+15.
+\]
+Thus
+\[
+12+5+1=18,
+\]
+\[
+3+15=18,
+\]
+so the complete complement relation at the reduced scale requires one carry bit and no list of eighteen children.
+
+Continuing the known principal carrier gives
+\[
+\boxed{324\to18\to4\to2,}
+\]
+where
+\[
+18=4\cdot4+2,
+\qquad
+4=2\cdot2.
+\]
+This is the structural root-depth chain for the fixed carrier; the carry fans attached to each fixed quotient count are collapsed by the moment laws above.
+
+\subsection{Fixed-whole ratio reconstruction}
+The true complementary coordinates have ratio
+\[
+ 219:105=73:35.
+\]
+Since
+\[
+ 73+35=108
+\]
+and
+\[
+ 324=3(108),
+\]
+Theorem~\ref{thm:fixedwhole} gives directly
+\[
+ \boxed{x=3(73)=219,\qquad a=3(35)=105.}
+\]
+Hence
+\[
+ \boxed{p=c+x=s-a=271.}
+\]
+No scan of the $324$ positions, the $18$ first-level quotient classes, or the six low residue representatives is involved.
+
+\subsection{Closure quotient reconstruction}
+From
+\[
+ E_2=11382=42(271),
+\]
+the retained square-closure quotient is
+\[
+ \boxed{t=42.}
+\]
+At the first radix $B_0=18$,
+\[
+ \boxed{42=2(18)+6.}
+\]
+Thus the first retained QR digit is $\nu_0=6$ with next quotient $t_1=2$.  Reverse Horner gives $t=18(2)+6=42$.  Then
+\[
+ 2s+t=794,
+\]
+\[
+ (2s+t)^2-4N=794^2-4(141733)=63504=252^2,
+\]
+so
+\[
+ \boxed{p=(794-252)/2=271,\qquad q=(794+252)/2=523.}
+\]
+This provides an independent reconstruction of the same interior factor from the retained closure quotient.
+
+\section{Higher-prime computational verification}
+
+The algebraic laws were additionally checked on planted two-prime moduli with same-bit-length prime factors.  For each case the following conditions were tested:
+\begin{enumerate}[label=(\roman*)]
+\item $c<p\le s$;
+\item the root-length carry identity $M_L=\Gamma_Lc+r_c$;
+\item equality of the transported square endpoint and direct cubic QR endpoint;
+\item equality of cubic and transported remainders.
+\end{enumerate}
+
+\begin{center}
+\begin{tabular}{rrrrcccc}
+\toprule
+prime bits & $N$ bits & $L$ bits & $k$ & root bracket & remainder & quotient & carry law \\
+\midrule
+32  & 64  & 32  & 1 & pass & pass & pass & pass \\
+48  & 96  & 48  & 1 & pass & pass & pass & pass \\
+64  & 128 & 64  & 1 & pass & pass & pass & pass \\
+96  & 191 & 96  & 1 & pass & pass & pass & pass \\
+128 & 256 & 128 & 1 & pass & pass & pass & pass \\
+192 & 384 & 192 & 1 & pass & pass & pass & pass \\
+256 & 512 & 256 & 1 & pass & pass & pass & pass \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+These tests are sanity checks of exact identities, not empirical evidence for a factoring complexity claim.
+
+\section{Algorithmic interpretation}
+
+The corrected construction separates four operations that should not be conflated.
+
+\subsection{Public carrier construction}
+The quantities
+\[
+ c,\quad s,\quad L=s-c
+\]
+are public functions of $N$.
+
+\subsection{Fixed-length carry collapse}
+For every known length at every recursion level, square/cubic carry families are evaluated by closed polynomial sums and one endpoint QR normalization.  No quotient-class fan is intrinsic to this step.
+
+\subsection{Ratio-family separation}
+The recursively retained ratio word is not replaced by its scalar residue projection.  If a ratio family is indexed, Theorem~\ref{thm:indexsep} maps the index directly to the unique complementary realization on the fixed whole.  Apparent multi-state fibers created by low modular projection therefore do not create a search operation.
+
+\subsection{Factor reconstruction}
+The retained QR digit packet reconstructs the square-closure quotient $t$ by reverse Horner.  The factor pair then follows uniquely from Theorem~\ref{thm:tfactor}.  Reconstruction has the same recursive depth and bounded width as forward retention.
+
+The resulting structural operation count is therefore governed by the number of root-carrier levels.  Conventional bit complexity still depends on the implementation costs of the large-integer primitives used at each level.
+
+\section{Main laws collected}
+
+\paragraph{Law I: RSA root carrier.}
+Under $q<p^2$,
+\[
+ \boxed{\floor{N^{1/3}}<p\le\floor{\sqrt N}},
+\qquad
+ \boxed{L=\floor{\sqrt N}-\floor{N^{1/3}}.}
+\]
+
+\paragraph{Law II: normalized excess.}
+\[
+ \boxed{\frac{N}{s^2}=1+\frac{N-s^2}{s^2}=\frac ps\frac qs.}
+\]
+
+\paragraph{Law III: complementary interior carrier.}
+\[
+ \boxed{p=c+x=s-a,\qquad x+a=L.}
+\]
+
+\paragraph{Law IV: Fixed-Length Carry Collapse.}
+\[
+ \boxed{r+L(d+L)=\Gamma_L(p-L)+r_L}
+\]
+implies
+\[
+ \boxed{N=(p-L)(p+d+L+\Gamma_L)+r_L.}
+\]
+
+\paragraph{Law V: no-fan polynomial closure.}
+\[
+ \boxed{\sum_{t=0}^{L-1}(d+2t+1)=L(d+L),}
+\]
+and degree-$m$ affine fans reduce to $m+1$ closed moments.
+
+\paragraph{Law VI: crossed square/cubic reports.}
+\[
+ \boxed{N=p(s+a)+(\Delta_2+a^2),}
+\]
+\[
+ \boxed{N=p(c^2-cx+x^2)+(\Delta_3-x^3).}
+\]
+
+\paragraph{Law VII: Fixed-Whole Ratio Realization.}
+If $x:a=\alpha:\beta$ primitively and $x+a=L$, then
+\[
+ \boxed{
+ x=\frac{L\alpha}{\alpha+\beta},\qquad
+ a=\frac{L\beta}{\alpha+\beta}.
+ }
+\]
+
+\paragraph{Law VIII: Indexed Separation.}
+\[
+ \boxed{
+ \Sep_L(i)=
+ \left(
+ \frac{L\alpha_i}{\alpha_i+\beta_i},
+ \frac{L\beta_i}{\alpha_i+\beta_i}
+ \right).
+ }
+\]
+The indexed member is evaluated directly rather than by scanning the family.
+
+\paragraph{Law IX: recursive mixed-radix address.}
+\[
+ \boxed{
+ I=i_0+A_0i_1+A_0A_1i_2+\cdots,
+ \qquad
+ i_j=\floor{I/W_j}\bmod A_j.
+ }
+\]
+
+\paragraph{Law X: square-closure quotient.}
+At factor closure,
+\[
+ \boxed{\Delta_2+a^2=tp,\qquad t=p+q-2s.}
+\]
+
+\paragraph{Law XI: unique factor reconstruction.}
+\[
+ \boxed{
+ p,q=\frac{2s+t\mp\sqrt{(2s+t)^2-4N}}{2}.
+ }
+\]
+
+\paragraph{Law XII: reverse QR reconstruction.}
+\[
+ \boxed{t_j=B_jt_{j+1}+\nu_j}
+\]
+reconstructs the closure quotient with one multiply--add per level.
+
+\paragraph{Law XIII: exact root depth.}
+For $L\ge2$,
+\[
+ \boxed{m=\floor{\log_2\log_2L}+1.}
+\]
+
+\paragraph{Law XIV: structural operation count.}
+With fixed-width carry and indexed ratio evaluation,
+\[
+ \boxed{T(L)=T_{\rm entry}+mC_{\rm level}+T_{\rm terminal}.}
+\]
+
+\section{Scope and non-claims}
+
+\begin{enumerate}[label=\textbf{NC\arabic*.},leftmargin=*]
+\item The root bracket is stated under $q<p^2$.  Same-bit-length RSA primes satisfy this condition immediately; arbitrary semiprimes need not.
+\item The Fixed-Length Carry Collapse Law is an exact endpoint identity and does not require a near-equality approximation $p\approx q$.
+\item The public root length $L=s-c$ is never an unknown factor displacement.
+\item Low square/cubic residues are projections of the retained constructive state.  Multi-member projection fibers are not interpreted as multiple constructive solutions once ratio ancestry is retained.
+\item The Fixed-Whole Ratio Realization and Indexed Separation laws prove uniqueness and direct realization for a declared retained ratio word.  They do not authorize discarding that word and attempting to reconstruct it from a scalar residue alone.
+\item The operation-count theorem is stated in a PCL primitive-operation model.  A conventional bit-complexity claim requires an explicit cost model for integer roots, multiplication, exact division, gcd where used, and storage/access of the indexed ratio word.
+\item The paper makes no appeal to probabilistic smoothness, CRT sieving, or a transversal scan of the root interval.
+\end{enumerate}
+
+\section{Conclusion}
+
+For conventional two-prime RSA moduli, the public cube and square roots determine one finite natural-number whole
+\[
+ \boxed{c<p\le s,\qquad L=s-c.}
+\]
+The Fixed-Length Carry Collapse Law proves that every square carry family over this known whole is one closed quadratic report,
+\[
+ \boxed{r+L(d+L),}
+\]
+while the crossed cubic companion remains fixed-degree and is therefore summarized by a bounded moment packet.  Repeated QR/root reduction of $L$ does not create an intrinsic quotient-class fan.
+
+The correction developed in this version is that projected low residue families must not be mistaken for constructive ambiguity.  Primitive Constructive Logic retains the ratio source and common-replication ancestry.  Once a primitive ratio $\alpha:\beta$ is attached to the fixed whole, its realization is forced:
+\[
+ \boxed{
+ (x,a)=\frac{L}{\alpha+\beta}(\alpha,\beta).
+ }
+\]
+An indexed ratio family is therefore separated by direct evaluation of $\Sep_L(i)$, not by scanning its scalar-compatible members.  The source-complete product zero remains typed by the ratio and QR ancestry that produced it.
+
+The recursively retained product closure is also exactly invertible.  Its QR digits reconstruct the square-closure quotient $t$ by reverse Horner, and
+\[
+ \boxed{
+ p,q=\frac{2s+t\mp\sqrt{(2s+t)^2-4N}}{2}
+ }
+\]
+recovers the unique factor pair.  Both forward carry collapse and reverse reconstruction have bounded width at every carrier level.
+
+Consequently, if the indexed retained ratio word is generated and carried by the recursive construction as prescribed, the structural operation count is
+\[
+ \boxed{
+ T(L)=T_{\rm entry}+
+ \left(\floor{\log_2\log_2L}+1\right)C_{\rm level}
+ +T_{\rm terminal}.
+ }
+\]
+The cardinality of a scalar projection fiber does not enter this count.  The remaining implementation question is therefore not a hidden family search, but the conventional bit cost of the fixed number of large-integer primitive operations performed at each retained QR level.
+
+\appendix
+
+\section{Closed power sums used by the carry laws}
+
+For completeness,
+\[
+\sum_{i=0}^{A-1}1=A,
+\]
+\[
+\sum_{i=0}^{A-1}i=\frac{A(A-1)}2,
+\]
+\[
+\sum_{i=0}^{A-1}i^2=\frac{A(A-1)(2A-1)}6,
+\]
+\[
+\sum_{i=0}^{A-1}i^3=\left(\frac{A(A-1)}2\right)^2.
+\]
+For an affine square,
+\[
+\sum_{i=0}^{A-1}(y+iB)^2
+=Ay^2+2ByS_1(A)+B^2S_2(A).
+\]
+For an affine cube,
+\[
+\sum_{i=0}^{A-1}(y+iB)^3
+=Ay^3+3By^2S_1(A)+3B^2yS_2(A)+B^3S_3(A).
+\]
+These formulas are sufficient for all fixed square/cubic shell fans appearing in this paper.
+
+\section{Verification pseudocode}
+
+A direct verification of the principal endpoint law requires only integer roots and QR operations:
+
+\begin{verbatim}
+s = isqrt(N)
+c = icbrt(N)
+L = s - c
+
+Delta2 = N - s*s
+k, rho = divmod(Delta2, s)
+
+M = rho + L*(k + L)
+Gamma, r_c = divmod(M, c)
+Q_c_from_square = s + k + L + Gamma
+
+Delta3 = N - c*c*c
+mu, rho3 = divmod(Delta3, c)
+Q_c_from_cube = c*c + mu
+
+assert r_c == rho3
+assert Q_c_from_square == Q_c_from_cube
+assert N == c*Q_c_from_square + r_c
+\end{verbatim}
+
+\begin{thebibliography}{9}
+
+\bibitem{pcl2026}
+Joseph Fredrickson,
+\emph{Primitive Constructive Logic: Distinction, Report, Set, Index, Number, Operation, Constructive Zero, and the Foundations of Mathematical Meaning},
+Complete Proof v1.0, July 14, 2026.
+
+\bibitem{csfv9}
+Joseph Fredrickson,
+\emph{Constructive Shell Factorization, Volume 9 Update: Signed Transport Cusps, Local Route Locators, and the Mobius Hyperbola Divisibility Surface},
+June 15, 2026.
+
+\bibitem{factoringlawsI}
+Joseph Fredrickson,
+\emph{Constructive Factoring Laws I: Square-Shell Ratio Closure, Cross-Resolution, Exact QR Transport, and Recursive Interval Carriers},
+September 3, 2026.
+
+
+\bibitem{modinv2026}
+Joseph Fredrickson,
+\emph{A Constructive Factor-Carrier Transition Law for Modular Inversion: Unit-Complement Closure, Natural-Number Ratio Resolution, and the Exact Discrete Law for $\Delta m$},
+September 2026.
+
+\bibitem{rhzero2026}
+Joseph Fredrickson,
+\emph{Quotient--Remainder Failure of Scalar-Zero Sufficiency in the Riemann Hypothesis},
+Part XVIII, 2026.
+
+\bibitem{rsa1978}
+R. L. Rivest, A. Shamir, and L. Adleman,
+\emph{A Method for Obtaining Digital Signatures and Public-Key Cryptosystems},
+Communications of the ACM 21(2), 1978, pp. 120--126.
+
+\end{thebibliography}
+
+\end{document}

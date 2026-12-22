@@ -1,0 +1,750 @@
+\documentclass[11pt]{article}
+
+\usepackage{amsmath,amssymb,amsthm,booktabs,longtable}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+
+\title{Prime Frontier Balance:\\
+A Discrete Primitive-Measure Note Toward the Riemann Hypothesis}
+\author{Joseph Fredrickson}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+We define a discrete primitive measure on primes using lower power shells rather than integrals, derivatives, or analytic continuation. For each integer $N>1$ and exponent $e\ge2$, let
+
+\[
+c_e(N)=\lfloor N^{1/e}\rfloor.
+\]
+
+Then $N$ admits the exact decomposition
+
+\[
+N=c_e^e+\kappa_e c_e+\rho_e,
+\qquad
+0\le \rho_e<c_e.
+\]
+
+The normalized frontier residue
+
+\[
+r_e(N)=\frac{\rho_e(N)}{c_e(N)}
+\]
+
+measures where $N$ falls inside its final root-bounded constructive frontier channel.
+
+Empirical tests show that for primes $p$, the values $r_e(p)$ remain centered near
+
+\[
+\frac12,
+\]
+
+while odd composites drift below $\frac12$, especially as $e$ increases. This suggests that primes preserve constructive frontier balance, whereas composites leak into closure-bias because of hidden multiplicative structure.
+
+We propose the Prime Frontier Balance Conjecture:
+
+\[
+S_e(x)=
+\sum_{p\le x}
+\left(
+\rho_e(p)-\frac12 c_e(p)
+\right)
+=
+O\!\left(
+\sqrt{
+\sum_{p\le x}
+c_e(p)^2
+}
+\right).
+\]
+
+This is a discrete primitive-measure analogue of square-root cancellation. The missing bridge theorem is to determine whether this frontier-balance bound is implied by, implies, or is equivalent to classical RH-type prime-counting error bounds.
+\end{abstract}
+
+\section{Primitive Motivation}
+
+The Primitive Measure Theorem distinguishes coordinate representation from constructive primitive measure.
+
+Coordinate geometry may use rectangles, squares, cubes, and orthogonal scaffolds. Constructive geometry asks what primitive actually consumes measure.
+
+In two dimensions, the coordinate rectangle has area
+
+\[
+A_{\square}=bh,
+\]
+
+while the minimal constructive area primitive, the triangle, has area
+
+\[
+A_{\triangle}=\frac12 bh.
+\]
+
+Thus the constructive-coordinate gap is
+
+\[
+bh-\frac12 bh=\frac12 bh.
+\]
+
+The claim of this note is not that the Riemann Hypothesis has been proved. Rather, a discrete primitive-measure object appears whose observed prime balance is centered at the same constructive half-gap.
+
+\section{Power-Shell Primitive Decomposition}
+
+Let $N>1$ and $e\ge2$.
+
+Define
+
+\[
+c_e(N)=\lfloor N^{1/e}\rfloor.
+\]
+
+Then
+
+\[
+c_e^e\le N < (c_e+1)^e.
+\]
+
+Define the shell surplus
+
+\[
+\Delta_e(N)=N-c_e^e.
+\]
+
+By Euclidean division by $c_e$, there exist unique integers $\kappa_e(N)$ and $\rho_e(N)$ satisfying
+
+\[
+\Delta_e(N)
+=
+\kappa_e(N)c_e(N)+\rho_e(N),
+\]
+
+with
+
+\[
+0\le \rho_e(N)<c_e(N).
+\]
+
+Therefore
+
+\[
+N=c_e^e+\kappa_e c_e+\rho_e.
+\]
+
+Since
+
+\[
+c_e^e\equiv 0 \pmod{c_e},
+\]
+
+the frontier residue satisfies
+
+\[
+\rho_e(N)=N\bmod c_e(N).
+\]
+
+This is a finite discrete primitive measurement requiring no limiting process.
+
+\section{Prime Frontier Residue}
+
+For a prime $p$, define
+
+\[
+\mathcal P_e(p)
+=
+(c_e(p),\kappa_e(p),\rho_e(p)).
+\]
+
+Define the normalized frontier residue
+
+\[
+r_e(p)
+=
+\frac{\rho_e(p)}{c_e(p)}.
+\]
+
+Define the centered primitive imbalance
+
+\[
+I_e(p)
+=
+\rho_e(p)-\frac12 c_e(p).
+\]
+
+Define the cumulative prime frontier imbalance
+
+\[
+S_e(x)
+=
+\sum_{p\le x}
+I_e(p)
+=
+\sum_{p\le x}
+\left(
+\rho_e(p)-\frac12 c_e(p)
+\right).
+\]
+
+Define the natural variance scale
+
+\[
+V_e(x)
+=
+\sum_{p\le x}
+c_e(p)^2.
+\]
+
+Define the normalized drift
+
+\[
+D_e(x)
+=
+\frac{S_e(x)}
+{\sqrt{V_e(x)}}.
+\]
+
+\section{Empirical Data}
+
+\subsection*{Test up to $x=200,000$}
+
+Prime count: $17,984$
+
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$e$ & mean $r_e$ & $S_e(x)$ & $\sqrt{V_e(x)}$ & $D_e(x)$\\
+\midrule
+2 & 0.501653 & 5540.0 & 41284.86 & 0.134\\
+3 & 0.501751 & 1597.5 & 5886.93 & 0.271\\
+4 & 0.501505 & 402.5 & 2209.98 & 0.182\\
+5 & 0.500077 & 27.0 & 1219.79 & 0.022\\
+6 & 0.500170 & 57.5 & 814.17 & 0.071\\
+8 & 0.498647 & -18.5 & 487.39 & -0.038\\
+10 & 0.495033 & -96.0 & 362.63 & -0.265\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{Test up to $x=1,000,000$}
+
+Prime count: $78,498$
+
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$e$ & mean $r_e$ & $S_e(x)$ & $\sqrt{V_e(x)}$ & $D_e(x)$\\
+\midrule
+2 & 0.500422 & 4426.5 & 193648.22 & 0.023\\
+3 & 0.500580 & 2349.0 & 21181.15 & 0.111\\
+4 & 0.500699 & 1165.5 & 6990.72 & 0.167\\
+5 & 0.500450 & 480.0 & 3565.47 & 0.135\\
+6 & 0.500034 & 55.5 & 2246.80 & 0.025\\
+8 & 0.499710 & -16.5 & 1270.51 & -0.013\\
+10 & 0.498921 & -82.0 & 822.27 & -0.100\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{Test up to $x=2,000,000$}
+
+Prime count: $148,933$
+
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$e$ & mean $r_e$ & $S_e(x)$ & $\sqrt{V_e(x)}$ & $D_e(x)$\\
+\midrule
+2 & 0.500990 & 144559.0 & 377858.87 & 0.383\\
+3 & 0.500488 & 5665.0 & 36851.17 & 0.154\\
+4 & 0.500117 & -167.0 & 11497.46 & -0.015\\
+5 & 0.500401 & 942.5 & 5677.70 & 0.166\\
+6 & 0.500148 & 246.5 & 3524.84 & 0.070\\
+8 & 0.499933 & 60.5 & 1902.46 & 0.032\\
+10 & 0.499419 & -92.5 & 1333.57 & -0.069\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{Test up to $x=5,000,000$}
+
+Prime count: $348,513$
+
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$e$ & mean $r_e$ & $S_e(x)$ & $\sqrt{V_e(x)}$ & $D_e(x)$\\
+\midrule
+2 & 0.500870 & 411826.0 & 915472.67 & 0.450\\
+3 & 0.500733 & 32617.0 & 76705.77 & 0.425\\
+4 & 0.500159 & 1340.5 & 22211.06 & 0.060\\
+5 & 0.499876 & -1009.5 & 10495.09 & -0.096\\
+6 & 0.500063 & 245.0 & 6317.25 & 0.039\\
+8 & 0.499994 & 108.5 & 3286.98 & 0.033\\
+10 & 0.499770 & -66.5 & 2229.73 & -0.030\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+
+
+\subsection*{Large-scale test up to $x=100,000,000$}
+
+Prime count: $5,761,455$
+
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$e$ & mean $r_e$ & $S_e(x)$ & $\sqrt{V_e(x)}$ & $D_e(x)$\\
+\midrule
+2 & 0.500203 & 5760502.5 & 16708450 & 0.345\\
+3 & 0.499942 & -172508.0 & 851006 & -0.203\\
+4 & 0.500068 & 19140.5 & 192737 & 0.099\\
+5 & 0.499971 & -6079.5 & 78846 & -0.077\\
+6 & 0.499958 & -4747.5 & 43276 & -0.110\\
+8 & 0.500028 & 1498.0 & 19982 & 0.075\\
+10 & 0.500000 & 309.0 & 12708 & 0.024\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{Large-scale test up to $x=1,000,000,000$}
+
+Prime count: $50,847,534$
+
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$e$ & mean $r_e$ & $S_e(x)$ & $\sqrt{V_e(x)}$ & $D_e(x)$\\
+\midrule
+2 & 0.500027 & 3960042.0 & 157284600 & 0.025\\
+3 & 0.499982 & -269031.5 & 5459519 & -0.049\\
+4 & 0.500007 & 31311.5 & 1022353 & 0.031\\
+5 & 0.499991 & -19593.0 & 373711 & -0.052\\
+6 & 0.500022 & 29666.5 & 190462 & 0.156\\
+8 & 0.500008 & 4699.0 & 81207 & 0.058\\
+10 & 0.500007 & 2412.5 & 47392 & 0.051\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+At $10^9$, the normalized prime drift remains small for every tested shell power. This supports the interpretation that global prime frontier balance persists at scale rather than being a small-range artifact.
+
+\section{Observed Pattern}
+
+The prime frontier residue remains centered near
+
+\[
+r_e(p)\approx \frac12.
+\]
+
+The cumulative imbalance remains small relative to
+
+\[
+\sqrt{V_e(x)}
+=
+\sqrt{
+\sum_{p\le x}
+c_e(p)^2
+}.
+\]
+
+The square shell $e=2$ is the most persistent deviation, while higher shells collapse toward balance more rapidly.
+
+\section{Prime Frontier Balance Conjecture}
+
+\textbf{Conjecture.}
+
+For fixed $e\ge2$,
+
+\[
+S_e(x)
+=
+\sum_{p\le x}
+\left(
+\rho_e(p)-\frac12 c_e(p)
+\right)
+=
+O\!\left(
+\sqrt{
+\sum_{p\le x}
+c_e(p)^2
+}
+\right).
+\]
+
+Equivalently,
+
+\[
+\frac{S_e(x)}
+{\sqrt{
+\sum_{p\le x}
+c_e(p)^2
+}}
+=
+O(1).
+\]
+
+This states that prime frontier imbalance exhibits square-root cancellation relative to its primitive measurement scale.
+
+
+\section{Mirror-Phase Cancellation in Reduced Residue Classes}
+
+The global centering of primes near $1/2$ is not merely a pooled averaging phenomenon. When primes are separated into reduced residue classes, large structured phase biases appear. These biases cancel under the mirror pairing
+
+\[
+a \longleftrightarrow -a \pmod q.
+\]
+
+For a reduced residue class $a \pmod q$, define
+
+\[
+S_e(x;q,a)
+=
+\sum_{\substack{p\le x\\ p\equiv a\!\!\!\pmod q}}
+\left(
+\rho_e(p)-\frac12c_e(p)
+\right),
+\]
+
+and
+
+\[
+V_e(x;q,a)
+=
+\sum_{\substack{p\le x\\ p\equiv a\!\!\!\pmod q}}
+c_e(p)^2.
+\]
+
+Define the mirror-balance residual
+
+\[
+M_e(x;q,a)
+=
+S_e(x;q,a)+S_e(x;q,-a),
+\]
+
+and the primitive phase charge
+
+\[
+\Phi_e(x;q,a)
+=
+S_e(x;q,a)-S_e(x;q,-a).
+\]
+
+The mirror residual measures how well the pair cancels back to frontier balance. The phase charge measures the internal anti-symmetric bias between the two congruence phases.
+
+For modulus $30$, shell power $e=10$, and cutoff $x=10^9$, the mirror pairs give:
+
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+Pair $(a,-a)$ & mean $a$ & mean $-a$ & drift $a$ & drift $-a$ & pair drift\\
+\midrule
+$(1,29)$ & 0.405325 & 0.594709 & -208.596 & 208.705 & 0.089\\
+$(7,23)$ & 0.416865 & 0.583152 & -186.738 & 186.788 & 0.034\\
+$(11,19)$ & 0.560074 & 0.439927 & 143.031 & -143.011 & 0.024\\
+$(13,17)$ & 0.428368 & 0.571607 & -164.948 & 164.887 & -0.045\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Thus, individual congruence classes can carry very large frontier imbalance, but their mirror pairs cancel almost exactly. In particular, for $q=30$ and $e=10$,
+
+\[
+S_{10}(x;30,a)+S_{10}(x;30,-a)
+\]
+
+remains small even when the individual summands have large opposite signs.
+
+This suggests that prime frontier balance is not random centering. It is organized by mirror-phase cancellation across congruence classes.
+
+\subsection*{Mirror-Phase Balance Conjecture}
+
+For fixed $e\ge2$, modulus $q$, and reduced residue class $a \pmod q$, define
+
+\[
+M_e(x;q,a)
+=
+S_e(x;q,a)+S_e(x;q,-a).
+\]
+
+Then
+
+\[
+\boxed{
+M_e(x;q,a)
+=
+O\!\left(
+\sqrt{
+V_e(x;q,a)+V_e(x;q,-a)
+}
+\right).
+}
+\]
+
+Equivalently,
+
+\[
+\frac{
+M_e(x;q,a)
+}{
+\sqrt{
+V_e(x;q,a)+V_e(x;q,-a)
+}
+}
+=
+O(1).
+\]
+
+This is the congruence-phase refinement of Prime Frontier Balance.
+
+\subsection*{Primitive Phase Charge Law}
+
+The anti-symmetric difference
+
+\[
+\Phi_e(x;q,a)
+=
+S_e(x;q,a)-S_e(x;q,-a)
+\]
+
+does not appear to behave like small random noise. It can be large and structured. The mirror data suggest that the global half-balance of primes is maintained by compensating phase charges across residue-class mirrors.
+
+This leads to a second research target:
+
+\[
+\boxed{
+\text{Describe }\Phi_e(x;q,a)\text{ as a structured primitive phase charge.}
+}
+\]
+
+The mirror symmetry $a\leftrightarrow -a$ suggests a possible bridge to Dirichlet characters and generalized prime-distribution error terms.
+
+\section{Interpretation}
+
+A composite possesses potential multiplicative closure channels.
+
+A prime possesses no nontrivial multiplicative closure.
+
+Therefore a prime remains on the frontier rather than collapsing toward a factor-aligned residue channel.
+
+This motivates:
+
+\[
+\text{Primehood is constructive frontier balance.}
+\]
+
+\section{Relation to Fermat}
+
+Fermat factorization writes
+
+\[
+N=A^2-B^2=(A-B)(A+B).
+\]
+
+Thus factoring is performed relative to the square-centered coordinate shell
+
+\[
+\sqrt N.
+\]
+
+In primitive-shell language this becomes
+
+\[
+c_2(N)
+=
+\lfloor \sqrt N\rfloor.
+\]
+
+The associated frontier residue is
+
+\[
+\rho_2(N)
+=
+N\bmod \lfloor \sqrt N\rfloor.
+\]
+
+Fermat identifies the first coordinate boundary. Primitive measurement studies the frontier residue left after that boundary is completed.
+
+\section{RH-Facing Form}
+
+The classical Riemann Hypothesis is equivalent to square-root-scale bounds on prime-counting errors.
+
+Prime Frontier Balance proposes a different primitive error term:
+
+\[
+S_e(x)
+=
+\sum_{p\le x}
+\left(
+\rho_e(p)-\frac12 c_e(p)
+\right).
+\]
+
+The mirror-phase refinement further separates this error by reduced residue class:
+
+\[
+S_e(x;q,a)
+=
+\sum_{\substack{p\le x\\ p\equiv a\!\!\!\pmod q}}
+\left(
+\rho_e(p)-\frac12 c_e(p)
+\right).
+\]
+
+This is not derived from analytic continuation. It is a discrete shell-residue observable.
+
+The central question is:
+
+\[
+\text{Is square-root cancellation in prime counting equivalent to}
+\]
+
+\[
+\text{square-root cancellation in primitive frontier imbalance?}
+\]
+
+The refined question is whether mirror-phase cancellation in residue classes is connected to the character cancellation underlying Dirichlet $L$-functions and generalized RH-type statements.
+
+\section{Missing Bridge Theorem}
+
+Determine the logical relationship between
+
+\[
+\text{RH}
+\]
+
+and
+
+\[
+S_e(x)
+=
+O\!\left(
+\sqrt{
+\sum_{p\le x}
+c_e(p)^2
+}
+\right).
+\]
+
+Three possibilities exist:
+
+\begin{enumerate}
+\item RH implies Prime Frontier Balance.
+\item Prime Frontier Balance implies RH.
+\item They are distinct but related prime-distribution laws.
+\end{enumerate}
+
+The mirror-phase data add a second bridge question. Determine the logical relationship between generalized RH-type cancellation in arithmetic progressions and
+
+\[
+M_e(x;q,a)
+=
+O\!\left(
+\sqrt{
+V_e(x;q,a)+V_e(x;q,-a)
+}
+\right).
+\]
+
+Equivalently, determine whether character-sum cancellation over primes controls the primitive phase charges
+
+\[
+\Phi_e(x;q,a)
+=
+S_e(x;q,a)-S_e(x;q,-a).
+\]
+
+This is now the primary unresolved theorem: connect primitive frontier balance and mirror-phase cancellation to known RH/GRH-equivalent prime error terms.
+
+\section{Future Tests}
+
+\begin{enumerate}
+\item Extend computations beyond $10^9$.
+\item Compare against odd composites and random odd samples at larger scales.
+\item Study reduced residue classes for wheel moduli $8,10,12,24,30,60,210$.
+\item Track
+\[
+D_e(x)
+=
+\frac{S_e(x)}
+{\sqrt{V_e(x)}}
+\]
+over logarithmic cutoffs.
+\item Track mirror-pair drift
+\[
+\frac{
+M_e(x;q,a)
+}{
+\sqrt{
+V_e(x;q,a)+V_e(x;q,-a)
+}
+}
+\]
+for each reduced residue pair.
+\item Track primitive phase charge
+\[
+\Phi_e(x;q,a)
+=
+S_e(x;q,a)-S_e(x;q,-a).
+\]
+\item Seek explicit connections with weighted prime sums, Dirichlet characters, prime-counting error terms, RH, and GRH.
+\end{enumerate}
+
+\section{Conclusion}
+
+The frontier residue
+
+\[
+\rho_e(p)
+=
+p\bmod \lfloor p^{1/e}\rfloor
+\]
+
+provides a discrete primitive measurement of prime position relative to completed lower power shells.
+
+Empirically, primes remain centered near
+
+\[
+\frac12.
+\]
+
+This leads naturally to the Prime Frontier Balance Conjecture:
+
+\[
+S_e(x)
+=
+O\!\left(
+\sqrt{
+\sum_{p\le x}
+c_e(p)^2
+}
+\right).
+\]
+
+The missing theorem is whether this primitive frontier balance is a consequence of RH, an equivalent reformulation, or an independent law of prime structure.
+
+The mirror-phase data sharpen this question. Prime frontier balance appears to be globally centered because opposite reduced residue phases carry compensating primitive phase charges. This suggests that the bridge to RH may pass through arithmetic progressions, Dirichlet characters, and GRH-type cancellation rather than through the pooled prime sequence alone.
+
+\[
+\boxed{
+\text{coordinate shell}
+\rightarrow
+\text{frontier residue}
+\rightarrow
+\text{constructive half-balance}
+}
+\]
+
+and for primes,
+
+\[
+\boxed{
+\text{no factor closure}
+\rightarrow
+\text{frontier balance at }\frac12.
+}
+\]
+
+\end{document}

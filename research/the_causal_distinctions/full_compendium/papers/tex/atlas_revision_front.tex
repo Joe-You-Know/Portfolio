@@ -1,0 +1,41 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,mathtools,microtype}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\begin{document}
+\thispagestyle{empty}
+\begin{center}
+{\Large\bfseries October 2026 Revision Note}\\[0.4em]
+{\large A Complete Quotient--Remainder Atlas for Elliptic-Curve Scalar Transport}\\[0.35em]
+{\normalsize Joseph Fredrickson --- Causal Mathematics}
+\end{center}
+
+\textbf{Integration note.}
+This revision preserves the original proof spine through page 31 and replaces the back matter beginning with the continuation of Section 13.  It adds a new Section 13.4, \emph{Inverse-free shell resolution and local recovery closure}, and updates the proof-status, discussion, conclusion, and reproducibility checklist.  The original source \texttt{.tex} was not present in the project bundle; the accompanying patch source is therefore supplied separately so these pages can be merged into the canonical source when available.
+
+\textbf{Revised abstract (supersedes the original abstract for this revision).}
+We develop a quotient--remainder (QR) framework for constructive scalar transport on prime-order elliptic-curve control systems, with emphasis on the interfaces required for point-only public computation.  The paired-neighbor Euclidean atlas is completed by interior, start-boundary, terminal-boundary, and reflection-midpoint charts; the public adjacent $n/p$ straddling packet gives the half resolver; and a retained full-quotient mixed ledger gives deterministic public source-sector discrimination.  Euclidean termination supplies the correctness spine, while constant-depth join measurements are retained only as acceleration evidence.
+
+This revision adds an independent inverse-free doubling channel on curves of the form $y^2=x^3+7$.  Centering the ordinate lift $\widetilde y\in(-p/2,p/2]$ removes the orientation artifact introduced by the canonical nonnegative representative.  For a two-doubling chain $P_0\mapsto P_1\mapsto P_2$, the potentially exceptional region reduces to the public shell
+\[
+S=x_1^2+6x_0^2<p,
+\]
+where the signed-$y$ normalization frame is exactly $B_y=4p+S$.  A second QR reduction yields a proved five-symbol shell quotient $\alpha\in\{0,1,2,3,4\}$, a binary carry $\beta\in\{-1,0\}$, and a ternary signed-$y$ quotient $\tau\in\{-1,0,1\}$.  All thirty nominal triples are lawfully reachable in targeted control searches, but only six satisfy the quotient-tie equation $\tau=\alpha-2+\beta$ and reach a remainder stage.
+
+On those six fibers the next centered carry $\chi$ is ternary when $\beta=0$ and is restricted to $\{0,1\}$ when $\beta=-1$; the exclusion of $\chi=-1$ in the latter sector is exact.  The six surviving final fibers then collapse to one common normalized law.  More importantly, the intermediate carries are unnecessary for the terminal decision: if $r_Z$ is the centered signed-$y$ remainder and $r_\beta$ the preceding shell remainder, then the lower half-cell margin satisfies the exact compiler
+\[
+\boxed{\;pM_-=2B_xr_Z-r_\beta\;},
+\qquad
+M_-=B_xB_y+2(E_xB_y+E_yB_x).
+\]
+Thus the local inverse-free selector terminates in one public bounded-remainder comparison.  The finite quotient labels alone do not determine its sign; the retained remainders are essential.  This closes the local point-side selector but is kept logically distinct from source attachment: using this new channel as an alternative scalar-recovery step still requires an exact proof that its terminal sign equals the corresponding source-side half/sector predicate.
+
+\textbf{Revision status.}
+Exact algebraic identities, exact interval bounds, exhaustive/targeted finite-control reachability measurements, and global source-attachment claims are separated explicitly in the revised back matter.  The original Atlas recovery spine is not replaced by the new shell channel; the new channel is an independently compiled local resolver and a candidate attachment interface.
+\end{document}

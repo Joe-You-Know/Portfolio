@@ -1,0 +1,834 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+
+\newtheorem{definition}{Definition}
+\newtheorem{theorem}{Theorem}
+\newtheorem{law}{Law}
+\newtheorem{conjecture}{Conjecture}
+\newtheorem{remark}{Remark}
+
+\title{Prime Frontier Balance, Mirror-Phase Cancellation, and the Semiprime Orthogonalization Law:\\
+A Discrete Primitive-Measure Framework for Prime and Factor Structure}
+\author{Joseph Fredrickson}
+\date{Updated June 2, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We develop a discrete primitive-measure framework for prime residue and factor structure using lower power shells, frontier residues, mirror-phase cancellation, and semiprime orthogonalization. For every integer $N>1$ and exponent $e\ge 2$, define $c_e(N)=\lfloor N^{1/e}\rfloor$. Then $N$ admits the exact finite decomposition
+\[
+N=c_e^e+\kappa_e c_e+\rho_e,\qquad 0\le \rho_e<c_e,
+\]
+where $\rho_e=N\bmod c_e$ is a root-bounded frontier residue. This decomposition requires no integral, derivative, analytic continuation, or limiting primitive.
+
+For primes $p$, the normalized frontier residue $r_e(p)=\rho_e(p)/c_e(p)$ remains empirically centered near the primitive half-channel. Odd composites drift below this midpoint, suggesting that primes preserve frontier balance while composites leak into closure-bias.
+
+Separating primes by reduced residue classes reveals that individual classes may carry large primitive phase charge, but mirror pairs $a\leftrightarrow -a\pmod q$ cancel almost exactly. For $q=30$, $e=10$, and $x=10^9$, the residue-class signal is overwhelmingly anti-symmetric. A root-shell decomposition shows that this large phase charge is almost entirely explained by a finite CRT/root-shell main term. After subtracting this term, the remaining prime-specific residual is small on the expected square-root scale.
+
+This update adds the Semiprime Orthogonalization Law. For an odd semiprime $N=pq$ with odd factors $p\le q$, define
+\[
+A=\frac{p+q}{2},\qquad B=\frac{q-p}{2}.
+\]
+Then
+\[
+N=A^2-B^2,
+\]
+and the orthogonal occupation ratio satisfies
+\[
+\frac{N}{A^2}=1-\left(\frac{B}{A}\right)^2.
+\]
+Thus a semiprime is not merely a coordinate rectangle $pq$; it is an orthogonal square completion $A^2$ with a square-shaped unbalanced defect $B^2$ removed. Classical trigonometric language is used here only as a translation layer from constructive factor geometry into an orthogonal coordinate frame. The central future problem is to determine whether primitive frontier residuals and orthogonal semiprime defects can be combined into a non-sieve factor localization method.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+\section{Introduction}
+Classical analytic number theory studies primes through objects such as $\zeta(s)$, $L(s,\chi)$, $\pi(x)$, and $\psi(x)$. These are powerful coordinate and analytic tools, but they do not begin from a finite constructive primitive. Integrals, derivatives, analytic continuation, and limiting arguments accumulate or transform already-defined quantities. They do not, by themselves, specify which finite primitive object is being measured.
+
+This paper begins with a different object: the residue left after an integer fills a completed lower power shell. Instead of beginning with an infinite series, an integral representation, or a complex variable, we begin with the exact finite decomposition
+\[
+N=c_e^e+\kappa_e c_e+\rho_e,\qquad 0\le \rho_e<c_e.
+\]
+For primes, this frontier residue appears to remain balanced around the midpoint of the active root channel. For composites, hidden multiplicative closure biases the residue field downward.
+
+The first major observation is not merely that
+\[
+\frac{\rho_e(p)}{c_e(p)}\approx \frac12
+\]
+on average. The stronger observation is that when primes are separated into congruence classes, large structured imbalances appear, but mirror classes $a$ and $-a\pmod q$ cancel almost exactly. Decomposing further by the active root $c=\lfloor p^{1/e}\rfloor$ shows that the large phase charge is mostly a finite CRT/root-shell effect. The remaining residual is the part that should be compared to RH/GRH-style error terms.
+
+This update adds the factor side of the same primitive program. Semiprimes should not be measured only as coordinate products $pq$, nor should they be prematurely forced into a regular triangle. The factor legs $p$ and $q$ must be translated toward an orthogonal square frame. The correct exact law is
+\[
+pq=\left(\frac{p+q}{2}\right)^2-\left(\frac{q-p}{2}\right)^2.
+\]
+The term $A^2$ is the orthogonal square completion and $B^2$ is the remaining unbalanced square defect. This is not a smoothing approximation. It is an exact finite law for odd semiprimes.
+
+The conceptual chain is therefore extended:
+\[
+\text{coordinate shell}\to \text{frontier residue}\to \text{mirror phase}\to \text{finite main term}\to \text{prime residual}\to \text{semiprime orthogonal defect}.
+\]
+
+\section{Primitive Motivation}
+The primitive-measure viewpoint distinguishes coordinate representation from constructive primitive measure. Coordinate geometry may use rectangles, squares, cubes, and orthogonal scaffolds. Constructive geometry asks what primitive actually consumes or completes measure.
+
+In two dimensions, the coordinate rectangle has area
+\[
+A_{\square}=bh,
+\]
+whereas the minimal triangular construction occupies a half-relation relative to the coordinate rectangle. The usual coordinate expression writes
+\[
+A_{\triangle}=\frac12 bh.
+\]
+However, in a finite primitive-measure setting the fraction is not treated as a literal fractional primitive output. Rather, the coordinate rectangle is understood as a two-triangle completion. The half is a relation of construction, not a permission to produce non-integer primitive matter.
+
+Thus the coordinate-coordinate product and the constructive completion are not the same object. This distinction motivates the frontier residue framework: when a coordinate shell is completed, the remaining frontier residue should be studied directly rather than replaced by an analytic-limit object.
+
+For primes, the frontier residue empirically centers at the same half-channel:
+\[
+r_e(p)=\frac{\rho_e(p)}{c_e(p)}\approx \frac12.
+\]
+The purpose of this paper is to formalize this observation, test it at scale, refine it by residue class and root shell, and then extend the primitive view into semiprime factor geometry.
+
+\section{Power-Shell Primitive Decomposition}
+\begin{definition}[Power root and completed shell]
+Let $N>1$ and $e\ge 2$. Define the accessible lower power root
+\[
+c_e(N)=\lfloor N^{1/e}\rfloor.
+\]
+The completed lower $e$-power shell is
+\[
+P_e(N)=c_e(N)^e.
+\]
+\end{definition}
+
+\begin{definition}[Shell surplus]
+The shell surplus is
+\[
+\Delta_e(N)=N-c_e(N)^e.
+\]
+Since
+\[
+c_e^e\le N<(c_e+1)^e,
+\]
+this surplus satisfies
+\[
+0\le \Delta_e(N)<(c_e+1)^e-c_e^e.
+\]
+\end{definition}
+
+\begin{definition}[Strip carry and frontier residue]
+Decompose the surplus by Euclidean division against the root $c_e$:
+\[
+\Delta_e(N)=\kappa_e(N)c_e(N)+\rho_e(N),\qquad 0\le \rho_e(N)<c_e(N).
+\]
+The integer $\kappa_e(N)$ is the strip carry. The integer $\rho_e(N)$ is the frontier residue.
+\end{definition}
+
+\begin{theorem}[Power-Shell Carry Law]
+For every $N>1$ and $e\ge 2$, there exist unique integers $\kappa_e(N)$ and $\rho_e(N)$ such that
+\[
+N=c_e^e+\kappa_e c_e+\rho_e,\qquad 0\le \rho_e<c_e.
+\]
+Moreover,
+\[
+\rho_e(N)=N\bmod c_e(N).
+\]
+\end{theorem}
+
+\begin{proof}
+By definition,
+\[
+c_e^e\le N<(c_e+1)^e.
+\]
+Set $\Delta_e=N-c_e^e$. Euclidean division of $\Delta_e$ by $c_e$ gives unique integers $\kappa_e$ and $\rho_e$ satisfying
+\[
+\Delta_e=\kappa_e c_e+\rho_e,\qquad 0\le \rho_e<c_e.
+\]
+Therefore
+\[
+N=c_e^e+\kappa_e c_e+\rho_e.
+\]
+Since $c_e^e\equiv 0\pmod {c_e}$, we have $N\equiv \rho_e\pmod {c_e}$. The range condition makes $\rho_e$ exactly $N\bmod c_e$.
+\end{proof}
+
+\section{Prime Frontier Residue}
+\begin{definition}[Prime shell state]
+For a prime $p$, define its $e$-shell primitive state by
+\[
+P_e(p)=(c_e(p),\kappa_e(p),\rho_e(p)).
+\]
+\end{definition}
+
+\begin{definition}[Normalized frontier residue]
+Define
+\[
+r_e(p)=\frac{\rho_e(p)}{c_e(p)}.
+\]
+\end{definition}
+
+\begin{definition}[Centered primitive imbalance]
+Define
+\[
+I_e(p)=\rho_e(p)-\frac12 c_e(p).
+\]
+\end{definition}
+
+\begin{definition}[Cumulative prime frontier imbalance]
+Define
+\[
+S_e(x)=\sum_{p\le x} I_e(p)=\sum_{p\le x}\left(\rho_e(p)-\frac12 c_e(p)\right).
+\]
+\end{definition}
+
+\begin{definition}[Natural variance scale and drift]
+Define
+\[
+V_e(x)=\sum_{p\le x} c_e(p)^2
+\]
+and
+\[
+D_e(x)=\frac{S_e(x)}{\sqrt{V_e(x)}}.
+\]
+The quantity $S_e(x)$ is the basic prime frontier error term. The conjectural square-root statement is that $D_e(x)$ remains bounded as $x$ grows.
+\end{definition}
+
+\section{Global Empirical Balance}
+This section records prime frontier balance data for powers
+\[
+e\in\{2,3,4,5,6,8,10\}.
+\]
+
+\subsection*{Test up to $x=200{,}000$}
+Prime count: $17{,}984$.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$e$ & mean $r_e$ & $S_e(x)$ & $\sqrt{V_e(x)}$ & $D_e(x)$\\
+\midrule
+2 & 0.501653 & 5540.0 & 41284.86 & 0.134\\
+3 & 0.501751 & 1597.5 & 5886.93 & 0.271\\
+4 & 0.501505 & 402.5 & 2209.98 & 0.182\\
+5 & 0.500077 & 27.0 & 1219.79 & 0.022\\
+6 & 0.500170 & 57.5 & 814.17 & 0.071\\
+8 & 0.498647 & -18.5 & 487.39 & -0.038\\
+10 & 0.495033 & -96.0 & 362.63 & -0.265\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{Test up to $x=1{,}000{,}000$}
+Prime count: $78{,}498$.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$e$ & mean $r_e$ & $S_e(x)$ & $\sqrt{V_e(x)}$ & $D_e(x)$\\
+\midrule
+2 & 0.500422 & 4426.5 & 193648.22 & 0.023\\
+3 & 0.500580 & 2349.0 & 21181.15 & 0.111\\
+4 & 0.500699 & 1165.5 & 6990.72 & 0.167\\
+5 & 0.500450 & 480.0 & 3565.47 & 0.135\\
+6 & 0.500034 & 55.5 & 2246.80 & 0.025\\
+8 & 0.499710 & -16.5 & 1270.51 & -0.013\\
+10 & 0.498921 & -82.0 & 822.27 & -0.100\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{Test up to $x=1{,}000{,}000{,}000$}
+Prime count: $50{,}847{,}534$.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$e$ & mean $r_e$ & $S_e(x)$ & $\sqrt{V_e(x)}$ & $D_e(x)$\\
+\midrule
+2 & 0.500027 & 3960042.0 & 157284600 & 0.025\\
+3 & 0.499982 & -269031.5 & 5459519 & -0.049\\
+4 & 0.500007 & 31311.5 & 1022353 & 0.031\\
+5 & 0.499991 & -19593.0 & 373711 & -0.052\\
+6 & 0.500022 & 29666.5 & 190462 & 0.156\\
+8 & 0.500008 & 4699.0 & 81207 & 0.058\\
+10 & 0.500007 & 2412.5 & 47392 & 0.051\\
+\bottomrule
+\end{tabular}
+\end{center}
+At $10^9$, the normalized drift remains small for every tested shell power.
+
+\section{Composite Closure Bias}
+The prime data should be compared against odd composites and all odds. Empirical tests through $10^8$ show that odd composites do not remain centered. They drift below the midpoint, and the negative drift strengthens as shell power increases.
+
+For $x=100{,}000{,}000$, the odd-composite means and normalized drifts were:
+\begin{center}
+\begin{tabular}{rrr}
+\toprule
+$e$ & odd-composite mean $r_e$ & composite drift\\
+\midrule
+2 & 0.499860 & -0.653\\
+3 & 0.499088 & -5.180\\
+4 & 0.496138 & -23.626\\
+5 & 0.490695 & -58.855\\
+6 & 0.483569 & -105.330\\
+8 & 0.453775 & -310.741\\
+10 & 0.440827 & -364.329\\
+\bottomrule
+\end{tabular}
+\end{center}
+This motivates the interpretation:
+\[
+\text{prime} = \text{frontier balance},\qquad \text{composite}=\text{closure bias}.
+\]
+The word ``bias'' here is empirical and descriptive. It indicates that composites have internal multiplicative channels that can pull the frontier residue away from the balanced midpoint.
+
+\section{Prime Frontier Balance Conjecture}
+\begin{conjecture}[Prime Frontier Balance]
+For fixed $e\ge 2$,
+\[
+S_e(x)=\sum_{p\le x}\left(\rho_e(p)-\frac12c_e(p)\right)=O\left(\sqrt{\sum_{p\le x}c_e(p)^2}\right).
+\]
+Equivalently,
+\[
+D_e(x)=\frac{S_e(x)}{\sqrt{V_e(x)}}=O(1).
+\]
+\end{conjecture}
+This conjecture says that prime frontier imbalance exhibits square-root cancellation relative to its primitive measurement scale.
+
+\section{Residue-Class Frontier Sums}
+To refine the global balance, separate primes by reduced residue class.
+
+\begin{definition}[Residue-class frontier sum]
+For modulus $q$ and reduced residue class $a\pmod q$, define
+\[
+S_e(x;q,a)=\sum_{\substack{p\le x\\ p\equiv a\pmod q}}\left(\rho_e(p)-\frac12c_e(p)\right).
+\]
+\end{definition}
+
+\begin{definition}[Residue-class variance scale]
+Define
+\[
+V_e(x;q,a)=\sum_{\substack{p\le x\\ p\equiv a\pmod q}}c_e(p)^2.
+\]
+\end{definition}
+The global sum is recovered by adding over reduced residue classes, up to the finitely many primes dividing $q$:
+\[
+S_e(x)\approx \sum_{a\in(\mathbb Z/q\mathbb Z)^\times}S_e(x;q,a).
+\]
+
+\section{Mirror-Phase Cancellation}
+The global balance of primes is not merely random pooled centering. Individual residue classes can carry large structured drift, but mirror pairs cancel.
+
+\begin{definition}[Mirror-balance residual]
+For a reduced residue class $a\pmod q$, define
+\[
+M_e(x;q,a)=S_e(x;q,a)+S_e(x;q,-a).
+\]
+\end{definition}
+
+\begin{definition}[Primitive phase charge]
+Define
+\[
+\Phi_e(x;q,a)=S_e(x;q,a)-S_e(x;q,-a).
+\]
+\end{definition}
+The mirror residual $M_e$ measures how well the pair cancels back to frontier balance. The phase charge $\Phi_e$ measures the anti-symmetric component.
+
+For $q=30$, $e=10$, and $x=10^9$, the mirror pairs give:
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+Pair $(a,-a)$ & mean $a$ & mean $-a$ & drift $a$ & drift $-a$\\
+\midrule
+$(1,29)$ & 0.405325 & 0.594709 & -208.596 & 208.705\\
+$(7,23)$ & 0.416865 & 0.583152 & -186.738 & 186.788\\
+$(11,19)$ & 0.560074 & 0.439927 & 143.031 & -143.011\\
+$(13,17)$ & 0.428368 & 0.571607 & -164.948 & 164.887\\
+\bottomrule
+\end{tabular}
+\end{center}
+The individual classes carry large drift, but mirror pairs cancel almost exactly.
+
+\begin{conjecture}[Mirror-Phase Balance]
+For fixed $e\ge 2$, modulus $q$, and reduced residue class $a\pmod q$,
+\[
+M_e(x;q,a)=O\left(\sqrt{V_e(x;q,a)+V_e(x;q,-a)}\right).
+\]
+\end{conjecture}
+The data indicate that $M_e$ is small even when $\Phi_e$ is large.
+
+\section{Even/Odd Decomposition Under $a\mapsto -a$}
+For a fixed modulus $q$, the residue-class frontier signal can be decomposed into its even and odd parts under the involution
+\[
+a\mapsto -a\pmod q.
+\]
+The even component is represented by
+\[
+M_e(x;q,a)=S_e(x;q,a)+S_e(x;q,-a),
+\]
+while the odd component is represented by
+\[
+\Phi_e(x;q,a)=S_e(x;q,a)-S_e(x;q,-a).
+\]
+For $q=30$, $e=10$, and $x=10^9$, the measured energy split was
+\[
+\text{even energy fraction}=0.00000005,
+\]
+\[
+\text{odd energy fraction}=0.99999995.
+\]
+Equivalently, the odd/even energy ratio was approximately
+\[
+21{,}423{,}452.82.
+\]
+Thus the residue-class signal is almost entirely anti-symmetric under $a\mapsto -a$. This motivates studying $\Phi_e$ as a structured primitive phase charge rather than as random noise.
+
+\section{Root-Shell Refinement}
+The phase charge becomes clearer when decomposed by the actual active shell root
+\[
+c=\lfloor p^{1/e}\rfloor.
+\]
+
+\begin{definition}[Root-refined residue-class frontier sum]
+Define
+\[
+S_e(x;q,a,c)=\sum_{\substack{p\le x\\p\equiv a\pmod q\\\lfloor p^{1/e}\rfloor=c}}\left(\rho_e(p)-\frac12c\right).
+\]
+\end{definition}
+
+\begin{definition}[Root-refined prime count]
+Define
+\[
+N_e(x;q,a,c)=\#\{p\le x:p\equiv a\pmod q,\ \lfloor p^{1/e}\rfloor=c\}.
+\]
+\end{definition}
+Then
+\[
+S_e(x;q,a)=\sum_c S_e(x;q,a,c).
+\]
+For high powers such as $e=10$, the active roots are small even when $x$ is large. For example, at $x=10^9$,
+\[
+\lfloor (10^9)^{1/10}\rfloor=7.
+\]
+Thus for $e=10$, all primes up to $10^9$ lie in only the root shells $c=1,2,3,4,5,6,7$.
+
+\section{CRT/Root-Shell Main Term}
+The large phase charge is mostly forced by finite congruence geometry. For fixed $q$, $a$, and $c$, consider residues modulo
+\[
+L=\operatorname{lcm}(q,c).
+\]
+Among residues $r\pmod L$ satisfying
+\[
+r\equiv a\pmod q,\qquad \gcd(r,L)=1,
+\]
+compute the average centered frontier residue
+\[
+\mu(q,a,c)=\operatorname{Avg}\left(r\bmod c-\frac12c\right).
+\]
+
+\begin{definition}[CRT/root-shell main term]
+Define the finite CRT/root-shell main term by
+\[
+\mu(q,a,c)N_e(x;q,a,c).
+\]
+\end{definition}
+
+\begin{definition}[Prime-specific root-shell residual]
+Define
+\[
+E_e(x;q,a,c)=S_e(x;q,a,c)-\mu(q,a,c)N_e(x;q,a,c).
+\]
+Thus
+\[
+S_e(x;q,a,c)=\mu(q,a,c)N_e(x;q,a,c)+E_e(x;q,a,c).
+\]
+The first term is finite boundary geometry. The second term is the prime-specific residual.
+\end{definition}
+
+\section{Empirical CRT Main-Term Decomposition}
+For $q=30$, $e=10$, and $x=10^9$, the observed mirror phase charges are almost completely explained by the CRT/root-shell main term.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+Pair & observed $\Phi$ & CRT-predicted $\Phi$ & residual & residual/observed\\
+\midrule
+$(1,29)$ & -6992063.0 & -6993380.5 & 1317.5 & 0.0188\%\\
+$(7,23)$ & -6258921.0 & -6259220.5 & 299.5 & 0.0048\%\\
+$(11,19)$ & 4792706.5 & 4790722.5 & 1984.0 & 0.0414\%\\
+$(13,17)$ & -5526565.5 & -5525846.0 & -719.5 & 0.0130\%\\
+\bottomrule
+\end{tabular}
+\end{center}
+The large structured phase charge is therefore not unexplained noise. It is almost entirely a local finite boundary charge.
+
+\section{Root-Shell Source of the Phase Charge}
+At $e=10$ and $x=10^9$, the active roots are
+\[
+c=1,2,3,4,5,6,7.
+\]
+For $q=30$, the dominant phase charge comes from roots that interact strongly with $30$, especially $c=3$, $c=5$, and $c=6$.
+
+Summing across all $q=30$ mirror pairs at $x=10^9$ gives:
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$c$ & observed odd charge & CRT-predicted odd charge & residual\\
+\midrule
+1 & -0.5 & -0.5 & 0.0\\
+2 & 0.0 & 0.0 & 0.0\\
+3 & -19017.5 & -19017.5 & 0.0\\
+4 & 86.0 & 0.0 & 86.0\\
+5 & -2203504.5 & -2203504.5 & 0.0\\
+6 & -11765202.0 & -11765202.0 & 0.0\\
+7 & 2795.5 & 0.0 & 2795.5\\
+\bottomrule
+\end{tabular}
+\end{center}
+The main charge at $c=3,5,6$ is exactly explained by CRT/root-shell geometry. Since $7$ is coprime to $30$, the CRT center predicts no phase charge at $c=7$; the remaining $c=7$ signal is therefore a prime-distribution residual rather than a forced wheel artifact. Even there, the residual remains small on the natural variance scale.
+
+\section{Residual Square-Root Cancellation}
+The refined object of study is no longer the raw phase charge. The raw charge contains a deterministic finite main term. The prime-distribution object is the residual after subtracting that term.
+
+\begin{conjecture}[Root-Shell Residual Square-Root Cancellation]
+For fixed $e$, $q$, $a$, and $c$,
+\[
+E_e(x;q,a,c)=O\left(c\sqrt{N_e(x;q,a,c)}\right).
+\]
+Equivalently, after summing over active root shells,
+\[
+\sum_c E_e(x;q,a,c)=O\left(\sqrt{\sum_c N_e(x;q,a,c)c^2}\right).
+\]
+\end{conjecture}
+This is the most precise RH/GRH-facing conjecture in the prime frontier portion of the paper. It states that once the finite CRT/root-shell main term is removed, the remaining prime-specific frontier error is square-root small.
+
+\section{The Semiprime Orthogonalization Law}
+The prime frontier framework studies residues after a completed lower power shell. Factorization requires a second primitive question: what finite constructive object generates the coordinate product $N=pq$?
+
+A semiprime should not be treated only as a coordinate rectangle. Nor should it be prematurely forced into a regular triangular state. A regular triangle is the balanced primitive reference, but semiprimes may be highly unbalanced. The key is to translate the two factor legs into an orthogonal square completion and then measure the leftover imbalance.
+
+\begin{law}[Semiprime Orthogonalization Law]
+Let $N=pq$ be an odd semiprime with odd factors $p\le q$. Define
+\[
+A=\frac{p+q}{2},\qquad B=\frac{q-p}{2}.
+\]
+Then $A$ and $B$ are integers and
+\[
+N=A^2-B^2.
+\]
+Equivalently,
+\[
+\frac{N}{A^2}=1-\left(\frac{B}{A}\right)^2.
+\]
+The term $A^2$ is the orthogonal square completion of the factor pair, and $B^2$ is the square-shaped unbalanced defect.
+\end{law}
+
+\begin{proof}
+Since $p$ and $q$ are odd, $p+q$ and $q-p$ are even, so $A,B\in\mathbb Z$. Then
+\[
+A^2-B^2=\left(\frac{p+q}{2}\right)^2-\left(\frac{q-p}{2}\right)^2
+=\frac{(p+q)^2-(q-p)^2}{4}.
+\]
+Expanding,
+\[
+(p+q)^2-(q-p)^2=(p^2+2pq+q^2)-(q^2-2pq+p^2)=4pq.
+\]
+Therefore
+\[
+A^2-B^2=pq=N.
+\]
+Dividing by $A^2$ gives
+\[
+\frac{N}{A^2}=1-\frac{B^2}{A^2}=1-\left(\frac{B}{A}\right)^2.
+\]
+\end{proof}
+
+\begin{remark}[Why this is called a law]
+The term ``law'' is used here for the exact finite identity governing odd semiprime orthogonalization. The empirical and conjectural work lies in connecting this law to frontier-residue localization and non-sieve factor recovery. The law itself is exact.
+\end{remark}
+
+\section{Trigonometric Translation Layer}
+The Semiprime Orthogonalization Law can be expressed in trigonometric language, but this paper does not attempt to rederive sine, cosine, or tangent from constructive primitive geometry. Classical trigonometry is used only as a coordinate translation layer.
+
+Define the orthogonal occupation ratio
+\[
+\sigma(N)=\frac{N}{A^2}.
+\]
+Define the unbalance ratio
+\[
+\beta(N)=\frac{B}{A}=\frac{q-p}{q+p}.
+\]
+Then the law becomes
+\[
+\sigma(N)+\beta(N)^2=1.
+\]
+If one chooses a classical angular parameter $\theta$, then one may set
+\[
+\sigma(N)=\sin\theta
+\]
+or alternatively define a square-rooted occupation ratio $\sqrt{\sigma(N)}$. This paper does not require either convention. The exact constructive content is the ratio identity
+\[
+\frac{N}{A^2}=1-\left(\frac{B}{A}\right)^2.
+\]
+
+\begin{remark}[On tangent]
+In this framework tangent is not taken as a primitive. It is a derivative ratio of coordinate translations, and therefore belongs downstream of constructive measurement. The primitive objects are the orthogonal occupation ratio $N/A^2$ and the unbalanced defect ratio $B^2/A^2$.
+\end{remark}
+
+\section{Why Fermat Is Not Enough}
+Fermat factorization writes
+\[
+N=A^2-B^2=(A-B)(A+B).
+\]
+Classically, one begins near $\lceil\sqrt N\rceil$ and searches upward for a square defect.
+
+The constructive interpretation changes the emphasis. The true orthogonal square side is not necessarily close to $\sqrt N$. It is
+\[
+A=\frac{p+q}{2}.
+\]
+When $p$ and $q$ are balanced, $A\approx \sqrt N$, so Fermat is efficient. When $p$ and $q$ are unbalanced, $A$ can be very far from $\sqrt N$. Thus Fermat balances the coordinate product near the nearest coordinate square, but the Semiprime Orthogonalization Law identifies the true square completion generated by the factor legs.
+
+The remaining unbalanced part is
+\[
+A^2-N=B^2.
+\]
+This defect is not a random remainder. It is the square of the factor imbalance.
+
+\section{Empirical Semiprime Orthogonalization}
+We tested odd semiprimes $N=pq\le 10{,}000{,}000$ with $p\le q$ and both factors odd. The test set contained $1{,}555{,}811$ semiprimes. For each semiprime, we computed
+\[
+A=\frac{p+q}{2},\qquad B=\frac{q-p}{2},\qquad \sigma=\frac{N}{A^2},\qquad \delta=\frac{B^2}{A^2}.
+\]
+The identity
+\[
+\sigma+\delta=1
+\]
+held to numerical roundoff.
+
+Grouping by factor ratio $p/q$ gives:
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$p/q$ range & count & mean $N/A^2$ & mean $A/\sqrt N$ & mean $B^2/A^2$\\
+\midrule
+$0$ to $0.001$ & 924343 & 0.000470 & 163.960 & 0.999530\\
+$0.001$ to $0.005$ & 159159 & 0.009747 & 10.972 & 0.990253\\
+$0.005$ to $0.01$ & 65371 & 0.028413 & 6.019 & 0.971587\\
+$0.01$ to $0.05$ & 145595 & 0.093499 & 3.517 & 0.906501\\
+$0.05$ to $0.1$ & 61127 & 0.249626 & 2.024 & 0.750374\\
+$0.1$ to $0.25$ & 80114 & 0.475610 & 1.470 & 0.524390\\
+$0.25$ to $0.5$ & 60055 & 0.768823 & 1.144 & 0.231177\\
+$0.5$ to $1.0$ & 60047 & 0.961878 & 1.020 & 0.038122\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+This table shows the sharp distinction between coordinate square balancing and true orthogonal square completion. For balanced semiprimes, $A$ is close to $\sqrt N$. For highly unbalanced semiprimes, the true orthogonal square side $A$ can be orders of magnitude larger than $\sqrt N$. In the most skewed bucket, the mean value of $A/\sqrt N$ was approximately $164$.
+
+Thus ordinary Fermat search begins at the wrong square for highly unbalanced semiprimes. The correct square is not the nearest coordinate square to $N$; it is the square induced by the factor legs.
+
+\section{Constructive Meaning of the Unbalanced Defect}
+The law
+\[
+N=A^2-B^2
+\]
+may look classical, but the primitive interpretation is different. It says that the coordinate semiprime is an orthogonal square completion with a square-shaped imbalance removed:
+\[
+\text{semiprime coordinate area}=\text{orthogonal square completion}-\text{unbalanced square defect}.
+\]
+The unbalanced defect is
+\[
+B^2=\left(\frac{q-p}{2}\right)^2.
+\]
+The normalized defect is
+\[
+\frac{B^2}{A^2}=\left(\frac{q-p}{q+p}\right)^2.
+\]
+This quantity is a direct measure of factor imbalance. It is zero only for a prime square $p=q$, small for balanced semiprimes, and close to one for highly skewed factor pairs.
+
+This gives a causal-root interpretation of factorization:
+\[
+N\to A^2\to B^2\to (A-B,A+B)=(p,q).
+\]
+A sieve eliminates candidate divisors. Orthogonalization reconstructs the factor-generating square and its imbalance defect.
+
+\section{Frontier Residues and Orthogonal Defects}
+The next bridge is to combine the prime frontier residue framework with the semiprime orthogonalization law. The frontier framework says that after a completed lower power shell, the residue
+\[
+\rho_e(N)=N\bmod \lfloor N^{1/e}\rfloor
+\]
+is not discarded noise. It is the primitive object being measured.
+
+For semiprimes, the analogous object is the square defect
+\[
+B^2=A^2-N.
+\]
+The proposed factor-localization object is therefore not the raw coordinate product $N$ alone, but the coupled state
+\[
+\mathcal S_e(N;A)=\left(A,\ B^2=A^2-N,\ \rho_e(A^2),\ \rho_e(B^2),\ \rho_e(N)\right),
+\]
+with the constraint that $A\pm B$ must be prime-like frontier-balanced states.
+
+This suggests a post-sieve factorization program:
+\begin{enumerate}[label=\arabic*.]
+\item Identify admissible orthogonal square frames $A^2$.
+\item Measure the defect $B^2=A^2-N$ as a constructive imbalance, not a random leftover.
+\item Require $B^2$ to be a perfect square.
+\item Recover $p=A-B$ and $q=A+B$.
+\item Test whether the recovered factor states preserve prime frontier balance and mirror-phase constraints.
+\end{enumerate}
+The difficult step is no longer divisibility filtering. It is localization of the correct orthogonal square frame.
+
+\section{Relation to Fermat}
+Fermat factorization is not discarded. It is reinterpreted.
+
+Classically, Fermat says:
+\[
+N=A^2-B^2.
+\]
+The constructive law says:
+\[
+A^2=\text{orthogonal square completion},\qquad B^2=\text{unbalanced square defect}.
+\]
+Fermat begins near $\sqrt N$ because when $p$ and $q$ are close,
+\[
+\frac{p+q}{2}\approx \sqrt{pq}.
+\]
+But for skewed factors, the actual square completion satisfies
+\[
+\frac{A}{\sqrt N}=\frac{p+q}{2\sqrt{pq}},
+\]
+which can be very large. Thus Fermat is a balanced-factor special case of a broader orthogonalization law.
+
+\section{RH/GRH-Facing Bridge}
+The classical Riemann Hypothesis is equivalent to square-root-scale control of prime-counting error terms. Generalized RH similarly controls prime distribution in arithmetic progressions and character sums.
+
+Prime Frontier Balance proposes a discrete primitive error term:
+\[
+S_e(x)=\sum_{p\le x}\left(\rho_e(p)-\frac12c_e(p)\right).
+\]
+The mirror-phase refinement separates this by residue class:
+\[
+S_e(x;q,a)=\sum_{\substack{p\le x\\p\equiv a\pmod q}}\left(\rho_e(p)-\frac12c_e(p)\right).
+\]
+The root-shell refinement subtracts the finite CRT/root-shell main term:
+\[
+E_e(x;q,a,c)=S_e(x;q,a,c)-\mu(q,a,c)N_e(x;q,a,c).
+\]
+The central bridge problem remains:
+\[
+\text{Determine whether RH/GRH implies, is implied by, or is independent from square-root cancellation of } E_e.
+\]
+The semiprime law adds a second bridge problem:
+\[
+\text{Determine whether the orthogonal defect }B^2=A^2-N\text{ can be localized using primitive frontier residuals.}
+\]
+The most plausible connection is through weighted prime sums in arithmetic progressions and factor-state compatibility. The frontier residue function is a bounded arithmetic weight on each root shell, and after subtracting its local CRT mean, the remaining residual resembles a centered prime-distribution error term. Orthogonal semiprime localization then asks whether two such prime-like states can be reconstructed from a composite coordinate product.
+
+\section{Conjecture and Law Hierarchy}
+The framework yields the following hierarchy.
+
+\subsection*{L1. Power-Shell Carry Law}
+For every $N>1$ and $e\ge 2$,
+\[
+N=c_e^e+\kappa_e c_e+\rho_e,
+\qquad 0\le \rho_e<c_e,
+\qquad \rho_e=N\bmod c_e.
+\]
+
+\subsection*{C1. Prime Frontier Balance}
+\[
+S_e(x)=O\left(\sqrt{\sum_{p\le x}c_e(p)^2}\right).
+\]
+
+\subsection*{C2. Mirror-Phase Balance}
+\[
+M_e(x;q,a)=O\left(\sqrt{V_e(x;q,a)+V_e(x;q,-a)}\right).
+\]
+
+\subsection*{C3. CRT/Root-Shell Main-Term Decomposition}
+\[
+S_e(x;q,a,c)=\mu(q,a,c)N_e(x;q,a,c)+E_e(x;q,a,c).
+\]
+
+\subsection*{C4. Residual Square-Root Cancellation}
+\[
+E_e(x;q,a,c)=O\left(c\sqrt{N_e(x;q,a,c)}\right).
+\]
+
+\subsection*{L2. Semiprime Orthogonalization Law}
+For odd semiprime $N=pq$ with $p\le q$,
+\[
+N=A^2-B^2,
+\qquad A=\frac{p+q}{2},
+\qquad B=\frac{q-p}{2}.
+\]
+Equivalently,
+\[
+\frac{N}{A^2}=1-\left(\frac{B}{A}\right)^2.
+\]
+
+\subsection*{C5. Orthogonal Defect Localization}
+For semiprime $N=pq$, the correct square frame $A^2$ and square defect $B^2$ should be localizable by coupling primitive frontier residues of $N$, $A^2$, $B^2$, and the candidate factor states $A\pm B$.
+
+\subsection*{C6. RH/GRH Bridge}
+Determine whether residual square-root cancellation is a consequence of, equivalent to, or independent from RH/GRH-type prime error estimates, and whether this residual control can constrain semiprime orthogonal defect localization.
+
+\section{Future Work}
+The next research steps are:
+\begin{enumerate}[label=\arabic*.]
+\item Extend prime frontier computations beyond $10^9$.
+\item Test additional shell powers $e$.
+\item Test larger wheel moduli such as $60$, $210$, and $2310$.
+\item Compare primes, semiprimes, triprimes, odd composites, all odds, and random odd samples at larger scales.
+\item Track $D_e(x)=S_e(x)/\sqrt{V_e(x)}$ over logarithmic cutoffs.
+\item Track mirror-pair drift $M_e(x;q,a)/\sqrt{V_e(x;q,a)+V_e(x;q,-a)}$.
+\item Track primitive phase charge $\Phi_e(x;q,a)$.
+\item Track residuals $E_e(x;q,a,c)$ after subtracting the CRT/root-shell main term.
+\item Express the residual as a weighted prime sum and compare it with known RH/GRH-equivalent error estimates.
+\item Extend the semiprime orthogonalization test beyond $10^7$.
+\item Build an angle-free constructive translation for the ratios $N/A^2$ and $B^2/A^2$, avoiding reliance on idealized circular trigonometry.
+\item Determine whether tangent has any primitive meaning in this framework or whether it remains a derived coordinate artifact.
+\item Develop an algorithm that searches orthogonal square frames $A^2$ using frontier residual constraints rather than divisibility sieves.
+\end{enumerate}
+
+\section{Conclusion}
+The frontier residue
+\[
+\rho_e(p)=p\bmod \lfloor p^{1/e}\rfloor
+\]
+provides a discrete primitive measurement of prime position relative to completed lower power shells. Empirically, primes remain globally centered near the primitive half-channel while odd composites drift downward into closure-bias.
+
+Separating primes into reduced residue classes reveals large mirror-opposed phase charges. Decomposing those charges by active root shell shows that the large structured component is almost entirely a finite CRT/root-shell main term. Thus the refined prime structure is:
+\[
+\text{global half-balance}=\text{mirror-phase cancellation}+\text{CRT/root-shell main terms}+\text{small prime residual}.
+\]
+The proposed RH/GRH-facing object is not the raw frontier imbalance but the residual
+\[
+E_e(x;q,a,c)=S_e(x;q,a,c)-\mu(q,a,c)N_e(x;q,a,c).
+\]
+
+The semiprime update adds an exact factor law. For odd semiprime $N=pq$,
+\[
+N=\left(\frac{p+q}{2}\right)^2-\left(\frac{q-p}{2}\right)^2.
+\]
+A semiprime is therefore an orthogonal square completion with a square-shaped unbalanced defect removed. The defect
+\[
+B^2=\left(\frac{q-p}{2}\right)^2
+\]
+is the causal trace of factor imbalance.
+
+In short:
+\[
+\text{coordinate shell}\to \text{frontier residue}\to \text{mirror phase}\to \text{finite main term}\to \text{prime residual}\to \text{orthogonal semiprime defect}.
+\]
+This is the post-sieve direction: factorization becomes causal reconstruction of the orthogonal square frame and its primitive imbalance, not merely candidate elimination along the coordinate line.
+
+\end{document}

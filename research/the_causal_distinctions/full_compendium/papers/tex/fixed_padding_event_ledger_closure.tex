@@ -1,0 +1,644 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{longtable}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black
+}
+
+\lstset{
+  basicstyle=\ttfamily\small,
+  breaklines=true,
+  columns=fullflexible,
+  frame=single
+}
+
+\newtheorem{definition}{Definition}[section]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{conjecture}{Conjecture}[section]
+\newtheorem{principle}{Principle}[section]
+\newtheorem{remark}{Remark}[section]
+
+\DeclareMathOperator{\Pad}{Pad}
+\DeclareMathOperator{\Pack}{Pack}
+\DeclareMathOperator{\Digest}{Digest}
+\DeclareMathOperator{\Fold}{Fold}
+\DeclareMathOperator{\RFC}{RFC6979}
+\DeclareMathOperator{\HMAC}{HMAC}
+\DeclareMathOperator{\SHA}{SHA256}
+\DeclareMathOperator{\RIPEMD}{RIPEMD160}
+\DeclareMathOperator{\HASH}{HASH160}
+\DeclareMathOperator{\supp}{supp}
+
+\title{Fixed-Padding Event Ledger Closure and Event-Prime Factorization\\
+\large A Primitive Constructive Formulation for SHA, RIPEMD, HASH160, HMAC, and RFC6979}
+\author{Joseph Fredrickson}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A padded deterministic digest construction is usually written as a function
+\(x\mapsto H(x)\).  This notation hides the finite construction that actually
+produces the digest: message bits, a stop bit, fill bits, a length witness,
+word packing, schedule expansion, compression rounds, feed-forward, and final
+projection.  This paper defines a fixed-padding event ledger for deterministic
+padded functions such as SHA-256, RIPEMD-160, HASH160, HMAC/SHA-256, and
+RFC6979.  Once the input shape is fixed, the padding fixes the block count and
+therefore fixes a finite ordered event ledger \(\Lambda=(e_1,\ldots,e_E)\).
+The integer \(E\) is not merely a runtime count; it is the constructive
+factor-count of the declared path.  Its prime decomposition induces event-prime
+partitions through which any valid inverse path must close.
+
+The resulting closure object is not an arbitrary final scalar equality.  It is
+an equality of a final projection that must be explainable through the same
+public finite event factorization.  We state the Fixed-Padding Event Uniqueness
+Law, define ledger-induced residual folds, and formulate the Event-Prime
+Closure Law.  We then present empirical audits on fixed-width SHA-256,
+RIPEMD-160, HASH160, and RFC6979/ECDSA candidate-draw ledgers.  The empirical
+record is presented as finite locator evidence, not as a completed asymptotic
+inversion proof.  The formal contribution is the mathematical object: a padded
+digest is the projection of a fixed event ledger, and a valid inverse path must
+close across that ledger's factorization.
+\end{abstract}
+
+\tableofcontents
+
+\section{Scope and non-claims}
+
+This paper develops a mathematical formalism for fixed-padding deterministic
+constructions.  It does not claim a completed polynomial-time preimage
+algorithm for arbitrary SHA-256, RIPEMD-160, HASH160, HMAC, or RFC6979 outputs.
+It does not claim that standard arithmetic descriptions of these algorithms are
+incorrect.  The claim is narrower:
+
+\begin{quote}
+Once the source shape is fixed, padding fixes a finite event ledger.  A valid
+inverse path is not merely a scalar preimage; it is a source whose projected
+output is constructible through that same declared event ledger.
+\end{quote}
+
+Thus the paper separates three notions:
+\begin{enumerate}[label=(\roman*)]
+  \item a projected digest value;
+  \item a deterministic event path that constructs a digest value;
+  \item an inverse source whose event path closes to a declared target.
+\end{enumerate}
+
+The empirical tests in Sections~\ref{sec:examples} and~\ref{sec:empirical}
+measure how strongly event-prime closure conditions discriminate false paths.
+They do not by themselves prove completeness or asymptotic superiority over
+ordinary cryptanalytic assumptions.
+
+\section{Padded deterministic constructions as event ledgers}
+
+\subsection{Boundary padding is part of the object}
+
+A padded construction does not operate on raw bits alone.  It operates on a
+boundary ledger.  For a message \(m\) with bit length \(\ell\), a typical
+Merkle-Damgard style padding stage includes
+\[
+  \underbrace{m}_{\text{MSG}}
+  \;\|\;
+  \underbrace{1}_{\text{STOP}}
+  \;\|\;
+  \underbrace{0\cdots 0}_{\text{FILL}}
+  \;\|\;
+  \underbrace{\ell}_{\text{LEN witness}}.
+\]
+The stop bit, fill bits, and length field are not inert zeros in the
+constructive sense.  They are role-labelled boundary events.  Two bitstrings
+that are numerically close may have different boundary ledgers, different word
+packing, different block counts, or different schedule ancestry.
+
+\begin{definition}[Boundary ledger]
+Let \(m\) be a finite message and let \(C\) be a padded deterministic
+construction.  The boundary ledger of \(m\) under \(C\) is the ordered labelled
+bit sequence
+\[
+  B_C(m)=\bigl((b_i,\rho_i)\bigr)_{i=0}^{L-1},
+\]
+where \(b_i\in\{0,1\}\) and \(\rho_i\) records the constructive role of the bit,
+for example \(\rho_i\in\{\mathrm{MSG},\mathrm{STOP},\mathrm{FILL},\mathrm{LEN}\}\).
+\end{definition}
+
+\begin{definition}[Packed boundary state]
+Given a boundary ledger \(B_C(m)\), the packed boundary state is
+\[
+  W_C(m)=\Pack(B_C(m)),
+\]
+where \(\Pack\) includes the declared endian convention, word width, and block
+splitting of the construction.
+\end{definition}
+
+\subsection{Event basis}
+
+The same algorithm may be described at several resolutions.  SHA-256 may be
+recorded bitwise, gatewise, wordwise, or roundwise.  RIPEMD-160 may likewise be
+recorded at bit, word, dual-lane round, or Boolean-operation resolution.
+Therefore every event-count statement must declare its basis.
+
+\begin{definition}[Event basis]
+An event basis \(\mathcal B\) for a deterministic construction \(C\) is a finite
+set of labelled transition types together with a rule that expands each input
+shape into an ordered list of transitions.  Examples include:
+\begin{enumerate}[label=(\alph*)]
+  \item a SHA-256 gatewide basis containing schedule, \(\Sigma\), \(Ch\), \(Maj\),
+        addition, state transport, and feed-forward events;
+  \item a RIPEMD-160 roundwide basis containing 80 dual-lane round events and
+        five feed-forward word events per block;
+  \item an HMAC/SHA-256 basis built from inner and outer SHA-256 event ledgers.
+\end{enumerate}
+\end{definition}
+
+\begin{definition}[Fixed-padding event ledger]
+For a construction \(C\), basis \(\mathcal B\), and source \(x\), the
+fixed-padding event ledger is the ordered transition list
+\[
+  \Lambda_{C,\mathcal B}(x)=(e_1,e_2,\ldots,e_E),
+\]
+where \(E=E(C,\mathcal B,\operatorname{shape}(x))\) is fixed by the source
+shape, padding rule, block count, and declared event basis.
+\end{definition}
+
+\begin{definition}[Event states]
+Let \(\Omega_i\) be the state space at event index \(i\).  Each event
+\(e_i:\Omega_{i-1}\to\Omega_i\) is a public deterministic transition.  The event
+state sequence is
+\[
+  S_0(x),S_1(x),\ldots,S_E(x),\qquad S_i(x)=e_i(S_{i-1}(x)).
+\]
+The projected digest is a public projection of the terminal state:
+\[
+  H_C(x)=\pi_E(S_E(x)).
+\]
+\end{definition}
+
+\section{Fixed-padding event uniqueness}
+
+\begin{theorem}[Fixed-Padding Event Uniqueness Law]
+Fix a construction \(C\), an event basis \(\mathcal B\), and a source shape
+\(\sigma\).  For every source \(x\) of shape \(\sigma\), there is exactly one
+ordered event ledger \(\Lambda_{C,\mathcal B}(x)\) and exactly one state sequence
+\[
+  S_0(x)\to S_1(x)\to\cdots\to S_E(x).
+\]
+Consequently, any valid inverse source of shape \(\sigma\) for a target digest
+\(y\) must satisfy
+\[
+  \pi_E(S_E(x))=y
+\]
+through that same ordered ledger length and basis.
+\end{theorem}
+
+\begin{proof}
+The padding rule is deterministic, so the labelled boundary ledger is fixed by
+\(x\) and its shape.  Packing, block splitting, schedule expansion, compression
+rounds, feed-forward, and final projection are also deterministic public maps.
+Composition of deterministic maps gives a unique state sequence.  Since the
+shape \(\sigma\) fixes the number of padded blocks and the declared basis fixes
+the number of events per block and boundary stage, the event count \(E\) is
+fixed for all sources of that shape.  Therefore a valid inverse source cannot
+choose a different route within that shape; it must close through the same
+indexed event ledger.
+\end{proof}
+
+\begin{remark}[Not arbitrary hash inversion]
+The theorem does not say that a digest has a unique preimage over all possible
+bitstrings.  It says that once a source family and padding shape are fixed, a
+candidate source must be judged by the corresponding event ledger, not by a
+flat comparison of projected bitstrings alone.
+\end{remark}
+
+\section{Event count as constructive factor-count}
+
+The integer \(E\) is often treated as a runtime count.  In this framework it is
+also the number of nontrivial construction events required by the declared
+basis.  It is therefore a constructive factor-count of the public path.
+
+\begin{definition}[Event factor-count]
+For a fixed construction \((C,\mathcal B,\sigma)\), the event factor-count is
+\[
+  \tau_E(C,\mathcal B,\sigma)=E,
+\]
+where \(E\) is the length of the fixed event ledger.  Its prime factorization is
+\[
+  E=\prod_{j=1}^t p_j^{a_j}.
+\]
+The primes \(p_j\) are called event primes of the ledger.
+\end{definition}
+
+The significance is not that event count is a monotone numerical distance.  It
+is not.  Instead, the terminal error of a false path must be explainable through
+exactly \(E\) construction events.  The final residual is a closure remainder
+after a known finite factorization.
+
+\begin{definition}[Event partition]
+Let \(m\mid E\).  The \(m\)-partition of an event ledger is the ordered block
+partition
+\[
+  \Pi_m(\Lambda)=\{(e_{jm+1},\ldots,e_{(j+1)m}) : 0\le j<E/m\}.
+\]
+Equivalently, one may use the quotient partition into \(m\) blocks of size
+\(E/m\).  The choice must be declared as part of the fold definition.
+\end{definition}
+
+\begin{definition}[Ledger-induced residual]
+Let \(T(x)\) be a target surface for the terminal projection.  For a plain
+hash-preimage problem, \(T(x)=y\) is constant.  For an ECDSA/RFC6979 closure
+problem, \(T(x)=s^{-1}(z+rx)\pmod n\) may depend on the source.  The terminal
+residual is
+\[
+  R_E(x)=\pi_E(S_E(x))-T(x)
+\]
+computed in the appropriate output group or word ring.
+\end{definition}
+
+\begin{definition}[Ledger-induced partition fold]
+A partition fold for \(m\mid E\) is a map
+\[
+  \rho_m(x)=\Fold_m\bigl(S_{i_1}(x),S_{i_2}(x),\ldots,S_{i_q}(x),T(x)\bigr)
+  \pmod m
+\]
+whose sampled indices \(i_1,\\ldots,i_q\) and arithmetic operations are induced
+by the event ledger and by the same output projection used in the final
+closure.  Arbitrary residues not induced by \(\Lambda\) are not considered
+ledger folds.
+\end{definition}
+
+\begin{theorem}[Event-Prime Closure Law, necessary form]
+Let \(x^\star\) be a valid inverse source for a fixed-shape deterministic
+ledger, so that
+\[
+  R_E(x^\star)=0.
+\]
+For every declared ledger-induced fold \(\rho_m\) whose definition is compatible
+with terminal closure, one has
+\[
+  \rho_m(x^\star)=0.
+\]
+In particular, valid inverse paths must satisfy the event-prime partition
+conditions attached to the prime divisors of \(E\).
+\end{theorem}
+
+\begin{proof}
+By assumption, \(R_E(x^\star)=0\), so the terminal projection and target surface
+agree.  A compatible ledger fold is a deterministic projection, restriction, or
+residue of the same equality transported through declared event indices.  A
+homomorphic residue or compatible projection of an exact equality is again an
+exact equality in the folded quotient.  Therefore the folded residual vanishes.
+\end{proof}
+
+\begin{remark}[Necessary, not automatically sufficient]
+The converse need not hold for a single fold.  A false source may satisfy one
+or several folded congruences.  The empirical question is how strongly the
+family of ledger-induced folds reduces false paths.
+\end{remark}
+
+\section{Prefix closure and residue-generic false paths}
+
+Let \(K(x)\) be the produced terminal digest or nonce and \(T(x)\) the target
+surface.  A prefix closure test of length \(p\) checks
+\[
+  \operatorname{pref}_p(K(x))=\operatorname{pref}_p(T(x)).
+\]
+
+\begin{proposition}[Residue-generic prefix survival heuristic]
+If false paths are residue-generic with respect to a \(p\)-bit terminal prefix,
+then among \(N\) false candidates the expected number of prefix survivors is
+approximately
+\[
+  N2^{-p}.
+\]
+\end{proposition}
+
+This proposition is not the main law.  It is a baseline.  The constructive
+object is stronger: prefix closure can be paired with event-prime folds derived
+from the fixed ledger.  In tests below, the prefix reduction tracks the
+\(2^{-p}\) baseline, while event-prime folds provide additional carrier-style
+reduction.
+
+\section{Single-signature RFC6979/ECDSA closure}
+
+Let \(n\) be the elliptic-curve group order.  For an ECDSA signature
+\((r,s)\) on message representative \(z\), the signature equation is
+\[
+  s k\equiv z+rd\pmod n.
+\]
+If \(s\) is invertible modulo \(n\), the signature supplies the affine nonce
+bridge
+\[
+  B(d)=s^{-1}(z+rd)\pmod n.
+\]
+RFC6979 supplies a deterministic nonce construction
+\[
+  K(d)=\RFC(d,z).
+\]
+Therefore the private scalar is a closure point of one signature:
+\[
+  K(d)=B(d).
+\]
+
+\begin{theorem}[Single-signature fixed-ledger closure]
+Fix an RFC6979/HMAC/SHA-256 event basis, a fixed-width scalar encoding for
+\(d\), a fixed-width encoding for \(z\), and a fixed candidate-loop count.  Then
+one valid ECDSA/RFC6979 signature defines a fixed-ledger closure equation
+\[
+  \RFC(d,z)=s^{-1}(z+rd)\pmod n.
+\]
+The true scalar \(d^\star\) satisfies final closure and every compatible
+ledger-induced event-prime partition closure for that fixed RFC6979 event
+ledger.
+\end{theorem}
+
+\begin{proof}
+The affine bridge follows by multiplying the ECDSA equation by \(s^{-1}\) modulo
+\(n\).  RFC6979 is deterministic once the scalar, message representative,
+encodings, HMAC/SHA-256 rules, and candidate loop are fixed.  Thus it has a
+fixed event ledger in the declared basis.  Apply the Event-Prime Closure Law to
+\(T(d)=s^{-1}(z+rd)\pmod n\).
+\end{proof}
+
+\begin{remark}
+Additional signatures provide additional closure surfaces, but they are not
+needed to define the one-signature fixed-ledger closure problem.  The open
+algorithmic question is whether the induced partition conditions are complete
+enough to recover \(d\) efficiently without brute-force enumeration.
+\end{remark}
+
+\section{Fixed-shape examples}\label{sec:examples}
+
+The following examples use the event bases implemented in the reproducibility
+scripts listed in Appendix~\ref{app:repro}.  SHA-256 is counted in a gatewide
+basis with 728 compression events per block plus boundary events.  RIPEMD-160
+is counted in a roundwide basis with 80 dual-lane round events and 5
+feed-forward events per block.  These bases are intentionally explicit; changing
+basis changes \(E\), but not the requirement that the basis be fixed.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{llrrr}
+\toprule
+Construction & Fixed source shape & Event count & Factorization & Exact matches \\
+\midrule
+SHA-256 & 32 bytes & 1256 & $2^3\cdot157$ & 1 \\
+RIPEMD-160 & 32 bytes & 613 & $613$ & 1 \\
+HASH160 & 33-byte compressed-style input & 1869 & $3\cdot7\cdot89$ & 1 \\
+\bottomrule
+\end{tabular}
+\caption{Fixed-padding event counts for the generalized 32,769-path demo suite.}
+\label{tab:generic-counts}
+\end{table}
+
+For SHA-256 with a 32-byte source, the boundary ledger has
+\[
+  256\text{ MSG bits}+1\text{ STOP bit}+191\text{ FILL bits}+64\text{ LEN bits}
+  =512\text{ padded bits}.
+\]
+Packing gives 16 message words.  The tested event basis records 528 boundary
+events and 728 compression events, giving
+\[
+  E_{\SHA,32}=1256=2^3\cdot157.
+\]
+
+For RIPEMD-160 with a 32-byte source, the same 512-bit padded block is used, but
+the roundwide compression basis records 85 compression events.  Thus
+\[
+  E_{\RIPEMD,32}=528+85=613,
+\]
+which is prime.
+
+For HASH160 of a fixed 33-byte compressed-style source, the tested ledger is the
+composition
+\[
+  33\text{ bytes}\xrightarrow{\SHA}32\text{ bytes}\xrightarrow{\RIPEMD}20\text{ bytes}.
+\]
+The combined event count is
+\[
+  E_{\HASH160,33}=1256+613=1869=3\cdot7\cdot89.
+\]
+
+\section{Empirical audits}\label{sec:empirical}
+
+\subsection{Generic padded suite}
+
+The 32,769-path generic suite tested fixed-shape SHA-256, RIPEMD-160, and
+HASH160 ledgers.  Each suite contains one planted exact closure and false paths
+in the same input shape.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lrrrr}
+\toprule
+Construction & 4-bit survivors & 8-bit survivors & 12-bit survivors & 16-bit survivors \\
+\midrule
+SHA-256 & 2027 & 114 & 6 & 1 \\
+RIPEMD-160 & 2062 & 129 & 5 & 2 \\
+HASH160 & 2097 & 124 & 8 & 1 \\
+\bottomrule
+\end{tabular}
+\caption{Prefix survival in the generalized fixed-padding suite.  The baseline is approximately \(32769/2^p\).}
+\label{tab:generic-prefix}
+\end{table}
+
+The same suite also recorded the strongest event partition in each construction.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lrr}
+\toprule
+Construction & Strongest tested partition & Survivors under strongest all-fold test \\
+\midrule
+SHA-256 & 157 & 1 \\
+RIPEMD-160 & 613 & 1 \\
+HASH160 & 21 & 1 \\
+\bottomrule
+\end{tabular}
+\caption{Event-prime or event-divisor partition closure in the generic suite.}
+\label{tab:generic-partitions}
+\end{table}
+
+\subsection{RFC6979 event-prime audit}
+
+In the RFC6979/HMAC/SHA-256 candidate-draw audit, the fixed public event count
+was
+\[
+  E_{\RFC}=16036=2^2\cdot19\cdot211.
+\]
+A 32,769-candidate window was tested.  The candidate-draw skeleton held for all
+candidates: five HMAC calls, two inner SHA blocks, two outer SHA blocks, and
+candidate acceptance on the first loop.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{rrrrr}
+\toprule
+Partition modulus & Expected random & $k\equiv0$ & state-fold $\equiv0$ & all folds $\equiv0$ \\
+\midrule
+2 & 16384.5 & 16412 & 16394 & 4120 \\
+4 & 8192.25 & 8176 & 8245 & 521 \\
+19 & 1724.68 & 1694 & 1770 & 3 \\
+38 & 862.34 & 834 & 889 & 1 \\
+76 & 431.17 & 410 & 420 & 1 \\
+211 & 155.30 & 147 & 148 & 1 \\
+422 & 77.65 & 64 & 79 & 1 \\
+844 & 38.83 & 30 & 38 & 1 \\
+4009 & 8.17 & 12 & 13 & 1 \\
+8018 & 4.09 & 7 & 7 & 1 \\
+16036 & 2.04 & 3 & 3 & 1 \\
+\bottomrule
+\end{tabular}
+\caption{RFC6979 event-prime partition survival over 32,769 candidate paths.  The all-fold column combines final nonce residue, ordered state-residual fold, and state-xor residue.}
+\label{tab:rfc-partitions}
+\end{table}
+
+The strongest observation is that the modulus-19 all-fold test reduces the
+32,769-path window to three candidates, and modulus 38 and above reduce it to
+the single planted closure in this run.
+
+\subsection{Prefix plus event-prime closure}
+
+Prefix closure alone behaves like a residue-generic sieve.  Pairing it with
+ledger-induced event partitions gives sharper carrier discrimination.  For the
+RFC6979 audit, 8 digest-prefix bits alone left 123 candidates.  Adding the
+modulus-19 all-fold event-prime test left one candidate.  At 12 digest-prefix
+bits, prefix alone left 9 candidates; adding the same event-prime fold left one.
+
+\section{Interpretation}
+
+The event-prime tests should not be interpreted as arbitrary modular filters.
+They are meaningful only because they are attached to a declared event basis and
+induced by the same ledger that constructs the target projection.  This is the
+constructive monotonicity in the present setting:
+
+\begin{quote}
+Wrongness cannot decrease freely; it must factor through the fixed event-prime
+ledger of the construction.
+\end{quote}
+
+This is not ordinary monotonicity over the numerical order of sources.  It is
+monotonicity of admissible closure: once a false path fails a legitimate
+primitive event partition, later projection may hide the defect as a flat bit
+string, but it does not make the construction history valid.
+
+\section{Limitations and proof targets}
+
+The exact parts of the paper are the definitions of boundary ledgers, event
+ledgers, event factor-count, and the necessary event-prime closure condition.
+The empirical parts are the measured discriminator strengths.
+
+The main limitations are:
+\begin{enumerate}
+  \item A single ledger-induced fold is necessary but not sufficient.
+  \item The completeness of a finite family of folds is not proved.
+  \item Event counts are basis-dependent; the basis must be declared before any
+        factorization claim is meaningful.
+  \item No-hit branch selection by static point score failed in preliminary
+        tests; constructive branch selection requires family-level carrier or
+        local transport-cusp structure, not isolated point ranking.
+  \item The present evidence supports fixed-shape closure discrimination, not
+        arbitrary preimage inversion over all message lengths and ledgers.
+\end{enumerate}
+
+Immediate proof targets are:
+\begin{enumerate}
+  \item characterize which folds are functorially induced by a given ledger;
+  \item prove independence or controlled dependence of event-prime folds under
+        residue-generic false paths;
+  \item define primitive event carriers analogous to closure carriers in
+        constructive shell factorization;
+  \item promote pointwise closure tests to prefix-family feasibility tests;
+  \item formalize local transport cusps over event-coordinate residuals.
+\end{enumerate}
+
+\section{Conclusion}
+
+A digest is not the output of raw bits.  It is the projection of a padded event
+ledger.  Once padding fixes the block count and the event basis is declared, a
+candidate source follows a fixed finite construction path.  The event count of
+that path is a constructive factor-count, and its prime decomposition induces
+partition surfaces through which any valid inverse path must close.
+
+For RFC6979/ECDSA, one signature supplies an affine target nonce surface
+\[
+  B(d)=s^{-1}(z+rd)\pmod n,
+\]
+while RFC6979 supplies the fixed deterministic event ledger
+\[
+  K(d)=\RFC(d,z).
+\]
+The private scalar is therefore a fixed-ledger closure point.  For SHA-256,
+RIPEMD-160, and HASH160, the same principle applies whenever the source family
+and padding shape are fixed.  The remaining algorithmic problem is to determine
+how completely ledger-induced event-prime closure carriers reduce the source
+family without brute-force enumeration.
+
+\appendix
+
+\section{Reproducibility anchors}\label{app:repro}
+
+The experiments summarized here were generated by the following scripts and
+folders:
+\begin{lstlisting}
+generic_padded_event_ledger_audit.py
+generic_padded_event_suite_32k_v2/
+rfc6979_event_prime_partition_audit.py
+event_prime_partition_32k/
+rfc6979_candidate_draw_region_audit.py
+rfc6979_candidate_region_fast_scan.py
+rfc6979_event_residue_branch_search.py
+rfc6979_event_residue_branch_nohit.py
+\end{lstlisting}
+
+The generalized padded suite was run as:
+\begin{lstlisting}
+py .\generic_padded_event_ledger_audit.py `
+  --demo-suite `
+  --radius 16384 `
+  --outdir generic_padded_event_suite_32k_v2
+\end{lstlisting}
+
+The RFC6979 event-prime partition audit was run as:
+\begin{lstlisting}
+py .\rfc6979_event_prime_partition_audit.py `
+  --demo `
+  --radius 16384 `
+  --true-x-hex 12345 `
+  --z-hex 2 `
+  --outdir event_prime_partition_32k `
+  --no-rows
+\end{lstlisting}
+
+\section{Terminology table}
+
+\begin{longtable}{p{0.28\textwidth}p{0.64\textwidth}}
+\toprule
+Term & Meaning \\
+\midrule
+Boundary ledger & Role-labelled padded bit sequence: MSG, STOP, FILL, LEN. \\
+Packed boundary state & Endian-aware word/block representation of the boundary ledger. \\
+Event basis & Declared resolution of construction events. \\
+Event ledger & Ordered finite list of deterministic transitions in the chosen basis. \\
+Event factor-count & The event ledger length \(E\). \\
+Event prime & A prime divisor of \(E\). \\
+Partition fold & A ledger-induced residue/projection over an event partition. \\
+Closure surface & The final target equality, either constant digest target or source-dependent bridge. \\
+Event-prime closure & Necessary vanishing of compatible partition residuals for a valid inverse path. \\
+\bottomrule
+\end{longtable}
+
+\end{document}

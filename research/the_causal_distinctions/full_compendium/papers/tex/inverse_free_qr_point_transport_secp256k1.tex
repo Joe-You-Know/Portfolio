@@ -1,0 +1,951 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{array}
+\usepackage{longtable}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Fp}{\mathbb{F}_p}
+\newcommand{\QR}{\operatorname{QR}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\floor}[1]{\left\lfloor#1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil#1\right\rceil}
+\newcommand{\boxedtext}[1]{\boxed{\text{#1}}}
+
+\title{\textbf{Inverse-Free Quotient--Remainder Point Transport on secp256k1}\\[0.35em]
+\large Rigid Cubic Rectangle Coordinates and a Ternary $+G/-G$ Symmetry Carrier}
+\author{Joseph Fredrickson\\Causal Mathematics}
+\date{September 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We develop an inverse-free quotient--remainder (QR) formulation of several elliptic-curve point transitions on secp256k1. The construction begins with a rigid two-rail representation of the cubic source relation. For a positive source coordinate $u$, define
+\[
+X_a(u)=u^{3/2}+\sqrt7,
+\qquad
+X_b(u)=u^{3/2}-\sqrt7.
+\]
+The two rails have constant separation $X_a-X_b=2\sqrt7$ and exact product defect
+\[
+u^3+7=X_aX_b+14.
+\]
+Thus the cubic source relation is represented by a translated rigid rectangle whose width and squared residual are independent of $u$.
+
+We then show that ordinary affine doubling and addition formulas need not be compiled through a modular inverse or a Bezout multiplier when the goal is an exact integer QR ledger. Cross-multiplication eliminates the inverse before reduction. For doubling $P=(x,y)\mapsto 2P=(x_2,y_2)$, the affine formulas compile directly to
+\[
+x^4-56x-4(x^3+7)x_2=Q_xp
+\]
+and
+\[
+2yy_2-\bigl(x^3-3x^2x_2-14\bigr)=Q_yp.
+\]
+A fully squared form eliminates signed ordinates as well.
+
+The strongest local result occurs for the symmetric generator translations $P+G$ and $P-G$. Writing $G=(a,b)$,
+\[
+r_+=x(P+G),\qquad r_-=x(P-G),\qquad D=a-x,
+\]
+we obtain the inverse-free quotient identities
+\[
+(b-y)^2-D^2(r_++x+a)=Q_+p,
+\]
+\[
+(-b-y)^2-D^2(r_-+x+a)=Q_-p.
+\]
+After subtracting them and centered-QR reducing the common reflection-odd term
+\[
+4by=hp+s,\qquad -\frac p2<s\le\frac p2,
+\]
+the corrected quotient difference
+\[
+A:=Q_+-Q_-+h
+\]
+satisfies
+\[
+Ap=-s-D^2(r_+-r_-).
+\]
+Consequently $|A|\le D^2$. A final centered division
+\[
+A=cD^2+\rho,\qquad -\frac{D^2}{2}<\rho\le\frac{D^2}{2},
+\]
+therefore has the exact global primitive alphabet
+\[
+\boxed{c\in\{-1,0,1\}}.
+\]
+This ternary carrier is proved directly and does not depend on an empirical boundedness assumption.
+
+The identities were instrumented on secp256k1. The inverse-free doubling identities passed on 1,000 random curve points with zero failures. The ternary $+G/-G$ carrier passed on 20,000 random points and on a separate 40,044-point stress test concentrated near the singular generator denominator $a-x=0$, again with zero failures. These results replace, for the transitions considered here, an inverse/Bezout ledger by direct polynomial QR identities and a primitive ternary symmetry carry.
+\end{abstract}
+
+\section{Introduction}
+
+Exact quotient--remainder instrumentation of elliptic-curve arithmetic retains information that is normally projected away by modular reduction. In a literal affine ledger, a denominator inverse may be retained through an integer Bezout lift
+\[
+Dv=1+mp,
+\]
+with $v\equiv D^{-1}\pmod p$. Such a ledger is exact, but it treats the modular inverse as a primitive arithmetic event and carries the multiplier $m$ forward into later quotient-cancellation identities.
+
+This paper asks a simpler question:
+\[
+\boxedtext{Is the inverse lift necessary as a primitive QR variable in the first place?}
+\]
+For the point transitions studied here, the answer is no.
+
+The basic observation is elementary. Affine elliptic-curve formulas are rational identities only because the slope is traditionally solved by division. If numerator and denominator are retained together and the equations are cross-multiplied before modular reduction, the inverse can be eliminated exactly. This is related in spirit to the familiar use of projective coordinates to avoid field inversions, but the objective here is different: we seek literal integer quotient identities whose unreduced quotients can themselves be cross-cancelled and QR-reduced.
+
+The second ingredient is a rigid cubic rectangle. The curve constant $7$ permits the exact factorization
+\[
+u^3-7=\left(u^{3/2}+\sqrt7\right)\left(u^{3/2}-\sqrt7\right).
+\]
+Consequently
+\[
+u^3+7=\left(u^{3/2}+\sqrt7\right)\left(u^{3/2}-\sqrt7\right)+14.
+\]
+The residual is not merely asymptotically small in a relative sense: its square is the constant integer $14$. This supplies a natural two-rail source coordinate with fixed width and fixed product defect.
+
+The construction therefore has three layers:
+\[
+\boxed{
+\text{rigid source rectangle}
+\longrightarrow
+\text{inverse-free polynomial point ledgers}
+\longrightarrow
+\text{ternary }+G/-G\text{ carrier}.
+}
+\]
+The final ternary result is algebraic and global away from the natural boundary $x=a$.
+
+\section{The rigid cubic rectangle}
+
+To distinguish the source coordinate from the ordinary affine curve coordinate used later, write the source variable as $u>0$.
+
+\begin{definition}[Two-rail cubic rectangle]
+Define
+\[
+\boxed{
+X_a(u)=u^{3/2}+\sqrt7,
+\qquad
+X_b(u)=u^{3/2}-\sqrt7.
+}
+\tag{2.1}
+\]
+\end{definition}
+
+Three identities are immediate:
+\[
+\boxed{X_a-X_b=2\sqrt7,}
+\tag{2.2}
+\]
+\[
+\boxed{\frac{X_a+X_b}{2}=u^{3/2},}
+\tag{2.3}
+\]
+and
+\[
+\boxed{X_aX_b=u^3-7.}
+\tag{2.4}
+\]
+Hence
+\[
+\boxed{u^3+7=X_aX_b+14.}
+\tag{2.5}
+\]
+Equation (2.5) is exact.
+
+If a residual coordinate $e$ is defined by
+\[
+e^2=(u^3+7)-X_aX_b,
+\]
+then
+\[
+\boxed{e^2=14,\qquad e=\pm\sqrt{14},\qquad |e|<4.}
+\tag{2.6}
+\]
+Thus the squared residual is constant rather than scale-dependent.
+
+\subsection{Translation law}
+
+The two rails translate identically:
+\[
+X_a(u+1)-X_a(u)=(u+1)^{3/2}-u^{3/2},
+\]
+\[
+X_b(u+1)-X_b(u)=(u+1)^{3/2}-u^{3/2}.
+\]
+Define
+\[
+\Delta_u=(u+1)^{3/2}-u^{3/2}.
+\]
+Then
+\[
+\boxed{
+(X_a,X_b)_{u+1}=(X_a,X_b)_u+(\Delta_u,\Delta_u).
+}
+\tag{2.7}
+\]
+The rail identity is irrelevant to the progression: exchanging $X_a$ and $X_b$ does not alter the displacement.
+
+Furthermore,
+\[
+\frac{d}{du}u^{3/2}=\frac32\sqrt u>0,
+\qquad
+\frac{d^2}{du^2}u^{3/2}=\frac{3}{4\sqrt u}>0.
+\]
+Thus the center progression is strictly increasing and strictly convex.
+
+The rectangle therefore carries two simultaneous rigidities:
+\[
+\boxed{
+X_a-X_b=2\sqrt7,
+\qquad
+u^3+7-X_aX_b=14.
+}
+\tag{2.8}
+\]
+It is useful to package the source state as
+\[
+\boxed{
+\mathcal R(u)=\left(X_a(u),X_b(u);2\sqrt7,14\right).
+}
+\tag{2.9}
+\]
+
+\section{Relation to an integer nearest-square source lane}
+
+An alternative unreduced source representation is a nearest-square decomposition
+\[
+Y_i^2+\chi_i=d_i^3+7,
+\tag{3.1}
+\]
+where $Y_i$ is an integer square center and $\chi_i$ is the signed defect. The rigid rectangle introduced here is not the same object. It writes
+\[
+d_i^3+7=X_{a,i}X_{b,i}+14.
+\tag{3.2}
+\]
+Therefore both are exact decompositions of the same unreduced cubic source quantity:
+\[
+\boxed{
+Y_i^2+\chi_i=X_{a,i}X_{b,i}+14.
+}
+\tag{3.3}
+\]
+The nearest-square representation minimizes an integer square defect; the two-rail representation fixes the residual exactly and instead carries two irrational rails separated by $2\sqrt7$.
+
+No numerical identification of an affine curve coordinate with the source scalar is assumed in this paper. Source identities and projected point identities remain distinct coordinate descriptions until an explicit attachment map is supplied.
+
+\section{Eliminating the Bezout variable}
+
+Let
+\[
+P=(x,y)\in E(\Fp),
+\qquad
+E:\ y^2=x^3+7.
+\]
+Traditional affine doubling uses
+\[
+\lambda\equiv\frac{3x^2}{2y}\pmod p.
+\]
+An instrumented affine implementation may retain
+\[
+(2y)V=1+mp,
+\qquad
+V\equiv(2y)^{-1}\pmod p.
+\tag{4.1}
+\]
+The integer $m$ is then a primitive ledger coordinate.
+
+The inverse can be removed before it is ever formed. Instead retain
+\[
+\lambda(2y)\equiv3x^2\pmod p.
+\tag{4.2}
+\]
+Equation (4.2) is polynomial. The next sections compile it into exact integer QR identities.
+
+\section{Inverse-free doubling}
+
+Let
+\[
+2P=(x_2,y_2).
+\]
+The affine doubling equations are
+\[
+\lambda(2y)\equiv3x^2\pmod p,
+\tag{5.1}
+\]
+\[
+x_2\equiv\lambda^2-2x\pmod p,
+\tag{5.2}
+\]
+\[
+y_2\equiv\lambda(x-x_2)-y\pmod p.
+\tag{5.3}
+\]
+
+\subsection{The $x$-coordinate identity}
+
+From (5.2),
+\[
+\lambda^2\equiv x_2+2x\pmod p.
+\]
+Squaring (5.1) gives
+\[
+4y^2\lambda^2\equiv9x^4\pmod p.
+\]
+Therefore
+\[
+4y^2(x_2+2x)\equiv9x^4\pmod p.
+\]
+Using
+\[
+y^2\equiv x^3+7\pmod p,
+\]
+we obtain
+\[
+4(x^3+7)(x_2+2x)-9x^4\equiv0\pmod p.
+\]
+Expanding and collecting terms yields the exact integer identity
+\[
+\boxed{
+x^4-56x-4(x^3+7)x_2=Q_xp.
+}
+\tag{5.4}
+\]
+No modular inverse appears.
+
+If a source rectangle is attached to the same cubic quantity, so that $x^3+7=X_aX_b+14$, then (5.4) can be written
+\[
+\boxed{
+x^4-56x-4(X_aX_b+14)x_2=Q_xp.
+}
+\tag{5.5}
+\]
+The role previously played by an inverse-derived slope is replaced by a polynomial endpoint relation.
+
+\subsection{Signed $y$-coordinate identity}
+
+Multiply (5.3) by $2y$:
+\[
+2yy_2\equiv(2y\lambda)(x-x_2)-2y^2\pmod p.
+\]
+Using (5.1),
+\[
+2yy_2\equiv3x^2(x-x_2)-2(x^3+7)\pmod p.
+\]
+Therefore
+\[
+2yy_2\equiv x^3-3x^2x_2-14\pmod p.
+\]
+Thus
+\[
+\boxed{
+2yy_2-\left(x^3-3x^2x_2-14\right)=Q_yp.
+}
+\tag{5.6}
+\]
+Again no inverse or Bezout multiplier remains.
+
+\subsection{Fully squared identity}
+
+If signed ordinates are not desired, square the congruence underlying (5.6):
+\[
+4y^2y_2^2\equiv\left(x^3-3x^2x_2-14\right)^2\pmod p.
+\]
+Using the curve equation at both endpoints,
+\[
+y^2\equiv x^3+7,
+\qquad
+y_2^2\equiv x_2^3+7,
+\]
+gives
+\[
+\boxed{
+4(x^3+7)(x_2^3+7)
+-
+\left(x^3-3x^2x_2-14\right)^2
+=Q_{\square}p.
+}
+\tag{5.7}
+\]
+Equations (5.4), (5.6), and (5.7) are three inverse-free quotient ledgers for one doubling event.
+
+\section{Inverse-free general addition}
+
+Let
+\[
+P=(x,y),\qquad A=(a,b),\qquad R=P+A=(r,s).
+\]
+The affine slope satisfies
+\[
+\lambda(a-x)\equiv b-y\pmod p.
+\tag{6.1}
+\]
+The output equations are
+\[
+r\equiv\lambda^2-x-a\pmod p,
+\tag{6.2}
+\]
+\[
+s\equiv\lambda(x-r)-y\pmod p.
+\tag{6.3}
+\]
+Eliminating $\lambda$ from (6.1) and (6.2) gives
+\[
+(b-y)^2\equiv(a-x)^2(r+x+a)\pmod p,
+\]
+so
+\[
+\boxed{
+(b-y)^2-(a-x)^2(r+x+a)=Q_x^{(+)}p.
+}
+\tag{6.4}
+\]
+Likewise, multiplying (6.3) by $a-x$ and using (6.1),
+\[
+\boxed{
+(b-y)(x-r)-(a-x)(s+y)=Q_y^{(+)}p.
+}
+\tag{6.5}
+\]
+These are exact integer QR identities. No field inverse is required to state or instrument them.
+
+\section{The symmetric $+G/-G$ system}
+
+Now specialize the fixed point to the standard generator
+\[
+G=(a,b).
+\]
+Let
+\[
+P=(x,y),
+\]
+and define
+\[
+P+G=(r_+,s_+),
+\qquad
+P-G=(r_-,s_-).
+\]
+Put
+\[
+\boxed{D=a-x.}
+\tag{7.1}
+\]
+For $P+G$, equation (6.4) gives
+\[
+\boxed{
+(b-y)^2-D^2(r_++x+a)=Q_+p.
+}
+\tag{7.2}
+\]
+For $P-G$, replace $b$ by $-b$:
+\[
+\boxed{
+(-b-y)^2-D^2(r_-+x+a)=Q_-p.
+}
+\tag{7.3}
+\]
+Both equations have the same denominator-square factor $D^2$.
+
+Subtract (7.3) from (7.2). Since
+\[
+(b-y)^2-(-b-y)^2=-4by,
+\]
+we obtain
+\[
+\boxed{
+(Q_+-Q_-)p=-4by-D^2(r_+-r_-).
+}
+\tag{7.4}
+\]
+This is the first reflection-odd inverse-free quotient identity.
+
+The raw quotient difference $Q_+-Q_-$ need not be small. The correct primitive coordinate appears after the common reflection term is centered.
+
+\section{Centering the reflection term}
+
+Perform centered $p$-QR on $4by$:
+\[
+\boxed{
+4by=hp+s,
+\qquad
+-\frac p2<s\le\frac p2.
+}
+\tag{8.1}
+\]
+Substituting into (7.4),
+\[
+(Q_+-Q_-)p=-hp-s-D^2(r_+-r_-).
+\]
+Hence
+\[
+\boxed{
+(Q_+-Q_-+h)p=-s-D^2(r_+-r_-).
+}
+\tag{8.2}
+\]
+Define the corrected symmetry quotient
+\[
+\boxed{A:=Q_+-Q_-+h.}
+\tag{8.3}
+\]
+Then
+\[
+\boxed{
+Ap=-s-D^2(r_+-r_-).
+}
+\tag{8.4}
+\]
+The large reflection contribution $4by$ has been removed exactly, leaving only its centered remainder $s$.
+
+\section{Ternary symmetry-carrier theorem}
+
+We now prove that the corrected quotient $A$ has a primitive ternary quotient when measured against the denominator-square frame $D^2$.
+
+\begin{theorem}[Global ternary $+G/-G$ carrier]
+Let $P=(x,y)$ be a finite secp256k1 point with $x\ne a$, so that $D=a-x\ne0$. Let $Q_+,Q_-$ be defined by (7.2)--(7.3), and let
+\[
+4by=hp+s,
+\qquad
+-\frac p2<s\le\frac p2.
+\]
+Define
+\[
+A=Q_+-Q_-+h.
+\]
+Then
+\[
+\boxed{|A|\le D^2.}
+\tag{9.1}
+\]
+Consequently, if
+\[
+\boxed{
+A=cD^2+\rho,
+\qquad
+-\frac{D^2}{2}<\rho\le\frac{D^2}{2},
+}
+\tag{9.2}
+\]
+is the centered QR decomposition of $A$ by $D^2$, then
+\[
+\boxed{c\in\{-1,0,1\}.}
+\tag{9.3}
+\]
+\end{theorem}
+
+\begin{proof}
+From (8.4),
+\[
+Ap=-s-D^2(r_+-r_-).
+\]
+Taking absolute values,
+\[
+|A|p\le|s|+D^2|r_+-r_-|.
+\]
+The centered remainder satisfies
+\[
+|s|\le\frac p2.
+\]
+Using canonical affine representatives $0\le r_+,r_-<p$,
+\[
+|r_+-r_-|\le p-1.
+\]
+Therefore
+\[
+|A|p\le\frac p2+D^2(p-1).
+\]
+Dividing by $p$,
+\[
+|A|\le\frac12+D^2\left(1-\frac1p\right)<D^2+\frac12.
+\]
+Since $A$ is an integer,
+\[
+|A|\le D^2.
+\]
+Hence
+\[
+-1\le\frac{A}{D^2}\le1.
+\]
+The centered quotient in (9.2) is a nearest integer to $A/D^2$ under the stated half-open convention. It can therefore only be $-1$, $0$, or $1$.
+\end{proof}
+
+\begin{corollary}[Explicit ternary selector]
+Under the hypotheses of Theorem 1,
+\[
+c=
+\begin{cases}
+-1,&A<-D^2/2,\\[0.25em]
+0,&-D^2/2\le A\le D^2/2,\\[0.25em]
+1,&A>D^2/2,
+\end{cases}
+\]
+with endpoint assignment understood according to the centered half-open remainder convention.
+\end{corollary}
+
+\section{Boundary state $D=0$}
+
+The ordinary chart excludes
+\[
+D=a-x=0.
+\]
+On secp256k1, points with $x=a$ are precisely the two generator reflections
+\[
+P=G
+\qquad\text{or}\qquad
+P=-G.
+\]
+Accordingly, one of
+\[
+P-G,
+\qquad
+P+G
+\]
+is the point at infinity.
+
+This is not an arithmetic failure of the construction. It is the natural terminal boundary of the $+G/-G$ affine chart. Thus the complete local state consists of
+\[
+\boxed{D\ne0:\ \text{ternary carrier }c\in\{-1,0,1\}}
+\]
+together with the explicitly typed $D=0$ boundary events.
+
+\section{Interpretation as an inverse-free primitive state}
+
+The traditional instrumented affine path retains a denominator inverse through
+\[
+Dv=1+mp.
+\]
+The multiplier $m$, slope quotient, and output quotients may then enter later cross-cancellations.
+
+For the symmetric generator comparison developed here, the inverse and its Bezout multiplier are absent from the start. The primitive computation is instead
+\[
+(b-y)^2-D^2(r_++x+a)=Q_+p,
+\]
+\[
+(-b-y)^2-D^2(r_-+x+a)=Q_-p,
+\]
+\[
+4by=hp+s,
+\]
+\[
+Q_+-Q_-+h=cD^2+\rho.
+\]
+The final quotient satisfies
+\[
+\boxed{c\in\{-1,0,1\}.}
+\]
+
+The important point is not that a modular inverse mathematically ceases to exist. Rather,
+\[
+\boxed{
+\text{the inverse need not be represented as a primitive state variable.}
+}
+\]
+For this route, all required information is already present in cross-multiplied endpoint identities.
+
+\section{Numerical verification}
+
+The preceding theorem is algebraic. Numerical tests were nevertheless performed to verify the implementation, sign conventions, and boundary behavior.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}p{0.42\textwidth}rrr@{}}
+\toprule
+\textbf{Test} & \textbf{Samples} & \textbf{Failures} & \textbf{Observed carrier} \\
+\midrule
+Inverse-free doubling identities & 1,000 & 0 & exact divisibility \\
+Raw $+G/-G$ subtraction identity & 3,000 & 0 & unbounded raw quotient \\
+Corrected ternary carrier, random points & 20,000 & 0 & $\{-1,0,1\}$ \\
+Small-denominator stress, $|a-x|\le 20{,}000$ & 40,044 & 0 & $\{-1,0,1\}$ \\
+\bottomrule
+\end{tabular}
+\caption{Summary of secp256k1 verification. The ternary bound itself is proved in Theorem 1; the experiments verify the implementation.}
+\label{tab:verification}
+\end{table}
+
+\subsection{Inverse-free doubling}
+
+For 1,000 random secp256k1 points $P$, the actual doubled point $2P$ was computed independently. The identities
+\[
+x^4-56x-4(x^3+7)x_2=Q_xp,
+\]
+\[
+2yy_2-\left(x^3-3x^2x_2-14\right)=Q_yp,
+\]
+and
+\[
+4(x^3+7)(x_2^3+7)-\left(x^3-3x^2x_2-14\right)^2=Q_{\square}p
+\]
+were checked as exact integer divisibility statements. All three passed on all 1,000 points.
+
+\subsection{Raw $+G/-G$ quotient difference}
+
+Before the reflection term was centered, 3,000 random points were tested using
+\[
+(Q_+-Q_-)p=-4by-D^2(r_+-r_-).
+\]
+The identity passed with zero failures. The magnitude of $Q_+-Q_-$ was not primitive: its observed bit length ranged from approximately 488 to 510 bits. A naive second QR division by $|a-x|$ did not collapse the state.
+
+This negative intermediate result is important: the bounded carrier does not arise from the raw quotient difference alone.
+
+\subsection{Corrected ternary carrier}
+
+After centered reduction
+\[
+4by=hp+s
+\]
+and correction
+\[
+A=Q_+-Q_-+h,
+\]
+20,000 random secp256k1 points were tested. The centered quotient
+\[
+A=cD^2+\rho
+\]
+used only
+\[
+\boxed{c\in\{-1,0,1\}}.
+\]
+The observed counts were
+\[
+c=0:\ 14883,
+\qquad
+c=-1:\ 2575,
+\qquad
+c=1:\ 2542.
+\]
+There were zero failures of the exact identity
+\[
+Ap=-s-D^2(r_+-r_-).
+\]
+
+\subsection{Small-denominator stress test}
+
+A random sample rarely probes the most dangerous region for a $D^2$-based bound, namely
+\[
+D=a-x\approx0.
+\]
+We therefore separately enumerated lawful oriented curve points whose affine $x$-coordinate satisfies
+\[
+|a-x|\le20000,
+\qquad x\ne a.
+\]
+This produced
+\[
+\boxed{40044}
+\]
+oriented finite points.
+
+Before the reflection correction, the raw quotient normalization becomes extremely large in this region. After the correction
+\[
+A=Q_+-Q_-+h,
+\]
+the final centered quotient again used only $-1,0,1$. The observed counts were
+\[
+c=0:\ 30090,
+\qquad
+c=-1:\ 4977,
+\qquad
+c=1:\ 4977.
+\]
+There were zero exact-identity failures.
+
+Thus the combined random and denominator-stress verification comprised 60,044 $+G/-G$ states with no observed violation of the theorem.
+
+\section{Relation to quotient--remainder scalar transport}
+
+A literal forward QR implementation of affine point arithmetic can retain each field boundary as an exact integer quotient identity, including an inverse lift of the form
+\[
+Dv=1+mp.
+\]
+Subsequent route composition can then cross-cancel quotient and remainder lanes. The present construction modifies an earlier layer of that architecture.
+
+Rather than retaining $Dv=1+mp$ and later attempting to eliminate $m$, we first cross-multiply the point equations and retain polynomial quotient identities directly. For doubling this produces (5.4)--(5.7). For generator translation it produces (7.2)--(7.4). The $+G/-G$ symmetry then compresses to the proved ternary carrier of Theorem 1.
+
+Accordingly, a revised public QR packet for these transitions need not contain the Bezout multiplier as a primitive coordinate. This does not invalidate a literal inverse ledger; it shows that such a ledger is not minimal for the transitions considered here.
+
+\section{Why the rectangle representation is useful}
+
+The inverse-free polynomial identities can be derived without introducing the two-rail source rectangle. The rectangle nevertheless clarifies why the cubic source law admits unusually rigid transport.
+
+The two rails satisfy
+\[
+X_a-X_b=2\sqrt7
+\]
+and
+\[
+X_aX_b+14=u^3+7.
+\]
+Thus the source cubic is encoded by a rigid object having one translating degree of freedom.
+
+If $u\mapsto u+1$,
+\[
+X_a\mapsto X_a+\Delta_u,
+\qquad
+X_b\mapsto X_b+\Delta_u.
+\]
+If the two rails are exchanged, the source displacement law is unchanged. This matters for reflection comparisons: the point of symmetry may attach to either rail without altering the progression, because both rails have the same translation.
+
+The rectangle therefore supplies a source-side representation in which the ambiguity of choosing one square-root orientation is separated from the progression itself. That structure is complementary to the inverse-free point ledger:
+\[
+\boxed{
+\text{source progression}
+\quad\leftrightarrow\quad
+\text{rigid two-rail rectangle},
+}
+\]
+\[
+\boxed{
+\text{point progression}
+\quad\leftrightarrow\quad
+\text{cross-multiplied polynomial QR identities}.
+}
+\]
+The fixed constants $2\sqrt7$ and $14$ remain invariant throughout the source rectangle.
+
+\section{Security and scope}
+
+The results of this paper are exact arithmetic statements about alternative representations of secp256k1 point operations. They establish
+\[
+\boxed{
+\text{modular inverses can be eliminated from the stated QR point ledgers},
+}
+\]
+and
+\[
+\boxed{
+\text{the corrected }+G/-G\text{ quotient difference has a global ternary carrier}.
+}
+\]
+They do not, by themselves, constitute a complete discrete-logarithm inversion algorithm.
+
+In particular, the source rectangle and the public affine point ledger remain distinct coordinate descriptions unless an explicit attachment map is supplied. The immediate consequence is architectural: later scalar-transport constructions using these point transitions can work with a smaller primitive ledger. The inverse multiplier $m$ is unnecessary for the transitions derived here.
+
+\section{Further cross-cancellation}
+
+The ternary carrier suggests several immediate extensions.
+
+First, suppose successive states produce
+\[
+A_i=c_iD_i^2+\rho_i,
+\qquad
+c_i\in\{-1,0,1\}.
+\]
+A natural next object is a determinant between adjacent inverse-free symmetry packets, for example
+\[
+J_i=\rho_{i+1}D_i^2-\rho_iD_{i+1}^2,
+\]
+or a normalized equivalent. The objective is to determine whether the already ternary first-order state induces a bounded higher-order carry field under composition.
+
+Second, the generator can be replaced by any public anchor $A=[k]G$. For
+\[
+P+A,
+\qquad
+P-A,
+\]
+the same derivation applies with $(a,b)$ replaced by the affine coordinates of the chosen anchor. Thus the inverse-free reflection construction is not generator-specific at the algebraic level.
+
+Third, multiple anchors may be cross-cancelled. If two anchor pairs yield denominator squares $D_1^2,D_2^2$ and ternary carriers $c_1,c_2$, their joint QR reduction may expose a still smaller source-relative carrier.
+
+These questions are left to subsequent work.
+
+\section{Conclusion}
+
+We introduced a rigid two-rail cubic rectangle
+\[
+X_a=u^{3/2}+\sqrt7,
+\qquad
+X_b=u^{3/2}-\sqrt7,
+\]
+with exact invariants
+\[
+X_a-X_b=2\sqrt7,
+\qquad
+u^3+7-X_aX_b=14.
+\]
+The rectangle separates source progression from rail orientation and provides a constant-defect representation of the cubic law.
+
+We then rewrote affine secp256k1 point arithmetic as exact polynomial quotient--remainder identities before any modular inverse was formed. For doubling,
+\[
+\boxed{
+x^4-56x-4(x^3+7)x_2=Q_xp,
+}
+\]
+and
+\[
+\boxed{
+2yy_2-\left(x^3-3x^2x_2-14\right)=Q_yp.
+}
+\]
+For symmetric generator translation,
+\[
+\boxed{
+(b-y)^2-D^2(r_++x+a)=Q_+p,
+}
+\]
+\[
+\boxed{
+(-b-y)^2-D^2(r_-+x+a)=Q_-p.
+}
+\]
+Their difference is
+\[
+\boxed{
+(Q_+-Q_-)p=-4by-D^2(r_+-r_-).
+}
+\]
+After centered QR reduction
+\[
+4by=hp+s,
+\]
+the corrected quotient
+\[
+A=Q_+-Q_-+h
+\]
+satisfies
+\[
+\boxed{
+Ap=-s-D^2(r_+-r_-)
+}
+\]
+and the global bound
+\[
+\boxed{|A|\le D^2.}
+\]
+Therefore
+\[
+A=cD^2+\rho
+\]
+has the exact primitive quotient alphabet
+\[
+\boxed{c\in\{-1,0,1\}.}
+\]
+
+The result is algebraic. Numerical testing on 20,000 random secp256k1 points and 40,044 additional points concentrated near the generator denominator boundary produced zero failures.
+
+The main structural conclusion is that the Bezout multiplier retained by an affine inverse ledger is not fundamental for these transitions:
+\[
+\boxed{
+\textbf{cross-multiplied point mathematics can be instrumented directly,}
+}
+\]
+\[
+\boxed{
+\textbf{and the }+G/-G\textbf{ symmetry reduces to a ternary primitive carry.}
+}
+\]
+This provides a smaller inverse-free arithmetic interface for subsequent constructive scalar-transport and QR cross-cancellation work.
+
+\end{document}

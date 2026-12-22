@@ -1,0 +1,1699 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{booktabs,array,longtable}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{pdfpages}
+\usepackage{fancyhdr}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\setlist[enumerate]{itemsep=0.18em,topsep=0.35em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{Reflected QR Shell Reconciliation}
+\fancyhead[R]{Working Note}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\newcommand{\sechead}[2]{\vspace{0.35em}{\noindent\Large\bfseries #1\quad #2\par}\vspace{0.45em}}
+\newcommand{\subsechead}[2]{\vspace{0.25em}{\noindent\large\bfseries #1\quad #2\par}\vspace{0.3em}}
+\newcommand{\contentslinecustom}[3]{\noindent\makebox[0.88\textwidth][l]{#1\hfill #2}\makebox[0.08\textwidth][r]{#3}\par}
+\newcommand{\contentsub}[3]{\noindent\hspace*{1.5em}\makebox[0.83\textwidth][l]{#1\hfill #2}\makebox[0.08\textwidth][r]{#3}\par}
+\begin{document}
+
+% ------------------------------------------------------------------
+% Revised title / abstract page
+% ------------------------------------------------------------------
+\thispagestyle{plain}
+\begin{center}
+{\LARGE Reflected Quotient--Remainder Shell Reconciliation in\\[0.15em]
+Mixed Elliptic-Curve Ledgers\par}
+\vspace{0.35em}
+{\large Synchronized-QR revision: exterior compilation, bounded midpoint transport, and regenerative QR fibers\par}
+\vspace{1.7em}
+{\large Causal Mathematics\par}
+\vspace{0.25em}
+{\large Working research note\par}
+\vspace{1.1em}
+{\large October 2026\par}
+\end{center}
+
+\vspace{1em}
+\begin{center}\bfseries Abstract\end{center}
+\small
+This note updates the forward quotient--remainder (QR) analysis of mixed elliptic-curve ledgers with three exact closure layers. The global history remains strictly forward,
+\[
+P_k=[k]G,\qquad P_{k+1}=P_k+G,
+\]
+while reflection is used only as an algebraic symmetry. The forward commuting square still gives
+\[
+D_k^{\rm hist}=\Pi_k+\beta_k,
+\qquad \beta_k\in\{-6,-4,-2,0,2,4,6\},
+\]
+and seven binary divisions leave only a ternary normalization carry. The top/bottom cross-determinant supplies an exterior lattice line with product-scale coefficients.
+
+The former primitive-gcd obligation is closed by an exact support-stripping and B\'ezout compiler. For signed atoms $X^\pm=d\pm p$, all odd support shared with the opposite packet is saturated out. The two same-edge support factors are coprime, so B\'ezout combination removes them without factoring. Applying the construction in both atom dimensions and choosing the opposite signs with minimal $2$-adic valuation gives
+\[
+\gcd(a_L^\star,a_R)\le4,
+\qquad
+\frac{\max(|a_L^\star|,|a_R|)}{\gcd(|a_L^\star|,|a_R|)}>\frac{p^2}{16}.
+\]
+Thus the exterior primitive strength is exact rather than merely empirical.
+
+A second layer addresses recursive state growth. For every public integer quantity $Z$ in an affine point ledger, write
+\[
+Z=q_Z(d)d+r_Z(d),\qquad L\le d\le U.
+\]
+All quotient coordinates share the same divisor and therefore trace one synchronized monotone path, not a Cartesian product of independent choices. The endpoint identity
+\[
+r_Z(d)=r_Z(L)+a_ZL-q_Z(d)(d-L),\qquad a_Z=q_Z(L)-q_Z(d),
+\]
+places coordinate differences, inverse and slope ledgers, squares, and output coordinates in the same one-parameter QR frame.
+
+For public coefficients $m,c$, define
+\[
+B_{m,c}(s)=cQ_s(mp)-mQ_s(cp),\qquad Q_s(Z)=\lfloor Z/s\rfloor,
+\]
+and for $I=[L,U]$ let $\Gamma_c(I)=B_{m,c}(L)-B_{m,c}(U+1)$. Then $|\Gamma_c(I)|<m+|c|$, so centered QR yields $\kappa_c\in\{-1,0,1\}$. Midpoint composition is telescoping and introduces only $\chi_c\in\{-1,0,1\}$. For $(q_\lambda,q_x,c_N)$, both discrete alphabets therefore have size at most $27$, independent of curve size and recursion depth. A complete 17-bit dyadic-tree rerun visited all $27$ symbols and no others; across all 240 supplied planted paths the observed global unions were $26$ interval symbols and all $27$ composition symbols.
+
+A third closure layer removes the need to resolve a transported residual representative.  Pre-product neighboring cycle ledgers are cross-cancelled before their final numerator/denominator products are formed.  The resulting residual phase is jointly QR-reduced with the local slope carrier to an exact divisibility relation
+\[
+a_jr_j+C_j=W_jq_j.
+\]
+Writing $g_j=\gcd(a_j,W_j)$ produces a parametric lawful fiber rather than a list of candidates.  The next public pre-product and slope ledgers generate a fresh relation of the same form, so the old representative and its fiber index can be discarded.  Fiber cardinality is therefore not a branch count: even a very large fiber is represented by a bounded number of ordinary integers.  A complete 17-bit blind-refresh audit reproduced all $2047$ successive fibers with zero mismatches and placed all $2048$ audit representatives inside the regenerated fibers.
+
+The selector-resolution obstruction is therefore removed at the algebraic state level.  The remaining tasks addressed next are to prove public computability of every refresh in the general target construction and to bound the total bit complexity of the QR, gcd, B'ezout, and pre-product arithmetic.  No global discrete-log inversion theorem is asserted in this note before those cost and public-computability obligations are discharged.
+\normalsize
+
+\vfill
+\begin{flushleft}\large\bfseries Contents\end{flushleft}
+\contentslinecustom{1 Scope and proof-status convention}{}{4}
+\newpage
+
+% ------------------------------------------------------------------
+% Revised contents pages
+% ------------------------------------------------------------------
+\contentslinecustom{2 Public mixed ledger and primitive coordinate}{}{4}
+\contentslinecustom{3 Shell comparator and the terminal tie fiber}{}{5}
+\contentslinecustom{4 Single-orientation transported carrier and its failure}{}{5}
+\contentsub{4.1 Empirical control before the counterexample}{}{6}
+\contentsub{4.2 Exact counterexample to universal one-sided escape}{}{6}
+\contentslinecustom{5 Paired reflection and its own counterexample}{}{7}
+\contentslinecustom{6 Paired sum/difference and the exact determinant}{}{7}
+\contentslinecustom{7 Exact affine reflection law for the primitive coordinate}{}{8}
+\contentslinecustom{8 The equality fiber becomes a public affine line}{}{9}
+\contentslinecustom{9 Coefficient-opposition cell}{}{9}
+\contentslinecustom{10 Reflection constants from PL7--PL8}{}{10}
+\contentslinecustom{11 Reflected PL5 cross-cancellation}{}{11}
+\contentslinecustom{12 Common $n/p$-straddling QR}{}{11}
+\contentslinecustom{13 Reduction to equality of two quotients}{}{12}
+\contentslinecustom{14 Overlapping PL5 packets}{}{13}
+\contentslinecustom{15 Same-edge reflected seam}{}{13}
+\contentslinecustom{16 Inter-edge adjacency and unified local carrier}{}{14}
+\contentslinecustom{17 Strictly forward tangent history and division chains}{}{18}
+\contentslinecustom{18 Forward commuting-square decomposition}{}{19}
+\contentslinecustom{19 Exterior rank obstruction and interval criterion}{}{20}
+\newpage
+\thispagestyle{empty}
+\contentslinecustom{20 Product-scale top/bottom cross-determinant}{}{21}
+\contentslinecustom{21 Curve-size audit and scaling evidence}{}{22}
+\contentslinecustom{22 Signed-lift support stripping and B\'ezout compilation}{}{23}
+\contentslinecustom{23 Symmetric forward rails and the scalar-attachment boundary}{}{26}
+\contentslinecustom{24 Common-divisor QR synchronization over $[L,U]$}{}{27}
+\contentslinecustom{25 Bounded quotient-change carriers and midpoint composition}{}{29}
+\contentslinecustom{26 Pre-product cycle cross-cancellation and regenerative QR fibers}{}{31}
+\contentslinecustom{27 Current proof boundary}{}{37}
+\contentslinecustom{28 Empirical findings and counterexample ledger}{}{38}
+\contentslinecustom{29 Conclusion}{}{40}
+\contentslinecustom{A Key identities in compact form}{}{41}
+\vfill
+
+% ------------------------------------------------------------------
+% Preserve settled original pages 4--14 verbatim
+% ------------------------------------------------------------------
+\includepdf[pages=4-14,pagecommand={\thispagestyle{empty}}]{reflected_qr_shell_reconciliation_note_oct2026_forward_division_revision.pdf}
+\setcounter{page}{15}
+
+% ------------------------------------------------------------------
+% Revised page 15 onward
+% ------------------------------------------------------------------
+\subsechead{16.2}{Doubling receiver}
+If the next edge doubles $A=P'_t=(x,y)$, then
+\[
+D=2y,\qquad N=3x^2,
+\]
+and
+\begin{equation}
+\boxed{G^+=T(A^+)-\Theta_t^+.}
+\tag{16.10}
+\end{equation}
+where
+\begin{equation}
+\boxed{T(x,y)=(L+2)y+(L+1)x-3Lx^2.}
+\tag{16.11}
+\end{equation}
+Reflection gives $v^-=p-v$. Define
+\begin{equation}
+\boxed{\chi_{t+1}^{\rm dbl}:=\frac{G^+-G^--2(L+1)D}{p}.}
+\tag{16.12}
+\end{equation}
+Then
+\begin{equation}
+\boxed{S_t=Ls+G^-+2(L+1)m+v\chi_{t+1}^{\rm dbl}.}
+\tag{16.13}
+\end{equation}
+
+\subsechead{16.3}{Unified inter-edge law}
+Let
+\[
+\delta_{t+1}=\begin{cases}
+0,&\text{addition receiver},\\
+1,&\text{doubling receiver}.
+\end{cases}
+\]
+Then
+\begin{equation}
+\boxed{S_t=Ls_{t+1}+2(L+1)m_{t+1}+v_{t+1}\chi_{t+1}+\delta_{t+1}G^-_{t+1}.}
+\tag{16.14}
+\end{equation}
+The overlapping PL5 producer has disappeared. The remaining seam quotient already includes reflection, the public PL1--PL5 edge ledger, and actual edge adjacency.
+
+\subsechead{16.4}{Unified orientation-odd edge carrier}
+The preceding seam can be coupled to a local orientation carrier without introducing a new selector. The tangent carrier from neighboring doublings is the diagonal specialization of a more general secant parallelogram carrier.
+
+\subsubsection*{16.4.1 Secant parallelogram cocycle}
+Let the preceding edge on one neighboring chain be
+\[
+A_0+B_0=R_0,
+\]
+and on the translated neighboring chain let
+\[
+A_1=A_0+U,\qquad B_1=B_0+V,\qquad R_1=A_1+B_1=R_0+W,
+\qquad W=U+V.
+\]
+For the canonical add-unit step $B_0=H$, $V=K=G/2$, and if $A_0=[k]H$ then $U=[k]K$ and $W=[k+1]K$. Retain centered integer slope lifts
+\[
+\Lambda_0=\lambda(A_0,B_0),\quad
+\Lambda_1=\lambda(A_1,B_1),\quad
+M_A=\lambda(A_0,U),\quad
+M_B=\lambda(B_0,V),
+\]
+\[
+N=\lambda(R_0,W),\qquad M_{UV}=\lambda(U,V).
+\]
+The two addition trees $(A_0+B_0)+(U+V)$ and $(A_0+U)+(B_0+V)$ give
+\begin{equation}
+\boxed{\Lambda_0-\Lambda_1-M_A-M_B+N+M_{UV}=c_{\rm sec}p.}
+\tag{16.15}
+\end{equation}
+Centered slopes give the exact finite alphabet
+\begin{equation}
+\boxed{c_{\rm sec}\in\{-2,-1,0,1,2\}.}
+\tag{16.16}
+\end{equation}
+Reversing the neighboring construction exchanges $0\leftrightarrow1$ and reverses its orientation:
+\begin{equation}
+\boxed{c_{\rm sec}^{\rm rev}=-c_{\rm sec}.}
+\tag{16.17}
+\end{equation}
+If $A_0=B_0$ and $U=V$, then $M_A=M_B=M$ and $M_{UV}=\Lambda_U$, so (16.15) becomes the earlier tangent cocycle
+\[
+\Lambda_0-\Lambda_1-2M+N+\Lambda_U=cp.
+\]
+
+\subsubsection*{16.4.2 Signed-$y$ carrier}
+For the two secant edges define
+\[
+D_i:=x_{A_i}-x_{R_i},\qquad S_i:=y_{A_i}+y_{R_i},
+\]
+and retain
+\begin{equation}
+\boxed{\Lambda_iD_i-S_i=B_i^{\rm sec}p.}
+\tag{16.18}
+\end{equation}
+Define
+\begin{equation}
+\boxed{K_B^{\rm sec}:=B_0^{\rm sec}D_1-B_1^{\rm sec}D_0-c_{\rm sec}D_0D_1.}
+\tag{16.19}
+\end{equation}
+Substitution of (16.15) gives the exact public identity
+\begin{equation}
+\boxed{
+pK_B^{\rm sec}=(M_A+M_B-N-M_{UV})D_0D_1-S_0D_1+S_1D_0.
+}
+\tag{16.20}
+\end{equation}
+No scalar label occurs on the right. Reversal gives
+\begin{equation}
+\boxed{K_{B,\rm rev}^{\rm sec}=-K_B^{\rm sec}.}
+\tag{16.21}
+\end{equation}
+With
+\begin{equation}
+\boxed{F_B^{\rm sec}:=2|D_0D_1|+|D_0|+|D_1|,}
+\tag{16.22}
+\end{equation}
+centered slopes and signed ordinates give $|K_B^{\rm sec}|<F_B^{\rm sec}$, hence
+\begin{equation}
+\boxed{
+K_B^{\rm sec}=\kappa_B^{\rm sec}F_B^{\rm sec}+\rho_B^{\rm sec},\qquad
+\kappa_B^{\rm sec}\in\{-1,0,1\},\quad
+-\frac{F_B^{\rm sec}}2<\rho_B^{\rm sec}\le\frac{F_B^{\rm sec}}2.
+}
+\tag{16.23}
+\end{equation}
+Thus the tangent and secant carriers may be written uniformly as
+\begin{equation}
+\boxed{
+K_{B,j}^{(\nu)}=\begin{cases}
+K_{B,j}^{\rm sec},&\nu=1,\\
+K_{B,j}^{\rm tan},&\nu=2.
+\end{cases}}
+\tag{16.24}
+\end{equation}
+
+\subsubsection*{16.4.3 Deweighted seam and universal receiver coefficient}
+Because $pH_t=\Theta_t+\Phi(P'_t)$, equation (16.6) may be substituted directly into the reflected seam definitions. The receiver-inverse-free seam is therefore
+\begin{equation}
+\boxed{\chi_{t+1}^{\rm add}=-(H_t^++H_t^-),\qquad
+\chi_{t+1}^{\rm dbl}=H_t^- - H_t^+.}
+\tag{16.25}
+\end{equation}
+The quantity in (16.14) is the later weighted form $\widehat\chi_{t+1}=v_{t+1}\chi_{t+1}$.
+
+For either predecessor type write $\lambda_i=\Lambda_i+s_ip$, $s_i\in\{0,1\}$, and put
+\[
+A_i:=(L+1)+L\lambda_i.
+\]
+Define
+\begin{equation}
+\boxed{
+R^+:=A_0q_{x,0}D_1-A_1q_{x,1}D_0-L(c+s_0-s_1)D_0D_1.
+}
+\tag{16.26}
+\end{equation}
+Direct substitution gives
+\begin{equation}
+\boxed{R^+-(H_0^+D_1-H_1^+D_0)=LK_B^{(\nu)},}
+\tag{16.27}
+\end{equation}
+and reflection gives
+\begin{equation}
+\boxed{R^--(H_0^-D_1-H_1^-D_0)=-LK_B^{(\nu)}.}
+\tag{16.28}
+\end{equation}
+Define the neighboring deweighted seam determinant
+\begin{equation}
+\boxed{\mathcal D_{\chi,j}:=\chi_j(H)D_1-\chi_j(H+K)D_0.}
+\tag{16.29}
+\end{equation}
+For a doubling receiver, (16.25), (16.27), and (16.28) give
+\begin{equation}
+\boxed{
+\mathcal D_{\chi,j}=R_j^- -R_j^+ +2L K_{B,j-1}^{(\mu_{j-1})}.
+}
+\tag{16.30}
+\end{equation}
+For an addition receiver the two orientation-odd terms cancel:
+\begin{equation}
+\boxed{\mathcal D_{\chi,j}=-(R_j^++R_j^-).}
+\tag{16.31}
+\end{equation}
+Hence every reachable canonical operation pair is classified:
+\begin{center}
+\begin{tabular}{ccl}
+\toprule
+$(\mu_{j-1},\mu_j)$ & predecessor carrier & coefficient in $\mathcal D_{\chi,j}$\\
+\midrule
+$(2,2)$ & $K_B^{\rm tan}$ & $2L$\\
+$(1,2)$ & $K_B^{\rm sec}$ & $2L$\\
+$(2,1)$ & $K_B^{\rm tan}$ & $0$\\
+$(1,1)$ & unreachable in the canonical binary chain & --\\
+\bottomrule
+\end{tabular}
+\end{center}
+Thus the predecessor decides only which local carrier is constructed; the receiver decides whether that orientation survives. Every doubling receiver extracts the carrier with the universal coefficient $2L$, whereas an addition receiver cancels it exactly.
+
+\subsubsection*{16.4.4 Weighted inter-edge form}
+Let $v_0,v_1$ be the two receiver inverse representatives and
+\[
+\widehat\chi_0=v_0\chi_0,\qquad \widehat\chi_1=v_1\chi_1,
+\qquad \Delta\widehat\chi_j=\widehat\chi_1-\widehat\chi_0.
+\]
+Then
+\[
+v_0v_1\mathcal D_{\chi,j}
+=(D_1v_1-D_0v_0)\widehat\chi_0-D_0v_0\Delta\widehat\chi_j.
+\]
+For a doubling receiver,
+\begin{equation}
+\boxed{
+\begin{aligned}
+D_0v_0\Delta\widehat\chi_j={}&(D_1v_1-D_0v_0)\widehat\chi_0\\
+&-v_0v_1(R_j^- -R_j^+)\\
+&-2Lv_0v_1K_{B,j-1}^{(\mu_{j-1})}.
+\end{aligned}}
+\tag{16.32}
+\end{equation}
+For an addition receiver,
+\begin{equation}
+\boxed{
+D_0v_0\Delta\widehat\chi_j
+=(D_1v_1-D_0v_0)\widehat\chi_0+v_0v_1(R_j^++R_j^-).
+}
+\tag{16.33}
+\end{equation}
+No new quotient, selector, or unresolved operation sector is introduced in either case.
+
+\sechead{17}{Strictly forward tangent history and division chains}
+The reflected identities above are algebraically useful, but a reflected state is not used as a backward trajectory. The global history in this revision is generated only by
+\begin{equation}
+\boxed{P_k=[k]G,\qquad P_{k+1}=P_k+G.}
+\tag{17.1}
+\end{equation}
+At each actual forward source $P_k=(x_k,y_k)$, independently compute the tangent ledger
+\[
+T_k=3x_k^2,\qquad v_k=(2y_k)^{-1}\pmod p,
+\]
+\begin{equation}
+\boxed{T_kv_k=\lambda_k+w_kp,\qquad 0\le \lambda_k<p.}
+\tag{17.2}
+\end{equation}
+The public winding coordinate is
+\begin{equation}
+\boxed{C_k:=2w_k-T_k+1,}
+\tag{17.3}
+\end{equation}
+and its strictly-forward increment is
+\begin{equation}
+\boxed{D_k^{\rm hist}:=C_{k+1}-C_k
+=2(w_{k+1}-w_k)-(T_{k+1}-T_k).}
+\tag{17.4}
+\end{equation}
+Complementary forward positions may satisfy reflection-derived algebraic relations, but those relations are used only after both positions have been generated by (17.1). No minus-sign substitution is used to manufacture a second history.
+
+\subsechead{17.1}{The division trajectory rather than terminal QR}
+For a positive integer $N$, repeated binary division is
+\begin{equation}
+\boxed{N^{(j)}=2N^{(j+1)}+r_j,\qquad r_j\in\{0,1\}.}
+\tag{17.5}
+\end{equation}
+The complete trajectory retains the chain length
+\[
+\ell_2(N)=\min\{L:N^{(L)}=0\}
+\]
+and the remainder word $(r_0,r_1,\ldots,r_{L-1})$. After seven divisions,
+\begin{equation}
+\boxed{N=128N^{(7)}+R_7(N),\qquad
+R_7(N)=\sum_{j=0}^{6}2^jr_j,\quad 0\le R_7(N)<128.}
+\tag{17.6}
+\end{equation}
+Thus terminal QR is a projection of a longer discrete transport. This distinction is material when two histories share the same short projected state: the next chain update may differ either in the remainder block or in the terminal quotient depth.
+
+A development-session finite-state experiment also used the bounded packet
+\[
+\Sigma(N)=\bigl(\epsilon_3,r_{2,0},r_{2,1},r_{3,0},r_{3,1}\bigr),
+\]
+where $\epsilon_3$ is the normalized base-$3$ chain-length crossing, giving a fixed alphabet of $2\cdot2^2\cdot3^2=72$ symbols. Short forward words in this alphabet can preserve orientation on small controls even though the first-order $72$-state directed graph itself saturates. This is empirical motivation only; the exact development below does not rely on a universal fixed word length.
+
+\sechead{18}{Forward commuting-square decomposition}
+The forward step $P_k\mapsto P_{k+1}=P_k+G$ participates in the commuting square
+\[
+\begin{array}{ccc}
+P_k & \xrightarrow{+G} & P_{k+1}\\
+\downarrow 2 && \downarrow 2\\
+2P_k & \xrightarrow{+2G} & 2P_{k+1}.
+\end{array}
+\]
+Let $M_k$ be the centered secant slope on the top edge, $N_k$ the centered secant slope on the bottom edge, and $\Lambda_G$ the centered tangent slope at $G$. Write the centered tangent at $P_k$ as
+\[
+\Lambda_k=\lambda_k-s_kp,\qquad s_k\in\{0,1\}.
+\]
+The exact slope cocycle is
+\begin{equation}
+\boxed{\Lambda_k-\Lambda_{k+1}-2M_k+N_k+\Lambda_G=c_kp,}
+\tag{18.1}
+\end{equation}
+with
+\begin{equation}
+\boxed{c_k\in\{-2,-1,0,1,2\}.}
+\tag{18.2}
+\end{equation}
+
+Define the unreduced tangent producer $Z_k:=T_kv_k$ and
+\begin{equation}
+\boxed{J_k:=
+\frac{Z_{k+1}-Z_k+2M_k-N_k-\Lambda_G}{p}.}
+\tag{18.3}
+\end{equation}
+Equation (18.1) guarantees that $J_k\in\mathbb Z$. Since
+\[
+Z_k=\Lambda_k+(w_k+s_k)p,
+\]
+one obtains
+\[
+w_{k+1}-w_k=J_k+c_k-(s_{k+1}-s_k).
+\]
+Substitution into (17.4) gives the exact decomposition
+\begin{equation}
+\boxed{D_k^{\rm hist}=\Pi_k+\beta_k,}
+\tag{18.4}
+\end{equation}
+where
+\begin{equation}
+\boxed{\Pi_k:=2J_k-(T_{k+1}-T_k),}
+\tag{18.5}
+\end{equation}
+and
+\begin{equation}
+\boxed{\beta_k:=2\bigl(c_k-(s_{k+1}-s_k)\bigr)
+\in\{-6,-4,-2,0,2,4,6\}.}
+\tag{18.6}
+\end{equation}
+The large history integer has therefore been separated into a full public producer and a curve-size-independent correction alphabet.
+
+\subsechead{18.1}{Seven binary divisions and a ternary boundary carry}
+Assume $|\Pi_k|>6$, so the bounded correction cannot change its sign, and put $\sigma_k=\operatorname{sgn}(\Pi_k)$. Divide the main producer by $128$:
+\begin{equation}
+\boxed{|\Pi_k|=128U_k+\rho_k,\qquad 0\le\rho_k<128.}
+\tag{18.7}
+\end{equation}
+Normalize only the bounded final update,
+\begin{equation}
+\boxed{\rho_k+\sigma_k\beta_k=128\chi_k+R_k,
+\qquad 0\le R_k<128.}
+\tag{18.8}
+\end{equation}
+Because $|\beta_k|\le6$,
+\begin{equation}
+\boxed{\chi_k\in\{-1,0,1\}.}
+\tag{18.9}
+\end{equation}
+Hence
+\begin{equation}
+\boxed{|D_k^{\rm hist}|=128(U_k+\chi_k)+R_k.}
+\tag{18.10}
+\end{equation}
+The first seven binary remainder events are $R_k$, while the quotient remaining after those events differs from the main-producer quotient by only a ternary boundary carry. Typed near-zero cases $|\Pi_k|\le6$ are finite and may be handled separately.
+
+\sechead{19}{Exterior rank obstruction and interval criterion}
+A seven-state projected ambiguity supplies three mirrored interior relations, schematically
+\[
+2\varepsilon_aJ_a-2\varepsilon_bJ_b-36h_{ab}=K_{ab},
+\]
+for three disjoint interior pairs. These equations do not contain the two exterior carriers $J_L,J_R$. The exterior seven-step equality supplies only
+\begin{equation}
+\boxed{A-B=128h_E,
+\qquad A:=|D_L^{\rm hist}|,\quad B:=|D_R^{\rm hist}|.}
+\tag{19.1}
+\end{equation}
+Therefore the three interior relations cannot, by themselves, eliminate the full-width exterior quotient $h_E$. This is a support/rank obstruction, not a failure of numerical tuning: an additional independent exterior producer is required.
+
+\subsechead{19.1}{Common-interval criterion}
+Exact uniqueness is stronger than necessary. Suppose a second exterior producer reduces to
+\begin{equation}
+\boxed{\alpha A+\delta B=C}
+\tag{19.2}
+\end{equation}
+with $g=\gcd(|\alpha|,|\delta|)$. A particular integer solution $(A_0,B_0)$ generates all solutions by
+\begin{equation}
+\boxed{A=A_0+\frac{\delta}{g}t,\qquad
+B=B_0-\frac{\alpha}{g}t.}
+\tag{19.3}
+\end{equation}
+Condition (19.1) restricts $t$ to one arithmetic progression with step
+\begin{equation}
+\boxed{M_{128}:=
+\frac{128}{\gcd\!\left(128,(\alpha+\delta)/g\right)}.}
+\tag{19.4}
+\end{equation}
+If both $A$ and $B$ are already known to lie in a common interval $I$ of width $W$, then the number of solutions in that interval is bounded conservatively by
+\begin{equation}
+\boxed{
+N_I\le
+2+\frac{Wg}{M_{128}\max(|\alpha|,|\delta|)}.
+}
+\tag{19.5}
+\end{equation}
+Thus an exact exterior value is unnecessary. What matters is the primitive transverse coefficient
+\[
+\max(|\alpha|,|\delta|)/g
+\]
+relative to the surviving interval width. If a second producer is known only within a strip of finite width, the number of parallel exact lines multiplies the right side of (19.5) by the number of admissible strip levels. The resulting count, not raw determinant size, is the relevant sub-$\sqrt n$ criterion.
+
+\sechead{20}{Product-scale top/bottom cross-determinant}
+The forward commuting square itself supplies a second exterior producer. On the top secant edge retain
+\begin{equation}
+\boxed{d_kM_k-n_k=B_kp,}
+\tag{20.1}
+\end{equation}
+and on the bottom secant edge retain
+\begin{equation}
+\boxed{e_kN_k-f_k=C_kp.}
+\tag{20.2}
+\end{equation}
+Here $(d_k,n_k)$ and $(e_k,f_k)$ are the signed coordinate differences on the two forward secants.
+
+\subsechead{20.1}{Canonical large denominator lifts}
+Because adding a multiple of $p$ to a denominator leaves the field slope unchanged, replace $d_k,e_k$ by congruent public representatives $\widetilde d_k,\widetilde e_k$ chosen so that
+\begin{equation}
+\boxed{
+\frac p2<|\widetilde d_k|<p,
+\qquad
+\frac p2<|\widetilde e_k|<p.
+}
+\tag{20.3}
+\end{equation}
+The quotient ledgers update deterministically:
+\[
+\widetilde d_kM_k-n_k=\widetilde B_kp,
+\qquad
+\widetilde e_kN_k-f_k=\widetilde C_kp.
+\]
+Define
+\begin{equation}
+\boxed{a_k:=\widetilde d_k\widetilde e_k,}
+\tag{20.4}
+\end{equation}
+so that
+\begin{equation}
+\boxed{|a_k|>p^2/4.}
+\tag{20.5}
+\end{equation}
+
+\subsechead{20.2}{Exact determinant identity}
+Form the top/bottom quotient determinant
+\begin{equation}
+\boxed{
+\mathcal K_k:=2\widetilde e_k\widetilde B_k
+-\widetilde d_k\widetilde C_k.
+}
+\tag{20.6}
+\end{equation}
+Multiplying (18.3) by $a_k$ and substituting the two secant ledgers gives
+\begin{equation}
+\boxed{a_kJ_k=H_k+\mathcal K_k,}
+\tag{20.7}
+\end{equation}
+where
+\begin{equation}
+\boxed{
+H_k:=
+\frac{
+a_k(Z_{k+1}-Z_k-\Lambda_G)
++2\widetilde e_kn_k
+-\widetilde d_kf_k
+}{p}
+\in\mathbb Z.
+}
+\tag{20.8}
+\end{equation}
+The apparent $2b$-bit size of (20.7) is not accepted on raw magnitude alone; primitive gcd reduction is required below.
+
+\subsechead{20.3}{Exterior line after cross-cancellation}
+Set
+\[
+R_k:=(T_{k+1}-T_k)-\beta_k,
+\]
+so that (18.4)--(18.5) give
+\begin{equation}
+\boxed{2J_k=D_k^{\rm hist}+R_k.}
+\tag{20.9}
+\end{equation}
+Let
+\[
+D_L^{\rm hist}=\varepsilon_LA,
+\qquad
+D_R^{\rm hist}=\varepsilon_RB.
+\]
+Subtracting the two copies of (20.7) yields the exact exterior line
+\begin{equation}
+\boxed{\alpha A+\delta B=C_{LR},}
+\tag{20.10}
+\end{equation}
+with
+\begin{equation}
+\boxed{\alpha=\varepsilon_La_L,
+\qquad
+\delta=-\varepsilon_Ra_R,}
+\tag{20.11}
+\end{equation}
+and
+\begin{equation}
+\boxed{
+C_{LR}=
+2\bigl[(H_L+\mathcal K_L)-(H_R+\mathcal K_R)\bigr]
+-a_LR_L+a_RR_R.
+}
+\tag{20.12}
+\end{equation}
+Equations (19.1) and (20.10) therefore intersect a seven-step divisional lane with a product-scale public line. Unlike a top--top determinant that merely rescales the old difference equation, the top/bottom construction has an independent coefficient supplied by two distinct field-sized denominators.
+
+\sechead{21}{Curve-size audit and scaling evidence}
+A development audit evaluated 25 strictly-forward edges on each of the 240 supplied prime-order secp-form controls from 17 through 256 bits, for 6,000 forward edges total. Eight-edge-separated exterior pairs supplied 4,080 coefficient pairs. These are finite computational controls, not a proof of uniform behavior.
+
+The exact identities (18.1), (18.4), and (20.7) had zero observed failures. The cocycle alphabet was
+\[
+\{-2,-1,0,1,2\},
+\]
+and the observed correction alphabet was the tighter subset
+\begin{equation}
+\boxed{\beta_k\in\{-4,-2,0,2,4\}}
+\tag{21.1}
+\end{equation}
+in this audit. The theoretical bound remains (18.6).
+
+Let
+\[
+g_{LR}:=\gcd(|\alpha|,|\delta|),
+\qquad
+S_{LR}:=\frac{\max(|\alpha|,|\delta|)}{g_{LR}}.
+\]
+A least-squares fit of primitive coefficient bit length against curve bit length $b$ was
+\begin{equation}
+\boxed{
+\operatorname{bitlength}S_{LR}
+\approx 2.00164\,b-3.925.
+}
+\tag{21.2}
+\end{equation}
+Selected median primitive strengths were:
+\begin{center}
+\begin{tabular}{r|rrrrrr}
+\toprule
+$b$ & 17 & 32 & 64 & 128 & 192 & 256\\
+\midrule
+median $\operatorname{bitlength}S_{LR}$ & 31 & 62 & 123 & 253 & 381 & 511\\
+\bottomrule
+\end{tabular}
+\end{center}
+The history-increment width itself fitted
+\begin{equation}
+\boxed{
+\operatorname{bitlength}|D_k^{\rm hist}|
+\approx2.00223\,b-1.983.
+}
+\tag{21.3}
+\end{equation}
+Thus the primitive determinant strength tracked the same product scale as the full history integer rather than collapsing to one field width in the sampled family.
+
+For the 642 sampled exterior pairs whose two history magnitudes occupied the same dyadic shell, the conservative bound (19.5) had median
+\[
+2.0363,
+\]
+99th percentile
+\[
+22.403,
+\]
+and maximum
+\begin{equation}
+\boxed{341.085.}
+\tag{21.4}
+\end{equation}
+The largest ratio of this bound to $\sqrt n$ in the audit was approximately
+\begin{equation}
+\boxed{7.99\times10^{-3},}
+\tag{21.5}
+\end{equation}
+and occurred on a 17-bit control. This is strong finite evidence for sub-square-root interval contraction in the sampled family. It is not yet a theorem because (20.5) bounds the individual product coefficients but does not by itself bound the primitive gcd $g_{LR}$ uniformly.
+
+
+\sechead{22}{Signed-lift support stripping and B\'ezout compilation}
+The product-scale line (20.10) originally left one exact obligation: a large common factor of the two coefficients could, in principle, destroy the primitive strength. A finite signed-lift packet and a factor-free support compiler remove that obstruction.
+
+\subsechead{22.1}{Four signed products on one edge}
+For one exterior edge let the two centered field denominators be $d,e$ and define
+\begin{equation}
+\boxed{A^{s,t}:=(d+sp)(e+tp),\qquad s,t\in\{-1,+1\}.}
+\tag{22.1}
+\end{equation}
+For any odd prime $q$, if $q$ divided all four products then it would divide both $d-p$ and $d+p$, or both $e-p$ and $e+p$. In either case $q\mid2p$. The case $q=p$ is excluded for a lawful nonzero centered denominator. Hence no odd prime divides all four products. The $2$-adic part is also bounded because each signed pair differs by $2p$ with $p$ odd. Therefore
+\begin{equation}
+\boxed{\gcd_{s,t}A^{s,t}\mid4.}
+\tag{22.2}
+\end{equation}
+This is a same-edge packet lemma. It does not, by itself, guarantee that one of the sixteen cross-edge choices has small gcd; different odd primes can obstruct different sign choices.
+
+\subsechead{22.2}{Why bounded translation alone is insufficient}
+The raw symmetric packet is not universally resolved by four neighboring translations. A genuine small-curve counterexample is
+\begin{equation}
+\boxed{p=349,\quad n=313,\quad G=(2,109),\quad P=[111]G=(35,181),\quad H=(201,84),}
+\tag{22.3}
+\end{equation}
+with $2H=P$. Four consecutive translated packets at $j=72,73,74,75$ retain unavoidable odd cross-support; $j=76$ resolves. Thus the earlier four-shift pattern is empirical rather than universal. The obstruction is support-theoretic, so the correct response is to remove the support algebraically rather than enlarge the translation budget.
+
+\subsechead{22.3}{Saturated odd support stripping}
+Let $T_R$ be the complete signed product on the opposite edge,
+\begin{equation}
+\boxed{T_R=(d_R-p)(d_R+p)(e_R-p)(e_R+p).}
+\tag{22.4}
+\end{equation}
+For a left atom $X$, strip powers of $2$ temporarily and repeatedly set
+\[
+g_r=\gcd(z_r,\operatorname{oddpart}|T_R|),\qquad z_{r+1}=z_r/g_r
+\]
+until the gcd is $1$. Let $Q_T(X)$ be the product of the removed odd factors, and restore the sign and $2$-adic part to the residual $U$:
+\begin{equation}
+\boxed{X=Q_T(X)U,\qquad \gcd_{\rm odd}(U,T_R)=1.}
+\tag{22.5}
+\end{equation}
+Saturation is necessary because one gcd extracts only the minimum common prime exponent.
+
+For the two signs of the same atom,
+\[
+X^-=Q_-U_-,\qquad X^+=Q_+U_+,
+\]
+all odd common support would divide $X^+-X^-=2p$. Again excluding $p$ gives
+\begin{equation}
+\boxed{\gcd(Q_-,Q_+)=1.}
+\tag{22.6}
+\end{equation}
+If one $Q$ is $1$, keep that sign. Otherwise choose B\'ezout coefficients
+\begin{equation}
+\boxed{aQ_+ + bQ_-=1.}
+\tag{22.7}
+\end{equation}
+For a fixed other atom $Y$, the two lawful determinant equations have the form
+\[
+Q_+U_+YJ=F_+,
+\qquad
+Q_-U_-YJ=F_-.
+\]
+Multiplying and adding with (22.7) gives
+\begin{equation}
+\boxed{U_+U_-YJ=aU_-F_+ + bU_+F_-.}
+\tag{22.8}
+\end{equation}
+The entire odd support $Q_+Q_-$ has disappeared without factoring.
+
+\subsechead{22.4}{Two-dimensional tensor compilation}
+Write the four left equations as
+\[
+Q_{0,s}U_{0,s}Q_{1,t}U_{1,t}J=F_{s,t}.
+\]
+Compile the $s$ dimension first and the $t$ dimension second. If
+\[
+a_0Q_{0,+}+b_0Q_{0,-}=1,
+\qquad
+a_1Q_{1,+}+b_1Q_{1,-}=1,
+\]
+then
+\[
+G_t:=a_0U_{0,-}F_{+,t}+b_0U_{0,+}F_{-,t}
+\]
+satisfies
+\[
+U_{0,+}U_{0,-}Q_{1,t}U_{1,t}J=G_t,
+\]
+and the second B\'ezout step gives
+\begin{equation}
+\boxed{a_L^\star J_L=F_L^\star,\qquad
+\gcd_{\rm odd}(a_L^\star,T_R)=1.}
+\tag{22.9}
+\end{equation}
+If a support-free sign exists in either dimension it is selected directly instead of performing an unnecessary combination.
+
+On the right edge choose, independently for each signed atom, the sign with minimal $2$-adic valuation. Since $X^+-X^-=2p$ and $p$ is odd,
+\begin{equation}
+\boxed{\min(v_2(X^-),v_2(X^+))\le1,}
+\tag{22.10}
+\end{equation}
+so the chosen right product $a_R$ has
+\begin{equation}
+\boxed{v_2(a_R)\le2.}
+\tag{22.11}
+\end{equation}
+Every odd factor of $a_R$ divides $T_R$, whereas (22.9) removes all such support from $a_L^\star$. Therefore
+\begin{equation}
+\boxed{\gcd(a_L^\star,a_R)\le4.}
+\tag{22.12}
+\end{equation}
+The centered signed lifts all have magnitude greater than $p/2$, so the right product still satisfies
+\begin{equation}
+\boxed{|a_R|>p^2/4.}
+\tag{22.13}
+\end{equation}
+Consequently the compiled primitive strength obeys the exact lower bound
+\begin{equation}
+\boxed{
+S_{LR}^{\rm compiled}
+:=\frac{\max(|a_L^\star|,|a_R|)}{\gcd(|a_L^\star|,|a_R|)}
+>\frac{p^2}{16}.}
+\tag{22.14}
+\end{equation}
+This closes the primitive-gcd obligation left open in Section 21.
+
+\subsechead{22.5}{Compiled exterior line}
+The same linear combinations apply to the right-hand sides of the determinant equations, so the exterior relation remains exact:
+\begin{equation}
+\boxed{
+\epsilon_La_L^\star A-\epsilon_Ra_RB
+=
+2(F_L^\star-F_R)-a_L^\star R_L+a_RR_R.
+}
+\tag{22.15}
+\end{equation}
+Combining (22.12)--(22.14) with (19.5) gives
+\begin{equation}
+\boxed{
+N_I<2+\frac{16W}{M_{128}p^2}.
+}
+\tag{22.16}
+\end{equation}
+The inequality is an exact consequence of the compiled coefficient bound for a stated common interval width $W$. Whether the lawful scalar recursion supplies such an interval at every stage is a separate attachment question.
+
+A development audit on the complete $17$--$23$ bit symmetric base windows found $8{,}245$ raw odd-support failures among $4{,}164{,}497$ windows. The compiler was checked on all of those failures and on approximately $21{,}000$ sampled nonfailures; the largest compiled cross-gcd was $4$, with zero implementation failures. These finite checks validate the implementation but are not used in the proof of (22.12).
+
+\sechead{23}{Symmetric forward rails and the scalar-attachment boundary}
+Let $T=[t]G$ be a public point and $Q_j=[j]G$. Define the two strictly forward symmetric rails
+\begin{equation}
+\boxed{L_j=Q_j-T,\qquad R_j=Q_j+T.}
+\tag{23.1}
+\end{equation}
+Then
+\begin{equation}
+\boxed{R_j-L_j=[2t]G,\qquad R_j+L_j=[2j]G,}
+\tag{23.2}
+\end{equation}
+and both rails advance by $+G$. If $P=[2t]G$, the coordinate difference $d_j=\operatorname{ctr}_p(x_{R_j}-x_{L_j})$ obeys the exact symmetric determinant
+\begin{equation}
+\boxed{
+4y_{R_j}y_{L_j}-(x_{R_j}-x_{L_j})^2(x_P-x_{2Q_j})=M_jp.
+}
+\tag{23.3}
+\end{equation}
+Writing $u_j=x_{Q_j}-x_T$ gives a second exact producer
+\begin{equation}
+\boxed{d_ju_j^2+4y_{Q_j}y_T=\lambda_jp.}
+\tag{23.4}
+\end{equation}
+For a signed lift $d_j+\sigma p$,
+\begin{equation}
+\boxed{(d_j+\sigma p)u_j^2
+=p(\lambda_j+\sigma u_j^2)-4y_{Q_j}y_T.}
+\tag{23.5}
+\end{equation}
+These relations expose common prime support and feed the compiler of Section 22.
+
+\subsechead{23.1}{Repeated public halving}
+For an odd prime subgroup order $n$, define
+\[
+H_r=[2^{-r}]P=[h_r]G,
+\qquad 0\le h_r<n.
+\]
+The canonical scalar lifts satisfy
+\begin{equation}
+\boxed{2h_{r+1}=h_r+b_rn,\qquad b_r\in\{0,1\}.}
+\tag{23.6}
+\end{equation}
+Thus
+\begin{equation}
+\boxed{h_r=2t_r+b_r,\qquad b_r\in\{0,1\},}
+\tag{23.7}
+\end{equation}
+and
+\begin{equation}
+\boxed{2^rh_r=d+nE_r,
+\qquad E_r=\sum_{i=1}^r2^{i-1}b_i.}
+\tag{23.8}
+\end{equation}
+At level $r$, the symmetric rails built from $H_r$ have difference $H_{r-1}$ and public sum $[2j]G$.
+
+\subsechead{23.2}{Projection boundary}
+The compiled exterior line is built from point coordinates and field-$p$ QR ledgers. It therefore has no literal scalar variable into which one may substitute $h_r$ or $h_r+n$. The two integer lifts project to the same group displacement,
+\[
+[h_r]G=[h_r+n]G,
+\]
+so a direct ``evaluate the compiled line on both lifts'' argument supplies no distinction. This does not assert that the half bit is not a function of the point; it states only that the already-compiled field equation contains no unresolved $n$-lift coordinate whose two symbolic substitutions could differ.
+
+The required attachment must therefore retain a scalar-sensitive quotient/remainder change or a canonical range condition. The interval-relative construction in the next two sections provides precisely such a coordinate without treating each quotient lane as an independent branch.
+
+\sechead{24}{Common-divisor QR synchronization over $[L,U]$}
+Assume the current lawful scalar is known only to satisfy
+\begin{equation}
+\boxed{L\le d\le U.}
+\tag{24.1}
+\end{equation}
+For every public integer quantity $Z$ appearing in a point-operation ledger, define its $d$-relative QR report
+\begin{equation}
+\boxed{Z=q_Z(d)d+r_Z(d),\qquad0\le r_Z(d)<d.}
+\tag{24.2}
+\end{equation}
+The quotient is constrained before any point identity is used:
+\begin{equation}
+\boxed{
+\left\lfloor\frac ZU\right\rfloor
+\le q_Z(d)\le
+\left\lfloor\frac ZL\right\rfloor.
+}
+\tag{24.3}
+\end{equation}
+For $q>0$, the statement $q_Z(d)=q$ is equivalent to the quotient cell
+\begin{equation}
+\boxed{
+\frac{Z}{q+1}<d\le\frac Zq.
+}
+\tag{24.4}
+\end{equation}
+Thus all coordinate, inverse, slope, square, and output-coordinate lanes must contain the same integer $d$.
+
+\subsechead{24.1}{Endpoint quotient-drop transport}
+Put
+\[
+d=L+\delta,
+\qquad
+q_Z^L=\left\lfloor\frac ZL\right\rfloor,
+\qquad
+a_Z=q_Z^L-q_Z(d).
+\]
+If
+\[
+Z=q_Z^LL+r_Z^L,
+\]
+then exact subtraction of the two QR reports gives
+\begin{equation}
+\boxed{
+r_Z(d)=r_Z^L+a_ZL-q_Z(d)\delta.
+}
+\tag{24.5}
+\end{equation}
+Every remainder therefore shares the same displacement $\delta=d-L$. For two quantities $A,B$,
+\begin{equation}
+\boxed{
+r_A-r_B=(r_A^L-r_B^L)+(a_A-a_B)L-(q_A-q_B)\delta.
+}
+\tag{24.6}
+\end{equation}
+The affine point identities constrain the quotient differences by only small normalization carries; for example
+\[
+q_{A-B}=q_A-q_B+c_-,\qquad c_-\in\{-1,0\},
+\]
+and
+\[
+q_{A+B}=q_A+q_B+c_+,\qquad c_+\in\{0,1\}.
+\]
+For a square, one additional product QR is sufficient:
+\begin{equation}
+\boxed{
+(q_xd+r_x)^2
+=\bigl(q_x^2d+2q_xr_x+h_x\bigr)d+s_x,
+\qquad r_x^2=h_xd+s_x.
+}
+\tag{24.7}
+\end{equation}
+The inverse identity $Dv=1+mp$ and slope identity $Nv=\lambda+q_\lambda p$ likewise become exact coupled $d$-QR equations rather than independent quotient choices.
+
+\subsechead{24.2}{One synchronized quotient path}
+For public integers $Z_1,\ldots,Z_k$, define
+\begin{equation}
+\boxed{
+\mathbf q(s)=
+\left(
+\left\lfloor\frac{Z_1}{s}\right\rfloor,
+\ldots,
+\left\lfloor\frac{Z_k}{s}\right\rfloor
+\right),
+\qquad L\le s\le U.
+}
+\tag{24.8}
+\end{equation}
+Every component is monotone nonincreasing in $s$. Consequently the number of distinct joint quotient states is bounded additively:
+\begin{equation}
+\boxed{
+N_{\rm sync}
+\le
+1+\sum_{i=1}^k
+\left(
+\left\lfloor\frac{Z_i}{L}\right\rfloor
+-
+\left\lfloor\frac{Z_i}{U}\right\rfloor
+\right).
+}
+\tag{24.9}
+\end{equation}
+It is also trivially at most $U-L+1$. In particular, the lawful state count is not the Cartesian product
+\[
+\prod_i
+\left(
+\left\lfloor\frac{Z_i}{L}\right\rfloor-
+\left\lfloor\frac{Z_i}{U}\right\rfloor+1
+\right).
+\]
+All lanes move on one path parameterized by the same scalar position.
+
+If $B(L,U)$ denotes the number of maximal intervals on which the full vector $\mathbf q$ is constant and $M=\lfloor(L+U)/2\rfloor$, then restriction to the two children gives the exact block-composition law
+\begin{equation}
+\boxed{
+B(L,M)+B(M+1,U)=B(L,U)+\varepsilon_M,
+\qquad \varepsilon_M\in\{0,1\}.
+}
+\tag{24.10}
+\end{equation}
+The extra $1$ occurs only when the midpoint cut splits one already-constant block. Thus midpoint recursion cannot turn one synchronized block into an exponential family.
+
+\subsechead{24.3}{Raw blocks are not yet the desired compression}
+A canonical public-doubling rerun on the supplied $17$-bit cofactor-one control
+\[
+p=65647,\qquad n=65173,\qquad d=1441
+\]
+used the product-scale packet
+\[
+(x^2,y^2,D^2,N^2,v^2,\lambda^2,Dv,Nv,x_2^2,y_2^2,G_x^2,G_y^2).
+\]
+The complete root interval contained $65{,}172$ synchronized blocks, one per scalar position, while the naive independent-lane Cartesian count was approximately $2^{363.78}$. Along the dyadic path containing $d$, selected levels were:
+\begin{center}
+\begin{tabular}{r|r|r|r}
+\toprule
+level & interval population & synchronized blocks & $\log_2$ naive Cartesian count\\
+\midrule
+0 & 65,172 & 65,172 & 363.78\\
+6 & 1,018 & 1,018 & 231.85\\
+9 & 127 & 127 & 195.31\\
+12 & 16 & 16 & 159.13\\
+15 & 2 & 2 & 116.31\\
+16 & 1 & 1 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+Thus synchronization removes the false Cartesian explosion, but raw quotient-vector equality does not compress the one-dimensional path. The correct next object is the quotient-change carrier.
+
+\sechead{25}{Bounded quotient-change carriers and midpoint composition}
+Let
+\[
+Q_s(Z):=\left\lfloor\frac Zs\right\rfloor,
+\qquad
+p=Q_s(p)s+r_s,
+\qquad0\le r_s<s.
+\]
+For an integer coefficient $a$, define
+\begin{equation}
+\boxed{\eta_a(s):=\left\lfloor\frac{a r_s}{s}\right\rfloor.}
+\tag{25.1}
+\end{equation}
+Then
+\begin{equation}
+\boxed{Q_s(ap)=aQ_s(p)+\eta_a(s).}
+\tag{25.2}
+\end{equation}
+For the public inverse quotient $m$ and another public coefficient $c$, define the cross-carrier
+\begin{equation}
+\boxed{
+B_{m,c}(s):=c\eta_m(s)-m\eta_c(s)
+=cQ_s(mp)-mQ_s(cp).
+}
+\tag{25.3}
+\end{equation}
+The common $Q_s(p)$ cancels exactly. If
+\[
+a\frac{r_s}{s}=\eta_a+\phi_a,\qquad0\le\phi_a<1,
+\]
+then
+\[
+B_{m,c}=m\phi_c-c\phi_m.
+\]
+Therefore, for $m>0$,
+\begin{equation}
+\boxed{|B_{m,c}(s_1)-B_{m,c}(s_2)|<m+|c|.}
+\tag{25.4}
+\end{equation}
+
+\subsechead{25.1}{Interval carrier and fixed ternary alphabet}
+For an integer interval $I=[L,U]$, use the outside-boundary convention
+\begin{equation}
+\boxed{\Gamma_c(I):=B_{m,c}(L)-B_{m,c}(U+1).}
+\tag{25.5}
+\end{equation}
+Set
+\[
+M_c:=m+|c|.
+\]
+Equation (25.4) gives
+\begin{equation}
+\boxed{|\Gamma_c(I)|<M_c.}
+\tag{25.6}
+\end{equation}
+Center the carrier:
+\begin{equation}
+\boxed{
+\Gamma_c(I)=\kappa_c(I)M_c+\rho_c(I),
+\qquad
+-\frac{M_c}{2}<\rho_c(I)\le\frac{M_c}{2}.
+}
+\tag{25.7}
+\end{equation}
+Then necessarily
+\begin{equation}
+\boxed{\kappa_c(I)\in\{-1,0,1\}.}
+\tag{25.8}
+\end{equation}
+For the three natural public doubling coefficients
+\begin{equation}
+\boxed{c\in\{q_\lambda,q_x,c_N\},\qquad c_N=\left\lfloor\frac{3x^2}{p}\right\rfloor,}
+\tag{25.9}
+\end{equation}
+the primitive interval symbol is
+\begin{equation}
+\boxed{\boldsymbol\kappa(I)\in\{-1,0,1\}^3,}
+\tag{25.10}
+\end{equation}
+so its alphabet has size at most
+\begin{equation}
+\boxed{27.}
+\tag{25.11}
+\end{equation}
+This is an exact bound independent of field size, interval width, and recursion depth.
+
+\subsechead{25.2}{Exact midpoint composition}
+Split $I=[L,U]$ at $H=\lfloor(L+U)/2\rfloor$ into
+\[
+I_L=[L,H],\qquad I_R=[H+1,U].
+\]
+The outside-boundary convention makes the carrier telescope:
+\begin{equation}
+\boxed{\Gamma_c(I)=\Gamma_c(I_L)+\Gamma_c(I_R).}
+\tag{25.12}
+\end{equation}
+Write the two child carriers in centered form. Their residual sum satisfies
+\[
+-M_c<\rho_{c,L}+\rho_{c,R}\le M_c,
+\]
+so there is a unique normalization carry
+\begin{equation}
+\boxed{
+\rho_{c,L}+\rho_{c,R}=\chi_cM_c+\rho_{c,P},
+\qquad \chi_c\in\{-1,0,1\}.
+}
+\tag{25.13}
+\end{equation}
+Consequently
+\begin{equation}
+\boxed{\kappa_{c,P}=\kappa_{c,L}+\kappa_{c,R}+\chi_c.}
+\tag{25.14}
+\end{equation}
+For three carriers the composition symbol
+\begin{equation}
+\boxed{\boldsymbol\chi\in\{-1,0,1\}^3}
+\tag{25.15}
+\end{equation}
+also has an exact alphabet bound of $27$. A depth-$r$ recursion therefore consumes $r$ symbols from a fixed alphabet while transporting the numerical centered residual state; it does not create $27^r$ independent branches.
+
+\subsechead{25.3}{Reproducibility audit}
+The bounded-alphabet implementation was rerun with the canonical public doubling convention
+\[
+D=2y,\quad N=3x^2,\quad Dv=1+mp,\quad 0<v<p,
+\]
+with $m=(Dv-1)/p$, $q_\lambda=(Nv-\lambda)/p$, and $q_x=(\lambda^2-2x-x_2)/p$.
+
+On the complete $17$-bit dyadic interval tree there are $130{,}343$ interval nodes. All $27$ possible $\boldsymbol\kappa$ symbols and all $27$ possible $\boldsymbol\chi$ symbols occurred, and no symbol outside the proved alphabets occurred.
+
+Across the planted dyadic paths of all 240 supplied controls, the run consumed $31{,}960$ interval states and $31{,}720$ midpoint compositions. The global observed union contained $26$ of the $27$ possible interval symbols and all $27$ composition symbols. The median numbers of distinct symbols per control were $10$ for $\boldsymbol\kappa$ and $16$ for $\boldsymbol\chi$; the maxima were $23$ and $25$, respectively. Selected controls were:
+\begin{center}
+\begin{tabular}{r|r|r|r|r}
+\toprule
+field bits & interval states & compositions & distinct $\boldsymbol\kappa$ & distinct $\boldsymbol\chi$\\
+\midrule
+17 & 17 & 16 & 8 & 10\\
+18 & 18 & 17 & 5 & 8\\
+19 & 19 & 18 & 4 & 3\\
+20 & 20 & 19 & 4 & 7\\
+21 & 21 & 20 & 3 & 5\\
+22 & 22 & 21 & 6 & 11\\
+32 & 26 & 25 & 5 & 8\\
+64 & 60 & 59 & 7 & 10\\
+128 & 125 & 124 & 8 & 14\\
+192 & 189 & 188 & 11 & 16\\
+256 & 257 & 256 & 8 & 15\\
+\bottomrule
+\end{tabular}
+\end{center}
+The finite audit is not needed for the alphabet theorem; it checks the implementation and shows that curve-size growth did not enlarge the observed discrete state set.
+
+
+\sechead{26}{Pre-product cycle cross-cancellation and regenerative QR fibers}
+The preceding sections leave a transported numerical residual even though their discrete carrier alphabets are bounded.  This section changes the state model.  Instead of asking for a selector that chooses one retained representative, it cross-cancels the neighboring cycle ledgers before their final products are formed, couples the resulting residual to the local slope carrier, and stores the unresolved set as one parametric QR fiber.  The fiber is then regenerated from the next public packet rather than transported member by member.
+
+\subsechead{26.1}{Pre-product neighboring recurrence}
+Let the two neighboring bases be
+\[
+H_0=H,\qquad H_1=H+K,\qquad K=G/2.
+\]
+At one matched route step write
+\[
+N_\epsilon'=N_\epsilon^{\,s}a_\epsilon,
+\qquad
+D_\epsilon'=D_\epsilon^{\,s}b_\epsilon,
+\qquad \epsilon\in\{0,1\},
+\]
+with $s=1$ for an addition step and $s=2$ for a doubling step.  Define
+\begin{equation}
+\boxed{
+A=N_1D_0,\qquad B=N_0D_1,\qquad C=A-B,
+}
+\tag{26.1}
+\end{equation}
+and the local edge products
+\begin{equation}
+\boxed{
+\alpha=a_1b_0,\qquad \beta=a_0b_1,\qquad \delta=\alpha-\beta.
+}
+\tag{26.2}
+\end{equation}
+For addition,
+\begin{equation}
+\boxed{
+B'=B\beta,\qquad C'=C\alpha+B\delta.
+}
+\tag{26.3}
+\end{equation}
+For doubling, using $A=B+C$,
+\begin{equation}
+\boxed{
+B'=B^2\beta,\qquad
+C'=C(2B+C)\alpha+B^2\delta.
+}
+\tag{26.4}
+\end{equation}
+Thus the neighboring route comparison can be advanced without first forming the final neighboring numerator and denominator products.
+
+For the dyadic reset decomposition $2^k=C_0+n$, let $(B_{2^k},C_{2^k})$ and $(B_{C_0},C_{C_0})$ be the two pre-product route states.  The isolated $n$-cycle neighboring determinant is
+\begin{align}
+\Delta_n
+&=A_{2^k}B_{C_0}-B_{2^k}A_{C_0}\notag\\
+&=(B_{2^k}+C_{2^k})B_{C_0}-B_{2^k}(B_{C_0}+C_{C_0}),
+\end{align}
+so the common product cancels and
+\begin{equation}
+\boxed{
+\Delta_n=C_{2^k}B_{C_0}-B_{2^k}C_{C_0}.
+}
+\tag{26.5}
+\end{equation}
+Equation (26.5) is the pre-product cycle cross-cancellation: the global comparison is compiled from two recursively transported crossed states, not four final product histories.
+
+\subsechead{26.2}{Exact reset diagonal in the $(n-1)$ QR frame}
+Put
+\[
+M=n-1.
+\]
+Then $n=M+1$, and for every retained integer $u$ with $0\le u<M$,
+\begin{equation}
+\boxed{
+nu=uM+u.
+}
+\tag{26.6}
+\end{equation}
+Hence the $M$-QR pair of the reset producer is exactly
+\begin{equation}
+\boxed{(Q_u,R_u)=(u,u).}
+\tag{26.7}
+\end{equation}
+Away from the ordinary endpoint wrap, neighboring reset histories obey
+\begin{equation}
+\boxed{
+(Q_{u+1}-Q_u,\ R_{u+1}-R_u)=(1,1).
+}
+\tag{26.8}
+\end{equation}
+Thus the scalar reset lives on a diagonal QR line rather than on two independent coordinates.
+
+For an unreduced half lift
+\[
+u=d+\eta n,\qquad \eta\in\{0,1\},\]
+with the declared band small enough that $d+1<M$, the two exact $M$-QR forms are
+\begin{equation}
+\boxed{
+(Q,R)=
+\begin{cases}
+(d,d),&\eta=0,\\
+(M+d+2,d+1),&\eta=1.
+\end{cases}}
+\tag{26.9}
+\end{equation}
+Consequently
+\begin{equation}
+\boxed{Q-R=\eta n.}
+\tag{26.10}
+\end{equation}
+The pair $(1,1)$ is therefore the local transport law, while $Q-R$ is the diagonal lane label.
+
+\subsechead{26.3}{The $(n-1)$ change of frame and the product-phase carry}
+For any retained integer $X$, write
+\[
+X=Q_XM+R_X,\qquad 0\le R_X<M,
+\]
+and define
+\begin{equation}
+\boxed{\Theta(X):=R_X-Q_X.}
+\tag{26.11}
+\end{equation}
+Because $M=n-1$,
+\begin{equation}
+\boxed{X=Q_Xn+\Theta(X).}
+\tag{26.12}
+\end{equation}
+Thus $\Theta$ is an exact change of frame from the $M$-QR report to an unreduced $n$-lift coordinate.
+
+Apply (26.12) to the doubling recurrences.  All terms containing at least one full $n$ factor collect into one integer carry.  Hence there exist integers $\Xi_A,\Xi_B,\Xi_C$ satisfying
+\begin{align}
+\Theta_A^2\Theta_\alpha
+&=\Theta_{A'}+\Xi_A n,\tag{26.13}\\
+\Theta_B^2\Theta_\beta
+&=\Theta_{B'}+\Xi_B n,\tag{26.14}\\
+\Theta_C(2\Theta_B+\Theta_C)\Theta_\alpha
++\Theta_B^2\Theta_\delta
+&=\Theta_{C'}+\Xi_C n.\tag{26.15}
+\end{align}
+The product-scale history has therefore been reduced to one ordinary integer carry on each crossed rail.
+
+Define the exact local correction
+\begin{equation}
+\boxed{J:=\Xi_A-\Xi_B-\Xi_C.}
+\tag{26.16}
+\end{equation}
+This identity is preferable to treating the three product carries as independent coordinates: the $C$-rail phase is a cross-difference of the two multiplicative rails plus one local correction.
+
+\subsechead{26.4}{17-bit Euclidean descent and the independent cross-producer}
+The following numerical factor chain belongs only to the 17-bit control and is recorded as an audit of the general construction.  There
+\[
+n=65173,\qquad M=65172=12\cdot5431,
+\]
+and
+\[
+5431=452\cdot12+7,\qquad
+12=1\cdot7+5,\qquad
+7=1\cdot5+2,\qquad
+5=2\cdot2+1.
+\]
+For each product carry write ordinary QR layers
+\begin{align*}
+\Xi_X&=Ms_X+r_X,\qquad 0\le r_X<M,\\
+s_X&=5431a_X+b_X,\qquad 0\le b_X<5431,\\
+b_X&=12e_X+f_X,\qquad 0\le f_X<12,\\
+e_X&=452\tau_X+\bar e_X,\qquad 0\le \bar e_X<452.
+\end{align*}
+On the short reset route the final $C$-rail residual collapses to the two endpoint values $b\in\{0,5430\}$, so its $452$-quotient residual is zero.  On the power route, the surviving $452$-wide phase can be cross-cancelled internally rather than QR-encoded again.
+
+Let
+\[
+g_s:=s_A-s_B
+\]
+and QR-reduce $g_s$ and the local correction $J$ through the same $5431/12$ frame.  Define
+\begin{equation}
+\boxed{P_{\rm ind}:=\bar e_{g_s}-\bar e_J.}
+\tag{26.17}
+\end{equation}
+The exact addition law between $s_A-s_B$, the local correction, and $s_C$ leaves only bounded normalization carries.  In the complete control the unrecentered residual difference realized only
+\[
+\{-1,0,451,452,453\},
+\]
+so after centered relocation the correction lies in
+\begin{equation}
+\boxed{\{-1,0,1\}.}
+\tag{26.18}
+\end{equation}
+Thus the raw $452$-phase is replaced by the independent cross-producer $P_{\rm ind}$ plus a ternary correction.  Separate public producers---a second line probe, the additive route telescope, the $B$-rail alone, and the inverse-free doubling quotient---did not supply a second universal copy of this phase on the control; their residuals remained essentially transverse.  The useful cancellation is therefore the crossed $A/B/J$ construction itself.
+
+\subsechead{26.5}{Joint QR with the local slope carrier}
+Centered-divide the independent cross-producer by the control width:
+\begin{equation}
+\boxed{
+P_{\rm ind}=452q_P+r_P,
+\qquad -226<r_P\le226.
+}
+\tag{26.19}
+\end{equation}
+Retain the exact local slope carrier
+\begin{equation}
+\boxed{
+K_B=\kappa_BF_B+\rho_B,
+\qquad -\frac{F_B}{2}<\rho_B\le\frac{F_B}{2}.
+}
+\tag{26.20}
+\end{equation}
+If $\rho_B=0$, the local residual is already terminal and no division by it is required.  Otherwise put $h=|\rho_B|>0$ and QR-reduce
+\begin{equation}
+\boxed{F_B=a_Bh+b_B,\qquad 0\le b_B<h.}
+\tag{26.21}
+\end{equation}
+Now place $r_P$ and the slope residual in one carrier-native integer frame:
+\begin{equation}
+\boxed{
+r_PF_B=q_J(452h)+R_J,
+\qquad -226h<R_J\le226h.
+}
+\tag{26.22}
+\end{equation}
+Substituting (26.21) into (26.22) gives
+\begin{equation}
+\boxed{
+hC_B=r_Pb_B-R_J,
+\qquad
+C_B:=452q_J-a_Br_P.
+}
+\tag{26.23}
+\end{equation}
+The centered bounds imply
+\begin{equation}
+\boxed{|C_B|<452.}
+\tag{26.24}
+\end{equation}
+Equivalently, the remaining phase satisfies the exact divisibility identity
+\begin{equation}
+\boxed{a_Br_P+C_B=452q_J.}
+\tag{26.25}
+\end{equation}
+No selector has been introduced.  The large Euclidean quotient has been eliminated from the persistent state and replaced by one exact linear divisibility relation.
+
+\subsechead{26.6}{Parametric QR fiber}
+Equation (26.25) is a special case of the following general construction.  Suppose fresh public ledgers emit integers
+\begin{equation}
+\boxed{ar+C=Wq.}
+\tag{26.26}
+\end{equation}
+Put
+\[
+g=\gcd(a,W),\qquad a=g\widehat a,\qquad W=gM.
+\]
+Lawfulness of (26.26) forces $g$ to divide $C$; write $C=g\widehat C$.  Then
+\begin{equation}
+\boxed{\widehat a\,r+\widehat C=Mq,\qquad \gcd(\widehat a,M)=1.}
+\tag{26.27}
+\end{equation}
+Choose B\'ezout coefficients $u,v$ with
+\begin{equation}
+\boxed{u\widehat a+vM=1.}
+\tag{26.28}
+\end{equation}
+Multiplying (26.27) by $u$ shows that every lawful $r$ has the same remainder as $-u\widehat C$ upon division by $M$.  Let $r_\star$ be the declared centered representative of that remainder.  Inside one ambient width-$W$ cell, the complete lawful set is therefore the arithmetic fiber
+\begin{equation}
+\boxed{
+\mathcal F=
+\{r_\star+tM:\ 0\le t<g\},
+\qquad M=W/g,
+}
+\tag{26.29}
+\end{equation}
+with the ordinary centered relocations at the interval endpoints.
+
+The crucial state object is not a list of the $g$ members.  It is the three-integer description
+\begin{equation}
+\boxed{\mathcal F\equiv(r_\star,M,g).}
+\tag{26.30}
+\end{equation}
+Consequently fiber cardinality is not a branching cost.  The representation remains one arithmetic object whether $g=2$, $10^6$, or much larger.  A uniform constant bound on $g$ is therefore not required for non-branching closure; it is relevant only to how much discrimination a particular refresh happens to achieve.
+
+\subsechead{26.7}{Public fiber refresh theorem}
+Assume that at stage $j$ the public pre-product and local slope ledgers emit an exact relation
+\[
+a_jr_j+C_j=W_jq_j
+\]
+and hence the parametric fiber $\mathcal F_j=(r_{\star,j},M_j,g_j)$ by (26.27)--(26.30).  Advance the public point arithmetic to the next stage.  If the new public ledgers emit
+\begin{equation}
+\boxed{a_{j+1}r_{j+1}+C_{j+1}=W_{j+1}q_{j+1}}
+\tag{26.31}
+\end{equation}
+without using a selected member of $\mathcal F_j$, then define
+\begin{align}
+g_{j+1}&=\gcd(a_{j+1},W_{j+1}),\tag{26.32}\\
+M_{j+1}&=W_{j+1}/g_{j+1},\tag{26.33}
+\end{align}
+and obtain $r_{\star,j+1}$ from one B\'ezout relation for $a_{j+1}/g_{j+1}$ and $M_{j+1}$.  The next state is
+\begin{equation}
+\boxed{
+\mathcal F_{j+1}
+=(r_{\star,j+1},M_{j+1},g_{j+1}).
+}
+\tag{26.34}
+\end{equation}
+The previous representative $r_j$ and its hidden fiber index do not occur in (26.31)--(26.34).  Therefore
+\begin{equation}
+\boxed{
+\mathcal F_j
+\xrightarrow{\text{new public ledgers}}
+\mathcal F_{j+1}
+}
+\tag{26.35}
+\end{equation}
+is a refresh, not a candidate transition.  After the new packet is emitted, the old fiber may be discarded without resolving any member.
+
+This theorem is size-independent as an algebraic statement.  Its hypothesis is public computability of the fresh coefficients $(a_{j+1},C_{j+1},W_{j+1})$ from the new point/pre-product/slope packet.  The next section of work must prove that hypothesis for the full target construction and then bound the arithmetic cost of producing it.
+
+\subsechead{26.8}{Direct difference transport is unnecessary}
+For completeness, a direct finite-difference transport was tested before adopting the refresh model.  In the 17-bit control the unresolved fiber spacings are $226$ and $113$.  Among matched realized states with the same compressed current packet, spacing $226$ gave $35$ distinct next differences from $36$ pairs; spacing $113$ gave $16$ distinct next differences from $16$ pairs.  QR of those differences produced small quotient alphabets, but their remainders retained almost the full spacing.  Thus the hidden fiber index is not future-equivalent under the current compressed state.
+
+This negative result does not obstruct (26.35).  It shows only that the old hidden index should not be transported.  The refresh theorem bypasses that index completely.
+
+\subsechead{26.9}{Blind refresh audit}
+A sequential audit was run on every scalar in the 17-bit band $2048\le d<4096$.  The runtime record was stripped of the planted scalar label, the previous $r_P$, the previous anchor, and the hidden fiber index.  At each step it retained only the current public point state, the newly emitted pre-product integers $(\Xi_A,\Xi_B,\Xi_C)$, and the local slope ledger.  From those quantities it recomputed the cross-producer, the joint QR relation (26.25), and then the next fiber by (26.27)--(26.30).
+
+All
+\begin{equation}
+\boxed{2047/2047}
+\tag{26.36}
+\end{equation}
+successive public transitions reproduced the independently audited next fiber with zero mismatches.  Restoring the planted remainder only after the blind construction showed that all
+\begin{equation}
+\boxed{2048/2048}
+\tag{26.37}
+\end{equation}
+audit representatives lay inside the regenerated fibers.  Under the centered convention of this rerun, the observed fiber widths were
+\[
+820\text{ states with }g=1,\qquad
+874\text{ with }g=2,\qquad
+354\text{ with }g=4.
+\]
+All nine transitions $1\to1$, $1\to2$, $1\to4$, $2\to1$, $2\to2$, $2\to4$, $4\to1$, $4\to2$, and $4\to4$ occurred.  Among $52$ matched old-fiber pairs sharing the same compressed current packet but different hidden representatives, only one pair produced the same complete next fiber.  This is consistent with regeneration from the new public arithmetic rather than transport of an unrecorded candidate index.
+
+The finite audit is implementation evidence, not the proof of the abstract fiber theorem.  The algebraic content is (26.26)--(26.35): once the fresh public relation is available, no selector and no bound on fiber cardinality are needed to represent or refresh the unresolved state.
+
+\sechead{27}{Current proof boundary}
+The new compilation closes three distinct algebraic state problems.
+
+First, Section 22 removes the primitive-gcd gap exactly: saturated support stripping and B\'ezout compilation give a compiled cross-gcd at most $4$ and hence product-scale primitive strength greater than $p^2/16$.
+
+Second, Sections 24--25 remove the false Cartesian branch model for synchronized quotient lanes.  Their interval and midpoint normalization carriers live in fixed ternary alphabets.
+
+Third, Section 26 removes the selector-resolution requirement for the remaining numerical residual.  The joint slope/phase QR produces an exact linear divisibility relation, whose lawful solutions are stored as one parametric fiber.  The next state is regenerated from the next public relation; the old representative and its hidden index are not part of the runtime state.  Fiber cardinality itself is therefore not a state-count or branching obstruction.
+
+The remaining obligations are now computational rather than selector-theoretic.
+
+\begin{enumerate}
+\item \textbf{Public computability of each refresh.}  The full target construction must compile every fresh pre-product carry, cross-producer, and local slope coefficient entering
+\[
+a_{j+1}r_{j+1}+C_{j+1}=W_{j+1}q_{j+1}
+\]
+from the public point/QR ledger at stage $j+1$, without planted scalar data, without a selected member of $\mathcal F_j$, and without importing an equivalent hidden scalar address.  The 17-bit blind-refresh audit checks this dependency discipline on the control; the general symbolic compiler remains the next theorem to write.
+
+\item \textbf{Polynomial arithmetic cost.}  The bit lengths and total work of the pre-product recurrences, exact QR operations, gcd calculations, B\'ezout coefficients, and fiber refreshes must be bounded over the full recursion.  A large $g_j$ is not by itself expensive, because $\mathcal F_j$ is represented parametrically by $(r_{\star,j},M_j,g_j)$ rather than by enumerating $g_j$ members.  The required complexity statement concerns arithmetic bit length and operation count, not fiber cardinality.
+\end{enumerate}
+
+If a full scalar-inversion theorem is asserted, the enclosing reconstruction chain must also establish that the sequence of public refreshed constraints supplies enough total contraction to isolate the lawful scalar.  Such contraction need not occur at every level and does not require a uniformly small fiber; rare strong contractions can remove very large portions of the lawful range without any intervening enumeration.
+
+Accordingly, this revision does not yet assert a global discrete-log inversion theorem.  It does establish that the previously unresolved representative need not be selected or propagated: selector resolution is not an independent proof obligation once the public refresh relation is available.
+
+\sechead{28}{Empirical findings and counterexample ledger}
+\renewcommand{\arraystretch}{1.16}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.65\textwidth}}
+\toprule
+\textbf{Finding} & \textbf{Status and role}\\
+\midrule
+Single-orientation transported carrier & Exact ternary carrier; universal nonzero escape is false.\\
+Paired reflection & Reflected states are algebraic symmetries, not a surrogate backward trajectory.\\
+Unified tangent/secant carrier & Exact local operation-pair classification; doubling receivers extract the orientation term and addition receivers cancel it.\\
+Strictly-forward history $D_k^{\rm hist}$ & Exact public construction along $P_{k+1}=P_k+G$.\\
+Commuting-square decomposition & Exact: $D_k^{\rm hist}=\Pi_k+\beta_k$ with theoretical $\beta_k\in\{-6,-4,-2,0,2,4,6\}$.\\
+Top/bottom determinant & Exact product-scale exterior producer.\\
+Raw signed lift packet & Same-edge packet gcd divides $4$, but bounded translation does not universally remove cross-edge odd support.\\
+$p=349$ translated-packet counterexample & Exact finite counterexample to universal four-shift resolution; a fifth translation resolves the displayed case.\\
+Support-stripping/B\'ezout compiler & Exact; removes all opposite-edge odd support without factoring and yields compiled cross-gcd at most $4$.\\
+Compiled primitive strength & Exact: $S_{LR}^{\rm compiled}>p^2/16$.\\
+Compiler audit & All $8{,}245$ raw failures in the complete $17$--$23$ bit base-window audit compiled successfully; sampled good windows also passed. Empirical implementation check.\\
+Symmetric rail determinant & Exact field-$p$ identity; useful for support exposure and forward symmetric transport.\\
+Direct $h$ versus $h+n$ substitution into compiled field line & Rejected. The compiled field line has no unresolved integer-lift variable; scalar attachment requires a range/QR coordinate.\\
+Common-divisor quotient path & Exact one-dimensional synchronization; joint state count is additive in quotient drops rather than Cartesian.\\
+Raw quotient-vector blocks & Often nearly injective in the scalar position; synchronization alone removes false Cartesian branching but does not provide path compression.\\
+Three cross-carrier interval symbols & Exact fixed alphabet $\{-1,0,1\}^3$ of size at most $27$.\\
+Midpoint composition carries & Exact fixed alphabet $\{-1,0,1\}^3$; parent carrier is obtained by one ternary recentering per coordinate.\\
+17-bit complete-tree carrier audit & $130{,}343$ interval nodes; all $27$ interval symbols and all $27$ composition symbols observed, none outside the proved alphabets.\\
+240-control planted-path audit & $31{,}960$ interval states and $31{,}720$ compositions; observed unions $26$ and $27$ symbols, respectively. Empirical implementation check.\\
+Pre-product neighboring recurrence & Exact: crossed states $(B,C)$ advance without forming final neighboring numerator/denominator products; the isolated cycle determinant is $C_{2^k}B_{C_0}-B_{2^k}C_{C_0}$.\\
+Reset diagonal & Exact: in the $(n-1)$ QR frame, $nu=u(n-1)+u$ and neighboring reset histories advance by the unit pair $(1,1)$.\\
+Joint slope/phase QR & Exact on the stated integer frame: $a_Br_P+C_B=452q_J$ with $|C_B|<452$ on the 17-bit control construction.\\
+Parametric fiber & Exact general algebra: $ar+C=Wq$ reduces by $g=\gcd(a,W)$ to one arithmetic fiber $(r_\star,M,g)$; members are not enumerated.\\
+Public fiber refresh & Exact conditional theorem: if the next public ledger emits the fresh divisibility relation without a selected old member, the next fiber is regenerated and the old fiber is discarded.\\
+17-bit blind refresh audit & $2047/2047$ successive fibers reproduced with zero mismatches; all $2048/2048$ planted audit representatives lay inside the regenerated fibers. Empirical implementation check.\\
+Direct difference transport & Negative control: the old hidden fiber index is not future-equivalent under the compressed packet; refresh, rather than index transport, is the correct state model.\\
+Uniform fiber-width bound & Not required for non-branching closure. Fiber cardinality is represented parametrically and is distinct from runtime state count.\\
+General public refresh compiler & Not yet proved for every target-curve stage; this is the immediate algebraic dependency target.\\
+Global arithmetic cost & Not yet proved. The remaining complexity obligation is the total bit cost of public pre-product, QR, gcd, B\'ezout, and refresh arithmetic.\\
+\bottomrule
+\end{longtable}
+
+\sechead{29}{Conclusion}
+The forward QR program now has three closure layers.
+
+The first is coefficient-side.  Saturated support stripping and B\'ezout compilation remove every odd factor shared with the opposite signed packet and leave a compiled cross-gcd of at most $4$.  The product-scale exterior constraint therefore has primitive strength greater than $p^2/16$ independently of the earlier empirical coefficient fit.
+
+The second is synchronized state transport.  Once the scalar is restricted to a lawful interval $[L,U]$, the coordinate, inverse, slope, square, and output-coordinate quotients share one divisor position rather than forming a Cartesian branch tree.  Cross-cancelling the common field-$p$ quotient phase gives ternary interval carriers, and midpoint composition introduces only ternary recentering carries.  For the three natural doubling coefficients the discrete interval and composition alphabets therefore have size at most $27$.
+
+The third is residual-state regeneration.  Neighboring cycle ledgers can be crossed before their final products are formed.  The surviving numerical phase can then be placed in the same QR frame as the local slope residual, yielding an exact relation
+\[
+ar+C=Wq.
+\]
+After division by $g=\gcd(a,W)$, this relation defines one arithmetic fiber
+\[
+\mathcal F=(r_\star,M,g),\qquad M=W/g,
+\]
+not $g$ separately propagated candidates.  If the next public ledger emits the next relation of the same form, the new fiber is reconstructed directly and the old representative is discarded.  The hidden fiber index is therefore not a runtime variable and need not be resolved.
+
+This changes the role of fiber size completely.  A fiber with two members, a million members, or far more is still one parametric state.  A uniform constant bound on $g$ is not required to avoid branching.  What matters is whether each fresh relation is publicly computable with manageable integer sizes.  Occasional strong contractions may provide substantial discrimination even if many intermediate fibers remain large, because none of those fibers are enumerated.
+
+The complete 17-bit blind-refresh rerun supports the dependency claim on the control: all $2047$ successive refreshed fibers were reproduced with zero mismatches after the previous remainder and fiber index were removed from the runtime record, and all $2048$ audit representatives lay in the regenerated fibers.  The direct difference-transport experiment simultaneously showed that the old hidden index is not a closed Markov coordinate, reinforcing the refresh interpretation rather than a concealed candidate propagation.
+
+The selector-resolution problem is therefore closed at the algebraic state level.  The next work should address exactly two principal questions: (i) prove public computability of every fresh pre-product/slope refresh relation in the general target construction, and (ii) bound the total arithmetic bit cost of carrying out those public QR, gcd, B\'ezout, and cross-product operations.  Only after those obligations, together with the enclosing contraction/termination argument needed for scalar isolation, are discharged should a global inversion theorem be asserted.
+
+\sechead{A}{Key identities in compact form}
+For convenient continuation, the current exact layer may be summarized as
+\begin{align*}
+P_{k+1}&=P_k+G,\\
+D_k^{\rm hist}&=\Pi_k+\beta_k,\\
+|D_k^{\rm hist}|&=128(U_k+\chi_k)+R_k,\\
+a_kJ_k&=H_k+\mathcal K_k,\\
+\alpha A+\delta B&=C_{LR},\\
+X&=Q_T(X)U,\qquad \gcd_{\rm odd}(U,T_R)=1,\\
+a_L^\star J_L&=F_L^\star,\\
+\gcd(a_L^\star,a_R)&\le4,\\
+S_{LR}^{\rm compiled}&>p^2/16,\\
+N_I&<2+\frac{16W}{M_{128}p^2},\\
+Z&=q_Z(d)d+r_Z(d),\\
+r_Z(d)&=r_Z^L+a_ZL-q_Z(d)(d-L),\\
+N_{\rm sync}&\le1+\sum_i\left(\left\lfloor\frac{Z_i}{L}\right\rfloor-\left\lfloor\frac{Z_i}{U}\right\rfloor\right),\\
+B_{m,c}(s)&=cQ_s(mp)-mQ_s(cp),\\
+\Gamma_c([L,U])&=B_{m,c}(L)-B_{m,c}(U+1),\\
+\Gamma_c&=\kappa_cM_c+\rho_c,\qquad \kappa_c\in\{-1,0,1\},\\
+\Gamma_c(I)&=\Gamma_c(I_L)+\Gamma_c(I_R),\\
+\rho_{c,L}+\rho_{c,R}&=\chi_cM_c+\rho_{c,P},\qquad \chi_c\in\{-1,0,1\},\\
+C'_{\rm add}&=C\alpha+B\delta,\\
+C'_{\rm dbl}&=C(2B+C)\alpha+B^2\delta,\\
+\Delta_n&=C_{2^k}B_{C_0}-B_{2^k}C_{C_0},\\
+nu&=u(n-1)+u,\\
+X&=Q_Xn+\Theta(X),\qquad \Theta(X)=R_X-Q_X,\\
+a_Br_P+C_B&=452q_J,\qquad |C_B|<452,\\
+ar+C&=Wq,\\
+g&=\gcd(a,W),\qquad W=gM,\\
+\mathcal F&=(r_\star,M,g),\\
+\mathcal F_j&\xrightarrow{\text{new public ledgers}}\mathcal F_{j+1}.
+\end{align*}
+
+\clearpage
+\sechead{}{References}
+\begin{enumerate}[label={[\arabic*]},leftmargin=2.1em]
+\item Joseph Fredrickson, \emph{A Complete Quotient--Remainder Atlas for Elliptic-Curve Scalar Transport: Paired-Neighbor Completion, Public Half Resolution, Recursive Contraction, and Exact Source-Sector Discrimination}, Causal Mathematics, September--October 2026. Project source file: \nolinkurl{complete_qr_atlas_scalar_transport_public_word.pdf}.
+\item Joseph Fredrickson, \emph{Unreduced Half-Lift Separation and Slope-Ledger Cross-Cancellation}, Causal Mathematics, October 2026. Project source file: \nolinkurl{unreduced_half_lift_slope_ledger.pdf}.
+\item Joseph Fredrickson, \emph{Causal Reconciliation from a Blind Point: $4P=2(2P)=2P+P+P$ Without Scalar Knowledge}, Causal Mathematics, January 2026. Project source file: \nolinkurl{blind_causal_reconciliation.pdf}.
+\end{enumerate}
+
+\end{document}

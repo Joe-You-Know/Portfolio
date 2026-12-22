@@ -1,0 +1,855 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,longtable,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{calc,arrows.meta,positioning,patterns,decorations.pathreplacing}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\usepackage{caption}
+\usepackage{subcaption}
+
+\definecolor{deepblue}{RGB}{28,78,121}
+\definecolor{softblue}{RGB}{225,238,249}
+\definecolor{softgray}{RGB}{245,245,245}
+\definecolor{darkred}{RGB}{145,30,30}
+
+\hypersetup{
+  pdftitle={Constructive Ring and Circle Closure - Draft v0.14},
+  pdfauthor={Joseph Fredrickson}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{principle}[theorem]{Principle}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\oplusC}{\mathbin{\oplus_{\!C}}}
+\newcommand{\minusC}{\mathbin{\ominus_{\!C}}}
+\newcommand{\Tri}{\Delta_L}
+\newcommand{\Shell}{\mathcal{S}}
+\newcommand{\Core}{\mathcal{C}}
+\newcommand{\Ledger}{\Lambda}
+\newcommand{\Null}{0_{\mathrm{op}}}
+\newcommand{\Bnd}{\partial}
+
+\title{\textbf{Constructive Ring and Circle Closure}\\[3pt]
+\large Primitive Triangle Shells, Geometric Quotient--Remainder, Balanced Constraint Rings, and Constructive Circle Stabilization}
+\author{Joseph Fredrickson\\Independent Researcher\\Orem, Utah, USA\\\texttt{josephfredrickson@live.com}\\ORCID: 0009-0005-3327-4408}
+\date{Draft v0.14 -- July 10, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This paper rebuilds constructive ring and circle closure from fixed positive unit lines and the least balanced positive-area primitive, the complete regular triangle. No boundary line is divided and no primitive length tends to zero. A core is any simple closed polygonal ledger formed from complete equal-length constraints; regularity is not assumed. Finite primitive-triangle carriers retain complete cells, full-edge adjacency, incompatibility, source paths, and boundary lineage. The universal incidence identity $3N=2I+P$ relates primitive-triangle count $N$, shared-edge count $I$, and exposed unit-boundary count $P$.
+
+The shell comparison is expressed by exact quotient--remainder ledgers. Complete hexagonal shell level $q$ contains $6q^2$ primitive triangles and has $6q$ exposed unit edges. Its next layer decomposes canonically into six sector packets of $2q+1$ triangles. For every constraint count $n\ge6$, write $n=6q+r$ with $0\le r<6$. The constraint ledger contains $6q$ completed milestone constraints and $r$ residual sector constraints, while the associated canonical sector carrier contains
+\[
+S_n=6q^2+r(2q+1)
+\]
+whole triangles. This is an exact maximum inside the declared canonical carrier and gives exact lower, upper, and nearest-milestone residues
+\[
+G_n=\min\{r,6-r\}(2q+1).
+\]
+The ring constraint count and the exposed boundary count of the comparison shell are distinct ledger types; no equality between them is assumed.
+
+A balanced $n$-constraint ring is the unique equal-line cyclic ledger whose successor operation is transitive and has exact order $n$. A simple planar report with one repeated positive successor has turning number one, so the successor is the primitive cyclic step rather than a higher star step; the report is therefore the ordinary regular $n$-gon. The primitive shell need not possess $n$-fold symmetry: its sixfold sector remainder is retained explicitly while the boundary constraints are deformed into their unique balanced cyclic target.
+
+The constructive circle is the canonical cofinal stabilization class of these balanced constraint--shell states. Its limit is not an $x\to0$ limit. The primitive line remains fixed. The whole constraint remainder and the whole primitive-shell remainder are kept separately typed and are dominated componentwise by the completed boundary and shell: for every positive integer $m$, sufficiently advanced stages satisfy
+\[
+m d_6(n)<n,
+\qquad
+mG_n<S_n.
+\]
+No infinitesimal primitive, prior circle, or value of $\pi$ is used in the native theorem chain.
+\end{abstract}
+
+\noindent\textbf{Keywords:} constructive geometry; primitive measure; unit line; regular triangle; shell complex; quotient--remainder; ring closure; regular polygon; constructive limit; circle class
+
+\tableofcontents
+
+\section{Introduction}
+A conventional circle limit is commonly described by increasing the number of polygon sides while allowing each side to become arbitrarily small. That account is unsuitable when the primitive line is an absolute completed contribution: a line may be copied, joined, reversed, and compared, but it is not replaced by an object of primitive count strictly between zero and one.
+
+The alternative developed here keeps the primitive line length $L$ fixed. Construction grows by adding complete constraints and complete area primitives. The least balanced positive-area closure sharing the same boundary primitive is the regular triangle. Finite polygonal cores can therefore be compared through the number, adjacency, orientation, and remainder of complete regular triangles admitted by their inner and outer shell relations.
+
+The essential transition is not
+\[
+L\longrightarrow 0.
+\]
+It is
+\[
+\begin{gathered}
+\text{completed constraint count exceeds every fixed count,}\\
+\text{while the typed constraint and shell residues are dominated componentwise.}
+\end{gathered}
+\]
+The circle is consequently a stable constructive class of balanced finite rings, not a completed infinitary object inserted before the construction.
+
+This draft replaces the earlier span-first route with a shell-native route. The hinge ledger remains important, but its role is now to certify balanced orientation progression around a ring already grounded in primitive line and triangle construction.
+
+\section{Formal prerequisites and scope}
+This paper treats the Primitive Measure Theorem (PMT), Primitive Constructive Algebra (PCA), and finite quotient--remainder arithmetic as prerequisites \cite{PMT,PCA,QR}.
+
+\begin{principle}[Positive construction]
+A primitive constructive object is a positive completed contribution. The symbol $\Null$ records absence or non-invocation; it is not a positive object.
+\end{principle}
+
+\begin{principle}[Dimensional distinction]
+A complete line contributes one-dimensional extension and may participate in a boundary, but positive area begins only when a two-dimensional closure is completed. Under equal primitive boundaries and no privileged edge, the least balanced positive-area primitive is the complete regular triangle.
+\end{principle}
+
+\begin{principle}[Typed subtraction]
+Subtraction is retained as removal, opposition, or cancellation of supplied positive contributions. A negative scalar report is not treated as a primitive negative object.
+\end{principle}
+
+\begin{principle}[Ratio state]
+A ratio is represented first by a finite relation or quotient--remainder ledger. A field-valued fraction is a later report of that relation and does not divide a primitive object below one.
+\end{principle}
+
+\subsection{Scope and non-claims}
+\begin{enumerate}[label=NC\arabic*.,leftmargin=2.2em]
+\item No line length tends to zero.
+\item No circle, radius, angle measure, radian, or value of $\pi$ is used to generate the native shell construction.
+\item A core need not be regular. A rhombus, trapezoid, irregular equilateral polygon, or balanced regular polygon may all be admissible cores.
+\item The primitive shell uses only complete regular triangles and complete line residues. A boundary-crossed or unresolved primitive is retained as a whole ledger entry rather than cut.
+\item ``Nearest hexagonal quotient'' and ordinary quotient are distinct ledgers. The former measures deformation distance; the latter records completed construction history.
+\item The circle class defined here is relational. Because $L$ remains fixed while the constraint count grows, the native objects become larger rather than converging to one bounded embedded curve.
+\item Equality with conventional circumference-to-diameter $\pi$ is outside the native theorem chain and may be studied by a later projection theorem.
+\item The boundary constraint count $n$ of $R_n$ and the exposed-edge count $P(\Shell_n)$ of a comparison shell are distinct typed reports. The native correspondence is quotient--remainder allocation, not an assumed equality $P(\Shell_n)=n$.
+\end{enumerate}
+
+\section{Primitive lines, area cells, and polygonal cores}
+
+\begin{definition}[Absolute unit-line event]
+Fix a positive primitive line length $L$. A unit-line event $\ell_L$ is a completed one-dimensional extension with two boundary incidences, an orientation state, and a construction history. Its opposite $-\ell_L$ is the same complete extension type with reversed orientation.
+\end{definition}
+
+\begin{definition}[Primitive regular triangle]
+Let $\Tri$ be the least balanced positive-area closure made from three complete unit-line events of length $L$. Its primitive area count is one.
+\end{definition}
+
+\begin{definition}[Equal-line core]
+An $n$-constraint core $C_n$ is a simple closed cyclic ledger
+\[
+C_n=(\ell_0,h_0,\ell_1,h_1,\ldots,\ell_{n-1},h_{n-1})
+\]
+with $n\ge3$, every $\ell_j$ a complete line of length $L$, and every $h_j$ a nonidentity hinge transition joining consecutive lines. No regularity is assumed.
+\end{definition}
+
+\begin{definition}[Cyclic orientation ledger]
+For each integer $n\ge3$, let
+\[
+\mathcal O_n=\mathbb Z/n\mathbb Z
+\]
+with composition given by finite addition modulo $n$. Let $T_n=[1]$ and $I=[0]$. Then $T_n$ has exact order $n$.
+\end{definition}
+
+\begin{definition}[Balanced constraint ring]
+The balanced $n$-constraint ring $R_n$ is the incidence cycle with boundary states
+\[
+q_j=T_n^j,\qquad 0\le j<n,
+\]
+and one complete unit-line event $\ell_j:q_j\to q_{j+1\bmod n}$ at every transition. Every hinge transition is the same generator $T_n$.
+\end{definition}
+
+\begin{theorem}[Existence and uniqueness of the balanced orientation ring]
+For every $n\ge3$, the balanced ring $R_n$ exists as one simple incidence cycle of $n$ complete unit-line events. Its intermediate orientation states are distinct, its first return occurs at stage $n$, and any uniformly generated exact-order $n$ orientation ring is equivalent to $R_n$ up to cyclic relabeling, reversal, and global orientation.
+\end{theorem}
+
+\begin{proof}
+The residue classes $[0],[1],\ldots,[n-1]$ are distinct and addition by $[1]$ maps each class bijectively to its successor. The first positive integer $j$ with $j[1]=[0]$ is $j=n$, so the orbit is one cycle of exact length $n$. Any other generator that advances through the same declared positive successor order is obtained by cyclic relabeling of the initial state. Replacing $[1]$ by $[-1]$ reverses the cycle. A global orientation change acts uniformly on every state and does not alter the incidence ledger.
+\end{proof}
+
+\begin{corollary}[Balanced planar reporting candidate]
+Any simple planar reporting realization of $R_n$ assigns the same complete length $L$ to every edge and the same positive local successor transition to every boundary state. Section~\ref{sec:regularization} proves that simplicity forces the primitive cyclic turning step and therefore the ordinary regular $n$-gon rather than a star-polygon report.
+\end{corollary}
+
+\begin{remark}
+The desired symmetric outcome is therefore always a balanced constraint ring. The shell construction does not assume that the starting core is regular; it compares the starting core directly with the unique zero-dispersion target having the same number of unit constraints.
+\end{remark}
+
+\section{Primitive triangle complexes}
+
+\begin{definition}[Admissible primitive-triangle complex]
+A finite primitive-triangle complex $K$ is a finite collection of copies of $\Tri$ satisfying:
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+\item every cell is complete;
+\item two cells may meet only in a complete shared edge, a complete vertex, or not at all;
+\item interiors do not overlap;
+\item a shared edge is oppositely oriented in the ledgers of the two incident cells;
+\item adjacency, orientation, source edge, and construction history are retained.
+\end{enumerate}
+\end{definition}
+
+\begin{definition}[Incidence counts]
+For a finite primitive-triangle complex $K$, let
+\begin{align*}
+N(K)&=\text{number of complete primitive triangles},\\
+I(K)&=\text{number of complete edges shared by two triangles},\\
+P(K)&=\text{number of exposed complete unit edges}.
+\end{align*}
+\end{definition}
+
+\begin{theorem}[Primitive triangle incidence identity]
+Every finite primitive-triangle complex satisfies
+\[
+\boxed{3N(K)=2I(K)+P(K).}
+\]
+\end{theorem}
+
+\begin{proof}
+Every triangle contributes three edge incidences, for a total of $3N(K)$. Every shared edge contributes two incidences and every exposed edge contributes one. Partitioning all incidences into shared and exposed classes gives the identity.
+\end{proof}
+
+\begin{remark}
+This identity is independent of regularity, global coordinates, and the number of boundary components. Simplified formulas involving cycle rank require additional connectivity and topology assumptions and are not used as universal identities.
+\end{remark}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.05,line cap=round,line join=round]
+\def\h{0.8660254}
+% triangle
+\begin{scope}[shift={(0,0)}]
+\draw[very thick] (0,0)--(1,0)--(.5,\h)--cycle;
+\node[below=5pt] at (.5,0) {$N=1,\ P=3$};
+\node[above=3pt] at (.5,\h) {triangle};
+\end{scope}
+% rhombus
+\begin{scope}[shift={(2.3,0)}]
+\draw[very thick] (0,0)--(1,0)--(1.5,\h)--(.5,\h)--cycle;
+\draw[thin] (1,0)--(.5,\h);
+\node[below=5pt] at (.75,0) {$N=2,\ P=4$};
+\node[above=3pt] at (.75,\h) {rhombus};
+\end{scope}
+% trapezoid
+\begin{scope}[shift={(5.2,0)}]
+\draw[very thick] (0,0)--(2,0)--(1.5,\h)--(.5,\h)--cycle;
+\draw[thin] (.5,\h)--(1,0)--(1.5,\h);
+\node[below=5pt] at (1,0) {$N=3,\ P=5$};
+\node[above=3pt] at (1,\h) {trapezoid};
+\end{scope}
+% hexagon
+\begin{scope}[shift={(9,0.25)}]
+\coordinate (O) at (0,0);
+\foreach \a in {0,60,...,300}{\coordinate (V\a) at (\a:1);}
+\draw[very thick] (V0)--(V60)--(V120)--(V180)--(V240)--(V300)--cycle;
+\foreach \a in {0,60,...,300}{\draw[thin] (O)--(V\a);}
+\node[below=11pt] at (0,-1) {$N=6,\ P=6$};
+\node[above=3pt] at (0,1) {first balanced shell};
+\end{scope}
+\end{tikzpicture}
+\caption{Complete primitive triangles form valid closures before global symmetry is reached. The rhombus and trapezoid are not failed regular polygons; they are complete finite triangle complexes. The six-triangle hexagon is the first nonprimitive milestone with equal primitive count and exposed-edge count.}
+\label{fig:first-complexes}
+\end{figure}
+
+\section{Finite shell carriers and admissible realizations}
+
+\begin{definition}[Finite shell carrier]
+A finite shell carrier is a ledger
+\[
+\mathcal R=(\Gamma_{\mathcal R},\mathsf{Adj},\mathsf{Inc},\mathsf{Src},\partial^-\mathcal R,\partial^+\mathcal R),
+\]
+where $\Gamma_{\mathcal R}$ is a finite set of candidate slots for complete copies of $\Tri$, $\mathsf{Adj}$ records permitted full-edge adjacencies, $\mathsf{Inc}$ records incompatible or overlapping candidate pairs, $\mathsf{Src}(t)$ is the nonempty set of boundary sources from which candidate $t$ is reachable by a retained parent path, and $\partial^-\mathcal R,\partial^+\mathcal R$ are the declared inner and outer boundary ledgers. The carrier may represent an inner region, an outer band, or an interstitial region.
+\end{definition}
+
+\begin{remark}
+Finiteness is part of the shell-carrier type rather than an unstated geometric assumption. In a planar report the carrier may be generated by enumerating all full-edge primitive placements between two finite comparison boundaries. The native theorem uses only the resulting finite candidate ledger.
+\end{remark}
+
+\begin{definition}[Admissible shell realization]
+An admissible shell realization is a subset $K\subseteq\Gamma_{\mathcal R}$ such that:
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+\item no two selected candidates are related by $\mathsf{Inc}$;
+\item every selected candidate is connected to a declared seed boundary by a finite $\mathsf{Adj}$-path;
+\item every shared edge has opposite boundary orientation in its two incident primitive ledgers;
+\item all source paths and parent histories are retained.
+\end{enumerate}
+The empty realization is admissible.
+\end{definition}
+
+\begin{definition}[Maximum shell count]
+Let $\mathfrak A(\mathcal R)$ be the family of admissible realizations. Define
+\[
+M_\Delta(\mathcal R)=\max_{K\in\mathfrak A(\mathcal R)}N(K).
+\]
+The word \emph{maximum} is essential: a merely maximal greedy realization may depend on attachment order.
+\end{definition}
+
+\begin{theorem}[Existence of the maximum shell count]
+Every finite shell carrier has a maximum whole-triangle count.
+\end{theorem}
+
+\begin{proof}
+The candidate set $\Gamma_{\mathcal R}$ is finite, so its power set is finite. The admissibility conditions select a nonempty finite subfamily because the empty realization is admissible. Therefore the finite set of integers $\{N(K):K\in\mathfrak A(\mathcal R)\}$ has a greatest element.
+\end{proof}
+
+\begin{definition}[Source relation without forced ownership]
+A candidate triangle may retain more than one valid source path. Its source ledger is the full set $\mathsf{Src}(t)$; no arbitrary unique owner is imposed. For an exposed edge $e$, define the rooted capacity
+\[
+c_e(\mathcal R)=\max_{K\in\mathfrak A(\mathcal R)}\#\{t\in K:e\in\mathsf{Src}(t)\}.
+\]
+This report asks how many admitted candidates can remain source-connected to $e$; it does not partition triangles among edges.
+\end{definition}
+
+\begin{theorem}[Equivariance of the finite shell carrier]
+Every automorphism of the boundary and candidate ledgers induces a bijection of admissible realizations, preserves $M_\Delta$, and transports rooted capacities according to the boundary action.
+\end{theorem}
+
+\begin{proof}
+An automorphism preserves candidate identity, adjacency, incompatibility, source paths, and boundary orientation. It therefore maps admissible subsets bijectively to admissible subsets and preserves their triangle counts. The same map carries the source condition $e\in\mathsf{Src}(t)$ to its transported condition, so rooted capacities are preserved along the orbit.
+\end{proof}
+
+\begin{definition}[First-frontier obligation]
+For an exposed oriented edge $e$ and a selected shell side, let $\chi(e)\in\{0,1\}$ record whether the unique primitive triangle directly supported by $e$ on that side is absent from a selected realization because it is incompatible, blocked, or outside the carrier. Define
+\[
+b(C)=\sum_{e\in\partial C}\chi(e).
+\]
+\end{definition}
+
+\begin{theorem}[First-frontier incidence certificate]
+For every $n$-constraint core and either selected shell side,
+\[
+0\le b(C_n)\le n.
+\]
+\end{theorem}
+
+\begin{proof}
+A complete oriented edge of length $L$ supports exactly one regular primitive triangle on a selected side. Hence each of the $n$ exposed edges contributes at most one first-frontier obligation.
+\end{proof}
+
+\begin{definition}[Geometric division state]
+For a finite shell carrier attached to a core with $n$ exposed constraints, Euclidean division of its maximum whole-triangle count gives
+\[
+M_\Delta(\mathcal R)=q_\Delta n+\tau_\Delta,
+\qquad 0\le\tau_\Delta<n.
+\]
+The exact shell division state is $\operatorname{ShellDiv}_\Delta(\mathcal R)=(q_\Delta,\tau_\Delta;n)$. The quotient and remainder count complete triangles; they do not divide a primitive cell.
+\end{definition}
+\section{Hexagonal zero-remainder milestones}
+
+\begin{definition}[Complete hexagonal shell]
+Let $H_q$ be the regular hexagonal triangle complex whose six boundary sides each contain $q$ unit edges, with $q\ge1$.
+\end{definition}
+
+\begin{theorem}[Hexagonal shell counts]
+For every $q\ge1$,
+\[
+P(H_q)=6q,
+\qquad
+N(H_q)=6q^2.
+\]
+The new layer from $H_q$ to $H_{q+1}$ contains
+\[
+N(H_{q+1})-N(H_q)=12q+6=6(2q+1)
+\]
+complete primitive triangles.
+\end{theorem}
+
+\begin{proof}
+The boundary has six sides of $q$ unit edges, hence $P(H_q)=6q$. The base shell $H_1$ contains six triangles. Passing from level $j$ to $j+1$ adds six strips of odd length $2j+1$, hence $6(2j+1)$ triangles. Therefore
+\[
+N(H_q)=6+\sum_{j=1}^{q-1}6(2j+1)
+=6\sum_{j=1}^{q}(2j-1)=6q^2.
+\]
+The layer formula follows by subtraction.
+\end{proof}
+
+\begin{corollary}[Zero-remainder shell division]
+Every complete hexagonal shell satisfies
+\[
+N(H_q)=qP(H_q),
+\]
+so
+\[
+\boxed{\operatorname{ShellDiv}_\Delta(H_q)=(q,0;6q).}
+\]
+\end{corollary}
+
+\begin{remark}
+The hexagon is not assumed as the universal desired shape. It is the first zero-remainder milestone of the primitive triangle's sixfold adjacency closure. Other constraint counts retain a whole-sector remainder relative to adjacent milestones and are then deformed into their own balanced equal-line closures.
+\end{remark}
+
+\begin{lemma}[Six-sector decomposition of one shell layer]
+For every $q\ge0$, the layer from $H_q$ to $H_{q+1}$ decomposes into six disjoint sector packets
+\[
+\mathcal A_{q,0},\ldots,\mathcal A_{q,5},
+\]
+each containing exactly $2q+1$ complete primitive triangles. Here $H_0$ denotes the empty milestone carrier.
+\end{lemma}
+
+\begin{proof}
+The shell-layer count is $6(2q+1)$. Cutting the hexagonal layer along its six retained radial boundary paths gives six congruent adjacency strips. Each strip has the same whole-triangle count, so each contains $2q+1$ primitives. For $q=0$, the six sectors are the six single-triangle packets of $H_1$.
+\end{proof}
+
+\begin{definition}[Balanced six-sector remainder word]
+For $0\le r\le6$, a balanced sector word is a binary cyclic word $\varepsilon^{(r)}\in\{0,1\}^6$ with exactly $r$ occupied positions and with cyclic gaps between occupied positions differing by at most one. The word is retained only up to dihedral relabeling of the six primitive sectors.
+\end{definition}
+
+\begin{lemma}[Uniqueness of the balanced sector word]
+For every $0\le r\le6$, the balanced sector word exists and is unique up to dihedral relabeling.
+\end{lemma}
+
+\begin{proof}
+The cases $r=0,1,5,6$ are immediate. For $r=2$, equalization forces the occupied sectors to be opposite; for $r=3$, it forces alternation; and the $r=4$ word is the complement of the unique $r=2$ word. These exhaust the finite possibilities.
+\end{proof}
+
+\begin{definition}[Constraint allocation ledger]
+For $n\ge6$, write $n=6q+r$ with $0\le r<6$. The constraint allocation ledger is
+\[
+\mathsf{Alloc}(n)=(q,r,\varepsilon^{(r)}),
+\]
+where $6q$ records the constraints carried by $q$ completed sixfold milestones and the $r$ occupied entries of $\varepsilon^{(r)}$ record the residual whole-sector constraints. Its exact reconstruction is
+\[
+6q+r=n.
+\]
+This ledger relates the $n$ boundary constraints of the balanced ring to the primitive six-sector construction. It does not identify $n$ with the exposed-edge count of the comparison shell.
+\end{definition}
+
+\begin{theorem}[Canonical constraint--sector correspondence]
+Every integer $n\ge6$ determines a unique canonical constraint--sector comparison state up to dihedral relabeling of the six primitive sectors.
+\end{theorem}
+
+\begin{proof}
+Euclidean division by six gives unique integers $q\ge1$ and $0\le r<6$. The balanced-word lemma gives a unique $r$-occupied six-sector word up to dihedral relabeling. Hence $(q,r,\varepsilon^{(r)})$ is uniquely determined at the declared equivalence level.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.72,line cap=round,line join=round]
+\foreach \a in {0,60,...,300}{\coordinate (P2\a) at (\a:2);}
+\foreach \a in {0,60,...,300}{\coordinate (P3\a) at (\a:3);}
+\fill[softblue,opacity=.7] (P30)--(P360)--(P3120)--(P3180)--(P3240)--(P3300)--cycle;
+\fill[white] (P20)--(P260)--(P2120)--(P2180)--(P2240)--(P2300)--cycle;
+\draw[very thick,deepblue] (P20)--(P260)--(P2120)--(P2180)--(P2240)--(P2300)--cycle;
+\draw[very thick,darkred] (P30)--(P360)--(P3120)--(P3180)--(P3240)--(P3300)--cycle;
+\foreach \a in {0,60,...,300}{\draw[thin,gray] (0,0)--(P3\a);}
+\node at (0,0) {$H_q$};
+\node[darkred] at (0,-3.55) {next zero-remainder shell $H_{q+1}$};
+\node[deepblue] at (0,-2.35) {completed shell $H_q$};
+\draw[decorate,decoration={brace,amplitude=6pt},darkred] (3.2,0.1)--(2.1,0.1) node[midway,above=8pt] {$12q+6$ whole-triangle band};
+\end{tikzpicture}
+\caption{Adjacent complete hexagonal milestones. The finite shell band is retained as whole primitive triangles; it does not become an infinitesimal boundary.}
+\label{fig:hex-band}
+\end{figure}
+
+\section{Constraint quotient, canonical sector shell, and balanced deformation}
+For every constraint count $n\ge6$, write
+\[
+n=6q_n+r_n,
+\qquad
+0\le r_n<6.
+\]
+
+\begin{definition}[Construction and nearest-milestone remainders]
+The pair $(q_n,r_n)$ is the ordinary sixfold construction quotient. Define
+\[
+d_6(n)=\min\{r_n,6-r_n\}.
+\]
+The ordinary remainder records construction history; $d_6(n)$ records the number of whole primitive sectors separating $n$ from the nearest zero-remainder milestone. At $r_n=3$, both neighboring milestones are retained as an exact tie.
+\end{definition}
+
+\begin{definition}[Canonical primitive sector shell]
+Let $n\ge6$ and write $n=6q+r$, $0\le r<6$, so $q\ge1$. Choose the balanced sector word $\varepsilon^{(r)}$ and define
+\[
+\Shell_n
+=
+H_q\oplusC
+\bigoplus_{\varepsilon^{(r)}_k=1}\mathcal A_{q,k}.
+\]
+Its orientation ledger retains the occupied six-sector word, the unoccupied complementary sectors, and all source paths. The displayed aggregation is a construction of complete packets, not a fractional interpolation between shells.
+\end{definition}
+
+\begin{definition}[Canonical sector carrier]
+For $n\ge6$, the canonical sector carrier $\mathcal R_n^{\mathrm{sec}}$ is the finite shell carrier whose candidate set is exactly the primitive cells of $H_q$ together with the cells of the occupied packets in $\varepsilon^{(r)}$. Adjacency and source paths are inherited from the hexagonal layer ledger, all listed cells are mutually compatible, and every unoccupied sector lies outside the declared outer boundary of the carrier.
+\end{definition}
+
+\begin{theorem}[Maximum count of the canonical sector carrier]
+For every $n\ge6$,
+\[
+M_\Delta(\mathcal R_n^{\mathrm{sec}})=N(\Shell_n)=S_n.
+\]
+\end{theorem}
+
+\begin{proof}
+Every candidate cell of $\mathcal R_n^{\mathrm{sec}}$ belongs to the displayed shell $\Shell_n$, and the inherited hexagonal adjacency ledger certifies that all such cells form one admissible realization. Hence $M_\Delta\ge N(\Shell_n)$. Conversely, the carrier contains no candidate slots beyond those cells: unoccupied sectors are excluded by the declared outer boundary. Therefore no admissible realization can contain more than $N(\Shell_n)$ cells, proving equality.
+\end{proof}
+
+\begin{remark}
+The theorem is a maximum statement for the declared canonical sector carrier. It does not assert that the same number is the maximum for every differently bounded or differently sourced shell carrier around an arbitrary core.
+\end{remark}
+
+\begin{theorem}[Exact canonical shell count and milestone bracket]
+For $n=6q+r$,
+\[
+\boxed{S_n:=N(\Shell_n)=6q^2+r(2q+1).}
+\]
+Moreover,
+\[
+6q^2\le S_n<6(q+1)^2,
+\]
+and the exact lower and upper whole-triangle remainders are
+\[
+G_n^-=r(2q+1),
+\qquad
+G_n^+=(6-r)(2q+1).
+\]
+\end{theorem}
+
+\begin{proof}
+The completed lower milestone contributes $6q^2$ triangles. The compiler then adjoins exactly $r$ disjoint sector packets, each of size $2q+1$. This gives the stated count. The full next layer has six packets, so the unadjoined complement has $(6-r)(2q+1)$ triangles and the upper milestone is $6(q+1)^2$.
+\end{proof}
+
+\begin{definition}[Actual nearest-milestone shell residue]
+The canonical whole-triangle residue is
+\[
+\boxed{G_n=d_6(n)(2q_n+1).}
+\]
+If $r_n<3$, it is the number of added sector triangles above $H_{q_n}$; if $r_n>3$, it is the number of missing sector triangles below $H_{q_n+1}$; and at $r_n=3$ both descriptions are retained.
+\end{definition}
+
+\begin{theorem}[Exact global shell-residue theorem]
+The symmetric difference, in primitive-sector packets, between $\Shell_n$ and its nearest zero-remainder milestone consists of exactly $d_6(n)$ complete sector packets and therefore exactly $G_n$ complete primitive triangles. In particular,
+\[
+0\le G_n\le3(2q_n+1)=6q_n+3.
+\]
+\end{theorem}
+
+\begin{proof}
+The canonical shell differs from the lower milestone by the $r_n$ occupied packets and from the upper milestone by the $6-r_n$ unoccupied packets. Choosing the smaller packet count gives $d_6(n)$. Packet disjointness and the sector-count lemma give the exact triangle count.
+\end{proof}
+
+\label{sec:regularization}
+\begin{definition}[Balanced deformation]
+An admissible deformation of an $n$-constraint core preserves the number of line events, their common length $L$, cyclic order, simple closure, and parent lineage while changing the hinge ledger. It is balanced when the successor operation acts transitively on all boundary constraints and has exact order $n$.
+\end{definition}
+
+\begin{lemma}[Uniform-orbit displacement closure in a planar report]
+Let a planar equal-line realization have one repeated orientation-preserving successor map $Q$ of exact finite order $d>1$. If $Q$ fixes no nonzero line direction, then one complete $d$-edge orbit has zero displacement. Consequently, repeating that orbit more than once repeats the same boundary positions and cannot form a simple cycle.
+\end{lemma}
+
+\begin{proof}
+Let $v$ be the first edge vector and $S=\sum_{j=0}^{d-1}Q^jv$. Then $QS=S$. Since $Q$ has no nonzero fixed direction, $S=0$. Thus every $d$-edge block returns to its starting position. A second block repeats the same positions and edges, contradicting simplicity.
+\end{proof}
+
+\begin{lemma}[Simple uniform turning excludes star steps]
+Let a simple closed planar equal-edge report have the same positive local successor turn at all $n$ vertices. If the induced successor has exact order $n$, then it advances by one primitive cyclic orientation step. Reversal gives the negative one-step orientation. No higher coprime step can produce a simple report.
+\end{lemma}
+
+\begin{proof}
+Write the common positive successor as $k$ primitive orientation steps in the order-$n$ direction cycle, with $1\le k<n$ and $\gcd(k,n)=1$. Because the local turn is positive at every vertex, the polygon has one signed turning direction. The total-turn theorem for a simple closed polygon gives winding number $+1$, so the sum of the $n$ equal local turns is one complete orientation return. In the cyclic direction ledger this is the integer identity $nk=n$, hence $k=1$. Reversing the boundary orientation gives $k=-1$ modulo $n$. A higher coprime step has turning number greater than one and therefore yields the familiar self-interleaving star report rather than a simple cycle.
+\end{proof}
+
+\begin{theorem}[Balanced-constraint regularization]
+For every $n\ge3$, the balanced ring $R_n$ is the unique admissible balanced deformation target up to cyclic relabeling, reversal, and global orientation. Every simple planar equal-length report of that target is the ordinary regular $n$-gon.
+\end{theorem}
+
+\begin{proof}
+Existence follows from the cyclic orientation ledger $\mathbb Z/n\mathbb Z$. Let an admissible balanced target have common successor state $T$. Closure gives $T^n=I$. If the order of $T$ were $d<n$, then $d$ would divide $n$ and the displacement lemma would force the boundary to repeat after the first $d$ edges, contradicting simplicity. Hence $T$ has exact order $n$, so its native orientation ledger is equivalent to the one generated by $[1]\in\mathbb Z/n\mathbb Z$. In a simple planar report, the uniform-turning lemma forces the positive one-step successor (or its reversal), excluding every higher star step. Equal edge length and equal primitive successor turn therefore give the ordinary regular $n$-gon.
+\end{proof}
+
+\begin{definition}[Canonical balanced constraint--shell state]
+The stage-$n$ state is
+\[
+\Sigma_n=(R_n,\Shell_n;q_n,r_n,\varepsilon^{(r_n)},G_n).
+\]
+It compares the unique balanced $n$-constraint boundary with the actual canonical primitive shell generated by the nearest completed hexagonal quotient and its whole-sector remainder.
+\end{definition}
+
+\section{Typed constructive domination of the actual shell residue}
+
+\begin{definition}[Integer dominance]
+For nonnegative whole-count sequences $a_n$ and positive completed-count sequences $b_n$ of the same ledger type, write $a_n\prec b_n$ when, for every positive integer $m$, there exists a completed stage $N_m$ such that $ma_n<b_n$ at every later stage.
+\end{definition}
+
+\begin{definition}[Componentwise typed dominance]
+For typed pairs $A_n=(a_n^{(1)},a_n^{(2)})$ and $B_n=(b_n^{(1)},b_n^{(2)})$, write
+\[
+A_n\prec_{\mathrm{type}}B_n
+\]
+when $a_n^{(1)}\prec b_n^{(1)}$ and $a_n^{(2)}\prec b_n^{(2)}$ in their respective types.
+\end{definition}
+
+\begin{definition}[Canonical typed stage defect]
+For $n=6q+r$, define
+\[
+E_n=(d_6(n),G_n),
+\qquad
+C_n=(n,S_n).
+\]
+The first component compares whole boundary-sector constraints with completed boundary constraints. The second compares whole primitive triangles with the completed canonical sector carrier. No scalar addition between the two types is used in the theorem chain.
+\end{definition}
+
+\begin{lemma}[Exact component bounds]
+For every $n=6q+r$ with $q\ge1$,
+\[
+0\le d_6(n)\le3,
+\qquad
+0\le G_n\le6q+3.
+\]
+\end{lemma}
+
+\begin{proof}
+The first bound follows from $d_6(n)=\min\{r,6-r\}$. The second follows from $G_n=d_6(n)(2q+1)$.
+\end{proof}
+
+\begin{theorem}[Balanced-Constraint / Primitive-Shell Stabilization]
+The actual canonical typed residue is dominated componentwise by the completed construction:
+\[
+\boxed{E_n\prec_{\mathrm{type}}C_n.}
+\]
+More explicitly, for every positive integer $m$, every stage with $q\ge2m$ satisfies
+\[
+md_6(n)<n,
+\qquad
+mG_n<S_n.
+\]
+\end{theorem}
+
+\begin{proof}
+If $q\ge2m$, then $n=6q+r\ge6q\ge12m$, while $md_6(n)\le3m$, so $md_6(n)<n$.
+
+For the shell component, $S_n\ge6q^2$ and $G_n\le6q+3$. Hence
+\[
+mG_n\le m(6q+3).
+\]
+At $q\ge2m$,
+\[
+6q^2-m(6q+3)
+\ge24m^2-(12m^2+3m)
+=3m(4m-1)>0.
+\]
+Therefore $mG_n<6q^2\le S_n$. Both inequalities compare whole counts within the same ledger type.
+\end{proof}
+
+\begin{corollary}[No shrinking primitive]
+Stabilization requires neither $L\to0$ nor a triangle area tending to zero. It is componentwise domination of bounded or linearly growing whole remainders by the completed boundary and shell constructions.
+\end{corollary}
+
+\section{Canonical constructive circle class}
+
+\begin{definition}[Universal balanced shell system]
+Let
+\[
+\mathfrak U=(\Sigma_6,\Sigma_7,\Sigma_8,\ldots)
+\]
+be the ordered family of canonical balanced constraint--shell states. The one-step comparison morphism $\iota_n:\Sigma_n\to\Sigma_{n+1}$ adjoins one complete boundary constraint, updates the sixfold allocation and balanced sector word, and applies the unique balanced deformation to obtain $R_{n+1}$. It also carries forward the componentwise dominance certificates. Longer comparison morphisms are finite compositions of these one-step ledgers.
+\end{definition}
+
+\begin{definition}[Cofinal lineage and common refinement]
+A balanced lineage is any subsequence $(\Sigma_{n_k})_{k\ge1}$ with strictly increasing constraint counts that exceed every fixed positive integer, together with the comparison morphisms inherited from $\mathfrak U$. Two lineages are equivalent when they admit a common cofinal refinement in $\mathfrak U$ for which all comparison triangles commute and the inherited typed-dominance certificates agree.
+\end{definition}
+
+\begin{lemma}[Cofinal-refinement equivalence]
+The common-cofinal-refinement relation is an equivalence relation.
+\end{lemma}
+
+\begin{proof}
+Reflexivity uses the lineage itself, and symmetry is immediate. Suppose lineages $A$ and $B$ admit a common cofinal refinement and $B$ and $C$ admit one. The increasing union of their index sets is cofinal in $\mathbb N$. Because every morphism is inherited from the same directed system $\mathfrak U$, all comparison triangles commute on this union, and the componentwise certificates are restrictions of the same stagewise inequalities. The union is therefore a common cofinal refinement of $A$ and $C$, proving transitivity.
+\end{proof}
+
+\begin{definition}[Constructive circle class]
+The constructive circle class $\mathfrak C$ is the cofinal-refinement class of the universal balanced shell system $\mathfrak U$.
+\end{definition}
+
+\begin{theorem}[Cofinal invariance and native circle stabilization]
+Every cofinal balanced lineage in $\mathfrak U$ represents the same constructive circle class $\mathfrak C$. Every primitive line and triangle remains complete, and the actual nearest-milestone constraint and shell residues are dominated componentwise by the completed canonical construction.
+\end{theorem}
+
+\begin{proof}
+The universal system supplies a cofinal lineage. Any two cofinal lineages have their increasing union as a common cofinal refinement with commuting inherited morphisms. The balanced-constraint regularization theorem makes every boundary stage canonical up to the declared symmetries. The typed stabilization theorem gives
+\[
+(d_6(n),G_n)\prec_{\mathrm{type}}(n,S_n).
+\]
+Thus passage to any cofinal subsequence preserves the same balance, orientation, closure, allocation, and componentwise dominance reports. This is cofinal invariance within the declared universal system, not an appeal to a pre-existing completed circle.
+\end{proof}
+
+\begin{remark}
+Because $L$ remains fixed, the native system grows in physical reporting scale. A fixed-radius conventional circle would require a later scale-report projection. That projection is not part of the primitive construction.
+\end{remark}
+
+\section{Role of the hinge ledger}
+The hinge algebra is retained but no longer bears the entire burden of geometric realization.
+
+\begin{enumerate}[label=\textbf{H\arabic*.},leftmargin=2.8em]
+\item PMT supplies the least balanced area primitive $\Tri$.
+\item Full-edge adjacency supplies finite shell complexes.
+\item Incidence counting supplies the exact shell boundary identity.
+\item Quotient--remainder supplies completed shell depth and whole residue.
+\item The hinge ledger supplies the orientation trace of balanced deformation and exact cyclic return.
+\item Integer dominance supplies the constructive limit.
+\end{enumerate}
+
+For a balanced $n$-constraint ring, the hinge state $T_n=[1]\in\mathbb Z/n\mathbb Z$ has exact order $n$ by construction. PCA may enrich this orientation state with additional boundary, history, and completion data, but no later existence theorem is required for the finite cyclic order used here.
+
+\section{Audit and reproduction program}
+A v0.14 implementation should verify only finite ledger statements used by the native theorem chain.
+
+\subsection{Finite-carrier audit}
+For each declared shell carrier, verify:
+\begin{itemize}[leftmargin=1.7em]
+\item finiteness of the candidate set;
+\item adjacency, incompatibility, and nonempty source-path ledgers;
+\item admissibility and maximum-count enumeration;
+\item equivariance under declared carrier automorphisms;
+\item the incidence identity $3N=2I+P$ for every selected realization.
+\end{itemize}
+
+\subsection{Hexagonal sector audit}
+For shell levels $q$ through a declared finite bound, verify
+\[
+P(H_q)=6q,
+\qquad
+N(H_q)=6q^2,
+\qquad
+|\mathcal A_{q,k}|=2q+1,
+\]
+and verify that the six packets partition the complete next layer.
+
+\subsection{Canonical constraint-shell audit}
+For every tested $n=6q+r$, verify
+\[
+S_n=6q^2+r(2q+1),
+\]
+\[
+G_n^-=r(2q+1),
+\qquad
+G_n^+=(6-r)(2q+1),
+\]
+and
+\[
+G_n=d_6(n)(2q+1).
+\]
+Retain the balanced six-sector word and its dihedral-equivalence certificate.
+
+\subsection{Regularization and dominance audit}
+Verify exact order of the balanced boundary successor, the absence of early positional return in planar reports, the component bounds $d_6(n)\le3$ and $G_n\le6q+3$, and the certificates $md_6(n)<n$ and $mG_n<S_n$ whenever $q\ge2m$. Decimal ratios may be printed only as secondary reports.
+\section{Claim status after theorem closure}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.25\textwidth}>{\raggedright\arraybackslash}p{0.22\textwidth}>{\raggedright\arraybackslash}p{0.45\textwidth}}
+\toprule
+\textbf{Claim} & \textbf{v0.14 status} & \textbf{Exact scope}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Claim} & \textbf{v0.14 status} & \textbf{Exact scope}\\
+\midrule
+\endhead
+Primitive line and triangle & Inherited & PMT/PCA supply the absolute line and least balanced positive-area primitive.\\
+Balanced orientation ring & Proved & $\mathbb Z/n\mathbb Z$ generates one exact-order incidence cycle for every $n\ge3$, unique up to the stated symmetries.\\
+Triangle incidence identity & Proved & $3N=2I+P$ for every finite admissible triangle complex.\\
+Finite shell compiler & Proved well-defined & A shell carrier contains an explicit finite candidate, adjacency, incompatibility, and source-path ledger; the maximum count exists without a hidden depth assumption.\\
+Source assignment & Resolved & Candidates retain all valid source paths; no arbitrary unique owner is imposed, and equivariance is proved.\\
+Hexagonal milestone and sector counts & Proved & $P=6q$, $N=6q^2$, next-layer count $6(2q+1)$, and six packets of $2q+1$ primitives.\\
+Constraint--sector correspondence & Proved, typed & $n=6q+r$ allocates $6q$ completed milestone constraints and $r$ residual sector constraints; it does not identify $n$ with $P(\Shell_n)$.\\
+Canonical carrier maximum & Proved, scoped & $M_\Delta(\mathcal R_n^{\mathrm{sec}})=S_n$ for the declared canonical sector carrier; no universal maximum over differently bounded carriers is claimed.\\
+Canonical shell bracket & Proved exact & For $n\ge6$, $S_n=6q^2+r(2q+1)$ lies between adjacent milestones, with exact lower, upper, and nearest whole-triangle residues.\\
+Balanced regularization & Proved & Cyclic transitivity and simple closure force exact order $n$; the planar equal-line report is the regular $n$-gon.\\
+Global shell residue & Proved exact & The actual canonical mismatch is exactly $d_6(n)$ whole sector packets, not merely a first-frontier estimate.\\
+Primitive-shell domination & Proved & $d_6(n)\le3$, $G_n\le6q+3$, and componentwise domination whenever $q\ge2m$.\\
+Constructive circle class & Cofinally invariant & Common-refinement equivalence is proved and every cofinal canonical lineage represents the same class within the universal directed system.\\
+Conventional $\pi$ equivalence & Removed from native scope & May be treated in a separate reporting-equivalence paper.\\
+\bottomrule
+\end{longtable}
+
+\section{Conclusion}
+The ring and circle can be constructed without shrinking a primitive line and without inserting a circular constant. Begin with one complete line length $L$. The least balanced positive-area closure sharing that boundary is the complete regular triangle. Finite shell carriers retain an explicit finite candidate ledger, and every admitted triangle remains complete. The exact incidence relation
+\[
+3N=2I+P
+\]
+records primitive count, shared structure, and exposed boundary.
+
+The first zero-remainder milestone is the six-triangle hexagon. Complete level $q$ has $6q^2$ primitive triangles and $6q$ exposed unit edges. More importantly, its next layer decomposes into six complete sector packets of $2q+1$ triangles. Therefore every constraint count $n\ge6$, written $n=6q+r$, has the exact canonical shell count
+\[
+S_n=6q^2+r(2q+1),
+\]
+with an actual nearest-milestone residue of $d_6(n)(2q+1)$ whole triangles. The milestone bracket is generated by the canonical sector carrier itself. Its constraint allocation is exact, but the ring count $n$ and the shell exposed-edge count remain distinct typed reports.
+
+The desired symmetric boundary for each $n$ is the balanced constraint ring. Cyclic transitivity, equal complete lines, and simple closure force the successor hinge to have exact order $n$, so the native target is unique and its planar report is the regular $n$-gon. The primitive shell may retain a six-sector imbalance, but that imbalance is recorded rather than hidden or normalized into a fraction.
+
+The constructive circle is the cofinally invariant class of these canonical balanced constraint--shell states. Its limit is an integer-dominance statement: the exact whole-constraint residue stays bounded and the whole-sector residue grows at most linearly, while the completed boundary and shell dominate them componentwise. Nothing becomes infinitesimal. The construction becomes larger and increasingly insensitive to every fixed finite defect. Conventional $\pi$ equivalence remains a separate reporting theorem rather than a premise of the native construction.
+
+\begin{thebibliography}{9}
+\bibitem{PMT}
+J. Fredrickson,
+\emph{The Primitive Measure Theorem: Constructive Measure and Minimal Simplex Closure},
+working manuscript, revised June 2026.
+
+\bibitem{PCA}
+J. Fredrickson,
+\emph{Primitive Constructive Algebra: A Pre-Coordinate Algebra of Closure, Projection, Boundary, and Causal Trace},
+Draft v0.4, June 2026.
+
+\bibitem{QR}
+J. Fredrickson,
+\emph{Quotient--Remainder Emergence of the Critical Half: Finite Division States, Square--Bivector Compilation, and Constructive Zero Confinement},
+working manuscript, July 2026.
+
+\bibitem{PriorRing}
+J. Fredrickson,
+\emph{Constructive Ring and Circle Closure}, Draft v0.10, July 2026.
+\end{thebibliography}
+
+\appendix
+\section{Minimal core and shell ledgers}
+A reproducible core ledger should retain:
+\begin{itemize}[leftmargin=1.7em]
+\item core identifier and parent lineage;
+\item ordered unit-line events and hinge transitions;
+\item simple-closure certificate;
+\item ordinary and nearest sixfold quotient states;
+\item balanced target identifier.
+\end{itemize}
+
+A reproducible shell ledger should retain:
+\begin{itemize}[leftmargin=1.7em]
+\item primitive-triangle identifiers;
+\item source edge and shell side;
+\item full-edge adjacency graph;
+\item orientation and opposite-edge certificates;
+\item overlap/collision tests;
+\item counts $N$, $I$, and $P$;
+\item maximum-packing certificate or optimization trace;
+\item shell quotient and whole-triangle remainder;
+\item unresolved boundary and orientation residue.
+\end{itemize}
+
+\section{Useful exact formulas}
+For complete hexagonal shell level $q$:
+\[
+P_q=6q,
+\qquad
+N_q=6q^2,
+\qquad
+I_q=\frac{3N_q-P_q}{2}=9q^2-3q.
+\]
+The next layer has six sector packets:
+\[
+N_{q+1}-N_q=6(2q+1),
+\qquad
+|\mathcal A_{q,k}|=2q+1.
+\]
+For every constraint count $n\ge6$ written $n=6q+r$, $0\le r<6$, the canonical shell count is
+\[
+S_n=6q^2+r(2q+1).
+\]
+Its exact milestone residues are
+\[
+G_n^-=r(2q+1),
+\qquad
+G_n^+=(6-r)(2q+1),
+\]
+and its nearest residue is
+\[
+G_n=d_6(n)(2q+1)\le6q+3.
+\]
+Thus the completed shell is quadratic in $q$ while the exact whole-sector residue is linear.
+
+\end{document}

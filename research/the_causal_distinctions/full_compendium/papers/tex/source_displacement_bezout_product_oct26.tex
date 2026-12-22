@@ -1,0 +1,138 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.66in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\title{An Exact Source-Displacement Coefficient from Public B\'ezout Anchor Products\\\large Dense Low-Scalar Tests at Actual $Lp$ and $2Lp$ Boundaries}
+\author{Causal Mathematics computational supplement}
+\date{26 October 2026}
+\linespread{0.94}
+\begin{document}
+\maketitle
+\begin{abstract}
+We construct, rather than assume, a public integer coefficient for the complementary fixed scalar distances $a=d-L$ and $b=U-d$ with $L=2^i$ and $U=2L-1$. All known scaled anchor points are computed independently of the source word. Two unreduced signed coordinate determinants at each actual arithmetic boundary give a nonnegative integer factor, which has an exact B\'ezout square representation whenever the denominator has a prime-boundary witness. Product derivatives across the entire scalar-anchor interval then recover both distances by literal integer division. The resulting endpoint-weighted B\'ezout carrier cross-cancels under $Lp\to 2Lp$ transport. The formula is valid and source-blind as an \emph{input interface}, but building the full anchor product takes work proportional to the interval width; it is not an efficient general discrete-logarithm algorithm. We verify 458 full low-scalar source recoveries, 28,704 nested factor updates, 28,242 B\'ezout cross-boundary laws, 409 nondegenerate endpoint-distance carriers, and five additional high-shell narrow-window controls.
+\end{abstract}
+\section{Public scaled point section and fixed distances}
+Let $S$ be a known point with odd prime-field order $n$, let $P=[d]S$ be public, and let
+\[
+T=2^{\operatorname{bitlength}(n)},\quad L=2^i,\quad U=2L-1,\quad a=d-L,\quad b=U-d,\quad a+b=L-1.
+\]
+The public scaled target and known anchors are
+\[P^\star=[T]P,\qquad Q_t=[Tt]S\quad(t=L,\ldots,U).\]
+By the shared scalar word, $P^\star=[Td]S$. No numerical $d$ is supplied to the public certificate evaluator. At the actual upper arithmetic boundary $M=2Lp$, use the prescribed canonical CRT/projective point section with prime-field components $P^\star,Q_t$ and the fixed auxiliary identity component. In the \emph{tested} local section, scaling by $T$ annihilates that auxiliary component. The canonical lower transcript at $B=Lp$ is obtained by ordinary coordinate QR of the \emph{same} upper representatives; no candidate-relative projective rescaling is applied. This is a particular explicit composite-boundary chart, not a claim about every singular or degenerate chart.
+
+\section{One anchor: retain both numerator and denominator}
+For the fixed raw projective coordinates $P_M=(X_P,Y_P,Z_P)$ and $Q_{t,M}=(X_t,Y_t,Z_t)$, define the complete signed integer differences
+\[
+u_{M,t}=X_PZ_t-X_tZ_P,\qquad
+w_{M,t}=Y_PZ_t-Y_tZ_P,\qquad
+\boxed{g_{M,t}=u_{M,t}^2+w_{M,t}^2.}
+\]
+These are \emph{not} scalar-distance guesses. They are computed from the two public points and their prescribed arithmetic-boundary representatives. In particular, the nonnegative factor $g_{M,t}$ vanishes only when both signed determinants vanish as integers. In the tested scaled section this occurs at the unique anchor $t=d$ when the complete anchor interval is supplied; its uniqueness follows from distinct prime-field anchor points since $n$ is odd and $T$ is a power of two.
+
+When the horizontal denominator has a literal prime B\'ezout witness, retain
+\[u_{M,t}v_t=1+pm_{M,t}.
+\]
+Then, before any coordinate reduction, the source-bearing factor satisfies
+\begin{equation}\label{eq:bez}
+\boxed{v_t^2 g_{M,t}=(1+pm_{M,t})^2+(v_tw_{M,t})^2.}
+\end{equation}
+Thus the full $p^2m^2$ term survives exactly. If no prime B\'ezout witness exists, $g_{M,t}$ remains valid as a typed integer factor; forcing an inverse is unnecessary and would discard valid points.
+
+\section{Construct both fixed distances from public products}
+Fix the publicly known interval $\mathcal I=\{L,\ldots,U\}$, and introduce a \emph{formal integer variable} $z$. At each arithmetic boundary define
+\[
+\begin{aligned}
+F_M(z)&=\prod_{t\in\mathcal I}(z+g_{M,t}),\\
+A_M(z)&=\sum_{t\in\mathcal I}(t-L)\prod_{s\in\mathcal I,\ s\ne t}(z+g_{M,s}),\\
+B_M(z)&=\sum_{t\in\mathcal I}(U-t)\prod_{s\in\mathcal I,\ s\ne t}(z+g_{M,s}).
+\end{aligned}
+\]
+These are finite integer polynomials, not convergent series or scalar interpolation supplied with unknown data. We evaluate them and the ordinary formal derivative $F'_M$ at $z=0$ using prefix and suffix integer products.
+\begin{theorem}[Public exact source-displacement coefficient]
+Suppose the scaled anchor points on $[L,U]$ are distinct and the raw signed determinants are simultaneously zero exactly for the anchor $t=d$. Then $F_M(0)=0$, $F'_M(0)\ne0$, and
+\begin{equation}\label{eq:distance}
+\boxed{A_M(0)=aF'_M(0),\qquad B_M(0)=bF'_M(0),\qquad a+b=U-L.}
+\end{equation}
+In particular, $a$ and $b$ are obtained by \emph{literal exact integer division} of publicly constructed integers, with zero remainder. The same source distances are produced independently at $M=Lp$ and at $M=2Lp$.
+\end{theorem}
+\begin{proof}
+For $t=d$, the factor $g_{M,d}$ is zero; for every other $t$ it is positive. Evaluating $F'_M(0)$ therefore leaves precisely the nonzero product $\prod_{s\ne d}g_{M,s}$. Every term of $A_M(0)$ and $B_M(0)$ except the $t=d$ term contains the zero factor $g_{M,d}$. The surviving weights are $d-L$ and $U-d$. No quotient or scalar label is supplied to the evaluator.
+\end{proof}
+The two independently constructed arithmetic-boundary products also obey the cross-boundary cancellation
+\begin{equation}\label{eq:crossroot}
+\boxed{A_{2B}(0)F'_B(0)-A_B(0)F'_{2B}(0)=0},\qquad
+\boxed{B_{2B}(0)F'_B(0)-B_B(0)F'_{2B}(0)=0}.
+\end{equation}
+These are exact, source-blind, all-anchor constraints. Their significance is that the fixed distances are explicitly \emph{constructed}; their computational cost is discussed below.
+
+\section{Cross-cancel the same carrier with literal B\'ezout transport}
+Since the raw upper and lower coordinate representatives are coherent, with $B=Lp$, there are exact integer shifts
+\[u_{2B,t}=u_{B,t}+Bh_{u,t},\qquad w_{2B,t}=w_{B,t}+Bh_{w,t}.\]
+Consequently,
+\begin{equation}\label{eq:sqdiff}
+\boxed{g_{2B,t}-g_{B,t}=B\bigl(2u_{B,t}h_{u,t}+2w_{B,t}h_{w,t}+B(h_{u,t}^2+h_{w,t}^2)\bigr).}
+\end{equation}
+The same prime-boundary B\'ezout integer $v_t$ applies at both boundaries wherever the denominator is nonunit-free, and
+\begin{equation}\label{eq:mshift}
+\boxed{m_{2B,t}=m_{B,t}+Lh_{u,t}v_t.}
+\end{equation}
+For nondegenerate endpoint witnesses $t=L,U$, define a \emph{genuinely public} weighted source carrier
+\[
+\mathcal K_M:=\frac{A_M(0)m_{M,L}+B_M(0)m_{M,U}}{F'_M(0)}.
+\]
+Its division is exact by~\eqref{eq:distance}, and it equals $am_{M,L}+bm_{M,U}$ without receiving $a$ or $b$ from an oracle. Combining~\eqref{eq:mshift} with~\eqref{eq:distance} gives the intended exact cross-cancellation:
+\begin{equation}\label{eq:K}
+\boxed{\mathcal K_{2B}-\mathcal K_B
+=L\left(a h_{u,L}v_L+b h_{u,U}v_U\right).}
+\end{equation}
+Alternatively, multiply both sides of~\eqref{eq:K} by the nonzero $F'_B(0)$ and replace $aF'_B$ and $bF'_B$ with $A_B(0)$ and $B_B(0)$. This leaves a completely integer, source-blind identity with no constructed quotient at the final division stage. Typed endpoint denominators are recorded rather than assigned imaginary B\'ezout witnesses.
+
+\section{A three-integer dyadic block carrier}
+The full products are not required as expanded symbolic polynomials. For any consecutive anchor block $I$, retain just three \emph{integer} quantities
+\[
+Z_I=\prod_{t\in I}g_t,\quad D_I=\sum_{t\in I}\prod_{s\in I,\,s\ne t}g_s,\quad
+H_I=\sum_{t\in I}t\prod_{s\in I,\,s\ne t}g_s.
+\]
+For disjoint adjacent dyadic blocks $I,J$, the canonical block-composition rule is
+\begin{equation}\label{eq:block}
+\boxed{\begin{aligned}
+Z_{I\cup J}&=Z_IZ_J,\\
+D_{I\cup J}&=D_IZ_J+Z_ID_J,\\
+H_{I\cup J}&=H_IZ_J+Z_IH_J.
+\end{aligned}}
+\end{equation}
+A singleton $I=\{t\}$ begins at $(g_t,1,t)$. At a full public-root interval the result is $(0,D,H)$, with $H=dD$ exactly; hence $A=H-LD$ and $B=UD-H$. This is an associative, lossless finite composition rule, which gives logarithmic \emph{tree depth} but still has one required input factor per known anchor.
+
+At each internal block, the same raw integer construction at $B=Lp$ and $2B$ yields $(Z,D,H)_{2B}-(Z,D,H)_B=B(\kappa_Z,\kappa_D,\kappa_H)$ with integer coefficients, because every leaf $g_{2B,t}-g_{B,t}$ is a multiple of $B$. For any one of the three scalar entries $W$, retain the ordinary Euclidean reports $W_B=BQ_B+R_B$ and $W_{2B}=2BQ_{2B}+R_{2B}$. The exact carry law is
+\[
+\boxed{Q_B+\kappa_W=2Q_{2B}+c_W,\qquad R_{2B}=R_B+Bc_W,\qquad c_W\in\{0,1\}.}
+\]
+The numerical audit checks this recurrence for $Z,D,H$ at \emph{every} block-tree node, not just for the final endpoint. There were $170{,}850$ such successful raw QR comparisons over all full low-range fixtures.
+
+\section{Exact low-scalar test and limits}
+The accompanying standard-library Python audit generates fixture public points $P=[d]S$ for $d$ in \emph{every} indicated low scalar range. The public evaluator receives $P^\star$, the public anchor table and the two actual arithmetic boundaries, \emph{never} $d$. Its returned source labels are compared with the planted values solely by the independent test harness.
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Curve subgroup & Full low scalar range & Correct public recovery \\
+\midrule
+Order 11 on $p=131$ & $1\ldots10$ & $10/10$\\
+17-bit control & $1\ldots256$ & $256/256$\\
+18-bit control & $1\ldots128$ & $128/128$\\
+secp256k1 & $1\ldots64$ & $64/64$\\
+\midrule
+Total & & $458/458$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Across these $458$ targets, the audit checked $170{,}850$ block-level nested QR reports, $28{,}704$ exact raw factor transports, $28{,}242$ nondegenerate two-boundary B\'ezout transports and the squared form~\eqref{eq:bez} in $56{,}484$ instances; it retained $924$ typed nonunit records. Where both endpoint witnesses exist, all $409$ instances of~\eqref{eq:K} passed. A sparse preselected dyadic-anchor subset certified $168$ of the $458$ targets, and gave no false certificates for the others. An additional five controls at the actual secp256k1 $2^{255}p/2^{256}p$ boundaries correctly recovered positions \emph{within a specified known 16-scalar window}; they do not cover the enormous complete top shell.
+
+The terminal shell of each finite test range is clipped to the tested upper scalar cap (and, on the order-11 curve, also to $n-1$); its complementary upper distance is measured against that explicitly clipped bound. This is distinct from claiming that the entire nominal shell above the cap was enumerated.
+
+For the order-11 shell $L=4$, $U=7$, $d=5$, the public coefficient gives $(a,b)=(1,2)$ and, after typed source filtering, $\mathcal K_B=-10689$, $\mathcal K_{2B}=482175$; hence $\mathcal K_{2B}-\mathcal K_B=492864$. The same endpoint multiplier pair occurs at $d=6$, despite a different recovered distance pair $(2,1)$: endpoint multipliers alone therefore do not recover the source. The \emph{full anchor product} contains that missing information.
+
+\paragraph{Complexity and scope.}
+This is an \emph{exact constructive existence and exhaustive small-range test}, not a claimed fast discrete-logarithm break. The public table contains every scalar anchor in the queried interval; building that table and evaluating the product requires work at least proportional to the interval width, with large intermediate integer products. The theorem does not show that the same distance coefficient can be obtained by a polylogarithmic-sized dyadic anchor subset. The next nontrivial objective is precisely to compress $F'_M(0),A_M(0),B_M(0)$ by a recursively composable canonical $2^i$ QR law \emph{without} listing all point anchors or assuming the source scalar.
+\end{document}

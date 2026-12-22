@@ -1,0 +1,147 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.79in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,hyperref,microtype}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\QR}{\operatorname{QR}}
+\newcommand{\carr}{\operatorname{carry}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Om}{\Omega}
+\title{Canonical Dyadic Source Pulses and Paired $L/U$ Quotient--Remainder Transport\\\large Exact Frequency Refinement, Endpoint Source-Carry Bounds, and the Retained Bivector Obstruction}
+\author{Causal Mathematics --- October 23, 2026 supplement}
+\date{October 23, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The paired lower/upper anchor frequency construction is constrained to one fixed power-of-two source ladder. All frequency scales $1,4,16,256$ are derived from a single integer producer by a unique binary quotient--remainder carry transcript. For arbitrary reporting multiples $Lp,Up$, an underlying $p$ quotient and remainder produces simultaneous packets with shared fine remainder and two coupled carry updates; arbitrary independently chosen frequency pulses are inadmissible. This yields an exact nested frequency law, including signed events. For dyadic stride $s=2^j$ we also derive an endpoint-only, finite-breakpoint algorithm giving the exact minimum and maximum number of source-binary carry opportunities in an entire scalar-start interval. We preserve the two original signed secant determinant equations and the nonlinear cross-anchor bivector. Finite audits validate the new arithmetic across three small controls and secp256k1 samples. Canonicality alone does not enclose the original relative producer or bivector between their two endpoint values; coupling source carries to coordinate-frequency events is the still-open step.
+\end{abstract}
+
+\section{The admissible source is a unique fixed dyadic ladder}
+Let $E:y^2=x^3+7$ be a prime-field curve with prime boundary $p$ and odd-order generator $G$ of order $n$. Put $S=[(n+1)/2]G$ for the original ordered frequency walk, and $S_i=[2^i]S$. Keep the geometric anchor points $G,A=[\lfloor(n-1)/4\rfloor]G,-A$ independent from the moving scalar interval $[L,U]$.
+The unique nonnegative binary source word is
+\begin{equation}
+ d=\sum_{i=0}^{k-1}b_i2^i,\qquad b_i\in\{0,1\},\quad L\le d\le U<n,\quad
+ Q_d=[d]S=\sum_i[b_i]S_i.\label{eq:source}
+\end{equation}
+The displayed point sum is an ordered construction using fixed public doublings, not a free collection of independent group summands. For a frequency stride $s=2^j$, $Q_{d+t+s}=Q_{d+t}+S_j$; the binary addition $d+t\mapsto d+t+2^j$ has a prescribed carry path. If the source passes $n$, retain $d+t+s=q_n n+r_n$ and the winding quotient $q_n$ rather than silently erasing the seam. Numerical audits below use nonwrapping windows.
+Each positive integer reporting multiplier $m$ also has its unique canonical word $m=\sum_i m_i2^i$ and hence $mp=p\sum_i m_i2^i$. Crucially, \emph{a quotient at $mp$ is not the sum of the quotients at the separate $2^ip$ rails}. It must be compiled from a common unreduced integer producer.
+
+\section{One producer, simultaneous $Lp/Up$ and dyadic QR packets}
+For any signed integer producer $Z$ fix the nonnegative-remainder convention
+\begin{equation} Z=pT+\rho,\quad 0\le\rho<p.\label{eq:pqr}\end{equation}
+At each amplitude rung $j\ge0$, define $Z_j=2^j Z$. There are unique integer data
+\begin{align}
+Z_j&=pT_j+\rho_j,&0\le\rho_j<p,\label{eq:scale}\\
+T_j&=bq_{b,j}+t_{b,j},&0\le t_{b,j}<b,\quad b\in\{L,U\}.\label{eq:reblock}
+\end{align}
+In particular, both reporting packets share the \emph{same} fine remainder:
+\begin{equation}
+ \boxed{Z_j=(bp)q_{b,j}+(pt_{b,j}+\rho_j),\qquad
+ Lq_{L,j}-Uq_{U,j}=t_{U,j}-t_{L,j}.}\label{eq:common}
+\end{equation}
+Introduce binary carries by exact divisions
+\begin{align}
+2\rho_j&=p c_{p,j}+\rho_{j+1},& c_{p,j}\in\{0,1\},\label{eq:fieldcarry}\\
+2(pt_{b,j}+\rho_j)&=bp c_{b,j}+r_{b,j+1},&c_{b,j}\in\{0,1\},\quad 0\le r_{b,j+1}<bp.\label{eq:bcarry}
+\end{align}
+\begin{theorem}[Unique coupled source-of-pulse transport]
+Both endpoint reporting packets obey
+\begin{equation}
+\boxed{q_{b,j+1}=2q_{b,j}+c_{b,j},\qquad
+ t_{b,j+1}=2t_{b,j}+c_{p,j}-b c_{b,j},\qquad
+ \rho_{j+1}=2\rho_j-p c_{p,j}.}\label{eq:update}
+\end{equation}
+The three carries $c_{p,j},c_{L,j},c_{U,j}$ are computed from the same original integer $Z$; none is an independently selectable event. All identities hold for signed $Z$.
+\end{theorem}
+\begin{proof}Double \eqref{eq:pqr} and \eqref{eq:reblock}, use the unique Euclidean divisions \eqref{eq:fieldcarry}--\eqref{eq:bcarry}, and compare the coefficients of $bp$ and $p$ in the resulting exact integer equality. The remainder inequalities fix every carry uniquely.\end{proof}
+
+\section{Exact nested frequency events and canonical pulse differences}
+For the original ordinate-frequency source $Z_t=G_y y(Q_{d+t})\ge0$, let $q_{b,j}(t)$ be its quotient at amplitude $2^j$ and reporting base $bp$. For an admissible stride $s$ define
+\begin{equation}
+ e_{b,j}(t,s)=\ind[q_{b,j}(t+s)\ne q_{b,j}(t)],\qquad
+ F_{b,j,s,w}(d)=\sum_{t=0}^{w-1}e_{b,j}(t,s).\label{eq:freq}
+\end{equation}
+\begin{theorem}[Dyadic frequency pulse decomposition]
+For all $b\in\{L,U\}$, $j,s,w$ in the regular window,
+\begin{equation}
+\boxed{e_{b,j+1}(t,s)=e_{b,j}(t,s)
++\ind[q_{b,j}(t+s)=q_{b,j}(t)]\ind[c_{b,j}(t+s)\ne c_{b,j}(t)].}\label{eq:bit-event}
+\end{equation}
+In particular, each new event has one first dyadic rung, and once an event appears its nonzero quotient-difference sign is preserved at all higher rungs. Hence $F_{b,j+1,s,w}\ge F_{b,j,s,w}$. For the original scales $1,4,16,256$, their frequencies obey
+\begin{equation}
+\boxed{0\le F_{1,b,s,w}\le F_{4,b,s,w}\le F_{16,b,s,w}\le F_{256,b,s,w}\le w.}\label{eq:monotone}
+\end{equation}
+\end{theorem}
+\begin{proof}The difference at the next scale is twice the old quotient difference plus the difference between two bits. An old nonzero integer difference has absolute magnitude at least one and cannot be cancelled by a correction in $\{-1,0,1\}$. If the old difference is zero, the next difference is exactly the carry-bit difference.\end{proof}
+Thus each four-scale count is specified by a nondecreasing integer quadruple, rather than four free elements of $\{0,\ldots,w\}$. The number of such quadruples is at most ${w+4\choose4}$ per fixed $(b,s)$; this necessary constraint does not by itself determine interval support.
+
+\section{Dyadic source-carry opportunities can be bounded from endpoints}
+For stride $s=2^j$ and source bit boundary $M=2^i$, $i\ge j$, define the \emph{integer quotient crossing}
+\begin{equation}
+\chi_{M,s}(a)=\left\lfloor\frac{a+s}{M}\right\rfloor-\left\lfloor\frac aM\right\rfloor\in\{0,1\}.\label{eq:chi}
+\end{equation}
+The exact source-pulse opportunity count in a window is $C_{M,s}(d,w)=\sum_{t=0}^{w-1}\chi_{M,s}(d+t)$. For $N=qM+r$, $0\le r<M$, set
+\begin{equation}
+ A_{M,s}(N)=q s+\max(0,r-(M-s)).\label{eq:A}
+\end{equation}
+\begin{theorem}[Endpoint-only source pulse envelope]
+\begin{equation}
+ \boxed{C_{M,s}(d,w)=A_{M,s}(d+w)-A_{M,s}(d).}\label{eq:count}
+\end{equation}
+Writing $w=vM+z$, $0\le z<M$, gives the sharp unrestricted phase bounds
+\begin{equation}
+\boxed{vs+\max(0,z+s-M)\le C_{M,s}(d,w)\le vs+\min(z,s).}\label{eq:global}
+\end{equation}
+For a restricted scalar-start interval $L\le d\le U$, its exact minimum and maximum are obtained by evaluating \eqref{eq:count} at the endpoints and at the finitely many first/last in-range representatives adjacent to the four phase-boundary types
+\begin{equation}
+ 0,\quad M-s,\quad -w,\quad M-s-w
+ \qquad\text{(each normalized by its full integer $M$-QR).}\label{eq:corners}
+\end{equation}
+This uses a constant number of arithmetic candidates per ladder rung, independent of $U-L$.
+\end{theorem}
+\begin{proof}The crossing indicator equals one exactly on the last $s$ positions of each complete $M$-block. Counting completed blocks and the residual block gives \eqref{eq:count}. Its window-shift first difference is $C(d+1,w)-C(d,w)=\chi(d+w)-\chi(d)$. This difference can change only at the four phase boundaries \eqref{eq:corners}; it is constant between consecutive boundaries. Hence extrema lie at an interval endpoint or next to a boundary. Splitting the $w$-window into $v$ full blocks and one final $z$-block gives \eqref{eq:global}.\end{proof}
+
+\section{Preserved signed determinants, relative anchors, and bivector}
+For each geometric anchor $H=(u,v)$ keep, on regular affine charts, both signed integer equations
+\begin{equation}
+\boxed{(x-u)^2 X_H^+ +2vy-ux(x+u)-14=K_H^+p,\quad
+(x-u)^2 X_H^- -2vy-ux(x+u)-14=K_H^-p.}\label{eq:det}
+\end{equation}
+Retain the original vector $\mathbf N_H=(N_{x,H},N_{y,H})$ with
+\begin{align*}
+ N_{x,H}&=(y-v)^2-(x+u)(x-u)^2,\\
+ N_{y,H}&=(y-v)x(x-u)^2-N_{x,H}-y(x-u)^3.
+\end{align*}
+Write $M_H=(x-u)^2(uy-vx)$; then $N_{x,H}+N_{y,H}=M_H$. The source-point relative producer and opposite-quarter producer are retained as
+\begin{align}
+ D_{GA}&=N_{x,G}-N_{x,A}
+ =(g-a)x(x+g+a)-2(v_G-v_A)y+p(\alpha(G)-\alpha(A)),\label{eq:D}\\
+ E_A&=N_{x,-A}-N_{x,A}=(2v_A-p)(2y-p).\label{eq:E}
+\end{align}
+For consecutive $Q_d,Q_{d+1},Q_{d+2}$ under $+S$, the \emph{original} cross-anchor bivector is
+\begin{equation}
+\boxed{\Om_d=\Delta_{01}N_{x,G}\,\Delta_{12}M_A
+ -\Delta_{01}M_G\,\Delta_{12}N_{x,A}.}\label{eq:omega}
+\end{equation}
+Every integer producer in these equations receives the same canonical, coupled QR treatment, with the bivector's wide square-boundary packet derived only \emph{after} computing the wedge. No independently invented bivector sign or quotient is lawful. The dyadic source step $Q_{d+t+s}=Q_{d+t}+S_j$ must also satisfy the signed secant equations with $H=S_j$; these are candidate coupling constraints, not an established endpoint-only enclosure of $\Om$.
+
+\section{Independent numerical checks and remaining interface}
+The accompanied source scripts use the original public curve fixtures and direct curve arithmetic. They check canonical source reconstruction, coupled base-$p$ and paired-$Lp/Up$ carries (including signed $D_{GA}$), per-rung event identity, nested counts, and source-carry endpoint envelopes.
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}\toprule
+ Curve class & Source QR states & Event-rung checks & Frequency tracks & Signed $D$ checks\\\midrule
+17-bit & 8,640 & 138,240 & 540 &12\\
+18-bit & 8,640 & 138,240 & 540 &12\\
+19-bit & 8,640 & 138,240 & 540 &12\\
+secp256k1 & 2,880 &46,080&180&12\\\midrule
+Total & 28,800 & 460,800 & 1,800 &48\\\bottomrule
+\end{tabular}
+\end{center}
+The independent source-carry enclosure audit evaluated $792$ interval/stride/rung cases; every endpoint-only minimum/maximum matched exhaustive interior evaluation, and $374$ had a tighter range than the global phase bound. On the 17-bit curve with reporting $L=(n-1)/4$, source fixture $d=1$, $w=32$ and stride $s=2$, the observed frequency sequence at scales $1,4,16,256$ was $(23,31,32,32)$; the new canonical pulse counts across the first eight fine rungs were $(6,2,0,1,0,0,0,0)$.
+A limitation remains decisive: the valid dyadic sources $101,102,103$ still have relative-anchor $Lp$ quotients $305569,54873,425349$ and $Up$ quotients $299636,53807,417090$. Thus source canonicality does not make the ordinate, relative determinant, or bivector monotone over $[L,U]$. In particular, the scalar carry crossing $\chi$ and the ordinate frequency carry $c_{b,j}$ are \emph{different} variables, related only through the actual point and secant constructors.
+
+\paragraph{Next exact objective.}
+Find an endpoint-composable conditional transport that bounds the coordinate-frequency and bivector responses \emph{within each canonical source-carry band}. The source carry counts are already endpoint-computable. What remains to be proved is a rank-preserving map from their dyadic ancestry, together with \eqref{eq:det}--\eqref{eq:omega}, to a strict enclosure or zero/nonzero support certificate. No sublinear scalar inversion claim follows from the present results.
+\end{document}

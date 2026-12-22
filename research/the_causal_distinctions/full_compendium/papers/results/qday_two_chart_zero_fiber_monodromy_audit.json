@@ -1,0 +1,562 @@
+{
+  "title": "Two-chart self-dual zero-fiber resolution and full-orbit transition monodromy",
+  "chart_definition": "C_s(P_d)=C_0(P_{d-s}); choose C_0 where regular and C_delta on C_0 zero/singular fibers",
+  "results": {
+    "17": {
+      "bits": 17,
+      "n": 65173,
+      "base_bad_count": 13,
+      "base_bad_positions": [
+        0,
+        1,
+        13928,
+        20428,
+        22088,
+        32585,
+        32586,
+        32587,
+        32588,
+        43085,
+        44745,
+        51245,
+        65172
+      ],
+      "minimal_shift_delta": 4,
+      "two_chart_cover_complete": true,
+      "selected_chart_counts": {
+        "4": 13,
+        "0": 65160
+      },
+      "edge_type_counts": {
+        "4->4": 5,
+        "4->0": 8,
+        "0->0": 65152,
+        "0->4": 8
+      },
+      "orientation_alphabet_by_edge_type": {
+        "4->4": {
+          "+++-": 2,
+          "+-+-": 2,
+          "+---": 1
+        },
+        "4->0": {
+          "++++": 3,
+          "+-+-": 2,
+          "+++-": 1,
+          "+--+": 1,
+          "+-++": 1
+        },
+        "0->0": {
+          "++++": 14118,
+          "+++-": 14174,
+          "+-+-": 14168,
+          "+--+": 2228,
+          "+-++": 14042,
+          "++-+": 2182,
+          "+---": 2132,
+          "++--": 2108
+        },
+        "0->4": {
+          "++++": 3,
+          "+++-": 1,
+          "++-+": 1,
+          "+---": 1,
+          "+-+-": 2
+        }
+      },
+      "switch_count": 16,
+      "switch_records": [
+        {
+          "edge": [
+            1,
+            2
+          ],
+          "chart_transition": "4->0",
+          "orientation": "++++",
+          "lifted_chart_increment": 5
+        },
+        {
+          "edge": [
+            13927,
+            13928
+          ],
+          "chart_transition": "0->4",
+          "orientation": "++++",
+          "lifted_chart_increment": -3
+        },
+        {
+          "edge": [
+            13928,
+            13929
+          ],
+          "chart_transition": "4->0",
+          "orientation": "+-+-",
+          "lifted_chart_increment": 5
+        },
+        {
+          "edge": [
+            20427,
+            20428
+          ],
+          "chart_transition": "0->4",
+          "orientation": "+++-",
+          "lifted_chart_increment": -3
+        },
+        {
+          "edge": [
+            20428,
+            20429
+          ],
+          "chart_transition": "4->0",
+          "orientation": "++++",
+          "lifted_chart_increment": 5
+        },
+        {
+          "edge": [
+            22087,
+            22088
+          ],
+          "chart_transition": "0->4",
+          "orientation": "++-+",
+          "lifted_chart_increment": -3
+        },
+        {
+          "edge": [
+            22088,
+            22089
+          ],
+          "chart_transition": "4->0",
+          "orientation": "+++-",
+          "lifted_chart_increment": 5
+        },
+        {
+          "edge": [
+            32584,
+            32585
+          ],
+          "chart_transition": "0->4",
+          "orientation": "+---",
+          "lifted_chart_increment": -3
+        },
+        {
+          "edge": [
+            32588,
+            32589
+          ],
+          "chart_transition": "4->0",
+          "orientation": "++++",
+          "lifted_chart_increment": 5
+        },
+        {
+          "edge": [
+            43084,
+            43085
+          ],
+          "chart_transition": "0->4",
+          "orientation": "+-+-",
+          "lifted_chart_increment": -3
+        },
+        {
+          "edge": [
+            43085,
+            43086
+          ],
+          "chart_transition": "4->0",
+          "orientation": "+--+",
+          "lifted_chart_increment": 5
+        },
+        {
+          "edge": [
+            44744,
+            44745
+          ],
+          "chart_transition": "0->4",
+          "orientation": "+-+-",
+          "lifted_chart_increment": -3
+        },
+        {
+          "edge": [
+            44745,
+            44746
+          ],
+          "chart_transition": "4->0",
+          "orientation": "+-++",
+          "lifted_chart_increment": 5
+        },
+        {
+          "edge": [
+            51244,
+            51245
+          ],
+          "chart_transition": "0->4",
+          "orientation": "++++",
+          "lifted_chart_increment": -3
+        },
+        {
+          "edge": [
+            51245,
+            51246
+          ],
+          "chart_transition": "4->0",
+          "orientation": "+-+-",
+          "lifted_chart_increment": 5
+        },
+        {
+          "edge": [
+            65171,
+            65172
+          ],
+          "chart_transition": "0->4",
+          "orientation": "++++",
+          "lifted_chart_increment": -3
+        }
+      ],
+      "chart_permutation_closure": "identity",
+      "projective_orientation_closure": "++++",
+      "lifted_chart_increment_counts": {
+        "1": 65157,
+        "5": 8,
+        "-3": 8
+      },
+      "lifted_increment_sum": 65173,
+      "normalized_full_orbit_winding": 1,
+      "overlap_transition_orientation_alphabet": {
+        "++++": 13861,
+        "+-++": 14204,
+        "+++-": 14338,
+        "++-+": 2224,
+        "+---": 2158,
+        "+--+": 2152,
+        "+-+-": 14064,
+        "++--": 2146
+      }
+    },
+    "18": {
+      "bits": 18,
+      "n": 130579,
+      "base_bad_count": 7,
+      "base_bad_positions": [
+        0,
+        1,
+        65288,
+        65289,
+        65290,
+        65291,
+        130578
+      ],
+      "minimal_shift_delta": 4,
+      "two_chart_cover_complete": true,
+      "selected_chart_counts": {
+        "4": 7,
+        "0": 130572
+      },
+      "edge_type_counts": {
+        "4->4": 5,
+        "4->0": 2,
+        "0->0": 130570,
+        "0->4": 2
+      },
+      "orientation_alphabet_by_edge_type": {
+        "4->4": {
+          "+-++": 2,
+          "++++": 1,
+          "+++-": 1,
+          "+-+-": 1
+        },
+        "4->0": {
+          "+++-": 1,
+          "++++": 1
+        },
+        "0->0": {
+          "+++-": 28302,
+          "+-++": 28364,
+          "+-+-": 28608,
+          "++++": 28720,
+          "+---": 4190,
+          "+--+": 4052,
+          "++-+": 4240,
+          "++--": 4094
+        },
+        "0->4": {
+          "+-+-": 1,
+          "++++": 1
+        }
+      },
+      "switch_count": 4,
+      "switch_records": [
+        {
+          "edge": [
+            1,
+            2
+          ],
+          "chart_transition": "4->0",
+          "orientation": "+++-",
+          "lifted_chart_increment": 5
+        },
+        {
+          "edge": [
+            65287,
+            65288
+          ],
+          "chart_transition": "0->4",
+          "orientation": "+-+-",
+          "lifted_chart_increment": -3
+        },
+        {
+          "edge": [
+            65291,
+            65292
+          ],
+          "chart_transition": "4->0",
+          "orientation": "++++",
+          "lifted_chart_increment": 5
+        },
+        {
+          "edge": [
+            130577,
+            130578
+          ],
+          "chart_transition": "0->4",
+          "orientation": "++++",
+          "lifted_chart_increment": -3
+        }
+      ],
+      "chart_permutation_closure": "identity",
+      "projective_orientation_closure": "++++",
+      "lifted_chart_increment_counts": {
+        "1": 130575,
+        "5": 2,
+        "-3": 2
+      },
+      "lifted_increment_sum": 130579,
+      "normalized_full_orbit_winding": 1,
+      "overlap_transition_orientation_alphabet": {
+        "++++": 28483,
+        "+--+": 4044,
+        "+-++": 28786,
+        "+++-": 28366,
+        "++--": 4168,
+        "+-+-": 28326,
+        "+---": 4138,
+        "++-+": 4254
+      }
+    },
+    "19": {
+      "bits": 19,
+      "n": 262567,
+      "base_bad_count": 7,
+      "base_bad_positions": [
+        0,
+        1,
+        131282,
+        131283,
+        131284,
+        131285,
+        262566
+      ],
+      "minimal_shift_delta": 4,
+      "two_chart_cover_complete": true,
+      "selected_chart_counts": {
+        "4": 7,
+        "0": 262560
+      },
+      "edge_type_counts": {
+        "4->4": 5,
+        "4->0": 2,
+        "0->0": 262558,
+        "0->4": 2
+      },
+      "orientation_alphabet_by_edge_type": {
+        "4->4": {
+          "++++": 1,
+          "+-+-": 3,
+          "+++-": 1
+        },
+        "4->0": {
+          "++++": 2
+        },
+        "0->0": {
+          "++++": 60410,
+          "+++-": 59994,
+          "+-+-": 60604,
+          "++--": 5274,
+          "++-+": 5310,
+          "+-++": 60398,
+          "+--+": 5310,
+          "+---": 5258
+        },
+        "0->4": {
+          "+-+-": 1,
+          "+++-": 1
+        }
+      },
+      "switch_count": 4,
+      "switch_records": [
+        {
+          "edge": [
+            1,
+            2
+          ],
+          "chart_transition": "4->0",
+          "orientation": "++++",
+          "lifted_chart_increment": 5
+        },
+        {
+          "edge": [
+            131281,
+            131282
+          ],
+          "chart_transition": "0->4",
+          "orientation": "+-+-",
+          "lifted_chart_increment": -3
+        },
+        {
+          "edge": [
+            131285,
+            131286
+          ],
+          "chart_transition": "4->0",
+          "orientation": "++++",
+          "lifted_chart_increment": 5
+        },
+        {
+          "edge": [
+            262565,
+            262566
+          ],
+          "chart_transition": "0->4",
+          "orientation": "+++-",
+          "lifted_chart_increment": -3
+        }
+      ],
+      "chart_permutation_closure": "identity",
+      "projective_orientation_closure": "++++",
+      "lifted_chart_increment_counts": {
+        "1": 262563,
+        "5": 2,
+        "-3": 2
+      },
+      "lifted_increment_sum": 262567,
+      "normalized_full_orbit_winding": 1,
+      "overlap_transition_orientation_alphabet": {
+        "++++": 60211,
+        "+-++": 60638,
+        "++--": 5340,
+        "+++-": 59926,
+        "+---": 5086,
+        "+-+-": 60682,
+        "++-+": 5284,
+        "+--+": 5386
+      }
+    },
+    "20": {
+      "bits": 20,
+      "n": 524269,
+      "base_bad_count": 7,
+      "base_bad_positions": [
+        0,
+        1,
+        262133,
+        262134,
+        262135,
+        262136,
+        524268
+      ],
+      "minimal_shift_delta": 4,
+      "two_chart_cover_complete": true,
+      "selected_chart_counts": {
+        "4": 7,
+        "0": 524262
+      },
+      "edge_type_counts": {
+        "4->4": 5,
+        "4->0": 2,
+        "0->0": 524260,
+        "0->4": 2
+      },
+      "orientation_alphabet_by_edge_type": {
+        "4->4": {
+          "++++": 2,
+          "+++-": 2,
+          "+-++": 1
+        },
+        "4->0": {
+          "+++-": 1,
+          "++++": 1
+        },
+        "0->0": {
+          "+++-": 120366,
+          "++++": 121262,
+          "+-++": 120574,
+          "++--": 10002,
+          "+-+-": 121294,
+          "++-+": 10276,
+          "+---": 10334,
+          "+--+": 10152
+        },
+        "0->4": {
+          "+-++": 1,
+          "+++-": 1
+        }
+      },
+      "switch_count": 4,
+      "switch_records": [
+        {
+          "edge": [
+            1,
+            2
+          ],
+          "chart_transition": "4->0",
+          "orientation": "+++-",
+          "lifted_chart_increment": 5
+        },
+        {
+          "edge": [
+            262132,
+            262133
+          ],
+          "chart_transition": "0->4",
+          "orientation": "+-++",
+          "lifted_chart_increment": -3
+        },
+        {
+          "edge": [
+            262136,
+            262137
+          ],
+          "chart_transition": "4->0",
+          "orientation": "++++",
+          "lifted_chart_increment": 5
+        },
+        {
+          "edge": [
+            524267,
+            524268
+          ],
+          "chart_transition": "0->4",
+          "orientation": "+++-",
+          "lifted_chart_increment": -3
+        }
+      ],
+      "chart_permutation_closure": "identity",
+      "projective_orientation_closure": "++++",
+      "lifted_chart_increment_counts": {
+        "1": 524265,
+        "5": 2,
+        "-3": 2
+      },
+      "lifted_increment_sum": 524269,
+      "normalized_full_orbit_winding": 1,
+      "overlap_transition_orientation_alphabet": {
+        "++++": 121035,
+        "+++-": 120882,
+        "+-++": 120984,
+        "+---": 10194,
+        "+-+-": 120478,
+        "++-+": 10326,
+        "++--": 10142,
+        "+--+": 10214
+      }
+    }
+  }
+}

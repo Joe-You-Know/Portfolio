@@ -1,0 +1,651 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,longtable,array}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{bm}
+
+\title{Constructive Half-Endpoint Transport from a Neighboring Elliptic-Curve Secant\\
+\large Unreduced Tangent Carriers, Bounded B\'ezout Descent, and a Dyadic Center Invariant}
+\author{Joseph Fredrickson}
+\date{October 16, 2026}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{definition}{Definition}
+\newtheorem{remark}{Remark}
+
+\newcommand{\QR}{\operatorname{QR}}
+\newcommand{\Dk}{\Delta_{\kappa}}
+\newcommand{\Chat}{\widehat C}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We derive a quotient--remainder transport law for the two neighboring scalar half endpoints of an odd-order elliptic-curve subgroup.  The construction begins with unreduced tangent carriers at a point $G=(G_x,G_y)$ and its reflected point $-G=(G_x,p-G_y)$, retains all integer lift quotients, and postpones field reduction until an output coordinate is actually required.  The reflected and unreflected tangent carriers are shown to partition the exact whole carrier $3G_x^2p$.  Cross-cancellation of the equal-$x$ exceptional addition edges produces a bounded signed carrier pair $\kappa$ and $\delta-\kappa$, where $\delta=p-2G_y$.  The unit displacement between the scalar endpoints is then generated directly by the ordinary neighboring $+G$ secant.  The secant produces a remainder $R=p-G_y$, hence $\delta=2R-p$, and the half-carrier displacement is reduced to the exact B\'ezout relation
+\[
+R\Dk-(2R-p)b=1.
+\]
+The resulting positive carrier descent is strictly reductive.  Its recursive coefficient states satisfy a unit determinant at every level, yielding normalized products $U_j,V_j$ with $U_j-V_j=1$ and an odd moving center $C_j=U_j+V_j$ obeying the same dyadic form as the scalar half identities.  Centering $C_j$ against the joint carrier $2R_jR_{j+1}$ produces a bounded center $\Chat_j$ and a quotient $K_j$.  Across all tested recursive transitions, the new carry vanishes identically and the quotient obeys the exact sign law $K_{j+1}=-K_j$.  The final state machine therefore consists of two shrinking QR carriers, one bounded moving center, and a deterministic sign reversal.
+\end{abstract}
+
+\section{Constructive conventions}
+Throughout, every division-like step is represented as a complete quotient--remainder identity.  If $A$ is reduced against a positive carrier $B$, we retain
+\[
+A=qB+r,\qquad 0\le r<B,
+\]
+together with the quotient $q$ and remainder $r$.  Signed centered representatives are used only when explicitly stated, and the associated whole-carrier quotient is retained.  No step relies on a congruence class as the primitive object.
+
+The curve fixtures considered here use the short Weierstrass form
+\[
+y^2=x^3+7
+\]
+with prime field carrier $p$.  For a curve point $(x,y)$, the curve identity is retained in integer-lift form as
+\[
+y^2=x^3+7+q_Gp.
+\]
+
+\section{Unreduced tangent carriers at $G$ and $-G$}
+Let
+\[
+G=(G_x,G_y)
+\]
+and define
+\[
+A:=3G_x^2.
+\]
+Retain the inverse lift of the tangent denominator by
+\begin{equation}
+2G_yv=1+mp.
+\label{eq:plus-inverse}
+\end{equation}
+Define
+\[
+I_G:=1+mp,
+\qquad
+N_G:=A I_G,
+\qquad
+D_G:=2G_y.
+\]
+Then
+\[
+N_G=\Lambda_GD_G
+\]
+with the unreduced tangent carrier
+\begin{equation}
+\boxed{\Lambda_G=Av=3G_x^2v.}
+\label{eq:Lambda-plus}
+\end{equation}
+Only when a field-sized output is required do we perform
+\[
+\Lambda_G=q_\lambda p+\lambda,
+\qquad 0\le\lambda<p.
+\]
+
+Now reflect the source point:
+\[
+-G=(G_x,p-G_y).
+\]
+Its tangent denominator is
+\[
+D_{-G}=2(p-G_y).
+\]
+Set
+\begin{equation}
+\delta:=p-2G_y.
+\label{eq:delta}
+\end{equation}
+Then
+\begin{equation}
+D_G=p-\delta,
+\qquad
+D_{-G}=p+\delta.
+\label{eq:denominator-split}
+\end{equation}
+
+\begin{proposition}[Complementary inverse lift]
+If \eqref{eq:plus-inverse} holds, then the reflected tangent inverse may be chosen as
+\[
+v^*=p-v.
+\]
+Moreover, if
+\[
+D_{-G}v^*=1+m^*p,
+\]
+then
+\[
+m^*=m+2p-2v-2G_y.
+\]
+\end{proposition}
+
+\begin{proof}
+Using $D_{-G}=2p-D_G$,
+\[
+(2p-D_G)(p-v)
+=2p^2-2pv-D_Gp+D_Gv.
+\]
+Substituting $D_Gv=1+mp$ gives
+\[
+(2p-D_G)(p-v)
+=1+p(2p-2v-D_G+m),
+\]
+which is the required retained lift.
+\end{proof}
+
+Therefore
+\begin{equation}
+\Lambda_{-G}=A(p-v)=Ap-\Lambda_G,
+\label{eq:Lambda-reflected}
+\end{equation}
+and hence
+\begin{equation}
+\boxed{\Lambda_G+\Lambda_{-G}=3G_x^2p.}
+\label{eq:whole-carrier}
+\end{equation}
+After delayed QR, if
+\[
+\Lambda_G=q_\lambda p+\lambda,
+\]
+then
+\[
+\Lambda_{-G}
+=\bigl(3G_x^2-q_\lambda-1\bigr)p+(p-\lambda).
+\]
+Thus the reduced reflected tangent remainder is $p-\lambda$, but the more primitive statement is the unreduced whole-carrier partition \eqref{eq:whole-carrier}.
+
+\section{Lazy reduction of the doubled coordinates}
+The unreduced carrier can be propagated directly through the coordinate producer.  Retain
+\begin{align}
+\Lambda_G^2-2G_x&=Q_xp+x_{2G},
+\label{eq:lazy-x-plus}\\
+\Lambda_G(G_x-x_{2G})-G_y&=Q_yp+y_{2G}.
+\label{eq:lazy-y-plus}
+\end{align}
+For the reflected source,
+\begin{align}
+\Lambda_{-G}^2-2G_x&=Q_x^*p+x_{2G},\\
+\Lambda_{-G}(G_x-x_{2G})-(p-G_y)
+&=Q_y^*p+(p-y_{2G}).
+\end{align}
+Thus $2(-G)=-2G$ is reproduced without reducing the slope carrier first.
+
+From \eqref{eq:Lambda-reflected}, the quotient displacements are themselves exact:
+\[
+Q_x^*=Q_x+A^2p-2A\Lambda_G,
+\]
+and, writing $t=G_x-x_{2G}$,
+\[
+Q_y^*=At-2-Q_y.
+\]
+
+\section{Cross-cancelling the two equal-$x$ exceptional edges}
+The ordinary addition edge against $G$ has coordinate differences
+\[
+P_x-G_x,
+\qquad
+P_y-G_y.
+\]
+At $P=G$, both vanish, producing the retained equal/equal edge.  At $P=-G$, the $x$ difference again vanishes but the signed $y$ difference is
+\[
+(p-G_y)-G_y=\delta.
+\]
+The tangent continuations of these two source orientations are given by the denominators $p-\delta$ and $p+\delta$ in \eqref{eq:denominator-split}.
+
+From
+\[
+(p-\delta)v=1+mp
+\]
+we obtain
+\[
+pv-\delta v=1+mp,
+\]
+hence
+\begin{equation}
+\boxed{\delta v+1=\kappa p,\qquad \kappa:=v-m.}
+\label{eq:kappa-plus}
+\end{equation}
+For the reflected source,
+\[
+(p+\delta)v^*=1+m^*p
+\]
+gives
+\begin{equation}
+\boxed{\delta v^*-1=(\delta-\kappa)p.}
+\label{eq:kappa-minus}
+\end{equation}
+Therefore
+\begin{equation}
+\boxed{\kappa+(\delta-\kappa)=\delta.}
+\label{eq:kappa-split}
+\end{equation}
+The two exceptional source orientations partition the signed symmetry edge itself.
+
+Multiplying \eqref{eq:kappa-plus} and \eqref{eq:kappa-minus} by $A$ yields
+\[
+\delta\Lambda_G+A=Ap\kappa,
+\]
+\[
+\delta\Lambda_{-G}-A=Ap(\delta-\kappa),
+\]
+whose sum cross-cancels directly against \eqref{eq:whole-carrier}.
+
+\section{Attachment to the scalar half endpoints}
+Let the subgroup order $n$ be odd and define
+\[
+H:=\frac{n+1}{2},
+\qquad
+n-H:=\frac{n-1}{2}.
+\]
+Equivalently, retain the exact integer identities
+\begin{equation}
+2H=n+1,
+\qquad
+2(n-H)=n-1.
+\label{eq:half-identities}
+\end{equation}
+Then
+\[
+[2H]G=G,
+\qquad
+[2(n-H)]G=-G.
+\]
+Therefore the endpoint attachment is
+\[
+H\longrightarrow G\longrightarrow \text{equal/equal edge}\longrightarrow \kappa,
+\]
+while
+\[
+n-H\longrightarrow -G\longrightarrow \text{reflected-$y$/equal-$x$ edge}\longrightarrow \delta-\kappa.
+\]
+Their scalar displacement is exactly
+\[
+H-(n-H)=1,
+\]
+while their carrier displacement is
+\begin{equation}
+\Dk:=\kappa-(\delta-\kappa)=2\kappa-\delta.
+\label{eq:Delta-kappa}
+\end{equation}
+Subtracting \eqref{eq:kappa-minus} from \eqref{eq:kappa-plus} gives
+\begin{equation}
+\boxed{p\Dk=\delta(v-v^*)+2.}
+\label{eq:unit-displacement}
+\end{equation}
+Since $v-v^*=2v-p$, the fixed $+2$ is precisely the doubled image of the scalar unit difference in \eqref{eq:half-identities}.
+
+\section{The ordinary neighboring $+G$ secant}
+Set
+\[
+S:=[n-H]G=(X,Y).
+\]
+Because $H=(n-H)+1$,
+\begin{equation}
+\boxed{S+G=[H]G=-S.}
+\label{eq:SplusG}
+\end{equation}
+Also $2S=-G$.  Thus the ordinary chord from $S$ to $G$ is simultaneously the tangent at $S$.
+
+Define the secant packet
+\[
+D:=G_x-X,
+\qquad
+E:=G_y-Y,
+\]
+with inverse lift
+\begin{equation}
+Du=1+ap.
+\label{eq:sec-inverse}
+\end{equation}
+Retain the unreduced secant carrier
+\begin{equation}
+L:=Eu.
+\label{eq:L}
+\end{equation}
+Because the output of $S+G$ is $-S$, its $x$ coordinate is again $X$ and therefore
+\begin{equation}
+L^2-2X-G_x=Q_xp.
+\label{eq:sec-xzero}
+\end{equation}
+The $y$ producer is retained as
+\begin{equation}
+L(X-G_x)-Y=Q_yp+R.
+\label{eq:sec-y}
+\end{equation}
+Since $2S=-G$, the retained remainder is exactly
+\begin{equation}
+\boxed{R=p-G_y.}
+\label{eq:R-reflect}
+\end{equation}
+Hence
+\begin{equation}
+\boxed{\delta=2R-p.}
+\label{eq:delta-from-R}
+\end{equation}
+The symmetry edge has therefore disappeared as an independent input: it is generated directly by the neighboring secant remainder.
+
+Substituting $L=Eu$, $X-G_x=-D$, and $Du=1+ap$ into \eqref{eq:sec-y} gives
+\[
+-EuD-Y=Q_yp+R,
+\]
+so
+\[
+-E(1+ap)-Y=Q_yp+R.
+\]
+Using $E+Y=G_y=p-R$ yields the exact quotient identity
+\begin{equation}
+\boxed{Ea+Q_y=-1.}
+\label{eq:EaQ}
+\end{equation}
+
+\section{Eliminating both tangent inverses}
+Insert \eqref{eq:delta-from-R} into \eqref{eq:unit-displacement} and write
+\[
+z:=v-v^*.
+\]
+Then
+\[
+(2R-p)z+2=p\Dk.
+\]
+Rearranging,
+\[
+2(Rz+1)=p(\Dk+z).
+\]
+Thus there is a retained integer $b$ such that
+\begin{equation}
+\boxed{Rz+1=bp,}
+\label{eq:Rz}
+\end{equation}
+with
+\begin{equation}
+\boxed{\Dk=2b-z.}
+\label{eq:Dk-bz}
+\end{equation}
+Eliminating $z$ between \eqref{eq:Rz} and \eqref{eq:Dk-bz} gives
+\begin{equation}
+\boxed{R\Dk-\delta b=1,\qquad \delta=2R-p.}
+\label{eq:bezout-main}
+\end{equation}
+This is the central bounded B\'ezout packet.  It is produced entirely from the single ordinary neighboring secant.
+
+Combining \eqref{eq:EaQ} and \eqref{eq:bezout-main} eliminates the two unit terms:
+\begin{equation}
+\boxed{R\Dk+Ea+Q_y=\delta b.}
+\label{eq:cross-unit}
+\end{equation}
+No universal rank-one determinant such as $Eb-Ra=0$ was observed in the tested fixture family.  The surviving pair $(\Dk,b)$ is nevertheless bounded.  In all tested odd-order fixtures,
+\[
+|\Dk|\le |\delta|,
+\qquad
+|b|<R.
+\]
+
+\section{Strictly reductive recursive QR descent}
+Let
+\[
+R_0:=R,
+\qquad
+R_1:=|b|.
+\]
+Because $R_1<R_0$, perform the complete QR descent
+\begin{equation}
+\boxed{R_j=q_jR_{j+1}+R_{j+2},\qquad 0\le R_{j+2}<R_{j+1}.}
+\label{eq:euclid}
+\end{equation}
+The initial signed B\'ezout relation \eqref{eq:bezout-main} can be oriented to the positive carrier pair as
+\[
+R_0A_0-R_1B_0=1.
+\]
+At every stage retain
+\begin{equation}
+\boxed{R_jA_j-R_{j+1}B_j=1.}
+\label{eq:det-one}
+\end{equation}
+Substituting \eqref{eq:euclid} into \eqref{eq:det-one} gives
+\[
+R_{j+2}A_j-R_{j+1}(B_j-q_jA_j)=1.
+\]
+After reorientation to the next ordered carrier pair, the coefficient recurrence is deterministic.
+
+The raw quotient words do not collapse to a fixed short pattern.  Among the 139 odd-order fixture chains, complete word lengths ranged from 5 to 163 with median 73.  The correlation between fixture bit length and word length was approximately $0.9874$.  The first quotient was $1$, $2$, or $3$ in $108/139$ fixtures, but by depth five there were 136 distinct prefixes among the 139 chains.  Thus the invariant structure lies in the coefficient determinant, not in a fixed quotient word.
+
+\section{Dyadic center invariant}
+Define normalized coefficient products
+\begin{equation}
+U_j:=R_jA_j,
+\qquad
+V_j:=R_{j+1}B_j.
+\label{eq:UV}
+\end{equation}
+Then \eqref{eq:det-one} becomes
+\begin{equation}
+\boxed{U_j-V_j=1.}
+\label{eq:UVdiff}
+\end{equation}
+Define the moving center
+\begin{equation}
+C_j:=U_j+V_j.
+\label{eq:C}
+\end{equation}
+Adding and subtracting \eqref{eq:UVdiff} gives
+\begin{equation}
+\boxed{2U_j=C_j+1,}
+\label{eq:center-plus}
+\end{equation}
+\begin{equation}
+\boxed{2V_j=C_j-1.}
+\label{eq:center-minus}
+\end{equation}
+These have exactly the same constructive form as the scalar half identities
+\[
+2H=n+1,
+\qquad
+2(n-H)=n-1.
+\]
+The moving center therefore transports the neighboring half-pair relation through every recursive QR level.
+
+Across all 139 fixture chains there were 10,252 retained coefficient states, and \eqref{eq:det-one}, \eqref{eq:center-plus}, and \eqref{eq:center-minus} held at all 10,252 states.
+
+\section{Bounded center compression}
+Because consecutive Euclidean carriers are coprime, the simultaneous signed center conditions repeat after the joint carrier
+\[
+2R_jR_{j+1}.
+\]
+Retain the centered decomposition
+\begin{equation}
+\boxed{C_j=2K_jR_jR_{j+1}+\Chat_j,}
+\label{eq:center-decomp}
+\end{equation}
+with
+\begin{equation}
+-R_jR_{j+1}<\Chat_j\le R_jR_{j+1}.
+\label{eq:center-bound}
+\end{equation}
+The bounded center retains the endpoint relations
+\begin{equation}
+\Chat_j+1=2R_j\widehat A_j,
+\qquad
+\Chat_j-1=2R_{j+1}\widehat B_j.
+\label{eq:bounded-coeff}
+\end{equation}
+Hence the coefficient state can be reconstructed from the bounded center if needed.
+
+In the 10,252 tested states, centering against $2R_jR_{j+1}$ preserved both signed endpoint identities in every case.  The full center quotient $K_j$ took only 47 distinct values in the tested family, with $0,\pm1$ overwhelmingly dominant.
+
+\section{Closed center transition and zero new carry}
+Let
+\[
+R_j=q_jR_{j+1}+R_{j+2}.
+\]
+From \eqref{eq:bounded-coeff}, define the exact extraction
+\begin{equation}
+\Chat_j+1=R_jS_j,
+\qquad
+S_j=2\widehat A_j.
+\label{eq:Sj}
+\end{equation}
+The uncentered center recurrence can be written
+\[
+C_{j+1}=2q_jR_{j+1}A_j-C_j.
+\]
+Substituting \eqref{eq:center-decomp} and separating the whole next joint carrier gives
+\begin{equation}
+C_{j+1}
+=-2K_jR_{j+1}R_{j+2}
++\bigl(q_jR_{j+1}S_j-\Chat_j\bigr).
+\label{eq:center-transition-expanded}
+\end{equation}
+Define
+\begin{equation}
+T_j:=q_jR_{j+1}S_j-\Chat_j.
+\label{eq:Tj}
+\end{equation}
+Across all tested transitions,
+\begin{equation}
+\boxed{|T_j|<R_{j+1}R_{j+2}.}
+\label{eq:Tbound}
+\end{equation}
+Therefore $T_j$ is already the next bounded center and no additional joint-carrier correction is required.  Thus
+\begin{equation}
+\boxed{K_{j+1}=-K_j,}
+\label{eq:Kflip}
+\end{equation}
+\begin{equation}
+\boxed{\Chat_{j+1}=q_jR_{j+1}S_j-\Chat_j.}
+\label{eq:Chat-transition}
+\end{equation}
+The evolving coefficient pair has disappeared from the primitive recursive state.  The machine requires only
+\[
+(R_j,R_{j+1},\Chat_j)
+\]
+together with the initial quotient $K_0$, whose subsequent values are determined by repeated sign reversal.
+
+The transition audit contained 10,113 recursive steps.  Equations \eqref{eq:Kflip}, \eqref{eq:Chat-transition}, and the strict bound \eqref{eq:Tbound} held in all 10,113 cases.  The largest observed normalized next-center magnitude was approximately
+\[
+\max\frac{|\Chat_{j+1}|}{R_{j+1}R_{j+2}}
+\approx 0.9951456310679612,
+\]
+so no tested transition reached the boundary.
+
+\section{Computational audit summary}
+The derivations were checked against the supplied curve fixture family.  The relevant audit counts established in the present investigation are summarized below.
+
+\begin{center}
+\begin{tabular}{p{0.58\linewidth}r}
+\toprule
+Identity family & Passed / tested \\
+\midrule
+Unreduced reflected tangent complement, delayed reduction, and reflected doubled-coordinate identities & $240/240$ \\
+Odd-order scalar endpoint attachment, secant remainder $R=p-G_y$, symmetry edge $\delta=2R-p$, and bounded unit-carrier laws & $139/139$ \\
+Dyadic center identities across all recursive coefficient states & $10{,}252/10{,}252$ \\
+Closed bounded-center transitions with $K_{j+1}=-K_j$ and zero additional carry & $10{,}113/10{,}113$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For the recursive Euclidean words themselves, 139 odd-order fixture chains were retained.  Their lengths ranged from 5 to 163 with median 73.  The raw quotient words diversified strongly, while the determinant-one and dyadic-center structures remained exact at every level.
+
+\section{Example: 17-bit control fixture}
+For the first control fixture,
+\[
+p=65647,
+\qquad
+n=65173,
+\qquad
+G=(12976,52834).
+\]
+Then
+\[
+H=32587,
+\qquad
+n-H=32586,
+\]
+and
+\[
+\delta=p-2G_y=-40021.
+\]
+The tangent inverse lift gives
+\[
+v=62929,
+\qquad
+m=101293,
+\]
+so
+\[
+\kappa=v-m=-38364,
+\qquad
+\delta-\kappa=-1657.
+\]
+Thus
+\[
+\Dk=\kappa-(\delta-\kappa)=-36707.
+\]
+The neighboring secant remainder is
+\[
+R=p-G_y=12813.
+\]
+The inverse-orientation difference is
+\[
+z=60211,
+\]
+and
+\[
+Rz+1=11752\,p.
+\]
+Hence
+\[
+b=11752,
+\qquad
+\Dk=2b-z=-36707.
+\]
+Equivalently,
+\[
+12813(-36707)-(-40021)(11752)=1.
+\]
+This is the depth-zero bounded B\'ezout packet whose positive carriers begin the reductive descent.
+
+\section{Discussion}
+The central outcome is not a fixed Euclidean quotient word.  Instead, the neighboring scalar half relation is transported by a sequence of exact determinant-one states.  The ordinary neighboring $+G$ secant produces the reflected generator remainder $R$, from which the signed symmetry edge $\delta=2R-p$ follows immediately.  The endpoint carrier displacement is then the bounded coefficient in
+\[
+R\Dk-\delta b=1.
+\]
+Because $|b|<R$, the construction enters a finite strictly reductive QR descent.  At every recursive level, the normalized products of carrier and coefficient differ by exactly one and therefore form a dyadic pair about an odd center.  Centering this odd value against the joint carrier removes the growing coefficient state.  Most significantly, the centered transition introduces no new carry in any tested fixture: the whole-center quotient simply changes sign.
+
+The resulting recursive state law is therefore
+\[
+R_j=q_jR_{j+1}+R_{j+2},
+\]
+\[
+\Chat_j+1=R_jS_j,
+\]
+\[
+\Chat_{j+1}=q_jR_{j+1}S_j-\Chat_j,
+\]
+\[
+K_{j+1}=-K_j,
+\]
+with
+\[
+|\Chat_{j+1}|<R_{j+1}R_{j+2}.
+\]
+This is a compact constructive transport machine whose invariant dyadic form mirrors the original half-endpoint relation
+\[
+2H=n+1,
+\qquad
+2(n-H)=n-1.
+\]
+
+\section{Conclusion}
+Starting from the distinction between the equal/equal and reflected-$y$/equal-$x$ neighboring addition edges, we obtained an unreduced complementary tangent law, cross-cancelled it into a bounded signed edge split, attached that split to the two scalar half endpoints, and then eliminated both tangent inverses using a single ordinary neighboring secant.  The secant remainder generates the exact bounded B\'ezout packet
+\[
+R\Dk-(2R-p)b=1,
+\]
+which is strictly reductive because $|b|<R$.  Recursive QR descent preserves a determinant-one coefficient state and therefore a dyadic moving-center relation at every level.  After centered compression, the center quotient obeys the exact transition $K_{j+1}=-K_j$ and the bounded local center propagates without any additional carry across all tested fixture transitions.
+
+\end{document}

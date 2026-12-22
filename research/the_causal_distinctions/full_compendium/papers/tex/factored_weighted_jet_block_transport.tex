@@ -1,0 +1,124 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=.77in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,microtype,array,hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{remark}{Remark}
+\newcommand{\Fp}{\mathbb F_p}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\DF}{\dot F}
+\newcommand{\QR}{\operatorname{QR}}
+\title{Compressed Weighted Tangent-Jet Blocks and Public Giant-Shift Transport\\[2pt]\large A factorized bounded-source interface without the full degree-$M$ coefficient polynomial}
+\author{Causal Mathematics --- constructive quotient--remainder computational research}
+\date{28 October 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We compress the previously verified coefficient-only complementary-norm tangent-jet state by constructing a baby source block of width $a$ and publicly translating a target through $\lceil M/a\rceil$ giant blocks. The signed tangent quotient recovers the local integer index, which is combined with the retained giant-block count to yield a literal source label and complete quotient--remainder winding certificate. A direct polynomial scan uses $O(a)$ stored coefficients and $O(M)$ evaluation arithmetic per query. Factoring only the baby polynomial yields a root-index lookup, using $O(a)$ retained data and $O(M/a)$ public point translations per query after compilation. Both routes avoid expanding degree-$M$ polynomials. On six control curves, 25 direct configurations recovered 2,091 in-block labels and rejected 1,060 signed/outside cases, and 12 factored configurations recovered a further 264 labels and rejected 60 others; together they passed 1,665 bounded winding checks. A separate 808-certificate experiment retained winding quotients from zero through three. These are bounded meet-in-the-middle constructions, not a polylogarithmic discrete-logarithm algorithm or a general canonical $\Xi$-lift selector.
+\end{abstract}
+
+\section{Typed data and compression objective}
+Fix $E:y^2=x^3+7$ over $\Fp$, a public $G$ of odd order $n$, and a prescribed bound $1\le d\le M<n/2$. Work in regular affine charts, with typed infinity and singular cases handled separately. For the power-of-two baby width $a\le M$ with $2a<p$, retain the exact coefficient-only block and its first-order generator tangent jet:
+\begin{equation}\label{eq:baby}
+ F_a(X)=\prod_{j=1}^a(X-x_{[j]G}),\qquad
+ \DF_a(X)=-\sum_{j=1}^a 2j y_{[j]G}\prod_{\ell\ne j}(X-x_{[\ell]G}),\qquad U_a=[a]G.
+\end{equation}
+These products are \emph{mathematical specifications}, not lists constructed by the coefficient-only implementation. The previous complementary-norm tangent recurrence constructs $(F_a,\DF_a,U_a)$ by doubling, using only the previous pair, its formal tangent jet and a known anchor. The implemented classical polynomial-arithmetic version uses $O(a^2)$ elementary coefficient operations and $O(a)$ stored coefficients. The corresponding full interval state $(F_M,\DF_M)$ would occupy $\Theta(M)$ coefficients and take $O(M^2)$ operations in that implementation.
+
+We retain literal quotients and remainders: every evaluated integer producer $Z$ is certified by $Z=pQ+R$, $0\le R<p$, and an inverse of nonzero $b$ has an integer witness $b\widehat b=1+pQ_b$. Quotient counts are not discarded when translating source labels.
+
+\section{Shifted-target theorem}
+For public target $P$ define the entirely public giant translations
+\begin{equation}\label{eq:giants}
+ P_k=P-[ka]G,\qquad k=0,1,\ldots,\left\lceil\frac Ma\right\rceil-1.
+\end{equation}
+A single precomputed point $U_a$ updates $P_{k+1}=P_k-U_a$. At each affine $P_k=(x_k,y_k)$, first test $F_a(x_k)=0$; no inverse is attempted on a nonroot. At a certified simple root with nonzero ordinate, compute
+\begin{equation}\label{eq:index}
+ j_k=-\DF_a(x_k)\bigl(2y_k F_a'(x_k)\bigr)^{-1}\in\Fp,
+\end{equation}
+and retain the unique integer representative in $[-a,a]$ when the result lies there.
+\begin{theorem}[Bounded block index extraction]\label{thm:locator}
+Under $M<n/2$, $2a<p$, and the simple-root hypotheses of \eqref{eq:baby}, if $P=[d]G$ for $1\le d\le M$, then exactly one designated interval $k=\lfloor(d-1)/a\rfloor$ gives a \emph{positive} local index $j_k=d-ka\in[1,a]$, and hence
+\begin{equation}\label{eq:extract}
+\boxed{\displaystyle d=ka+j_k,\qquad [d]G=P.}
+\end{equation}
+Every accepted output is independently checked by the public point equality on the right. No coefficient array of degree $M$ and no source index are inputs to the evaluator.
+\end{theorem}
+\begin{proof}
+At the designated $k$, $P_k=[d-ka]G=[j_k]G$, so the first equation in \eqref{eq:index} vanishes at its abscissa and the signed tangent quotient is $+j_k$. At any regular baby root, equality of abscissae implies $P_k=\pm[j]G$ for a unique $1\le j\le a$ (distinct roots follow from $a<n/2$). The tangent quotient returns $+j$ or $-j$ according to the public ordinate. A positive result $+j$ therefore implies $P=[ka+j]G$. The retained range and final equality certify the candidate. Negative local roots can occur in adjacent shifted blocks; they are not positive candidates. If $P_k=\OO$, use the typed neutral chart and continue: a positive witness remains at the previous block when $d$ is a multiple of $a$.
+\end{proof}
+
+\section{Compiling the baby roots from coefficients}
+The direct evaluator uses Horner evaluation of $F_a(x_k)$ for each $k$ and evaluates $\DF_a$ and $F'_a$ only at a root. An alternative \emph{compiles} the $a$ linear factors of $F_a$ over $\Fp$ and, for each root $r$, retains one tag
+\begin{equation}\label{eq:tag}
+ \boxed{\displaystyle \tau_r=-\DF_a(r)\bigl(2F_a'(r)\bigr)^{-1}.}
+\end{equation}
+At a source root $r=x_{[j]G}$, the exact tag is $\tau_r=j y_{[j]G}$ as a field value. For a public translated point $P_k=(r,y_k)$, recover
+\begin{equation}\label{eq:lookup}
+ \boxed{\displaystyle j_k=\tau_r y_k^{-1}.}
+\end{equation}
+The field root compilation is a separate, measurable preprocessing step, and \eqref{eq:lookup} is certified only if the root is simple and $y_k$ is nonzero. It needs no square-root selection during preprocessing and does not require that the reference generator orbit be supplied. \emph{However, factorization recovers the baby abscissae and is computationally equivalent to materializing a short baby-root list}; it is not a shortcut around the information needed by a generic baby-step/giant-step search.
+
+\section{Literal quotient and retained winding}
+Suppose the same bounded evaluator certifies source labels $d$ and $r$ for public points $P$ and $P'=P+[s]G$. Perform ordinary integer division
+\begin{equation}\label{eq:wind}
+ \boxed{d+s=nq+r,\qquad 0\le r<n.}
+\end{equation}
+This supplies the complete public-translated source winding quotient $q$ for the earlier retained-$\Xi$ transport
+\[
+ s_H(P)+[s]H=s_H(P')+[q]\Xi,\qquad\Xi=[n]H.
+\]
+It is a \emph{conditional} source-attachment certificate: both endpoints must first be located in the constructed block. The first-order tangent jet in characteristic $p$ is not the dyadic correction $\Xi$.
+
+\section{Independent numerical checks}
+The construction was implemented using the prior atom-free $(F_a,\DF_a,U_a)$ recurrence. Only after building that state did separate group-orbit oracles create labeled target points for scoring; a conventional short baby-step table provided an independent answer, but was never passed to the tangent-jet evaluator. Both negative signed sources and indices beyond $M$ were tested for rejection. All regular accepted labels were validated by $[d]G=P$.
+\begin{center}\small
+\begin{tabular}{lrrrr}
+\toprule
+Method & Configurations & In-block passes & Rejections & Winding checks\\
+\midrule
+Direct baby-polynomial Horner scan & 25 & 2,091 & 1,060 & 1,449\\
+Factored baby-root and tangent tags & 12 & 264 & 60 & 216\\
+Independent multiwrap tests & 6 & --- & --- & 808\\
+\bottomrule
+\end{tabular}
+\end{center}
+The independent multiwrap tests were $97,237,237,237$ exact integer certificates with $q=0,1,2,3$ respectively. The controls cover $p=131$, four 17--20-bit curves, and secp256k1. The largest factored secp256k1 interval was $M=262,144$ with baby width $a=64$ or $128$, so the full $F_M$ and $\DF_M$ were never built. Tests verify this bounded interface, not exhaustive enumeration of all $262,144$ target labels.
+
+\begin{center}\small
+\begin{tabular}{lrrrrr}
+\toprule
+Curve, $M$ & $a$ & Baby build (s)& Root compile (s)& 27 queries (s)& Giant blocks\\
+\midrule
+17-bit, 16,384 &16&0.0012&0.0072&0.0127&1,024\\
+17-bit, 16,384 &32&0.0042&0.0199&0.0072&512\\
+17-bit, 16,384 &128&0.0529&0.1517&0.0023&128\\
+secp256k1, 16,384 &32&0.0121&1.2044&0.1580&512\\
+secp256k1, 262,144 &64&0.0465&3.6489&1.0354&4,096\\
+secp256k1, 262,144 &128&0.1812&13.0114&0.6297&2,048\\
+\bottomrule
+\end{tabular}
+\end{center}
+Timings are wall-clock Python samples on the current runtime and are not asymptotic evidence. The root-compiled method can have a significant upfront cost; on secp256k1 at these sizes it is not demonstrably faster than enumerating the short baby list directly.
+
+\section{Complexity, comparison, and unresolved target}
+For the direct scan, the classical coefficient-only update takes $O(a^2)$ field work and $O(a)$ storage; each query performs $O(M)$ Horner field arithmetic and $O(M/a)$ group shifts. The root-compiled version requires a measured root-factoring cost $R(a,p)$ and $O(a^2)$ work to construct all root tags using Horner, followed by expected constant-time root lookup and $O(M/a)$ public group shifts per query. Its \emph{conditional} one-query cost is
+\begin{equation}\label{eq:cost}
+ \boxed{O\bigl(a^2+R(a,p)+M/a\bigr),\qquad \text{memory }O(a).}
+\end{equation}
+If $R(a,p)$ behaves no worse than quadratic up to field-size factors, balancing $a^2$ against $M/a$ suggests $a\asymp M^{1/3}$ and $M^{2/3}$ work up to those factors. That is a conditional arithmetic estimate, not a guaranteed complexity bound for finite-field factorization. Alternatively, directly generating $a$ baby steps and using a lookup table gives the standard $O(\sqrt M)$ generic meet-in-the-middle algorithm, but abandons the atom-free baby-state construction. The comparison makes explicit that the present method is \emph{not} a sub-square-root breakthrough or a general secp256k1 discrete-logarithm inversion algorithm.
+
+\noindent\textbf{What is new.} The previously constructed weight carried by $\DF_a$ survives compression: its root tag $\tau_r$ stores $j y_j$ before choosing the target's ordinate sign; public translation supplies the giant count $k$; the exact integer $d=ka+j$ and the winding quotient can be recovered in a bounded source interval with no full-width coefficient state. A truly stronger result would have to evaluate the weighted block without reconstructing either $\Theta(M)$ coefficients or the generic short baby-source information, and explain a source-independent canonical choice of the composite dyadic lift.
+
+\paragraph{Reproducibility.} The complete implementation and saved witnesses are bundled. Run the following in order:
+\begin{center}
+\begin{tabular}{l}
+\texttt{python test\_compact\_weighted\_blocks.py}\\
+\texttt{python test\_factored\_jet\_locator.py}\\
+\texttt{python test\_multiwrap\_certificates.py}
+\end{tabular}
+\end{center}
+The latter two scripts use SymPy; the first uses only Python standard libraries. The unchanged prior coefficient-only implementation is retained under \texttt{previous/}. The archive also contains original inputs, numerical CSV records, and the previous manuscript.
+\end{document}

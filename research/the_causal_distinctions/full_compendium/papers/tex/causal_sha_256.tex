@@ -1,0 +1,173 @@
+\section{Causal-Time Bounds for SHA-256 Rounds}
+\label{sec:causal-round-bounds}
+
+\subsection{Causal-Time Model}
+
+We model SHA-256 as a deterministic causal dynamical system.
+Each word-valued quantity is represented as a pair
+\[
+X := (v_X, \tau_X),
+\]
+where \(v_X \in \{0,1\}^{32}\) is the word value and \(\tau_X \in \mathbb{R}_{\ge 0}\) is its
+\emph{causal expression time}.  
+
+Causal time obeys the following axioms:
+
+\begin{enumerate}
+\item \textbf{Additivity (Conservation):}  
+For any operation producing output \(Z\) from inputs \(X_1,\dots,X_k\),
+\[
+\tau_Z \ge \sum_{i=1}^k \tau_{X_i} + \tau_{\mathrm{op}},
+\]
+where \(\tau_{\mathrm{op}}\) is the intrinsic causal cost of the operator.
+
+\item \textbf{No Compression:}  
+Causal time cannot decrease under composition.
+
+\item \textbf{Bit-Significance Cost:}  
+Expressing a bit at significance \(2^i\) incurs cost proportional to \(2^i\).
+Higher bits require strictly greater causal time to express than lower bits.
+
+\item \textbf{PEMDAS Causality:}  
+Operator precedence reflects causal nesting: subexpressions are fully resolved
+before participating in higher-level expressions.
+
+\item \textbf{Rotation is Algebraic Work:}  
+Bit rotations and shifts are not free; they incur causal cost as structured
+additive rearrangements of bit significance.
+\end{enumerate}
+
+These axioms define causal time as an intrinsic algebraic quantity, not a
+measurement, side-channel, or hardware artifact.
+
+---
+
+\subsection{Round-State Vector}
+
+At SHA-256 round \(r\), define the coupled causal-time state vector
+\[
+\boldsymbol{\tau}_r :=
+\big(
+\tau(A_r), \tau(B_r), \tau(C_r), \tau(D_r),
+\tau(E_r), \tau(F_r), \tau(G_r), \tau(H_r),
+\tau(T1_r), \tau(T2_r)
+\big).
+\]
+
+A round update is a deterministic map
+\[
+\boldsymbol{\tau}_{r+1} = \mathcal{F}_r(\boldsymbol{\tau}_r),
+\]
+where \(\mathcal{F}_r\) is fully determined by:
+\begin{itemize}
+\item fixed Boolean operators (\(\Sigma_0,\Sigma_1,\mathrm{Ch},\mathrm{Maj}\)),
+\item modular additions,
+\item round constant \(K_r\),
+\item schedule word \(W_r\).
+\end{itemize}
+
+Importantly, no component of \(\boldsymbol{\tau}_r\) is treated independently;
+all bounds are propagated jointly.
+
+---
+
+\subsection{Absolute and Relative Time Bounds}
+
+For each round \(r\) and component \(X \in \{A,B,C,D,E,F,G,H,T1,T2\}\), we define:
+
+\begin{align}
+L_X(r) &\le \tau(X_r) \le U_X(r), \\
+\Delta^-_{XY}(r) &\le \tau(X_r) - \tau(Y_r) \le \Delta^+_{XY}(r),
+\end{align}
+
+for selected pairs \((X,Y)\).
+
+The absolute bounds \(L_X,U_X\) define \emph{time blocks}, while the relative
+bounds \(\Delta_{XY}\) define \emph{separation strata}.  
+Neither class alone is sufficient; the causal structure resides in their joint
+constraint.
+
+---
+
+\subsection{Constants as Time Anchors}
+
+Each SHA-256 round constant \(K_r\) is a fixed 32-bit word with known bit
+structure. Its causal time \(\tau(K_r)\) is therefore fixed and acts as an
+absolute anchor.
+
+Similarly, the initial state words \(H_0,\dots,H_7\) have fixed causal times.
+
+These anchors prevent global time-translation symmetry and enforce absolute
+band placement.
+
+---
+
+\subsection{Message Schedule Bounds}
+
+For the chosen message family (single-block, minimal big-endian encoding of
+\(x \le 256\)):
+
+\begin{itemize}
+\item The padded block is uniquely determined.
+\item Schedule words \(W_0,\dots,W_{15}\) have exact causal times.
+\item For \(r \ge 16\),
+\[
+W_r = \sigma_1(W_{r-2}) + W_{r-7} + \sigma_0(W_{r-15}) + W_{r-16},
+\]
+which induces deterministic causal-time bounds via additivity.
+\end{itemize}
+
+Thus all \(W_r\) possess mathematically derived bounds, not empirical estimates.
+
+---
+
+\subsection{Round-Time Recurrence}
+
+Each round computes:
+\begin{align}
+T1_r &= H_r + \Sigma_1(E_r) + \mathrm{Ch}(E_r,F_r,G_r) + K_r + W_r, \\
+T2_r &= \Sigma_0(A_r) + \mathrm{Maj}(A_r,B_r,C_r),
+\end{align}
+followed by state updates:
+\begin{align}
+A_{r+1} &= T1_r + T2_r, \\
+E_{r+1} &= D_r + T1_r,
+\end{align}
+with the remaining registers shifting position.
+
+Because \(T1_r\) participates in multiple next-state assignments,
+the causal-time constraints couple the entire round.
+
+---
+
+\subsection{Coupled Band Propagation Theorem}
+
+\textbf{Theorem (Coupled Causal-Time Propagation).}  
+Given valid absolute and relative bounds for
+\(\boldsymbol{\tau}_r\), the SHA-256 round function induces a unique,
+deterministic set of bounds for \(\boldsymbol{\tau}_{r+1}\).
+
+\emph{Sketch.}
+Each operator contributes a fixed causal increment.
+Additivity enforces lower bounds; no-compression enforces monotonicity.
+Shared subexpressions (notably \(T1_r\)) propagate constraints across multiple
+outputs, preventing independent drift.
+\(\square\)
+
+---
+
+\subsection{Emergent Time Stratification}
+
+Because later rounds repeatedly re-incorporate prior expressions, causal time
+accumulates non-uniformly.  
+There exists a burn-in round \(r_0\) such that for all \(r \ge r_0\):
+
+\begin{itemize}
+\item Component times occupy stable, partially disjoint intervals.
+\item Relative separations \(\tau(A_r)-\tau(B_r)\), \(\tau(E_r)-\tau(D_r)\),
+and \(\tau(T1_r)-\tau(T2_r)\) admit non-overlapping bounds.
+\item Late-round components dominate the causal-time ledger.
+\end{itemize}
+
+This stratification is intrinsic to the algebraic structure of SHA-256 and does
+not rely on randomness, side channels, or

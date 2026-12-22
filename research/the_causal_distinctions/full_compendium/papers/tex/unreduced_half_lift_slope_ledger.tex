@@ -1,0 +1,609 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{bm}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.65em}
+\newcommand{\Fp}{\mathbb{F}_p}
+\newcommand{\OO}{\mathcal{O}}
+\newcommand{\QR}{\operatorname{QR}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\boxedtext}[1]{\boxed{\text{#1}}}
+
+\title{Unreduced Half-Lift Separation and Slope-Ledger Cross-Cancellation on secp256k1\\
+\large From point-halving symmetry to a retained $n$-cycle line ledger}
+\author{Joseph Fredrickson\\Causal Mathematics}
+\date{October 2026\\Research note}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study a scalar-blind representation of point halving on secp256k1 in which modular projection is deliberately postponed.  The central distinction is between a reduced point, which forgets how many full subgroup-order intervals were traversed, and an unreduced causal lift, which retains that integer history.  For a point $P=[d]G$ and a point half $H$ satisfying $2H=P$, we write the unreduced doubling law as $2h=d+\eta n$ with $\eta\in\{0,1\}$ and do not define $\eta$ by parity.  The symmetric half pair then has signed separation $n-2h$, which lies in one of two macroscopically separated interval lanes when a scalar band $L\le d\le U$ is known.
+
+The shared $x$-coordinate of the two symmetric halves forces the missing orientation into the signed $y$ update and hence into the integer slope lift.  We therefore retain exact integer slope and ordinate quotients rather than eliminating the slope immediately.  Translating a half by the fixed point $G/2$ produces neighboring parent frames $2h$ and $2h+1$.  Their slope lifts satisfy an exact five-state cocycle modulo the field prime, and cross-cancellation with the signed-$y$ quotient yields an orientation-odd integer carrier with a ternary secondary normalization.  These local carriers do not, by themselves, provide a globally alternating point-only parity label; an odd-order cycle gives a direct obstruction to such a label.  This makes the known interval and the dyadic reset identity $2^{256}=n+C$, with $C=2^{256}-n$, structurally essential.
+
+Finally, we compare the full $2^{256}$-doubling route with a fixed multiplication route by $C$.  Additive $x$- and $y$-slope ledgers telescope to exact zero-remainder $p$-QR identities but largely forget the causal winding, leaving a natural rank-two endpoint packet.  A multiplicative line-function ledger is path-sensitive: its composition law isolates the complete $n$-cycle factor between the two equal endpoint points.  The resulting object is a concrete route-sensitive target for attaching the point-half lift without invoking a scalar mod-$2$ primitive.  Exact identities, exploratory computational observations, and the remaining public-attachment problem are stated separately throughout.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+\section{Purpose and claim boundary}
+The purpose of this note is to record a sequence of constructive identities that arose from asking a narrower question than ordinary scalar inversion:
+\begin{quote}
+Given a public point $P=[d]G$, a known scalar interval $L\le d\le U$, and a public point half $H$ with $2H=P$, can one attach the correct unreduced integer half-lift by following the point's own slope and ordinate ledgers, without treating parity or reduction modulo $n$ as primitive operations?
+\end{quote}
+
+The paper keeps three levels distinct.
+\begin{enumerate}[label=\arabic*.]
+\item \textbf{Exact algebraic identities.} These follow from integer equalities, affine addition/doubling formulas, and retained quotient-remainder decompositions.
+\item \textbf{Exploratory computational observations.} These are consistency measurements reported during the development session and are not substitutes for the algebraic statements.
+\item \textbf{Open public attachment.} The final task is to construct the decisive lift coordinate from only the public point-operation ledger and the declared interval.  The present note narrows that task; it does not claim a completed discrete-logarithm inversion algorithm.
+\end{enumerate}
+
+This distinction is consistent with the project's existing generator-ratio and inverse-free transport work, which separates public point-side QR ancestry from scalar-side terminal coordinates and treats attachment as an explicit proof obligation.
+
+\section{Curve parameters and constructive convention}
+We use secp256k1
+\[
+E:\quad y^2=x^3+7\pmod p
+\]
+with
+\[
+p=2^{256}-2^{32}-977
+\]
+and prime subgroup order
+\[
+n=\texttt{FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFEBAAEDCE6AF48A03BBFD25E8CD0364141}_{16}.
+\]
+Define
+\[
+\boxed{C:=2^{256}-n}
+\]
+so that
+\[
+C=432420386565659656852420866394968145599
+\]
+and
+\[
+\boxed{2^{256}=n+C.}
+\]
+It is important not to confuse $C$ with the field/order difference
+\[
+p-n=432420386565659656852420866390673177326.
+\]
+
+Our convention is that every division is retained as a quotient-remainder event
+\[
+A=BQ+R,
+\]
+with its quotient and remainder both preserved.  A point equality may therefore coexist with distinct unreduced integer histories.
+
+\section{Point halving as an unreduced lift}
+Let
+\[
+P=[d]G,\qquad L\le d\le U,
+\]
+and let $H$ be the unique group half of $P$:
+\[
+2H=P.
+\]
+Attach an integer lift $h$ to that halving operation.  For the one-orbit half-lift there are exactly two possible unreduced doubling histories,
+\begin{equation}
+\boxed{2h=d+\eta n,\qquad \eta\in\{0,1\}.}
+\label{eq:halflift}
+\end{equation}
+Here $\eta$ is defined as an unreduced orbit-boundary count, not as $d\bmod2$.
+
+The reflected half is $-H$, represented by the integer lift $n-h$.  Its signed separation from $H$ is
+\begin{align}
+\Delta_H
+&:=(n-h)-h\\
+&=n-2h\\
+&=(1-\eta)n-d.
+\end{align}
+Therefore
+\begin{equation}
+\boxed{
+\Delta_H=\begin{cases}
+n-d,&\eta=0,\\
+-d,&\eta=1.
+\end{cases}}
+\label{eq:two-lanes}
+\end{equation}
+
+If $d$ is known only to satisfy $L\le d\le U$, then the two half-lifts lie in disjoint signed lanes
+\begin{equation}
+\boxed{
+\Delta_H\in[n-U,n-L]
+\quad\text{or}\quad
+\Delta_H\in[-U,-L].}
+\label{eq:band-lanes}
+\end{equation}
+For a Puzzle-140-scale band, these are macroscopically separated.  The conceptual target is therefore not ``compute parity'' but ``attach the signed separation $n-2h$ to the public half-point ledger.''
+
+Only after such an attachment is established does ordinary integer parity follow as a consequence of \eqref{eq:halflift}, because $n$ is odd.
+
+\section{Shared $x$, signed $y$, and the integer slope lift}
+Write
+\[
+H=(X,Y),\qquad 2H=P=(x,y).
+\]
+The reflected half is
+\[
+-H=(X,-Y).
+\]
+Thus $X$ is reflection-even while the ordinate is reflection-odd.  The affine doubling update is
+\begin{equation}
+y=\lambda(X-x)-Y.
+\label{eq:y-update-field}
+\end{equation}
+At the field level, the reflected half uses the opposite signed slope.  To retain this orientation constructively, choose a centered integer lift $\Lambda$ of the slope and retain the two exact integer ledgers
+\begin{align}
+2Y\Lambda-3X^2&=A p,\label{eq:slope-lift}\\
+\Lambda(X-x)-Y-y&=B p.\label{eq:y-ledger}
+\end{align}
+The first producer is reflection-even, while the second is reflection-odd under
+\[
+(Y,y,\Lambda,B)\longmapsto(-Y,-y,-\Lambda,-B).
+\]
+
+Eliminating $\Lambda$ from these equations recovers the inverse-free signed-$y$ identity used in the project's existing point-transport work.  Here we deliberately do the opposite: $\Lambda$ and $B$ are retained because they carry the orientation that the shared $x$ coordinate has projected away.
+
+\section{Translation invariants and the signed separation}
+The scalar reflection pair is
+\[
+d,\qquad n-d
+\]
+with signed separation
+\[
+\boxed{\Delta(d)=n-2d.}
+\]
+A common translation by $k$ preserves this separation:
+\[
+(n-d+k)-(d+k)=n-2d.
+\]
+A complementary translation changes it by $2k$:
+\[
+(n-d+k)-(d-k)=n-2d+2k.
+\]
+Two boundary equations are therefore
+\[
+n-2d+2k=n\iff k=d
+\]
+and
+\[
+n-2d+2k=0\iff 2k=2d-n.
+\]
+This is the integer geometry behind the half-lift lanes in \eqref{eq:two-lanes}: a full-orbit displacement is not discarded merely because the endpoints represent the same group point.
+
+\section{Neighboring half constructions: $2h$ versus $2h+1$}
+Let
+\[
+K:=\frac{G}{2}
+\]
+be the fixed public group half of the generator and define
+\[
+H_0=[h]G,\qquad H_1=H_0+K.
+\]
+Then
+\[
+2H_0=[2h]G,\qquad 2H_1=[2h+1]G.
+\]
+These are the neighboring parent constructions whose slope ledgers we compare.
+
+Let
+\[
+\Lambda_0=\lambda(H_0,H_0),\qquad
+\Lambda_1=\lambda(H_1,H_1),
+\]
+with centered integer representatives.  Also define
+\[
+M=\lambda(H_0,K),\qquad
+N=\lambda(2H_0,G),\qquad
+\Lambda_K=\lambda(K,K).
+\]
+The point diagram
+\[
+\begin{array}{ccc}
+H_0&\xrightarrow{+K}&H_1\\
+\downarrow 2&&\downarrow2\\
+2H_0&\xrightarrow{+G}&2H_1
+\end{array}
+\]
+induces the exact slope cocycle
+\begin{equation}
+\boxed{
+\Lambda_0-\Lambda_1-2M+N+\Lambda_K=c p.}
+\label{eq:slope-cocycle}
+\end{equation}
+Because every centered slope lies in $(-p/2,p/2]$, the left side has magnitude below $3p$, hence
+\begin{equation}
+\boxed{c\in\{-2,-1,0,1,2\}.}
+\label{eq:c-five}
+\end{equation}
+Reversing the half-edge swaps $H_0,H_1$ and changes the orientation of the cocycle, giving
+\[
+\boxed{c_{\rm reverse}=-c.}
+\]
+Thus $c$ is a five-state oriented slope carrier attached specifically to the neighboring $2h$/$2h+1$ construction.
+
+\subsection{Exploratory measurement}
+A development-session audit on 3,000 Puzzle-140-scale half indices reported zero violations of \eqref{eq:slope-cocycle} and the following observed carrier counts:
+\[
+\begin{array}{c|rrrrr}
+c&-2&-1&0&1&2\\\hline
+\text{count}&117&991&1393&494&5
+\end{array}
+\]
+These frequencies are empirical; the five-state bound \eqref{eq:c-five} is exact.
+
+\section{Cross-cancelling the signed-$y$ ledgers}
+For $H_i=(X_i,Y_i)$ and $2H_i=(x_i,y_i)$ define
+\[
+D_i:=X_i-x_i,\qquad S_i:=Y_i+y_i.
+\]
+The retained signed-$y$ equations are
+\begin{equation}
+\Lambda_iD_i-S_i=B_i p.
+\label{eq:Bi}
+\end{equation}
+Use \eqref{eq:slope-cocycle} to eliminate both $\Lambda_0$ and $\Lambda_1$.  Define
+\begin{equation}
+\boxed{
+K_B:=B_0D_1-B_1D_0-cD_0D_1.}
+\label{eq:KB-def}
+\end{equation}
+Then direct substitution gives the exact public identity
+\begin{equation}
+\boxed{
+K_Bp
+=(2M-N-\Lambda_K)D_0D_1
+-S_0D_1+S_1D_0.}
+\label{eq:KB-public}
+\end{equation}
+No scalar label occurs on the right side.  Reversing the half-edge swaps $0\leftrightarrow1$ and $c\mapsto-c$, hence
+\begin{equation}
+\boxed{K_B^{\rm reverse}=-K_B.}
+\label{eq:KB-odd}
+\end{equation}
+So $K_B$ is an exact orientation-odd integer carrier attached to the slope/$y$ bridge.
+
+A simple magnitude bound follows from centered slopes and canonical field coordinates.  Set
+\[
+F_B:=2|D_0D_1|+|D_0|+|D_1|.
+\]
+Then \eqref{eq:KB-public} implies
+\[
+|K_B|<F_B.
+\]
+Centered QR therefore gives
+\begin{equation}
+K_B=\kappa_BF_B+\rho_B,
+\qquad
+-\frac{F_B}{2}<\rho_B\le\frac{F_B}{2},
+\end{equation}
+with
+\begin{equation}
+\boxed{\kappa_B\in\{-1,0,1\}.}
+\end{equation}
+The local point-side state has therefore collapsed to a bounded pair $(c,\kappa_B)$, while the full remainder $\rho_B$ is retained for future cross-cancellation.
+
+\section{Scalar-frame QR of the same slope}
+To compare the neighboring integer frames directly, retain
+\begin{align}
+\Lambda_0&=q_0(2h)+r_0,
+&0\le r_0<2h,\\
+\Lambda_1&=q_1(2h+1)+r_1,
+&0\le r_1<2h+1.
+\end{align}
+Substitution into \eqref{eq:slope-cocycle} gives
+\begin{equation}
+\boxed{
+cp+2M-N-\Lambda_K
+=2h(q_0-q_1)+(r_0-r_1-q_1).}
+\label{eq:scalarframe-cancel}
+\end{equation}
+Define
+\[
+E_\lambda:=r_0-r_1-q_1.
+\]
+For the Puzzle-140 half range $2^{138}\le h<2^{139}$, the centered slope bound gives $|q_1|<h$.  Hence $E_\lambda$ is only a few multiples of $h$, and a centered QR by $2h$ produces a bounded secondary carry
+\begin{equation}
+\boxed{
+E_\lambda=\delta(2h)+\epsilon,
+\qquad -h<\epsilon\le h,}
+\end{equation}
+with the observed development-session alphabet
+\[
+\boxed{\delta\in\{-1,0,1\}.}
+\]
+One 3,000-state audit reported counts $399,2208,393$ for $\delta=-1,0,1$ respectively.  The useful point is not the frequencies but the reduction of the neighboring slope-frame discrepancy to a primitive carry plus a retained bounded residual.
+
+\section{Why no global point-only alternating label can exist}
+The local carriers above are orientation-odd, but they do not define a global point-only ``even/odd half'' label.  There is a simple group-theoretic obstruction.
+
+Suppose a binary point function $E(H)$ satisfied
+\[
+E(H+K)=1-E(H),
+\qquad K=G/2.
+\]
+Because $K$ has odd order $n$,
+\[
+H+nK=H.
+\]
+Applying the toggle $n$ times would give
+\[
+E(H+nK)=1-E(H),
+\]
+whereas equality of the endpoint point requires
+\[
+E(H+nK)=E(H).
+\]
+This is impossible.  Therefore
+\begin{equation}
+\boxed{
+\text{the desired half distinction cannot be a globally defined point-only local label.}}
+\label{eq:no-global-toggle}
+\end{equation}
+The declared interval and the retained unreduced path are therefore not auxiliary metadata; they are part of the mathematical state needed to orient the local carrier globally.
+
+\section{Dyadic amplification and the $2^{256}$ reset}
+For the same retained integer quantity $u$, the identity
+\[
+2^{256}=n+C
+\]
+gives
+\begin{equation}
+\boxed{
+2^{256}u-Cu=nu.}
+\label{eq:reset-diff}
+\end{equation}
+For neighboring parent frames $u$ and $u+1$,
+\begin{equation}
+[n(u+1)]-[nu]=n.
+\label{eq:neighbor-reset}
+\end{equation}
+Thus the local neighboring construction, which cannot be globally oriented from the reduced point alone by \eqref{eq:no-global-toggle}, acquires an exact one-$n$ separation in the unreduced reset history.
+
+The central comparison is therefore between two public causal routes from the same point $P=[u]G$:
+\[
+\mathcal R_{256}: P\longrightarrow [2^{256}]P
+\]
+and
+\[
+\mathcal R_C: P\longrightarrow [C]P.
+\]
+Their endpoint points are equal, but the unreduced producers differ by $nu$.
+
+\section{Additive path telescopes}
+For a generic affine edge $R_j\to R_{j+1}$ with centered slope lift $\Lambda_j$, the signed-$y$ ledger can be written
+\begin{equation}
+\boxed{
+\Lambda_j(x_j-x_{j+1})-y_j-y_{j+1}=B_jp.}
+\label{eq:path-y}
+\end{equation}
+For an even-length path, alternating signs telescope:
+\begin{equation}
+\sum_j(-1)^j\left[\Lambda_j(x_j-x_{j+1})-B_jp\right]
+=y_{\rm start}-y_{\rm end}.
+\label{eq:y-telescope}
+\end{equation}
+The $2^{256}$ route has 256 doublings.  The constant $C$ has binary length 129 and Hamming weight 65, so a standard left-to-right chain from $P$ uses 128 doublings and 64 additions, for 192 edges.  Both path lengths are even.
+
+Because the two routes have the same endpoints, subtracting their telescopes gives
+\begin{equation}
+\boxed{
+\mathcal L_{256}-\mathcal L_C
+=p(\mathcal B_{256}-\mathcal B_C),}
+\label{eq:y-route-cross}
+\end{equation}
+where
+\[
+\mathcal L=\sum(-1)^j\Lambda_j\Delta x_j,
+\qquad
+\mathcal B=\sum(-1)^jB_j.
+\]
+Thus
+\[
+\boxed{K_\lambda=pK_B^{\rm route}}
+\]
+with zero remainder.
+
+There is an independent $x$-slope telescope.  Each edge satisfies
+\begin{equation}
+\boxed{
+\Lambda_j^2-x_j-a_j-x_{j+1}=A_jp,}
+\label{eq:path-x}
+\end{equation}
+where $a_j$ is the $x$ coordinate of the point added on that edge; for doubling $a_j=x_j$.  Alternating \eqref{eq:path-x} over an even path and subtracting the two routes gives a second exact zero-remainder identity
+\begin{equation}
+\boxed{K_x=pK_A.}
+\label{eq:x-route-cross}
+\end{equation}
+The additive route comparison therefore produces a natural rank-two packet
+\begin{equation}
+\boxed{(K_A,K_B^{\rm route}).}
+\label{eq:ranktwo}
+\end{equation}
+This mirrors the rank-two public-attachment residual encountered independently in the project's absolute-order QR transport work.
+
+\subsection{What additive telescoping does not preserve}
+The identities \eqref{eq:y-route-cross} and \eqref{eq:x-route-cross} are powerful consistency checks, but they are endpoint potentials.  Because both routes begin and end at the same points, much of the $nu$ path history necessarily cancels.  Exploratory QR normalization of $K_B^{\rm route}$ by $n$ gave small quotient values in initial Puzzle-140 samples while leaving a full-width remainder.  This is compression, not yet attachment of the unreduced winding.
+
+\section{A path-sensitive multiplicative line ledger}
+To retain the causal route rather than only its endpoint potential, introduce a fixed public probe point $T=(t_x,t_y)$ that avoids the exceptional line denominators.
+
+For an edge $A+B=R$ with slope lift $\Lambda_{A,B}$, define the retained line numerator
+\begin{equation}
+\boxed{
+L_{A,B}(T)
+=(t_y-y_A)-\Lambda_{A,B}(t_x-x_A)}
+\label{eq:line-prod}
+\end{equation}
+and the outgoing vertical producer
+\begin{equation}
+\boxed{V_R(T)=t_x-x_R.}
+\label{eq:vertical-prod}
+\end{equation}
+No quotient is discarded: numerator and denominator are transported separately and every field-scale reduction can be retained in full QR form.
+
+Define a recursive numerator/denominator pair $(N_m,D_m)$ for scalar chains.  For doubling,
+\begin{align}
+N_{2m}&=N_m^2L_{mP,mP},\\
+D_{2m}&=D_m^2V_{2mP},
+\end{align}
+and for addition by $P$,
+\begin{align}
+N_{m+1}&=N_mL_{mP,P},\\
+D_{m+1}&=D_mV_{(m+1)P}.
+\end{align}
+Write formally
+\[
+F_{m,P}(T)=\frac{N_m(T)}{D_m(T)}.
+\]
+The composition law is the usual line-function chain rule in retained numerator/denominator form:
+\begin{equation}
+\boxed{
+F_{a+b,P}
+=F_{a,P}F_{b,P}\,G_{aP,bP},}
+\label{eq:line-composition}
+\end{equation}
+where $G_{aP,bP}$ denotes the retained line/vertical edge factor that joins the two partial chains.
+
+Now use the literal integer identity $2^{256}=C+n$:
+\[
+F_{2^{256},P}
+=F_{C,P}F_{n,P}\,G_{CP,nP}.
+\]
+Since
+\[
+nP=\OO,
+\]
+the terminal join with the identity contributes the neutral normalized edge factor, giving the route-sensitive isolation
+\begin{equation}
+\boxed{
+F_{2^{256},P}(T)=F_{C,P}(T)F_{n,P}(T).}
+\label{eq:ncycle-isolation}
+\end{equation}
+Equivalently,
+\begin{equation}
+\boxed{
+\frac{F_{2^{256},P}(T)}{F_{C,P}(T)}=F_{n,P}(T).}
+\label{eq:ncycle-ratio}
+\end{equation}
+Unlike the additive telescopes, this relation is path-sensitive: equal endpoint points do not force the $n$-cycle factor to disappear.
+
+In numerator/denominator form, no actual division is required.  Cross multiplication gives an exact zero-remainder $p$-QR identity of the form
+\begin{equation}
+\boxed{
+N_{2^{256}}D_CD_n-N_CN_nD_{2^{256}}
+=Q_{\rm cyc}p,}
+\label{eq:ncycle-cross}
+\end{equation}
+with the complete quotient and all intermediate product QR carries retained.
+
+This motivates the route-sensitive cycle state
+\begin{equation}
+\boxed{
+\mathcal C_n(P;T)
+=\bigl(N_n,D_n,Q_{\rm cyc},\text{retained product QR ancestry}\bigr).}
+\label{eq:cycle-state}
+\end{equation}
+The next comparison is then not between two reduced points but between two cycle ledgers for neighboring half constructions:
+\begin{equation}
+\boxed{
+\mathcal C_n(H+G/2;T)
+\quad\text{versus}\quad
+\mathcal C_n(H;T).}
+\label{eq:next-target}
+\end{equation}
+Their associated unreduced reset histories differ by exactly one $n$ according to \eqref{eq:neighbor-reset}.
+
+\section{Computational observations}
+The development session reported the following consistency observations.  They are included to document the empirical path that led to the present algebraic target; the exact claims of the paper do not depend on the frequencies.
+
+\begin{center}
+\small
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedleft\arraybackslash}p{0.14\textwidth}}
+\toprule
+Test & Samples & Reported failures\\
+\midrule
+Local $G/2$ slope cocycle \eqref{eq:slope-cocycle} & 3,000 Puzzle-140-scale states & 0\\
+Reversal rule $c_{\rm reverse}=-c$ & same local audit & 0\\
+Secondary scalar-frame carry $\delta\in\{-1,0,1\}$ & 3,000 states & 0 bound violations\\
+Accumulated signed-$y$ route identity $K_\lambda=pK_B^{\rm route}$ & 100 random Puzzle-140 states & 0\\
+Route-sensitive line composition \eqref{eq:ncycle-isolation} & 20 random Puzzle-140 states & 0\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+Earlier exploratory tests also showed that several tempting projections do \emph{not} isolate the half lift: the ordinary weight-8 public doubling cocycle, a naive first-merge quotient sign, and coarse ternary normalizations of the local reflection carrier all had heavily overlapping distributions between the two planted lift classes.  These negative results are structurally useful: they indicate that the full causal ledger, not a single reduced carrier sign, must be retained.
+
+\section{Relationship to prior constructive QR work}
+Three earlier project components are directly relevant.
+
+First, the inverse-free point-transport construction gives exact integer $x$ and signed-$y$ ledgers for doubling and addition, allowing the present slope-lift analysis to be instrumented without treating a modular inverse as primitive.
+
+Second, generator-ratio QR linearization shows that once a scalar-face remainder is constructively attached, the hidden integer appears as a terminal retained remainder under a determinant-$-1$ integer transform.  The open problem there is exactly the public attachment from point-side ancestry to the scalar face.
+
+Third, the absolute-order QR transport reduces a public doubling-row attachment problem to a rank-two deformation with bounded total carry.  The independent appearance of the rank-two route packet \eqref{eq:ranktwo} in the present slope-ledger derivation suggests that the two analyses may be describing the same missing attachment at different algebraic levels.
+
+\section{Current result and next target}
+The present result can be summarized as follows.
+
+\paragraph{Exact local half geometry.}
+The point-half ambiguity is represented by the signed unreduced separation
+\[
+\Delta_H=n-2h\in[n-U,n-L]\cup[-U,-L].
+\]
+The shared $x$ coordinate projects away orientation, while the signed $y$ update retains it through the integer slope lift.
+
+\paragraph{Exact neighboring slope carrier.}
+Translation by $G/2$ compares the parent frames $2h$ and $2h+1$ through the exact five-state cocycle \eqref{eq:slope-cocycle}.  Cross-cancellation with the signed-$y$ quotient produces the orientation-odd carrier $K_B$ in \eqref{eq:KB-public} and a ternary secondary QR coordinate.
+
+\paragraph{No global point-only toggle.}
+Because $G/2$ has odd order, no globally defined binary point label can alternate under every $+G/2$ step.  The known interval and retained causal lift are therefore mathematically necessary for global orientation.
+
+\paragraph{Exact route comparison.}
+The identity $2^{256}=n+C$ gives two equal-endpoint causal routes whose unreduced producers differ by $nu$.  Additive slope ledgers telescope to a rank-two endpoint packet.  The multiplicative line ledger does not: it isolates the complete $n$-cycle state through \eqref{eq:ncycle-isolation}.
+
+The next precise task is therefore
+\begin{equation}
+\boxed{
+\text{cross-cancel }
+\mathcal C_n(H+G/2;T)
+\text{ against }
+\mathcal C_n(H;T)
+\text{ using the known }[L,U]\text{ lift bounds}.}
+\label{eq:final-target}
+\end{equation}
+A successful construction must produce a bounded or recursively contractive QR coordinate that distinguishes the two legal unreduced lanes in \eqref{eq:band-lanes} without using a planted scalar label, candidate multiplication test, or mod-$2$ oracle.
+
+\section{Conclusion}
+The point-halving problem becomes materially different when modular projection is postponed.  A point half is not treated as ``one of two parities''; it is a public point carrying one of two unreduced integer histories.  Those histories have a signed separation $n-2h$ and occupy two macroscopically separated lanes under a known scalar band.
+
+The affine geometry identifies the correct place to retain this distinction.  The two symmetric halves share $x$, so the reflection-odd information lives in the signed $y$ update and the integer slope lift.  A fixed $G/2$ translation converts the two neighboring parent constructions into a five-state slope cocycle and an orientation-odd signed-$y$ carrier.  These local states are finite but cannot be globally oriented by a point-only alternating label on an odd-order cycle.
+
+The dyadic identity $2^{256}=n+C$ supplies the missing global lift anchor.  Two causal routes reach the same reduced endpoint while differing by an unreduced $nu$.  Additive $x/y$ slope sums collapse to exact rank-two endpoint identities; the multiplicative line-function ledger remains path-sensitive and isolates the complete $n$-cycle factor.  The resulting neighboring-cycle comparison \eqref{eq:final-target} is therefore the sharpest current attachment target: it retains precisely the history that ordinary point projection erases.
+
+\section*{References}
+\begin{enumerate}[label={[\arabic*]}]
+\item Joseph Fredrickson, \emph{Inverse-Free Quotient--Remainder Point Transport on secp256k1: Rigid Cubic Rectangles, Ternary Transport Carriers, and Bounded-Root Local Inversion}, Causal Mathematics, September 2026.
+\item Joseph Fredrickson, \emph{Generator-Ratio QR Linearization}, Causal Mathematics, 2026.
+\item Joseph Fredrickson, \emph{Bounded Quotient--Remainder Transport of Absolute Order in x-Only Elliptic-Curve Doubling}, September 2026.
+\item Joseph Fredrickson, \emph{Complete QR Atlas for Scalar Transport}, Causal Mathematics, September 2026.
+\item Joseph Fredrickson, \emph{Constructive Midpoint Scaling I: Recursive Mersenne Carrier Transport on secp256k1}, August 2026.
+\end{enumerate}
+
+\end{document}

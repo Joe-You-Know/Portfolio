@@ -1,0 +1,146 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=0.83in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,xcolor,hyperref,microtype}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue}
+\newtheorem{prop}{Proposition}
+\newtheorem{remark}{Remark}
+\newcommand{\QR}{\operatorname{QR}}
+\title{\bfseries Sequential Cross-Root Ordered Reports\\[3pt]
+\large Reverse-Secant Determinants, Typed-Zero Provenance, and a Nonclosure Test (v19)}
+\author{Causal Mathematics --- Primitive Constructive Logic research note}
+\date{20 October 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We transport two construction-sensitive ordered-factor reports along the public orbit
+$Q_j=Q-[j]G$. The antisymmetric report is fixed by the generator, while the symmetric report admits a native retained-quotient successor. The backward and forward neighboring secants generate a stronger exact cross-time determinant: their unreduced slopes add to a multiple of $p$, and that integer quotient factors the difference of their $x$-producer quotients. Typed-zero witnesses reuse the actual output of one operation as the input source of the next, without identifying the independent $G$ and $Q$ roots. A 2,332-step public/controlled audit and a full 65,173-step small-curve orbit verify the laws and give counterexamples to using the symmetric report alone as a future-complete state.
+\end{abstract}
+
+\section{Construction-sensitive operators on a public orbit}
+Let $p$ be a prime, $G=(g_x,g_y)$ and $Q$ a separately supplied point on $Y^2=X^3+7$ under exact $p$-quotient--remainder point production. The primitive roots $\rho_G$ and $\rho_Q$ remain distinct. Define the public sequence
+\[
+ Q_j=Q-[j]G=(x_j,y_j),\qquad Q_{j+1}=Q_j-G.
+\]
+All following affine producers are restricted to regular states: $Q_j$ is not neutral and the shared secant denominator has nonzero canonical remainder. Exceptional actions retain their own reports rather than being identified with scalar zero.
+
+Let $d_j=g_x-x_j$, and construct its canonical representative and inverse lift via
+\begin{equation}
+ d_j=q_{D,j}p+D_j,\quad 0<D_j<p,\qquad D_ju_j=1+a_jp. \label{den}
+\end{equation}
+The two numerator and unreduced slope constructions are
+\begin{equation}
+ E_{+,j}=g_y-y_j,\quad E_{-,j}=p-g_y-y_j,\quad L_{\pm,j}=E_{\pm,j}u_j.
+ \label{slope}
+\end{equation}
+The v17 signed ordered-factor report is $\mathsf O(E,u)=E-u$, defined with a retained signed source-resolution witness; it is not numerical equivalence of the ordered product $E\boxtimes u$.
+Define the two cross-root reports
+\begin{equation}
+ A_j=\mathsf O(E_{-,j},u_j)-\mathsf O(E_{+,j},u_j),\qquad
+ B_j=\mathsf O(E_{-,j},u_j)+\mathsf O(E_{+,j},u_j).
+ \label{AB}
+\end{equation}
+Their exact constructed values are
+\begin{equation}
+ \boxed{A_j=p-2g_y=:\delta_G,\qquad B_j=p-2y_j-2u_j.}
+ \label{ABlaw}
+\end{equation}
+The shared $-y_j$ and $-u_j$ contributions cancel in $A_j$ through witnessed reuse of their source nodes. This has a typed-zero report for each source, not an anonymous zero. The complementary generator ordinate $p-g_y$ is licensed by the declared reflection constructor.
+
+\section{Native successor for the changing report}
+Put $X=x_{j+1}$, $Y=y_{j+1}$, and retain the $-G$ $y$-producer quotient:
+\begin{equation}
+ L_{-,j}(x_j-X)-y_j=Q_{y,-,j}p+Y. \label{yprod}
+\end{equation}
+Subtracting the two $B$ constructions gives
+\begin{equation}
+ \boxed{B_{j+1}-B_j=2(y_j-Y)-2(u_{j+1}-u_j).} \label{Bfirst}
+\end{equation}
+Using (\ref{yprod}) to eliminate $Y$ gives a producer-native update
+\begin{equation}
+ \boxed{B_{j+1}-B_j=4y_j-2L_{-,j}(x_j-X)+2Q_{y,-,j}p-2(u_{j+1}-u_j).} \label{Bnative}
+\end{equation}
+There is no silent cancellation of the inverse difference: from the two exact inverse lifts,
+\begin{align}
+ I_j&:=D_jD_{j+1}(u_{j+1}-u_j)\notag\\
+ &=D_j-D_{j+1}+p(a_{j+1}D_j-a_jD_{j+1}). \label{Ij}
+\end{align}
+Consequently the entirely integer cross-multiplied successor is
+\begin{equation}
+\boxed{D_jD_{j+1}(B_{j+1}-B_j)=2D_jD_{j+1}(y_j-Y)-2I_j.}\label{BB}
+\end{equation}
+The source of $Y$ in (\ref{yprod}) is reused as the identical input ordinate source in the next step. Its typed closure is indexed $0_{Y;\operatorname{id}_{\rho_{j+1}}}$; the previous and subsequent operation histories remain separate.
+
+\section{Reverse-secant cross-time determinant}
+Construct the neighboring reverse edge $Q_{j+1}+G=Q_j$; denote its unreduced slope by $L_{+,j+1}$. For each edge keep the signed denominator determinant
+\begin{equation}
+ L_{\pm,k}d_k-E_{\pm,k}=H_{\pm,k}p,\qquad H_{\pm,k}=a_k E_{\pm,k}+q_{D,k}L_{\pm,k}.\label{H}
+\end{equation}
+\begin{prop}[Reverse-secant quotient and $x$-producer factorization]
+For every pair of regular neighboring edges there exists a unique integer $s_j$ satisfying
+\begin{equation}
+ \boxed{L_{-,j}+L_{+,j+1}=s_jp.} \label{revslopes}
+\end{equation}
+It has the exact determinant report
+\begin{equation}
+ \boxed{s_j(g_x-x_{j+1})=1+H_{-,j}+Q_{y,-,j}+H_{+,j+1}.}\label{det}
+\end{equation}
+Moreover, the two $x$-producer quotients obey
+\begin{equation}
+ \boxed{Q_{x,-,j}-Q_{x,+,j+1}=s_j(L_{-,j}-L_{+,j+1}).}\label{xquot}
+\end{equation}
+\end{prop}
+\begin{proof}
+The $-G$ determinant $L_{-,j}(g_x-x_j)=E_{-,j}+H_{-,j}p$ and the $y$-producer (\ref{yprod}) imply
+\[
+ L_{-,j}(g_x-x_{j+1})+(g_y-Y)=(1+H_{-,j}+Q_{y,-,j})p.
+\]
+The reverse $+G$ determinant is $L_{+,j+1}(g_x-x_{j+1})-(g_y-Y)=H_{+,j+1}p$. Add these equations to obtain
+\[
+ (L_{-,j}+L_{+,j+1})(g_x-x_{j+1})
+ =(1+H_{-,j}+Q_{y,-,j}+H_{+,j+1})p.
+\]
+The retained inverse lift for the nonexceptional next denominator provides an exact Bezout witness that $p$ divides the slope sum, proving (\ref{revslopes}) and (\ref{det}) with integer quotient $s_j$. The two $x$-producer equations give
+\[
+ L_{-,j}^2=x_j+g_x+x_{j+1}+Q_{x,-,j}p,
+\quad L_{+,j+1}^2=x_j+g_x+x_{j+1}+Q_{x,+,j+1}p.
+\]
+Subtract, factor the squares, and use (\ref{revslopes}); cancelling the nonzero integer $p$ yields (\ref{xquot}). Every cancellation uses an explicitly reused coordinate or generator source.
+\end{proof}
+For completeness, write $L_{-,j}=f_jp+\lambda_j$ and $L_{+,j+1}=b_jp+\mu_j$, with $0\le\lambda_j,\mu_j<p$. The reflected-slope source gives
+\begin{equation}
+ \lambda_j+\mu_j=\chi_jp,\quad \chi_j\in\{0,1\},\qquad s_j=f_j+b_j+\chi_j.
+\end{equation}
+Here $\chi_j=0$ retains the special zero-slope construction; $\chi_j=1$ is the ordinary complementary-remainder case. Both occurred in the full-orbit test.
+
+\section{Transport of the v18 public $x$-carrier}
+Put $\Delta X_j=x_{j+1}-x_{j-1}$ (the difference of the $-G$ and $+G$ output abscissae), and let $K_j$ be defined by the exact v18 report
+\[
+ D_j^2\Delta X_j-\delta_G(p-2y_j)=K_jp.
+\]
+Its neighboring difference has a closed integer producer:
+\begin{equation}
+ \boxed{p(K_{j+1}-K_j)=D_{j+1}^2\Delta X_{j+1}-D_j^2\Delta X_j+2\delta_G(y_{j+1}-y_j).}\label{K}
+\end{equation}
+Equation (\ref{K}) transports the previously derived public cross-root quotient, but alone does not determine a generator-relative scalar coefficient.
+
+\section{Test results, counterexample, and scope}
+The accompanying script uses the first fourteen controlled curves from \texttt{curves\_qday.json}, traversing $65$ steps in each of two reflected orientations, and independently starts two $256$-step sequences from the Puzzle 140 public point and its publicly computed known-center translation. Scalars are not inputs to any cross-root producer. The script retains all signed secant quotients and does not replace exceptional cases by numerical zero.
+\begin{center}
+\begin{tabular}{p{0.67\linewidth}r}
+\toprule
+Audit & Exact checks \\
+\midrule
+Regular neighboring sequence transitions & 2,332 / 2,332 \\
+Reverse slope/determinant and $x$-quotient factorization & 2,332 / 2,332 \\
+Changing $B$ and inverse-change identities & 2,332 / 2,332 \\
+Transported v18 $K$ quotient & 2,332 / 2,332 \\
+Full cycle on first 17-bit fixture, regular transitions & 65,169 / 65,169 \\
+Distinct $B$ labels with a recorded successor & 47,967 \\
+Repeated $B$ labels with \emph{different} next reports & 17,202 \\
+\bottomrule
+\end{tabular}
+\end{center}
+A concrete counterexample on the first fixture has $B_{98}=B_{289}=-84893$ yet $B_{99}=-106055$ and $B_{290}=-84983$. Therefore no deterministic function $B_{j+1}=F(B_j)$ exists on this entire tested orbit, even though its typed construction histories differ. The full-cycle audit also retained neutral and equal-abscissa exceptions and two zero-slope events.
+
+\paragraph{Constructive boundary.} The fixed report $A_j$ cannot distinguish positions in the orbit; $B_j$ alone is not future-complete. The new $s_j$ is a genuine exact cross-time quotient witness, but it is computed from neighboring public producers and does not create a new $G$-rooted production chain for the externally supplied $Q$. A source-labelled relation between the two roots is still required to recover their unknown generator coefficient. This audit establishes consistency and history-preserving transport, not a discrete-logarithm inversion method.
+\end{document}

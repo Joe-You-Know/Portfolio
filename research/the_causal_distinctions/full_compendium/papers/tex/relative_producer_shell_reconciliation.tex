@@ -1,0 +1,1176 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,longtable,array}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{graphicx}
+\usepackage{mathrsfs}
+
+\hypersetup{colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black,
+  pdftitle={Relative Producer Carries and Root-Free Shell Reconciliation},
+  pdfauthor={Joseph Fredrickson}}
+\pagestyle{fancy}
+\setlength{\headheight}{14pt}
+\fancyhf{}
+\lhead{Relative Producer Shell Reconciliation}
+\rhead{Joseph Fredrickson}
+\cfoot{\thepage}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{principle}[theorem]{Principle}
+
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\vTwo}{v_2}
+\newcommand{\invTwo}{2^{-1}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Del}{\Delta}
+\newcommand{\Sig}{\Sigma}
+\newcommand{\QR}{\operatorname{QR}}
+\newcommand{\divm}{\operatorname{divmod}}
+\newcommand{\parity}{\operatorname{par}}
+\newcommand{\shell}{\operatorname{shell}_x}
+\newcommand{\Ind}{\mathbf 1}
+
+\title{\textbf{Relative Producer Carries and Root-Free Shell Reconciliation}\\
+\large Dual-Sheet Companion Compression, Odd-Unit Elimination, Cross-Cancelled Boundary Quotients, and Labeled $U/V$ Producer Shells}
+\author{Joseph Fredrickson}
+\date{September 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This paper develops a finite quotient--remainder and point-native framework for comparing the two scalar-halving producer sheets that arise in a bounded secp256k1 scalar interval. The starting state is the closed cubic/square carrier
+\[
+ d^3+7=qn+Z,\qquad d^2=hn+s,
+\]
+whose producer bit is $b=(q+Z+1)\bmod 2$. A dual-sheet companion offset is shown to evolve without an independent bit tree. Its entire sheet-differential boundary word reduces to one valuation,
+\[
+\vTwo(d+C_+)=\vTwo(qn+Z-7+C_+^3),\qquad C_+=\frac{n+1}{2},
+\]
+and the root-normalization carries $L,\delta,\eta_q$ cancel exactly after the cubic whole is reassembled.
+
+The translated linear/cubic pair
+\[
+ A=d+C_+,\qquad W=d^3+C_+^3=A\bigl(d^2-dC_++C_+^2\bigr)
+\]
+has an odd multiplicative factor. Quotienting by the odd-unit action eliminates that factor for every 2-adic boundary question and yields synchronized producer bits. In the sum/difference basis the difference point evolves deterministically,
+\[
+\Del_{j+1}=[2^{-1}]\Del_j,
+\]
+while the only remaining Boolean uncertainty is confined to
+\[
+\Sig_{j+1}=[2^{-1}]\Sig_j-b_jG.
+\]
+Mixed producer states are displaced by $\pm[2^{-1}]G$ and are therefore rejected relationally before either absolute parity is recovered.
+
+A fixed-width known-coordinate $X/Y$ quotient--remainder strip can be manufactured recursively on the deterministic $\Del$ rail. A targeted depth-$79/80/81$ secp256k1 control shows that this strip alone does not yield a parity certificate at those depths. The stronger construction instead imports a root-free dyadic $x$-shell classifier for reflected transition pairs. Adjacent candidate sheets share one producer root; subtracting their two boundary wholes cancels the quadratic term and produces the linear cross-lane
+\[
+ D_B=\xi_Bp+\rho_B=\Del\sigma\,(x_1-B),
+\]
+with its own closed doubling recurrence. Combining the root-count state of each reflected sheet with this linear cross-lane labels the two previously unordered producer roots without constructing them.
+
+The final selector joins these labeled $U$ and $V$ shell reports to an admissible next-producer shell constraint while using the deterministic $\Del$ state as a mixed-state guard. In planted Puzzle-140-range controls at producer depths $79,80,81$, labeled $U/V$ dyadic shell pairs distinguished the two synchronized candidates in $89.06\%$, $85.94\%$, and $86.72\%$ of samples respectively, with zero root-label failures. This paper does not claim recovery of the Puzzle-140 scalar. The remaining application question is whether the public Puzzle-140 carrier already attaches, or can directly compile, the admissible $U/V$ producer-shell pair required by the final join.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+\section{Purpose and scope}
+The objective is not to create a second discrete-logarithm search tree. The objective is to retain enough quotient--remainder, point, and boundary information that scalar halving can be represented as a finite relational transport and that incorrect producer orientations can be rejected before an absolute scalar index is reconstructed.
+
+The motivating bounded regime is the low Puzzle-140 producer interval
+\[
+2^{138}\le d<2^{139},
+\]
+obtained after the first parity-conditioned producer step. The exact public attachment of the final admissible next-producer $U/V$ shell pair is deliberately left outside the theorem proved here. The present paper establishes the carrier algebra, the root-free labeling mechanism, and controlled discrimination measurements.
+
+Three logical categories are kept separate throughout:
+\begin{enumerate}[label=(\roman*)]
+\item exact algebraic identities, independent of experiment;
+\item complete or sampled implementation audits of those identities;
+\item open attachment and scaling statements for the actual Puzzle-140 public target.
+\end{enumerate}
+
+\section{Curve, order, and producer notation}
+Let
+\[
+E/\F_p: y^2=x^3+7
+\]
+be secp256k1, with generator $G$ of prime order
+\[
+n=\texttt{FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFEBAAEDCE6AF48A03BBFD25E8CD0364141}_{16}.
+\]
+The field prime is
+\[
+p=\texttt{FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFEFFFFFC2F}_{16}.
+\]
+The distinction between $p$ and $n$ is essential. Scalar quotient--remainder carriers are taken relative to $n$; ordinary coordinate shell classifiers are taken relative to the canonical field interval $[0,p-1]$.
+
+For an integer scalar $d$ define
+\[
+D=[d]G.
+\]
+The canonical producer map is
+\[
+d' = \frac{d-b}{2},\qquad b=d\bmod 2,
+\]
+and therefore
+\[
+D'=[2^{-1}](D-bG),
+\]
+where $2^{-1}$ is taken modulo the odd order $n$ at the point level. The integer producer interpretation is retained separately from the group-theoretic existence of a half.
+
+\section{Closed cubic/square quotient--remainder producer state}
+The base integer carrier is
+\begin{equation}
+\boxed{
+\mathcal S(d)=(d;q,Z,h,s),\qquad
+ d^3+7=qn+Z,\quad d^2=hn+s,
+}
+\label{eq:qzhs-state}
+\end{equation}
+with canonical remainders $0\le Z,s<n$.
+
+Since $n$ is odd,
+\[
+d^3+7\equiv d+1\pmod 2,
+\]
+so
+\begin{equation}
+\boxed{b=(q+Z+1)\bmod2=d\bmod2.}
+\label{eq:producer-bit}
+\end{equation}
+
+Write
+\[
+h=4H+u,\qquad 0\le u<4,
+\]
+and
+\[
+q=8Q+r,\qquad 0\le r<8.
+\]
+The exact square transport is
+\begin{align}
+T_s&=\frac{un+s-b(2d-1)}4,\\
+T_s&=\eta_s n+s',\qquad \eta_s\in\{-1,0\},\\
+h'&=H+\eta_s.
+\end{align}
+The exact cubic transport is obtained from
+\begin{align}
+r-3bh&=8L+\delta,\qquad 0\le\delta<8,\\
+T_q&=\frac{\delta n+Z+49-b-3bs+3bd}{8},\\
+T_q&=\eta_qn+Z',\qquad \eta_q\in\{-1,0,1\},\\
+q'&=Q+L+\eta_q.
+\end{align}
+The next state is
+\[
+\mathcal S(d')=(d';q',Z',h',s').
+\]
+
+The associated point recurrence is
+\begin{align}
+D'&=[2^{-1}](D-bG),\\
+S'&=[4^{-1}](S+bG-2bD),\\
+Z'&=[8^{-1}](Z+(49-b)G-3bS+3bD),\\
+H'&=[4^{-1}](H-uG)+\eta_sG,\\
+Q'&=[8^{-1}](Q-3bH-\delta G)+\eta_qG.
+\end{align}
+A $20{,}000$-sample, depth-$67$ audit covered $1{,}340{,}000$ transitions with zero recurrence failures, together with $1{,}000{,}000$ residue-point checks with zero failures.
+
+\section{Dual-sheet companion offsets without an independent branch tree}
+Set
+\[
+C_-:=\frac{n-1}{2},\qquad C_+:=\frac{n+1}{2}=C_-+1.
+\]
+For the two producer-sheet interpretations, one low scalar $d$ is accompanied by the canonical companion
+\[
+e=d+C,
+\]
+where $C$ is one of the two fixed half-order offsets selected by the initial sheet orientation.
+
+Let
+\[
+c=d\bmod2,
+\qquad c^\star=e\bmod2.
+\]
+If
+\[
+C=2K+t,\qquad t\in\{0,1\},
+\]
+then
+\[
+c^\star=c\oplus t
+\]
+and direct halving gives
+\begin{equation}
+\boxed{
+C'=K+ct=\left\lfloor\frac C2\right\rfloor+c(C\bmod2).
+}
+\label{eq:companion-offset-step}
+\end{equation}
+At the point level,
+\begin{align}
+D'&=[2^{-1}](D-cG),\\
+E'&=[2^{-1}](E-c^\star G),
+\end{align}
+and
+\[
+E'=D'+[C']G.
+\]
+Thus the companion does not require an independent producer-bit stream. One low trajectory plus the scalar offset $C$ determines the companion trajectory.
+
+A $20{,}000$-sample, depth-$67$ coupled audit produced $1{,}340{,}000$ transitions with zero failures. A separate $50{,}000$-sample block-law audit also had zero failures.
+
+\subsection{Block form and the unique sheet-differential boundary}
+Let
+\[
+r_j=d\bmod 2^j,
+\]
+and write
+\[
+C_\beta=Q_{\beta,j}2^j+R_{\beta,j}.
+\]
+Then the companion-minus-low quotient after $j$ producer steps is
+\[
+C_{\beta,j}=Q_{\beta,j}+\eps_{\beta,j},
+\]
+where
+\begin{equation}
+\boxed{
+\eps_{\beta,j}=1\iff r_j+R_{\beta,j}\ge 2^j.
+}
+\label{eq:block-carry}
+\end{equation}
+Because $C_+=C_-+1$ and $C_-$ is even, the two sheet carries differ at only one residue. Define
+\[
+\Del\eps_j:=\eps_{+,j}-\eps_{-,j}.
+\]
+Then
+\begin{equation}
+\boxed{
+\Del\eps_j=1\iff r_j=\tau_j,
+\qquad
+\tau_j\equiv-C_+\pmod{2^j}.
+}
+\label{eq:tau-boundary}
+\end{equation}
+Equivalently,
+\begin{equation}
+\boxed{
+\Del\eps_j=1\iff 2^j\mid d+C_+.
+}
+\label{eq:linear-boundary}
+\end{equation}
+The entire family of sheet-differential boundary tests is therefore nested rather than independent.
+
+\section{Cubic cross-cancellation of the companion boundary}
+The linear boundary in \eqref{eq:linear-boundary} can be attached directly to the cubic QR whole.
+
+\begin{lemma}[2-adic preservation under the cubic companion]
+For every integer $d$,
+\[
+\boxed{
+\vTwo(d^3+C_+^3)=\vTwo(d+C_+).
+}
+\]
+\end{lemma}
+\begin{proof}
+Factor
+\[
+d^3+C_+^3=(d+C_+)(d^2-dC_++C_+^2).
+\]
+Since $C_+$ is odd, whenever $d+C_+$ is even the second factor is
+\[
+1-1+1\equiv1\pmod2.
+\]
+If $d+C_+$ is odd, both valuations are already zero.
+\end{proof}
+
+Since
+\[
+d^3=qn+Z-7,
+\]
+we obtain
+\begin{equation}
+\boxed{
+\Del\eps_j
+=
+\Ind\!\left[2^j\mid qn+Z-7+C_+^3\right].
+}
+\label{eq:cubic-boundary}
+\end{equation}
+Define
+\begin{equation}
+\boxed{
+\nu_C:=\vTwo(qn+Z-7+C_+^3)=\vTwo(d+C_+).
+}
+\label{eq:nuC}
+\end{equation}
+Then the entire sheet-differential word is
+\begin{equation}
+\boxed{
+\Del\eps_j=\Ind[j\le\nu_C].
+}
+\label{eq:nested-word}
+\end{equation}
+Thus the companion boundary family compresses to one bounded valuation report.
+
+\subsection{The root-normalization carries disappear}
+The root recurrence contains the auxiliary carries $L,\delta,\eta_q$. They are representation carries, not independent companion information.
+
+Indeed,
+\begin{align}
+8(q'n+Z'-7)
+&=qn+Z-7-3b(hn+s)+3bd-b\\
+&=(d-b)^3.
+\end{align}
+Hence
+\begin{equation}
+\boxed{
+L,\delta,\eta_q
+\text{ cancel exactly when the cubic whole is reassembled.}
+}
+\label{eq:root-carry-cancel}
+\end{equation}
+A $1{,}340{,}000$-transition audit had zero cross-cancellation failures. The boundary equivalence was also exhaustively checked on all residues for $j=1,\ldots,16$ with zero failures.
+
+\section{Odd-unit elimination of the linear/cubic paired carrier}
+Define
+\begin{equation}
+A=d+C_+,
+\qquad
+\mathfrak b=d^2-dC_++C_+^2,
+\label{eq:A-bfactor}
+\end{equation}
+and
+\[
+W=d^3+C_+^3=A\mathfrak b.
+\]
+The associated scalar-points are
+\[
+U=[A]G,
+\qquad
+V=[W]G,
+\qquad
+B_P=[\mathfrak b]G.
+\]
+
+\begin{lemma}[Permanent odd orientation]
+\[
+\boxed{\mathfrak b\equiv1\pmod2.}
+\]
+\end{lemma}
+\begin{proof}
+Modulo $2$,
+\[
+\mathfrak b\equiv d^2-d+1\equiv1.
+\]
+\end{proof}
+
+At depth $j$ write
+\begin{align}
+A&=2^ju_j+r_j^U,\\
+W&=2^jv_j+r_j^V.
+\end{align}
+Then
+\begin{equation}
+\boxed{
+r_j^V\equiv \mathfrak b\,r_j^U\pmod{2^j}.}
+\label{eq:odd-unit-residue}
+\end{equation}
+Because $\mathfrak b$ is a unit modulo every power of two,
+\begin{equation}
+\boxed{
+\min(\vTwo(r_j^U),j)=\min(\vTwo(r_j^V),j).
+}
+\label{eq:shell-equivalence}
+\end{equation}
+In particular,
+\[
+r_j^U=0\iff r_j^V=0.
+\]
+Therefore the full residue pair is quotiented, for the 2-adic boundary problem, by the odd-unit orbit
+\[
+\lambda_j:=\min(\vTwo(r_j^U),j)=\min(\vTwo(r_j^V),j).
+\]
+The boundary-only state is
+\[
+\chi_j:=\Ind[r_j^U=0]=\Ind[r_j^V=0].
+\]
+
+While $\chi_j=1$,
+\[
+v_j=\mathfrak b u_j
+\]
+and therefore
+\begin{equation}
+\boxed{u_j\bmod2=v_j\bmod2.}
+\label{eq:synchronized-bits}
+\end{equation}
+At the first failed divisibility boundary $\nu=\vTwo(A)$,
+\begin{equation}
+\boxed{
+r_{\nu+1}^U=r_{\nu+1}^V=2^\nu.}
+\label{eq:first-failed-edge}
+\end{equation}
+A $20{,}000$-sample audit found zero failures in oddness, shell equivalence, active parity synchronization, first-edge equality, or the boundary recurrence.
+
+\section{Relative producer grammar and elimination of mixed states}
+Let the active scalar lifts be
+\[
+U_j=[u_j]G,
+\qquad
+V_j=[v_j]G,
+\]
+with the common producer bit
+\[
+b_j=u_j\bmod2=v_j\bmod2.
+\]
+For hypothetical child labels $c,e\in\{0,1\}$ define
+\begin{align}
+U_j^{(c)}&=[2^{-1}](U_j-cG),\\
+V_j^{(e)}&=[2^{-1}](V_j-eG).
+\end{align}
+Set
+\[
+\Del_j:=V_j-U_j.
+\]
+Then
+\begin{equation}
+\boxed{
+V_j^{(e)}-U_j^{(c)}
+=[2^{-1}]\bigl(\Del_j+(c-e)G\bigr).
+}
+\label{eq:four-child-relative}
+\end{equation}
+Hence
+\begin{align}
+(0,0)&\mapsto [2^{-1}]\Del_j,\\
+(1,1)&\mapsto [2^{-1}]\Del_j,\\
+(1,0)&\mapsto [2^{-1}]\Del_j+[2^{-1}]G,\\
+(0,1)&\mapsto [2^{-1}]\Del_j-[2^{-1}]G.
+\end{align}
+The two synchronized children collapse to one relative point. The two mixed children are displaced by the fixed half-generator.
+
+Now define
+\[
+\Sig_j:=V_j+U_j.
+\]
+For the true synchronized bit $b_j$,
+\begin{equation}
+\boxed{
+\Del_{j+1}=[2^{-1}]\Del_j,
+\qquad
+\Sig_{j+1}=[2^{-1}]\Sig_j-b_jG.
+}
+\label{eq:sigma-delta-rec}
+\end{equation}
+Thus all remaining Boolean uncertainty has been pushed into the $\Sig$ channel, while the $\Del$ channel is deterministic.
+
+At the scalar level,
+\[
+\delta_j=v_j-u_j=(\mathfrak b-1)u_j
+\]
+is always even. Therefore the relative producer bit is structurally fixed to zero. If
+\[
+\delta_j^3+7=q_j^\Del n+Z_j^\Del,
+\]
+then
+\begin{equation}
+\boxed{
+(q_j^\Del+Z_j^\Del+1)\bmod2=0.
+}
+\label{eq:relative-qz-even}
+\end{equation}
+A $100{,}000$-state audit of the four-child identities, relative parity, and the $(\Sig,\Del)$ basis recurrence had zero failures.
+
+\section{A deterministic known-coordinate $X/Y$ strip on the $\Del$ rail}
+Because
+\[
+\Del_{j+1}=[2^{-1}]\Del_j,
+\]
+the relative channel can manufacture public known-coordinate QR rows without a Boolean branch.
+
+Let
+\[
+\Del_0=[\delta_0]G,
+\qquad
+a_j=2^{-j}\pmod n,
+\]
+so
+\[
+\Del_j=[a_j\delta_0]G.
+\]
+For the visible coordinates of $\Del_j$ write
+\[
+x_j=q_j^xn+X_j,
+\qquad
+y_j=q_j^yn+Y_j.
+\]
+The re-embedded known points
+\[
+[X_j]G,
+\qquad [Y_j]G
+\]
+carry affine labels $(0,X_j)$ and $(0,Y_j)$ relative to the formal unknown $\delta_0$.
+
+For fixed $k\in\{2,3,5\}$ set
+\[
+c_{j,k}:=X([k]\Del_j)
+\]
+and define
+\begin{equation}
+R_{j,k}:=[k]\Del_j-[c_{j,k}]G.
+\label{eq:delta-residual}
+\end{equation}
+Then
+\begin{equation}
+\boxed{
+R_{j,k}=[ka_j\delta_0-c_{j,k}]G,
+}
+\label{eq:delta-affine-label}
+\end{equation}
+so every level produces four affine rows and eight known-coordinate pivot rows: a fixed $12$-row width and branching factor $1$.
+
+A $67$-level secp256k1 audit produced $268$ affine rows and $536$ known-coordinate rows with zero label failures, but no nondegenerate affine-known relation. On $250$ sampled targets of the supplied 17-bit control curve, a $64$-level narrow strip produced a nonzero affine-known hit on $246/250=98.4\%$ of targets. This is not the complete branching certification of the earlier point-derived matrix grammar; it is a different, linear-width construction.
+
+\section{Shared-$\Del$ pivots and the relative branch-error bit}
+The deterministic $\Del$ coordinate constant should be shared by both $\Sig$ candidates rather than regenerated independently.
+
+For a fixed odd $k$ define
+\[
+c_{j,k}=X([k]\Del_{j+1}),
+\]
+\[
+R_{j,k}^\Del=[k]\Del_{j+1}-[c_{j,k}]G,
+\]
+and, for candidate $b\in\{0,1\}$,
+\[
+C_{j,k}^{(b)}=[k]\Sig_{j+1}^{(b)}-[c_{j,k}]G.
+\]
+At the scalar level let
+\[
+r_{j,k}=k\delta_{j+1}-c_{j,k},
+\qquad
+s_{j,k}^{(b)}=k\sigma_{j+1}^{(b)}-c_{j,k}.
+\]
+Then
+\begin{equation}
+\boxed{
+s_{j,k}^{(b)}-r_{j,k}=k(u_j-b),}
+\label{eq:shared-pivot-minus}
+\end{equation}
+and
+\begin{equation}
+\boxed{
+s_{j,k}^{(b)}+r_{j,k}+2c_{j,k}=k(v_j-b).}
+\label{eq:shared-pivot-plus}
+\end{equation}
+For odd $k$ define the error bit
+\[
+\eps_b:=\parity(u_j)\oplus b.
+\]
+Then
+\begin{equation}
+\boxed{
+\parity(s_{j,k}^{(b)}-r_{j,k})
+=
+\parity(s_{j,k}^{(b)}+r_{j,k}+2c_{j,k})
+=
+\eps_b.
+}
+\label{eq:error-bit}
+\end{equation}
+Consequently
+\[
+\eps_0\oplus\eps_1=1.
+\]
+The correct synchronized candidate is exactly the one with $\eps_b=0$.
+
+The multiplier $k=2$ is a consistency lane rather than a selector, since it makes both differences even. The multipliers $k=3,5$ preserve the error parity. The cleanest primary channel is actually $k=1$, for which
+\[
+E_{j,1}^{-,(b)}=
+\Sig_{j+1}^{(b)}-\Del_{j+1}=[u_j-b]G
+\]
+and there is no scalar-order wrap in the active bounded interval.
+
+A $100{,}000$-state audit of \eqref{eq:shared-pivot-minus}--\eqref{eq:error-bit} had zero failures.
+
+\section{Why the fixed-width QR strip was not enough at depths 79--81}
+The earlier scale estimate suggested that the first useful secp256k1 regime should be near producer depth $79$--$81$. A targeted experiment therefore constructed the fixed-width strip through those levels but intentionally did not test for earlier closure.
+
+Four planted Puzzle-140-range controls were chosen with
+\[
+\vTwo(d+C_+)=81,
+\]
+so the true active bits at producer depths $79,80,81$ were respectively
+\[
+0,0,1.
+\]
+For $k\in\{3,5\}$ and both candidate bits, $48$ candidate packets were tested. At each requested target depth, only relations involving a newly materialized row were considered.
+
+\begin{table}[ht]
+\centering
+\caption{Targeted fixed-width QR-strip probe.}
+\begin{tabular}{crrrr}
+\toprule
+Depth & packets & $\eps=0$ & $\eps=1$ & nondegenerate relations\\
+\midrule
+79 & 16 & 8 & 8 & 0\\
+80 & 16 & 8 & 8 & 0\\
+81 & 16 & 8 & 8 & 0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+All target-layer coordinate quotients by $n$ were zero, and no individual coordinate-remainder parity field was an exact $\eps_b$ decider across the controls. This negative result is structurally useful: merely extending the $12$-row strip to the expected depth does not reproduce the breadth of the full point-derived QR matrix. A different observable is required.
+
+\section{Root-free reflected $x$-shell boundary states}
+We now import the root-free shell classifier for reflected transition pairs \cite{rootfree}. Let a reflected pair have canonical outgoing coordinates $z_1,z_2\in[0,p-1]$. Their reduced symmetric quadratic is
+\[
+Z^2-SZ+C=0\pmod p.
+\]
+Retain the unique integer lifts
+\[
+\sigma=z_1+z_2=S+\epsilon p,
+\qquad
+\pi=z_1z_2=C+\kappa p.
+\]
+For an ordinary boundary $B$ define
+\begin{equation}
+H_B=(B-z_1)(B-z_2)=B^2-B\sigma+\pi.
+\label{eq:HB}
+\end{equation}
+Writing
+\[
+B^2-BS+C=q_Bp+r_B,
+\qquad 0\le r_B<p,
+\]
+gives
+\begin{equation}
+\boxed{
+H_B=\eta_Bp+r_B,
+\qquad
+\eta_B=q_B+\kappa-B\epsilon.
+}
+\label{eq:eta-rootfree}
+\end{equation}
+The derivative report is
+\[
+J_B=2B-\sigma.
+\]
+The sign of $H_B$ distinguishes straddle from same-side placement; $J_B$ distinguishes the two same-side orientations. The root-count function
+\[
+N(B)=\#\{z_i:z_i<B\}
+\]
+therefore follows directly from $(\eta_B,r_B,J_B)$.
+
+For dyadic boundaries $B,2B,4B,\ldots$, the boundary state transports by
+\begin{align}
+(\tau_B,r_{2B})
+&=\divm\bigl(r_B+B(3B-S),p\bigr),\\
+\eta_{2B}&=\eta_B+\tau_B-B\epsilon,\\
+J_{2B}&=J_B+2B.
+\end{align}
+The source classifier was exhaustively audited on $32{,}585$ nonexceptional reflected pairs of the supplied 17-bit curve across all $17$ dyadic boundaries: $553{,}945$ classifications with zero failures \cite{rootfree}.
+
+\section{The $\Del$ shell as a mixed-state guard}
+Let
+\[
+H_G=[2^{-1}]G,
+\qquad
+D_j=\Del_{j+1}.
+\]
+The synchronized difference child is $D_j$. The two mixed children are
+\[
+D_j\pm H_G.
+\]
+These form a reflected pair around the center $D_j$ and can therefore be classified root-free.
+
+A direct dyadic-shell cross-intersection was tested on $256$ Puzzle-140-range controls per depth with $\vTwo(d+C_+)=81$. The fraction for which both mixed states lay outside the admissible synchronized difference shell was
+\begin{center}
+\begin{tabular}{c|ccc}
+\toprule
+Depth & 79 & 80 & 81\\
+\midrule
+full mixed-state shell rejection & $53.52\%$ & $51.95\%$ & $46.88\%$\\
+\bottomrule
+\end{tabular}
+\end{center}
+with zero root-free shell-classifier audit failures.
+
+More strongly, at the exact boundary $B=x(D_j)$ a mixed root can share the synchronized $x$-coordinate only at the exceptional points
+\[
+D_j=\pm[2^{-2}]G.
+\]
+Thus the $\Del$ boundary state is a proof-grade guard against mixed producer orientation. However, a common shift
+\[
+(U,V)\mapsto(U-H_G,V-H_G)
+\]
+leaves $V-U$ invariant. Therefore no $\Del$-only state can distinguish the remaining synchronized $00$ versus $11$ choice.
+
+\section{Cross-cancellation of adjacent boundary quotient lanes}
+The remaining common bit is attacked by joining adjacent root-free $E$ sheets rather than by asking for a point collision.
+
+For the primary $k=1$ channel, two adjacent candidate sheets have reflected root sets
+\[
+\{x_0,x_1\},
+\qquad
+\{x_1,x_2\}.
+\]
+Let their root-free boundary wholes be
+\[
+H_B^{(0)}=\eta_B^{(0)}p+r_B^{(0)},
+\qquad
+H_B^{(1)}=\eta_B^{(1)}p+r_B^{(1)}.
+\]
+Normalize the remainder difference by
+\[
+(\chi_B,\rho_B)=\divm(r_B^{(0)}-r_B^{(1)},p),
+\]
+and define
+\begin{equation}
+\boxed{
+\xi_B=\eta_B^{(0)}-\eta_B^{(1)}+\chi_B.
+}
+\label{eq:xi-def}
+\end{equation}
+Then
+\begin{equation}
+\boxed{
+D_B:=\xi_Bp+\rho_B=H_B^{(0)}-H_B^{(1)}.
+}
+\label{eq:cross-whole}
+\end{equation}
+The $B^2$ term cancels. Let
+\[
+\Del\sigma=\sigma_0-\sigma_1=J_B^{(1)}-J_B^{(0)}=x_0-x_2.
+\]
+Since
+\[
+\pi_0-\pi_1=x_1(x_0-x_2),
+\]
+we obtain the central factorization
+\begin{equation}
+\boxed{
+D_B=\Del\sigma\,(x_1-B).
+}
+\label{eq:linear-cross-factor}
+\end{equation}
+Thus two quadratic boundary classifiers collapse to one linear boundary classifier.
+
+If $\Del\sigma\ne0$ then
+\[
+x_1=B+\frac{D_B}{\Del\sigma},
+\]
+but explicit division is unnecessary for boundary placement:
+\begin{equation}
+\boxed{
+x_1<B\iff D_B\Del\sigma<0.}
+\label{eq:shared-root-side}
+\end{equation}
+The joined lane itself transports without the separate lift lanes:
+\begin{align}
+(\tau_B^\times,\rho_{2B})
+&=\divm(\rho_B-B\Del\sigma,p),\\
+\xi_{2B}&=\xi_B+\tau_B^\times.
+\end{align}
+After the two individual boundary states have been formed, $\epsilon$ and $\kappa$ cancel from the operational cross recurrence.
+
+A $100{,}000$-triple integer-root audit had zero failures in normalized difference, the factorization \eqref{eq:linear-cross-factor}, recovery of the shared root, derivative extraction of $\Del\sigma$, or the doubling recurrence.
+
+\section{Root-free labeling of the $U$ and $V$ producer candidates}
+The cross-lane solves the labeling problem left open by the unordered reflected classifier.
+
+Define the adjacent $U$ producer family
+\[
+U^{(t)}=[2^{-1}](U_j-tG),
+\qquad t=0,1,2.
+\]
+The first two reflected sheets are
+\[
+\mathcal B^{U,0}:\{x(U^{(0)}),x(U^{(1)})\},
+\]
+\[
+\mathcal B^{U,1}:\{x(U^{(1)}),x(U^{(2)})\}.
+\]
+Write
+\[
+x_0=x(U^{(0)}),\quad x_1=x(U^{(1)}),\quad x_2=x(U^{(2)}).
+\]
+The root-free classifier gives
+\[
+N_0^U(B)=\Ind[x_0<B]+\Ind[x_1<B].
+\]
+The adjacent-sheet cross-lane gives, by \eqref{eq:shared-root-side},
+\begin{equation}
+\boxed{
+I_1^U(B):=\Ind[x_1<B]=\Ind[D_B^U\Del\sigma_U<0].
+}
+\label{eq:label-shared-U}
+\end{equation}
+Therefore
+\begin{equation}
+\boxed{
+I_0^U(B)=N_0^U(B)-I_1^U(B).
+}
+\label{eq:label-other-U}
+\end{equation}
+The previously unordered reflected pair is now labeled by candidate bit.
+
+For the dyadic shell
+\[
+X_i=[2^i,2^{i+1}),
+\]
+define
+\begin{equation}
+\boxed{
+\chi_i^{U,b}=I_b^U(2^{i+1})-I_b^U(2^i),
+\qquad b\in\{0,1\}.
+}
+\label{eq:U-shell-word}
+\end{equation}
+This produces two labeled root-free shell reports
+\[
+\mathscr X_U^{(0)},\qquad \mathscr X_U^{(1)}.
+\]
+
+The same construction applied to the $V$ side gives
+\[
+\mathscr X_V^{(0)},\qquad \mathscr X_V^{(1)}.
+\]
+No outgoing producer root needs to be constructed for the classification theorem itself.
+
+\section{Admissible $U/V$ shell join and the synchronized bit}
+Let
+\[
+\mathcal A_{j+1}^U,
+\qquad
+\mathcal A_{j+1}^V
+\]
+be the admissible next-producer shell constraints carried by the external producer state. These may be singleton shells or richer admissibility predicates.
+
+Define
+\begin{align}
+A_U(b)&=\Ind[\mathscr X_U^{(b)}\models\mathcal A_{j+1}^U],\\
+A_V(b)&=\Ind[\mathscr X_V^{(b)}\models\mathcal A_{j+1}^V].
+\end{align}
+The synchronized candidate predicate is
+\begin{equation}
+\boxed{
+\Gamma_b=A_U(b)A_V(b).
+}
+\label{eq:Gamma-b}
+\end{equation}
+The deterministic $\Del$ carrier supplies the guard
+\[
+D(c,e)=0\qquad(c\ne e),
+\]
+so the full four-state predicate
+\[
+\Gamma_{c,e}=A_U(c)A_V(e)D(c,e)
+\]
+reduces to the two synchronized states $b=0,1$.
+
+\begin{theorem}[Labeled producer-shell selector]
+Assume the active odd-unit carrier, the deterministic $\Del$ guard, the two adjacent root-free $U$ and $V$ sheet states, and admissibility predicates $\mathcal A_{j+1}^U,\mathcal A_{j+1}^V$. Then:
+\begin{align*}
+\Gamma_0=1,\ \Gamma_1=0&\implies b_j=0,\\
+\Gamma_0=0,\ \Gamma_1=1&\implies b_j=1.
+\end{align*}
+If $\Gamma_0=\Gamma_1=1$, the attached shell constraints are insufficient at that resolution. If both vanish, the attached admissibility state is inconsistent with the two synchronized producer candidates or is missing a required lift/boundary lane.
+\end{theorem}
+
+\begin{proof}
+The $\Del$ guard removes $c\ne e$. Equations \eqref{eq:label-shared-U}--\eqref{eq:U-shell-word} and their $V$ analogues label the root-free shell reports by the common candidate bit. The only surviving candidate is therefore the synchronized $b$ whose labeled $U$ and $V$ shell reports both satisfy the attached admissibility predicates.
+\end{proof}
+
+\section{Depth-79/80/81 discrimination audit}
+The final labeled-shell join was audited on $128$ planted Puzzle-140-range controls per depth with
+\[
+\vTwo(d+C_+)=81.
+\]
+Thus the true bits were $0,0,1$ at producer depths $79,80,81$ respectively.
+
+For each sample, both $U$ and $V$ adjacent-sheet triples were classified across all $256$ dyadic field boundaries. The cross-lane root label was compared against the directly materialized root only for audit. There were
+\[
+\boxed{0\text{ root-count label failures}}
+\]
+and
+\[
+\boxed{0\text{ degenerate outer-root cases}}
+\]
+in the control family. This corresponds to $128\cdot3\cdot2\cdot256=196{,}608$ lane-boundary label checks.
+
+To measure discrimination power, the admissible $U/V$ shell pair was taken to be the planted true next-producer shell pair. This does not constitute a public attachment of that pair; it measures what the join can do once such a constraint is attached.
+
+\begin{table}[ht]
+\centering
+\caption{Labeled producer-shell discrimination in the Puzzle-140-range control family.}
+\begin{tabular}{crrrr}
+\toprule
+Depth & $U$ separates & $V$ separates & $(U,V)$ pair separates & pair fraction\\
+\midrule
+79 & 92/128 & 83/128 & 114/128 & $89.06\%$\\
+80 & 82/128 & 81/128 & 110/128 & $85.94\%$\\
+81 & 81/128 & 80/128 & 111/128 & $86.72\%$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The ambiguous same-$(U,V)$-shell counts were $14$, $18$, and $17$ respectively. Thus the pair of labeled producer shells is substantially more discriminating than either producer shell alone.
+
+\section{Compiled carrier theorem}
+The preceding reductions can be summarized as one finite carrier.
+
+\begin{theorem}[Relative producer-shell reconciliation]
+Within the active companion interval, define
+\[
+C_+=\frac{n+1}{2},\qquad
+A=d+C_+,\qquad
+\mathfrak b=d^2-dC_++C_+^2,
+\]
+\[
+U=[A]G,
+\qquad
+V=[A\mathfrak b]G,
+\qquad
+\Sig=V+U,
+\qquad
+\Del=V-U.
+\]
+Then:
+\begin{enumerate}[label=(\roman*)]
+\item the sheet-differential companion boundary is determined by one valuation,
+\[
+\Del\eps_j=\Ind[j\le\vTwo(qn+Z-7+C_+^3)];
+\]
+\item the cubic root carries $L,\delta,\eta_q$ cancel after reassembly;
+\item $\mathfrak b$ is odd and is eliminated from every active 2-adic boundary question by odd-unit quotienting;
+\item the relative state is deterministic,
+\[
+\Del_{j+1}=[2^{-1}]\Del_j,
+\]
+and the only remaining Boolean uncertainty is
+\[
+\Sig_{j+1}=[2^{-1}]\Sig_j-b_jG;
+\]
+\item mixed child states are the two displaced difference points
+\[
+[2^{-1}]\Del_j\pm[2^{-1}]G
+\]
+and are excluded by the $\Del$ guard;
+\item adjacent root-free $U$ and $V$ producer sheets admit a cross-cancelled linear boundary state
+\[
+D_B=\Del\sigma(x_1-B),
+\]
+which labels the shared producer root;
+\item the root-count state of each reflected sheet therefore yields labeled dyadic shell reports $\mathscr X_U^{(b)},\mathscr X_V^{(b)}$ without constructing the individual roots;
+\item once admissible next-producer shell constraints $\mathcal A^U,\mathcal A^V$ are attached, the surviving synchronized bit is determined whenever exactly one
+\[
+\Gamma_b=
+\Ind[\mathscr X_U^{(b)}\models\mathcal A^U]
+\Ind[\mathscr X_V^{(b)}\models\mathcal A^V]
+\]
+is nonzero.
+\end{enumerate}
+\end{theorem}
+
+The theorem is a reconciliation statement, not a complexity theorem. Its important feature is that the carrier dimensions do not grow with producer ancestry: independent sheet bits, the odd multiplicative factor, the mixed producer states, and the separate boundary lift lanes all admit exact quotienting or cross-cancellation.
+
+\section{Negative and discarded selectors}
+Several negative results materially shaped the final construction.
+
+\subsection{Odd-sheet coordinate closeness is not by itself a selector}
+A public odd-sheet search found a $120$-bit coordinate-residue pair with difference
+\[
+\delta=283879171277425283581198955814590
+\]
+($108$ bits) under the transform parameters $m=17$, $a_0=-32$, $a_1=-24$ in the $y$ coordinate. The two residues also admit an adjacent-quotient/common-remainder decomposition. This is valid public structure, but it does not by itself identify the hidden producer quotient. The subsequent development therefore replaced coordinate closeness with exact companion and shell relations.
+
+\subsection{The fixed-width $\Del$ QR strip does not inherit the full matrix-depth claim}
+The complete point-derived QR matrix grammar is known, on the supplied prime-order control curves, to isolate every nonidentity point by depth at most five through $19$ bits and at most six through $22$ bits \cite{boundedqr}. The deterministic $\Del$ strip is much narrower. Its negative depth-$79/80/81$ result must therefore not be interpreted as a test of the full exponentially branching grammar.
+
+\subsection{A $\Del$-only state cannot resolve the common synchronized bit}
+The symmetry
+\[
+(U,V)\mapsto(U-H,V-H)
+\]
+leaves $V-U$ unchanged. Hence no amount of refinement of a purely $\Del$-derived invariant can distinguish the final synchronized $00$ versus $11$ choice. The labeled $U/V$ shell attachment is not optional; it is precisely the non-$\Del$-invariant information required by the final selector.
+
+\section{Computational audit summary}
+\small
+\begin{longtable}{p{0.30\textwidth}p{0.22\textwidth}p{0.08\textwidth}p{0.28\textwidth}}
+\caption{Summary of implementation audits used in this paper.}\\
+\toprule
+Construction & Samples/checks & Failures & Comment\\
+\midrule
+\endfirsthead
+\toprule
+Construction & Samples/checks & Failures & Comment\\
+\midrule
+\endhead
+Closed $(q,Z,h,s)$ producer recurrence & $1{,}340{,}000$ transitions & 0 & depth $67$, $20{,}000$ planted samples\\
+Dual-sheet companion recurrence & $1{,}340{,}000$ transitions & 0 & companion bits derived, not branched\\
+Companion block law & $50{,}000$ blocks & 0 & multiple depths through $138$\\
+Cubic companion boundary & $1{,}340{,}000$ transitions + exhaustive $j\le16$ & 0 & valuation and carry cancellation\\
+Odd-unit elimination & $20{,}000$ samples & 0 & shell, parity, first-edge, recurrence\\
+Relative mixed-state rejection & $100{,}000$ states & 0 & four-child point identities\\
+Shared-$\Del$ pivot selector identities & $100{,}000$ states & 0 & $k=2,3,5$ lanes\\
+Root-free reflected shell classifier & $553{,}945$ pair-boundary tests & 0 & complete supplied 17-bit curve \cite{rootfree}\\
+Cross-cancelled $\eta$ join & $100{,}000$ root triples & 0 & linear factor and doubling recurrence\\
+Labeled $U/V$ root-count join & $196{,}608$ lane-boundary checks & 0 & depths $79,80,81$ controls\\
+\bottomrule
+\end{longtable}
+\normalsize
+
+\section{What has and has not been established}
+\subsection{Exact statements}
+The following are exact identities:
+\begin{enumerate}[label=(\roman*)]
+\item the dual-sheet companion offset recurrence \eqref{eq:companion-offset-step};
+\item the unique block boundary \eqref{eq:tau-boundary};
+\item the cubic valuation compression \eqref{eq:nuC};
+\item cancellation of the root-normalization carries \eqref{eq:root-carry-cancel};
+\item odd-unit shell equivalence \eqref{eq:shell-equivalence};
+\item deterministic relative transport \eqref{eq:sigma-delta-rec};
+\item shared-pivot error law \eqref{eq:error-bit};
+\item root-free boundary classification \eqref{eq:eta-rootfree};
+\item adjacent-sheet linear cross-cancellation \eqref{eq:linear-cross-factor};
+\item labeled root-count and shell formulas \eqref{eq:label-shared-U}--\eqref{eq:U-shell-word};
+\item the final admissible-shell selector \eqref{eq:Gamma-b}.
+\end{enumerate}
+
+\subsection{Controlled empirical statements}
+The numerical separation percentages at depths $79$--$81$ are measurements on planted Puzzle-140-range controls. They show the discrimination available from a correct admissible $U/V$ shell pair; they are not a theorem that the public target already carries that pair.
+
+\subsection{Open Puzzle-140 attachment question}
+The next experiment is now sharply defined:
+\begin{quote}
+Determine whether the actual public Puzzle-140 carrier already attaches, or can compile without scalar recovery, the admissible next-producer shell predicates $\mathcal A^U_{j+1}$ and $\mathcal A^V_{j+1}$ needed by the labeled shell join.
+\end{quote}
+This question is logically downstream of the present paper. A positive attachment would activate the selector theorem on the real target; a negative attachment would identify the remaining missing public lane. Neither outcome changes the exact carrier and shell results proved here.
+
+\section{Conclusion}
+The main structural lesson is that producer parity need not be treated as an independent binary tree. The companion sheet, the cubic root carries, the linear/cubic multiplicative bridge, the mixed producer states, and the root-free boundary lifts all contain redundancies that become visible only when quotient--remainder state and point state are retained together.
+
+The sequence of reductions is
+\[
+\begin{aligned}
+(q,Z,h,s)&\longrightarrow\nu_C\longrightarrow(U,V)/\text{odd units}
+\longrightarrow(\Sig,\Del),\\
+(\Sig,\Del)&\longrightarrow\text{deterministic }\Del\text{ guard}
+\longrightarrow\text{adjacent root-free }U/V\text{ sheets}
+\longrightarrow\text{labeled producer shells}.
+\end{aligned}
+\]
+The final synchronized bit is no longer an unconstrained parity variable. It is the unique candidate, when one exists, whose labeled $U$ and $V$ root-free shell reports satisfy the externally attached admissible producer-shell state.
+
+The unresolved Puzzle-140 task is therefore no longer to invent another parity heuristic. It is to attach the admissible $U/V$ shell pair to the public target carrier and test the already-compiled selector.
+
+\appendix
+\section{Selected secp256k1 companion constants}
+For
+\[
+C_-=\frac{n-1}{2},\qquad C_+=\frac{n+1}{2},
+\]
+one has
+\[
+\vTwo(C_-)=5.
+\]
+The first companion boundaries are
+\[
+\tau_1=1,\quad
+\tau_2=3,\quad
+\tau_3=7,\quad
+\tau_4=15,\quad
+\tau_5=31,
+\]
+followed by
+\[
+\tau_6=31,\quad \tau_7=95,\quad \tau_8=95.
+\]
+Selected larger values are
+\begin{align*}
+\tau_{16}&=\texttt{df5f}_{16},\\
+\tau_{32}&=\texttt{97e4df5f}_{16},\\
+\tau_{48}&=\texttt{d0b997e4df5f}_{16},\\
+\tau_{64}&=\texttt{2016d0b997e4df5f}_{16},\\
+\tau_{96}&=\texttt{a85bafe22016d0b997e4df5f}_{16},\\
+\tau_{120}&=\texttt{a8918ca85bafe22016d0b997e4df5f}_{16},\\
+\tau_{138}&=\texttt{a2a8918ca85bafe22016d0b997e4df5f}_{16}.
+\end{align*}
+
+For the compiled $138$-bit cubic boundary lane,
+\[
+\Omega_{138}=(qn+Z+\kappa_{138})\bmod2^{138},
+\]
+with
+\[
+\kappa_{138}=\texttt{f63e351f57c52178bc40d3c68833c90dda}_{16}.
+\]
+Then $\Omega_{138}\ne0$ gives
+\[
+\nu_C=\vTwo(\Omega_{138}),
+\]
+while $\Omega_{138}=0$ means $\nu_C\ge138$.
+
+\section{Implementation artifacts}
+The computational audits summarized in this paper were generated from the following project artifacts:
+\begin{itemize}
+\item \texttt{p140\_closed\_qzhs\_recurrence.py};
+\item \texttt{p140\_dual\_sheet\_companion.py};
+\item \texttt{p140\_root\_companion\_cross\_cancel.py};
+\item \texttt{p140\_odd\_unit\_carrier\_elimination.py};
+\item \texttt{p140\_relative\_producer\_mixed\_rejection.py};
+\item \texttt{p140\_delta\_xy\_qr\_strip.py};
+\item \texttt{p140\_shared\_delta\_pivot\_selector.py};
+\item \texttt{p140\_targeted\_79\_80\_81\_parity\_probe.py};
+\item \texttt{p140\_delta\_shell\_cross\_intersection.py};
+\item \texttt{p140\_eta\_cross\_cancel\_join.py};
+\item \texttt{p140\_uv\_admissible\_shell\_join.py}.
+\end{itemize}
+Hidden scalars in planted controls were used only for implementation audit and discrimination measurement; the algebraic definitions of the point and QR carriers do not depend on those hidden labels.
+
+\begin{thebibliography}{9}
+\bibitem{rootfree}
+Joseph Fredrickson,
+\emph{A Root-Free Dyadic $x$-Shell Classifier for Elliptic-Curve Reflected Transition Pairs: Integer Symmetric Lifts, Quotient--Remainder Boundary Transport, and Complete 17-Bit Certification},
+September 2026.
+
+\bibitem{boundedqr}
+Joseph Fredrickson,
+\emph{Bounded-Depth Point-Derived Quotient--Remainder Elimination},
+working technical manuscript, September 2026.
+
+\bibitem{midpoint}
+Joseph Fredrickson,
+\emph{Constructive Midpoint Scaling I},
+working technical manuscript, 2026.
+
+\bibitem{xd}
+Joseph Fredrickson,
+\emph{The $x,d$ Projection Law of Elliptic-Curve Scalar Orbits: Delayed Reduction, $y$-Elimination, and Phase Recovery in Generator-Seeded Recurrences},
+working technical manuscript, 2026.
+
+\bibitem{pca}
+Joseph Fredrickson,
+\emph{Primitive Constructive Algebra: A Pre-Coordinate Algebra of Closure, Projection, Boundary, and Causal Trace},
+draft v0.4, 2026.
+\end{thebibliography}
+
+\end{document}

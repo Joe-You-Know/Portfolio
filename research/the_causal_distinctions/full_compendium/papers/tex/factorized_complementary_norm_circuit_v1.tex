@@ -1,0 +1,105 @@
+\documentclass[9pt,letterpaper]{article}
+\usepackage[margin=0.60in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,mathtools,microtype,hyperref,array,mathrsfs,titling,titlesec}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=blue}
+\setlength{\droptitle}{-4em}
+\titlespacing*{\section}{0pt}{1.4ex plus .5ex}{.8ex plus .3ex}
+\newtheorem{theorem}{Theorem}
+\newtheorem{remark}{Remark}
+\newcommand{\Fp}{\mathbb F_p}
+\title{Factorized Complementary-Norm Circuits\\\large Exact Source-Atom-Free Doubling Without Polynomial Expansion}
+\author{Causal Mathematics --- constructive circuit audit}
+\date{October 22, 2026}
+\linespread{0.965}\selectfont
+\begin{document}
+\begin{center}
+{\Large\bfseries Factorized Complementary-Norm Circuits\par}
+{\normalsize Exact Source-Atom-Free Doubling Without Polynomial Expansion\par}
+\vspace{0.35em}
+{\small Causal Mathematics --- constructive circuit audit\quad|\quad October 22, 2026\par}
+\end{center}
+\vspace{-0.8em}
+\begin{abstract}
+We construct a lazily evaluated, source-labelled complementary-norm state that extends the coefficient-only v44 doubling law without materializing new polynomial coefficient arrays. Each doubling appends one certified homogeneous-substitution, conjugate-norm, and exact-quotient node to a directed acyclic circuit. A v44 normalizer recurrence uses one evaluation of the previous circuit at a publicly known generator multiple. Across 40 doubling stages on five prime-order curves, including secp256k1 and a distinct-order cubic, this circuit agrees with independently expanded coefficient polynomials. An additional 1,071 tests at arbitrary field coordinates, including quadratic nonresidues, verify the polynomial evaluator outside the rational-point set. The update uses $O(\log m)$ stored circuit nodes and $O(m)$ group operations to obtain the next normalizer; evaluation by the present recursion still costs $O(m)$ group operations in worst case. The exact polynomial quotient is theorem-certified and held as a circuit node, not carried out by expanding and dividing large coefficient arrays.
+\end{abstract}
+
+\section{Primitive QR convention and source algebra}
+Let $E_b:y^2=x^3+b$ over $\Fp$, $p$ odd, and let $G$ have odd prime order $n$. A field producer $Z$ retains its exact decomposition $Z=qp+r$, $0\le r<p$; certified inversion of a nonzero $r$ means recording $r\widehat r=1+q'p$. For $6m<n$, define
+\[
+F_m(X)=\prod_{j=1}^{m}(X-x_{[j]G}),\quad U_m=[m]G=(u_m,v_m),\quad K_m=-4v_m^2(F'_m(u_m))^2\ne0.
+\]
+The derivative is the formal polynomial derivative and the displayed normalizer is the v44 known-source constant. Roots and neutral occurrences retain their integer source indices; no inverse is taken at zero.
+
+Put $u=u_m$, $v=v_m$, and introduce the quadratic algebra $\mathcal A=\Fp[X,Y]/(Y^2-X^3-b)$ with
+\[
+t=(X-u)^2,\qquad s=uX(X+u)+2b,\qquad W=s-2vY.
+\]
+The $m$-homogeneous substitution
+\begin{equation}
+\mathcal H_m(X,Y)=t^mF_m(W/t)=\sum_{j=0}^mc_jW^jt^{m-j},\quad F_m(X)=\sum_{j=0}^mc_jX^j,
+\label{eq:H}
+\end{equation}
+is a polynomial expression even at $t=0$. The coefficient sum only defines its algebraic semantics; the algorithm \emph{does not construct} $c_j$ at the next stage. Form $\mathcal N_m=\mathcal H_m(X,Y)\mathcal H_m(X,-Y)$, eliminating $Y$ using $Y^2=X^3+b$.
+
+\begin{theorem}[Lazy factorized doubling]
+Under the source bounds, $\mathcal N_m$ admits the exact polynomial factorization
+\begin{equation}
+\boxed{\mathcal N_m(X)=K_m(X-u)^{2m-1}F_{2m}(X).}
+\label{eq:factor}
+\end{equation}
+Consequently $F_{2m}$ is represented without expanded coefficients by the certified circuit
+\begin{equation}
+\boxed{\mathscr F_{2m}=\operatorname{ExactQuotient}\left(\operatorname{Norm}\left[\operatorname{HomogSub}(\mathscr F_m,W,t;m)\right],\ K_m(X-u)^{2m-1}\right).}
+\label{eq:dag}
+\end{equation}
+The certificate is the v44 labelled complementary norm: in its complete factorization, the $B+j$ and $B-j$ roots have exactly the stated multiplicities, and the $j=B$ neutral branch is separately typed. The operation $\operatorname{ExactQuotient}$ is allowed only with this identity, nonzero $K_m$, and the multiplicity certificate.
+\end{theorem}
+\begin{proof}
+As a formal polynomial, $\mathcal H_m=\prod_{j=1}^{m}(s-x_{[j]G}t-2vY)$. Multiplying its conjugate and applying the complementary quadratic-atom factorization of v44 yields the $m$ pairs of roots $m+j,m-j$ and the common factor $(X-u)^{2m-1}$, with the $j=m$ neutral exception. The leading-constant certificate is $K_m$. Thus the polynomial quotient in \eqref{eq:factor} has remainder zero. Formula \eqref{eq:dag} merely retains this established quotient as a node instead of expanding $\mathcal H_m$ and dividing its coefficients.
+\end{proof}
+
+\section{Initializer, normalizer, and exact evaluation}
+Initialize $\mathscr F_1(X)=X-x_G$ and $K_1=-4y_G^2$. From $\mathscr F_m,U_m,K_m$, form $U_{2m}=2U_m$ and the known anchor $U_{3m}=U_{2m}+U_m$. The v44 recurrence gives
+\begin{equation}
+\boxed{K_{2m}=(u_{2m}-u_m)^{4m+2}\mathscr F_m(u_{3m})^2/K_m.}
+\label{eq:K}
+\end{equation}
+The normalizer update needs one point-only circuit evaluation; no source-point table, derivative coefficient packet, or individual source factors are inputs. Each inverse in \eqref{eq:K} has a prior nonzero certificate.
+
+At an affine curve point $P=(x,y)$ with $x\ne u$, the regular-chart numerical evaluator implements
+\begin{equation}
+\boxed{\mathscr F_{2m}(x)=\frac{(x-u)^{2m+1}}{K_m}\,\mathscr F_m(x_{P+U_m})\,\mathscr F_m(x_{P-U_m}).}
+\label{eq:evaluate}
+\end{equation}
+The two children are evaluated recursively on translated curve points, without knowing the query's scalar label. For the exceptional chart $x=u$, the evaluator returns the \emph{certified} zero because $u=x_{[m]G}$ is a retained root of $F_{2m}$; it does not attempt the singular rational substitutions. For the unexpanded homogeneous producer itself, $\mathcal H_m(u,y)=(2v(v-y))^m$, which also avoids $t^{-1}$. Its conjugate has $y\mapsto-y$, retaining the sign sheets.
+
+For an arbitrary $x\in\Fp$ not occurring as an affine curve abscissa, evaluate \eqref{eq:evaluate} in the quadratic field $\Fp[Y]/(Y^2-x^3-b)$. The resulting norm report lies in $\Fp$. This extends the lazy polynomial evaluator beyond ordinary rational points without manufacturing an elliptic point over $\Fp$. When $x^3+b$ is a square, use either certified affine sheet; both must produce the same $F_m(x)$. Neutral and exceptional source indices remain separately typed.
+
+\section{Complexity accounting and verified computations}
+The circuit has one new source-polynomial node per doubling, so the number of \emph{stored high-level nodes} is $O(\log m)$ and the number of scalar words per node is bounded. This is not an ordinary division-free arithmetic circuit with constant-cost primitive operators: $\operatorname{Norm}$, $\operatorname{HomogSub}$ and $\operatorname{ExactQuotient}$ have certified semantics, and their evaluation expands into field and group work. Equation \eqref{eq:K} presently costs $O(m)$ group operations per doubling (one binary two-child traversal), while direct evaluation of $\mathscr F_m(x)$ has $O(m)$ worst-case point work. Hence the construction does \emph{not} provide constant-work evaluation or discrete-logarithm inversion.
+
+Each circuit state was constructed \emph{before} producing its independently expanded coefficient oracle. We checked 40 stages on 17-bit $b=7$, 17-bit $b=6$ with a different order, 18-bit and 19-bit $b=7$, and secp256k1, at widths through 512 (17-bit) or 128 (secp256k1). The normalizer, $F_{2m}$ reports, unexpanded homogeneous $\mathcal H_m$, and conjugate norm agreed at 771 selected source queries. An additional 1,071 arbitrary-coordinate evaluations across the 17-bit $b=7$, 17-bit $b=6$, and secp256k1 curves matched independent dense polynomial evaluation; nonresidue queries used the quadratic extension. One 128-label signed cross-order conditional bridge produced 256 matching signed reports and 40 successful outside-block rejections.
+
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+Old $m$ & Lazy QR cuts & Dense QR cuts & Lazy inverses & Lazy sec & Dense sec\\
+\midrule
+8 & 138 & 2,317 & 17 & 0.000053 & 0.000636\\
+16 & 274 & 8,981 & 33 & 0.000103 & 0.002555\\
+32 & 546 & 35,365 & 65 & 0.000194 & 0.009638\\
+64 & 1,090 & 140,357 & 129 & 0.000380 & 0.038143\\
+128 & 2,178 & 559,237 & 257 & 0.000776 & 0.153830\\
+256 & 4,354 & 2,232,578 & 513 & 0.001770 & 0.602444\\
+\bottomrule
+\end{tabular}
+\end{center}
+The table reports one measured Python execution of the 17-bit $b=7$ update. QR-cut counts are not like-for-like bit-operation counts: the lazy path uses point inversions whose extended-Euclidean arithmetic is not counted as separate QR cuts, whereas powering uses explicit QR at every product; the coefficient oracle loops over dense polynomial reductions. The wall-clock measurements likewise depend on implementation and machine. Both methods produced identical tested polynomial values.
+
+\section{Conclusion and next compression target}
+The factorized norm state can be updated without the old source atoms, without all new interpolation coefficients, and without expanding $F_{2m}$. The previously unresolved bottleneck has moved to \emph{repeated circuit evaluation}: $\mathscr F_m(u_{3m})$ for the normalizer and the two-child translated evaluations in \eqref{eq:evaluate}. Sharing repeated translated subcircuits, using the v44 baby/giant progression evaluator, or deriving a compact normalizer recurrence free of an $O(m)$ query are the next well-defined tests. The current result is a theorem-certified lazy circuit representation with experimentally verified point and arbitrary-coordinate evaluations; it is not a claim of sublinear general query cost.
+
+\paragraph{Reproducibility.} The scripts \texttt{audit\_factorized\_v44\_circuit.py} and
+\texttt{audit\_factorized\_v44\_all\_x.py} are accompanied by CSV and JSON audits.
+The source theorem and exceptional charts are from \emph{Complementary-Norm Doubling and Sublinear QR Evaluation of Source-Labelled Elliptic Progressions}, v44 (2026).
+\end{document}

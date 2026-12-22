@@ -1,0 +1,122 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=0.82in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,enumitem,array,microtype}
+\usepackage[T1]{fontenc}
+\title{Complementary Signed Secants and Literal-Displacement Remainder Crossings\\\large An Exact QR Audit of the Proposed Small Public Producer (v34)}
+\author{Causal Mathematics --- computational derivation note}
+\date{21 October 2026}
+\newcommand{\QR}{\operatorname{Rem}}
+\newcommand{\F}{\mathbb F}
+\begin{document}
+\maketitle
+\begin{abstract}
+We test whether the three-valued literal-displacement carry of v30--v33 can be constrained from inexpensive, independently produced neighboring signed secant quotients. We derive a pointwise denominator-free complementary secant determinant, symmetric three-root sum and product cancellations, and the exact scalar-wrap correction to the desired remainder-crossing count. All regular identities pass 21,722 ordinate classes on a 17-bit complete orbit, samples from two larger control orbits, and ten known-scalar secp256k1 probes. However, tested short secant signatures cannot force the remainder-crossing count: an explicit same-sign, same-signature counterexample realizes all four possibilities. This is an exact positive algebraic result and a negative result for the particular proposed short producers, not an impossibility theorem for every future source-labelled operator.
+\end{abstract}
+
+\section{Typed operands and the intended crossing obligation}
+Use the curve $y^2=x^3+7$ over the prime field with canonical $p$-QR lifts, a generator $G$ of odd prime subgroup order $n$, and a public point $Q=[d]G$. Let $\phi(x,y)=(\beta x,y)$ be the known order-three automorphism; write $P_i=\phi^i(Q)=[d_i]G$ only as a \emph{verification label}, not an input to the public construction. Retain the literal scalar reports
+\[
+ S_i=n-2d_i\;=\!@\!=\;p-2y,\qquad
+ S_0+S_1+S_2=\varepsilon n,\qquad \varepsilon\in\{-1,1\}.
+\]
+Set $a=|p-2y|$, choose $t=\lfloor a/4\rfloor$ with $0<2t<a$, and use exact integer QR
+\[
+ S_i=q_i a+r_i,\quad 0\le r_i<a,\qquad
+ w_i={\bf1}[r_i<2t],\qquad h=w_0+w_1+w_2.
+\]
+For $\varepsilon n=Q_\varepsilon a+R_\varepsilon$, $0\le R_\varepsilon<a$, and $\sum_i r_i=C a+R_\varepsilon$, $C\in\{0,1,2\}$, the proved v33 band inequality is
+\begin{equation}
+ \boxed{2t(3-h)\le C a+R_\varepsilon\le h(2t-1)+(3-h)(a-1).}\tag{1}
+\end{equation}
+The unproved input to an inexpensive use of (1) is $h$, not the bound itself.
+
+\section{A direct signed secant and its denominator-free cancellation}
+Let $A=[t]G=(u,v)$ be publicly computed by doubling/addition, and write $P_i=(x_i,y)$ with $x_i=\QR_p(\beta^i x)$. On the regular chart $u\ne x_i$, the slopes for $P_i+A$ and $P_i-A$ have the same denominator:
+\[
+ \ell_i^+=\frac{v-y}{u-x_i},\qquad
+ \ell_i^-=\frac{-v-y}{u-x_i}.
+\]
+The quotient notation here describes a regular finite-field rational operation; the executable certificate uses $D_i=\QR_p(u-x_i)$ and a retained inverse witness $D_iU_i=1+\alpha_i p$. Let the translated abscissas be $X_i^+,X_i^-$, with canonical coordinate lifts. Subtracting their two point producers cancels $x_i+u$ exactly:
+\begin{equation}
+ \boxed{(X_i^+-X_i^-)(u-x_i)^2+4vy=K_i p,\qquad K_i\in\mathbb Z.}\tag{2}
+\end{equation}
+This identity holds for every regular source, and uses no scalar displacement in its evaluation. All full integer quotient producers $K_i$ are retained. The exceptional cases $u=x_i$ must use point-addition source charts, not division by zero.
+
+For the signed numerators $E^+=v-y$, $E^-=p-v-y$, retain
+\[
+ E^\pm U_i=L_i^\pm p+\mu_i^\pm,\quad 0\le\mu_i^\pm<p.
+\]
+The producer displacement is
+\begin{equation}
+ \boxed{(p-2v)U_i=(L_i^--L_i^+)p+(\mu_i^--\mu_i^+).}\tag{3}
+\end{equation}
+This is an exact, source-labelled integer relationship; $L_i^\pm$ are \emph{field-secant} quotients and are not the scalar-side $q_i$ above.
+
+\section{Three-root cross-cancellation against the common ordinate}
+Because $x_i$ are the three roots of $z^3=x^3$, their denominator producer has the same $p$-remainder as the public ordinate product:
+\begin{equation}
+ \boxed{\prod_{i=0}^2D_i-(v^2-y^2)=K_D p.}\tag{4}
+\end{equation}
+When all $D_i$ are invertible, the triple signed slopes obey the exact lifted field equalities
+\begin{equation}
+ \boxed{(v+y)\prod_i\mu_i^+-(v-y)^2=K_+p,\qquad
+ (v-y)\prod_i\mu_i^-+(v+y)^2=K_-p.}\tag{5}
+\end{equation}
+Products here use the canonical remainders of individual slope reports. A further denominator-free cancellation follows by adding and multiplying the three instances of (2):
+\begin{align}
+ (v^2-y^2)^2\sum_i(X_i^+-X_i^-)
+ +12uvy(v^2+2y^2-21)&=K_\Sigma p,\tag{6}\\
+ (v^2-y^2)^2\prod_i(X_i^+-X_i^-)
+ +64(vy)^3&=K_\Pi p.\tag{7}
+\end{align}
+These compact symmetric identities use only public $y$, $A$, and three secant-source coordinate lifts. They do \emph{not} by themselves equate the numerical field QR quotients with scalar-order carries.
+
+\section{The separate, exact scalar-wrap obstruction}
+Let $d_i'=d_i+t-\omega_i n$ be the canonical scalar label of $P_i+[t]G$, with $\omega_i\in\{0,1\}$. Thus
+\[
+ S_i'=n-2d_i'=S_i-2t+2\omega_i n.
+\]
+Write $S_i-2t=b_i a+\rho_i$, $0\le\rho_i<a$, and $2n=Ja+U$, $0\le U<a$. If $q_i'$ is the canonical $a$-QR quotient of $S_i'$, then
+\begin{equation}
+ q_i'=b_i+\omega_i J+\eta_i,\quad
+ \eta_i=\omega_i{\bf1}[\rho_i+U\ge a],\quad
+ \boxed{w_i=q_i-q_i'+\omega_i J+\eta_i.}\tag{8}
+\end{equation}
+Consequently, with $\Omega=\sum_i\omega_i$, 
+\begin{equation}
+ \boxed{\sum_i(q_i-q_i')+J\Omega\le h\le
+ \sum_i(q_i-q_i')+(J+1)\Omega.}\tag{9}
+\end{equation}
+Both (8) and (9) are exact. However, neither $\omega_i$ nor the scalar-side $q_i,q_i'$ is supplied merely by (2)--(7). Confusing them with the field-producer $L_i^\pm$ would be an unjustified identification of distinct source types.
+
+\section{Exhaustive controls, counterexample, and outcome}
+The executable audit verifies (2)--(9) using public point coordinates and QR arithmetic; the scalar values are used only in a separate correctness oracle for $h,C,\varepsilon$ and wrap. All counts below are point-\emph{class} counts, not generator point counts.
+\begin{center}\small
+\begin{tabular}{lrrrr}
+\toprule
+Fixture & Regular audited & Exceptional chart & $h=0,1,2,3$ & QR failures\\
+\midrule
+17-bit exhaustive & 21,722 & 2 & 2,750; 8,116; 8,108; 2,748 & 0\\
+18-bit sampled & 1,999 & 0 & 231; 773; 764; 231 & 0\\
+19-bit sampled & 2,000 & 0 & 252; 754; 746; 248 & 0\\
+secp256k1 known scalar & 10 & 0 & varied & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+The simple four-count public signature consists of the counts of $\mu_i^+<p/2$, $\mu_i^-<p/2$, $\mu_i^+<\mu_i^-$, and $u<x_i$. Every one of its 176 regular signatures on the complete 17-bit curve has multiple possible $h$ values. More decisively, one signature $(2,0,2,3)$ with the \emph{same} $\varepsilon=-1$ realizes every possible crossing count:
+\begin{center}\small
+\begin{tabular}{rrrr}
+\toprule
+Public $y$ & Public $a$ & Oracle $h$ & Oracle $C$\\
+\midrule
+11,135 & 43,377 & 0 & 2\\
+5 & 65,637 & 1 & 2\\
+3,718 & 58,211 & 2 & 0\\
+5,245 & 55,157 & 3 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+A combined six-part signature involving the paired translated-abscissa signs has 1,007 distinct values; 226 of 21,722 cases happen to have a unique observed $h$, but no universal implication for those cases has been proved. Such finite-orbit purity must \emph{not} be promoted to a source-preserving theorem or cryptographic shortcut. The signed secant algebra is exact; the inexpensive scalar-band discriminator is still missing.
+
+\paragraph{Next precise target.} A valid new source bridge would express a proved inclusion $h\in H(\Lambda_{\rm secant})$, where $H$ is strictly smaller than $\{0,1,2,3\}$ on a broad family and $\Lambda_{\rm secant}$ is formed entirely from bounded public QR producers and labelled exceptions. Equations (1), (8), and (9) then propagate that report immediately to the $C$-carry machine. The reported tests reject treating ordinary secant-sign counts themselves as that bridge.
+\end{document}

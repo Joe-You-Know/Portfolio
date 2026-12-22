@@ -1,0 +1,126 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.83in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,array,enumitem}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newcommand{\op}{\mathbin{\boxplus}}
+\newcommand{\cross}{\mathbin{\boxtimes}}
+\newcommand{\zero}[2]{0_{#1;#2}}
+\title{Source-Preserving Algebraic Fusion of Typed-Zero QR Provenance\\\large Native Runs, Closed-Word Powers, and an Ancestry Lower Bound}
+\author{Joseph Fredrickson --- Causal Mathematics, computational research note}
+\date{19 October 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A v7 native inverse-QR successor appends one provenance node per elliptic-curve step. We investigate an additional algebraic rewrite that stores a time-indexed product of source obligations instead of materializing every node. For identical consecutive operations, a run fusion preserves all event labels, old/new QR source paths, and signed certificate counts under deterministic replay. For a closed operation word, a stronger loop-power rewrite permits constant-template storage with an exact repetition count, while retaining each loop's independent ancestry. We verify 2,400 native steps and 120 closed-word templates, and explicitly identify the limit: arbitrary typed operation histories do not admit a uniform sublinear lossless encoding. These are proof-structure and storage results, not elliptic-curve scalar inversion results.
+\end{abstract}
+
+\section{Source types and the retained successor}
+A typed closure \(\zero{S}{\Gamma}\) records the \emph{indexed source} \(S\) and its construction witness \(\Gamma\), rather than only a numerical zero projection. Disjoint tagged union \(\op\) and source-indexed Cartesian product \(\cross\) are separate operations from ordinary integer addition and multiplication. Thus \(\zero{2}{\alpha}\ne_{\mathrm{report}}\zero{1}{\beta}\), even though both project to the numerical value zero. The identity \(0_p\cross0_q\op0_R=0_N\), for \(N=pq+R\), is an admissible source decomposition only when the product slots and remainder slots are explicitly disjoint and identified.
+
+Fix a root label \(\rho\), field prime \(p\), known center \(C\), and deterministic nonexceptional point transport \(P_j\xrightarrow{\sigma_jG}P_{j+1}\), \(\sigma_j\in\{+1,-1\}\). Retain the two-level inverse-QR state
+\begin{equation}
+ p=q_{0,j}D_j+r_{0,j},\qquad D_j=q_{1,j}r_{0,j}+r_{1,j},
+ \qquad 0<r_{0,j}<D_j<p,\quad 0\le r_{1,j}<r_{0,j}.
+\end{equation}
+If \(\Delta_j=D_{j+1}-D_j\), the v7 native QR transport is
+\begin{align}
+ r_{0,j}-q_{0,j}\Delta_j&=k_jD_{j+1}+r_{0,j+1}, &q_{0,j+1}&=q_{0,j}+k_j,\\
+ r_{1,j}+(1+q_{0,j}q_{1,j})\Delta_j+q_{1,j}k_jD_{j+1}
+ &=\ell_jr_{0,j+1}+r_{1,j+1}, &q_{1,j+1}&=q_{1,j}+\ell_j.
+\end{align}
+Every division retains its quotient and remainder, with the usual nonnegative remainder bound. The oriented secant also produces four explicit signed-balance certificates, with their rule labels and integer occurrence counts. These certificates are \emph{signed balances}; matching primitive signed-lane atoms is not asserted unless supplied by an independent source-identity witness.
+
+For each step \(j\), its indexed QR root source is \([0,p)\). The exact matched source cell is
+\begin{equation}
+ (\rho,j,z),\quad 0\le z<p,
+ \qquad \mathrm{paths}(\rho,j,z)=\bigl(\Pi_j(z),\Pi_{j+1}(z)\bigr),
+\end{equation}
+where \(\Pi_j\) is the uniquely specified two-level extraction grammar. The two paths refer to the \emph{same} source occurrence \(z\), but belong to potentially different typed histories.
+
+\section{Native run fusion}
+\begin{theorem}[Source-preserving run fusion]
+Fix a rule-versioned deterministic nonexceptional successor \(F_g\) for operation \(g\). Let \(F_g^m(S_a)=S_b\) for \(m=b-a\) operations. The ordered edge ledger can be represented by a run certificate
+\begin{equation}
+ \boxed{\operatorname{Run}_g(\rho,S_a,[a,b),S_b;\mathcal N,\mathcal G)},
+ \qquad \mathcal N=\sum_{j=a}^{b-1}\mathcal N_j,
+\end{equation}
+where \(\mathcal G\) identifies the native rule and source grammar and \(\mathcal N_j\) holds the separate signed-balance counts. This certificate reproduces every original typed edge by deterministic replay; its indexed QR matching source is
+\begin{equation}
+ \boxed{\mathsf S_{[a,b)}=[a,b)\times[0,p),\qquad
+          |\mathsf S_{[a,b)}|=(b-a)p.}
+\end{equation}
+Two adjacent runs under the same \(g\), rule version, and root may fuse by concatenation of their labelled time intervals. No time-indexed source occurrence is identified with a different one.
+\end{theorem}
+\begin{proof}
+The time intervals are disjoint. Each pair \((j,z)\) determines one and only one edge-source cell and its old/new QR paths by evaluating the rule from \(S_a\). Concatenating adjacent intervals establishes a bijection with their disjoint union. The native successor deterministically regenerates its ordered local signed certificates, so their separate count vectors add exactly. The terminal state is updated from the current state only; an ancestry traversal is not used during append. The decoder may replay earlier steps when a past certificate is explicitly requested, which is a computation-time cost, not an identification of zero reports.
+\end{proof}
+
+The first-level source balance admits an endpoint telescoping check:
+\begin{equation}
+ \boxed{(q_{0,b}D_b+r_{0,b})-(q_{0,a}D_a+r_{0,a})=0_{\Gamma_{[a,b)}}.}
+\end{equation}
+The numerical balance follows from both expressions equalling \(p\), but the subscript retains the complete event- and source-indexed sequence. Substituting an anonymous scalar zero would be an invalid erasure of this witness.
+
+\section{Closed-word product rewrite}
+\begin{theorem}[Time-indexed closed-word power]
+Let \(w=(g_0,\ldots,g_{r-1})\) be a fixed ordered word of valid native operations and assume its \emph{complete oriented QR state} closes exactly:
+\(F_w(S)=S\). Let \(\Gamma_{w,i}\) be its local phase-\(i\) certificates. Repeating \(w\) a nonnegative integer \(m\) times is represented by
+\begin{equation}
+ \boxed{\operatorname{LoopPow}_w(\rho,S,m),\qquad
+ \mathsf S_{w,m}=[0,m)\times[0,r)\times[0,p).}
+\end{equation}
+The indexed QR source has \(mrp\) distinct event cells. For each oriented signed-balance family \(t\), its aggregate count is exactly
+\begin{equation}
+ \boxed{\mathcal N_{t,w,m}=m\sum_{i=0}^{r-1}\mathcal N_{t,w,i}.}
+\end{equation}
+Each local certificate and QR source path can be recovered using its \((\rho,\mathrm{cycle},\mathrm{phase},z)\) identity and the fixed template, without replaying preceding cycles.
+\end{theorem}
+\begin{proof}
+Since \(F_w(S)=S\), every cycle begins in precisely the same oriented QR state, so each phase reproduces the same numerical producer while retaining a \emph{different} cycle index. The indicated Cartesian source grid distinguishes all event occurrences. The product rule counts its disjoint cycle/phase copies exactly. Recovering a requested event requires only the phase-\(i\) template, with its cycle tag. Thus no two distinct cycles are silently identified even if their local signed balances coincide.
+\end{proof}
+
+In particular \((+G,-G)^m\) never becomes an empty ancestry report. Its final point equals its initial point, but its two local oriented producer obligations per cycle remain separately addressable. A distinct word such as \((+G,+G,-G,-G)^m\) also returns to the same point, yet it has a different ordered construction history.
+
+\section{Exact computational audits}
+The experiment used the v7 secp256k1 successor and its fixed known center \(C=[2^{139}+2^{138}]G\). The v7 reference ledger has 12 roots with 200 successive \(+G\) edges each. v8 stores one run per root, retaining the terminal QR state, disjoint source grid, source grammar, four aggregated signed-balance counts, and the native rule version. The reconstructed event certificates were checked against the v7 successor and its independent recorded QR states and counts.
+\begin{center}
+\begin{tabular}{@{}l r@{}}\toprule
+\textbf{Native run audit} & \textbf{Verified}\\\midrule
+Native successor events / all certificates replayed & 2,400 / 2,400\\
+Individual signed-balance certificate checks & 9,600\\
+Old/new indexed QR source-path probes & 14,400\\
+Stored run macros in place of 2,400 nodes & 12\\
+Explicit v7 node JSON (shared rule library excluded) & 6,730,046 bytes\\
+V8 source-preserving run manifest (same exclusion) & 26,105 bytes\\
+Measured representation reduction & 257.81\(\times\)\\\bottomrule
+\end{tabular}
+\end{center}
+For the closed-word test, 24 distinct initial states were paired with five closed words of lengths 2, 4, and 8. Repeat counts ranged from 0 to 65,536. The following independently verified checks used exact integers.
+\begin{center}
+\begin{tabular}{@{}l r@{}}\toprule
+\textbf{Closed-word product audit} & \textbf{Verified}\\\midrule
+Closed loop templates & 120\\
+Four-family template signed-balance checks & 2,304\\
+Source-product and count-multiplication settings & 1,080\\
+Explicit fully replayed signed certificates & 13,824\\
+Large-repeat direct indexed QR path probes & 3,490\\
+Equal endpoint but different ancestry checks & 24\\\bottomrule
+\end{tabular}
+\end{center}
+One 4,096-cycle \((+G,-G)\) descriptor representing 8,192 operations occupied 1,707 JSON bytes. The v7 average node size extrapolates to approximately 23 MB for those 8,192 operations; that larger file was \emph{not} materialized. A descriptor that compresses already known repeated structure is not evidence that arbitrary operation words compress similarly.
+
+\section{Limits and an ancestry lower bound}
+\begin{corollary}[No uniform sublinear exact encoding of arbitrary operation words]
+If complete typed provenance distinguishes every operation word of length \(n\) over two independently selectable actions \(+G\) and \(-G\), any injective binary representation of \emph{all} such words requires at least \(n\) bits in the worst case, up to representation conventions.
+\end{corollary}
+\begin{proof}
+There are exactly \(2^n\) length-\(n\) operation words. A smaller fixed-length bit representation has fewer than \(2^n\) codewords and cannot map them all injectively. The corresponding source-labelled history retains the ordered operation choices by assumption, regardless of whether distinct words return to the same elliptic-curve point.
+\end{proof}
+
+Thus the tested reduction is \emph{conditional on repetitive source grammar}: nonexceptional deterministic replay for ordinary runs, and exact return to the full oriented state for loop powers. Randomly alternating operations do not benefit from simple one-symbol run fusion; structured alternating detours benefit from the longer loop-word rule. Neither construction establishes primitive source identity for signed \(y\)-balance atoms, a finite-state inverse-QR closure, or a method of recovering an unknown scalar.
+
+\noindent\textbf{Audit files.} Both v8 experiments include reproducible Python scripts and exact JSON summaries, supplied alongside this note. The previous v7 successor and its provenance definitions remain unaltered.
+\end{document}

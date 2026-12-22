@@ -1,0 +1,219 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,longtable,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{hyperref}
+
+\lstdefinestyle{net}{basicstyle=\ttfamily\small,frame=single,breaklines=true,backgroundcolor=\color{gray!5}}
+
+\title{Initial Transistor-Level Formalization of a PCA Weighted-NAND Event Cell}
+\author{Joseph Fredrickson}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This note formalizes the first transistor-level model for a PCA weighted-NAND event cell. The goal is not to replace CMOS NAND physics, but to lift a NAND transition into a construction ledger event. A standard NAND cell reports only $Y=\neg(A\wedge B)$. A weighted-NAND event reports the Boolean output together with positional weight, native face route, recurrence phase, causal delay, quotient/carry pressure, and closure-defect pressure. This provides the bridge between the proposed $\Lambda_{512}$ software simulator and later physical cell-layout work.
+\end{abstract}
+
+\section{Cell Boundary}
+
+A two-input CMOS NAND cell has two parallel pMOS devices in the pull-up network and two series nMOS devices in the pull-down network. The ordinary projected truth function is
+\[
+    b_Y = \neg(b_A \wedge b_B).
+\]
+
+The PCA weighted-NAND cell treats each input as an impulse object
+\[
+    I_A=(b_A,w_A,\Omega_A,\phi_A,\tau_A,G_A,V_A,s_A),
+\]
+\[
+    I_B=(b_B,w_B,\Omega_B,\phi_B,\tau_B,G_B,V_B,s_B),
+\]
+where $b$ is the Boolean projection, $w$ is positional weight, $\Omega$ is native face/orientation state, $\phi$ is recurrence phase, $\tau$ is causal transition trace, $G$ is closure-defect pressure, $V$ is electrical drive state, and $s$ is input slew class.
+
+The output event is a ledger object
+\[
+    \operatorname{WNAND}(I_A,I_B) \mapsto \Lambda_Y
+\]
+with projection
+\[
+    \pi_{\mathrm{bit}}(\Lambda_Y)=b_Y.
+\]
+
+\section{Electrical Core}
+
+Let $C_Y$ be the output load capacitance, including diffusion, local wire, fanout, and optional closure-reservoir capacitance:
+\[
+    C_Y=C_{\mathrm{diff}}+C_{\mathrm{wire}}+C_{\mathrm{fanout}}+C_G.
+\]
+
+For a falling transition, the effective pull-down resistance is approximated by the series nMOS stack:
+\[
+    R_{\downarrow} \approx R_{n,A}+R_{n,B}+R_{\mathrm{route},\downarrow}.
+\]
+
+For a rising transition, at least one pMOS path conducts:
+\[
+    R_{\uparrow} \approx \left(R_{p,A}^{-1}+R_{p,B}^{-1}\right)^{-1}+R_{\mathrm{route},\uparrow}
+\]
+when both pull-up paths are active, with the appropriate single-path resistance when only one pMOS conducts.
+
+A first-order delay proxy is
+\[
+    t_{p\downarrow}=0.69R_{\downarrow}C_Y,\qquad
+    t_{p\uparrow}=0.69R_{\uparrow}C_Y.
+\]
+
+The electrical transition contributes a cell delay
+\[
+    \tau_{\mathrm{cell}} = \begin{cases}
+        t_{p\downarrow}, & 1\rightarrow 0,\\
+        t_{p\uparrow}, & 0\rightarrow 1,\\
+        0, & \text{no output transition.}
+    \end{cases}
+\]
+
+\section{Weighted Event Ledger}
+
+The weighted-NAND output ledger is
+\[
+\Lambda_Y=(P_Y,N_Y,C_Y^{\ast},Q_Y,R_Y,B_Y,\Omega_Y,\tau_Y,G_Y,\Gamma_Y),
+\]
+where $C_Y^{\ast}$ denotes the unresolved carry/compression lane, not the physical capacitance.
+
+The projected Boolean plane is
+\[
+    R_Y = \neg(R_A \wedge R_B).
+\]
+
+The positional weight is declared by the scheduler:
+\[
+    w_Y = 2^k
+\]
+for the output ledger lane $k$. The weight is not inferred from voltage; voltage realizes the transition, while $w_Y$ indexes the constructive position of the impulse.
+
+The causal trace update is
+\[
+    \tau_Y = \max(\tau_A,\tau_B)+\tau_{\mathrm{cell}}+\tau_{\mathrm{route}}+\tau_{\mathrm{closure}}.
+\]
+
+The native face/orientation update is
+\[
+    \Omega_Y = F_{\Omega}(\Omega_A,\Omega_B,\Omega_{\mathrm{cell}}),
+\]
+where $F_{\Omega}$ is supplied by the selected layout grammar. In a triangular face-recurrence tile, $F_{\Omega}$ advances the output to the next admissible face phase rather than rotating by a coordinate angle.
+
+The closure-defect lane is
+\[
+    G_Y = G_A+G_B+G_{\mathrm{cell}}+G_{\mathrm{route}}-G_{\mathrm{fill}}.
+\]
+Here $G_{\mathrm{cell}}$ is intrinsic mismatch pressure from the local device and tile geometry, $G_{\mathrm{route}}$ is route-induced closure pressure, and $G_{\mathrm{fill}}$ is pressure absorbed by an available closure reservoir.
+
+\section{Physical Layout Parameters}
+
+The minimum physical cell model should expose the following parameters.
+
+\begin{longtable}{>{\ttfamily}p{0.25\textwidth}p{0.65\textwidth}}
+\toprule
+Parameter & Meaning \\
+\midrule
+WnA, WnB & nMOS widths for A and B pull-down devices \\
+WpA, WpB & pMOS widths for A and B pull-up devices \\
+Ln, Lp & effective gate lengths \\
+VDD & supply voltage \\
+Vthn, Vthp & threshold voltages \\
+Cg, Cd & gate and diffusion capacitance estimates \\
+Cwire & local route capacitance \\
+Cfanout & driven load capacitance \\
+Cgap & optional closure-defect reservoir capacitance \\
+faceA, faceB, faceY & native input/output face channels \\
+phasePolicy & recurrence-phase update policy \\
+defectPolicy & rule for computing and absorbing $G$ \\
+\bottomrule
+\end{longtable}
+
+\section{Layout Tile Hypotheses}
+
+The first layout family should test three cells.
+
+\subsection{Orthogonal Baseline NAND}
+
+A standard rectangular CMOS NAND cell with input pins on orthogonal routing tracks. This gives the reference for delay, area, wire length, and parasitic load.
+
+\subsection{Triangular Face NAND}
+
+A two-input NAND cell embedded in a triangular-face routing tile. Inputs arrive through two native face channels and the output exits through the next recurrence-admissible face channel:
+\[
+    (f_A,f_B)\rightarrow f_Y,\qquad \phi_Y=(\phi_{\mathrm{cell}}+1)\bmod 6.
+\]
+The goal is not to encode degrees, but to measure whether face-native placement reduces route detours for NAND-cone dependency graphs.
+
+\subsection{Weighted Closure-Reservoir NAND}
+
+A triangular face NAND with an explicit local capacitance or shielding feature assigned to the closure-defect reservoir:
+\[
+    C_Y=C_{\mathrm{diff}}+C_{\mathrm{wire}}+C_{\mathrm{fanout}}+C_G.
+\]
+This cell tests whether structured slack can be modeled as useful delay balancing rather than parasitic waste.
+
+\section{SPICE Skeleton}
+
+The first SPICE-level experiment can use a conventional NAND netlist with added annotations for face route and closure-defect metadata.
+
+\begin{lstlisting}[style=net]
+* PCA Weighted-NAND event cell skeleton
+* Electrical NAND remains CMOS; PCA ledger fields are measured/annotated.
+
+.subckt WNAND2 A B Y VDD VSS params: WN=1u WP=2u LN=45n LP=45n CGAP=0f
+
+* pull-up network: pMOS in parallel
+MPA Y A VDD VDD PMOS W={WP} L={LP}
+MPB Y B VDD VDD PMOS W={WP} L={LP}
+
+* pull-down network: nMOS in series
+MNA Y A NINT VSS NMOS W={WN} L={LN}
+MNB NINT B VSS VSS NMOS W={WN} L={LN}
+
+* optional closure-defect reservoir / slack capacitance
+CG Y VSS {CGAP}
+
+.ends WNAND2
+\end{lstlisting}
+
+The simulator should record for each transition:
+\[
+    (b_A,b_B,b_Y,t_p,E_{switch},f_A,f_B,f_Y,\phi_Y,G_Y).
+\]
+
+\section{Connection to the $\Lambda_{512}$ Simulator}
+
+The software simulator currently uses structural counters for weighted NAND events, closure-defect accumulation, route proxy steps, and certificate size. The transistor-level model should supply calibrated replacements for the following symbolic terms:
+\[
+    \tau_{\mathrm{cell}},\quad \tau_{\mathrm{route}},\quad G_{\mathrm{cell}},\quad G_{\mathrm{route}},\quad G_{\mathrm{fill}}.
+\]
+
+Once these quantities are calibrated, the ledger simulator can replace unit-cost event counting with physically informed weighted costs:
+\[
+    \tau_Y = \max(\tau_A,\tau_B)+t_p+\tau_{\mathrm{route}}+\tau_{\mathrm{closure}}.
+\]
+
+\section{Next Physical-Cell Milestones}
+
+\begin{enumerate}[label=\textbf{G\arabic*.}]
+    \item Build an orthogonal CMOS NAND SPICE baseline.
+    \item Build a triangular-face annotated NAND layout proxy.
+    \item Sweep load capacitance, transistor width, input slew, and route length.
+    \item Add the closure-reservoir capacitance $C_G$ and test delay equalization.
+    \item Extract per-cell parameters for the software ledger simulator.
+    \item Use those parameters to benchmark NAND cones, majority cones, and 512-bit carry-save compression.
+\end{enumerate}
+
+\section{Conclusion}
+
+The weighted-NAND cell is not a rejection of CMOS NAND. It is a ledger lift of CMOS NAND. The transistor stack supplies the projected Boolean event; the PCA cell model records the constructive event surrounding that transition. This gives a path from $\Lambda_{512}$ software simulation to concrete cell-layout experiments without contaminating the native model with degrees or radians.
+
+\end{document}

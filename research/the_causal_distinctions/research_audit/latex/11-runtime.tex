@@ -1,0 +1,444 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array,longtable,enumitem,mathtools}
+\usepackage[letterpaper,margin=1.04in,headheight=15pt]{geometry}
+\usepackage{graphicx,xcolor,fancyhdr,microtype}
+\definecolor{ink}{HTML}{162F43}
+\definecolor{accent}{HTML}{006D69}
+\usepackage[colorlinks=true,linkcolor=accent,urlcolor=accent,citecolor=accent,bookmarksnumbered=true]{hyperref}
+\setlength{\emergencystretch}{4em}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\setcounter{tocdepth}{1}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.13}
+\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{accent}CAUSAL MATHEMATICS\quad / \quad \vol}
+\fancyhead[R]{\sffamily\small\color{ink}\shortname}
+\fancyfoot[L]{\small\sffamily Joseph Fredrickson\quad / \quad Integrated edition}
+\fancyfoot[R]{\sffamily\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\opening}[2]{\hypersetup{pdftitle={#1},pdfauthor={Joseph Fredrickson, research compiled with Codex}}\thispagestyle{empty}
+\noindent{\color{accent}\large\sffamily\bfseries CAUSAL MATHEMATICS\hfill PAPER \vol}\par
+\vspace{9mm}\noindent{\color{ink}\sffamily\bfseries\huge #1\par}
+\vspace{3mm}\noindent{\large\color{accent}#2\par}
+\vspace{4mm}\noindent\textbf{Joseph Fredrickson}\quad Original research\par
+\noindent{\small Integrated with Codex \quad 21 December 2026 \quad Private research edition}\par
+\noindent{\color{ink}\rule{\linewidth}{0.7pt}}\par}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+
+
+\def\vol{11}
+\def\shortname{Constructive Runtime}
+\begin{document}
+\opening{Constructive Runtime}{From selective reconstruction to verified source reuse}
+\begin{abstract}
+Constructive Runtime (CRT) asks which previous work can still serve a new request and what evidence would justify omitting a step. The answer depends on the requested observation. A change to one record can leave every generated C++ byte intact while changing the receipt that must accompany those bytes. A second edit can make regeneration necessary. We trace this distinction from early reconstruction, storage and transfer experiments through the affine compiler experiments and a five-cycle study of source emission. The latter retained exact ordered coefficient bytes and checked the decision against ordinary emission. On one Windows host, the final session saved time against the original emitter even when there was no reuse. A matched control that performed the new construction without retaining it isolated the contribution of reuse. Against that control the final session first met the paired wall-time criterion at one route edit. A prior version needed two. We derive the separate read counts, state the failure conditions and give a reproduction procedure. Results describe the tested source family, versions, machines and sequences.
+\end{abstract}
+
+\section{What must survive a change?}
+
+Suppose a developer must regenerate a canonical file after each change to a ledger. The developer also needs a receipt naming the input and output. If a route flag changes, an unchanged source file may answer the first request. Returning the previous receipt would give the wrong account of what happened. If a coefficient changes next, the previous file itself may be wrong. The runtime has three obligations here. It must identify the exact information used by the formatter, retain a construction whose validity can be checked, and produce a fresh report about the current input even when it skips formatting.
+
+This example gives a way to read the whole research line. In each experiment we identify the original state, the construction performed, the evidence retained and the work still due. Let \(x\) be an input, \(F\) a construction and \(O\) the observation required by the caller. A proposed reduction \(P\) of the input is sufficient for this observation if
+\[
+ P(x)=P(y)\quad\Longrightarrow\quad O(F(x))=O(F(y))
+\]
+for every admissible pair under the stated environment. The implication needs a reason. For the formatter that reason comes from tracing each read that determines the output. For an arbitrary program, equal outputs on sampled examples give considerably weaker evidence. A useful test changes a condition that the argument actually requires and checks that the decision changes with it.
+
+Joseph Fredrickson's \emph{Primitive Constructive Logic, Complete Proof}, version 1.0, July 14, 2026, starts with realized distinction in Axiom 1.1 and Definitions 2.1--2.2, pp.~12--13. Definition 54.3, p.~102, relates constructive identity to the constitutive structure declared for the construction. We apply this by declaring the consumer and its observations first. Equal endpoints need not imply equal intermediate constructions. Sections 24--25, pp.~36--37, distinguish complete groups and a remainder. For positive group size \(b\) we retain both numbers in
+\[
+ a=qb+r,\qquad 0\leq r<b.
+\]
+When the position of each group matters, the counts alone cannot replace the ordered assignment. Section 67.3 gives a calculus example separating changes at different steps. The discrete interventions below need no assumption of differentiability.
+
+Fredrickson's \emph{The Causal Impedance Model}, Volume 1, October 2026 revised foundation draft, treats change as a realized update and compares rates against a reference process. The relevant master text in the CIM repository at \texttt{a1e5e22a}, lines 448--455, 623--629 and 856--894, distinguishes contextual resistance from a mere elapsed interval. Its proposed relation between impedance and delay requires equivalent conditions. In CRT, comparing work under controlled changes is an engineering application of that question. A reduction in process time provides no independent physical validation of CIM. The two texts have different purposes. Neither supplies a proof that the program implements its stated contract.
+
+\section{From reconstruction to measured boundaries}
+
+\subsection{Stable state and sparse change}
+
+The early \emph{Constructive Runtime Speedup Report}, pp.~1--2, records repeated deterministic construction with unchanged inputs. Version 0.1 reports 0.090803 seconds for reconstruction and 0.000028 seconds for reuse, with a reported factor of 3266.28. Version 0.3 reports 0.098652 and 0.000068 seconds and a factor of 1444.39. These historical factors are quoted as recorded. The displayed durations are rounded and do not recover the exact reported ratios. Both comparisons concern a previously constructed result. A new user still has to construct it the first time, determine whether the relevant input remained stable, and pay for keeping and finding it.
+
+Write \(C\) for the cost of constructing once, \(K\) for the additional initial cost of keeping evidence, \(V\) for validation and \(U\) for materializing a valid retained result. For \(h\) subsequent unchanged requests with constant costs, ordinary work is \((h+1)C\) and retained work is \(C+K+h(V+U)\). The difference is
+\[
+ h(C-V-U)-K.
+\]
+If \(C\leq V+U\), repetition cannot repay a positive \(K\) under these assumptions. Otherwise, divide the initial cost in integer clock units by the per-hit saving to obtain \(K=q(C-V-U)+r\). With \(0\leq r<C-V-U\), the first strictly positive saving requires \(q+1\) hits. Exact equality at \(q\) when \(r=0\) still gives no gain. Later measurements relax the constant-cost assumption by comparing complete sequences.
+
+The same report separates the fraction of changed bytes from elapsed time. For a 4,194,304-byte buffer the active portion was 16,384 bytes. The quotient is 256 with remainder zero. A 16,777,216-byte NumPy array had 65,536 active bytes, again one part in 256. The PyTorch example had 32,768 active bytes out of 4,194,304, one part in 128. These ratios describe the data selected for further work. If locating the changes takes a full scan, the scan survives even when the active fraction approaches zero. If an operation uses neighboring chunks, the affected output can extend beyond the changed input. A sound runtime must include the neighboring dependencies before estimating saved work.
+
+Combining five dirty rectangles into three reduced the number of region requests by two fifths. The number of pixels painted can increase if a combined rectangle encloses untouched pixels. A renderer should therefore count both calls and area. The report also records a successful reload of persistent state and retrieval in 0.000111 seconds. For persistent reuse the version of the producing code, the input identity and the cost of loading the state all matter. In the final source experiment we deliberately keep evidence within one trusted process. A recorded persistent hit in an earlier project does not establish the lifetime or validity of a later witness.
+
+\subsection{Pressure, classification and transfer}
+
+The report's daily-use investigations, pp.~2--4, separated processor, video memory, system memory, browser processes and stored state. It reports an RTX 3060 near idle with about 1.9 GB of 12 GB occupied during a slowdown. Traces reported about 89--93 percent system memory use and browser pressure around 6.0--6.8 GB. These observations direct attention toward processes using system memory. They cannot establish the effect of a particular cleanup without a comparable before-and-after workload. The browser improvement was user-observed. A repeated trace can distinguish a spike from sustained high usage, but only an intervention with competing causes controlled can assign the change to one action.
+
+The AppData audit covered 213 boundaries, 640,369 files and 114,069 directories over approximately 199.7--203.3 GB. Stage 1 listed 19 allowed cache items with an estimate of 6.234 GB. A later targeted inventory listed 17 items and allowed eight. The first four large cache entries were 3.302, 2.530, 0.362 and 0.032 GB, together 6.226 GB. In the targeted inventory the listed amount was 14.745 GB, while the six named allowed entries for derived data, graphics and development caches totaled only \(5.801+5.259+0.390+0.418+0.117+0.107=12.092\) GB. The remaining 2.653 GB includes unitemized entries and cannot be classified by subtraction alone. About 141.99 GB remained protected or report-only. The stages are inventories with distinct decision rules. Adding their totals would risk counting overlapping data, and listing a candidate does not reclaim storage. A useful classification preserves the user's ability to recover work. Unknown ownership, regenerable cache and valuable user state require different decisions even if their current byte counts match.
+
+The 32 MiB browser transfer in the same report exposes another source of misleading comparisons. The elapsed interval from starting the URL through file completion was 42.9615 seconds. The browser-active interval was 1.1685 seconds and final local materialization took 0.0162278 seconds. These nested observations refer to the same file. Adding the intervals would double-count work. Comparing a local write rate with the rate experienced by the user would omit the rest of the request. A useful diagnosis must state when the clock starts, when it stops and which stages overlap.
+
+For the 1 GiB cold transfer, dividing by 16 MiB gives 64 complete chunks and no tail. Eight workers scheduled the chunks. The unstable-path baseline took 532.143 seconds. The report records 104.938 seconds of downloading, 1.422 seconds of reconstruction and 0.967 seconds of checking, with an independently reported total of 107.326 seconds. The rounded components differ from that total by one millisecond. Using the reported total gives about \(4.96\) times the baseline throughput. A more stable baseline of 145.122 seconds yielded only a reported \(1.032\) factor after verification. The cold comparison used the throughput policy with adaptive behavior disabled. In the warm test the runtime recognized all 64 chunks. Its 0.0223 seconds of checking availability, 3.0222 of reconstruction and 1.1213 of verification total 4.1658 seconds against a fresh transfer taking 102.001 seconds. Even free lookup would leave 4.1435 seconds for this reconstruction and verification path. The warm case reported \(24.49\) times its baseline with the chunks already available. That case answers a question about avoiding transfer. A first download over a new path still has to acquire the bytes. The v0.7.4 LAN service concept consequently needed its own service-level trial.
+
+\section{What omission means in the compiler experiments}
+
+\subsection{A sufficient condition for an unchanged value}
+
+The source family used by the v1.3 and v1.4 work is unusually helpful because the admissible operation can be specified exactly. The v1.4 native frontend facility README, sections 1--2, describes a driver around a stock compiler. Consider two pure, nonvolatile assignments on an unsigned 64-bit value. Let \(B=2^{64}\). The assignments have the following complete integer descriptions:
+\[
+ ax+b=q_1B+y,\qquad cy+d=q_2B+z,
+ \qquad 0\leq y,z<B .
+\]
+Substitution gives
+\[
+ acx+cb+d=(cq_1+q_2)B+z.
+\]
+If the coefficient and offset satisfy \(ac=uB+1\) and \(cb+d=vB\), the left side is \((ux+v)B+x\). By uniqueness of the quotient and remainder, \(z=x\) for each admissible \(x\). Conversely, setting \(x=0\) in an identity gives the second condition. Setting \(x=1\) and subtracting the constant part gives the first. This supplies a complete test for this restricted pair. The original pair and its position remain part of the provenance even when the final value is unchanged.
+
+The argument concerns the endpoint of two assignments. An observer reading the first assignment's result, an effectful operand or a volatile write would change the contract. Consider a pair that first adds one and then undoes that change within the unsigned range. Its intermediate value differs for every input. An event logger asked to record both assignments has different obligations from a caller asking only for the final value. This is why a certificate for one consumer cannot be silently transferred to another.
+
+The driver compares the source and ledger against the expected construction, derives the allowed omissions and writes fresh preprocessor gates. The ordinary mode retains the pairs. The preprocessor still has to recognize directive boundaries in skipped regions. Construction saved before parsing therefore need not appear as an equal proportional saving in overall compiler time. The driver does not replace the parser. The independent execution checker supplies another observation about the resulting program. Its success on the fixture supports the test contract and remains distinct from the algebraic argument.
+
+\subsection{From pursuing every proof to selecting the work}
+
+The November 2026 v1.4.3 adaptive semantic gate README records a preliminary probe of up to 256 stratified 32-byte coefficient pairs drawn from 672-byte records. The question is whether to attempt certification. Estimated yield can guide a choice between paying for a full proof and simply compiling the supplied source. An estimate cannot authorize dropping an individual statement. On the ordinary route no operation is intentionally omitted and the complete original occurrence history need not be rederived. On the omission route a successful proof still has to justify each omitted operation.
+
+Version 1.4.4 separates establishing a proof, retaining the packet, finding it again and independently checking the proposed omission. A versioned grammar and the ledger and source identities define the cache context. A matching cache entry is a candidate. The driver derives the conditions again before acting. Version 1.4.5 adds persistent tree state and update receipts with an independent Python verifier. Version 1.4.6 lets the gate consume that state and the changes directly, avoiding reconstruction of a complete packet and repeated loading of regenerated C++ on every update. These steps answer different cost questions. Making the proof smaller changes storage. Rechecking only the affected relation changes validation. Making the compiler consume it directly changes the interface.
+
+The fragment approach of v1.4.7 groups records into separately reusable objects. Version 1.4.8 chooses a path sensitive to the distribution of changes. Version 1.4.9 studies six group counts with twenty alternating paired trials each, including separate cold calibration and repeated linking measurements. The motivations follow from a simple count. If \(k\) records change in groups of size \(g\), write \(k=qg+r\), \(0\le r<g\). For \(k>0\) the number of affected groups can be as small as \(q\) when \(r=0\), or \(q+1\) otherwise. At the other extreme it can reach the smaller of \(k\) and the group count. With 2,048 records divided into 32 equal groups, twelve edits can touch one group or twelve. A cost model driven only by the number of changed records loses this distinction.
+
+The compiler-session experiments leading through v1.4.10 and v1.4.11 to v1.5.0 make the cost of identifying the executable and monitoring its execution visible. In the evaluation repository at \texttt{e221084}, the root README records 120 paired trials per mode. Subtracting monitored time from the per-build executable recheck time gave a median saving of 174.5785 ms for whole builds, with 118 wins, and a loss of 469.59965 ms for fragment builds, with zero wins. There were 480 native execution checks. The sign change matters more for policy than the best median. Launching many individually monitored tools can dominate the reduced amount of source compiled.
+
+\subsection{Batching and host dependence in v1.6.0}
+
+A serial fragment build can pay \(g\) compiler starts for \(g\) changed groups plus one link. A batched request can reduce this count to two starts when it has work to compile. With launch cost \(L\) the proposed saving in starts alone is \((g-1)L\). If extra staging, validation and changed compiler behavior cost \(D\), the simplified net saving is \((g-1)L-D\). This is a bookkeeping model. The measured residual combines effects that the start count cannot distinguish. The batch writes sources in private staging, checks them before and after compilation and accepts the object set only after the checks pass. Controls include a changed source, missing object, extra object, failed compile and empty object.
+
+Two records must be read together. The December 13 Linux results in \texttt{crt160/README.md} at \texttt{e221084} still describe a future Windows test. The later packaged v1.6.0 release candidate's \texttt{START\_HERE.md} includes a monitored Windows run. The records refer to different stages of the work. The following medians are milliseconds, ordered as serial fragments, batched fragments and whole build in each cell.
+
+\begin{center}
+\small
+\begin{tabular}{rlll}
+\toprule
+Groups & Windows monitor & Linux GCC & Linux Clang\\
+\midrule
+6 & 1136 / 643 / 905 & 487 / 473 / 1495 & 396 / 426 / 876\\
+8 & 1450 / 745 / 903 & 624 / 619 / 1546 & 507 / 511 / 893\\
+10 & 1754 / 847 / 900 & 773 / 751 / 1543 & 559 / 568 / 858\\
+12 & 2070 / 949 / 906 & 914 / 837 / 1591 & 702 / 763 / 856\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The kit describes 20 trials per size and 360 checked builds per run across the full harness. The displayed four sizes are a selection. Windows batching beat serial fragments in all twenty pairs at each displayed size. At twelve groups the whole build was faster than batching. The kit also records an earlier crossover near eight groups on another machine. Linux Clang often favored serial fragments. The Windows toolchain and nine discovered dependencies were accepted as found for timing. The Linux data came from a shared container using the executable recheck path. These differences prevent attributing the entire Windows--Linux gap to one cause. The comparison concerns alternatives within CRT on one affine workload. It cannot rank general compilers.
+
+\section{Parallel evidence from changing records and consumers}
+
+The GitHub evaluation repository also contains a separate test in which the consumer needs a report about a changing source. The v8 NYC311 README at \texttt{6b7cc50}, under \texttt{research/nyc311-pilot-v8}, describes 10,000 archived records, 22 sequential states and 346 changed-row events. The unchanged repeat used the archived data. The recurring and shifted edits were controlled interventions. This distinction limits any estimate of how often a live service would revisit a boundary. The consumer maintained a report, a root, the source cardinality and optional verified facts or history. The producer still held the complete source and maintained a corresponding record of what the consumer knew.
+
+For a finite tree, suppose a fact about a parent is available directly or follows from verified facts about both children. An empty child requires explicit evidence. Failing to find a child leaves an unknown. Consider a finite candidate set and allow only upward construction with no external acquisition. Visit the nodes from leaves upward. Retain a candidate when it cannot be derived from the facts already available below it. At each level, a discarded candidate remains constructible from retained descendants. Induction gives the same final set of constructible facts. Conversely, removing a retained candidate would require obtaining it from below, which the earlier test ruled out. Thus the procedure uses the fewest candidates for preserving this complete set under these particular rules. A policy minimizing future latency or weighted storage may have a different objective. In particular, keeping a redundant parent can save repeated reconstruction.
+
+The v8 record reports an exhaustive comparison over all 128 candidate subsets of a seven-node tree. In the record experiment it reports 132 comparisons across six policies and 22 independent checks of the source roots and SQL reports. Retaining all facts required up to 1,210 nodes and 94,952 checkpoint bytes. The reduced representation needed 606 nodes and 48,909 bytes at peak. Both sent 37,930 bytes over the trace. Direct retention sent 39,080 bytes with a 23,507-byte peak checkpoint. Stateless transmission used 106,727 bytes. The reduced representation saved 1,150 transmitted bytes relative to direct retention while its peak checkpoint was 25,402 bytes larger. These are different resources with different lifetimes. Common source discovery, actual network exchange and recovery from a crash were outside the timing. A buyer's economic advantage cannot be inferred from this trace.
+
+The shared project journal, \texttt{CONTINUITY.md} on the main branch at \texttt{b63de98}, records a separate Linux consumer-fusion check on November 30. It reports 2,160 runs, 1,745,280 verified events and 7,464,960 verified mutations. The entry explicitly leaves the timing data unreviewed. A successful check of ordered effects and storage establishes a different fact from a speed measurement. Earlier jobs that never started supplied neither a runtime failure nor a successful execution. This distinction is essential when historical claims come from automation logs.
+
+A further antecedent in the CIM repository at \texttt{2d44f30}, directory \texttt{causal-mathematics/\allowbreak{}runtime\_controls\_2026\_12\_08}, tested retained three-valued requirement trees. An unrelated change left a proof usable, while a changed alternative could reopen a requirement. In the companion compatibility test three variables each have two possible values and every pair must differ. Each individual choice has support in each neighboring domain. Satisfying the first two differences forces equality at the remaining pair, so no joint assignment exists. Local support is insufficient. The following experiment avoids that gap by checking the complete ordered information needed by one specified consumer.
+
+\section{Cycle one. A witness for canonical source}
+
+\subsection{Deriving the projection}
+
+The private development checkout used commit \texttt{e2210840} and the file \texttt{crt160/src/\allowbreak{}emit\_canonical.py}. Each record in \texttt{base.raw} has 672 bytes. For a ledger of length \(L\), compute \(L=672N+r\) with \(0\le r<672\). The session accepts \(N>0\) and \(r=0\). A partial last record must produce an error. Truncating it would silently change the observation. If \(b_i\) is record \(i\), retain the concatenation
+\[
+ P(b)=b_0[32,96)\,\Vert\,b_1[32,96)\,\Vert\,\cdots\,
+ \Vert\,b_{N-1}[32,96).
+\]
+A slice includes its left endpoint and excludes its right. Each slice holds eight little-endian 64-bit words. For pair number \(p\) and statement number \(j\), both in \(\{0,1\}\), the original formatter takes two consecutive words beginning at index \(4+4p+2j\). The earliest index is four and the last word used is eleven. No expression uses a coefficient outside the slice.
+
+For equal projections the lengths imply equal record counts. A fixed header and formatter give the same first bytes. At row \(i\) the function name and two gate names depend on \(i\), and all four expressions depend on the eight words just identified. Equal preceding text thus extends to equal text through row \(i\). The table of function pointers uses only the ordered indices, and the footer uses the count. Induction proves equality of the complete text. The argument would fail for a formatter that also printed a route, a timestamp or a different traversal order. It excludes downstream compilation, whose gates may use information absent from this text.
+
+In the fixture, \(N=2048\), \(L=1{,}376{,}256\), and the ordered projection has 131,072 bytes. Toggle the low bit at offset 104 of zero-based row 1001. Its absolute position is \(1001\cdot672+104=672{,}776\). The raw receipt changes and all 760,055 generated bytes remain equal. Now toggle the low bit at offset 32 of the same row. The first multiplier changes from \texttt{0xa2f5e633281d2bf9} to \texttt{0xa2f5e633281d2bf8}. The source changes even if a later gate prevents that expression from executing. The route field did not acquire a new interpretation. The set of edits now intersects the formatter's inputs. A separate conditional-copy test changes the upstream relation itself by allowing a route value to determine a coefficient.
+
+\subsection{What the session trusts}
+
+The session keeps the ordered projection, immutable source, source digest, header and implementation references. It recognizes evidence it issued itself. The initial state has no witness. A changed projection forces construction, damaged evidence forces construction, and clearing the session removes eligibility. On a valid hit the runtime still reads the ledger, checks the retained data, writes the requested file and constructs the current receipt. A missing file, malformed ledger or failed write is an error. A caller must discard partial output after a failure. This contract assumes one trusted process, stable private inputs and distinct exclusive outputs. Checking file size and modification time on a miss can detect some mistakes. It cannot certify arbitrary concurrent changes. The session is unsuitable for importing an externally supplied cache under these assumptions.
+
+The first witness charged 131,072 coefficient bytes, 760,055 source bytes and 64 digest characters, totaling 891,191 payload bytes with one byte charged per digest character. Object overhead, allocator behavior and transient copies require separate measurements. The tests distinguish an irrelevant route edit, a missing witness, a coefficient present in the text, a present coefficient blocked downstream and a reopened dependency. The controls change the last coefficient, exchange ordered rows, change the record count, damage evidence, change the header or emitter and clear the session. Comparing output alone would let a session that always recomputed pass. The tests therefore also check the decision and whether full emission occurred.
+
+\subsection{Accounting before extending the result}
+
+In the December 19 record, let \(B\) denote the cold base, \(R\) the route edit, \(RC\) the additional coefficient edit and \(C\) a coefficient edit immediately after the base. Each timing cell below is the median of ordinary minus session time in milliseconds, followed by session wins out of eleven paired trials. The initial protocol included input preparation, execution, the ordinary reference and exact comparisons. The first two rows use prefixes of a longer sequence. The two runs are distinct series on one Windows machine.
+
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Requested states & Lead & Detached replay\\
+\midrule
+\(B\) & \(-8.068\) (4) & \(-0.389\) (5)\\
+\(B,R\) & \(13.933\) (9) & \(23.618\) (10)\\
+\(B,R,RC\) & \(3.981\) (7) & \(22.810\) (10)\\
+\(B,C\) & \(-6.781\) (2) & \(1.403\) (6)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The predeclared rule required a positive paired median and at least eight wins. Only the base followed by the route edit passed in both runs. At three stages the lead lost enough pairs to miss the criterion. The replay alone would give a more favorable answer. On the three-stage lead run, median peak working set increased from 30,605,312 to 33,710,080 bytes. Saving elapsed time can require more resident memory.
+
+\section{Cycle two. Count the requested observations}
+
+For each \(n\) in \(0,1,2,3,4,8\), start cold, then toggle the low bit at row 1001 offsets \(104+9j\) for \(j=0,\ldots,n-1\), then toggle offset 32. Edits accumulate. Each stage requires a fresh output and receipt. Each arm runs in a fresh child. The parent now times launch through process exit, including imports, preparation, witness operations, reference generation, exact checks and cleanup. The lead shuffled counts using seed 1219. The independent implementation rotated them. Both alternated the arm that ran first. Stage totals remain useful for diagnosis but exclude process overhead.
+
+Write \(R\) for raw length and \(S\) for source length in the following accounting. The ordinary implementation reads the input for construction, reads it again for the receipt and reads the output. This costs \(2R+S\) logical read bytes. The original witness implementation added one ledger scan and a second source read for capture on each miss. Its miss cost was \(3R+2S\). A hit needed \(R\). Therefore, with \(m\) misses and \(h\) hits of constant shape, extra session reads were
+\[
+ m(3R+2S)+hR-(m+h)(2R+S)=(m-h)(R+S).
+\]
+Here there are two misses and \(n\) hits. Each unit of the difference is 2,136,311 bytes. With a single hit, saved formatting time can coexist with an increase in logical reads. The operating system can serve those reads from memory. Physical disk traffic was not measured.
+
+\begin{center}
+\small
+\begin{tabular}{rrrr}
+\toprule
+\(n\) & Lead wall saving & Replay wall saving & Extra reads in bytes\\
+\midrule
+0 & \(-17.14\) (3) & \(-12.66\) (3) & \(4{,}272{,}622\)\\
+1 & 5.78 (8) & 28.13 (10) & \(2{,}136{,}311\)\\
+2 & 46.22 (10) & 45.90 (10) & 0\\
+3 & 53.18 (10) & 48.40 (10) & \(-2{,}136{,}311\)\\
+4 & 111.56 (11) & 68.82 (11) & \(-4{,}272{,}622\)\\
+8 & 180.63 (11) & 159.99 (11) & \(-12{,}817{,}866\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The two series used 53.75 and 51.58 seconds of summed child wall time. At each sampled count, passing required the same criterion in both series and at every larger sampled count. The first crossing was one hit for wall time, two for equal reads and three for strictly fewer reads. One hit was marginal under the earlier protocol. No interpolation is available for five through seven. Independent counters agreed at one record and 2,048 records. A further check with three misses and three hits tied, and a fourth hit saved one unit.
+
+The order control examined 754 stages. Four distinct route flips and one coefficient flip have \(5!=120\) orders. On one record they yielded 120 raw histories, five source histories and one final receipt. Only the position of the coefficient change determines when the text switches. On the complete fixture all five positions ended alike. In a different intervention, change a coefficient, change a route and restore the coefficient. Separate requests require the initial construction and two further emissions. If only the endpoint is requested, the original source suffices after the initial construction. Both accounts are correct for their respective consumers. Collapsing the three requested observations without permission would change the task.
+
+\section{Cycle three. Separate faster construction from reuse}
+
+The next session captured the raw input once and rendered from that snapshot on a miss. It compared the written file with the generated source before retaining it. The miss now read \(R+S\) and the hit still read \(R\). Ordinary emission continued to read \(2R+S\). Its excess over the session was therefore
+\[
+ (m+h)(2R+S)-m(R+S)-hR=mR+h(R+S).
+\]
+For two misses and no hits, ordinary emission already reads 2,752,512 additional bytes. This explains why a gain in a zero-hit sequence cannot be credited to reusing retained source. A second comparison uses the same new construction without retention. It pays \(R+S\) on every request. The additional read saving attributable to reuse alone is \(hS\). The two comparisons answer different practical questions about replacing the original path and paying for a witness after the replacement.
+
+The full primary series comprised 132 pairs across the two drivers and used 95.65 seconds of summed child wall time. At zero hits the lead and replay saved 16.47 and 21.90 ms against ordinary emission. They also increased median process peak working set by 4,489,216 and 3,760,128 bytes. At eight hits the paired wall savings were 177.55 and 194.78 ms. The matched uncached comparison below gives the more conservative estimate of the contribution of retention.
+
+\begin{center}
+\begin{tabular}{rrr}
+\toprule
+Route outputs & Lead wall saving & Replay wall saving\\
+\midrule
+0 & \(-6.02\) (4) & \(-5.26\) (5)\\
+1 & 19.51 (10) & 13.42 (7)\\
+2 & 18.30 (8) & 25.69 (9)\\
+4 & 66.71 (10) & 61.04 (10)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The first sustained whole-process crossing for retention was two hits. The emission path alone passed with one. Fifteen isolated path checks agreed with the read equation. A whole-process observation in replay trial ten at four hits saved an additional 18,242 bytes beyond the model. Its cause remains unresolved. The model counts the specified file operations. Imports and unrelated process reads can also appear in operating-system counters. It would be incorrect to silently fit the model to this outlier or to claim a particular cause without a trace.
+
+\section{Cycle four. Reduce transient memory}
+
+The snapshot used for one-pass construction can coexist with the projection, generated text, encoded bytes and readback. Streaming limits how much temporary data must coexist. The session reads batches of 64 records, updates the raw receipt and appends the relevant slices in order. If the projection changes, it releases the stale witness and renders from the ordered fields. It writes batches to the destination and retains a growing source buffer. The readback and reuse writes operate in chunks no larger than 65,536 bytes. Retained source and projection still grow with \(N\). Bounded transfers do not imply constant total space.
+
+In the memory experiment the parent prepared the fixtures and performed the independent comparisons. Each child measured the session itself. At 2,048 records the median paired working-set reduction against the snapshot version was 3.93 MB in the lead series and 4.39 MB in replay at zero hits. With two hits the reductions were 4.32 and 4.62 MB. At 8,192 records the corresponding pairs were 13.38 and 14.21 MB, then 13.41 and 14.50 MB. Decimal MB are used here. All forty matched comparisons favored streaming. In a separate eleven-pair direct timing series, streaming took 10.30 ms longer at zero edits and 13.18 ms longer at two. The memory improvement has a measured time cost against that predecessor.
+
+Reducing input batches from 64 to eight rows at 8,192 records increased output flushes from 131 to 1,026 and traced Python allocation above retained payload from 326,014 to 544,539 bytes. At 2,048 records the smaller batch reduced that excess from 240,166 to 209,931 bytes. These are individual cold allocation observations. The direction changes with the fixture and provides a reason to investigate buffer growth separately. Against uncached streaming, two hits saved 18.55 and 33.97 ms in the two wall-time series. One hit passed for the emission path alone and missed the wall threshold in both series.
+
+\section{Cycle five. Predict and check the source length}
+
+For the current ASCII renderer let \(H\) be the header length and \(d(N)\) the number of decimal digits in positive \(N\). A five-digit row index contributes to a 361-byte function and a ten-byte table entry. The final comma and newline occupy the same two bytes as the comma and space separating entries on one line. Writing \(N=16q+r\) with \(0\leq r<16\) identifies the complete table lines and possible partial line without adding a separate byte per line. Declarations and the trailer contribute 104 fixed bytes plus the digits of \(N\). Each index appears in the function name, two guards and one table entry. For a decimal threshold \(t\) beginning at 100,000, exactly \(\max(0,N-t)\) indices require another digit at each of the four occurrences. Consequently
+\[
+ S(N)=H+371N+104+d(N)+4\sum_{\substack{k\geq 5\\10^k<N}}(N-10^k).
+\]
+At \(N=100{,}000\) the last index is 99,999. The first extra four bytes occur at \(N=100{,}001\). In the fixed-capacity emitter (digest prefix \texttt{69ab2ae4}) the ASCII header, including line endings, occupies 139 bytes. At \(N=2048\) the exact check is \(139+759{,}808+104+4=760{,}055\) bytes. A new header requires an updated count.
+
+The writer reserves a fixed-size byte buffer, acquires a writable view and rejects any batch exceeding its capacity. On completing the render it also rejects an underfilled buffer. After releasing the writable view it takes an immutable snapshot and compares the on-disk bytes in bounded chunks, including an explicit end-of-file check. Only success issues the replacement witness. Releasing the view matters. An initial allocation trace started after creating the buffer and could not distinguish increased memory from the original allocation. Tracing from creation showed a live writable view added the payload plus 61 bytes at capture. Releasing it first added only 28 or 56 bytes in the tested cases. An independent control changed the backing buffer after capture and verified that the saved snapshot stayed unchanged. These measurements apply to CPython 3.12.6. Other implementations can legitimately allocate differently.
+
+\begin{center}
+\small
+\begin{tabular}{rrrr}
+\toprule
+\(n\) & Lead vs.\ ordinary & Replay vs.\ ordinary & Read bytes saved\\
+\midrule
+0 & 7.23 (9) & 10.99 (9) & 2,752,512\\
+1 & 25.81 (11) & 29.91 (10) & 4,888,823\\
+2 & 47.34 (11) & 41.92 (10) & 7,025,134\\
+3 & 65.98 (10) & 60.03 (11) & 9,161,445\\
+4 & 72.57 (11) & 92.54 (11) & 11,297,756\\
+8 & 148.74 (11) & 142.97 (11) & 19,843,000\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Against the matched uncached fixed formatter, zero hits won only six pairs in each run. One hit saved 12.63 and 10.57 ms with nine wins each. The fixed session therefore passed from one hit on this sample. The direct comparison with growable streaming saved 3.75 ms at zero hits with eight wins and 4.63 ms at two with seven wins. The latter missed the criterion. Comparing crossings in separate timing windows cannot establish a general speed advantage over growable streaming.
+
+Peak working set favored fixed capacity in 37 of 40 pairs. At 2,048 rows and zero hits the replay recorded only three reductions in five trials, below the required four. At 8,192 rows, zero and two hits each had five reductions out of five in both runs. Paired median reductions were 1.290 and 1.450 MB in the lead run and 1.683 and 1.872 MB in replay. Across four batch sizes the range of traced median Python peaks at 8,192 records narrowed from 218,493 to 3,942 bytes. The remaining projection buffer still grows. Its exact final length is \(64N\), suggesting a separate comparison that holds source allocation fixed and continues to reject partial records.
+
+
+
+\subsection{Boundary cases and allocation controls}
+The renderer's two width fixtures returned 37,100,249 bytes for 100,000 rows and 37,100,624 for 100,001. Both equaled their predicted capacities. The difference is \(371+4=375\) bytes because the digit count of the record total stays at six while the new row has a six-digit index in four places. An allocation based only on the width of the total would miss this discontinuity.
+
+The fixed scale audit runs one session through the record counts \(1,15,16,17,64,2048,17,1\). A cold generation or resize is followed by a route edit and a coefficient edit at each size. The three central sizes straddle a sixteen-entry table line. For the one-record case the ordinary read count was \(2(672)+615=1959\) bytes, the session miss read \(672+615=1287\), and reuse read 672. Each wrote 615 bytes. The 24 observed decisions were one cold construction, eight reuses and fifteen changes. Both returns to earlier sizes caused construction because the session retained only the most recent witness. A separate I/O sweep paired both 1 and 2,048 records with each of the six route counts. In the comparison against the original emitter, single-read, growable and fixed versions each recorded 16 cold stages, 26 changes and 38 reuses. The three checks reuse the same sequence design and must not be counted as 240 different workloads.
+
+\begin{center}\small
+\begin{tabular}{rrrrrr}
+\toprule
+Records&Batch&Growing peak&Fixed peak&Peak saved&Live saved\\\midrule
+2,048&8&1,102,045&1,050,337&51,708&-16\\
+2,048&32&1,159,503&1,097,293&62,210&-16\\
+2,048&64&1,132,709&1,113,491&19,218&-16\\
+2,048&96&1,135,889&1,116,671&19,218&-16\\
+8,192&8&4,109,692&3,785,369&324,323&-16\\
+8,192&32&3,997,439&3,788,405&209,034&-16\\
+8,192&64&3,891,199&3,786,133&105,066&-12\\
+8,192&96&4,024,337&3,789,311&235,026&-12\\
+\bottomrule
+\end{tabular}
+\end{center}
+The table gives traced bytes from the fixed allocation control. Savings are paired medians with positive values favoring the fixed buffer. Live bytes are measured after construction. The peak and live columns answer different questions. A lower maximum while filling the source can coexist with slightly higher retained bookkeeping. The larger case's spread across batches is therefore a property of temporary allocation. A process working-set comparison includes the interpreter and allocator and need not change by the same amount.
+
+\section{Reconciling the sequence measurements}
+The timing unit is the entire child run. For each stage let \(P\)
+denote preparation, \(E\) the measured path, \(O\) the independent
+oracle and \(D\) the comparison. For the cold stage, every requested
+route and the reopened dependency, the stored durations satisfy
+\[
+ T_\mathrm{stage}=P+E+O+D,\qquad
+ T_\mathrm{wall}=T_\mathrm{outside}+\sum_{j=0}^{n+1}T_j .
+\]
+Here \(T_\mathrm{outside}\) includes costs outside those stage timers.
+Validation, execution and capture subdivide work already charged.
+Adding them again would overstate the cost. Likewise, CPU time measures
+a different quantity from elapsed time. The accompanying measurements
+retain the arm medians for both drivers and all stages. They are
+descriptive summaries. The paired differences below use the individual
+trials before any sorting.
+
+\subsection{Costs at the final implementation}
+The two rows at each count are ordinary emission (O) and the session
+(S). The outside, cold, intervening route and reopening columns are
+milliseconds. Peak and process reads are decimal MB. Independent
+medians need not sum to the median total. A fresh replay has its own
+outside costs, so both drivers are shown.
+\begin{center}\footnotesize
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Run & \(n\)&Wall&Outside&Cold&Routes&Reopen&Peak&Reads\\\midrule
+L-O&0&193.72&109.97&42.60&0.00&42.08&29.11&21.00\\
+L-S&0&186.41&111.60&37.95&0.00&36.76&30.56&18.25\\
+L-O&1&233.65&110.74&41.82&40.71&40.23&29.21&29.55\\
+L-S&1&204.69&108.60&36.67&23.82&34.32&30.49&24.66\\
+L-O&2&284.12&109.88&41.98&84.37&39.94&29.29&38.09\\
+L-S&2&231.44&112.48&36.86&46.48&35.18&30.52&31.07\\
+L-O&3&320.73&110.57&42.83&124.99&39.34&29.25&46.64\\
+L-S&3&254.74&109.19&37.06&72.12&35.23&30.51&37.48\\
+L-O&4&359.41&111.80&42.42&163.87&40.08&29.18&55.18\\
+L-S&4&283.58&111.66&36.84&95.85&35.10&30.57&43.88\\
+L-O&8&528.51&116.50&41.53&323.34&39.93&29.23&89.36\\
+L-S&8&379.22&114.34&37.13&189.57&37.68&30.56&69.52\\
+R-O&0&203.65&109.19&48.13&0.00&44.41&28.61&--\\
+R-S&0&186.09&111.93&37.80&0.00&36.36&29.92&--\\
+R-O&1&252.38&115.56&51.42&43.96&46.42&28.64&--\\
+R-S&1&214.22&111.41&34.39&28.71&40.57&29.72&--\\
+R-O&2&270.47&112.34&41.92&78.49&39.02&28.55&--\\
+R-S&2&239.50&112.41&37.68&48.90&33.59&29.92&--\\
+R-O&3&332.02&116.37&47.84&122.67&38.97&28.56&--\\
+R-S&3&278.72&119.48&36.69&72.05&36.71&29.82&--\\
+R-O&4&407.55&116.11&40.54&173.67&43.55&28.56&--\\
+R-S&4&296.49&115.49&35.15&99.04&41.05&29.83&--\\
+R-O&8&534.18&116.18&42.89&337.03&41.45&28.57&--\\
+R-S&8&384.99&126.17&45.56&188.10&33.97&29.92&--\\
+\bottomrule
+\end{tabular}\end{center}
+The 528 pairs across four designs contain 1,056 child measurements.
+The edition rechecked each stage identity and required a nonnegative
+outside duration in every child. The L and R prefixes distinguish
+lead and replay. Process reads include activity outside the modeled
+ledger and source operations. Blank counters are unavailable, not zero.
+
+\subsection{Where the memory savings occur}
+Each entry gives the median reduction in peak working set in bytes,
+followed by the number of favorable trials out of five. The streaming
+rows compare to the snapshot. The fixed rows compare to growable
+streaming. These differences come from separate pairs and cannot be
+added as though they were measurements of one execution.
+\begin{center}\small\begin{tabular}{lrrrr}
+\toprule
+Change & Records & Routes & Lead & Replay\\\midrule
+stream&2048&0&3,932,160 (5)&4,390,912 (5)\\
+stream&2048&2&4,321,280 (5)&4,624,384 (5)\\
+stream&8192&0&13,381,632 (5)&14,213,120 (5)\\
+stream&8192&2&13,410,304 (5)&14,503,936 (5)\\
+fixed&2048&0&376,832 (5)&159,744 (3)\\
+fixed&2048&2&221,184 (4)&258,048 (5)\\
+fixed&8192&0&1,290,240 (5)&1,683,456 (5)\\
+fixed&8192&2&1,449,984 (5)&1,871,872 (5)\\
+\bottomrule\end{tabular}\end{center}
+\subsection{Holding the formatter fixed}
+The same comparison can have a different crossing when restricted
+to the emission path. Entries below give paired savings in milliseconds
+and wins out of eleven. The uncached implementation uses the same
+formatter as the session. Unlike the ordinary baseline, this control
+asks what retention contributes after construction has already been
+improved.
+\begin{center}\small\begin{tabular}{lrrrrr}
+\toprule
+Design & \(n\)&Wall L&Wall R&Path L&Path R\\\midrule
+stream&0&-3.58 (3)&-1.27 (5)&-4.60 (3)&-2.64 (5)\\
+stream&1&8.05 (7)&-1.17 (5)&10.52 (10)&8.60 (9)\\
+stream&2&18.55 (9)&33.97 (11)&20.60 (11)&29.62 (11)\\
+stream&4&49.01 (11)&77.16 (11)&52.21 (11)&66.34 (11)\\
+fixed&0&0.01 (6)&5.40 (6)&0.73 (6)&-2.17 (5)\\
+fixed&1&12.63 (9)&10.57 (9)&11.33 (11)&10.98 (9)\\
+fixed&2&23.18 (9)&31.20 (10)&21.55 (11)&23.15 (11)\\
+fixed&4&43.35 (11)&48.20 (10)&44.57 (11)&42.07 (11)\\
+\bottomrule\end{tabular}\end{center}
+The charge for a miss matters most at zero hits. A useful decision
+rule therefore needs the actual distribution of sequence lengths.
+For a population with probabilities \(p_n\), linearity gives expected
+saving \(\sum_n p_n\,\mathbb E[D\mid n]\). Substituting medians for
+the expectations generally changes the question. For example, a
+rare, large validation failure can dominate the mean and leave the
+median unchanged. A workload outside this grid needs additional
+measurements before this rule can be applied.
+\section{How to reproduce and interpret the evidence}
+
+Use the private evaluation repository at \texttt{e2210840} with the corresponding local experimental files. The commit alone predates these changes. The emitter content identifiers begin with \texttt{0b88ccf5} for the first two cycles, \texttt{f2bdc949} for single-read construction, \texttt{b00edca6} for growing streaming and \texttt{69ab2ae4} for fixed source storage. The dated experiment records give their full identities. The independent worktrees were detached at the same base and checked for local differences before copying the corresponding driver and emitter files. The host used Windows 11 build 26300, 64-bit CPython 3.12.6 and psutil 7.2.2. Keep archived results separate from new output. A fresh checkout on the same host tests dependence on private working state while leaving machine dependence open.
+
+For the final version, work from \texttt{research/absence}. Use the supplied fixture under \texttt{crt160/fixtures}. The following commands write reports to standard output. Capture each in a distinct new file. Run the two timing drivers sequentially in their respective worktrees. The peak control also needs the preceding growable version in the sibling replay directory specified by its driver.
+
+\begin{verbatim}
+py -3 -B -m unittest test_states test_single test_stream test_fixed
+py -3 -B single_pristine.py
+py -3 -B single_scale.py
+py -3 -B route_io.py
+py -3 -B route_balance.py
+py -3 -B route_cancellation.py
+py -3 -B fixed_width.py
+py -3 -B routes.py
+py -3 -B routes_replica.py
+py -3 -B fixed_peak.py
+py -3 -B stream_ablation.py
+\end{verbatim}
+
+Use \texttt{audit\_routes.py} with the two new primary JSON paths. For direct comparisons and allocation controls use \texttt{fixed\_compare.py}, \texttt{fixed\_alloc.py} and \texttt{fixed\_freeze.py}. Inspect the archived \texttt{fixed\_verified.json} and \texttt{fixed\_costs.csv} alongside the underlying pairs. The independent fixed replay passed 21 unit tests and 80 stages against the pristine emitter over 16 sequences. This last check matters because the revised ordinary and session paths share formatting code. A shared defect could otherwise produce agreement between both arms. Preserve the first differing input, receipt and file if a future run disagrees. Suspend timing claims until the difference is understood.
+
+For earlier cycles consult \texttt{record.md}, then the results files with prefixes \texttt{route}, \texttt{single}, \texttt{stream} and \texttt{fixed} in the same directory. The initial driver is \texttt{measure.py}. Later primary series use the two route drivers. Read the paired differences directly. For trial \(i\) let \(D_i=T_{i,\mathrm{ordinary}}-T_{i,\mathrm{session}}\). Sort the eleven differences and take the sixth. Count strictly positive differences. Subtracting the two arm medians can produce a different result because the ordering of runs can change between arms. The eight-win rule is descriptive and carries no guarantee about future hosts. In the matched construction control substitute the uncached time for the ordinary time. Keep transfer counters, allocation peaks and elapsed time separate throughout.
+
+\section{Who gains a choice and who carries the cost?}
+
+For intrapedance, an operator can inspect why the session reused the source, clear the witness or choose ordinary emission. For sympedance, the developer who saves formatting work shares a system with maintainers responsible for version checks, memory use, failed writes and reproducibility. These applications draw on the individual and joined relations in CIM Volume 1, lines 570--619. For centralpedance, as requested in the research mission, a downstream user must be able to recover the original construction and verify the current receipt without the original agent. The inspected master uses centropy for a complete realized pattern at lines 543--560. Equating the two terms would require a separate source.
+
+The immediate practical use is a local evaluation with a developer's own revision pattern. Count outputs that must be observed, how often edits reach the coefficients and how frequently sessions are discarded. Reproduce the ordinary output bytes first. Then compare retention with the same formatter running uncached and include the actual memory budget. A team whose requests usually reopen a dependency can choose the ordinary path or the improved uncached construction. A team with repeated route-only edits can test whether retaining source saves enough time to justify the state. These are choices a reproducible experiment can support. A paying customer, a production deployment and a general compilation improvement remain unestablished.
+
+\end{document}

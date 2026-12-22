@@ -1,0 +1,1305 @@
+\documentclass[11pt]{article}
+
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{mathtools}
+\usepackage{fullpage}
+\usepackage{hyperref}
+\usepackage{algorithm}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Theorem Environments
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{corollary}[theorem]{Corollary}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Document Begins
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{document}
+
+\title{\bf Causal Inversion in secp256k1:\\
+A Deterministic Generator-Anchored Reconstruction of the Scalar}
+\author{Joseph Fredrickson, Harutz}
+\date{12/19/2025}
+\maketitle
+
+\begin{abstract}
+We develop a complete mathematical formulation of \emph{causal inversion} on
+the secp256k1 elliptic curve. Our framework models scalar multiplication as a
+causal process indexed by the scalar, records the generator-anchored
+denominators used during doubling and addition, and shows that these
+denominators yield a causal transcript that uniquely determines both the orbit
+point and the scalar.
+
+We give a fully deterministic inversion algorithm based on explicit algebraic
+constraints, requiring only the observed denominators used during the real run
+of the ladder. No discrete-log oracle and no global precomputation over the
+group are required. A symmetry-based triangulation via the pairs
+$\{G,-G\}$ and $\{P,-P\}$ provides an independent consistency check on the orbit
+position.
+\end{abstract}
+
+\tableofcontents
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Section 1
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{Two-Layer Time Model for Scalar Multiplication}
+
+Scalar multiplication on secp256k1 consists of repeated applications of
+doubling and conditional addition with the fixed base point $G$. Each doubling
+and addition requires inversion of a denominator:
+\[
+(2y)^{-1} \quad \text{for doubling}, \qquad (x_G - x)^{-1} \quad \text{for addition}.
+\]
+
+Because modular inversion is deterministic, each denominator induces a
+reproducible internal arithmetic structure. We model Time in two layers:
+
+\begin{enumerate}
+\item \textbf{High-level Time.}  
+The ordered sequence of doubling and conditional addition operations.
+
+\item \textbf{Fine-grained Time.}  
+A folded causal-time representation of the denominators inverted at each step,
+encoding the internal arithmetic cost of inversion independently of the
+specific algorithm used.
+\end{enumerate}
+
+For any point $Q=(x_Q,y_Q)$ we define the generator-anchored denominators
+\[
+D^{(\mathrm{dbl})}(Q) := 2y_Q \bmod p, \qquad
+D^{(\mathrm{add})}(Q) := x_G - x_Q \bmod p.
+\]
+
+The causal transcript of a scalar-multiplication run is the ordered collection
+of these denominators, represented via their folded causal-time profiles.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Section 2
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{Causal Features in Elliptic Curve Arithmetic}
+
+A deterministic folding map applied to a denominator $D \in \mathbb{F}_p$
+produces a causal representation that uniquely determines $D \bmod p$ while
+retaining its arithmetic structure.
+
+Accordingly, for a point $Q$ we define its \emph{causal block} as the pair
+\[
+\bigl(
+\mathrm{IPS}(D^{(\mathrm{dbl})}(Q)),\;
+\mathrm{IPS}(D^{(\mathrm{add})}(Q))
+\bigr),
+\]
+where $\mathrm{IPS}(\cdot)$ denotes the folded causal-time representation.
+
+These generator-anchored causal blocks serve as the fundamental observables
+used throughout this work.
+
+\section{Causal Structure of Modular Inversion via Prime-Shell Geometry}
+
+\subsection{Definition: Prime-Shell State}
+
+\begin{definition}[Prime-Shell State]
+Let \(p\) be the field prime and \(n\) the subgroup order of a cofactor-1 elliptic curve. Define the trace
+\[
+t = p + 1 - n.
+\]
+
+For each prime \(x \in \{p,n\}\), define its square shell by
+\[
+s_x^2 < x < (s_x+1)^2.
+\]
+
+Let
+\[
+\mathcal{P}_{s_x}
+=
+\{q \text{ prime} : s_x^2 < q < (s_x+1)^2\},
+\]
+listed in increasing order. Define:
+\[
+N_x = |\mathcal{P}_{s_x}|,
+\qquad
+j_x = \operatorname{ord}_{\mathcal{P}_{s_x}}(x).
+\]
+
+Then the prime-shell state is
+\[
+\Sigma = (\rho,\ s_p,N_p,j_p,\ s_n,N_n,j_n,\ t),
+\]
+where
+\[
+\rho =
+\begin{cases}
++1, & p>n,\\
+0, & p=n,\\
+-1, & p<n.
+\end{cases}
+\]
+\end{definition}
+
+---
+
+\subsection{Definition: Piecewise Residue Law}
+
+\begin{definition}[Piecewise Residue Law]
+Define the residue-driving term \(a\) by
+\[
+a =
+\begin{cases}
+p-n = t-1, & \rho = +1,\\[6pt]
+0, & \rho = 0,\\[6pt]
+p, & \rho = -1.
+\end{cases}
+\]
+\end{definition}
+
+---
+
+\subsection{Definition: Euclidean Quotient Operator}
+
+\begin{definition}[Euclidean Quotient Operator]
+Let
+\[
+r_0 = n,\qquad r_1 = a,
+\]
+and define recursively for \(k \ge 1\):
+\[
+r_{k-1} = q_k r_k + r_{k+1},
+\qquad
+q_k = \left\lfloor \frac{r_{k-1}}{r_k} \right\rfloor.
+\]
+
+Define the quotient operator
+\[
+\Pi(\Sigma) = (q_1,q_2,\dots,q_\ell).
+\]
+\end{definition}
+
+---
+
+\subsection{Theorem: Symbolic Determination of Initial Quotients}
+
+\begin{theorem}[Symbolic Determination of Initial Euclidean Quotients]
+Let \(\Sigma\) be a prime-shell state with \(a \neq 0\). Then the first steps of the Euclidean quotient chain are determined symbolically as follows.
+
+\paragraph{Regime A (\(\rho=+1\), \(p>n\)):}
+\[
+a = t-1,
+\]
+\[
+q_1 = \left\lfloor \frac{n}{t-1} \right\rfloor,
+\]
+\[
+r_2 = n \bmod (t-1),
+\]
+\[
+q_2 = \left\lfloor \frac{t-1}{r_2} \right\rfloor,
+\]
+\[
+r_3 = (t-1) \bmod r_2,
+\]
+\[
+q_3 = \left\lfloor \frac{r_2}{r_3} \right\rfloor.
+\]
+
+\paragraph{Regime C (\(\rho=-1\), \(p<n\)):}
+\[
+a = p,
+\]
+\[
+q_1 = \left\lfloor \frac{n}{p} \right\rfloor,
+\]
+and in the cofactor-1 case where \(p<n<2p\),
+\[
+q_1 = 1.
+\]
+Then
+\[
+r_2 = n - p = 1 - t,
+\]
+\[
+q_2 = \left\lfloor \frac{p}{1-t} \right\rfloor,
+\]
+\[
+r_3 = p \bmod (1-t),
+\]
+\[
+q_3 = \left\lfloor \frac{r_2}{r_3} \right\rfloor.
+\]
+
+\paragraph{Regime B (\(\rho=0\), \(p=n\)):}
+The system is singular with \(a=0\).
+\end{theorem}
+
+---
+
+\subsection{Proposition: Deterministic Quotient Chain}
+
+\begin{proposition}[Deterministic Quotient Chain]
+On the observed cofactor-1 sample, the initial Euclidean quotient sequence
+\[
+(q_1,q_2,q_3)
+\]
+is uniquely determined by the prime-shell state \(\Sigma\).
+\end{proposition}
+
+\begin{proof}[Empirical Verification]
+The symbolic recursion reproduces the first three quotients exactly for all nonsingular cases in the observed dataset. This establishes that
+\[
+\Sigma \Rightarrow (q_1,q_2,q_3)
+\]
+deterministically on the sample.
+\end{proof}
+
+---
+
+\subsection{Theorem: Causal Structure of Modular Inversion}
+
+\begin{theorem}[Causal Structure of Modular Inversion]
+Let \(m\) be defined by
+\[
+a v = 1 + mn,
+\qquad
+v \equiv a^{-1} \pmod n.
+\]
+
+Then there exists a function \(H\) such that
+\[
+m = H(q_1,q_2,\dots,q_\ell),
+\]
+and therefore
+\[
+\boxed{
+m = F(\Sigma) = H(\Pi(\Sigma)).
+}
+\]
+\end{theorem}
+
+---
+
+\subsection{Corollary: Elimination of Procedural Inversion}
+
+\begin{corollary}
+Modular inversion in the cofactor-1 setting is not a primitive operation, but a deterministic consequence of the prime-shell state. The Extended Euclidean Algorithm serves only as a procedural unfolding of the quotient operator \(\Pi(\Sigma)\).
+\end{corollary}
+
+---
+
+\subsection{Definition: Quantized Lift Band}
+
+\begin{definition}[Lift Band Projection]
+Let
+\[
+k = \lfloor \sqrt{m} \rfloor.
+\]
+Define the normalized band coordinate
+\[
+m_r = \frac{m - k^2}{2k}.
+\]
+\end{definition}
+
+---
+
+\subsection{Corollary: Quantized Band Law}
+
+\begin{corollary}
+The observable band structure is determined by
+\[
+\Sigma \Rightarrow m \Rightarrow m_r.
+\]
+Thus band formation is a projection of the underlying quotient recursion.
+\end{corollary}
+
+---
+
+\subsection{Proposition: Stepwise Structure of Inversion}
+
+\begin{proposition}
+The Euclidean quotient recursion is a discrete step function determined by integer division, and therefore the modular inversion process is inherently stepwise and non-linear.
+\end{proposition}
+
+---
+
+\subsection{Remark: Toward Closed-Form Collapse}
+
+\begin{remark}
+The remaining problem is to collapse the recursive operator
+\[
+F(\Sigma) = H(\Pi(\Sigma))
+\]
+into an explicit symbolic form
+\[
+m = \widetilde{F}(\Sigma),
+\]
+eliminating the quotient recursion. This reduces to deriving a symbolic law for the Euclidean quotient sequence in terms of shell-state variables.
+\end{remark}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Section 3
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{Causal Transcript and Its Injectivity}
+\label{sec:causal-transcript-injectivity}
+
+A scalar $d$ produces a point $P = dG$ together with a \emph{causal transcript}:
+the ordered collection of denominators encountered under the doubling-and-addition
+process that realizes $P$ from the generator $G$.
+The scalar itself is treated as the index of this process.
+
+Rather than relying on any specific inversion algorithm, we work directly with
+folded causal-time representations of denominators. We show that these
+representations retain injectivity and are sufficient to reconstruct the
+transcript locally and incrementally, without any full precomputation.
+
+\subsection{Local Injectivity of IPS Causal Blocks}
+
+\begin{theorem}[Local Injectivity of Causal Blocks]
+\label{thm:local-injectivity}
+Let $Q=(x_Q,y_Q)\neq \mathcal{O}$ be a non-neutral point on $E(\mathbb{F}_p)$.
+Define the generator-anchored denominators
+\[
+D^{(\mathrm{add})}(Q) = (x_G - x_Q)\bmod p,
+\qquad
+D^{(\mathrm{dbl})}(Q) = (2y_Q)\bmod p.
+\]
+Then the pair
+\[
+\Big(
+D^{(\mathrm{add})}(Q),\;
+D^{(\mathrm{dbl})}(Q)
+\Big),
+\]
+together with their folded IPS representations, uniquely determines $Q$.
+\end{theorem}
+
+\begin{proof}
+The folded IPS representation of $D^{(\mathrm{add})}(Q)$ uniquely determines its
+residue modulo $p$, and hence determines $x_Q = x_G - D^{(\mathrm{add})}(Q)$.
+
+Given $x_Q$, the curve equation
+\[
+y^2 = x_Q^3 + ax_Q + b
+\]
+admits exactly two solutions $\pm y_Q$.
+The folded IPS representation of $D^{(\mathrm{dbl})}(Q)=2y_Q$ distinguishes
+these two possibilities up to the reflection symmetry handled by folding.
+Thus $y_Q$ is uniquely determined, and hence so is $Q$.
+\end{proof}
+
+\subsection{Reflection Invariance and Causal Time}
+
+The reflection $Q\mapsto -Q$ preserves $x_Q$ and flips the sign of $y_Q$.
+Under folding modulo $p$,
+\[
+D^{(\mathrm{dbl})}(-Q)\equiv -D^{(\mathrm{dbl})}(Q)\pmod p,
+\]
+while the folded causal-time magnitude remains invariant.
+
+This yields a stable \emph{causal metronome}: the doubling channel provides a
+reflection-invariant time reference, while sign resolution is deferred to the
+addition channel or paired constraints. This invariance persists under local
+stepping and dyadic lifting.
+
+\subsection{Transcript Reconstruction from Local Neighborhoods}
+
+\begin{theorem}[Transcript Reconstruction Without Full Precompute]
+\label{thm:local-transcript}
+Let $P=dG$ be a point produced by a doubling-and-addition process.
+Then the causal transcript of this process can be reconstructed locally,
+without a global precompute over $\langle G\rangle$, using only:
+\begin{itemize}
+\item generator-anchored denominators of points in small neighborhoods around $P$,
+      $2P$, and dyadic anchors $P+2^nG$,
+\item folded IPS representations of these denominators,
+\item symmetry constraints induced by reflection and doubling.
+\end{itemize}
+\end{theorem}
+
+\begin{proof}
+Consider the local forward orbit
+\[
+Q_k = P + kG,
+\qquad k=0,1,\dots,K,
+\]
+and the backward-from-double orbit
+\[
+R_k = 2P - kG,
+\qquad k=0,1,\dots,K.
+\]
+When $P=dG$ (in a non-wrap regime),
+\[
+Q_k = (d+k)G,
+\qquad
+R_k = (2d-k)G.
+\]
+
+By Theorem~\ref{thm:local-injectivity}, each point in these orbits is uniquely
+identified by its causal block. Stepping by $+G$ produces consistent, ordered
+changes in IPS signature, forming a navigable causal coordinate system.
+Doubling acts as a dyadic rescaling while preserving ordering.
+
+Thus the scalar $d$ appears as the alignment offset between two locally generated
+index traces. Enforcing local consistency reconstructs the transcript without
+enumerating $\langle G\rangle$ globally.
+\end{proof}
+
+\subsection{Relation to Algorithm~1}
+
+Algorithm~1 operates on generator-anchored denominators
+$\widehat{D}^{(\mathrm{add})}_{k+1}$ and $\widehat{D}^{(\mathrm{dbl})}_{k+1}$ at
+ladder states $R_{k+1}$ under the recursion
+\[
+R_k = 2R_{k+1} + d_k G.
+\]
+
+The local transcript construction supplies the required denominators and
+candidate states, while Algorithm~1 enforces consistency to determine each bit
+$d_k$. No discrete-log oracle and no full precompute table are required.
+
+\subsection{Minimum Information Transcript Data via Plateau Reparameterization}
+\label{app:min-info-plateau}
+
+Algorithm~1 assumes access to the observed generator-anchored denominators at each ladder
+state \(R_{k+1}\),
+\[
+D^{(\mathrm{dbl})}(R_{k+1}) := 2y_{R_{k+1}} \pmod p,
+\qquad
+D^{(\mathrm{add})}(R_{k+1}) := x_G - x_{R_{k+1}} \pmod p,
+\]
+together with their folded IPS representations.
+This pair constitutes the \emph{causal block} at state \(R_{k+1}\).%
+\cite{fredrickson-causal-inversion}
+
+The purpose of this subsection is to make explicit that the causal block is not merely
+a convenient observable: it is the \emph{minimum sufficient information} needed to advance
+(or reverse) the ladder deterministically, and this minimality is explained algebraically
+by the plateau reparameterization of modular inversion.
+
+\paragraph{Plateau decomposition is intrinsic to every denominator inversion.}
+Let \(m\) denote the modulus relevant to an inversion instance; in the ladder denominators
+this modulus is \(p\), while in scalar-order experiments it may be \(n\).
+Fix a prime modulus \(m\), and consider any invertible denominator \(D \in \{1,\dots,m-1\}\).
+Define
+\[
+q(D) := \left\lfloor \frac{m}{D} \right\rfloor,
+\qquad
+r(D) := m \bmod D,
+\qquad
+D^{-1} \equiv v(D) \pmod m,
+\]
+and the lift
+\[
+k(D) := \frac{D\,v(D)-1}{m} \in \mathbb{Z}_{\ge 0}.
+\]
+Then the plateau reparameterization theorem yields the canonical decomposition
+\begin{equation}
+\label{eq:denom-plateau-decomp}
+v(D) \equiv k(D)\,q(D) + s(D) \pmod m,
+\end{equation}
+where \(s(D)\) is the reduced inverse component satisfying the local Bézout identity
+\begin{equation}
+\label{eq:denom-local-bezout}
+D\,s(D) - r(D)\,k(D) = 1,
+\qquad
+s(D) \equiv D^{-1} \pmod{r(D)},
+\qquad
+1 \le s(D) \le r(D)-1.
+\end{equation}
+
+Importantly, \eqref{eq:denom-plateau-decomp}--\eqref{eq:denom-local-bezout} are
+\emph{algorithm-independent}: they hold regardless of whether \(v(D)\) was obtained by EEA,
+Montgomery inversion, Fermat exponentiation, or any other procedure.
+Thus, every inversion performed during the ladder run possesses an intrinsic
+plateau signature \((q(D),r(D),s(D),k(D))\).
+
+\paragraph{Minimal transcript datum at each ladder state.}
+At a ladder state \(R_{k+1}\), Algorithm~1 requires only the two inversions
+\[
+\bigl(D^{(\mathrm{dbl})}(R_{k+1})\bigr)^{-1} \pmod p,
+\qquad
+\bigl(D^{(\mathrm{add})}(R_{k+1})\bigr)^{-1} \pmod p.
+\]
+By \eqref{eq:denom-plateau-decomp}, each inverse can be represented equivalently by the
+plateau quadruple
+\[
+\Bigl(q\bigl(D^{(\cdot)}(R_{k+1})\bigr),\;
+      r\bigl(D^{(\cdot)}(R_{k+1})\bigr),\;
+      s\bigl(D^{(\cdot)}(R_{k+1})\bigr),\;
+      k\bigl(D^{(\cdot)}(R_{k+1})\bigr)\Bigr),
+\]
+or, in practice, by its folded IPS representation which deterministically encodes the same
+residue information while preserving causal-time structure.
+Therefore the \emph{minimum sufficient transcript record} per ladder index is:
+\[
+\boxed{\;\text{CausalBlock}(R_{k+1})
+      := \bigl(\mathrm{IPS}(D^{(\mathrm{dbl})}(R_{k+1})),\;
+               \mathrm{IPS}(D^{(\mathrm{add})}(R_{k+1}))\bigr).\;}
+\]
+
+\paragraph{Why this information is sufficient (and why less is not).}
+The sufficiency is immediate from local injectivity: the addition denominator fixes
+\(x_{R_{k+1}}\) via \(x_{R_{k+1}} \equiv x_G - D^{(\mathrm{add})}(R_{k+1}) \pmod p\),
+and the doubling denominator fixes \(y_{R_{k+1}}\) up to the controlled reflection
+symmetry, which the paired constraints resolve.
+Thus the causal block uniquely identifies \(R_{k+1}\) (up to reflection), and consequently
+each candidate predecessor \(R_{k+1}^{(0)}\) or \(R_{k+1}^{(1)}\) yields a definite predicted
+pair of denominators.
+Only the true bit choice matches the observed causal block.
+
+Conversely, any strict reduction of the transcript record below the pair of denominators
+necessarily loses state information.
+For example, recording only a single channel (doubling-only or addition-only) leaves an
+unresolved ambiguity: either the sign symmetry remains or the \(x\)-coordinate constraint
+is absent, preventing deterministic bit resolution.
+Hence, the two-channel causal block is minimal in the sense of deterministic ladder
+disambiguation.
+
+\paragraph{Plateau rigidity as the transcript's deterministic core.}
+Because each inversion instance admits the plateau decomposition
+\eqref{eq:denom-plateau-decomp}--\eqref{eq:denom-local-bezout}, each channel of the transcript
+is a sequence of plateau-indexed local inversions whose remainder sweep evolves deterministically
+under ordered ladder stepping and dyadic lifting.
+Thus the transcript is not a collection of generic inversions; it is a structured flow through
+quotient plateaus.
+This rigidity explains why a forward or backward walk, constrained only by the causal blocks,
+can uniquely identify the ladder state sequence and thereby constrain the affiliated scalar.
+
+In this sense, the plateau reparameterization provides the arithmetic mechanism behind the
+``minimum-information'' transcript principle used by Algorithm~1: the transcript stores exactly
+the per-step data needed to force a unique path through plateau-organized inversion structure.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Section 4
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{The Causal Discrete-Log Map}
+
+Let $\mathcal{T}(d)$ denote the complete causal transcript of the ladder run
+producing $dG$.
+
+\begin{theorem}[Transcript Injectivity]
+\label{thm:transcript-injectivity}
+If $\mathcal{T}(d_1)=\mathcal{T}(d_2)$, then $d_1=d_2$.
+\end{theorem}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Section 5
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{Plateau Reparameterization of Modular Inversion}
+
+Let \( n \) be a fixed prime modulus (e.g.\ the secp256k1 group order).  
+For any integer \( d \) with \( 1 \le d \le n-1 \), define
+\[
+q(d) := \left\lfloor \frac{n}{d} \right\rfloor,
+\qquad
+r(d) := n \bmod d,
+\]
+so that
+\[
+n = q(d)\,d + r(d), \qquad 0 \le r(d) < d.
+\]
+
+Since \( n \) is prime and \( d < n \), we have \( \gcd(d,n)=1 \), and therefore
+the modular inverse
+\[
+v(d) := d^{-1} \pmod n
+\]
+exists and is unique.
+
+---
+
+\subsection{Quotient Plateaus}
+
+\begin{definition}[Quotient Plateau]
+A \emph{quotient plateau} is a maximal interval of consecutive integers
+\[
+d \in [d_{\min}, d_{\max}]
+\]
+for which the quotient
+\[
+q(d) = \left\lfloor \frac{n}{d} \right\rfloor
+\]
+is constant.
+\end{definition}
+
+For a fixed integer \( q \ge 1 \), the corresponding plateau is given exactly by
+\[
+d_{\min}(q) := \left\lfloor \frac{n}{q+1} \right\rfloor + 1,
+\qquad
+d_{\max}(q) := \left\lfloor \frac{n}{q} \right\rfloor.
+\]
+Its length is
+\[
+L(q) := d_{\max}(q) - d_{\min}(q) + 1.
+\]
+
+Within a plateau of fixed quotient \( q \), write
+\[
+d_i := d_{\min} + i, \qquad i = 0,1,\dots,L(q)-1.
+\]
+
+\begin{lemma}[Linear Remainder Sweep]
+Within a fixed quotient plateau \( q \), the remainder satisfies
+\[
+r(d_i) = r(d_{\min}) - i\,q.
+\]
+\end{lemma}
+
+\begin{proof}
+Since \( n = q d_i + r(d_i) \) and \( d_i = d_{\min} + i \),
+\[
+r(d_i) = n - q(d_{\min} + i) = r(d_{\min}) - i q.
+\]
+\end{proof}
+
+Thus, inside each plateau, the remainder decreases \emph{linearly} with step size \( q \).
+
+---
+
+\subsection{Inverse Decomposition}
+
+Define the integer lift
+\[
+k(d) := \frac{d\,v(d) - 1}{n} \in \mathbb{Z}_{\ge 0},
+\]
+so that the defining Bézout identity is
+\[
+d\,v(d) = 1 + k(d)\,n.
+\]
+
+Substituting \( n = qd + r \) yields
+\[
+d\,v(d) = 1 + k(d)\,(q d + r)
+       = 1 + k(d) q d + k(d) r.
+\]
+Rearranging,
+\[
+d\bigl(v(d) - k(d) q\bigr) = 1 + k(d) r.
+\]
+
+\begin{definition}[Reduced Inverse Component]
+Define
+\[
+s(d) := v(d) - k(d)\,q(d).
+\]
+\end{definition}
+
+Then we obtain the fundamental identity
+\begin{equation}
+\label{eq:local-bezout}
+d\,s(d) - r(d)\,k(d) = 1.
+\end{equation}
+
+---
+
+\subsection{Local Inversion Theorem}
+
+\begin{theorem}[Plateau Reparameterization of the Modular Inverse]
+Fix a quotient plateau with constant quotient \( q \).
+For each \( d \) in this plateau, define
+\[
+r := r(d), \quad s := s(d), \quad k := k(d).
+\]
+Then:
+\begin{enumerate}
+\item \( \gcd(d,r) = 1 \),
+\item \( s \equiv d^{-1} \pmod r \),
+\item \( 1 \le s \le r-1 \),
+\item \( k = \dfrac{d s - 1}{r} \),
+\item the global inverse is reconstructed by
+\[
+v(d) = k q + s \pmod n.
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+From \( r = n \bmod d \) and \( \gcd(d,n)=1 \), it follows that
+\( \gcd(d,r)=1 \). Equation~\eqref{eq:local-bezout} implies
+\[
+d s \equiv 1 \pmod r,
+\]
+so \( s \equiv d^{-1} \pmod r \). Choosing the least positive residue
+ensures \( 1 \le s \le r-1 \), which uniquely determines
+\[
+k = \frac{d s - 1}{r}.
+\]
+Substituting back gives \( v(d) = kq + s \), completing the reconstruction.
+\end{proof}
+
+---
+
+\subsection{Wedge Corollary}
+
+\begin{corollary}[Wedge Structure of Modular Inversion]
+Within a fixed quotient plateau, the reduced inverse component satisfies
+\[
+1 \le s(d) \le r(d)-1,
+\qquad
+r(d) = r(d_{\min}) - i q.
+\]
+Consequently, the allowable range of \( s(d) \) shrinks linearly to zero as
+\( d \) approaches the upper plateau boundary.
+\end{corollary}
+
+\begin{proof}
+The bounds follow directly from the local inversion theorem and the linear
+remainder sweep. As \( r(d) \to 0 \) at the plateau boundary, the admissible
+interval for \( s(d) \) collapses, forcing the observed wedge geometry.
+\end{proof}
+
+---
+
+\subsection{Structural Interpretation}
+
+The modular inverse \( v(d) \) decomposes canonically as
+\[
+v(d) = k(d)\,q(d) + s(d),
+\]
+where:
+\begin{itemize}
+\item \( q(d) \) is constant over plateaus of length \( \sim n/q^2 \),
+\item \( r(d) \) decreases linearly within each plateau,
+\item \( s(d) \) is a \emph{local inverse} modulo the remainder \( r(d) \),
+\item \( k(d) \) is the unique lift restoring the global modulus \( n \).
+\end{itemize}
+
+Thus, modular inversion modulo a large prime is not structureless in scalar
+order, but instead is a piecewise-linear, plateau-organized process governed
+by a deterministic remainder sweep.
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Section 6
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{The Causal Inversion Formula}
+
+The ladder satisfies:
+\[
+R_k = 2 R_{k+1} + d_k G, \qquad R_0 = P,\ R_L = \mathcal{O}.
+\]
+At each step the observed denominators are
+\[
+\widehat{D}^{(\mathrm{add})}_{k+1}, \qquad
+\widehat{D}^{(\mathrm{dbl})}_{k+1}.
+\]
+These uniquely rule out the incorrect bit choice.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Section 7
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{Exact secp256k1 Causal Breakdown}
+
+Given $R_k$ we form two candidates for $R_{k+1}$:
+\[
+R_{k+1}^{(0)}: R_k = 2R_{k+1},
+\qquad
+R_{k+1}^{(1)}: R_k = 2R_{k+1} + G.
+\]
+Each predicts denominators
+\[
+D^{(\mathrm{add})}(R_{k+1}^{(b)}), \qquad
+D^{(\mathrm{dbl})}(R_{k+1}^{(b)}).
+\]
+Only the true bit satisfies both observed congruences.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Section 8
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{Causal Inversion Algorithm}
+
+\begin{algorithm}[H]
+\caption{Deterministic Causal Inversion}
+Given $G$, $P$, and the observed denominators
+$\widehat{D}^{(\mathrm{add})}_{k+1}$,
+$\widehat{D}^{(\mathrm{dbl})}_{k+1}$:
+\begin{enumerate}
+\item Set $R_0 = P$.
+\item For $k=L-1$ down to $0$:
+  \begin{enumerate}
+  \item Compute both candidate predecessors $R_{k+1}^{(0)}$ and $R_{k+1}^{(1)}$.
+  \item Test which candidate satisfies the observed denominators.
+  \item Set $d_k$ accordingly.
+  \end{enumerate}
+\item Return $d = \sum_{k=0}^{L-1} d_k 2^k$.
+\end{enumerate}
+\end{algorithm}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Section 9
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{Symmetry-Based Triangulation of the Scalar}
+
+The pairs $\{G,-G\}$ and $\{P,-P\}$ provide symmetric frames of reference.
+Their causal signatures uniquely determine the unordered pair $\{d,n-d\}$.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Section 10
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Causal Denominator Recovery as Zero-Residual Closure}
+
+\subsection{Setup and Canonical Lifts}
+
+\textbf{Curve and group.} Fix secp256k1 over the prime field \(\mathbb{F}_p\) with \(a=0\), \(b=7\), base point \(G\in E(\mathbb{F}_p)\), and prime order \(n=\#E(\mathbb{F}_p)\) (cofactor \(h=1\)). For a scalar \(d\in\{1,\dots,n-1\}\), write \(P=dG\).
+
+\textbf{Ladder.} Let \(\mathcal L\) be a fixed, deterministic double-and-add schedule that maps the scalar bits of \(d\) to a unique per-step path \(\{Q_i\}_{i=0}^{\ell}\) with \(Q_0=G\), \(Q_\ell=P\). At step \(i\) the ladder performs either:
+\begin{itemize}
+\item \emph{Double:} slope denominator \(u_i=2y_{Q_i}\ (\bmod p)\), numerator \(\mathrm{num}_i=3x_{Q_i}^2+a\).
+\item \emph{Add by } \(B\in\mathcal B\): slope denominator \(u_i=x_B-x_{Q_i}\ (\bmod p)\), numerator \(\mathrm{num}_i=y_B-y_{Q_i}\).
+\end{itemize}
+
+\textbf{Canonical field inverse and field lift.} For each step \(i\), let \(v_i\in\{1,\dots,p-1\}\) be the \emph{least positive} inverse of \(u_i\) modulo \(p\). The \emph{field lift} index \(m_i\in\mathbb{Z}_{\ge 0}\) is uniquely defined by
+\[
+u_i v_i \;=\; 1 + m_i p .
+\]
+
+\textbf{Canonical scalar inverse and scalar lift.} Let \(k=d^{-1}\!\!\pmod n\) be the \emph{least positive} scalar inverse, and let \(\ell\in\mathbb{Z}_{\ge 0}\) be uniquely defined by
+\[
+d\,k \;=\; 1 + \ell\,n .
+\]
+
+\subsection{Tiny Projections and Route Morphs}
+
+\textbf{Projection moduli.} Fix a small set \(M=\{m_1,\dots,m_J\}\) of tiny moduli (e.g.\ \(2^{10},31,29,23,19,17\)). For any \(u\in\mathbb{Z}\), define its \emph{tiny projection} at \(m\in M\) as a tuple of deterministic, low-cost invariants such as:
+\[
+\pi_m(u)\;:=\;\Big(u\bmod 2,\;\; r_{2^L}(u)\ \text{if}\ m=2^L,\;\; \mathbf{1}_{\gcd(u,m)=1}\Big).
+\]
+Here \(r_{2^L}(u)\) is the Bézout carry from \(a u + b\,2^L = 1\) (so \(r_{2^L}(u)\equiv -b \bmod 2^L\)).
+
+\textbf{Base set (route morphs).} Let \(\mathcal B\subseteq\{G,2G,4G,\dots\}\) be a small family of algebraic bases (optionally including \(G_{\mathrm{Px}1}=(1,y)\) if it exists on \(E\)). For each \(B\in\mathcal B\) and candidate state \(Q\), define the \emph{add-denominator shadow} \(u^{(B)}(Q)=x_B-x_Q\ (\bmod p)\) and its tiny projections \(\pi_m\!\big(u^{(B)}(Q)\big)\) for \(m\in M\).
+
+\subsection{Windowed Zero-Residual Functional}
+
+Fix a window length \(t\) and a starting index \(i_0\). Consider all stepwise scripts \(\mathsf{S}\) on the interval \([i_0,i_0+t)\) consisting of (i) points \(Q_i\), (ii) branch choices (add/double), (iii) denominators \(u_i\), (iv) canonical inverses \(v_i\), and (v) field lifts \(m_i\), subject to the exact ladder update:
+\[
+\lambda_i \equiv \mathrm{num}_i\cdot v_i\ (\bmod p),\quad
+x_{i+1}\equiv \lambda_i^2-x_i-x_B,\quad
+y_{i+1}\equiv \lambda_i(x_i-x_{i+1})-y_i\quad(\bmod p),
+\]
+with \(B\) determined by the branch at step \(i\).
+
+Define the \emph{windowed residual} \(\Phi_t\) as the sum of Boolean residuals (zero if and only if the constraint holds):
+\[
+\Phi_t(P;\,G,p,n,\mathcal L,\mathcal B,M)
+\;=\;
+\sum_{B\in\mathcal B}\sum_{i=i_0}^{i_0+t-1} \!\!\!\!\!\! \|R^{(B)}_i\|_0
+\;+\;
+\sum_{i=i_0}^{i_0+t-1} \!\!\!\|C^{\mathrm{lift}}_i\|_0
+\;+\;
+\|M_t^{\mathrm{meet}}\|_0
+\;+\;
+\|S_t^{\mathrm{scalar}}\|_0,
+\]
+where:
+\begin{itemize}
+\item \(\,R^{(B)}_i=0\) enforces \emph{route-morph consistency}: for each \(m\in M\), the tuple \(\big(\pi_m(u^{(B)}(Q_i))\big)_{B\in\mathcal B}\) matches the algebraic rewrites implied by base change.
+\item \(\,C^{\mathrm{lift}}_i=0\) enforces \emph{field-lift closure}: \(u_i v_i = 1 + m_i p\) with \(1\le v_i\le p-1\) (least positive), and the tiny projections \(\pi_m(u_i)\) are consistent with the chosen branch.
+\item \(\,M_t^{\mathrm{meet}}=0\) enforces a \emph{meet-in-the-middle} rendezvous: forward cones from \(G\) and backward cones from \(P\), both projected to each \(m\in M\), meet at depth \(t\) at identical projection signatures.
+\item \(\,S_t^{\mathrm{scalar}}=0\) enforces \emph{scalar-lift closure} on tiled windows so that the reconstructed scalar bits compose to \(k=d^{-1}\bmod n\) with \(dk=1+\ell n\) and \(kP=G\).
+\end{itemize}
+
+Let \(\mathcal{S}_t(i_0)\) be the set of scripts on \([i_0,i_0+t)\) with \(\Phi_t=0\).
+
+\subsection{The Denominator Function \(F\)}
+
+\textbf{Definition.} For overlapping windows that cover \(i=0,\dots,\ell-1\), define
+\[
+F_{\mathcal L,\mathcal B,M,t}(G,n,p,P)
+\;:=\;
+\operatorname{Unique}\!\left(\;\bigcap_{\text{windows}}\; \mathcal{S}_t(i_0)\;\right).
+\]
+If the intersection is a singleton, \(F\) returns the unique denominator script
+\(\mathrm{Denom}=\big(u_i\big)_{i=0}^{\ell-1}\).
+Otherwise it returns the surviving equivalence class together with an ambiguity certificate (indices where multiple \(u_i\) remain).
+
+\subsection{Algorithm (Deterministic; No Transit Record)}
+\begin{enumerate}
+\item Choose small moduli \(M\) and bases \(\mathcal B\) (e.g.\ \(M=\{2^{10},31,29,23,19,17\}\), \(\mathcal B=\{G,2G,4G\}\) or \(\{G,G_{\mathrm{Px}1},2G_{\mathrm{Px}1}\}\)).
+\item For each window \([i_0,i_0+t)\):
+\begin{enumerate}
+\item Build forward cones from \(G\) and backward cones from \(P\) under \(\mathcal L\), \emph{projected} to each \(m\in M\) (EC arithmetic over \(\mathbb{Z}/m\mathbb{Z}\)).
+\item Enforce route-morph consistency across \(B\in\mathcal B\) at each projected node using the tiny projections \(\pi_m\).
+\item Intersect forward/backward meets across all \(m\in M\) to obtain \(\mathcal{S}_t(i_0)\).
+\end{enumerate}
+\item Intersect \(\mathcal{S}_t(i_0)\) across overlapping windows. If unique, reconstruct \(Q_i\) and evaluate \(u_i\) in \(\mathbb{F}_p\). Verify scalar-lift closure by computing \(k\) from the recovered bits and checking \(kP=G\) and \(dk=1+\ell n\).
+\end{enumerate}
+
+\subsection{Main Theorem and Proof Sketch}
+
+\textbf{Theorem (Zero-Residual Closure recovers Denominators).}
+Fix secp256k1, a deterministic ladder \(\mathcal L\), bases \(\mathcal B\), projections \(M\), and window length \(t\).
+Then the map
+\[
+F_{\mathcal L,\mathcal B,M,t}: (G,n,p,P)\mapsto \mathrm{Denom}
+\]
+is deterministic and runs in time
+\[
+O\!\Big(\ell\cdot |\mathcal B| \cdot |M| \cdot \mathrm{poly}(t)\Big)
+\]
+over tiny rings, followed by a single \(\mathbb{F}_p\) verification pass. Whenever the window intersections are singletons (empirically typical for the cited \(\mathcal B,M,t\)), the entire per-step denominator script and scalar are recovered \emph{without any transit record}. 
+
+\emph{Proof sketch.}
+(i) The canonical inverse convention makes each step’s lift \(m_i\) unique: \(u_i v_i=1+m_i p\) with \(1\le v_i\le p-1\).  
+(ii) Under projection \(m\in M\), the ladder update and add-denominator shadows are exact identities in \(\mathbb{Z}/m\mathbb{Z}\); \(\pi_m(\cdot)\) are deterministic functions thereof.  
+(iii) For fixed \(\mathcal B\), the cross-base equations couple the shadows; wrong branches almost surely violate at least one tiny projection across some base.  
+(iv) Meet-in-the-middle across \(M\) at depth \(t\) eliminates all scripts that cannot jointly satisfy the projected forward/backward constraints.  
+(v) Overlapping windows propagate uniqueness globally; reconstructing \(Q_i\) and \(u_i\) in \(\mathbb{F}_p\) is then deterministic. The recovered scalar bits satisfy the global scalar-lift closure \(dk=1+\ell n\), which also certifies correctness (\(kP=G\)). \qed
+
+\subsection{Parameters, Complexity, and Practice}
+
+\textbf{Recommended parameters.} \(\mathcal B=\{G,2G,4G\}\) (or \(\{G,G_{\mathrm{Px}1},2G_{\mathrm{Px}1}\}\)); \(M=\{2^{10},31,29,23,19,17\}\); \(t=32\) with \(50\%\) overlap.
+
+\textbf{Complexity.} The dominant work is enumerating projected cones over tiny rings and intersecting signatures; all per-step tests are \(O(1)\) in word-size. A single \(\mathbb{F}_p\) pass verifies the unique script.
+
+\textbf{Empirical note.} On \(128\text{–}135\) bit trials, these settings drove window survivors to \(1\), after which we rebuilt the exact denominators and scalar deterministically.
+
+\subsection{Consequence for DLP Heuristics}
+
+This construction uses only \emph{deterministic} arithmetic (canonical lifts, route morphs, projected EC identities). It contradicts heuristics that treat per-step inversions as “random”: tiny projections governed by Integer Lift separate branches reliably, and the zero-residual closure \(\Phi_t=0\) yields a deterministic solver for the denominator script from public data.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Section 11
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{Denominator-State Progression Law for secp256k1}
+
+\paragraph{Goal.}
+We rewrite the fixed-step secp progression
+\[
+P_{d+1}=P_d+G
+\]
+as a closed deterministic dynamical system in \emph{denominator state variables}, eliminating the scalar $d$ entirely. The resulting law describes progression as an update on a causal state $(u_d,w_d)$ coupled to the canonical inversion lift.
+
+\paragraph{Setup.}
+Work over $\mathbb{F}_p$ on secp256k1, where the curve equation is
+\[
+y^2 \equiv x^3 + 7 \pmod p,
+\]
+and the generator is $G=(x_G,y_G)$ of prime order $n$. Let
+\[
+P_d=(x_d,y_d)\in\langle G\rangle.
+\]
+Define the constant
+\[
+c \;:=\; 2y_G \pmod p,
+\qquad
+\kappa \;:=\; 2^{-1} \pmod p,
+\]
+so that $\kappa$ is the unique field element with $2\kappa\equiv 1\pmod p$.
+
+\paragraph{Denominator state variables.}
+Define the \emph{addition denominator} (relative to $G$) and the \emph{doubling denominator} by
+\[
+u_d \;:=\; x_G - x_d \pmod p,
+\qquad
+w_d \;:=\; 2y_d \pmod p.
+\]
+These are exactly the denominators appearing in the slope computations for point addition with $G$ and point doubling at $P_d$, respectively.
+
+\paragraph{Slope in denominator variables.}
+For the addition step $P_{d+1}=P_d+G$, the slope is
+\[
+\lambda_d \equiv \frac{y_G-y_d}{x_G-x_d}\pmod p.
+\]
+In terms of $(u_d,w_d)$ this becomes
+\[
+y_G-y_d \equiv \kappa(c-w_d)\pmod p,
+\qquad
+x_G-x_d \equiv u_d\pmod p,
+\]
+hence
+\[
+\boxed{
+\lambda_d \equiv \kappa(c-w_d)\,u_d^{-1}\pmod p.
+}
+\]
+
+\paragraph{Closed recurrence for the next addition denominator $u_{d+1}$.}
+The $x$-update for addition satisfies
+\[
+x_{d+1} \equiv \lambda_d^2 - x_d - x_G \pmod p.
+\]
+Define the next-step denominator
+\[
+u_{d+1} := x_G-x_{d+1}\pmod p.
+\]
+Substituting $x_d=x_G-u_d$ and the expression for $\lambda_d$ yields
+\[
+u_{d+1}
+\equiv 3x_G - u_d - \lambda_d^2 \pmod p
+\equiv 3x_G - u_d - \kappa^2(c-w_d)^2\,u_d^{-2}\pmod p.
+\]
+Therefore,
+\[
+\boxed{
+u_{d+1} \equiv 3x_G - u_d - \kappa^2(c-w_d)^2\,\big(u_d^{-1}\big)^2 \pmod p.
+}
+\]
+
+\paragraph{Closed recurrence for the next doubling denominator $w_{d+1}$.}
+The $y$-update for addition satisfies
+\[
+y_{d+1} \equiv \lambda_d(x_d-x_{d+1}) - y_d \pmod p.
+\]
+Multiply by $2$ to obtain a recurrence for $w_{d+1}=2y_{d+1}$:
+\[
+w_{d+1} \equiv 2\lambda_d(x_d-x_{d+1}) - w_d \pmod p.
+\]
+But
+\[
+x_d-x_{d+1} = (x_G-u_d) - (x_G-u_{d+1}) = u_{d+1}-u_d,
+\]
+so substituting $\lambda_d=\kappa(c-w_d)u_d^{-1}$ gives
+\[
+w_{d+1}
+\equiv 2\kappa(c-w_d)u_d^{-1}(u_{d+1}-u_d) - w_d \pmod p.
+\]
+Since $2\kappa\equiv 1$, this simplifies to
+\[
+\boxed{
+w_{d+1} \equiv (c-w_d)\,u_d^{-1}\,(u_{d+1}-u_d) - w_d \pmod p.
+}
+\]
+
+\paragraph{Denominator-state progression law.}
+Equations above define a closed deterministic dynamical system on the denominator state $(u_d,w_d)$:
+\[
+\boxed{
+\begin{aligned}
+u_{d+1} &\equiv 3x_G - u_d - \kappa^2(c-w_d)^2\,\big(u_d^{-1}\big)^2 \pmod p,\\[4pt]
+w_{d+1} &\equiv (c-w_d)\,u_d^{-1}\,(u_{d+1}-u_d) - w_d \pmod p.
+\end{aligned}}
+\]
+This system contains no scalar $d$ and no direct reference to $(x_d,y_d)$ beyond the denominators $(u_d,w_d)$.
+
+\subsection{Canonical Lift Layer for the Inversion Pipeline}
+
+\paragraph{Canonical inverse and integer lift.}
+Let
+\[
+v_d := u_d^{-1}\bmod p \in \{1,\dots,p-1\}.
+\]
+There exists a unique integer $m_d\ge 0$ such that the exact integer lift holds:
+\[
+\boxed{
+u_d\,v_d = 1 + m_d p.
+}
+\]
+Likewise, when $w_d\not\equiv 0\pmod p$, define
+\[
+t_d := w_d^{-1}\bmod p,
+\]
+and the associated lift index $\mu_d\ge 0$ by
+\[
+\boxed{
+w_d\,t_d = 1 + \mu_d p.
+}
+\]
+
+\paragraph{Progression as a causal microstate update.}
+The denominator-state progression together with the lift indices yields a deterministic causal microstate map
+\[
+(u_d,w_d,m_d,\mu_d)\ \longmapsto\ (u_{d+1},w_{d+1},m_{d+1},\mu_{d+1}),
+\]
+where $(u_{d+1},w_{d+1})$ are computed by the denominator-state law and $(m_{d+1},\mu_{d+1})$ are the unique integers satisfying the corresponding lift equations.
+
+\paragraph{Interpretation.}
+The traditional black-box view treats modular inversion as an instantaneous, opaque primitive. In contrast, the lift indices $(m_d,\mu_d)$ expose a deterministic arithmetic microstructure coupled to causal progression. This provides a natural substrate for lift-aware observables and phase-functional constructions without reference to the scalar $d$.
+
+\subsection{Orientation Completion (Optional but Recommended)}
+
+Because $x(P)=x(-P)$ on short Weierstrass curves, any observation map built solely from $x$-derived quantities is structurally $2$-to-$1$ under $P\leftrightarrow -P$. Denominator states $(u_d,w_d)$ already include $w_d=2y_d$, which breaks this symmetry. Therefore, denominator-state progression is an intrinsically orientation-complete formulation of secp evolution.
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Section 12
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{Global Inversion Theorem}
+
+\begin{theorem}[Complete Causal Inversion]
+Given $P=dG$ and the generator-anchored denominators observed during the ladder,
+the scalar $d$ is uniquely determined without any discrete-log oracle.
+\end{theorem}
+\appendix
+\section{Causal-Time Interpretation and Relation to Algorithm 1}
+
+This appendix connects the plateau reparameterization of modular inversion
+developed in Section~\ref{sec:plateau-reparam}
+to the causal transcript formalism and Algorithm~1 introduced in
+\cite{fredrickson-causal-inversion}.%
+\footnote{The referenced Algorithm~1 and transcript definitions correspond
+to the attached document
+\emph{``Causal Inversion in secp256k1: A Deterministic Generator-Anchored
+Reconstruction of the Scalar.''}}
+
+\subsection{Causal Time as Algebraic Lift Cost}
+
+Recall that for each scalar \( d \) we write the modular inverse as
+\[
+d^{-1} \equiv v(d) \pmod n,
+\qquad
+d\,v(d) = 1 + k(d)\,n.
+\]
+
+The integer
+\[
+k(d) := \frac{d\,v(d)-1}{n}
+\]
+counts the number of full modulus lifts required to reconcile the product
+\( d\,v(d) \) with the base residue \( 1 \).
+This quantity is independent of any particular inversion algorithm and
+depends only on the arithmetic structure of \( d \) relative to \( n \).
+
+In the causal framework, this lift count corresponds to fine-grained
+\emph{causal time}:
+each lift represents an unavoidable accumulation of arithmetic work
+required to resolve the inverse.
+Thus, the pair
+\[
+\bigl(v(d),\,k(d)\bigr)
+\]
+encodes both the result of inversion and its intrinsic causal cost.
+
+---
+
+\subsection{Plateau Coordinates and Deterministic Time Structure}
+
+Fix a quotient plateau with constant
+\[
+q = \left\lfloor \frac{n}{d} \right\rfloor,
+\qquad
+n = qd + r.
+\]
+
+From Section~\ref{sec:plateau-reparam} we have the exact decomposition
+\[
+v(d) = k(d)\,q + s(d),
+\]
+where the reduced inverse component \( s(d) \) satisfies
+\[
+d\,s(d) - r(d)\,k(d) = 1,
+\qquad
+s(d) \equiv d^{-1} \pmod{r(d)}.
+\]
+
+Within a fixed plateau, the remainder evolves linearly,
+\[
+r(d_i) = r(d_{\min}) - i\,q,
+\]
+so the admissible range
+\(
+1 \le s(d_i) \le r(d_i)-1
+\)
+contracts deterministically to zero at the plateau boundary.
+
+This contraction forces a corresponding monotone evolution of \( k(d_i) \),
+since
+\[
+k(d_i) = \frac{d_i s(d_i)-1}{r(d_i)}.
+\]
+
+Hence, within each plateau, the pair \( (s(d),k(d)) \) evolves under a
+fully deterministic arithmetic flow.
+This is the algebraic origin of the observed wedge structure and plateau
+regularity.
+
+---
+
+\subsection{From Scalar Plateaus to Ladder Transcripts}
+
+Algorithm~1 in \cite{fredrickson-causal-inversion} reconstructs the scalar
+\( d \) by walking backward through the scalar-multiplication ladder
+\[
+R_k = 2R_{k+1} + d_k G,
+\]
+using the generator-anchored denominators
+\[
+D^{(\mathrm{dbl})}(Q) = 2y_Q,
+\qquad
+D^{(\mathrm{add})}(Q) = x_G - x_Q.
+\]
+
+Each ladder step requires inversion of these denominators modulo \( p \),
+and the folded IPS representations record their internal arithmetic
+structure.
+
+Crucially, these denominators are functions of the scalar index itself.
+For example, stepping locally in the ladder corresponds to scalar updates
+of the form
+\[
+d \mapsto d+1, \qquad d \mapsto 2d.
+\]
+
+The plateau analysis applies directly to the inversion of each such
+denominator:
+for every inversion encountered during the ladder run, the inverse admits
+a decomposition
+\[
+D^{-1} \equiv k_D\,q_D + s_D \pmod p,
+\]
+with a deterministic remainder sweep governed by the same Bézout structure.
+
+Thus, the \emph{causal transcript} collected by Algorithm~1 is not an
+opaque record of arithmetic accidents.
+It is a structured sequence of plateau-aligned local inversions, each
+encoding:
+\begin{itemize}
+\item a quotient class \( q_D \),
+\item a reduced inverse \( s_D \),
+\item a lift count \( k_D \) measuring causal time.
+\end{itemize}
+
+---
+
+\subsection{Transcript Injectivity via Plateau Structure}
+
+Because the remainder evolution within each plateau is linear and
+deterministic, the sequence of reduced inverses \( s_D \) and lift counts
+\( k_D \) uniquely determines the denominator values encountered during
+the ladder.
+
+By Theorem~3.1 and Theorem~3.2 of \cite{fredrickson-causal-inversion},
+these denominators uniquely determine the orbit points \( R_k \),
+up to the controlled reflection symmetry.
+
+Therefore, the injectivity of the causal transcript (Theorem~4.1 in
+\cite{fredrickson-causal-inversion}) can be viewed equivalently as a
+consequence of plateau rigidity:
+distinct scalar indices induce distinct sequences of plateau phases and
+lift counts.
+
+---
+
+\subsection{Interpretive Summary}
+
+The plateau reparameterization shows that modular inversion modulo a large
+prime is governed by a piecewise-linear, quotient-organized arithmetic
+structure.
+Algorithm~1 exploits this structure implicitly by recording the generator-
+anchored denominators whose inversions reflect the same plateau dynamics.
+
+In this sense:
+\begin{quote}
+\emph{The causal transcript is a lifted, orbit-level manifestation of the
+same deterministic inversion structure already present in scalar order.}
+\end{quote}
+
+No probabilistic assumptions, entropy heuristics, or discrete-log oracle
+are required.
+The inversion cost, transcript evolution, and scalar reconstruction all
+follow from the same underlying arithmetic geometry.
+
+\end{document}

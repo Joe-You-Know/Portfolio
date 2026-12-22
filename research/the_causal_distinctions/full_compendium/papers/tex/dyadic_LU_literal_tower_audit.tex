@@ -1,0 +1,101 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=.79in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,microtype,xcolor,hyperref,fancyhdr}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=blue}
+\definecolor{navy}{HTML}{16324D}
+\definecolor{slate}{HTML}{506170}
+\pagestyle{fancy}\fancyhf{}\lhead{\footnotesize\color{slate} CAUSAL MATHEMATICS / REPRODUCIBLE AUDIT}\rhead{\footnotesize\color{slate} 24 OCT 2026}\cfoot{\footnotesize\thepage}
+\setlength{\headheight}{13pt}\setlength{\parskip}{.38em}
+\newcommand{\RR}{\operatorname{Rem}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\lift}{\widetilde{\vphantom{P}}}
+\title{\vspace{-1.0em}\color{navy}\bfseries Literal Dyadic Composite-Boundary Point Arithmetic\\and Fixed-Gap Frequency Attachment}
+\author{Constructive cross-level experiment and independent test record}
+\date{24 October 2026}
+\begin{document}\maketitle\vspace{-1.5em}
+\begin{abstract}\noindent
+We test the precise dyadic anchors $L_i=2^i$, $U_i=2^{i+1}=2L_i$ using actual point operations in coherent composite-boundary systems $p2^k$. This is not a post-hoc integer division of coordinates calculated only at $p$. Point equations, smooth-chart transitions, fixed-gap identities, and integer cross-level carries all pass. A newly measured obstruction is that, for the chosen lawful scalar-one seed, both dyadic anchors have neutral auxiliary components at every paired level $k=i+1\ge2$. Moreover, the same public $p$-point admits distinct coherent auxiliary histories satisfying every tested fixed-gap identity. Hence these exact arithmetic laws alone do not yet identify the unknown source phase.\end{abstract}
+
+\section{Prescribed construction: $U=2L$}
+The original group is the prime-order secp-type curve $Y^2=X^3+7$ at the integer boundary $p$. A source $P=[d]G$ is kept public, and the dyadic anchors are \emph{not} quarter-orbit or complementary $n-L$ anchors:
+\begin{equation}
+ L_i=2^i,\quad U_i=2^{i+1},\quad A_i=[L_i]G,\quad B_i=[U_i]G=[2]A_i. \label{eq:anchors}
+\end{equation}
+For a coherent enlargement $\widetilde G$ and a selected enlarged target $\widetilde P$, form the actual relative points, using the enlarged group operations,
+\begin{equation}
+ \widetilde R_i=\widetilde P-[L_i]\widetilde G,\qquad
+ \widetilde S_i=[2L_i]\widetilde G-\widetilde P,\qquad
+ \boxed{\widetilde R_i+\widetilde S_i=[L_i]\widetilde G.}\label{eq:gap}
+\end{equation}
+Their exact dyadic transport is
+\begin{equation}
+ \widetilde R_{i-1}=\widetilde R_i+[2^{i-1}]\widetilde G,\qquad
+ \widetilde S_{i-1}=\widetilde S_i-[2^i]\widetilde G.\label{eq:transport}
+\end{equation}
+Both the $p$-component and the auxiliary $2^k$-component are checked. Co-translation of all three points by the same generator multiple preserves both relative points.
+
+\section{One scalar-one seed and actual point arithmetic}
+In the 17-bit control, $p=65647$, $n=65173$, $G=(12976,52834)$. We selected a single compatible auxiliary solution of $y^2=x^3+7$ with $x=5$ and $y$ a fixed high-precision 2-adic root of $132$. Its representative at the largest auxiliary boundary $2^{15}$ is $(5,20258)$. The $p$- and auxiliary components are joined by exact Chinese-remainder equalities. The resulting scalar-one generator at the full integer boundary $32768p=2{,}151{,}120{,}896$ is
+\[
+\widetilde G=(1{,}755{,}873{,}285,\;1{,}802{,}456{,}866).
+\]
+Every multiplication is performed on the enlarged points, with chart-aware normalization. On an affine chart the usual addition formulas apply when the denominator is a unit. The otherwise problematic 2-adic infinity chart uses the local parameter $t=-XZ/Y$ and the uniquely constructed solution $w=t^3+7w^3$:
+\begin{equation}
+ (X:Y:Z)_{\infty}=(1-7w^2:-(1-7w^2):t).\label{eq:infty}
+\end{equation}
+This construction avoids interpreting a nonprimitive $(0,0,0)$ triple as a point. Field and auxiliary group operations are performed separately and recombined only after their exact group certificates pass.
+
+\section{Cross-level integer layers}
+At adjacent boundaries $M=2^kp$ and $2M$ the same coherent, chart-normalized point has canonical representatives satisfying
+\begin{equation}
+ X'=X+Mc_X,\quad Y'=Y+Mc_Y,\quad Z'=Z+Mc_Z,\qquad c_X,c_Y,c_Z\in\{0,1\}.\label{eq:layer}
+\end{equation}
+Let $F(X,Y,Z)=Y^2-X^3-7Z^6$ and retain the exact quotient $F(X,Y,Z)=M Q_F$. For $k\ge1$, the full integer expansion gives a witness $Q_{\mathrm{next}}\in\ZZ$ satisfying
+\begin{equation}
+ \boxed{Q_F+2Yc_Y-3X^2c_X-42Z^5c_Z=2Q_{\mathrm{next}}.}\label{eq:lift}
+\end{equation}
+The remaining nonlinear expansion terms are multiples of $2M$, since $M$ is even. Equation~\eqref{eq:lift} is therefore a genuine exact two-level admissibility constraint, retaining the complete integer quotient. Since $X$ is odd on our normalized auxiliary charts, the parity of $c_X$ is forced by $Q_F$; the other layers are constrained by higher producers and the chosen lift.
+
+\section{Measured results}
+The executable suite tests 23 explicit public-point fixtures: five source positions on each of four small curves (17, 18, 19, 20 bits) and three on secp256k1. Each fixture is checked against three legitimate auxiliary choices: the orbit-attached seed multiple, the auxiliary neutral point, and the auxiliary scalar-one point. All choices project to the \emph{same} public point on the original $p$-curve.
+\begin{center}\small
+\begin{tabular}{lrr}\toprule
+ Audit & Checks/comparisons & Failures\\\midrule
+ Enforced relative-point, transport, curve, and layer equalities & 14,283 & 0\\
+ Alternative-lift layer comparisons & 828 & ---\\
+ Alternative-lift comparisons with different retained layers & 544 & ---\\
+ Independent 512-/768-bit auxiliary precision replays & 9 & 0\\
+\bottomrule\end{tabular}
+\end{center}
+\noindent For one and the same public 17-bit point $P=(477,58220)$, at boundary $32768p$ the three selected legal composite representatives are:
+\begin{center}\small
+\begin{tabular}{lrrr}\toprule
+ Auxiliary choice & $X$ & $Y$ & $Z$\\\midrule
+ Orbit-attached (fixture index 1441) & 1,904,813,829 & 796,881,506 & 1\\
+ Auxiliary neutral & 774,897,665 & 1,884,192,767 & 562,003,968\\
+ Auxiliary scalar one & 678,002,693 & 2,128,727,842 & 1\\
+\bottomrule\end{tabular}
+\end{center}
+These are different enlarged points and histories, not three representations of the same enlarged point. All satisfy the exact cubic, project to the \emph{same} original public point, and satisfy the relative-gap and cross-scale laws within their respective coherent progressions.
+
+\section{The auxiliary-frequency obstruction at $U=2L$}
+The chosen auxiliary scalar-one seed has the following measured orders at the literal composite boundaries:
+\begin{center}\small
+\begin{tabular}{rrrr}\toprule
+ Auxiliary boundary & scalar-one order & $L$ & $U=2L$\\\midrule
+ $4$ & $2$ & $2$ & $4$\\
+ $8$ & $4$ & $4$ & $8$\\
+ $16$ & $8$ & $8$ & $16$\\
+ $256$ & $128$ & $128$ & $256$\\
+ $32768$ & $16384$ & $16384$ & $32768$\\\bottomrule
+\end{tabular}
+\end{center}
+For each measured pair $k=i+1\ge2$, $[L_i]H=[U_i]H=\OO$ in the \emph{auxiliary} component. The corresponding full composite points retain different $p$-components, so this is not a collapse of the original curve orbit. Nonetheless, this particular lawful enlarged seed does \emph{not} yield a new auxiliary frequency distinction between the two anchors at their paired boundary.
+
+At the top boundary, the auxiliary seed has exact order $2^{14}$ while the original generator has odd order $n$. Consequently the selected combined generator has order $n2^{14}$, and each original nonneutral public point has $2^{14}$ possible phases along that enlarged orbit. A uniquely orbit-attached lift cannot be inferred merely from the original point and the point equations: a nontrivial auxiliary phase needs an independent public selection rule.
+
+\section{Conclusion and exact next test}
+The proposed dyadic arithmetic has been tested at its intended level: one scalar-one seed, actual enlarged point additions and doublings, literal boundaries $2^ip$ and $2^{i+1}p$, coherent fixed-gap transport, full cross-scale integers, and exceptional infinity charts. The identities are exact and reproducible. The first measured limitation is \emph{not} insufficient distinguishability of a statistic; it is (a) collapse of the chosen auxiliary anchor phases at their paired boundary and (b) multiple lawful enlarged histories above one public source point. A different scalar-one section or a public, source-preserving phase-attachment rule should be tested next. No efficient blind scalar inversion follows from the identities proved here.
+
+\vspace{.4em}\noindent\textbf{Reproduction.} Run \texttt{python exact\_dyadic\_test.py} and \texttt{python order\_and\_precision.py}. The emitted CSV files retain the level, source chart, integer cubic quotient, and every disappearing binary coordinate layer.\end{document}

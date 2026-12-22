@@ -1,0 +1,1219 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{microtype}
+\usepackage{array}
+\usepackage{longtable}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue
+}
+
+\newtheorem{definition}{Definition}[section]
+\newtheorem{axiom}{Axiom}[section]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{corollary}{Corollary}[section]
+\newtheorem{principle}{Principle}[section]
+\newtheorem{remark}{Remark}[section]
+\newtheorem{example}{Example}[section]
+
+\DeclareMathOperator{\dom}{dom}
+\DeclareMathOperator{\cod}{cod}
+\DeclareMathOperator{\Inv}{Inv}
+\DeclareMathOperator{\NAND}{NAND}
+\DeclareMathOperator{\tr}{tr}
+
+\title{Primitive Constructive Algebra: \\ A Pre-Coordinate Algebra of Closure, Projection, Boundary, and Causal Trace}
+\author{Joseph Fredrickson\\Independent Researcher\\Orem, Utah, USA\\\texttt{josephfredrickson@live.com}}
+\date{Draft v0.3 --- June 19, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This paper introduces Primitive Constructive Algebra (PCA), a proposed pre-coordinate algebraic framework in which the primitive objects are not values, points, residues, or bits, but constructive objects whose ordinary mathematical representations are projections. PCA is motivated by the Primitive Measure Theorem, which distinguishes coordinate representation from constructive positive-measure closure and identifies the $n$-simplex as the minimal finite vertex-defined positive-measure primitive in dimension $n$. PCA extends this distinction from geometry into algebra. It reclassifies equality as a graded relation, modular arithmetic as boundary projection with quotient transport lanes, modular inversion as closure repair, powers as closure-depth operations rather than automatic Cartesian squares or cubes, and Boolean gates as causal impulse transformations rather than mere truth-table maps. The central projection-collapse law is: if $\pi(A)=\pi(B)$ for a reporting projection $\pi$, it does not follow that $A=B$ as constructive objects. Draft v0.2 added the construction ledger $\Lambda(C)$ as the operational record of reported value, boundary, measure, orientation, trace, residual structure, and construction history. It also begins the next formal layer: ledger-preserving maps, ledger-collapsing maps, constructive operation tables, a worked modular ledger algebra over $n=7$, and initial ledger views of inversion, Boolean gates, powers, runtime reuse, and cryptographic arithmetic. Draft v0.3 strengthens the operational layer with projection fibers, constructive kernels, a general boundary-lane algebra over an arbitrary modulus, inversion transcript ledgers, model-specification rules, and explicit limitations. The goal is to turn PCA from a conceptual distinction into a computable algebra of what ordinary projection discards.
+\end{abstract}
+
+\tableofcontents
+
+\section{Introduction}
+
+Mathematics usually begins after projection. A number, point, residue, bit, or coordinate tuple is treated as the object of study:
+\[
+0,\quad 1,\quad 2,\quad x,\quad (x,y),\quad a \bmod n,\quad b\in\{0,1\}.
+\]
+Primitive Constructive Algebra begins one layer earlier. It asks what constructive object, closure event, boundary interaction, causal path, or physical process existed before the value was reported.
+
+The guiding thesis is that ordinary equality is often projection equality. Two objects may report the same value while carrying different quotient lanes, boundary residues, closure histories, geometric bases, gate routes, or timing traces. Thus the central law of this paper is
+\begin{equation}
+\pi(A)=\pi(B)\not\Rightarrow A=B,
+\label{eq:projection-collapse}
+\end{equation}
+where $\pi$ is a reporting projection from constructive objects into ordinary coordinate, modular, Boolean, or point-valued representations.
+
+This paper is a first formal draft. It does not claim to replace standard algebra, number theory, geometry, or logic. Instead, it proposes an additional algebraic layer underneath coordinate representation. Standard mathematics remains valid inside its declared projection grammar. PCA studies the information discarded by that projection grammar.
+
+\section{Motivation from Primitive Measure}
+
+The Primitive Measure Theorem distinguishes coordinate representation from constructive contribution. A point may locate, index, or parameterize, but it does not consume length, area, or volume. A finite or countable aggregation of zero-measure primitives does not construct positive measure by ordinary addition. Therefore, if a primitive is required to contribute positive $n$-dimensional measure as a finite vertex-defined closed object, it must already possess $n$-dimensional closure. The minimal such primitive is the $n$-simplex. In two dimensions this is the triangle; under maximal balance, the equilateral triangle. In three dimensions this is the tetrahedron; under maximal balance, the regular tetrahedron \cite{fredrickson2026primitive}.
+
+PCA generalizes this correction from geometry into algebra. If points are not constructive positive-measure primitives, then point-valued and coordinate-valued algebra may be a reporting layer rather than the full constructive object. Likewise, if modular reduction reports only a remainder, then ordinary modular arithmetic may hide quotient-lane structure. If a Boolean gate reports only a final bit, the truth table may hide impulse position, route, and timing.
+
+\section{Scope and Non-Claims}
+
+The following limitations are essential.
+
+\begin{enumerate}[label=NC\arabic*.]
+\item PCA does not claim that ordinary algebra is false.
+\item PCA does not claim that modular arithmetic, finite fields, or group theory are invalid.
+\item PCA does not claim that Boolean logic is invalid as a projected truth-value calculus.
+\item PCA does not claim that Cartesian coordinates are useless or false.
+\item PCA does not claim that every coordinate-equal object must be physically distinguishable in every implementation.
+\item PCA claims only that projection equality is not, by itself, constructive identity.
+\end{enumerate}
+
+The framework is therefore conservative in one sense and radical in another. It preserves standard mathematics as a projection grammar while denying that projection grammar is automatically ontologically complete.
+
+\section{Constructive Objects and Projection}
+
+\begin{definition}[Constructive object]
+A constructive object is an element $C$ of a pre-coordinate domain $\mathcal C$ equipped with some or all of the following structure:
+\[
+C=(\mu,\partial,\Omega,\tau,I,R,\gamma,\ldots),
+\]
+where $\mu$ is measure contribution, $\partial$ is boundary, $\Omega$ is orientation or bivector state, $\tau$ is causal transition trace, $I$ is impedance or resistance state, $R$ is residual structure, and $\gamma$ is construction history or path.
+\end{definition}
+
+\begin{definition}[Reporting projection]
+A reporting projection is a map
+\[
+\pi:\mathcal C\to X,
+\]
+where $X$ is a familiar representation domain, such as $\mathbb Z$, $\mathbb R$, $\mathbb F_p$, $\{0,1\}$, or a coordinate space.
+\end{definition}
+
+\begin{example}[Common projections]
+Typical projections include
+\[
+\pi_{\rm coord}(C)=x,
+\]
+\[
+\pi_{\rm point}(C)=(x,y),
+\]
+\[
+\pi_{\rm bit}(C)\in\{0,1\},
+\]
+\[
+\pi_{r,n}(C)=r\quad \text{where}\quad C=qn+r.
+\]
+\end{example}
+
+\begin{axiom}[Projection is lossy unless proven otherwise]
+A reporting projection $\pi$ is not assumed to be injective. Therefore
+\[
+\pi(A)=\pi(B)
+\]
+does not imply
+\[
+A=B.
+\]
+\end{axiom}
+
+\begin{principle}[Projection-collapse principle]
+Ordinary mathematical equality is often equality after projection. PCA studies the pre-projection information that may be collapsed by the chosen reporting map.
+\end{principle}
+
+\section{Graded Equality}
+
+Ordinary equality is too coarse for constructive objects. We therefore introduce graded equality.
+
+\begin{definition}[Projection equality]
+For a projection $\pi$, define
+\[
+A =_{\pi} B
+\]
+if and only if
+\[
+\pi(A)=\pi(B).
+\]
+\end{definition}
+
+\begin{definition}[Boundary equality]
+For a modulus or boundary $n$, define
+\[
+A =_{\bmod n} B
+\]
+if and only if
+\[
+\pi_{r,n}(A)=\pi_{r,n}(B).
+\]
+\end{definition}
+
+\begin{definition}[Constructive equality]
+Objects $A$ and $B$ are constructively equal, written
+\[
+A=_{\mathcal C}B,
+\]
+when they have the same reported value and the same relevant closure, boundary, and construction structure under the equivalence relation declared for the system.
+\end{definition}
+
+\begin{definition}[Causal equality]
+Objects $A$ and $B$ are causally equal, written
+\[
+A=_{\tau}B,
+\]
+when they have the same reported value, same constructive closure state, and same causal transition trace up to declared trace equivalence.
+\end{definition}
+
+These relations form a refinement hierarchy:
+\begin{equation}
+A=_{\tau}B\Rightarrow A=_{\mathcal C}B\Rightarrow A=_{\bmod n}B\Rightarrow A=_{\pi}B,
+\end{equation}
+but the reverse implications do not hold in general.
+
+\section{Modulus as Boundary Projection}
+
+Ordinary modular arithmetic writes
+\[
+a\bmod n=r.
+\]
+PCA instead begins with the full boundary decomposition
+\begin{equation}
+a=qn+r,
+\label{eq:quotient-lane}
+\end{equation}
+where $r$ is the visible residue and $q$ is the quotient transport lane.
+
+\begin{definition}[Constructive modulus projection]
+The constructive modulus projection is
+\[
+\Pi_n(a)=(q,r),
+\]
+where
+\[
+q=\left\lfloor \frac{a}{n}\right\rfloor,
+\qquad
+r=a-qn.
+\]
+The ordinary modular residue is the secondary projection
+\[
+\pi_{r,n}(a)=r.
+\]
+\end{definition}
+
+\begin{principle}[Quotient-lane preservation]
+A modular reduction is not constructively complete unless the quotient lane $q$ is either preserved, bounded, or explicitly declared irrelevant.
+\end{principle}
+
+This principle is useful in modular computation. For example, in SHA-256-style word arithmetic a reduced 32-bit sum may be written as
+\[
+\mathrm{raw}=r+q2^{32}.
+\]
+If the raw sum contains only a small number of 32-bit terms, then the quotient lane $q$ is sharply bounded. This converts a final remainder condition into a reverse constraint rather than an unconstrained avalanche \cite{fredrickson2026sha}.
+
+\begin{example}[Same residue, different quotient lane]
+Let $n=7$. Then
+\[
+3=0\cdot 7+3,
+\]
+\[
+10=1\cdot 7+3,
+\]
+\[
+17=2\cdot 7+3,
+\]
+\[
+24=3\cdot 7+3.
+\]
+Therefore
+\[
+3\equiv 10\equiv 17\equiv 24\pmod 7,
+\]
+but
+\[
+\Pi_7(3)=(0,3),\quad
+\Pi_7(10)=(1,3),\quad
+\Pi_7(17)=(2,3),\quad
+\Pi_7(24)=(3,3).
+\]
+Thus they are residue-equal but not constructively identical as boundary events.
+\end{example}
+
+\section{Modular Inversion as Closure Repair}
+
+Ordinary modular inversion defines $x=a^{-1}\bmod n$ by
+\[
+ax\equiv 1\pmod n.
+\]
+PCA writes the full event as
+\begin{equation}
+ax=1+kn.
+\label{eq:inverse-closure}
+\end{equation}
+The inverse is therefore a closure-restoring partner, not merely a scalar quotient.
+
+\begin{definition}[Closure-restoring inverse]
+Let $a$ be a boundary-admissible object under modulus $n$. A closure-restoring inverse is an object $x$ such that
+\[
+\Pi_n(a\star x)=(k,1)
+\]
+for some quotient lane $k$, where $\star$ is the declared constructive product. We write
+\[
+x=\Inv_n(a).
+\]
+\end{definition}
+
+\begin{example}[Inversion modulo 7]
+Modulo $7$,
+\[
+3^{-1}\equiv 5
+\]
+because
+\[
+3\cdot 5=15=2\cdot 7+1.
+\]
+Thus
+\[
+\Pi_7(15)=(2,1).
+\]
+Similarly,
+\[
+2^{-1}\equiv 4
+\]
+because
+\[
+2\cdot 4=8=1\cdot 7+1,
+\]
+so
+\[
+\Pi_7(8)=(1,1).
+\]
+Both inversions report residue $1$, but they are not the same closure event:
+\[
+(2,1)\neq(1,1).
+\]
+\end{example}
+
+At the implementation level, inversion is also not merely syntactic reversal. NAND-time analysis of elliptic-curve arithmetic treats modular inversion as a fourth-order or higher causal process because the iteration length and internal arithmetic depend on higher-order causal-time structure \cite{fredrickson2025nand}.
+
+\section{Reclassifying Powers, Squares, Cubes, and Hypercubes}
+
+Ordinary coordinate algebra often identifies powers with Cartesian shapes:
+\[
+x^2\leftrightarrow \text{square},\qquad x^3\leftrightarrow \text{cube}.
+\]
+Primitive measure reclassifies this. The square and cube are coordinate reporting frames, not minimal finite constructive closures. The primitive two-dimensional closure is triangular, and the primitive three-dimensional closure is tetrahedral \cite{fredrickson2026primitive}.
+
+\begin{definition}[Coordinate power]
+A coordinate power is the ordinary symbolic expression
+\[
+x^n_{\rm coord}=\underbrace{x\cdot x\cdots x}_{n\text{ times}},
+\]
+interpreted inside a chosen coordinate grammar.
+\end{definition}
+
+\begin{definition}[Constructive closure power]
+A constructive closure power $x^n_{\mathcal C}$ denotes an $n$th-order closure operation in the constructive basis declared for the system. It is not automatically Cartesian.
+\end{definition}
+
+Thus, generally,
+\begin{equation}
+x^n_{\rm coord}\neq x^n_{\mathcal C}
+\end{equation}
+unless a projection or equivalence map has been explicitly declared.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lll}
+\toprule
+Object & Coordinate reading & Constructive reading \\
+\midrule
+$x^1$ & length or scalar extension & direct extension relation \\
+$x^2$ & square area & second-order closure; triangular basis in 2D \\
+$x^3$ & cube volume & third-order closure; tetrahedral basis in 3D \\
+$x^4$ & hypercube coordinate measure & recurrence/state-through-closure layer \\
+\bottomrule
+\end{tabular}
+\caption{Initial reclassification of powers under PCA.}
+\end{table}
+
+\section{Gates as Causal Impulse Transformations}
+
+A Boolean NAND gate is usually defined by the truth table
+\[
+\NAND(a,b)=\neg(a\land b).
+\]
+This is a projection-level statement. In a physical or constructive model, the inputs are not merely values but weighted impulses, routed transitions, and state changes.
+
+\begin{definition}[Positional impulse]
+A positional bit impulse is denoted
+\[
+1_i:=2^i.
+\]
+Although all $1_i$ project to Boolean value $1$, they are distinct constructive impulses when $i\neq j$.
+\end{definition}
+
+\begin{definition}[Constructive gate]
+A constructive gate is a map of the form
+\[
+G:(\mathcal I_i,\mathcal I_j)\to (\mathcal I_k,\Delta T,\partial R,\Omega),
+\]
+where $\mathcal I_i$ and $\mathcal I_j$ are input impulse objects, $\mathcal I_k$ is the output impulse object, $\Delta T$ is transition cost, $\partial R$ is boundary residue, and $\Omega$ is route or orientation state.
+\end{definition}
+
+The Boolean truth table is then
+\[
+\pi_{\rm bit}(G(\mathcal I_i,\mathcal I_j)).
+\]
+It need not determine the full constructive gate event.
+
+\begin{example}[Same Boolean output, different causal gate event]
+Both
+\[
+\NAND(1_2,1_5)
+\]
+and
+\[
+\NAND(1_3,1_4)
+\]
+may project to Boolean output $0$. However, they have different positional impulse weights, different route interactions, and potentially different transition costs. Therefore
+\[
+\pi_{\rm bit}(G_1)=\pi_{\rm bit}(G_2)=0
+\]
+does not imply
+\[
+G_1=_{\tau}G_2.
+\]
+\end{example}
+
+This is consistent with NAND-time analysis in which digital operations are reduced to NAND transitions and their causal costs. Addition, multiplication, field multiplication, and modular inversion occupy increasingly higher causal orders \cite{fredrickson2025nand}.
+
+\section{Point Mathematics as Projection}
+
+A point is a powerful coordinate report, but not a positive-measure primitive. Therefore PCA treats point mathematics as a projection layer unless an underlying constructive object has been specified.
+
+For elliptic-curve scalar multiplication, the standard report is
+\[
+Q=dG=(x_Q,y_Q).
+\]
+A constructive reading instead emphasizes the generator-indexed orbit
+\[
+d\mapsto dG\mapsto x_d,
+\]
+with $y_d$ acting as branch information rather than an independent causal coordinate. In the $x,d$ projection law, the $x$-coordinate sequence can be studied as a generator-seeded recurrence, and the inverse scalar problem can be reframed as phase recovery on a recurrence cycle \cite{fredrickson2026xprojection}.
+
+PCA therefore distinguishes
+\[
+P=(x,y)
+\]
+from the constructive orbit state whose projection is $P$.
+
+\section{Primitive Constructive Algebra: First Formal Object}
+
+We now state the minimal algebraic structure proposed in this draft.
+
+\begin{definition}[Primitive Constructive Algebra]
+A Primitive Constructive Algebra is a tuple
+\[
+\mathfrak A_{\rm PCA}=(\mathcal C,\Pi,\partial,\mu,\Omega,\tau,\star,\oplus,\mathcal E),
+\]
+where:
+\begin{itemize}
+\item $\mathcal C$ is a domain of constructive objects;
+\item $\Pi$ is a family of projections, including coordinate, modular, point, and Boolean projections;
+\item $\partial$ assigns boundaries;
+\item $\mu$ assigns constructive measure or contribution status;
+\item $\Omega$ assigns orientation, bivector, or route state;
+\item $\tau$ assigns causal transition trace;
+\item $\star$ is a closure-compatible product;
+\item $\oplus$ is constructive aggregation;
+\item $\mathcal E$ is a declared family of equivalence relations, including projection, boundary, constructive, and causal equality.
+\end{itemize}
+\end{definition}
+
+\begin{axiom}[Positive-measure closure]
+If $C\in\mathcal C$ is claimed to construct positive $n$-dimensional measure, then
+\[
+\mu_n(C)>0
+\]
+and $C$ must contain or be reducible to an $n$-dimensional closure primitive.
+\end{axiom}
+
+\begin{axiom}[Boundary residue]
+A failed or incomplete constructive product is not automatically zero or noise. It may return a boundary residue:
+\[
+A\star B=\partial R.
+\]
+\end{axiom}
+
+\begin{axiom}[Partiality of closure product]
+The closure product $\star$ need not be total. It may be defined only for closure-compatible objects:
+\[
+A\star B=
+\begin{cases}
+C, & \text{closed constructive product},\\
+\partial R, & \text{boundary residue},\\
+\bot, & \text{no admissible closure}.
+\end{cases}
+\]
+\end{axiom}
+
+\section{First Theorems}
+
+\begin{theorem}[Projection-Collapse Law]
+Let $\pi:\mathcal C\to X$ be a non-injective reporting projection. Then there exist $A,B\in\mathcal C$ such that
+\[
+\pi(A)=\pi(B)
+\]
+but
+\[
+A\neq B.
+\]
+\end{theorem}
+
+\begin{proof}
+Since $\pi$ is not injective, by definition there exist distinct $A,B\in\mathcal C$ with the same image under $\pi$. Therefore $\pi(A)=\pi(B)$ while $A\neq B$ in $\mathcal C$.
+\end{proof}
+
+\begin{theorem}[Residue Equality Does Not Imply Constructive Boundary Equality]
+Let $n\geq 2$. If $a,b\in\mathbb Z$ satisfy
+\[
+a\equiv b\pmod n,
+\]
+then they have the same residue. However, if
+\[
+a=q_a n+r,
+\qquad
+b=q_b n+r,
+\]
+and $q_a\neq q_b$, then
+\[
+\Pi_n(a)\neq\Pi_n(b).
+\]
+\end{theorem}
+
+\begin{proof}
+The congruence implies equal residue $r$. The constructive boundary projection records both quotient and residue:
+\[
+\Pi_n(a)=(q_a,r),\qquad \Pi_n(b)=(q_b,r).
+\]
+If $q_a\neq q_b$, the ordered pairs are unequal.
+\end{proof}
+
+\begin{corollary}
+Ordinary modular equality is a quotient-lane collapse.
+\end{corollary}
+
+
+\section{Operational PCA: Construction Ledgers}
+
+The preceding definitions identify the main problem: ordinary algebra usually records only the projected value. To make PCA operational, the discarded structure must be placed in a formal record.
+
+\begin{definition}[Construction ledger]
+For a constructive object $C\in\mathcal C$, define its \emph{construction ledger} as
+\begin{equation}
+\Lambda(C)=\big(\pi(C),\partial C,\mu(C),\Omega(C),\tau(C),R(C),\gamma(C)\big),
+\label{eq:construction-ledger}
+\end{equation}
+where $\pi(C)$ is the reported value, $\partial C$ is the boundary state, $\mu(C)$ is the constructive measure or contribution status, $\Omega(C)$ is the orientation, bivector, route, or phase state, $\tau(C)$ is the causal transition trace, $R(C)$ is residual or remainder structure, and $\gamma(C)$ is construction history.
+\end{definition}
+
+The ordinary mathematical value is therefore only one coordinate of the ledger:
+\begin{equation}
+\pi(C)\subsetneq \Lambda(C),
+\end{equation}
+unless the declared system proves that no other ledger coordinate is relevant.
+
+\begin{definition}[Ledger equality]
+Objects $A,B\in\mathcal C$ are ledger-equal, written
+\[
+A=_{\Lambda}B,
+\]
+when their declared construction ledgers agree:
+\[
+\Lambda(A)=\Lambda(B).
+\]
+Ledger equality is stronger than projection equality and may be stronger than constructive equality, depending on how much trace data the system declares relevant.
+\end{definition}
+
+\begin{principle}[Ledger-collapse law]
+If
+\[
+\pi(A)=\pi(B),
+\]
+then $A$ and $B$ are projection-equal, but they are not constructively identical unless the declared ledger components also agree. Thus
+\begin{equation}
+A=_{\pi}B\not\Rightarrow A=_{\Lambda}B.
+\label{eq:ledger-collapse}
+\end{equation}
+\end{principle}
+
+\begin{definition}[Constructive operation]
+A constructive operation is a partial map
+\[
+\Phi_{\mathcal C}:\mathcal C^k\to \mathcal C\cup\partial R\cup\{\bot\},
+\]
+where
+\[
+\Phi_{\mathcal C}(C_1,\ldots,C_k)=
+\begin{cases}
+C', & \text{closed constructive product},\\
+\partial R, & \text{boundary residue},\\
+\bot, & \text{no admissible construction}.
+\end{cases}
+\]
+\end{definition}
+
+This definition is intentionally broader than ordinary value production. In PCA, an attempted operation may close, may return a boundary residue, or may fail to form an admissible constructive object.
+
+\begin{definition}[Projection-compatible operation]
+A constructive operation $\Phi_{\mathcal C}$ is projection-compatible with an ordinary operation $\phi_X:X^k\to X$ when
+\begin{equation}
+\pi\!\left(\Phi_{\mathcal C}(C_1,\ldots,C_k)\right)=
+\phi_X\!\left(\pi(C_1),\ldots,\pi(C_k)\right)
+\label{eq:projection-compatible-operation}
+\end{equation}
+whenever $\Phi_{\mathcal C}$ closes and the projection is defined.
+\end{definition}
+
+Projection compatibility is not constructive identity. It only says that the final report agrees with the ordinary algebraic report.
+
+\begin{theorem}[Projection compatibility does not imply constructive equivalence]
+Let $\Phi_{\mathcal C}$ and $\Psi_{\mathcal C}$ be constructive operations satisfying
+\[
+\pi(\Phi_{\mathcal C}(A,B))=\pi(\Psi_{\mathcal C}(A,B)).
+\]
+It does not follow that
+\[
+\Phi_{\mathcal C}(A,B)=_{\Lambda}\Psi_{\mathcal C}(A,B).
+\]
+\end{theorem}
+
+\begin{proof}
+The hypothesis constrains only the projected report. The construction ledgers may still differ in boundary, quotient lane, route, trace, residue, orientation, or construction history. Therefore equality after $\pi$ is insufficient to force equality of $\Lambda$.
+\end{proof}
+
+\section{Ledger-Preserving and Ledger-Collapsing Maps}
+
+Once ledgers are explicit, maps can be classified by what they preserve.
+
+\begin{definition}[Ledger-preserving map]
+Let $S$ be a chosen set of ledger coordinates, for example
+\[
+S\subseteq\{\pi,\partial,\mu,\Omega,\tau,R,\gamma\}.
+\]
+A map $F:\mathcal C\to\mathcal C'$ is \emph{$S$-ledger-preserving} if agreement of objects on the ledger coordinates in $S$ implies agreement of their images on the corresponding coordinates:
+\[
+\Lambda_S(A)=\Lambda_S(B)\Rightarrow \Lambda_S(F(A))=\Lambda_S(F(B)).
+\]
+\end{definition}
+
+\begin{definition}[Ledger-collapsing map]
+A map $F:\mathcal C\to X$ is \emph{ledger-collapsing} with respect to a ledger coordinate $s$ if there exist $A,B\in\mathcal C$ such that
+\[
+F(A)=F(B)
+\]
+but
+\[
+\Lambda_s(A)\neq \Lambda_s(B).
+\]
+\end{definition}
+
+\begin{example}[Residue projection as ledger collapse]
+The map
+\[
+\pi_{r,n}(a)=a\bmod n
+\]
+collapses quotient lanes. For $n=7$,
+\[
+\pi_{r,7}(3)=\pi_{r,7}(10)=3,
+\]
+but
+\[
+\Pi_7(3)=(0,3),\qquad \Pi_7(10)=(1,3).
+\]
+Thus $\pi_{r,7}$ preserves the reported residue and collapses the transport lane.
+\end{example}
+
+\begin{principle}[Declared irrelevance]
+A ledger coordinate may be discarded only after the system declares it irrelevant for the question being asked. Discarding a coordinate for convenience does not prove that the coordinate is constructively absent.
+\end{principle}
+
+\section{Projection Fibers, Constructive Kernels, and Recoverable Information}
+
+A projection does not merely lose information in the abstract. It partitions the constructive domain into fibers: all objects that report the same visible value.
+
+\begin{definition}[Projection fiber]
+Let $\pi:\mathcal C\to X$ be a reporting projection. For $x\in X$, the projection fiber over $x$ is
+\[
+\mathcal F_{\pi}(x)=\{C\in\mathcal C:\pi(C)=x\}.
+\]
+If $\mathcal F_{\pi}(x)$ contains more than one relevant constructive equivalence class, then the report $x$ is constructively ambiguous.
+\end{definition}
+
+\begin{definition}[Constructive ambiguity]
+Let $=_{\mathcal E}$ be the declared constructive equivalence relation for the system. The constructive ambiguity of a report $x$ is
+\[
+\alpha_{\pi,\mathcal E}(x)=\left|\mathcal F_{\pi}(x)/{=_{\mathcal E}}\right|.
+\]
+When $\alpha_{\pi,\mathcal E}(x)=1$, the projection is sufficient for the declared question. When $\alpha_{\pi,\mathcal E}(x)>1$, extra ledger coordinates are required to identify the constructive object.
+\end{definition}
+
+\begin{definition}[Constructive kernel pair]
+For a map $F:\mathcal C\to X$, define its constructive kernel relation by
+\[
+A\sim_{\ker F} B
+\quad\Longleftrightarrow\quad
+F(A)=F(B).
+\]
+A kernel pair is nontrivial when $A\sim_{\ker F}B$ but $A\not=_{\Lambda}B$.
+\end{definition}
+
+\begin{theorem}[Projection fibers are the location of collapsed structure]
+Let $\pi:\mathcal C\to X$ be a reporting projection. If $A$ and $B$ are constructively distinct but report the same value, then they belong to the same projection fiber:
+\[
+A\not=_{\Lambda}B,
+\qquad
+\pi(A)=\pi(B)
+\quad\Rightarrow\quad
+A,B\in\mathcal F_{\pi}(\pi(A)).
+\]
+Thus the missing constructive information is not outside the reported value; it is inside the fiber of that value.
+\end{theorem}
+
+\begin{proof}
+The statement follows immediately from the definition of a fiber. Since $\pi(A)=\pi(B)$, both objects lie in the inverse image of the same reported value. Since $A\not=_{\Lambda}B$, that fiber contains more than one ledger state.
+\end{proof}
+
+\begin{example}[Residue fibers]
+For the residue projection
+\[
+\pi_{r,n}:\mathbb Z\to\mathbb Z/n\mathbb Z,
+\]
+the fiber over residue $r$ is
+\[
+\mathcal F_{\pi_{r,n}}(r)=\{qn+r:q\in\mathbb Z\}.
+\]
+Thus a residue class is an infinite quotient-lane family unless a bounded construction range is declared.
+\end{example}
+
+\begin{principle}[Recoverability requires fiber restriction]
+A reverse problem becomes constructive only after the projection fiber is restricted by admissible ledger constraints. These constraints may come from quotient bounds, causal traces, geometry, closure rules, implementation traces, or external boundary conditions.
+\end{principle}
+
+\begin{remark}
+This principle prevents overclaiming. PCA does not say that a collapsed projection can always be inverted. It says that the correct object of reverse analysis is the constrained fiber, not the final report alone.
+\end{remark}
+
+
+\section{Constructive Operation Tables}
+
+Ordinary operation tables list final values. PCA operation tables list construction events.
+
+\begin{definition}[Constructive operation table]
+For a binary constructive operation $\star$, a constructive operation table is a table whose entry at $(A,B)$ is
+\[
+T_{A,B}=\Lambda(A\star B)
+\]
+when $A\star B$ closes, and is otherwise the boundary residue $\partial R$ or failed state $\bot$.
+\end{definition}
+
+A projection-level table is recovered by applying $\pi$ entrywise:
+\[
+\pi(T_{A,B})=\pi(A\star B).
+\]
+Thus the ordinary table is a shadow of the constructive table.
+
+\begin{example}[Value table versus ledger table]
+In ordinary arithmetic modulo $7$,
+\[
+5+6\equiv 4\pmod 7.
+\]
+The residue table reports only $4$. The ledger table records
+\[
+5+6=11=1\cdot 7+4,
+\]
+so the construction event is
+\[
+\Pi_7(11)=(1,4).
+\]
+The residue report is $4$; the boundary event is one full boundary crossing plus residue $4$.
+\end{example}
+
+\section{Worked Modular Ledger Algebra over \texorpdfstring{$n=7$}{n=7}}
+
+We now build the smallest useful worked model. Let a boundary event over $n=7$ be represented by
+\[
+\langle q,r\rangle_7,
+\]
+where
+\[
+a=7q+r,
+\qquad 0\leq r<7.
+\]
+The ordinary residue projection is
+\[
+\pi_{r,7}(\langle q,r\rangle_7)=r.
+\]
+
+\subsection{Ledger addition}
+
+For
+\[
+A=\langle q_a,r_a\rangle_7,
+\qquad
+B=\langle q_b,r_b\rangle_7,
+\]
+define constructive addition by adding the underlying integers and re-decomposing across the boundary:
+\begin{equation}
+A\boxplus B=
+\left\langle
+q_a+q_b+\left\lfloor\frac{r_a+r_b}{7}\right\rfloor,
+\ (r_a+r_b)\bmod 7
+\right\rangle_7.
+\label{eq:ledger-addition-7}
+\end{equation}
+
+\begin{example}[Addition with a visible carry lane]
+Let $A=\langle 0,5\rangle_7$ and $B=\langle 0,6\rangle_7$. Then
+\[
+A\boxplus B=\langle 1,4\rangle_7.
+\]
+The residue is $4$, but the constructive event includes the carried boundary lane $1$.
+\end{example}
+
+\subsection{Ledger multiplication}
+
+Multiplication expands as
+\[
+(7q_a+r_a)(7q_b+r_b)
+=49q_aq_b+7(q_ar_b+q_br_a)+r_ar_b.
+\]
+Therefore
+\begin{equation}
+A\boxtimes B=
+\left\langle
+7q_aq_b+q_ar_b+q_br_a+\left\lfloor\frac{r_ar_b}{7}\right\rfloor,
+\ (r_ar_b)\bmod 7
+\right\rangle_7.
+\label{eq:ledger-multiplication-7}
+\end{equation}
+
+\begin{example}[Multiplication with hidden quotient structure]
+Let $A=\langle 0,3\rangle_7$ and $B=\langle 0,5\rangle_7$. Then
+\[
+A\boxtimes B=\langle 2,1\rangle_7
+\]
+because
+\[
+3\cdot 5=15=2\cdot 7+1.
+\]
+The ordinary field report is $1$, but the closure event carries lane $2$.
+\end{example}
+
+\subsection{The finite residue shadow}
+
+If we project \eqref{eq:ledger-addition-7} and \eqref{eq:ledger-multiplication-7} down to residues, we recover ordinary modular arithmetic:
+\[
+\pi_{r,7}(A\boxplus B)=r_a+r_b\pmod 7,
+\]
+\[
+\pi_{r,7}(A\boxtimes B)=r_ar_b\pmod 7.
+\]
+Thus PCA does not deny the residue algebra. It identifies the residue algebra as the shadow of a boundary ledger algebra.
+
+\section{General Boundary-Lane Algebra over \texorpdfstring{$n$}{n}}
+
+The worked $n=7$ example is a special case of a general boundary-lane algebra. Fix $n\geq 2$ and define
+\[
+\mathcal B_n=\{\langle q,r\rangle_n:q\in\mathbb Z,\;0\leq r<n\}.
+\]
+The value map is
+\[
+\operatorname{val}_n(\langle q,r\rangle_n)=qn+r,
+\]
+and the residue projection is
+\[
+\pi_{r,n}(\langle q,r\rangle_n)=r.
+\]
+
+\subsection{Normalization}
+
+Every integer has a unique normalized boundary representation
+\[
+a=qn+r,
+\qquad
+0\leq r<n.
+\]
+We write this representation as
+\[
+\mathsf N_n(a)=\langle q,r\rangle_n.
+\]
+
+\begin{definition}[General ledger addition]
+For $A=\langle q_a,r_a\rangle_n$ and $B=\langle q_b,r_b\rangle_n$, define
+\begin{equation}
+A\boxplus B=
+\left\langle
+q_a+q_b+\left\lfloor\frac{r_a+r_b}{n}\right\rfloor,
+\ (r_a+r_b)\bmod n
+\right\rangle_n.
+\label{eq:general-ledger-addition}
+\end{equation}
+The extra term
+\[
+\kappa_+(r_a,r_b)=\left\lfloor\frac{r_a+r_b}{n}\right\rfloor
+\]
+is the addition carry lane.
+\end{definition}
+
+\begin{definition}[General ledger multiplication]
+For $A=\langle q_a,r_a\rangle_n$ and $B=\langle q_b,r_b\rangle_n$, define
+\begin{equation}
+A\boxtimes B=
+\left\langle
+nq_aq_b+q_ar_b+q_br_a+\left\lfloor\frac{r_ar_b}{n}\right\rfloor,
+\ (r_ar_b)\bmod n
+\right\rangle_n.
+\label{eq:general-ledger-multiplication}
+\end{equation}
+The term
+\[
+\kappa_\times(r_a,r_b)=\left\lfloor\frac{r_ar_b}{n}\right\rfloor
+\]
+is the multiplicative boundary lane created by the residue product.
+\end{definition}
+
+\begin{theorem}[Boundary-lane algebra is an integer lift]
+The structure $(\mathcal B_n,\boxplus,\boxtimes)$ with value map $\operatorname{val}_n$ is isomorphic to ordinary integer arithmetic under the induced operations:
+\[
+\operatorname{val}_n(A\boxplus B)=\operatorname{val}_n(A)+\operatorname{val}_n(B),
+\]
+\[
+\operatorname{val}_n(A\boxtimes B)=\operatorname{val}_n(A)\operatorname{val}_n(B).
+\]
+Applying the residue projection recovers arithmetic modulo $n$.
+\end{theorem}
+
+\begin{proof}
+For addition, substitute $\operatorname{val}_n(A)=nq_a+r_a$ and $\operatorname{val}_n(B)=nq_b+r_b$, then decompose $r_a+r_b$ into a quotient and residue modulo $n$. This gives \eqref{eq:general-ledger-addition}. For multiplication, expand
+\[
+(nq_a+r_a)(nq_b+r_b)
+=n^2q_aq_b+nq_ar_b+nq_br_a+r_ar_b,
+\]
+then decompose $r_ar_b$ modulo $n$, giving \eqref{eq:general-ledger-multiplication}. The residue projection keeps only the final residue coordinate, so it recovers the usual quotient ring report.
+\end{proof}
+
+\begin{corollary}[Residue algebra is a shadow]
+The ordinary modular ring $\mathbb Z/n\mathbb Z$ is the residue shadow of the boundary-lane algebra obtained by discarding the quotient coordinate.
+\end{corollary}
+
+\subsection{Why the lane matters}
+
+The lane is not always needed. For many ordinary algebraic questions the residue is the declared object and the quotient lane is intentionally irrelevant. But in reverse computation, runtime reuse, side-channel analysis, carry propagation, hash rounds, or closure repair, the lane may be the very coordinate that constrains the construction.
+
+\begin{principle}[Lane relevance is question-dependent]
+The quotient lane may be discarded for purely residue-level questions, but it must be retained when the question concerns construction history, reverse constraints, causal cost, or boundary transport.
+\end{principle}
+
+
+\section{Ledger View of Inversion}
+
+In the ledger algebra, inversion is not only the statement
+\[
+a^{-1}a\equiv 1\pmod 7.
+\]
+It is the closure event
+\[
+a x=7k+1.
+\]
+The lane $k$ distinguishes inversions that have the same residue report.
+
+\begin{center}
+\begin{tabular}{ccccc}
+\toprule
+$a$ & $x=a^{-1}\bmod 7$ & $ax$ & ledger $\Pi_7(ax)$ & lane $k$ \\
+\midrule
+1 & 1 & 1  & $(0,1)$ & 0 \\
+2 & 4 & 8  & $(1,1)$ & 1 \\
+3 & 5 & 15 & $(2,1)$ & 2 \\
+4 & 2 & 8  & $(1,1)$ & 1 \\
+5 & 3 & 15 & $(2,1)$ & 2 \\
+6 & 6 & 36 & $(5,1)$ & 5 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The ordinary inverse table reports that each product equals $1$ modulo $7$. The ledger table says more: each inverse repairs closure through a specific boundary lane.
+
+\begin{principle}[Inversion as closure repair]
+A modular inverse is a partner that restores the unit residue while producing a determinate quotient-lane event. The residue $1$ is the report; the lane $k$ is part of the repair history.
+\end{principle}
+
+This view connects directly to modular-inversion transcripts in elliptic-curve arithmetic: different denominators may report successful inversion while carrying different quotient strings, EEA lengths, or plateau structures.
+
+\section{Inversion Transcript Ledgers}
+
+The lane $k$ in $ax=1+kn$ records one layer of inversion structure. A finer ledger also records how the inverse was constructed or certified.
+
+\begin{definition}[Euclidean inversion transcript]
+Let $n$ be fixed and let $1\leq a<n$ with $\gcd(a,n)=1$. The Euclidean inversion transcript of $a$ modulo $n$ is the quotient string
+\[
+Q_n(a)=(q_1,q_2,\ldots,q_m)
+\]
+produced by the Euclidean algorithm applied to $(n,a)$, together with final Bezout coefficients $(u,v)$ satisfying
+\[
+ua+vn=1.
+\]
+The inverse is $u\bmod n$, but the transcript records the causal route by which the repair was certified.
+\end{definition}
+
+\begin{definition}[Inversion ledger]
+The inversion ledger of $a$ modulo $n$ is
+\[
+\Lambda_{\Inv,n}(a)=\big(a,x,k,Q_n(a),u,v,m\big),
+\]
+where
+\[
+x\equiv a^{-1}\pmod n,
+\qquad
+ax=1+kn,
+\]
+$Q_n(a)$ is the Euclidean quotient string, and $m$ is the transcript length.
+\end{definition}
+
+\begin{theorem}[Transcript refinement]
+For fixed modulus $n$, the inversion ledger refines the residue inverse:
+\[
+\Lambda_{\Inv,n}(a)=\Lambda_{\Inv,n}(b)
+\Rightarrow
+ a^{-1}\equiv b^{-1}\pmod n.
+\]
+The converse does not hold as a general ledger statement unless the declared ledger forgets $a$, $k$, and the transcript route.
+\end{theorem}
+
+\begin{proof}
+The ledger contains the inverse residue $x$, so equal ledgers imply equal inverse reports. Conversely, equality of inverse residues alone constrains only the projected inverse value. It does not by itself assert equality of the original denominator, lane $k$, quotient string, Bezout coefficients, or transcript length.
+\end{proof}
+
+\begin{principle}[Certificate versus report]
+The residue inverse is a report. The inversion transcript is a certificate of closure repair. PCA treats these as different ledger depths.
+\end{principle}
+
+\begin{example}[Same final repair residue, different transcript object]
+Modulo $7$, the pairs $(2,4)$ and $(4,2)$ both repair to
+\[
+2\cdot 4=8=1\cdot 7+1,
+\qquad
+4\cdot 2=8=1\cdot 7+1.
+\]
+At the product ledger level they share the same lane event $(1,1)$. At the input-ledger level they are different inverse requests because the denominator being repaired is different. Which distinction matters depends on whether the system asks about the closure event alone or the full repair request.
+\end{example}
+
+
+\section{Ledger View of Boolean Gates}
+
+Boolean logic records final truth values. A constructive gate ledger records the impulse route that produced the truth value.
+
+\begin{definition}[Boolean impulse ledger]
+Let $1_i=2^i$ denote a positional impulse. A two-input gate event has ledger
+\[
+\Lambda(G(1_i,1_j))=\big(b_{\rm out},i,j,\tau_G,\partial R_G,\Omega_G,\gamma_G\big),
+\]
+where $b_{\rm out}\in\{0,1\}$ is the projected Boolean output, $i,j$ are impulse positions, $\tau_G$ is transition trace, $\partial R_G$ is gate residue or unresolved boundary pressure, $\Omega_G$ is route or orientation state, and $\gamma_G$ is the construction path through the circuit.
+\end{definition}
+
+\begin{example}[NAND projection collapse]
+At the truth-table level,
+\[
+\NAND(1,1)=0.
+\]
+At the impulse-ledger level,
+\[
+\NAND(1_2,1_5)
+\]
+and
+\[
+\NAND(1_3,1_4)
+\]
+may both project to $0$ while carrying different positional input weights, wire routes, and transition traces. Thus
+\[
+\pi_{\rm bit}(G_1)=\pi_{\rm bit}(G_2)
+\]
+does not imply
+\[
+\Lambda(G_1)=\Lambda(G_2).
+\]
+\end{example}
+
+\section{Ledger View of Powers}
+
+PCA separates symbolic exponentiation from constructive closure depth.
+
+\begin{definition}[Projected power]
+A projected power is the ordinary expression
+\[
+\pi(x^{[m]}_{\mathcal C})=x^m,
+\]
+where $x^m$ is interpreted inside the selected coordinate grammar.
+\end{definition}
+
+\begin{definition}[Closure-depth power]
+A closure-depth power is a repeated constructive operation
+\[
+x^{[m]}_{\mathcal C}=\underbrace{x\star x\star\cdots\star x}_{m\text{ constructive factors}},
+\]
+including all boundary residues and closure events generated by the operation.
+\end{definition}
+
+The distinction matters because the same projected power can arise from different constructive routes. In a coordinate grammar, $x^2$ may be read as square area. In a primitive constructive grammar, second-order positive closure is not automatically square-based; by the Primitive Measure Theorem, the minimal finite two-dimensional closure is triangular.
+
+\begin{principle}[Power-route distinction]
+A power records operation depth. A coordinate shape records a reporting grammar. PCA does not identify the two unless a specific projection map has been declared.
+\end{principle}
+
+\section{Constructive Runtime and Primitive Change}
+
+The construction-ledger view also explains why some runtime improvements are not merely optimizations but primitive changes. If the active constructive object changes from ``the whole buffer'' to ``the changed boundary,'' the amount of required work changes before ordinary algorithmic complexity is even discussed.
+
+\begin{definition}[Active boundary]
+For a stored or computed object $C$, the active boundary at update time $t$ is
+\[
+\partial_{\rm act}(C,t)=\{\text{ledger components changed since the declared stable state}\}.
+\]
+A constructive runtime acts on $\partial_{\rm act}$ when the stable mass of $C$ is certified reusable.
+\end{definition}
+
+\begin{principle}[Stable-boundary reuse]
+If two runs share the same relevant construction ledger on the stable region, the runtime may reuse the constructed result on that region and restrict work to the active boundary.
+\end{principle}
+
+This reclassification matches the constructive runtime experiments: repeated deterministic computation with unchanged input boundary can be replaced by stable-result reuse, dense buffers and arrays can be decomposed into stable mass plus changed chunks, and file transfer can be shaped around chunk boundaries instead of a single opaque stream \cite{fredrickson2026runtime}.
+
+\section{Cryptographic Avalanche as Projection-Level Phenomenon}
+
+Cryptographic avalanche describes how small input changes produce large projected output changes. PCA does not deny avalanche at the digest projection. It asks whether the internal construction ledger contains constrained lanes that the final projection hides.
+
+For SHA-256-style modular word arithmetic, each reduced sum has the form
+\[
+\mathrm{raw}=r+q2^{32}.
+\]
+The digest reports $r$. The construction ledger may also preserve a bounded quotient lane $q$, the round position, message-schedule compatibility, and reverse temp constraints.
+
+\begin{principle}[Avalanche projection boundary]
+A projected digest may behave avalanche-like while the internal ledger remains constrained by quotient lanes, round equations, message-schedule compatibility, and boundary bands.
+\end{principle}
+
+This does not imply that cryptographic inversion is solved by naming the ledger. It means that the correct primitive for reverse analysis is not merely the final digest value; it is the family of admissible construction ledgers that can project to that digest band.
+
+
+\section{PCA Model Specification Rules}
+
+A PCA model should not merely announce that hidden structure exists. It must declare what structure is being preserved, why that structure is relevant, and what proof obligations are being assumed.
+
+\begin{definition}[PCA model specification]
+A PCA model specification is a tuple
+\[
+\mathcal M=(\mathcal C,\Pi,\Lambda_S,\mathcal O,\mathcal E,\mathcal I),
+\]
+where $\mathcal C$ is the constructive domain, $\Pi$ is the family of reporting projections, $\Lambda_S$ is the selected subledger, $\mathcal O$ is the set of constructive operations, $\mathcal E$ is the declared equivalence grammar, and $\mathcal I$ is the list of ledger coordinates declared irrelevant for the current question.
+\end{definition}
+
+\begin{principle}[No hidden-coordinate free pass]
+A proposed ledger coordinate has mathematical force only when it is either observable, bounded, reconstructable, or required by the declared construction law. Otherwise it remains an interpretive coordinate, not an operational constraint.
+\end{principle}
+
+\begin{definition}[Operational ledger coordinate]
+A ledger coordinate $s$ is operational in model $\mathcal M$ if at least one of the following holds:
+\begin{enumerate}
+\item $s$ is directly observed;
+\item $s$ is bounded by the construction rules;
+\item $s$ is reconstructable from other ledger coordinates;
+\item changing $s$ changes an accepted or rejected construction event;
+\item $s$ appears in a proof obligation for closure, residue, trace, or equivalence.
+\end{enumerate}
+\end{definition}
+
+\begin{principle}[Projection discipline]
+Every PCA argument should state which projection is being used, which ledger coordinates are preserved, which are discarded, and why the discarded coordinates are irrelevant to the claim.
+\end{principle}
+
+
+\section{Limitations and Proof Status}
+
+The present manuscript is a formal framework draft, not a completed replacement for existing algebraic systems.
+
+\begin{enumerate}[label=L\arabic*.]
+\item PCA preserves ordinary algebra as a projection grammar. It does not make standard residue, field, coordinate, or Boolean calculations invalid.
+\item A ledger coordinate is useful only if the model can observe it, bound it, reconstruct it, or prove that it affects admissible construction.
+\item Projection collapse alone does not solve reverse problems. Reverse analysis requires restrictions on the projection fiber.
+\item In cryptographic settings, identifying quotient lanes or transcript structure does not by itself defeat security. It only changes the primitive object being studied.
+\item Physical distinguishability is implementation-dependent. Two ledger-distinct constructions may project to the same observable under a coarse instrument.
+\item If a projection is proven injective on the declared equivalence class, then PCA has no additional distinction to add for that question.
+\end{enumerate}
+
+These limitations are not weaknesses of the framework; they are the guardrails that prevent PCA from becoming a universal hidden-variable slogan. The productive claim is narrower: before declaring two objects identical, state the projection under which they are identical and the ledger information being discarded.
+
+\section{Research Path}
+
+The operational version of PCA suggests a concrete research program.
+
+\begin{enumerate}
+\item \textbf{Finite ledger algebras.} Build complete addition, multiplication, inversion, closure, and fiber tables over small moduli such as $n=5,7,8,16$.
+\item \textbf{Ledger homomorphisms.} Classify maps by which ledger coordinates they preserve and which they collapse.
+\item \textbf{Fiber restriction methods.} Study how quotient bounds, trace constraints, and closure rules reduce projection fibers.
+\item \textbf{Gate-ledger circuits.} Replace truth-table-only circuit analysis with impulse-position, route, transition-cost, and residue ledgers.
+\item \textbf{Power and closure bases.} Separate exponent depth from coordinate-shape interpretation and test simplex-native closure representations.
+\item \textbf{Runtime ledgers.} Treat caching, dirty rectangles, tensor chunks, and transfer chunks as active-boundary recognition rather than mere engineering tricks.
+\item \textbf{Cryptographic boundary systems.} Study modular hash rounds and elliptic-curve arithmetic as quotient-lane and causal-trace systems whose projections are ordinary residues or points.
+\end{enumerate}
+
+\section{Conclusion}
+
+Primitive Constructive Algebra begins from a simple but disruptive observation: the reported value is not necessarily the constructive object. The equation $\pi(A)=\pi(B)$ may certify only projection equality, not constructive identity. From this point, modular arithmetic becomes boundary projection with quotient transport lanes, modular inversion becomes closure repair, powers become closure-depth operations, gates become causal impulse transformations, and points become locators or orbit reports rather than positive-measure primitives.
+
+Draft v0.3 makes the framework more operational. The construction ledger $\Lambda$ records the data ordinary projection discards; projection fibers locate the ambiguity created by collapse; boundary-lane algebra shows how ordinary modular arithmetic can be lifted to a quotient-preserving integer ledger; and inversion transcript ledgers separate a residue inverse from the certificate that repairs closure. The next stage is to implement these definitions as small finite ledger systems and test which coordinates remain useful when scaled into gates, hash rounds, elliptic-curve recurrences, and constructive runtime systems.
+
+\begin{thebibliography}{9}
+
+\bibitem{fredrickson2026primitive}
+Joseph Fredrickson.
+\newblock \emph{The Primitive Measure Theorem: Constructive Measure and Minimal Simplex Closure}.
+\newblock Independent Researcher, revised June 11, 2026.
+
+\bibitem{fredrickson2026sha}
+Joseph Fredrickson.
+\newblock \emph{Reverse Remainder-Band Constraints in SHA-256}.
+\newblock Working manuscript, 2026.
+
+\bibitem{fredrickson2025nand}
+Joseph Fredrickson.
+\newblock \emph{Causal Reconstruction of secp256k1 Operations from NAND-Time}.
+\newblock Working manuscript, November 17, 2025.
+
+\bibitem{fredrickson2026xprojection}
+Joseph Fredrickson.
+\newblock \emph{The x,d Projection Law of Elliptic-Curve Scalar Orbits: Delayed Reduction, y-Elimination, and Phase Recovery in Generator-Seeded Recurrences}.
+\newblock Working technical manuscript, 2026.
+
+\bibitem{fredrickson2025cim}
+Joseph Fredrickson.
+\newblock \emph{The Causal Impedance Model: Unifying Gravitational and Quantum Phenomena via Interaction Resistance}.
+\newblock Working manuscript, 2025.
+
+\bibitem{fredrickson2026runtime}
+Joseph Fredrickson.
+\newblock \emph{Constructive Runtime Speedup Report}.
+\newblock Working report, 2026.
+
+\end{thebibliography}
+
+\end{document}

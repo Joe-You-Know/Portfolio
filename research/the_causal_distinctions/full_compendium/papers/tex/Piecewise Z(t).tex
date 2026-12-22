@@ -1,0 +1,47 @@
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage{geometry}
+\geometry{margin=1in}
+
+\begin{document}
+
+\section*{Final Unified Model for \boldmath{$Z(t)$}}
+
+The waveform \( Z(t) \) is defined piecewise across four regions and ten segments:
+
+\[
+Z(t) =
+\begin{cases}
+\textbf{Region 1 (0 ≤ t < 3000):} & -1.70 \cdot e^{-\frac{(t - 1440.65)^2}{2 \cdot 69.49^2}} \cdot \cos\left(8.11 \times 10^{-4} \cdot (t - 1440.65) - 1.59\right) \\[1em]
+
+\textbf{Region 2 (3000 ≤ t < 5500):} & -7.16 \times 10^{-4} \cdot e^{-\frac{(t - 2548.73)}{1580.11}} \\[1em]
+
+\textbf{Region 3 – Segment 1 (5501 ≤ t < 6100):} & 0.016 \cdot e^{-0.0025(t - 6100)} \cdot \cos\left(0.045(t - 6100) + 2.1\right) \\[1em]
+
+\textbf{Region 3 – Segment 2 (6100 ≤ t < 6500):} & 0.014 \cdot e^{-1.8 \times 10^{-5}(t - 6275)^2} \cdot \cos\left(0.045(t - 6275)\right) \\[1em]
+
+\textbf{Region 3 – Segment 3 (6500 ≤ t < 6900):} & 1.576 \cdot (6 \times 10^{-6} \cdot t - 0.042) \cdot \cos(0.042 \cdot t) \\[1em]
+
+\textbf{Region 3 – Segment 4 (6900 ≤ t < 8250):} &
+\left( \frac{7e^{141 - t/50} + 10}{10(e^{141 - t/50} + 1)} \right) \cdot S_{3,4}(t) \\[1em]
+
+\textbf{Region 4 – Segment 1 (8800 ≤ t < 10000):} & S_{4,1}(t) \text{ (spline over 7 control points)} \\[1em]
+
+\textbf{Region 4 – Segment 2–3 (10000 ≤ t < 15000):} &
+a_i(t - t_i)^3 + b_i(t - t_i)^2 + c_i(t - t_i) + d_i \quad \text{for } t \in [t_i, t_{i+1}] \\[1em]
+
+\textbf{Region 4 – Segment 4 (t ≥ 15000):} &
+a_i(t - t_i)^3 + b_i(t - t_i)^2 + c_i(t - t_i) + d_i \quad \text{for } t \in [t_i, t_{i+1}]
+\end{cases}
+\]
+
+\vspace{1em}
+\noindent
+\textbf{Notes:}
+\begin{itemize}
+  \item \( S_{3,4}(t) \): cubic spline interpolating Region 3 Segment 4 extrema
+  \item \( S_{4,1}(t) \): spline through control points for Segment 1 of Region 4
+  \item \( (a_i, b_i, c_i, d_i) \): cubic spline coefficients per interval (parametric spline form)
+\end{itemize}
+
+\end{document}

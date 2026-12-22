@@ -1,0 +1,123 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=0.78in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,microtype,hyperref,xcolor}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newcommand{\QR}{\operatorname{QR}}
+\newcommand{\Rem}{\operatorname{Rem}}
+\newcommand{\GCD}{\operatorname{gcd}}
+\title{Coupling Source-Dependent $dp$ Point Arithmetic to Dyadic Bounds:\\Nonnested Quotient--Remainder Transport (v20)}
+\author{Constructive computational research note}
+\date{24 October 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We test a genuinely different arithmetic system at every base $mp$, including the unknown-source candidate $m=d$, rather than redividing a producer computed over $p$. One projective integer lift of the public point and generator is required to project compatibly to $(L-1)p,Lp,dp,Up$; the same two gap points $P-[L]G$ and $[U]G-P$ are used throughout. We derive an exact nonnested cross-base QR carry and verify the full homogeneous point-operation producers. On the tested controls, opposite dyadic-half hypotheses remain arithmetically admissible until the candidate source word is independently checked against the public $p$-point. We also identify a threshold for the specific $2$-adic high-rung correction used in v17--v19.
+\end{abstract}
+\section{The point-operation, not merely the divisor, changes}
+Let $E$ be $y^2=x^3+7$ and let $G\in E(\mathbb F_p)$ have prime order $n$. Fix dyadic-aligned integer bounds $L<U<n$, a public $P\in\langle G\rangle$, and a \emph{candidate} unknown source multiplier $d\in[L,U)$. Work with the four base multipliers
+\[
+\mathcal M_d=\{L-1,L,d,U\},\qquad B_m=mp. \tag{1}
+\]
+For each $m$, use the independently reduced projective input $\mathbf X_m=(X_m,Y_m,Z_m)$, and the \emph{actual} homogeneous doubling producer
+\[
+\begin{gathered}
+A=X_m^2,\ B=Y_m^2,\ C=B^2,\quad
+D=2((X_m+B)^2-A-C),\quad E_1=3A,\quad F=E_1^2,\\
+\mathcal D(\mathbf X_m)=\big(F-2D,\ E_1(D-(F-2D))-8C,\ 2Y_mZ_m\big).
+\end{gathered} \tag{2}
+\]
+Each of the three integer outputs has a retained quotient and remainder:
+\[
+\mathcal D_j(\mathbf X_m)=mp\,Q_{m,j}+R_{m,j},\qquad 0\le R_{m,j}<mp. \tag{3}
+\]
+No affine inversion at a composite base is assumed. The point equations and operations are evaluated \emph{inside that enlarged ring}.
+
+\section{What a shared integer producer does force}
+Let $M=p\operatorname{lcm}(\mathcal M_d)$, and suppose $\mathbf X_*$ is one valid global projective point whose coordinates project to every $\mathbf X_m$ under ordinary QR. Such a lift is an \emph{assumption of the coupled test}, not a canonical source-order lift. Since (2) is a polynomial in its input coordinates,
+\[
+\mathcal D_j(\mathbf X_*)=\mathcal D_j(\mathbf X_m)+mp\,T_{m,j} \tag{4}
+\]
+for some exactly determined integer $T_{m,j}$. Thus
+\[
+\boxed{\mathcal D_j(\mathbf X_*)=mp(Q_{m,j}+T_{m,j})+R_{m,j}.} \tag{5}
+\]
+The quotient difference is constrained, not independently selectable.
+
+\begin{proposition}[Nonnested cross-base QR carry]
+For $m,v\in\mathcal M_d$, set $g=\GCD(m,v)$. There is an integer $c_{m,v,j}$ with
+\[
+\boxed{R_{m,j}-R_{v,j}=gp\,c_{m,v,j},\qquad
+-\frac{v}{g}+1\le c_{m,v,j}\le\frac{m}{g}-1.} \tag{6}
+\]
+Moreover,
+\[
+\boxed{\mathcal D_j(\mathbf X_m)-\mathcal D_j(\mathbf X_v)
+=p(mQ_{m,j}-vQ_{v,j}+g c_{m,v,j}).} \tag{7}
+\]
+\end{proposition}
+\begin{proof}
+Both local producers reduce to the same global producer at the shared base $gp$, so their remainders are equal after QR by $gp$. Their difference is a multiple of $gp$. The bounds in (6) follow from $0\le R_{m,j}<mp$ and $0\le R_{v,j}<vp$. Subtract (3) to obtain (7).
+\end{proof}
+\noindent In a nested dyadic pair the carry has two possibilities. For nonnested bases, it may occupy a wider, but rigorously bounded, integer interval. Crucially, (6)--(7) do not contain the unknown source position except through the chosen ring multiplier $d$ and the corresponding lift.
+
+\section{Coupled lower and upper source gaps}
+Define from \emph{public point arithmetic over $p$}
+\[
+A_P=P-[L]G,\qquad C_P=[U]G-P,
+\qquad A_P+C_P=[U-L]G. \tag{8}
+\]
+Fix one generator lift and one public-point lift in a common ring, and derive the two gap lifts by the \emph{same} addition history, rather than choosing them independently. We then evaluate (2)--(3) for both gaps at every base in (1).
+
+For the numerical controls we constructed one global CRT projective lift over
+\[
+M_*=p\,2^9\cdot9\cdot7\cdot11\cdot19\cdot31\cdot73\cdot673.
+\]
+The odd auxiliary fibers use the neutral point; the $2^9$ fiber uses the same near-infinity generator as earlier dyadic audits. The public source-point section takes either auxiliary word $0$ or $37$; neither choice uses the oracle source label. Each local ring output is produced anew by (2), and checked against the doubled public point on the $p$-fiber. The common CRT producer verifies (4)--(7) exactly. This finite common refinement is a \emph{test fixture}; it is not a bounded-size unknown-$d$ solver.
+
+\section{Verification on opposite candidate halves}
+Here $L=512$, $U=768$, midpoint $640$. The candidate source-base multipliers are $576,589$ (left) and $673,704$ (right). Note that $576$ and $704$ have the same dyadic factor $2^6$, so their overlap with the known dyadic bases has the same power-of-two depth.
+
+\begin{center}
+\begin{tabular}{rccc}
+\toprule
+Candidate $d$ & Half & $v_2(d)$ & Ring-point/QR compatible for fixed public $P$\\
+\midrule
+576 & left & 6 & yes\\
+589 & left & 0 & yes\\
+673 & right & 0 & yes\\
+704 & right & 6 & yes\\
+\bottomrule
+\end{tabular}
+\end{center}
+For both a 17-bit control curve and secp256k1, source-oracle points $P=[589]G$ and $P=[673]G$ were used. For each public point, \emph{both} public auxiliary sections (words $0$ and $37$) and \emph{all four} candidate $dp$ bases passed every full enlarged point-operation and cross-base QR constraint. Per source/section case: 64 local homogeneous doubling packets, 192 global-producer QR transports, 96 two-base gcd checks, and 288 coordinate cross-QR identities; eight source/section cases were tested. The two auxiliary sections change the packets at even candidate multipliers while leaving the odd-source-base packets unchanged, since the latter do not retain a $2$-adic fiber.
+
+A second, stronger control uses $[512,1024)$ with midpoint $768$, and candidate multipliers $704$ and $832$. They belong to opposite halves, yet have \emph{identical} overlap with every known base:
+\[
+\boxed{\begin{array}{c|ccc}
+&511&512&1024\\\hline
+\GCD(704,\cdot)&1&64&64\\
+\GCD(832,\cdot)&1&64&64
+\end{array}}
+\]
+For public test sources $[704]G$ and $[832]G$, on both control curves and under both auxiliary sections, both candidate base environments passed all point and QR checks. Therefore even exact coincidence of all tested dyadic gcd-overlap bands does not imply branch selection.
+
+Requiring that the candidate source word actually produce the public point on the original curve,
+\[
+\boxed{[d]G=P\quad\text{over the original $p$-curve},} \tag{9}
+\]
+selects only the correct tested $d$. But (9) is the original discrete-logarithm verification condition; it is \emph{not} an exclusion consequence of (4)--(8).
+
+\section{The high-rung visibility threshold is base-dependent}
+For the particular near-infinity auxiliary generator $H$ used in v17--v19, its reduction to the $2^e$ component has exact order $2^{e-1}$ for $e\ge3$. Hence
+\[
+\boxed{[2^{255}]H\ne O\ \Longleftrightarrow\ e\ge257.} \tag{10}
+\]
+For secp256k1, every candidate multiplier $0<d<n<2^{256}$ has $v_2(d)\le255$. Therefore \emph{this auxiliary $2^{255}$ rung is neutral at every source-dependent $dp$ base}. It first becomes visible at an additional auxiliary base $2^{257}p$. This threshold concerns this specific dyadic auxiliary generator; it does not prohibit other frequency information in the odd components of $dp$.
+
+\section{Conclusion and constructive next test}
+The large, nonrandom frequency differences between genuine $Lp$ and $dp$ point operations obey exact shared-producer constraints. Nevertheless, allowing $dp$ to vary with a candidate source does not currently tie the candidate's ring to the \emph{canonical} source lift. A productive next test must specify a public, deterministic, cross-base point-lift rule and derive a branch-exclusive QR inequality or integer carry from it \emph{before} imposing (9). To combine the high-rung signal with source-dependent bases, the auxiliary $2^{257}p$ layer must be included explicitly and its compatibility with $dp$ proved without importing the unknown source word.
+
+\smallskip\noindent\textbf{Reproducible artifacts:} accompanying v20 source-base and matched-gcd Python audits, with their full JSON verification transcripts.
+\end{document}

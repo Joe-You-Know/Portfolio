@@ -1,0 +1,699 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\usepackage{caption}
+
+\newtheorem{definition}{Definition}[section]
+\newtheorem{theorem}[definition]{Theorem}
+\newtheorem{proposition}[definition]{Proposition}
+\newtheorem{corollary}[definition]{Corollary}
+\newtheorem{lemma}[definition]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[definition]{Remark}
+\newtheorem{principle}[definition]{Principle}
+
+\newcommand{\Sig}{\Sigma}
+\newcommand{\PiLane}{\Pi}
+\newcommand{\Tcell}{\mathcal T}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\divmod}{\operatorname{divmod}}
+\newcommand{\Future}{\sim_{\mathrm{future}}}
+
+\title{\textbf{Simplex-Native Sum--Product Transport}\\
+\large Tetrahedral Carry Closure, Neighboring Semiprime Anchors, and Recursive Dyadic Boundary Composition}
+\author{Joseph Fredrickson\\Independent Researcher}
+\date{August 25, 2026\\Draft v0.1}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This paper develops a simplex-native transport grammar for paired sum--product relations and applies it to semiprime companion data. The primitive local cell maps an unordered source pair $(a,b)$ to its elementary symmetric reports $(\Sigma,\Pi)=(a+b,ab)$. Unlike a rectangular state-vector representation, the construction treats these reports as adjacent faces of one relational cell. The pair is factor-complete because $X^2-\Sigma X+\Pi=(X-a)(X-b)$.
+
+For a target semiprime $N=pq$, the companion face is $R=p+q$. Rather than retain $N$ alone, we bracket it by nearby known factored semiprimes $N_-=ab$ and $N_+=cd$, with known companion sums $R_-=a+b$ and $R_+=c+d$. Subtracting the associated Vieta carriers linearizes the target relative to each anchor. Under dyadic scaling, the hidden degree-one split and the public degree-two product bridge induce two coupled canonical carry faces obeying
+\[
+\kappa_j^-+\kappa_j^+=\kappa_j^H+2c_j-c_{j+1}.
+\]
+Two adjacent cells compose by weighting the earlier cell by $2$ and gluing on the shared $c_{j+1}$ face. The shared face cancels exactly, yielding a closed two-cell tetrahedral boundary object
+\[
+\Tcell_{j:j+2}=\langle K^H_{j:j+2};\,c_j,c_{j+2};\,\Delta_{j:j+2}\rangle,
+\]
+where the only hidden degree of freedom is the oriented lower-versus-upper edge $\Delta=K^- -K^+$. We prove the arbitrary-depth extension, an associative graded block-join law, and the exact admissible orientation set. The construction is a transport and quotient result, not a factoring algorithm: it does not by itself recover the target companion sum from an unaugmented integer $N$.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+\section{Purpose and scope}
+
+The motivating observation is elementary but structurally strong. A triangular cell fed by two source values can report their sum and product simultaneously:
+\[
+\boxed{\Phi(a,b)=(a+b,ab).}
+\]
+The original puzzle that motivated the construction exhibited this rule recursively: for example $(3,4)\mapsto(7,12)$, $(5,12)\mapsto(17,60)$, and $(12,17)\mapsto(29,204)$. The important point is not the numerical puzzle itself but the architecture it exposes: the two outputs are adjacent symmetric reports of the same source pair, and the geometry permits one report to be routed into a neighboring cell without converting the construction into a rectangular array.
+
+Figure~\ref{fig:pyramid} records the motivating folded pyramid. The present paper develops the algebraic transport law suggested by that geometry.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.72\linewidth]{motivating_pyramid.png}
+\caption{Motivating sum--product pyramid. Each local triangular relation reports both a sum face and a product face. The paper abstracts this geometry into a simplex-native transport grammar.}
+\label{fig:pyramid}
+\end{figure}
+
+The main scope is deliberately narrow.
+\begin{enumerate}[label=\textbf{NC\arabic*.},leftmargin=2.8em]
+\item The paper does not claim a complete integer-factorization algorithm.
+\item Knowing only the scalar integer $N$ and its ordinary quotient--remainder reports does not determine $p+q$.
+\item The result concerns the transport and quotient structure obtained when the target is accompanied by typed sum--product ancestry and by known factored anchor semiprimes.
+\item The simplex language is not a rejection of matrices as valid mathematical tools; it is a deliberate choice of a more native relational primitive for this construction.
+\end{enumerate}
+
+\section{The primitive sum--product cell}
+
+\begin{definition}[Sum--product fold]
+For integers $a,b$, define
+\[
+\Phi(a,b)=(\Sigma,\Pi),\qquad \Sigma=a+b,\quad \Pi=ab.
+\]
+The reports $\Sigma$ and $\Pi$ are called the sum face and product face of the cell.
+\end{definition}
+
+\begin{theorem}[Factor-completeness of the two-face report]
+The unordered pair $\{a,b\}$ is uniquely determined by $(\Sigma,\Pi)$ over any domain in which the quadratic factors are interpreted, because
+\[
+\boxed{X^2-\Sigma X+\Pi=(X-a)(X-b).}
+\]
+Swapping the source orientation $(a,b)\leftrightarrow(b,a)$ leaves both reports invariant.
+\end{theorem}
+
+\begin{proof}
+Expanding the right-hand side gives $X^2-(a+b)X+ab$. Hence its two roots are precisely $a$ and $b$, while their ordering is absent from the coefficient pair.
+\end{proof}
+
+\begin{principle}[Orientation quotient]
+The map $(a,b)\mapsto(a+b,ab)$ discards only source ordering while retaining the complete unordered source pair. Thus the cell is a lossless quotient of the left/right orientation of a two-source system.
+\end{principle}
+
+This observation is particularly natural for semiprimes. If
+\[
+N=pq,
+\]
+then its companion face is
+\[
+R=p+q,
+\]
+and the factor-complete zero carrier is
+\[
+\boxed{F(X)=X^2-RX+N.}
+\]
+The familiar identity $R^2-4N=(p-q)^2$ is a projection of this carrier, not the primitive transport mechanism used below.
+
+\section{Quotient--remainder form of one cell}
+
+Fix a positive boundary $M$ and write
+\[
+a=AM+\alpha,\qquad b=BM+\beta,
+\qquad 0\le \alpha,\beta<M.
+\]
+The sum face is
+\[
+\Sigma=(A+B)M+(\alpha+\beta).
+\]
+Let
+\[
+(c_+,r_+)=\divmod(\alpha+\beta,M).
+\]
+Then
+\[
+\boxed{Q_\Sigma=A+B+c_+,\qquad R_\Sigma=r_+,}
+\]
+with $c_+\in\{0,1\}$.
+
+The product face is
+\[
+\Pi=ABM^2+(A\beta+B\alpha)M+\alpha\beta.
+\]
+Let
+\[
+(c_\times,r_\times)=\divmod(\alpha\beta,M).
+\]
+Then
+\[
+\boxed{Q_\Pi=ABM+A\beta+B\alpha+c_\times,\qquad R_\Pi=r_\times.}
+\]
+Thus one local sum--product cell has a bounded new sum carry and an ordinary quotient--remainder product carry. The construction retains the source relation rather than treating the two output residues as independent coordinates.
+
+\section{Scaling grades of the two faces}
+
+Under a common source scaling
+\[
+(a,b)\mapsto(sa,sb),
+\]
+the faces transform homogeneously:
+\[
+\boxed{\Sigma\mapsto s\Sigma,\qquad \Pi\mapsto s^2\Pi.}
+\]
+Accordingly, the quadratic zero carrier obeys
+\[
+\boxed{F_s(X)=X^2-s\Sigma X+s^2\Pi=s^2F(X/s).}
+\]
+The sum face has constructive degree one and the product face degree two.
+
+For dyadic scale $s=2$,
+\[
+\Sigma_{j+1}=2\Sigma_j,\qquad \Pi_{j+1}=4\Pi_j.
+\]
+The different grades are the source of the bounded carry relation derived later.
+
+\section{Neighboring semiprime anchors}
+
+Retaining the target product $N$ alone leaves its companion sum undetermined. We therefore use two nearby factored semiprimes
+\[
+N_-=ab<N<N_+=cd,
+\]
+with known companion sums
+\[
+R_-=a+b,
+\qquad
+R_+=c+d.
+\]
+Define
+\[
+G=N_+-N_-,\qquad g=N-N_-,
+\]
+and
+\[
+H=R_+-R_-,\qquad h=R-R_-.
+\]
+No assumption that $0<h<H$ is required; if the sum ordering does not match the product ordering, $h$ is interpreted as a signed relative coordinate.
+
+The three Vieta carriers are
+\[
+F_-(X)=X^2-R_-X+N_-,
+\]
+\[
+F(X)=X^2-RX+N,
+\]
+\[
+F_+(X)=X^2-R_+X+N_+.
+\]
+Their differences are linear:
+\[
+\boxed{F(X)-F_-(X)=g-hX,}
+\]
+\[
+\boxed{F_+(X)-F(X)=(G-g)-(H-h)X.}
+\]
+Adding the two relative cells gives the fully known anchor-to-anchor bridge
+\[
+\boxed{G-HX.}
+\]
+
+\begin{theorem}[Anchor linearization]
+Bracketing a target semiprime by two known factored semiprimes replaces the unknown absolute quadratic coefficient $R$ by a relative degree-one split $h$ of the known bridge coefficient $H$.
+\end{theorem}
+
+\begin{proof}
+Subtract the lower Vieta polynomial from the target and the target from the upper Vieta polynomial. The $X^2$ terms cancel identically, leaving the two displayed linear carriers. Their sum is $F_+-F_-=G-HX$.
+\end{proof}
+
+Under dyadic scaling,
+\[
+g_j=4^jg,\qquad G_j=4^jG,
+\]
+while
+\[
+h_j=2^jh,\qquad H_j=2^jH.
+\]
+Thus the hidden degree-one split evolves inside a public degree-one bridge.
+
+\section{Canonical residues and the two-sided carry cell}
+
+Fix a modulus $M$. At scale $j$, write
+\[
+h_j=U_jM+\rho_j,
+\qquad 0\le\rho_j<M,
+\]
+and
+\[
+H_j=V_jM+\omega_j,
+\qquad 0\le\omega_j<M.
+\]
+The complementary upper residue is obtained canonically from $H_j-h_j$. Introduce the boundary-orientation bit
+\[
+\boxed{
+ c_j=
+ \begin{cases}
+ 0,&\rho_j\le\omega_j,\\
+ 1,&\rho_j>\omega_j,
+ \end{cases}}
+\]
+so that
+\[
+\boxed{\bar\rho_j=\omega_j-\rho_j+c_jM,\qquad 0\le\bar\rho_j<M.}
+\]
+Equivalently,
+\[
+\boxed{\rho_j+\bar\rho_j=\omega_j+c_jM.}
+\]
+
+Now define the canonical dyadic carries
+\[
+2\rho_j=\rho_{j+1}+\kappa_j^-M,
+\]
+\[
+2\bar\rho_j=\bar\rho_{j+1}+\kappa_j^+M,
+\]
+\[
+2\omega_j=\omega_{j+1}+\kappa_j^HM,
+\]
+where
+\[
+\kappa_j^-,\kappa_j^+,\kappa_j^H\in\{0,1\}.
+\]
+The bridge carry $\kappa_j^H$ is public because $H$ is known.
+
+\begin{theorem}[Tetrahedral carry closure]
+The three carry faces and the two consecutive orientation faces satisfy
+\[
+\boxed{
+\kappa_j^-+\kappa_j^+
+=\kappa_j^H+2c_j-c_{j+1}.
+}
+\]
+\end{theorem}
+
+\begin{proof}
+Double the identity $\rho_j+\bar\rho_j=\omega_j+c_jM$:
+\[
+2\rho_j+2\bar\rho_j=2\omega_j+2c_jM.
+\]
+Substitute the three canonical carry decompositions and use
+\[
+\rho_{j+1}+\bar\rho_{j+1}=\omega_{j+1}+c_{j+1}M.
+\]
+After cancellation of the common remainder terms, the coefficient of $M$ gives the result.
+\end{proof}
+
+This relation is treated as a simplex cell, not as a state-vector update. The lower and upper carries form two faces of the same closure, while the public bridge carry and the two boundary orientations complete the relation.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.0, every node/.style={font=\small}]
+  \coordinate (T) at (0,2.6);
+  \coordinate (L) at (-2.4,-1.4);
+  \coordinate (R) at (2.4,-1.4);
+  \coordinate (C) at (0,-0.15);
+  \draw[thick] (T)--(L)--(R)--cycle;
+  \draw[thick] (T)--(C)--(L);
+  \draw[thick] (C)--(R);
+  \node[above] at (T) {$\kappa_j^H$};
+  \node[left] at (L) {$\kappa_j^-$};
+  \node[right] at (R) {$\kappa_j^+$};
+  \node[below] at (C) {$2c_j-c_{j+1}$};
+  \node[align=center] at (0,0.95) {$\kappa_j^-+\kappa_j^+$\\$=\kappa_j^H+2c_j-c_{j+1}$};
+\end{tikzpicture}
+\caption{Schematic simplex-native carry cell. The diagram is relational: its labels are mutually constrained faces, not entries of a state vector.}
+\label{fig:cell}
+\end{figure}
+
+\section{Explicit two-cell composition}
+
+Consider two adjacent cells:
+\[
+\kappa_j^-+\kappa_j^+
+=\kappa_j^H+2c_j-c_{j+1},
+\tag{C$_j$}
+\]
+and
+\[
+\kappa_{j+1}^-+\kappa_{j+1}^+
+=\kappa_{j+1}^H+2c_{j+1}-c_{j+2}.
+\tag{C$_{j+1}$}
+\]
+To compose them at their native dyadic grades, multiply the earlier cell by $2$ and join it to the later cell. The shared face cancels:
+\[
+\begin{aligned}
+&2(\kappa_j^-+\kappa_j^+)
+ +(\kappa_{j+1}^-+\kappa_{j+1}^+)\\
+&\qquad=2\kappa_j^H+\kappa_{j+1}^H
+ +4c_j-c_{j+2}.
+\end{aligned}
+\]
+
+Define the two-step weighted faces
+\[
+\boxed{K^-_{j:j+2}=2\kappa_j^-+\kappa_{j+1}^-,}
+\]
+\[
+\boxed{K^+_{j:j+2}=2\kappa_j^++\kappa_{j+1}^+,}
+\]
+and
+\[
+\boxed{K^H_{j:j+2}=2\kappa_j^H+\kappa_{j+1}^H.}
+\]
+Then
+\[
+\boxed{
+K^-_{j:j+2}+K^+_{j:j+2}
+=K^H_{j:j+2}+4c_j-c_{j+2}.
+}
+\]
+The interior face $c_{j+1}$ is absent from the exterior boundary.
+
+\subsection{The smallest exact boundary object}
+
+Let
+\[
+\Sigma_{j:j+2}:=K^-_{j:j+2}+K^+_{j:j+2}.
+\]
+The closure law forces
+\[
+\boxed{\Sigma_{j:j+2}=K^H_{j:j+2}+4c_j-c_{j+2}.}
+\]
+Thus $\Sigma_{j:j+2}$ is not an independent hidden variable.
+
+Define the oriented lower-versus-upper edge
+\[
+\boxed{\Delta_{j:j+2}:=K^-_{j:j+2}-K^+_{j:j+2}.}
+\]
+Then
+\[
+K^-_{j:j+2}=\frac{\Sigma_{j:j+2}+\Delta_{j:j+2}}{2},
+\qquad
+K^+_{j:j+2}=\frac{\Sigma_{j:j+2}-\Delta_{j:j+2}}{2}.
+\]
+Therefore the smallest exact closed exterior object is
+\[
+\boxed{
+\Tcell_{j:j+2}
+=
+\left\langle
+K^H_{j:j+2};\,c_j,c_{j+2};\,\Delta_{j:j+2}
+\right\rangle.
+}
+\]
+
+\begin{theorem}[Two-cell boundary sufficiency]
+The object $\Tcell_{j:j+2}$ determines the exterior lower and upper weighted carry faces $K^-_{j:j+2}$ and $K^+_{j:j+2}$. Moreover, because each weighted face is a two-bit dyadic whole, the two child carry digits are recoverable from those faces; consequently the cancelled interior face $c_{j+1}$ is derivable rather than destroyed.
+\end{theorem}
+
+\begin{proof}
+The public bridge and endpoint orientations determine $\Sigma$. Combining $\Sigma$ with $\Delta$ gives $K^-$ and $K^+$. Since each lies in $\{0,1,2,3\}$, its first and second dyadic digits are recovered uniquely by quotient and remainder upon division by $2$. The first child closure then gives
+\[
+c_{j+1}=\kappa_j^H+2c_j-\kappa_j^--\kappa_j^+.
+\]
+\end{proof}
+
+\subsection{Orientation composition}
+
+Define local oriented edges
+\[
+\delta_j=\kappa_j^--\kappa_j^+\in\{-1,0,1\}.
+\]
+Then
+\[
+\boxed{\Delta_{j:j+2}=2\delta_j+\delta_{j+1}.}
+\]
+Thus the hidden part of the two-cell boundary is one weighted oriented edge rather than two independent carry histories.
+
+\section{Admissible two-cell orientations}
+
+For two cells,
+\[
+0\le K^-,K^+\le3,
+\]
+so
+\[
+0\le\Sigma\le6.
+\]
+Because
+\[
+K^\pm=\frac{\Sigma\pm\Delta}{2},
+\]
+we obtain the exact admissibility conditions
+\[
+\boxed{\Delta\equiv\Sigma\pmod2,}
+\]
+and
+\[
+\boxed{|\Delta|\le\min(\Sigma,6-\Sigma).}
+\]
+Hence
+\[
+\mathcal D_2(\Sigma)=
+\left\{\Delta:\Delta\equiv\Sigma\pmod2,
+\ |\Delta|\le\min(\Sigma,6-\Sigma)\right\}.
+\]
+The number of admissible orientations across the seven possible sum layers is
+\[
+\boxed{1,2,3,4,3,2,1.}
+\]
+This symmetric layer profile is an intrinsic consequence of the joined simplex bounds.
+
+The orientation-quotiented sum--product face of the weighted lower and upper carries is
+\[
+\Pi_{j:j+2}:=K^-_{j:j+2}K^+_{j:j+2}.
+\]
+Therefore
+\[
+\boxed{4\Pi_{j:j+2}=\Sigma_{j:j+2}^2-\Delta_{j:j+2}^2.}
+\]
+If lower and upper remain typed, the sign of $\Delta$ is retained. If their exchange orientation is intentionally quotiented, $\Delta^2$ or equivalently $\Pi$ suffices.
+
+\section{Arbitrary-depth simplex closure}
+
+The two-cell cancellation is not accidental. It extends exactly to any dyadic depth.
+
+\begin{definition}[Weighted block faces]
+For a block of length $k\ge1$, define
+\[
+K^-_{j:j+k}
+:=\sum_{r=0}^{k-1}2^{k-1-r}\kappa^-_{j+r},
+\]
+\[
+K^+_{j:j+k}
+:=\sum_{r=0}^{k-1}2^{k-1-r}\kappa^+_{j+r},
+\]
+\[
+K^H_{j:j+k}
+:=\sum_{r=0}^{k-1}2^{k-1-r}\kappa^H_{j+r}.
+\]
+Each lies in $\{0,1,\dots,2^k-1\}$.
+\end{definition}
+
+\begin{theorem}[Arbitrary-depth boundary closure]
+For every $k\ge1$,
+\[
+\boxed{
+K^-_{j:j+k}+K^+_{j:j+k}
+=K^H_{j:j+k}+2^k c_j-c_{j+k}.
+}
+\]
+All internal orientation faces $c_{j+1},\dots,c_{j+k-1}$ cancel.
+\end{theorem}
+
+\begin{proof}
+Multiply the cell relation at depth $j+r$ by $2^{k-1-r}$ and sum over $r=0,\dots,k-1$. The carry faces form the three weighted wholes above. The orientation contribution is
+\[
+\sum_{r=0}^{k-1}2^{k-1-r}(2c_{j+r}-c_{j+r+1}).
+\]
+Every interior term cancels pairwise, leaving $2^kc_j-c_{j+k}$.
+\end{proof}
+
+Define
+\[
+\Sigma_{j:j+k}
+:=K^-_{j:j+k}+K^+_{j:j+k}
+=K^H_{j:j+k}+2^kc_j-c_{j+k},
+\]
+and
+\[
+\boxed{\Delta_{j:j+k}:=K^-_{j:j+k}-K^+_{j:j+k}.}
+\]
+Then the arbitrary-depth boundary carrier is
+\[
+\boxed{
+\Tcell_{j:j+k}
+=
+\left\langle
+K^H_{j:j+k};\,c_j,c_{j+k};\,\Delta_{j:j+k}
+\right\rangle.
+}
+\]
+
+\begin{corollary}[General orientation bound]
+Let $B_k=2^k-1$. Since $0\le K^-,K^+\le B_k$,
+\[
+\boxed{\Delta\equiv\Sigma\pmod2,}
+\]
+and
+\[
+\boxed{|\Delta|\le\min(\Sigma,2B_k-\Sigma).}
+\]
+The number of admissible oriented edges at sum layer $\Sigma$ is
+\[
+\boxed{
+1+\min(\Sigma,2B_k-\Sigma),
+}
+\]
+for $0\le\Sigma\le2B_k$.
+\end{corollary}
+
+The layer-count profile is therefore the simplex sequence
+\[
+1,2,3,\dots,2^k,\dots,3,2,1.
+\]
+At depth $k=2$ this becomes $1,2,3,4,3,2,1$.
+
+\section{Graded block joining without matrices}
+
+Suppose block $A$ spans $j$ to $j+m$ and block $B$ spans $j+m$ to $j+m+n$. Their native join weights the earlier block by $2^n$ before gluing the shared boundary face.
+
+For each face symbol $\bullet\in\{-,+,H\}$ define
+\[
+\boxed{
+K^\bullet_{A\star B}=2^nK^\bullet_A+K^\bullet_B.
+}
+\]
+The oriented edge composes by the same grade:
+\[
+\boxed{\Delta_{A\star B}=2^n\Delta_A+\Delta_B.}
+\]
+The exterior orientation faces are only the entry face of $A$ and the exit face of $B$.
+
+\begin{theorem}[Associative graded simplex join]
+The block join $\star$ is associative when block length is retained as part of the type. Specifically, for blocks of lengths $m,n,r$,
+\[
+(A\star B)\star C=A\star(B\star C)
+\]
+for all weighted carry faces and for $\Delta$.
+\end{theorem}
+
+\begin{proof}
+For any weighted face $K$,
+\[
+(K_A\star K_B)\star K_C
+=2^r(2^nK_A+K_B)+K_C
+=2^{n+r}K_A+2^rK_B+K_C,
+\]
+while
+\[
+K_A\star(K_B\star K_C)
+=2^{n+r}K_A+(2^rK_B+K_C).
+\]
+The expressions agree. The same calculation applies to $\Delta$. Shared interior orientation faces cancel by the boundary-closure theorem.
+\end{proof}
+
+This is the desired recursive simplex carrier: larger blocks are built by face gluing and weighted edge composition, not by multiplication of rectangular transition arrays.
+
+\section{Future-equivalence interpretation}
+
+The construction distinguishes between ancestry that must be stored and ancestry that is derivable from the exterior boundary.
+
+\begin{definition}[Simplex future equivalence]
+Two internal carry histories of the same block length are future-equivalent, written
+\[
+\mathcal H\Future\mathcal H',
+\]
+when they induce the same public bridge face $K^H$, the same typed exterior orientations $(c_{\mathrm{in}},c_{\mathrm{out}})$, and the same oriented exterior edge $\Delta$.
+\end{definition}
+
+Under this equivalence, the complete internal list
+\[
+(c_{j+1},\dots,c_{j+k-1};\kappa^-_{j:j+k};\kappa^+_{j:j+k})
+\]
+need not be retained as primitive state. The block reports only
+\[
+\boxed{\Tcell_{j:j+k}=\langle K^H;c_j,c_{j+k};\Delta\rangle.}
+\]
+For exact reconstruction of the child history, the dyadic digits of $K^-$, $K^+$, and $K^H$ can be unfolded when required. For future transport, the joined boundary object is sufficient.
+
+\section{Relation back to the semiprime companion problem}
+
+For a target semiprime $N=pq$, the desired companion face is $R=p+q$. The neighboring anchors replace the absolute $R$ by a relative split $h=R-R_-$ inside the public bridge $H=R_+-R_-$. Dyadic transport of the canonical residues of $h$ and $H-h$ produces the two hidden carry faces $\kappa^-$ and $\kappa^+$, while the known bridge produces $\kappa^H$.
+
+The tetrahedral closure therefore converts a large absolute degree-one quantity into a recursively composable boundary object. At depth $k$, the hidden content is represented by one oriented edge $\Delta$ subject to a public sum layer
+\[
+\Sigma=K^H+2^kc_{\mathrm{in}}-c_{\mathrm{out}}.
+\]
+This is a strong reduction of representation, but it does not by itself determine which admissible $\Delta$ is realized by the unknown target. Additional source constraints are required to select the correct oriented edge.
+
+\section{Limitations and proof status}
+
+The exact algebraic statements proved here are:
+\begin{enumerate}
+\item the factor-completeness of the sum--product cell;
+\item the linearization produced by subtracting neighboring Vieta carriers;
+\item the two-sided dyadic carry closure;
+\item exact cancellation of the shared face in two-cell composition;
+\item the arbitrary-depth closure theorem;
+\item the admissible orientation bounds; and
+\item associativity of the graded simplex block join.
+\end{enumerate}
+
+The following are not established by this paper:
+\begin{enumerate}
+\item a method that constructs the correct target companion sum $R$ from an unaugmented semiprime $N$ alone;
+\item a proof that nearby semiprimes can always be chosen with favorable companion-sum ordering;
+\item a polynomial-time factorization algorithm based solely on the simplex carrier; or
+\item a proof that the orientation edge $\Delta$ collapses to a constant-size alphabet under all additional target constraints.
+\end{enumerate}
+
+The paper should therefore be read as a constructive transport and quotient result. Its main contribution is the identification of a closed simplex-native boundary object whose dimension does not grow with recursive dyadic composition.
+
+\section{Conclusion}
+
+The original triangular puzzle exposed the primitive map
+\[
+(a,b)\mapsto(a+b,ab).
+\]
+Treating its two outputs as adjacent faces rather than independent coordinates leads naturally to a factor-complete quadratic carrier. For semiprimes, nearby known factored anchors turn the unknown absolute companion sum into a relative degree-one split of a known bridge. Canonical dyadic scaling then produces the local tetrahedral closure
+\[
+\kappa^-+\kappa^+=\kappa^H+2c_{\mathrm{in}}-c_{\mathrm{out}}.
+\]
+
+Two adjacent tetrahedral cells glue by weighting the earlier cell and cancelling their shared face. The resulting block has exactly the same form at the larger scale. At arbitrary depth, all internal faces cancel and the complete exterior transport is represented by
+\[
+\boxed{
+\Tcell_{j:j+k}
+=\langle K^H_{j:j+k};\,c_j,c_{j+k};\,\Delta_{j:j+k}\rangle.
+}
+\]
+The public bridge and endpoint faces determine the total hidden sum layer; one oriented edge $\Delta$ retains the lower-versus-upper distinction. This yields a recursive simplex carrier with a bounded relational boundary rather than a growing rectangular state description.
+
+\begin{thebibliography}{9}
+
+\bibitem{PCA}
+J. Fredrickson,
+\emph{Primitive Constructive Algebra: A Pre-Coordinate Algebra of Closure, Projection, Boundary, and Causal Trace},
+Draft v0.4, June 19, 2026.
+
+\bibitem{Shell9}
+J. Fredrickson,
+\emph{Constructive Shell Factorization, Volume 9 Update: Signed Transport Cusps, Local Route Locators, and the Mobius Hyperbola Divisibility Surface},
+June 15, 2026.
+
+\bibitem{Midpoint}
+J. Fredrickson,
+\emph{Constructive Midpoint Scaling I: Recursive Mersenne Carrier Transport on secp256k1},
+August 13, 2026.
+
+\bibitem{PMT}
+J. Fredrickson,
+\emph{The Primitive Measure Theorem: Constructive Measure and Minimal Simplex Closure},
+Revised June 11, 2026.
+
+\end{thebibliography}
+
+\end{document}

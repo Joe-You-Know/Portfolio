@@ -1,0 +1,1022 @@
+
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath, amssymb, amsthm, mathtools}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{microtype}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue!60!black,
+    citecolor=blue!60!black,
+    urlcolor=blue!60!black
+}
+
+\title{\textbf{Prime-Exponent Shell Balance and Lifted Phase Basin Partitions}\\
+\large Empirical Discovery of a Causal Branch Grammar over Prime-Power Residue Channels}
+\author{Joseph Fredrickson}
+\date{May 16, 2026}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{definition}{Definition}
+\newtheorem{conjecture}{Conjecture}
+\newtheorem{proposition}{Proposition}
+\newtheorem{observation}{Observation}
+
+\newcommand{\cmod}{\operatorname{cmod}}
+\newcommand{\Btwo}{B_2}
+\newcommand{\Ex}{E_x}
+\newcommand{\Dx}{D_x}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+This paper reports an empirical and causal investigation into square-boundary residual behavior over prime prefixes. Starting from a generalized exponent-boundary functional
+\[
+    D_x(N,d)=d^x+x^2N,
+\]
+we study how higher prime-exponent layers recover branch information lost in the square layer. Across prime prefixes of \(10{,}000\), \(20{,}000\), and \(50{,}000\), we find that branch closure is governed by lifted prime-power residue channels \(p^k\), especially through centered residues \(N_{\mathrm{cmod},p^k}\). Full-value union basin tests show that observed branch basins are disjoint across residual classes, transfer forward and backward with \(100\%\) observed precision on covered rows, and form clean partitions inside tested channels.
+
+The central causal result is the Shell Phase Balance Partition Law. For a prime exponent layer \(x\), local displacement \(d\), nearest \(x\)-power shell \(y^x\), and signed residual \(E_x\), the exact identity
+\[
+    d^x+x^2N-y^x=E_x
+\]
+implies
+\[
+    x^2N\equiv y^x-d^x+E_x \pmod{p^k}.
+\]
+A direct shell phase-balance audit confirms that the full lifted phase \(x^2N\bmod p^k\), equivalently \(y^x-d^x+E_x\bmod p^k\), partitions square-boundary residual classes with full purity in major tested channels. This explains why parent-mod collapse fails: \(p\) identifies a causal channel, but the full lifted depth \(p^k\) preserves branch identity. These results do not prove a complete factoring algorithm, but they establish a theorem-shaped causal structure: branch residuals are lifted phase partitions of an exact shell-balance equation, not arbitrary modular coincidences.
+\end{abstract}
+
+\tableofcontents
+
+\section{Introduction}
+
+Classical square-boundary methods, including Fermat-type reasoning, place special emphasis on the identity
+\[
+    (a+b)^2-(a-b)^2=4N.
+\]
+This naturally privileges the square layer \(x=2\). However, if the square layer compresses information, then unresolved branch behavior may not be fundamentally irregular. It may instead be information that has been lost under projection to the square boundary and preserved in higher exponent layers.
+
+The investigation reported here began with a simple question:
+
+\begin{quote}
+If the square layer does not fully classify branch residual behavior, do higher prime-exponent boundary layers recover the missing branch information?
+\end{quote}
+
+The empirical answer is yes, within the tested ranges. More specifically, the missing branch information is recovered through a prime-exponent cascade and is carried by lifted prime-power residue channels \(p^k\).
+
+The most important development is not merely empirical classification. The final audit identifies a causal source for the observed basins. The branch basins are not arbitrary lookup sets. They arise from an exact shell-balance equation:
+\[
+    d^x+x^2N-y^x=E_x.
+\]
+Modulo \(p^k\), this gives
+\[
+    x^2N\equiv y^x-d^x+E_x \pmod{p^k}.
+\]
+The branch basin is therefore a lifted phase partition of this exact equation.
+
+\section{Core Definitions}
+
+\begin{definition}[Exponent-Boundary Functional]
+Let \(N\) be an integer under analysis, \(x\) a prime exponent layer, and \(d\) a local displacement. Define
+\[
+    D_x(N,d)=d^x+x^2N.
+\]
+\end{definition}
+
+\begin{definition}[Nearest Shell and Signed Residual]
+Let \(y^x\) be the nearest \(x\)-power shell to \(D_x(N,d)\). Define the signed shell residual
+\[
+    E_x = D_x(N,d)-y^x.
+\]
+When \(D_x\) lies above the lower shell, \(E_x>0\). When it lies below the upper shell, \(E_x<0\).
+\end{definition}
+
+\begin{definition}[Square-Boundary Residual]
+The square-boundary branch residual is denoted \(B_2(N)\). In the experiments, \(B_2(N)\) is computed by applying the same nearest-shell procedure to the square layer \(x=2\).
+\end{definition}
+
+\begin{definition}[Centered Modular Residue]
+For modulus \(m\), define
+\[
+    \cmod(a,m)
+\]
+as the centered representative of \(a\bmod m\). That is, \(\cmod(a,m)\) lies in a symmetric interval around zero.
+\end{definition}
+
+\begin{definition}[Lifted Prime-Power Channel]
+A lifted channel is a tuple
+\[
+    (x,p,k,p^k),
+\]
+where \(x\) is an exponent layer, \(p\) is a prime carrier, \(k\) is the lifted depth, and \(p^k\) is the modulus.
+\end{definition}
+
+\begin{definition}[Branch Basin]
+For residual class \(r\), define
+\[
+    S_{x,p,k,r}
+    =
+    \left\{
+        x^2N \bmod p^k
+        \;:\;
+        B_2(N)=r
+    \right\}.
+\]
+By the shell-balance identity developed later, this is equivalently
+\[
+    S_{x,p,k,r}
+    =
+    \left\{
+        y^x-d^x+E_x \bmod p^k
+        \;:\;
+        B_2(N)=r
+    \right\}.
+\]
+\end{definition}
+
+\section{Prime-Exponent Boundary Cascade}
+
+The generalized boundary model is
+\[
+    D_x(N,d)=d^x+x^2N.
+\]
+The empirical cascade tests examined prime exponent layers
+\[
+    x=2,3,5,7,11,13,17,19,\ldots
+\]
+subject to valid root-depth constraints. The working rule was that an exponent layer \(x\) is usable when the maximum tested range still has meaningful \(x\)-root depth:
+\[
+    \lfloor N_{\max}^{1/x}\rfloor\ge 2.
+\]
+
+\subsection{General Conservative Coverage}
+
+The conservative general extractor produced monotonic but scale-decaying coverage. The observed coverage was:
+
+\begin{center}
+\begin{tabular}{rcc}
+\toprule
+Prefix & Covered & Coverage \\
+\midrule
+\(10{,}000\) & \(7{,}668/10{,}000\) & \(76.68\%\) \\
+\(20{,}000\) & \(13{,}368/20{,}000\) & \(66.84\%\) \\
+\(50{,}000\) & \(28{,}415/50{,}000\) & \(56.83\%\) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The decline does not indicate disappearance of structure. It indicates under-compression by the conservative extractor. The cascade still added coverage monotonically layer by layer.
+
+\subsection{Tail Completion Closure}
+
+Tail completion demonstrated that the missing information persists in higher exponent layers.
+
+\begin{center}
+\begin{tabular}{rcc}
+\toprule
+Prefix & Tail Covered & Tail Coverage \\
+\midrule
+\(10{,}000\) & \(10{,}000/10{,}000\) & \(100\%\) \\
+\(20{,}000\) & \(20{,}000/20{,}000\) & \(100\%\) \\
+\(50{,}000\) & \(50{,}000/50{,}000\) & \(100\%\) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+At \(50{,}000\), the tail closure proceeded as:
+\[
+\begin{array}{rcl}
+x=2 &\to& 20.716\%,\\
+x=3 &\to& 81.696\%,\\
+x=5 &\to& 96.494\%,\\
+x=7 &\to& 99.524\%,\\
+x=11&\to& 100\%.
+\end{array}
+\]
+
+Thus, \(x=3\) is the dominant completion trunk, while \(x=5\), \(x=7\), and eventually \(x=11\) carry increasing tail burden at larger scale.
+
+\section{Tail Closure Families}
+
+The tail closure was not an uncontrolled zoo of unrelated rules. The dominant closure family was
+\[
+    N_{\mathrm{cmod},p^k}.
+\]
+
+At \(20{,}000\):
+\[
+    N_{\mathrm{cmod},p^k}
+    =
+    6{,}423/6{,}632
+    =
+    96.85\%
+\]
+of the general-gap closures.
+
+At \(50{,}000\):
+\[
+    N_{\mathrm{cmod},p^k}
+    =
+    17{,}269/21{,}585
+    =
+    80.01\%
+\]
+of the general-gap closures.
+
+The \(50{,}000\) audit also showed growing secondary families, including branch signatures and signed residual phase, but the lifted \(N\)-phase remained the dominant carrier.
+
+\section{Forward Transfer and Safe Patch Results}
+
+The promoted \(N_{\mathrm{cmod},p^k}\) grammar transferred forward with perfect observed precision on covered rows.
+
+\subsection{\(10k \to 20k\)}
+
+Strict modulus-value-set transfer from \(10k\) to \(20k\) gave:
+\[
+    1{,}033 \text{ predictions},\qquad
+    1{,}033 \text{ correct},\qquad
+    0 \text{ wrong}.
+\]
+The safe patch increased conservative coverage:
+\[
+    13{,}368/20{,}000
+    \to
+    14{,}401/20{,}000,
+\]
+or
+\[
+    66.84\%
+    \to
+    72.005\%.
+\]
+
+\subsection{\(10k \to 50k\)}
+
+Strict transfer from \(10k\) to \(50k\) gave:
+\[
+    533 \text{ predictions},\qquad
+    533 \text{ correct},\qquad
+    0 \text{ wrong}.
+\]
+The safe patch increased coverage:
+\[
+    28{,}415/50{,}000
+    \to
+    28{,}948/50{,}000,
+\]
+or
+\[
+    56.83\%
+    \to
+    57.896\%.
+\]
+
+The drop in coverage with distance reflects incomplete basin discovery, not rule failure.
+
+\section{Full-Value Residue Growth}
+
+The sample-based promotion was replaced by full-value promotion to remove the ambiguity of truncated \(100\)-value samples. The full-value run confirmed the same carrier expansion:
+
+\begin{center}
+\begin{tabular}{rc}
+\toprule
+Prefix & Carrier Count \\
+\midrule
+\(10{,}000\) & 168 \\
+\(20{,}000\) & 294 \\
+\(50{,}000\) & 522 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Across all prefixes:
+\[
+    576
+\]
+unique carriers appeared, and
+\[
+    135
+\]
+carriers persisted across all three tested scales.
+
+\subsection{Dominant Carriers}
+
+At \(50{,}000\), the dominant carrier moduli were:
+
+\begin{center}
+\begin{tabular}{rcc}
+\toprule
+Carrier & Value & Hits \\
+\midrule
+\(11^4\) & \(14641\) & \(2572\) \\
+\(5^6\) & \(15625\) & \(1768\) \\
+\(23^3\) & \(12167\) & \(1551\) \\
+\(7^5\) & \(16807\) & \(1153\) \\
+\(19^3\) & \(6859\) & \(1142\) \\
+\(17^3\) & \(4913\) & \(568\) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+This is not arbitrary \(p^k\) scatter. The same lifted channels repeatedly carry branch structure.
+
+\subsection{Interior Filling}
+
+The full-value analyzer revealed that growth occurs primarily by filling inside already-seen residue spans rather than by outward expansion. For example, in \(x=3,\;11^4,\;r=1\):
+\[
+\begin{array}{rcl}
+10k &:& 77 \text{ values},\\
+20k &:& 227 \text{ values},\\
+50k &:& 356 \text{ values}.
+\end{array}
+\]
+Most new values appeared inside the previous span. This supports the hypothesis that the basin is a sparse residue island whose boundaries stabilize early and whose interior fills with scale.
+
+\section{Union Basin Partition Law}
+
+The union-basin validator built basins from full-value records and tested transfer across scale.
+
+\subsection{\(10k\) Union to \(20k+50k\)}
+
+Training on \(10k\) union basins and testing on \(20k+50k\) active rows gave:
+\[
+    1{,}568/1{,}568
+\]
+correct predictions, with
+\[
+    0
+\]
+wrong and
+\[
+    0
+\]
+conflicts.
+
+\subsection{\(50k\) Union Backward to \(10k+20k\)}
+
+Training on \(50k\) union basins and testing backward gave:
+\[
+    3{,}044/3{,}044
+\]
+correct predictions, with
+\[
+    0
+\]
+wrong and
+\[
+    0
+\]
+conflicts.
+
+\subsection{Disjoint Partitions}
+
+The partition audit found:
+\[
+\begin{array}{rcl}
+\text{Channels tested} &=& 80,\\
+\text{Disjoint channels} &=& 80,\\
+\text{Collision rows} &=& 0,\\
+\text{Safe rules} &=& 576.
+\end{array}
+\]
+
+Thus, for every tested channel \((x,p,k,p^k)\), observed basin values were disjoint across residual classes. No residue value was assigned to two different branch residuals inside the same channel.
+
+\begin{observation}[Full-Value Union Basin Partition]
+For each tested channel \((x,p,k,p^k)\), the observed sets
+\[
+    S_{x,p,k,r}
+\]
+are pairwise disjoint across residual classes \(r\). If a centered residue appears in one residual basin, it does not appear in any competing residual basin for the same channel within the tested data.
+\end{observation}
+
+\section{Projection Separability}
+
+Projection mining showed that the top channels could be separated into collision-free projected buckets. A depth-10 projection run over the top \(30\) channels produced:
+\[
+    18{,}793
+\]
+final pure buckets and
+\[
+    0
+\]
+bucket collisions.
+
+This confirms projectability, but not yet compact generation. The number of buckets remains large, and many selected projections are high-resolution. The important result is separability without contradiction, not final compression.
+
+
+\section{Formal Shell-Balance Partition Framework}
+\label{sec:formal-shell-balance}
+
+We now formalize the shell-balance structure underlying the observed lifted
+phase basins. This section separates three components that were discovered
+empirically and then tied together causally:
+
+\begin{enumerate}[label=\arabic*.]
+    \item the exact shell-balance identity,
+    \item the lifted phase projection,
+    \item the branch partition induced by the lifted phase.
+\end{enumerate}
+
+\subsection{The Shell-Balance Identity}
+
+Let \(N\in\mathbb{Z}_{>0}\), and let \(x\geq 2\) be an exponent layer. For a
+local displacement \(d\in\mathbb{Z}_{\geq 0}\), define
+\[
+    D_x(N,d)=d^x+x^2N.
+\]
+
+Let \(y=y_x(N,d)\) be the integer whose \(x\)-power shell is nearest to
+\(D_x(N,d)\). That is,
+\[
+    y_x(N,d)
+    =
+    \arg\min_{q\in\mathbb{Z}_{\geq 0}}
+    \left|D_x(N,d)-q^x\right|.
+\]
+When two shells are equidistant, choose the lower shell by convention.
+
+Define the signed shell residual
+\[
+    E_x(N,d)
+    =
+    D_x(N,d)-y_x(N,d)^x.
+\]
+
+Then, by substitution,
+\[
+    E_x(N,d)
+    =
+    d^x+x^2N-y_x(N,d)^x.
+\]
+Equivalently,
+\[
+    d^x+x^2N-y_x(N,d)^x=E_x(N,d).
+\]
+
+Rearranging gives the shell-balance identity
+\[
+    x^2N
+    =
+    y_x(N,d)^x-d^x+E_x(N,d).
+\]
+
+Therefore, for every prime-power modulus \(p^k\),
+\[
+    x^2N
+    \equiv
+    y_x(N,d)^x-d^x+E_x(N,d)
+    \pmod{p^k}.
+\]
+
+This identity is exact. The modular relation is not a statistical fit; it is
+the reduction of an integer equality.
+
+\subsection{Lifted Shell Phase}
+
+For a lifted prime-power channel \((x,p,k)\), define the lifted \(N\)-side
+phase
+\[
+    \Phi_{x,p,k}(N)
+    =
+    x^2N \bmod p^k.
+\]
+
+Using the shell-balance identity, this phase may equivalently be written as
+\[
+    \Phi_{x,p,k}(N)
+    \equiv
+    y_x(N,d)^x-d^x+E_x(N,d)
+    \pmod{p^k}.
+\]
+
+Thus, the same phase can be viewed from two sides:
+\[
+    \underbrace{x^2N}_{\text{\(N\)-side phase}}
+    \quad\equiv\quad
+    \underbrace{y_x^x-d^x+E_x}_{\text{shell-balance phase}}
+    \pmod{p^k}.
+\]
+
+The empirical basin results show that this lifted phase preserves branch
+information that is not generally preserved at the parent level \(p\).
+
+\subsection{Square-Branch Residual}
+
+Define the square-layer branch residual \(B_2(N)\) using the same shell
+procedure at \(x=2\). For a selected square displacement \(d_2\), let
+\[
+    D_2(N,d_2)=d_2^2+4N.
+\]
+
+Let \(y_2=y_2(N,d_2)\) be the nearest square shell to \(D_2(N,d_2)\), and define
+\[
+    B_2(N)
+    =
+    D_2(N,d_2)-y_2(N,d_2)^2.
+\]
+
+The value \(B_2(N)\) is the branch state whose residual classes are being
+partitioned by higher exponent layers.
+
+\subsection{Branch Phase Basins}
+
+For a residual class \(r\), define the lifted branch basin
+\[
+    S_{x,p,k,r}
+    =
+    \left\{
+        \Phi_{x,p,k}(N)
+        \;:\;
+        B_2(N)=r
+    \right\}.
+\]
+
+Equivalently,
+\[
+    S_{x,p,k,r}
+    =
+    \left\{
+        x^2N \bmod p^k
+        \;:\;
+        B_2(N)=r
+    \right\}.
+\]
+
+Using the shell-balance identity,
+\[
+    S_{x,p,k,r}
+    =
+    \left\{
+        y_x(N,d)^x-d^x+E_x(N,d) \bmod p^k
+        \;:\;
+        B_2(N)=r
+    \right\}.
+\]
+
+Thus, \(S_{x,p,k,r}\) is the set of shell-balance phases that correspond to the
+square-layer branch residual \(r\). It is not a list of arbitrary residues; it
+is the phase image of the shell-balance equation restricted to rows whose
+square-layer branch residual is \(r\).
+
+\subsection{Branch Partition Statement}
+
+The branch partition may now be stated as
+\[
+    B_2(N)=r
+    \quad\Longleftrightarrow\quad
+    \Phi_{x,p,k}(N)\in S_{x,p,k,r}.
+\]
+
+Equivalently,
+\[
+    B_2(N)=r
+    \quad\Longleftrightarrow\quad
+    x^2N \bmod p^k \in S_{x,p,k,r}.
+\]
+
+And, by shell balance,
+\[
+    B_2(N)=r
+    \quad\Longleftrightarrow\quad
+    y_x(N,d)^x-d^x+E_x(N,d)\bmod p^k
+    \in S_{x,p,k,r}.
+\]
+
+This is the formal causal statement: the branch residual is determined by
+membership in a lifted shell-balance phase basin.
+
+\begin{definition}[Lifted Branch Partition]
+A channel \((x,p,k)\) is said to form a lifted branch partition over a set
+\(\mathcal{N}\) if the basins
+\[
+    \{S_{x,p,k,r}\}_r
+\]
+are pairwise disjoint over \(\mathcal{N}\). That is, for any two residual
+classes \(r_1\neq r_2\),
+\[
+    S_{x,p,k,r_1}\cap S_{x,p,k,r_2}=\varnothing.
+\]
+\end{definition}
+
+\begin{proposition}[Empirical Lifted Branch Partition]
+For the tested prime prefixes and the audited lifted channels, the observed
+sets \(S_{x,p,k,r}\) are pairwise disjoint. Therefore, within the tested data,
+each observed lifted phase
+\[
+    \Phi_{x,p,k}(N)=x^2N\bmod p^k
+\]
+maps to at most one square-branch residual class \(r\).
+\end{proposition}
+
+\begin{proof}[Empirical verification]
+The union-basin partition audit constructed full-value sets
+\[
+    S_{x,p,k,r}
+\]
+across the \(10k\), \(20k\), and \(50k\) prime prefixes. For each channel
+\((x,p,k,p^k)\), the audit tested whether any lifted phase appeared in more
+than one residual basin. Across the tested channels, no collisions were
+observed. Hence the observed basins were pairwise disjoint over the tested
+prefixes.
+\end{proof}
+
+\begin{theorem}[Shell-Balance Phase Partition, empirical form]
+Let \(N\) lie in the tested prime-prefix domain, and let \((x,p,k)\) be one of
+the tested lifted channels. Define
+\[
+    \Phi_{x,p,k}(N)=x^2N\bmod p^k.
+\]
+
+Then the observed square-branch residual satisfies
+\[
+    B_2(N)=r
+    \quad\Longleftrightarrow\quad
+    \Phi_{x,p,k}(N)\in S_{x,p,k,r},
+\]
+where
+\[
+    S_{x,p,k,r}
+    =
+    \left\{
+        y_x(N,d)^x-d^x+E_x(N,d)\bmod p^k
+        \;:\;
+        B_2(N)=r
+    \right\}.
+\]
+
+Moreover, the phase equality
+\[
+    \Phi_{x,p,k}(N)
+    \equiv
+    y_x(N,d)^x-d^x+E_x(N,d)
+    \pmod{p^k}
+\]
+follows exactly from the shell-balance identity
+\[
+    d^x+x^2N-y_x(N,d)^x=E_x(N,d).
+\]
+\end{theorem}
+
+
+\section{Causal Origin of the Lifted Phase Basins}
+\label{sec:shell-phase-balance}
+
+The preceding sections established that the observed branch basins are not arbitrary residue sets. Across tested prime prefixes, the lifted residue channels
+\[
+    (x,p,k,p^k)
+\]
+produce disjoint branch partitions for the square-boundary residual state \(B_2(N)\). The remaining question is not merely whether these partitions exist, but why they exist.
+
+We now show that the observed basins arise from an exact shell-balance identity.
+
+Let \(N\) be an integer under analysis and let \(x\) be a prime exponent layer. For a local displacement \(d\), define the \(x\)-layer boundary functional
+\[
+    D_x(N,d) = d^x + x^2N.
+\]
+
+Let \(y^x\) denote the nearest \(x\)-power shell to \(D_x(N,d)\), and define the signed shell residual
+\[
+    E_x = D_x(N,d)-y^x.
+\]
+
+Then the shell equation is exact:
+\[
+    d^x+x^2N-y^x = E_x.
+\]
+
+Rearranging gives
+\[
+    x^2N = y^x-d^x+E_x.
+\]
+
+Therefore, modulo any lifted prime-power channel \(p^k\),
+\[
+    x^2N \equiv y^x-d^x+E_x \pmod{p^k}.
+\]
+
+This identity is the causal source of the observed phase basins. The quantity \(x^2N\) is not an isolated modular artifact; it is one side of an exact balance relation between the displacement term \(d^x\), the nearest shell \(y^x\), and the residual \(E_x\).
+
+Define the lifted phase
+\[
+    \Phi_{x,p^k}(N)
+    =
+    x^2N \pmod{p^k}.
+\]
+
+Equivalently, by the shell-balance identity,
+\[
+    \Phi_{x,p^k}(N)
+    \equiv
+    y^x-d^x+E_x
+    \pmod{p^k}.
+\]
+
+The branch basin for residual class \(r\) is then
+\[
+    S_{x,p,k,r}
+    =
+    \left\{
+        x^2N \bmod p^k
+        \;:\;
+        B_2(N)=r
+    \right\}.
+\]
+
+Using the shell-balance identity, this may also be written as
+\[
+    S_{x,p,k,r}
+    =
+    \left\{
+        y^x-d^x+E_x \bmod p^k
+        \;:\;
+        B_2(N)=r
+    \right\}.
+\]
+
+Thus,
+\[
+    B_2(N)=r
+    \quad\Longleftrightarrow\quad
+    x^2N \bmod p^k \in S_{x,p,k,r}.
+\]
+
+The observed basin grammar is therefore not a collection of arbitrary modular coincidences. It is the \(p^k\)-lifted phase partition of an exact causal shell equation.
+
+\section{Shell Phase Balance Audit}
+
+The shell phase-balance audit directly tested
+\[
+    d^x+x^2N-y^x=E_x
+\]
+and the rearranged modular equation
+\[
+    x^2N\equiv y^x-d^x+E_x \pmod{p^j}
+\]
+for all tested depths \(1\leq j\leq k\).
+
+The audit used:
+\[
+\begin{array}{rcl}
+\text{Prefixes} &=& 10{,}000,\;20{,}000,\;50{,}000,\\
+\text{Selected carriers} &=& 120,\\
+\text{Trace rows} &=& 15{,}466,\\
+\text{Basins with rows} &=& 120.
+\end{array}
+\]
+
+\subsection{Exact Balance Closure}
+
+For every sampled basin row, the integer balance error
+\[
+    x^2N-\left(y^x-d^x+E_x\right)
+\]
+was identically zero. Consequently,
+\[
+    x^2N-\left(y^x-d^x+E_x\right)
+    \equiv 0 \pmod{p^j}
+\]
+for every tested depth \(1\leq j\leq k\).
+
+\subsection{Full-Depth Partition Purity}
+
+The decisive result is that full-depth lifted phase terms partition residual classes perfectly in major channels.
+
+For \(x=3,\;11^4\):
+\[
+\begin{array}{rcl}
+\text{Rows} &=& 1{,}954,\\
+N_{\mathrm{phase}}\bmod 11^4 &:& 100\%\ \text{pure},\\
+\text{shell balance}\bmod 11^4 &:& 100\%\ \text{pure},\\
+\text{ambiguous values} &=& 0.
+\end{array}
+\]
+
+For \(x=3,\;23^3\):
+\[
+\begin{array}{rcl}
+\text{Rows} &=& 1{,}465,\\
+N_{\mathrm{phase}}\bmod 23^3 &:& 100\%\ \text{pure},\\
+\text{shell balance}\bmod 23^3 &:& 100\%\ \text{pure},\\
+\text{ambiguous values} &=& 0.
+\end{array}
+\]
+
+For \(x=3,\;5^6\):
+\[
+\begin{array}{rcl}
+\text{Rows} &=& 1{,}300,\\
+N_{\mathrm{phase}}\bmod 5^6 &:& 100\%\ \text{pure},\\
+\text{shell balance}\bmod 5^6 &:& 100\%\ \text{pure},\\
+\text{ambiguous values} &=& 0.
+\end{array}
+\]
+
+For \(x=3,\;7^5\):
+\[
+\begin{array}{rcl}
+\text{Rows} &=& 1{,}222,\\
+N_{\mathrm{phase}}\bmod 7^5 &:& 100\%\ \text{pure},\\
+\text{shell balance}\bmod 7^5 &:& 100\%\ \text{pure},\\
+\text{ambiguous values} &=& 0.
+\end{array}
+\]
+
+For \(x=3,\;17^3\):
+\[
+\begin{array}{rcl}
+\text{Rows} &=& 851,\\
+N_{\mathrm{phase}}\bmod 17^3 &:& 100\%\ \text{pure},\\
+\text{shell balance}\bmod 17^3 &:& 100\%\ \text{pure},\\
+\text{ambiguous values} &=& 0.
+\end{array}
+\]
+
+The same behavior appears across many \(p^2\)-depth channels.
+
+\subsection{Lower-Depth Collapse}
+
+At full depth \(p^k\), partitions are pure. At lower depth, they partially collapse.
+
+For \(x=3,\;11^4\):
+\[
+\begin{array}{rcl}
+N_{\mathrm{phase}}\bmod 11^4 &:& 100\%\ \text{pure},\\
+N_{\mathrm{phase}}\bmod 11^3 &:& 33.01\%\ \text{pure}.
+\end{array}
+\]
+
+For \(x=3,\;5^6\):
+\[
+\begin{array}{rcl}
+N_{\mathrm{phase}}\bmod 5^6 &:& 100\%\ \text{pure},\\
+N_{\mathrm{phase}}\bmod 5^5 &:& 76.77\%\ \text{pure}.
+\end{array}
+\]
+
+For \(x=3,\;7^5\):
+\[
+\begin{array}{rcl}
+N_{\mathrm{phase}}\bmod 7^5 &:& 100\%\ \text{pure},\\
+N_{\mathrm{phase}}\bmod 7^4 &:& 70.38\%\ \text{pure}.
+\end{array}
+\]
+
+This explains parent-mod failure. The parent prime \(p\) identifies a channel, but the full lifted depth \(p^k\) preserves branch identity.
+
+\section{The Shell Phase Balance Partition Law}
+
+\begin{theorem}[Audited Shell Phase Balance Partition]
+\label{thm:shell-phase-balance-partition}
+Let \(N\) be an integer and let \(x\) be a prime exponent layer. Define
+\[
+    D_x(N,d)=d^x+x^2N,
+\]
+and let \(y^x\) be the nearest \(x\)-power shell to \(D_x(N,d)\). Let
+\[
+    E_x = D_x(N,d)-y^x.
+\]
+Then
+\[
+    d^x+x^2N-y^x=E_x
+\]
+and hence
+\[
+    x^2N \equiv y^x-d^x+E_x \pmod{p^k}.
+\]
+
+Empirically, for the tested lifted channels \((x,p,k)\), the square-boundary branch residual \(B_2(N)\) is partitioned by the full lifted phase
+\[
+    x^2N \bmod p^k.
+\]
+Equivalently, \(B_2(N)\) is partitioned by the shell-balance phase
+\[
+    y^x-d^x+E_x \bmod p^k.
+\]
+At full depth \(p^k\), the tested branch classes are disjoint. At lower \(p\)-adic depths, the partition partially collapses.
+\end{theorem}
+
+\begin{proof}[Empirical proof sketch]
+The algebraic identity follows immediately from the definition
+\[
+    E_x=D_x(N,d)-y^x
+\]
+and
+\[
+    D_x(N,d)=d^x+x^2N.
+\]
+Thus
+\[
+    E_x=d^x+x^2N-y^x.
+\]
+Rearranging gives
+\[
+    x^2N=y^x-d^x+E_x.
+\]
+The modular congruence follows by reducing both sides modulo \(p^k\).
+
+The empirical component was tested by reconstructing \(d\), \(y\), and \(E_x\) for basin rows across \(10k\), \(20k\), and \(50k\) prefixes. The integer balance error was zero in all sampled rows. The full-depth phase \(x^2N\bmod p^k\) and the shell-balance phase \(y^x-d^x+E_x\bmod p^k\) each produced disjoint residual partitions with no ambiguous values across major tested channels.
+\end{proof}
+
+\section{Interpretation}
+
+The causal meaning of the lifted basin is:
+
+\begin{quote}
+The residue \(N\bmod p^k\) is not merely a static congruence class. It is the observable projection of the shell-balance phase of the \(x\)-layer boundary equation. The full lifted depth \(p^k\) preserves enough phase information to distinguish square-boundary branch residuals, while shallower projections lose that information.
+\end{quote}
+
+In compact form, the causal law is
+\[
+    \boxed{
+    d^x+x^2N-y^x=E_x
+    }
+\]
+and the branch partition law is
+\[
+    \boxed{
+    B_2(N)=r
+    \quad\Longleftrightarrow\quad
+    x^2N \bmod p^k \in S_{x,p,k,r}.
+    }
+\]
+
+The branch basins are therefore lifted phase partitions of an exact causal shell equation.
+
+\section{Relation to Factoring and Composite Tests}
+
+The present work does not claim a completed factoring algorithm. Operational tests against coprime composites showed that prime-trained branch grammar does not transfer directly as a universal composite branch predictor.
+
+In particular:
+\[
+\begin{array}{rcl}
+\text{Prime holdout vote precision} &\approx& 72.73\%,\\
+\text{Odd semiprime vote precision} &\approx& 8.43\%,\\
+\text{General coprime product vote precision} &\approx& 1.47\%.
+\end{array}
+\]
+
+This is not a failure of the basin law. It indicates that the discovered grammar is a prime-state shell-balance grammar, not a generic integer lookup. Coprime composites often collapse into different square-boundary behavior, especially \(B_2=0\), while prime-trained basins track nonzero branch states.
+
+The factoring-relevant question is therefore not whether prime basins directly predict composite \(B_2\), but whether composite failure to maintain prime-like shell-balance coherence reveals factor-bearing structure.
+
+\section{Limitations}
+
+The current evidence is empirical and prefix-bounded. The strongest tested prefix is \(50{,}000\) primes. Several limitations remain:
+
+\begin{enumerate}[label=\arabic*.]
+    \item The basin sets \(S_{x,p,k,r}\) are empirically observed, not yet generated by a closed-form formula.
+    \item Projection separability has been shown, but the projection buckets remain numerous.
+    \item The shell-balance law explains the causal carrier, but not yet the full generative rule for basin membership.
+    \item Composite behavior requires separate causal treatment; prime-state grammar is not automatically a factoring algorithm.
+    \item The choice of local displacement \(d\) and nearest shell selection must be formalized rigorously for theorem-level treatment.
+\end{enumerate}
+
+\section{Next Validation Protocol}
+
+The next phase should focus on deriving the basin generator from the shell-balance equation rather than expanding classifiers. Recommended steps:
+
+\begin{enumerate}[label=\arabic*.]
+    \item Extend full-value basin construction to \(100k\) and beyond.
+    \item Test whether full-depth \(x^2N\bmod p^k\) continues to partition branch residuals without ambiguity.
+    \item For each channel, derive the observed basin sets from the shell-balance equation
+    \[
+        x^2N\equiv y^x-d^x+E_x \pmod{p^k}.
+    \]
+    \item Search for generative constraints on \(y^x-d^x+E_x\) that define \(S_{x,p,k,r}\) without finite lookup.
+    \item Treat composites separately by auditing how factor-bearing structures alter shell balance and cause \(B_2=0\) collapse or prime-basin incoherence.
+\end{enumerate}
+
+\section{Conclusion}
+
+The empirical investigation began with a challenge to the assumption that unresolved square-boundary residual behavior is essentially irregular. The results show otherwise.
+
+Higher prime-exponent layers recover branch information lost in the square layer. Tail completion closes all tested prime prefixes through \(50{,}000\). Lifted prime-power channels \(p^k\) carry transferable, disjoint branch basins. Parent-mod collapse fails because branch identity is not preserved at shallow depth.
+
+The decisive result is causal and formal: the basin grammar is the lifted phase partition of an exact shell-balance equation,
+\[
+    d^x+x^2N-y^x=E_x.
+\]
+At full lifted depth,
+\[
+    x^2N \bmod p^k
+\]
+and
+\[
+    y^x-d^x+E_x \bmod p^k
+\]
+partition square-boundary branch residuals with no ambiguity in major tested channels.
+
+Thus, the observed branch residuals are not being guessed from modular coincidences. They are phase partitions of an exact causal shell equation.
+
+\end{document}

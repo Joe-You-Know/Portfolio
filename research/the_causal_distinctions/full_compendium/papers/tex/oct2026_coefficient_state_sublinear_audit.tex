@@ -1,0 +1,197 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=.79in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,array,microtype,hyperref,enumitem}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{remark}{Remark}
+\newcommand{\Fp}{\mathbb F_p}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\V}{\mathcal V}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\tO}{\widetilde O}
+\title{Consolidated Coefficient-State Transport Audit\\[3pt]\large Exact Source-Atom-Free Doubling, Closure of the Remaining Leaf Product, and the Sublinear Evaluation Boundary}
+\author{Causal Mathematics --- constructive research synthesis and independent audit}
+\date{October 22, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We audit the October 2026 polynomial, complementary-norm, QR secant, and scalar-carrier programs against a narrow complexity question: can a successor coefficient state be compiled in genuinely sublinear work while retaining source and exceptional-chart witnesses? The existing source-atom-free doubling identity produces the complete next coefficient array but presently requires quadratic coefficient work, and any explicit degree-$2m$ coefficient output costs at least linear writes. The v44--v47 zero-safe progression correction has conditional quasi-linear square-root query cost but retains $L$ independently translated base-block leaves. We derive a new, exact leaf-collapse identity: those $L$ leaves are $B+1$ vertical progression products, and at the fixed base $B=1$ they are exactly two progression operators. Consequently the v47 correction together with the earlier vertical-product evaluator gives a conditional $\tO(\sqrt L)$ \emph{point-only evaluation} of the source polynomial $F_{2L}$, once the public normalizers are recursively prepared. This yields a sublinear, evaluation-ready \emph{lazy state}, not a sublinear algorithm for writing all its coefficients and not a scalar decoder. An independent ordinary integer QR replay verifies eleven coefficient-only doubling stages and 24 new leaf/correction/norm configurations across a 17-bit curve and secp256k1. The new independent audits cover regular charts; singular zero/pole continuation is algebraically inherited from the cited local Laurent framework and remains an integration obligation for a full executable. Exact identities, conditional complexity, computational checks, and missing scalar attachments are explicitly distinguished.
+\end{abstract}
+
+\section{Type, complexity, and blindness conventions}
+Consider $E_b:y^2=x^3+b$ over $\Fp$, an odd prime-order point $G$ of order $n$, and independent public query $P\in\langle G\rangle$. Every field producer is witnessed by $Z=qp+r$, $0\le r<p$. A nonzero inverse $u^{-1}$ is retained by $u\widehat u=1+qp$; zero and pole reports are never assigned ordinary inverses. The scalar source label of $P$ is not an input. Let $u_j=x_{[j]G}$, $U_m=[m]G=(u_m,v_m)$, and
+\begin{equation}
+ F_m(X)=\prod_{j=1}^{m}(X-u_j), \quad F_0=1. \tag{1}
+\end{equation}
+Source bounds throughout require distinct signed-root occurrences and nonzero normalizers; a sufficient guard for the v44--v47 source composition is $8BL<n$. We distinguish four costs: (i) expression nodes, (ii) \emph{explicit} coefficient writes, (iii) field-level QR/coefficient and group operations per query, and (iv) integer bit-cost and preparatory work. A bounded node alphabet is not itself a bounded-cost evaluator.
+
+\section{Established coefficient-only doubling}
+Take $m\ge1$, $U_m=(u,v)$ with $4m<n$ and $v\ne0$. Set
+\[
+ t(X)=(X-u)^2,\quad s(X)=uX(X+u)+2b,\quad W(X,Y)=s(X)-2vY,\quad Y^2=X^3+b.
+\]
+For $F_m(X)=\sum_{j=0}^m c_jX^j$, the homogeneous producer is
+\begin{equation}
+ \mathcal H_m(X,Y)=\sum_{j=0}^{m}c_j W(X,Y)^j t(X)^{m-j}=A_m(X)+B_m(X)Y. \tag{2}
+\end{equation}
+Its quadratic-algebra norm and normalization are
+\begin{equation}
+ \mathcal N_m=A_m^2-(X^3+b)B_m^2,\quad K_m=-4v^2 F'_m(u)^2,\quad
+ \boxed{F_{2m}(X)=\frac{\mathcal N_m(X)}{K_m(X-u)^{2m-1}}.} \tag{3}
+\end{equation}
+The quotient by the displayed power of $X-u$ is an \emph{exact polynomial quotient with zero polynomial remainder}. It is not numeric division at $X=u$. The theorem uses only $(F_m,U_m)$, not the $m$ individual root points, and takes $U_{2m}=2U_m$. The uploaded coefficient-only manuscript reports 39 stages across five configurations and 1536 signed bridge tests. These are the source's reported audits, distinct from our new replay.
+
+\begin{proposition}[Explicit-state output floor]
+If the update outputs the full standard dense coefficient array for the monic degree-$2m$ polynomial $F_{2m}$, the writing cost alone is $\Omega(m)$ field words. Hence no $o(m)$ \emph{complete coefficient-materializing} update is possible in the ordinary explicit-array output model.
+\end{proposition}
+\begin{proof} The array has $2m+1$ ordered slots, or $2m$ non-leading entries when monicity is implicit. A program that produces the complete array must write those slots, independently of its multiplication algorithm. This is an output-model lower bound, not a bound on compressed circuits or scalar-only evaluations.\end{proof}
+
+\paragraph{Available subquadratic improvement.} Formula (2) admits divide-and-compose homogeneous evaluation rather than the current quadratic Horner implementation. For a coefficient interval $[\ell,\ell+d)$ define
+\[
+ P_{\ell,d}(W,t)=\sum_{j=0}^{d-1}c_{\ell+j}W^jt^{d-1-j}.
+\]
+For $d=a+h$ with positive $a,h$, the exact split is
+\begin{equation}
+ \boxed{P_{\ell,d}(W,t)=t^hP_{\ell,a}(W,t)+W^aP_{\ell+a,h}(W,t).} \tag{4}
+\end{equation}
+Precomputed powers and multiplication in the rank-two algebra $\Fp[X,Y]/(Y^2-X^3-b)$ yield $\tO(m)$ coefficient operations when degree-$s$ polynomial multiplication and exact division have quasi-linear cost. More conservatively, $O(\mathsf M(m)\log m)$ suffices under standard balanced product/division trees. This is a \emph{conditional algorithmic upper bound derived from the identity}, not a benchmarked implementation and not sublinear in $m$; it narrows the gap from the quadratic executable toward the output floor.
+
+\section{Existing v47 factorization and the overlooked leaf family}
+For $B\ge1$, let $H_B$ be the $B$-source polynomial pair of (2), now with the known anchor $U_B$. The v44--v47 papers prove a correction operator $R_{L,B}$ for dyadic $L$:
+\begin{equation}
+ \boxed{H_{LB}(P)=R_{L,B}(P)\prod_{k=0}^{L-1}H_B(P+[2kB]G).} \tag{5}
+\end{equation}
+The correction's source-valuation factors telescope between consecutive doubling scales; v46 brings its dominant baby polynomials into a shared chain, and v47 collapses the giant-center suboperator to five dyadic root-block \emph{types}. The remaining $L$ translated $H_B$ leaves are excluded from the correction-only $\tO(\sqrt{BL})$ cost claim. They were still present as separate products in the uploaded v47 conclusion.
+
+Define a vertical progression operator, with exceptional charts understood as formal signed Laurent--QR evaluation,
+\begin{equation}
+ \V_L(P,Q;a)=\prod_{k=0}^{L-1}\bigl(x_{P+[k]Q}-a\bigr). \tag{6}
+\end{equation}
+Here $Q=[2B]G$ is public, and the known anchor $a$ can be any $u_j$. The uploaded v44 evaluator uses a balanced $k=mh+i$ QR index partition, a baby polynomial pair, and shared giant-point remainder-tree evaluation to obtain conditional $\tO(\sqrt L)$ field-coefficient work. The point-equality exceptional-index path separately costs $O(\sqrt L)$ group operations and matches each relevant source occurrence before local valuation recovery.
+
+\begin{theorem}[Collapse of the base-block leaf family --- new synthesis]
+Let $P$ lie on a regular chart for the following rational expression. For any positive integers $B,L$ satisfying the source noncollision bound,
+\begin{equation}
+ \boxed{\begin{aligned}
+ \LL_{L,B}(P)&:=\prod_{k=0}^{L-1}H_B(P+[2kB]G)\\
+ &=\V_L(P,[2B]G;u_B)^{2B}
+ \prod_{j=1}^{B}\V_L(P+[B]G,[2B]G;u_j).
+ \end{aligned}} \tag{7}
+\end{equation}
+This is an identity of rational functions, hence admits source-preserving extension by clearing denominators and retaining each zero and pole's signed order and nonzero leading unit. In particular $B=1$ requires \emph{exactly two} length-$L$ progression factors regardless of $L$.
+\end{theorem}
+\begin{proof}
+The rational-coordinate identity already used in the source-atom-free polynomial construction is
+\[
+ H_B(T)=(x_T-u_B)^{2B}F_B(x_{T+[B]G})
+ \quad\text{on its regular chart}.
+\]
+Apply this to each $T=P+[2kB]G$ and expand $F_B(Z)=\prod_{j=1}^{B}(Z-u_j)$. Reorder the finite, source-indexed product by $(k,j)$; its first class is $\V_L(P,[2B]G;u_B)^{2B}$ and its other $B$ classes are precisely $\V_L(P+[B]G,[2B]G;u_j)$. Because the proof is equality in the elliptic function field, the originally defined polynomial $H_B$ provides the correct continuation through apparent division singularities. Source occurrences remain indexed by $(k,j)$ rather than discarded as scalar zeros.
+\end{proof}
+
+\begin{theorem}[Two-progression complete $H_L$ query for base $B=1$]
+Under the v44--v47 assumptions and with $L=2^d$, write $u_1=x_G$. Then
+\begin{equation}
+ \boxed{H_L(P)=R_{L,1}(P)\,
+ \V_L(P,[2]G;u_1)^2\,
+ \V_L(P+G,[2]G;u_1).} \tag{8}
+\end{equation}
+The same identity applies to $-P$. The source polynomial is then recovered without coefficient-array construction from
+\begin{equation}
+ \boxed{ F_{2L}(x_P)=
+ \frac{H_L(P)H_L(-P)}{K_L(x_P-u_L)^{2L-1}}.} \tag{9}
+\end{equation}
+At a singular chart, (9) means the original exact polynomial norm quotient, never raw inversion of a zero value.
+\end{theorem}
+\begin{proof} Substitute the $B=1$ instance of (7) into (5). Equation (9) is the norm identity (3), noting that conjugation of the formal $Y$ value sends $P$ to $-P$. Both equalities hold on the regular locus and extend by the exact polynomial construction and local witness calculus of the source notes.\end{proof}
+
+\section{Conditional sublinear \emph{evaluation-ready} coefficient state}
+The v43 normalizers obey the public source-only recurrence
+\begin{equation}
+ \boxed{K_{2m}=\frac{(u_{2m}-u_m)^{4m+2}F_m(u_{3m})^2}{K_m},\qquad K_1=-4y_G^2.} \tag{10}
+\end{equation}
+The normalizer division is legal under the stated noncollision assumptions. Let $\mathsf E_m$ denote an evaluator which accepts a public point $P$, returns $F_m(x_P)$ together with its signed-zero/leading-unit witness, and uses only public curve and generator data, normalizers, and compiled query routines. Equations (5)--(10) give a \emph{noncircular induction}: $K_{2m}$ requires an $F_m$ evaluation at the publicly known $[3m]G$, which is available from the preceding stage. No unknown scalar source label of the arbitrary query point enters the update.
+
+\begin{proposition}[Conditional cost claim, excluding coefficient-array output]
+Assume (i) the v44 zero-safe vertical progression evaluator costs $\tO(\sqrt N)$ group/field-coefficient operations on length $N$; (ii) the complete v46/v47 correction evaluator costs $\tO(\sqrt L)$ on the base-$1$ dyadic chain, including its specified normalizer policy; (iii) fast polynomial multiplication, certified inverses, and singular repairs obey those bounds; and (iv) public power-of-two anchors are available by logarithmically many doublings. Then preparation of the recursively normalized, \emph{evaluation-ready} stage $\mathsf E_{2L}$ costs $\tO(\sqrt L)$ field-level work in total across normalizer stages, and one subsequent evaluation of $F_{2L}(x_P)$ costs $\tO(\sqrt L)$ point/field-coefficient work. The retained algebraic state needs only $O(\log L)$ public anchor and normalizer records plus the fixed evaluator specification, with $O(\sqrt L)$ temporary workspace per query.
+\end{proposition}
+\begin{proof}
+For (8), the correction requires one conditional $\tO(\sqrt L)$ evaluation and the leaves require two more. The norm (9) needs two point orientations, a nonzero constant $K_L$, and known power evaluation. Thus the query cost is $\tO(\sqrt L)$. For stage preparation, (10) calls the previous completed source evaluator once at a known point; the cumulative cost over dyadic stages is bounded by $\sum_{j=0}^{\lfloor\log_2 L\rfloor} \tO(\sqrt{2^j})=\tO(\sqrt L)$. The retained stage labels, generator anchors and $K$ values are logarithmic in the final dyadic length. This does not assign unit cost to integer exponentiation, field inversions, or fast-polynomial multiplication; their dependence on field bit-width belongs to a separate bit-cost model.
+\end{proof}
+
+\begin{remark}
+This is an evaluation representation, not the original full coefficient packet. If the task explicitly requires all coefficients of $F_{2L}$, Proposition 1 still forces $\Omega(L)$ writes. If the task only requires query evaluation, zero certificates, and recursively determined normalizers, the complete array may be unnecessary. No theorem here converts the output into the unknown scalar label of $P$: the scalar-band classifier and source-attachment interfaces described below remain separate.
+\end{remark}
+
+\section{Independent computational audit and cost readings}
+We implemented new ordinary-integer QR replay scripts, independent of the companion scripts named in the manuscripts. The first constructs $\mathcal H_m$, its norm and exact repeated linear-factor quotient from $(F_m,U_m)$, then independently reconstructs $F_{2m}$ from public generator points \emph{only in the oracle}. The second separately evaluates all $L$ literal $H_1$ leaves, their two-progressions replacement, the v43 per-scale correction product, and the direct source norm. These checks are regular-chart probes, not a timed implementation of the fast baby/giant evaluator.
+\begin{center}\small
+\begin{tabular}{@{}p{.49\linewidth}rrp{.18\linewidth}@{}}\toprule
+Independent audit & qday 17-bit & secp256k1 & Discrepancies\\\midrule
+Coefficient-only exact stage equality & 6 & 5 & 0\\
+Two-progression base-leaf equality & 12 & 12 & 0\\
+Complete correction times collapsed leaves $=H_L$ & 12 & 12 & 0\\
+Independent $H_L(P)H_L(-P)$ source norm & 12 & 12 & 0\\\bottomrule
+\end{tabular}
+\end{center}
+The 24 leaf/correction tests use $L\in\{2,4,8,16\}$ with three distinct planted-but-publicly-created input points at each scale; the unknown scalar is never an input to the formula under test. The coefficient-only source tests cover $m=1,2,4,8,16,32$ on the 17-bit curve and $m=1,2,4,8,16$ on secp256k1. The directly instrumented naive coefficient producer used respectively 54, 131, 375, 1223, 4359, 16391 QR cuts for $m=1,2,4,8,16,32$. These counts are \emph{from our specific unoptimized replay} and are not comparable one-for-one with the manuscript's separately instrumented tables.
+
+\paragraph{Prior sourced performance results.} The v46 paper reports 227821 correction QR cuts at $L=32768$, versus 622551 under the v44 implementation, on the selected 19-bit control; it explicitly excludes $L$ translated leaves from this bound. The v47 shared giant-center batch report gives 67512 QR cuts for 128 queries at $L=512$, versus 272512 by repeating the earlier suboperator. Neither figure measures the newly combined \emph{complete} source query evaluator in (8). The $\tO(\sqrt L)$ complete-query claim is therefore an algorithmic composition of proved subroutines and their documented cost assumptions, \emph{not yet a measured end-to-end speedup}.
+
+\section{Interfaces that do not close from algebra alone}
+\begin{enumerate}[leftmargin=*,itemsep=3pt]
+\item \textbf{Scalar source attachment.} Public secant and quotient producers do not become scalar-order quotient lanes merely by sharing a field boundary. The v34 counterexamples show the tested short secant signatures do not determine the literal remainder-crossing count. The v35 wall derivative is exact and public, but full recovery by its cyclic Green identity traverses the generator order $n$; it is not a sublinear scalar decoder.
+\item \textbf{Finite-state versus fixed object count.} An $O(\log L)$ collection of dyadic public descriptors is not a constant-information coefficient array. The actual evaluation circuit has growing degree, and root/zero indices must be recoverable rather than assumed cancelled.
+\item \textbf{Exceptional paths.} At a simple finite zero, a root polynomial uses the nonzero derivative unit $2y_PF'(x_P)$ in the invariant local parameter; at $\OO$ a degree-$d$ polynomial has pole order $-2d$. The new leaf identity is a rational-function proof, but its \emph{combined} fast executable must propagate all signed valuations and labelled source events across both progression operators and the v47 correction.
+\item \textbf{Bit complexity and one-time work.} Field-coefficient operations on 17-bit and 256-bit fields do not have equal bit cost; memory, batch precomputation, and public root preprocessing must be counted. The new leaf-collapse theorem removes the $L$-leaf \emph{group-operation dependency}, not the $\Omega(L)$ output floor for all explicit coefficients.
+\end{enumerate}
+
+\section{Cross-document dependency audit (September--October 2026)}
+The new factorization should not be mistaken for an independent solution to the different scalar-order interface investigated in the neighboring papers. The following is a \emph{type-checked map} of those results into the present coefficient-state problem.
+\begin{center}\small
+\begin{tabular}{@{}p{.245\linewidth}p{.36\linewidth}p{.285\linewidth}@{}}\toprule
+Source track & Constructed exact object & Relevance / remaining boundary\\\midrule
+September QR carrier and inverse-free transport & Polynomial point identities, finite carried ordering packets, four-lane source transport & Useful arithmetic subroutines; full-width lanes or missing source attachment prevent a coefficient-independent scalar readout\\
+October reflected QR shell revision & Forward-only tangent history, bounded seven-step carry, product-scale exterior determinant & Independent interval constraints; uniform primitive-gcd and global scalar-lane attachment are unproved\\
+v19 cross-root sequence & Reverse-secant determinant and quotient-difference factorization & The simple symmetric report fails future completeness on an explicit orbit counterexample\\
+v32--v33 reflected geometric carries & Half-orbit public certificate, then sparse remainder-wall anchors & Exact constraints, but sparse meetings do not usually identify the scalar crossing\\
+v34--v35 neighboring signed secants & Public three-root determinant, four-wall derivative, exact full-cycle integration & No proved short public winding / scalar-wrap antiderivative; full-cycle method uses order-$n$ work\\
+October local MATCH technical record & Cubic source-sector algebra and conditional sector exclusion & The record explicitly still requires a scalar-blind map from point QR packet into its normalized source MATCH coefficients\\
+v43--v47 complementary norm & Zero-safe progression, cross-scale cancellation, two public base-leaf progressions (this work) & Now yields a conditional complete lazy source-evaluation path, not source scalar recovery\\
+\bottomrule\end{tabular}
+\end{center}
+The separate October 21 \emph{Original Discrete Logarithm Problem in Primitive Constructive Logic} examines multiplicative powers $g^x$ rather than the elliptic point map $[d]G$. It explicitly distinguishes an exact forward ledger from an unproved general exponent-decoding rule. It therefore supplies a consistent source/projection warning but no additional coefficient-update speedup for (1).
+
+\section{Verdict and next bounded engineering targets}
+\begin{center}\small
+\begin{tabular}{@{}p{.56\linewidth}p{.31\linewidth}@{}}\toprule
+Precise claim & Audit status\\\midrule
+Atom-free complete polynomial update, $F_m\mapsto F_{2m}$ & Exact; 11 new verified stages\\
+Subquadratic \emph{explicit} coefficient update with fast arithmetic & Conditional construction via (4); not benchmarked\\
+Sublinear explicit complete-coefficient writes, $o(m)$ & Excluded by output-size floor\\
+Collapse of the $L$ base-$1$ leaves to two progressions & Exact identity; 24 new regular probes\\
+Sublinear single-query, evaluation-ready source state & Conditional $\tO(\sqrt L)$ composition; integrated speed benchmark pending\\
+Unknown-scalar recovery from these public states & Not established; missing scalar-order bridge\\\bottomrule
+\end{tabular}
+\end{center}
+The highest-value implementation is now a \emph{fully zero-safe, end-to-end, lazy $F_{2L}$ evaluator} using (8)--(10), with no root list and no dense coefficient array. Benchmarks should charge normalizer preparation, both $P$ and $-P$ queries, point equality checks, labelled exceptional events, retained QR steps, field-word multiplications, and peak workspace. Compare against a direct $2L$-root traversal and against the existing atom-free dense coefficient method, on identical curves and target points. Separately implement balanced homogeneous coefficient composition (4) to quantify the optimal explicit-output route. These two tasks have different output contracts and therefore different legitimate complexity floors.
+
+\paragraph{Reproducibility and source record.}
+\begin{sloppypar}
+Principal source manuscripts:
+\path{coefficient_only_complementary_norm_doubling_v1(1).tex},
+\path{complementary_norm_doubling_v47(1).tex},
+\path{neighboring_secant_boundary_bridge_v35(1).tex},
+\path{neighboring_signed_secant_crossings_v34(1).tex},
+\path{cross_root_sequence_v19(1).tex}, and
+\path{qr_carrier_transport_full.tex}, together with the supplied scalar-transport and foundational PCL records.
+Independent scripts and certificates:
+\path{audit_coefficient_state_oct22.py},
+\path{coefficient_state_independent_audit_oct22.json},
+\path{audit_leaf_collapse_oct22.py}, and
+\path{leaf_progression_collapse_audit_oct22.json}.
+On Windows, run with \texttt{py} and the corresponding script name; the scripts expect the supplied \path{curves_qday.json} at the configured location.
+\end{sloppypar}
+\end{document}

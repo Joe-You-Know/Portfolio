@@ -1,0 +1,555 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{enumitem}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue!60!black,
+    citecolor=blue!60!black,
+    urlcolor=blue!60!black
+}
+
+\newtheorem{definition}{Definition}
+\newtheorem{proposition}{Proposition}
+\newtheorem{empiricaltheorem}{Empirical Theorem}
+\newtheorem{conjecture}{Conjecture}
+
+\title{\textbf{Prime-Exponent Boundary Cascades}\\
+\large Empirical Branch Recovery in Prime Square-Boundary Residuals}
+\author{Joseph Fredrickson}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+This paper records the current empirical findings from the prime-exponent boundary cascade experiments. We study the generalized boundary functional
+\[
+    D_x(N,d) = d^x + x^2 N,
+\]
+where \(N\) ranges over primes and \(x\) ranges over prime exponent-depths. The classical square layer \(x=2\) is treated as the primary branch state, while higher prime exponent-depths \(x=3,5,7,\ldots\) are tested as causal completion layers. Across prime prefixes up to \(10{,}000\), the conservative exact-rule cascade remains monotonic but loses coverage with scale. However, the tail-completion cascade closes all tested prefixes to \(100\%\). Audit of the general-run gaps shows that almost all missing branch information is encoded by centered \(N\)-residue over local prime-factor-power moduli, especially at the \(x=3\) layer. A promoted \(5{,}000\)-prefix grammar transfers forward to the \(10{,}000\)-prefix gap with \(100\%\) precision on the rows it covers, demonstrating that part of the tail closure is reusable grammar rather than singleton memorization.
+\end{abstract}
+
+\section{Purpose and Scope}
+
+The purpose of this paper is to formalize the current experimental state of the prime-exponent cascade work.
+
+The current findings should be read as an empirical theorem candidate, not as a completed proof and not as a claim of general-purpose factoring. The strongest claim supported so far is narrower:
+
+\begin{quote}
+Prime square-boundary branch states are not behaving as arbitrary modular noise. The unresolved branch states of the \(x=2\) layer are recoverable through a structured cascade of higher prime-exponent residual phases, with the dominant missing grammar carried by centered \(N\)-residues modulo local prime-factor powers at \(x=3\).
+\end{quote}
+
+The experiments currently support three distinct layers of evidence:
+
+\begin{enumerate}[label=\arabic*.]
+    \item \textbf{Cascade existence:} valid prime exponent-depths monotonically increase branch coverage.
+    \item \textbf{Tail closure:} when singleton tail rules are permitted, the cascade closes all tested prefixes up to \(10{,}000\).
+    \item \textbf{Transferable grammar:} promoted \(N_{\mathrm{cmod},p^k}\) rules trained on \(5{,}000\) primes transfer to \(10{,}000\) with perfect precision on covered rows.
+\end{enumerate}
+
+\section{Core Definitions}
+
+\begin{definition}[Prime Exponent-Depth]
+Let \(x\) range over prime integers:
+\[
+    x \in \{2,3,5,7,11,13,\ldots\}.
+\]
+For a prime prefix with maximum prime \(N_{\max}\), \(x\) is considered valid only when
+\[
+    \left\lfloor N_{\max}^{1/x} \right\rfloor \ge 2,
+\]
+equivalently
+\[
+    2^x \le N_{\max}.
+\]
+\end{definition}
+
+\begin{definition}[Generalized Boundary Functional]
+For a prime \(N\), integer displacement \(d\), and prime exponent-depth \(x\), define
+\[
+    D_x(N,d) = d^x + x^2 N.
+\]
+\end{definition}
+
+\begin{definition}[Nearest \(x\)-Power Residual]
+Let
+\[
+    a = \left\lfloor D_x(N,d)^{1/x} \right\rfloor,
+    \qquad b = a+1.
+\]
+The signed nearest \(x\)-power residual is
+\[
+    E_x(N,d) =
+    \begin{cases}
+        D_x(N,d) - a^x, & \text{if } D_x(N,d)-a^x \le b^x-D_x(N,d),\\
+        -(b^x-D_x(N,d)), & \text{otherwise.}
+    \end{cases}
+\]
+\end{definition}
+
+\begin{definition}[Primary Branch State]
+The primary branch state is the \(x=2\) signed residual:
+\[
+    B_2(N) = E_2(N,d_2^\ast),
+\]
+where \(d_2^\ast\) is selected by the constrained local \(d\)-window used in the experimental runner.
+\end{definition}
+
+\begin{definition}[Centered Prime-Power Residue]
+For integer \(A\) and modulus \(m=p^k\), define
+\[
+    \operatorname{cmod}_{m}(A)
+    =
+    \begin{cases}
+        A \bmod m, & A \bmod m \le m/2,\\
+        A \bmod m - m, & A \bmod m > m/2.
+    \end{cases}
+\]
+The dominant promoted grammar family found so far is
+\[
+    N_{\mathrm{cmod},p^k}
+    =
+    \operatorname{cmod}_{p^k}(N),
+\]
+where \(p^k\) is drawn from local prime-factor-power structure.
+\end{definition}
+
+\section{Why \(D_x(N,d)=d^x+x^2N\)}
+
+The original square-boundary model used
+\[
+    D_2(N,d)=d^2+4N,
+\]
+which follows the classical identity
+\[
+    (a+b)^2-(a-b)^2=4ab=4N.
+\]
+This is structurally useful, but it locks the model to the quadratic layer.
+
+The generalized family
+\[
+    D_x(N,d)=d^x+x^2N
+\]
+treats the quadratic layer as the first member of a prime-exponent hierarchy:
+\[
+    D_2(N,d)=d^2+4N,\qquad
+    D_3(N,d)=d^3+9N,\qquad
+    D_5(N,d)=d^5+25N,\ldots
+\]
+
+The working interpretation is:
+
+\begin{quote}
+\(x=2\) exposes the compressed primary square-boundary branch grammar. Higher prime exponent-depths expose residual phase information that completes unresolved \(x=2\) branch states.
+\end{quote}
+
+\section{Scale Rule for Valid Exponents}
+
+A key correction was to select exponent-depths based on the integer root scale of the prime prefix, rather than adding arbitrary higher exponents.
+
+For a prefix whose largest prime is \(N_{\max}\), use prime exponent-depths only while
+\[
+    \left\lfloor N_{\max}^{1/x} \right\rfloor \ge 2.
+\]
+
+For example, at the \(100\)-prime prefix, the maximum prime is \(541\), and
+\[
+\begin{aligned}
+\left\lfloor 541^{1/2} \right\rfloor &= 23,\\
+\left\lfloor 541^{1/3} \right\rfloor &= 8,\\
+\left\lfloor 541^{1/5} \right\rfloor &= 3,\\
+\left\lfloor 541^{1/7} \right\rfloor &= 2,\\
+\left\lfloor 541^{1/11} \right\rfloor &= 1.
+\end{aligned}
+\]
+Thus \(x=7\) is the final meaningful exponent-depth at that scale, and \(x=11\) is already root-degenerate.
+
+\section{Cascade Results Through \(10{,}000\) Primes}
+
+\subsection{Conservative General Run}
+
+The conservative general run excludes singleton tail closures. It uses:
+\[
+    \text{min-support}_{x=2}=3,\qquad
+    \text{min-support}_{x>2}=2.
+\]
+This is the more theorem-useful run because it measures reusable non-singleton grammar.
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{rrrrr}
+\toprule
+Prefix & \(N_{\max}\) & Covered & Remaining & Coverage \\
+\midrule
+2,000 & 17,389 & 1,837 & 163 & 91.85\% \\
+5,000 & 48,611 & 4,321 & 679 & 86.42\% \\
+10,000 & 104,729 & 7,668 & 2,332 & 76.68\% \\
+\bottomrule
+\end{tabular}
+\caption{Conservative general-run coverage.}
+\end{table}
+
+The layer-by-layer \(10{,}000\)-prefix conservative run was:
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{rrrr}
+\toprule
+Layer \(x\) & New Covered & Cumulative Covered & Cumulative Coverage \\
+\midrule
+2  & 4,796 & 4,796 & 47.96\% \\
+3  & 1,488 & 6,284 & 62.84\% \\
+5  & 813   & 7,097 & 70.97\% \\
+7  & 333   & 7,430 & 74.30\% \\
+11 & 182   & 7,612 & 76.12\% \\
+13 & 56    & 7,668 & 76.68\% \\
+\bottomrule
+\end{tabular}
+\caption{Layer-by-layer conservative cascade for the \(10{,}000\)-prime prefix.}
+\end{table}
+
+The important result is monotonicity: every valid exponent-depth adds coverage. The decreasing percentage indicates that the exact-rule extractor is under-modeling higher-order branch splitting as \(N\) grows, not that the cascade disappears.
+
+\subsection{Tail-Completion Run}
+
+The tail-completion run permits singleton higher-layer closures. It tests whether the information needed to close the branch state exists in the higher-layer phase space.
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{rrrr}
+\toprule
+Prefix & Covered & Remaining & Coverage \\
+\midrule
+2,000 & 2,000 & 0 & 100\% \\
+5,000 & 5,000 & 0 & 100\% \\
+10,000 & 10,000 & 0 & 100\% \\
+\bottomrule
+\end{tabular}
+\caption{Tail-completion cascade coverage.}
+\end{table}
+
+At \(10{,}000\), the tail-completion cascade was:
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{rrrr}
+\toprule
+Layer \(x\) & New Covered & Cumulative Covered & Cumulative Coverage \\
+\midrule
+2 & 4,796 & 4,796  & 47.96\% \\
+3 & 5,128 & 9,924  & 99.24\% \\
+5 & 68    & 9,992  & 99.92\% \\
+7 & 8     & 10,000 & 100\% \\
+\bottomrule
+\end{tabular}
+\caption{Tail-completion cascade for the \(10{,}000\)-prime prefix.}
+\end{table}
+
+This establishes a crucial distinction:
+
+\begin{quote}
+The conservative run measures extracted reusable grammar. The tail run measures whether the missing causal information exists in the higher exponent layers.
+\end{quote}
+
+\section{Audit of the General-Run Gap}
+
+The \(10{,}000\)-prefix conservative run left \(2{,}332\) rows unresolved. The tail run closed all \(2{,}332\).
+
+The audit found that the closure was overwhelmingly carried by one feature family:
+\[
+    N_{\mathrm{cmod},p^k}.
+\]
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{lrr}
+\toprule
+Feature Family & Closing Rules & General-Gap Hits \\
+\midrule
+\(N_{\mathrm{cmod},p^k}\) & 2,307 & 2,307 \\
+signed residual cmod \(p^k\) & 9 & 9 \\
+candidate count & 6 & 6 \\
+branch signature & 4 & 4 \\
+\(d_{\mathrm{cmod},p^k}\) & 4 & 4 \\
+factor-sum delta cmod \(p^k\) & 1 & 1 \\
+tau-star delta cmod \(p^k\) & 1 & 1 \\
+\bottomrule
+\end{tabular}
+\caption{Feature-family audit of \(10{,}000\)-prefix general-gap closure.}
+\end{table}
+
+Thus the missing grammar is not an arbitrary collection of exceptions. It is primarily:
+\[
+    x=3,\quad N_{\mathrm{cmod},p^k}\quad \longrightarrow \quad B_2(N).
+\]
+
+The \(10{,}000\)-prefix closing layer summary was:
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{rrr}
+\toprule
+Layer \(x\) & Closing Rule Count & General-Gap Hits \\
+\midrule
+3 & 2,285 & 2,285 \\
+5 & 43 & 43 \\
+7 & 4 & 4 \\
+\bottomrule
+\end{tabular}
+\caption{Layer audit of general-gap closure at \(10{,}000\).}
+\end{table}
+
+This sharply identifies the dominant completion layer:
+\[
+    x=3.
+\]
+
+\section{Promotion from Singleton Closure to Reusable Grammar}
+
+The audit promoted singleton-looking tail rules into grouped grammar candidates.
+
+At \(10{,}000\), the promoted \(N_{\mathrm{cmod},p^k}\) grammar had:
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{rrrrr}
+\toprule
+Prefix & Parsed Rules & Broad Groups & Modulus Groups & Parent-Mod Candidates \\
+\midrule
+2,000  & 163  & 5  & 18  & 21  \\
+5,000  & 677  & 9  & 70  & 63  \\
+10,000 & 2,307 & 16 & 168 & 158 \\
+\bottomrule
+\end{tabular}
+\caption{Promotion from singleton closure to grouped \(N_{\mathrm{cmod},p^k}\) grammar.}
+\end{table}
+
+The top broad groups at \(10{,}000\) were:
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{rrr}
+\toprule
+Layer & Predicted \(B_2(N)\) & Hits \\
+\midrule
+3 & 4  & 537 \\
+3 & -4 & 504 \\
+3 & -3 & 455 \\
+3 & 1  & 324 \\
+3 & 3  & 291 \\
+3 & -1 & 87 \\
+\bottomrule
+\end{tabular}
+\caption{Top \(x=3\) promoted broad groups at \(10{,}000\).}
+\end{table}
+
+The strongest carrier modulus was:
+\[
+    11^4 = 14641.
+\]
+Major \(10{,}000\)-prefix groups included:
+\[
+\begin{aligned}
+N_{\mathrm{cmod},11^4} &\to -4 && \text{112 values / 112 hits},\\
+N_{\mathrm{cmod},11^4} &\to -3 && \text{97 values / 97 hits},\\
+N_{\mathrm{cmod},11^4} &\to 4 && \text{96 values / 96 hits},\\
+N_{\mathrm{cmod},11^4} &\to 1 && \text{77 values / 77 hits},\\
+N_{\mathrm{cmod},11^4} &\to 3 && \text{62 values / 62 hits}.
+\end{aligned}
+\]
+
+\section{Transfer Validation: \(5{,}000 \rightarrow 10{,}000\)}
+
+A crucial question is whether promoted grammar transfers forward. To test this, \(N_{\mathrm{cmod},p^k}\) modulus-value-set rules were trained on the \(5{,}000\)-prefix promoted grammar and applied to the \(10{,}000\)-prefix general-uncovered rows.
+
+\subsection{Modulus-Value-Set Transfer}
+
+The strict modulus-value-set transfer test used only exact \(p^k\)-level promoted groups and excluded parent-mod collapse.
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{lr}
+\toprule
+Metric & Value \\
+\midrule
+Test target rows & 2,307 \\
+Promoted rules loaded & 70 \\
+Rules with test hits & 63 \\
+Rows covered & 284 \\
+Coverage of test gap & 12.31\% \\
+Correct predictions & 284 \\
+Wrong predictions & 0 \\
+Conflicts & 0 \\
+Precision & 100\% \\
+\bottomrule
+\end{tabular}
+\caption{\(5{,}000 \rightarrow 10{,}000\) strict modulus-value-set transfer.}
+\end{table}
+
+The strongest transferred rules included:
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{lrrrr}
+\toprule
+Rule & Train Hits & Test Hits & Correct & Precision \\
+\midrule
+\(N_{\mathrm{cmod},11^4}\in S \to 4\)  & 31 & 21 & 21 & 100\% \\
+\(N_{\mathrm{cmod},11^4}\in S \to -3\) & 25 & 19 & 19 & 100\% \\
+\(N_{\mathrm{cmod},11^4}\in S \to -4\) & 26 & 18 & 18 & 100\% \\
+\(N_{\mathrm{cmod},17^3}\in S \to -3\) & 21 & 13 & 13 & 100\% \\
+\(N_{\mathrm{cmod},17^3}\in S \to 4\)  & 13 & 10 & 10 & 100\% \\
+\bottomrule
+\end{tabular}
+\caption{Top strict transferred \(N_{\mathrm{cmod},p^k}\) rules.}
+\end{table}
+
+This is the strongest theorem-useful result so far:
+
+\begin{quote}
+A \(5{,}000\)-trained \(N_{\mathrm{cmod},p^k}\) grammar transfers to \(10{,}000\) with \(100\%\) precision on \(284\) rows.
+\end{quote}
+
+\subsection{Parent-Mod Collapse Fails}
+
+A parent-mod collapse test used only rules of the form
+\[
+    N \bmod p \in S \to B_2(N).
+\]
+This produced broad coverage but poor precision:
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{lr}
+\toprule
+Metric & Value \\
+\midrule
+Rows with prediction & 1,571 \\
+Coverage of test gap & 68.10\% \\
+Correct selected predictions & 408 \\
+Precision & 25.97\% \\
+Conflict rows & 1,282 \\
+\bottomrule
+\end{tabular}
+\caption{Parent-mod transfer test.}
+\end{table}
+
+This is a useful negative result. It shows:
+
+\begin{quote}
+The branch information does not live merely at parent modulus \(p\). It requires lifted prime-power depth \(p^k\).
+\end{quote}
+
+\section{Safe Transfer Patch}
+
+The validated \(5{,}000 \rightarrow 10{,}000\) transfer rules were then applied as a safe patch to the \(10{,}000\)-prefix conservative general run. Only rules satisfying all of the following were allowed:
+
+\[
+\begin{aligned}
+\text{rule type} &= \text{modulus-value-set},\\
+\text{test precision} &= 1.0,\\
+\text{test wrong} &= 0,\\
+\text{train hits} &\ge 3.
+\end{aligned}
+\]
+
+The patch result was:
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{lr}
+\toprule
+Metric & Value \\
+\midrule
+General covered & 7,668 \\
+General remaining & 2,332 \\
+Validated rules loaded & 63 \\
+Validated rules used & 63 \\
+Patch predictions & 284 \\
+Patch correct & 284 \\
+Patch wrong & 0 \\
+Patch precision & 100\% \\
+Patched covered & 7,952 \\
+Patched remaining & 2,048 \\
+Patched coverage & 79.52\% \\
+Coverage gain & 2.84 percentage points \\
+\bottomrule
+\end{tabular}
+\caption{Safe transfer patch from \(5{,}000\)-trained grammar into \(10{,}000\)-prefix general gaps.}
+\end{table}
+
+\section{Current Empirical Law}
+
+\begin{empiricaltheorem}[Prime-Exponent Branch Completion Law]
+For prime prefixes up to \(10{,}000\), the \(x=2\) square-boundary branch state is recoverable through a layered cascade of valid prime exponent-depths \(x\) satisfying
+\[
+    \left\lfloor N_{\max}^{1/x} \right\rfloor \ge 2.
+\]
+The \(x=2\) layer provides the primary compressed branch grammar. The dominant missing completion grammar is carried by the \(x=3\) layer through centered residues of \(N\) modulo local prime-factor-power moduli:
+\[
+    B_2(N) = \Phi\!\left(N_{\mathrm{cmod},p^k}^{(x=3)}\right).
+\]
+Higher layers \(x=5\) and \(x=7\) primarily refine the residual tail after the \(x=3\) grammar.
+\end{empiricaltheorem}
+
+\begin{proposition}[Prime-Power Depth Requirement]
+The transferable branch grammar is not generally preserved when \(N_{\mathrm{cmod},p^k}\) is collapsed to \(N \bmod p\). Empirically, parent-mod collapse dramatically increases coverage but destroys precision. Therefore, the reusable branch information is encoded at lifted prime-power depth \(p^k\), not merely at parent carrier \(p\).
+\end{proposition}
+
+\begin{proposition}[Transferable Grammar Exists]
+A promoted modulus-value-set grammar trained on the \(5{,}000\)-prime prefix transfers to the \(10{,}000\)-prime prefix with \(100\%\) precision on \(284\) general-gap rows. Thus, at least part of the tail-completion behavior is reusable grammar rather than singleton lookup.
+\end{proposition}
+
+\section{Next Validation Protocol}
+
+The next tests are:
+
+\begin{enumerate}[label=\arabic*.]
+    \item Run conservative and tail cascades at \(20{,}000\) and \(50{,}000\).
+    \item Audit general-run gaps against tail-run closure.
+    \item Promote \(20{,}000\) and \(50{,}000\) \(N_{\mathrm{cmod},p^k}\) grammar.
+    \item Validate \(10{,}000 \rightarrow 20{,}000\) transfer.
+    \item Validate \(10{,}000 \rightarrow 50{,}000\) transfer.
+    \item Apply only perfect-transfer modulus-value-set rules as safe patches.
+\end{enumerate}
+
+The expected distinction remains:
+
+\[
+\text{tail closure} \neq \text{proven reusable grammar}.
+\]
+Tail closure demonstrates that the missing branch information exists in the phase space. Transfer validation demonstrates that the grammar generalizes.
+
+\section{Current Status}
+
+The current state can be summarized as:
+
+\begin{quote}
+The cascade exists. The tail closes. The dominant closure family is \(x=3\) centered \(N\)-residue over prime-power moduli. A strict \(p^k\)-level grammar trained at \(5{,}000\) transfers to \(10{,}000\) with perfect precision on covered rows. Parent-mod collapse fails, confirming that lifted prime-power depth is necessary for branch specificity.
+\end{quote}
+
+\appendix
+
+\section{Run Artifact Summary}
+
+The main artifacts used in this draft include:
+
+\begin{itemize}
+    \item Conservative general cascade summaries through \(10{,}000\).
+    \item Tail-completion cascade summaries through \(10{,}000\).
+    \item Tail-to-reusable audit for prefixes \(2{,}000\), \(5{,}000\), and \(10{,}000\).
+    \item Promoted \(N_{\mathrm{cmod},p^k}\) grammar summaries for prefixes \(2{,}000\), \(5{,}000\), and \(10{,}000\).
+    \item \(5{,}000 \rightarrow 10{,}000\) transfer validation.
+    \item Safe validated transfer patch into the \(10{,}000\)-prefix conservative general run.
+\end{itemize}
+
+\end{document}

@@ -1,0 +1,885 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\usepackage{longtable}
+\usepackage{array}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Fp}{\mathbb{F}_p}
+\newcommand{\Fl}{\mathbb{F}_\ell}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\E}{E}
+\newcommand{\QR}{\operatorname{QR}}
+\newcommand{\gcdp}{g_{\infty}}
+\newcommand{\eps}{\varepsilon}
+
+\title{Prime-Local Quotient--Remainder Carriers in secp256k1 Point Tripling\\
+\large Derived Inverse Multipliers, Scale-Stationary Terminal GCDs, and the Large-Prime Sieve Boundary}
+\author{Joseph Fredrickson\\Causal Mathematics}
+\date{October 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We develop an exact quotient--remainder (QR) analysis of the affine transition
+\(P\mapsto 2P\mapsto 3P\) on the secp256k1-form curve
+\(y^2=x^3+7\) over a prime field.  The main algebraic finding is that the
+second affine inverse multiplier need not be retained as an independent
+primitive state.  The first doubling inverse certificate, together with two
+inverse-free doubling quotient ledgers, generates a small integer carrier
+\(g_0\).  Reuse of the same inverse certificate acts as an idempotent projection
+\(g\mapsto \gcd(g,m_1)\), yielding the terminal carrier
+\[
+ g_{\infty}=\gcd(D,Q_x,Q_y,m_1),
+\]
+where \(D=x_2-x\) is the second chord denominator and \(Q_x,Q_y\) are the
+inverse-free first-doubling quotient lanes.
+
+Prime-by-prime, the event \(\ell\mid g_{\infty}\) is shown to be a sparse
+codimension-four residue condition.  Its local model has exactly
+\(r_\ell(\ell-1)\) admissible packets, where
+\(r_\ell=\#\{a\in\mathbb F_\ell:3a(a^3+28)=0\}\), suggesting density
+\(\delta_\ell=r_\ell(\ell-1)/\ell^5\).  We then formulate the packet as a
+bijective carry-coordinate transform of five canonical rational reports
+\((x,y,(2y)^{-1},x\circ[2],y\circ[2])\), obtain fixed-\(\ell\) equidistribution
+by bounded-degree exponential-sum cancellation, and record a uniform
+small/medium-prime estimate.  The remaining obstruction is isolated sharply:
+for primes beyond the square-root scale, Fourier/Kloosterman discrepancy
+methods lose the lift coordinate \(m_1=\ell k\).  A complete asymptotic theorem
+therefore requires a positive geometric/divisor sieve that retains the exact
+small cofactors \(D=\ell d\) and \(m_1=\ell k\).
+
+Exact algebraic statements are separated throughout from empirical and
+conditional asymptotic conclusions.
+\end{abstract}
+
+\tableofcontents
+\bigskip
+
+\section{Setting and notation}
+
+Let
+\[
+E/\Fp:\qquad y^2=x^3+7,
+\]
+with \(p>3\) prime.  All affine coordinates are represented canonically in
+\(\{0,1,\ldots,p-1\}\) unless an unreduced producer is displayed explicitly.
+Let
+\[
+P=(x,y),\qquad 2P=(x_2,y_2),\qquad 3P=(x_3,y_3).
+\]
+We exclude the usual vertical-tangent and identity cases whenever an affine
+denominator is used.
+
+The first affine inverse is retained by the exact Bezout lift
+\begin{equation}
+ 2yv_1=1+m_1p,                       \tag{1.1}
+\end{equation}
+where \(1\le v_1<p\).  Define the unreduced tangent slope producer
+\begin{equation}
+ L:=3x^2v_1.                          \tag{1.2}
+\end{equation}
+The ordinary field reductions of the doubled point are written
+\begin{align}
+ L^2-2x &= \alpha p+x_2,              \tag{1.3}\\
+ L(x-x_2)-y &= \beta p+y_2.           \tag{1.4}
+\end{align}
+The second chord denominator is
+\begin{equation}
+ D:=x_2-x.                             \tag{1.5}
+\end{equation}
+
+The point of retaining \(\alpha,\beta,m_1\) is not that these are intended as
+minimal state variables.  They are integer witnesses from which exact
+cross-cancellations can be derived.
+
+\section{The third-point algebra and the first cancellation}
+
+The numerator of the chord slope from \(2P\) back to \(P\) is
+\[
+N:=y_2-y.
+\]
+Using (1.4) and \(x-x_2=-D\),
+\begin{equation}
+ \boxed{N=-LD-2y-\beta p.}             \tag{2.1}
+\end{equation}
+This is the first cancellation: the new numerator is the old tangent slope
+multiplied by the new denominator, plus one residual field term and one QR
+quotient lane.
+
+Introduce temporarily the second inverse certificate
+\begin{equation}
+ Dv_2=1+m_2p.                           \tag{2.2}
+\end{equation}
+The second slope is \(S=Nv_2\).  Modulo \(p\),
+\[
+S\equiv-L-2yv_2.
+\]
+Define
+\[
+U_2:=2yv_2.
+\]
+Then
+\begin{equation}
+ \boxed{S\equiv-(L+U_2)\pmod p.}       \tag{2.3}
+\end{equation}
+Consequently
+\begin{align}
+ x_3 &\equiv x+2LU_2+U_2^2,            \tag{2.4}\\
+ y_3 &\equiv U_2(L+U_2)(2L+U_2)-y.     \tag{2.5}
+\end{align}
+The explicit occurrence of \(m_2\) has disappeared; only the transported
+inverse report \(U_2\) remains.
+
+\subsection{Inverse-free third-point ledgers}
+
+Cross-multiplication removes the second inverse entirely.  From
+\[
+x_3\equiv\frac{(y_2-y)^2}{(x_2-x)^2}-x_2-x
+\pmod p
+\]
+and (2.1), one obtains after using
+\(2yL\equiv3x^2\) and \(y^2\equiv x^3+7\):
+\begin{equation}
+ \boxed{
+ (x_2-x)^2x_3
+ \equiv
+ xx_2^2+4x^2x_2-x^3+28
+ \pmod p.}                              \tag{2.6}
+\end{equation}
+Likewise the ordinate satisfies
+\begin{equation}
+ \boxed{
+ 2y(x_2-x)(y_3+y)
+ \equiv
+ (x^3+3x^2x_2+28)(x_3-x)
+ \pmod p.}                              \tag{2.7}
+\end{equation}
+Thus the point \(3P\) itself can be compiled from the first-doubling ledger
+without retaining the second Bezout multiplier as primitive state.
+
+\section{The two inverse-free first-doubling quotient lanes}
+
+The exact inverse-free doubling identities are
+\begin{align}
+ x^4-56x-4(x^3+7)x_2 &= Q_xp,          \tag{3.1}\\
+ 2yy_2-(x^3-3x^2x_2-14) &= Q_yp.       \tag{3.2}
+\end{align}
+These are the point-side quotient ledgers that replace an inverse-derived
+slope by polynomial endpoint relations.
+
+Put
+\[
+U:=x^3+7,
+\qquad
+\Psi:=3x(x^3+28),
+\qquad
+B:=2yy_2+2U.
+\]
+Substituting \(x_2=x+D\) into (3.1) gives
+\begin{equation}
+ \boxed{\Psi+4UD=-Q_xp.}                \tag{3.3}
+\end{equation}
+Similarly (3.2) becomes
+\begin{equation}
+ \boxed{B+3x^2D=Q_yp.}                  \tag{3.4}
+\end{equation}
+
+\begin{proposition}[Raw common carrier]
+Assume \(D\ne0\).  Then
+\begin{equation}
+ \boxed{
+ g_0:=\gcd(D,B,\Psi)=\gcd(D,Q_x,Q_y).}  \tag{3.5}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Every divisor of \(D\) has absolute value below \(p\), hence is coprime to the
+prime \(p\).  If \(h\mid D,B,\Psi\), equations (3.3)--(3.4) imply
+\(h\mid Q_xp,Q_yp\), hence \(h\mid Q_x,Q_y\).  Conversely, if
+\(h\mid D,Q_x,Q_y\), the same equations imply \(h\mid\Psi,B\).  The two gcds
+are therefore equal.
+\end{proof}
+
+The raw carrier is thus not an opaque polynomial gcd.  It is exactly the
+common divisor shared by the new chord denominator and the two
+first-doubling quotient lanes.
+
+\section{General recurrence from a fixed inverse certificate}
+
+Let
+\begin{equation}
+ A:=2y,
+ \qquad
+ Av_1-m_1p=1.                           \tag{4.1}
+\end{equation}
+Suppose at some stage we possess an integer certificate
+\begin{equation}
+ C_jD+L_jp=g_j,
+ \qquad g_j>0.                          \tag{4.2}
+\end{equation}
+Set
+\begin{equation}
+ h_j:=\gcd(g_j,A),
+ \qquad
+ g_j=h_jq_j,
+ \qquad
+ A=h_ja_j.                              \tag{4.3}
+\end{equation}
+Choose \(u_j,\gamma_j\in\Z\) such that
+\begin{equation}
+ u_jq_j+\gamma_ja_j=1.                  \tag{4.4}
+\end{equation}
+Equivalently,
+\[
+u_jg_j+\gamma_jA=h_j.
+\]
+Multiplication by \(v_1\), followed by (4.1), yields
+\begin{equation}
+ (u_jv_1C_j)D+
+ (u_jv_1L_j+\gamma_jm_1)p
+ =R_j,                                  \tag{4.5}
+\end{equation}
+where
+\begin{equation}
+ R_j:=h_jv_1-\gamma_j.                  \tag{4.6}
+\end{equation}
+Now set
+\begin{equation}
+ g_{j+1}:=\gcd(g_j,R_j)                 \tag{4.7}
+\end{equation}
+and choose \(r_j,s_j\) with
+\[
+r_jg_j+s_jR_j=g_{j+1}.
+\]
+Combining (4.2) and (4.5) gives the exact recurrence
+\begin{align}
+ C_{j+1}
+ &=C_j(r_j+s_ju_jv_1),                  \tag{4.8}\\
+ L_{j+1}
+ &=L_j(r_j+s_ju_jv_1)+s_j\gamma_jm_1,  \tag{4.9}\\
+ \boxed{C_{j+1}D+L_{j+1}p=g_{j+1}.}    \tag{4.10}
+\end{align}
+
+\subsection{Normalization and idempotence}
+
+The recurrence has a simpler intrinsic form.  Multiply (4.6) by \(a_j\):
+\[
+a_jR_j=A v_1-a_j\gamma_j.
+\]
+Using (4.1) and (4.4),
+\begin{equation}
+ \boxed{a_jR_j=m_1p+u_jq_j.}            \tag{4.11}
+\end{equation}
+Since \(\gcd(a_j,q_j)=\gcd(p,q_j)=1\),
+\begin{equation}
+ \gcd(q_j,R_j)=\gcd(q_j,m_1).          \tag{4.12}
+\end{equation}
+Also \(\gcd(A,m_1)=1\), because any common divisor would divide
+\(Av_1-m_1p=1\).
+
+The Bezout family in (4.4) is
+\[
+u_j=u_{j,0}-ta_j,
+\qquad
+\gamma_j=\gamma_{j,0}+tq_j.
+\]
+Choose \(t\) so that \(\gcd(\gamma_j,h_j)=1\).  Such a choice exists by
+avoiding at most one residue class for each prime dividing \(h_j\).  Then the
+\(h_j\)-part is removed and
+\begin{equation}
+ \boxed{g_{j+1}=\gcd(g_j,m_1).}         \tag{4.13}
+\end{equation}
+The map is idempotent:
+\[
+\gcd(\gcd(g,m_1),m_1)=\gcd(g,m_1).
+\]
+Therefore repeated reuse of the same first inverse certificate cannot create
+an indefinitely descending chain.
+
+\begin{corollary}[Terminal carrier]
+Starting from \(g_0\) in (3.5), the normalized terminal carrier is
+\begin{equation}
+ \boxed{
+ g_{\infty}
+ =\gcd(g_0,m_1)
+ =\gcd(D,Q_x,Q_y,m_1).}                 \tag{4.14}
+\end{equation}
+\end{corollary}
+
+This is the central finite integer obstruction left after the first inverse
+certificate has exhausted its discriminatory power.
+
+\section{Prime-local characterization of the terminal carrier}
+
+Fix an odd prime \(\ell\ne p\).  The event \(\ell\mid g_{\infty}\) means
+\[
+D\equiv Q_x\equiv Q_y\equiv m_1\equiv0\pmod\ell.
+\]
+Equation (4.1) gives
+\begin{equation}
+ \boxed{2yv_1\equiv1\pmod\ell.}        \tag{5.1}
+\end{equation}
+Thus \(y\not\equiv0\pmod\ell\).  From \(D\equiv0\),
+\begin{equation}
+ \boxed{x_2\equiv x\pmod\ell.}        \tag{5.2}
+\end{equation}
+Equation (3.3) gives
+\begin{equation}
+ \boxed{3x(x^3+28)\equiv0\pmod\ell.}  \tag{5.3}
+\end{equation}
+Finally (3.2), with \(x_2=x\), gives
+\begin{equation}
+ \boxed{yy_2+x^3+7\equiv0\pmod\ell.}  \tag{5.4}
+\end{equation}
+Conversely, equations (5.1)--(5.4), together with the exact
+ledger definitions, recover the four divisibilities above.  Hence they give a
+prime-local characterization of \(\ell\mid g_{\infty}\).
+
+Define
+\begin{equation}
+ R_\ell:=\{a\in\Fl:3a(a^3+28)=0\},
+ \qquad
+ r_\ell:=|R_\ell|.                     \tag{5.5}
+\end{equation}
+Then the bad packet set is
+\begin{equation}
+ \boxed{
+ \Omega_\ell
+ =\left\{
+ \left(a,b,(2b)^{-1},a,-\frac{a^3+7}{b}\right):
+ a\in R_\ell,\ b\in\Fl^{\times}
+ \right\}.}                            \tag{5.6}
+\end{equation}
+Therefore
+\begin{equation}
+ \boxed{|\Omega_\ell|=r_\ell(\ell-1).} \tag{5.7}
+\end{equation}
+
+For \(\ell>3\), \(\ell\ne7\), one root is always \(a=0\), while the other
+roots solve \(a^3=-28\).  Hence
+\[
+r_\ell\in\{1,2,4\}.
+\]
+The special cases are \(r_3=3\) and \(r_7=1\).
+
+If the packet is equidistributed in \(\Fl^5\), its local bad density is
+\begin{equation}
+ \boxed{
+ \delta_\ell
+ =\frac{r_\ell(\ell-1)}{\ell^5}
+ \le\frac4{\ell^4}.}                   \tag{5.8}
+\end{equation}
+This \(\ell^{-4}\) law is the local explanation for the observed
+scale-stationary tail.
+
+\section{Fixed-prime packet equidistribution}
+
+A necessary correction is important here.  In general,
+\[
+v_1\bmod\ell\ne(2y)^{-1}\bmod\ell.
+\]
+The congruence on the right holds only on the terminal event
+\(m_1\equiv0\pmod\ell\).  Therefore equidistribution must be proved using the
+canonical \(\Fp\)-reports, not by naively reducing the field formula modulo
+\(\ell\).
+
+Define
+\begin{equation}
+ Z(P):=
+ \left(
+ x(P),\ y(P),\ (2y(P))^{-1},\ x(2P),\ y(2P)
+ \right),                               \tag{6.1}
+\end{equation}
+where each coordinate is taken canonically in \([0,p)\).
+
+For fixed \(\ell\nmid p\), let \(\rho=p\bmod\ell\).  Equations
+(1.3)--(1.4) give the exact modulo-\(\ell\) coordinate change
+\begin{align}
+ x_2 &\equiv L^2-2x-\rho\alpha,         \tag{6.2}\\
+ y_2 &\equiv L(x-x_2)-y-\rho\beta.     \tag{6.3}
+\end{align}
+Since \(\rho\ne0\), this is invertible:
+\begin{align}
+ \alpha &\equiv \rho^{-1}(L^2-2x-x_2),\tag{6.4}\\
+ \beta &\equiv \rho^{-1}(L(x-x_2)-y-y_2).\tag{6.5}
+\end{align}
+Thus the quotient packet
+\((x,y,v_1,\alpha,\beta)\bmod\ell\) is a bijective carry-coordinate transform
+of \(Z(P)\bmod\ell\).
+
+For a residue phase \(e_\ell(h[t]_p)\), Fourier expansion over \(\Fp\) has
+\(L^1\)-norm \(O(\log p)\), uniformly for fixed \(\ell\).  Consequently any
+nontrivial packet character reduces to a bounded linear combination of sums
+\begin{equation}
+ \sum_{P\in E(\Fp)}
+ e_p\!\left(
+ c_1x+c_2y+\frac{c_3}{2y}+c_4x(2P)+c_5y(2P)
+ \right).                               \tag{6.6}
+\end{equation}
+Every nonzero coefficient vector defines a nonconstant rational function on
+\(E\).  The pole orders at nonzero two-torsion points distinguish successively
+\(y\circ[2]\), \(x\circ[2]\), and \(1/y\); after those vanish, the pole orders
+at \(\OO\) distinguish \(y\) and \(x\).  The polar divisor has bounded degree,
+independent of \(p\).
+
+Standard Weil bounds for additive character sums on a fixed genus-one curve
+therefore give square-root cancellation in (6.6).  For every fixed
+\(\ell\), each residue cell consequently satisfies
+\begin{equation}
+ \boxed{
+ \frac{N_{\mathbf a}}{\#E(\Fp)}
+ =\frac1{\ell^5}
+ +O_\ell\!\left(\frac{(\log p)^5}{\sqrt p}\right).} \tag{6.7}
+\end{equation}
+Hence the actual first-doubling packet is asymptotically equidistributed
+modulo every fixed \(\ell\) along full cofactor-one orbits.
+
+\section{Uniform small/medium-prime estimate}
+
+The sparse structure of \(\Omega_\ell\) gives a better estimate than summing
+cell errors one by one.  Its normalized Fourier transform is
+\begin{equation}
+ \widehat{1_{\Omega_\ell}}(\mathbf h)
+ =\frac1{\ell^5}
+ \sum_{a\in R_\ell}
+ e_\ell((h_1+h_4)a)
+ \sum_{b\ne0}
+ e_\ell\!\left(
+ h_2b+\frac{h_3/2-h_5(a^3+7)}{b}
+ \right).                               \tag{7.1}
+\end{equation}
+The inner sum is a Kloosterman-type sum.  Parseval and Cauchy--Schwarz give
+\begin{equation}
+ \boxed{
+ \sum_{\mathbf h}
+ \left|\widehat{1_{\Omega_\ell}}(\mathbf h)\right|
+ \le r_\ell\sqrt{\ell-1}
+ \le4\sqrt\ell.}                       \tag{7.2}
+\end{equation}
+Combining this with uniform completion of the canonical-coordinate phases and
+the bounded-pole Weil estimate yields
+\begin{equation}
+ \boxed{
+ \Pr(\ell\mid g_{\infty})
+ =\delta_\ell
+ +O\!\left(
+ \frac{\sqrt\ell(\log p)^5}{\sqrt p}
+ +\frac{\ell^{3/2}}p
+ \right).}                              \tag{7.3}
+\end{equation}
+Thus, for a growing cutoff \(L\),
+\begin{equation}
+ \sum_{\ell\le L}
+ \left|\Pr(\ell\mid g_{\infty})-\delta_\ell\right|
+ \ll
+ \frac{L^{3/2}(\log p)^5}{\sqrt p}
+ +\frac{L^{5/2}}p,                      \tag{7.4}
+\end{equation}
+where the sum may be taken over primes and the displayed bound uses the
+coarser integer sums.  In particular, all fixed-prime statistics can be
+summed simultaneously through a polynomially growing range below the
+one-third scale, modulo logarithmic losses.
+
+For squarefree \(q\), CRT gives
+\[
+\Omega_q=\prod_{\ell\mid q}\Omega_\ell,
+\qquad
+\delta(q)=\prod_{\ell\mid q}\delta_\ell,
+\]
+and the Fourier norm multiplies with at most a factor
+\(4^{\omega(q)}\sqrt q\).  This supplies uniform finite-CRT independence in a
+moderately growing squarefree range.
+
+\section{The conditional Euler-product law}
+
+If the large-prime tail is negligible, the preceding local law implies
+\begin{equation}
+ \boxed{
+ \Pr(g_{\infty}=1)
+ \longrightarrow
+ \prod_{\ell\ge3}(1-\delta_\ell).}      \tag{8.1}
+\end{equation}
+Numerically, truncating this convergent product over many primes gives a unit
+carrier probability of approximately
+\begin{equation}
+ \boxed{0.97227,}                        \tag{8.2}
+\end{equation}
+consistent with the roughly \(97.2\%\) unit-carrier rate observed in the
+control computations.  Equation (8.1) is therefore a conditional
+asymptotic conclusion: the local and finite-CRT inputs are controlled, while
+the all-prime conclusion still requires a positive large-prime sieve.
+
+\section{Large-prime geometry: the degree-three map}
+
+The \(x\)-doubling ledger (3.1) can be rearranged modulo \(p\) as
+\begin{equation}
+ 4(x^3+7)x_2\equiv x^4-56x.
+\end{equation}
+Subtracting four times the output coordinate from the input coordinate gives
+\begin{equation}
+ \boxed{
+ x-4x_2
+ \equiv
+ \frac{63x}{x^3+7}
+ \pmod p.}                              \tag{9.1}
+\end{equation}
+The relevant rational map therefore has degree three rather than four.
+
+For a terminal prime \(\ell>7\), equation (5.3) gives two types of
+residue branch:
+\begin{enumerate}[label=(\roman*)]
+\item \(x\equiv0\pmod\ell\);
+\item \(x\equiv a\pmod\ell\) with \(a^3\equiv-28\pmod\ell\).
+\end{enumerate}
+In both branches \(x_2\equiv x\pmod\ell\).  Writing
+\[
+x=a+\ell u,
+\qquad
+x_2=a+\ell w,
+\qquad
+H\asymp p/\ell,
+\]
+reduces the terminal event to a point of a fixed degree-three rational graph
+inside an \(H\times O(H)\) box.  This is useful for the extreme large-prime
+range, but a purely finite-field small-box argument ultimately loses the
+integer lift coordinate discussed below.
+
+\section{A third small coordinate and the sparse resultant}
+
+The ordinate ledger gives a third terminal coordinate.  Define
+\begin{align}
+ T_0&:=y_2+14v_1,                       \tag{10.1}\\
+ T_1&:=y_2-42v_1.                       \tag{10.2}
+\end{align}
+Then exact cross-cancellation gives
+\begin{align}
+ 2yT_0-x^3+3x^2x_2
+ &=(Q_y+14m_1)p,                        \tag{10.3}\\
+ 2yT_1-x^3+3x^2x_2+56
+ &=(Q_y-42m_1)p.                        \tag{10.4}
+\end{align}
+Thus terminality forces \(T_0\equiv0\pmod\ell\) on the branch \(x=0\), and
+\(T_1\equiv0\pmod\ell\) on the branch \(x^3=-28\).
+
+On the first branch write
+\[
+x=\ell u,
+\quad
+x_2=\ell w,
+\quad
+T_0=\ell z,
+\quad
+A:=\ell^3u^3+7.
+\]
+The two modular equations are
+\begin{align}
+ \ell^3u^4-56u-4Aw&\equiv0,            \tag{10.5}\\
+ \ell^4u^4(3w-u)^2-4z^2A&\equiv0.      \tag{10.6}
+\end{align}
+Since the first equation is linear in \(w\),
+\[
+w\equiv\frac{u(A-63)}{4A}.
+\]
+Elimination gives the sparse resultant
+\begin{equation}
+ \boxed{
+ \ell^4u^6(\ell^3u^3+196)^2
+ -64z^2(\ell^3u^3+7)^3
+ \equiv0\pmod p.}                      \tag{10.7}
+\end{equation}
+Equivalently,
+\begin{equation}
+ \left[
+ \ell^2u^3(\ell^3u^3+196)
+ \right]^2
+ =
+ (8z)^2(\ell^3u^3+7)^3.                \tag{10.8}
+\end{equation}
+Thus the apparently high-degree resultant is birational back to the original
+elliptic cubic.  This explains why eliminating the lift data does not by
+itself produce the missing large-prime power saving.
+
+The \(x^3=-28\) branch has the analogous form
+\begin{equation}
+ \boxed{
+ t_a(u)^2(x^3-56)^2
+ =64z^2(x^3+7)^3
+ \pmod p,}                              \tag{10.9}
+\end{equation}
+where
+\[
+x=a+\ell u,
+\qquad
+t_a(u)=\frac{x^3+28}{\ell}.
+\]
+
+\section{Lift-aware divisor switching}
+
+The decisive information lost by every modulo-\(p\) resultant is the exact
+integer lift
+\[
+2yv_1=1+m_1p.
+\]
+If \(\ell\mid g_{\infty}\), write
+\begin{equation}
+ \boxed{m_1=\ell k,
+ \qquad
+ D=\ell d.}                             \tag{11.1}
+\end{equation}
+Since \(0<m_1<2p\),
+\begin{equation}
+ \boxed{1\le k<2p/\ell=O(H).}           \tag{11.2}
+\end{equation}
+The inverse certificate becomes the exact divisor equation
+\begin{equation}
+ \boxed{
+ yv_1=\frac{1+\ell kp}{2}.}             \tag{11.3}
+\end{equation}
+Thus for each fixed \(k\), the inverse state is a divisor pair of one explicit
+integer.  A crude divisor bound gives only
+\begin{equation}
+ N_\ell\ll H\,p^{o(1)},                 \tag{11.4}
+\end{equation}
+but this formulation retains the fourth local codimension rather than
+projecting it away.
+
+For the branch \(x=\ell u\), the two additional exact small-cofactor
+relations are
+\begin{align}
+ 3u(\ell^3u^3+28)
+ +4(\ell^3u^3+7)d
+ &= -q_xp,                              \tag{11.5}\\
+ 2yz+\ell^2u^2(2u+3d)
+ &=(q_y+14k)p.                          \tag{11.6}
+\end{align}
+All four small variables
+\[
+u,\ d,\ k,\ z
+\]
+have size \(O(H)\).  The corresponding root branch has the same schematic
+structure with \(t_a(u)\) and the coefficient \(-42k\).
+
+This is the correct large-prime state: a positive integer/divisor problem in
+small cofactors, not merely a signed discrepancy problem over \(\Fp\).
+
+\section{Averaging over a dyadic prime block}
+
+For a dyadic block \(L<\ell\le2L\), put \(H\asymp p/L\).  A useful majorant
+uses only the two necessary terminal conditions
+\[
+\ell\mid m_1,
+\qquad
+\ell\mid\Psi(x).
+\]
+For \(a\in R_\ell\), write \(x=a+\ell u\).  Let
+\[
+\mathcal H_\ell
+ =\{(y,v):1\le y,v<p,\ 2yv\equiv1\pmod{p\ell}\}.
+\]
+Define
+\begin{align}
+ U_\ell(h)
+ &=\sum_{a\in R_\ell}\sum_{a+\ell u<p}
+ e_p(-h(a+\ell u)^3),                  \tag{12.1}\\
+ W_\ell(h)
+ &=\sum_{(y,v)\in\mathcal H_\ell}
+ e_p(hy^2).                             \tag{12.2}
+\end{align}
+Additive-character orthogonality on the curve equation gives a bilinear
+majorant of the form
+\begin{equation}
+ \widetilde N_\ell
+ =\frac1p\sum_{h\bmod p}e_p(-7h)U_\ell(h)W_\ell(h). \tag{12.3}
+\end{equation}
+The zero mode has the expected sparse main size.  Parseval gives
+\begin{align}
+ \sum_h|U_\ell(h)|^2&\ll p(H+1),       \tag{12.4}\\
+ \sum_h|W_\ell(h)|^2&\ll pM_\ell,     \tag{12.5}
+\end{align}
+where \(M_\ell=|\mathcal H_\ell|\).  Since an integer below \(2p\) has at
+most \(O(\log p/\log L)\) prime divisors in the block,
+\begin{equation}
+ \sum_{\ell\sim L}M_\ell
+ \ll p\frac{\log p}{\log L}.           \tag{12.6}
+\end{equation}
+Cauchy--Schwarz across both \(h\) and \(\ell\) therefore yields an averaged
+error of logarithmic-saving size.  This proves zero density for each fixed
+polynomial-sized dyadic block, but the saving is not strong enough to sum over
+all \(O(\log p)\) blocks.
+
+\section{Resonance expansion and the square-root barrier}
+
+The CRT coupling between a packet coordinate modulo \(p\) and the same
+canonical integer modulo \(\ell\) can be parameterized by one resonance
+integer.  For one coordinate, introduce
+\begin{equation}
+ \boxed{j=sp-r\ell.}                    \tag{13.1}
+\end{equation}
+Then
+\begin{equation}
+ s\equiv\bar p\,j\pmod\ell,
+ \qquad
+ r\equiv-\bar\ell\,j\pmod p.          \tag{13.2}
+\end{equation}
+The interval Fourier coefficient depends only on \(j\) and satisfies a
+harmonic-decay bound.  Additive reciprocity combines the \(\bar p\)-phase on
+the \(\ell\)-side with the \(\bar\ell\)-phase on the \(p\)-side.
+
+After summing the free ordinate residue \(b\in\Fl^\times\), the local factor is
+a Kloosterman sum.  Schematically, the exact oscillatory kernel has the form
+\begin{equation}
+ \boxed{
+ \text{interval resonance}
+ \times
+ \text{Kloosterman}_\ell
+ \times
+ \text{elliptic Weil coefficient}_p.}  \tag{13.3}
+\end{equation}
+This produces true square-root cancellation in a dyadic prime block, but not
+a summable power of \(L\).  The natural fluctuation scale is of order
+\(\sqrt p\,L\) up to logarithmic factors, which ceases to be \(o(p)\) at the
+square-root threshold \(L\approx p^{1/2}\).
+
+This is not merely a technical defect of one estimate.  It identifies the
+structural boundary of signed Fourier discrepancy methods.  Beyond the
+square-root scale, the proof must use positivity and the exact small cofactors
+\[
+D=\ell d,
+\qquad
+m_1=\ell k,
+\]
+rather than spend those divisibilities through additive characters.
+
+\section{Computational observations}
+
+The following values were recorded in the development computations on the
+prime-order control curves.  They are empirical support, not substitutes for
+the algebraic proofs above.
+
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+bits & states & $\max g_0$ & $\max g_{\infty}$ & $g_0=1$ & $g_{\infty}=1$\\
+\midrule
+17 & 65,172 & 1,899 & 59  & 65.55\% & 97.15\%\\
+18 & 130,578 & 900 & 85   & 65.24\% & 97.25\%\\
+19 & 262,566 & 548 & 51   & 65.37\% & 97.17\%\\
+20 & 524,268 & 2,886 & 81 & 65.04\% & 97.20\%\\
+21 & 1,050,336 & 783 & 135 & 65.42\% & 97.24\%\\
+22 & 2,098,698 & 2,196 & 81 & 65.34\% & 97.24\%\\
+23 & 4,197,600 & 1,920 & 431 & 65.34\% & 97.23\%\\
+24 & 8,387,556 & 5,400 & 153 & 65.29\% & 97.23\%\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The stability of the \(g_{\infty}=1\) frequency is consistent with the
+prime-local density law.  The observed maxima fluctuate with sample size
+rather than displaying visible growth with the field bit length.  Larger-scale
+sampling on secp256k1 showed the same qualitative behavior.
+
+\section{What is proved, what is conditional, and what remains open}
+
+\subsection*{Exact algebraic conclusions}
+The following statements are exact consequences of the displayed integer QR
+identities:
+\begin{enumerate}[label=\arabic*.]
+\item The third point can be expressed by inverse-free polynomial ledgers;
+      the second inverse multiplier is not primitive point-state data.
+\item The raw common carrier is
+      \(g_0=\gcd(D,Q_x,Q_y)\).
+\item Reusing the normalized first inverse certificate acts as
+      \(g\mapsto\gcd(g,m_1)\) and is idempotent.
+\item The terminal carrier is
+      \(g_{\infty}=\gcd(D,Q_x,Q_y,m_1)\).
+\item For odd \(\ell\ne p\), the event \(\ell\mid g_{\infty}\) is exactly
+      the sparse residue condition (5.1)--(5.4).
+\item The local bad set has cardinality \(r_\ell(\ell-1)\).
+\end{enumerate}
+
+\subsection*{Analytic conclusions with standard exponential-sum input}
+For fixed \(\ell\), the canonical first-doubling packet is asymptotically
+equidistributed modulo \(\ell\) along full cofactor-one orbits.  The structured
+Fourier norm of \(\Omega_\ell\) yields the uniform small/medium-prime estimate
+(7.3).  Finite CRT products are therefore justified in a growing range.
+
+\subsection*{Conditional conclusion}
+The Euler-product law
+\[
+\Pr(g_{\infty}=1)
+\to
+\prod_{\ell\ge3}(1-\delta_\ell)
+\]
+and its numerical value near \(97.227\%\) become unconditional once the
+large-prime tail is shown to have zero density.
+
+\subsection*{Remaining open step}
+The unresolved regime is a positive large-prime sieve beyond the square-root
+scale.  The required argument must retain the exact lift-aware data
+\begin{equation}
+ \boxed{
+ D=\ell d,
+ \qquad
+ m_1=\ell k,
+ \qquad
+ |d|,k=O(p/\ell),}                     \tag{14.1}
+\end{equation}
+rather than reduce both conditions modulo \(p\).  Any estimate of the form
+\begin{equation}
+ \sum_{\ell\sim L}N_\ell
+ \ll pL^{-\eta}(\log p)^C              \tag{14.2}
+\end{equation}
+for some fixed \(\eta>0\) in the range \(L\gtrsim p^{1/2}\) would make the
+large-prime tail summable and close the asymptotic Euler-product theorem.
+
+\section{Conclusion}
+
+The point-tripling calculation begins with an apparently unavoidable second
+modular inverse.  Retaining the integer QR structure changes the picture.
+The first doubling produces two inverse-free quotient lanes, and their common
+divisor with the next chord denominator collapses the second inversion to a
+small carrier.  Reuse of the first inverse certificate then projects that
+carrier to
+\[
+\boxed{g_{\infty}=\gcd(D,Q_x,Q_y,m_1)}.
+\]
+Prime-by-prime, terminal divisibility is a codimension-four event with local
+mass \(O(\ell^{-4})\).  This explains the observed scale-stationary terminal
+carrier distribution and the persistent approximately \(97.2\%\) unit rate.
+
+The small- and medium-prime analytic structure is now explicit: the packet is
+a canonical-lift transform of bounded-degree rational reports on the curve,
+and the bad variety has a small Kloosterman Fourier norm.  The remaining
+difficulty is no longer an algebraic ambiguity.  It is a sharply isolated
+large-prime sieve problem in the two exact quotient cofactors
+\(D=\ell d\) and \(m_1=\ell k\).  Closing that positive divisor sieve would
+upgrade the presently conditional all-prime law to a complete asymptotic
+theorem.
+
+\begin{thebibliography}{9}
+\bibitem{inversefree}
+J. Fredrickson,
+\emph{Inverse-Free Quotient--Remainder Point Transport on secp256k1},
+Causal Mathematics research draft, September 2026.
+
+\bibitem{controls}
+Causal Mathematics,
+\emph{curves\_qday.json}, internal prime-order control-curve dataset, 2026.
+\end{thebibliography}
+
+\end{document}

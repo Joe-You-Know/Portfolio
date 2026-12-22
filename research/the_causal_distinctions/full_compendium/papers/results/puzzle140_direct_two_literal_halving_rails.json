@@ -1,0 +1,181 @@
+{
+  "puzzle": 140,
+  "public_Q": "031f6a332d3c5c4f2de2378c012f429cd109ba07d69690c6c701b6bb87860d6640",
+  "public_complement_C_eq_[2^140]G_minus_Q": "020c04bdd9c6408386d157c7b2190bf137d19c0ea94217ef10fa872fef32b8aaa1",
+  "claim_tested": {
+    "literal_rails": "P_k^+=[d/2^k]G, P_k^-=[(2^140-d)/2^k]G",
+    "fixed_whole": "P_k^+ + P_k^- = [2^(140-k)]G",
+    "centered_reflection": "A_k=P_k^+-[2^(139-k)]G, B_k=P_k^--[2^(139-k)]G=-A_k",
+    "unique_halving": "2P_(k+1)^+=P_k^+ and 2P_(k+1)^-=P_k^-"
+  },
+  "summary": {
+    "levels_checked": 140,
+    "all_checks_pass": true,
+    "terminal_level": 139,
+    "terminal_whole": "2G",
+    "terminal_center": "G"
+  },
+  "selected_levels": [
+    {
+      "k": 0,
+      "whole_power": 140,
+      "plus": "031f6a332d3c5c4f2de2378c012f429cd109ba07d69690c6c701b6bb87860d6640",
+      "minus": "020c04bdd9c6408386d157c7b2190bf137d19c0ea94217ef10fa872fef32b8aaa1",
+      "center": "02ee7d69c4cbd001c7fc76c5e2c066ce4996f8808a1e07b2a9ccf34eadc87c4b65",
+      "centered_plus": "03ffffca9232429f94061c29550445d29bbe032f8677a6ab17ea8b518e01342d08",
+      "centered_minus": "02ffffca9232429f94061c29550445d29bbe032f8677a6ab17ea8b518e01342d08",
+      "sum_to_whole": true,
+      "centered_reflection": true,
+      "doubles_back_plus": true,
+      "doubles_back_minus": true
+    },
+    {
+      "k": 1,
+      "whole_power": 139,
+      "plus": "03d81aee953a2cce52f0287db68d4ce80c142683d2c2f0a3a637593d6737956ad8",
+      "minus": "02b6425e166bc04e3e21f971c70db3ff53446acb528ac1c82664657da1e9cb6ff2",
+      "center": "02004a7d58d4b9bc82ea2ded72a1292ec616ddd67fc7f057edf103189594679da2",
+      "centered_plus": "03e75d802f2876f56b76bb3bdc724112a0a70a11102306b92ce7555489e01103de",
+      "centered_minus": "02e75d802f2876f56b76bb3bdc724112a0a70a11102306b92ce7555489e01103de",
+      "sum_to_whole": true,
+      "centered_reflection": true,
+      "doubles_back_plus": true,
+      "doubles_back_minus": true
+    },
+    {
+      "k": 2,
+      "whole_power": 138,
+      "plus": "039ec6899754eb97f6b0725e202eab5473ae7cf10a9efe3dde0063215f56495ddd",
+      "minus": "03b75b1d254a09b200002816b0c9d83fe4ae329a7cfb96ed50718de4672b344169",
+      "center": "0324cfc0176da2b46fa8bb5bf9636be1effd7e297f29122fb3e84c9ab0c18ada5f",
+      "centered_plus": "03cdeaaee3bd20d3e9a2b73f2f43276eaeb86a520013c021fa86d9fc65ebc4e5d0",
+      "centered_minus": "02cdeaaee3bd20d3e9a2b73f2f43276eaeb86a520013c021fa86d9fc65ebc4e5d0",
+      "sum_to_whole": true,
+      "centered_reflection": true,
+      "doubles_back_plus": true,
+      "doubles_back_minus": true
+    },
+    {
+      "k": 3,
+      "whole_power": 137,
+      "plus": "03915e648f16bba607b5a092d74619d3063bcf91b8ce8c5c8b7324d4dc0028c055",
+      "minus": "02d9283047380b56b1ca60e4b6a99cc84205515409ad18cfa4279eccad6d9ede53",
+      "center": "038c00fa9b18ebf331eb961537a45a4266c7034f2f0d4e1d0716fb6eae20eae29e",
+      "centered_plus": "039c75a342dbcf6d6e3ed94bf4e4dfacbdab92220cb9eb0ef62c28a2e869b0fa5c",
+      "centered_minus": "029c75a342dbcf6d6e3ed94bf4e4dfacbdab92220cb9eb0ef62c28a2e869b0fa5c",
+      "sum_to_whole": true,
+      "centered_reflection": true,
+      "doubles_back_plus": true,
+      "doubles_back_minus": true
+    },
+    {
+      "k": 4,
+      "whole_power": 136,
+      "plus": "027fea49a32110ea1735df96a99b372d7e12b731c21dcc3d52c25d7a2654540366",
+      "minus": "0291679eb1f83968a9ce8dab2d1870928b79b1f8ec8ed2b7799276ae7ea5f8a4ff",
+      "center": "02f478056d9c102c1cd06d7b1e7557244c6d9cdac5874610e94d4786e106de12c0",
+      "centered_plus": "026c329c52d27843b5d3a36c5153112d8a3b0a95c1f99648c073515ca6107441f5",
+      "centered_minus": "036c329c52d27843b5d3a36c5153112d8a3b0a95c1f99648c073515ca6107441f5",
+      "sum_to_whole": true,
+      "centered_reflection": true,
+      "doubles_back_plus": true,
+      "doubles_back_minus": true
+    },
+    {
+      "k": 8,
+      "whole_power": 132,
+      "plus": "037e807f1f014a2f8e07f0bc0e8d57bdef9ccf63c8baa6597d932b0fa0bc096358",
+      "minus": "02a0e21e64efee9fdabb7ea2633cdd8df760db8c9e091c5070da99b4420e9e5163",
+      "center": "03210a917ad9df27796746ff301ad9ccc878f61a5f1ff4082b5364dacd57b4a278",
+      "centered_plus": "026452760eb7e9cfdad0a093ce3ed7edfe995076330fcaf5090ec97066e308f894",
+      "centered_minus": "036452760eb7e9cfdad0a093ce3ed7edfe995076330fcaf5090ec97066e308f894",
+      "sum_to_whole": true,
+      "centered_reflection": true,
+      "doubles_back_plus": true,
+      "doubles_back_minus": true
+    },
+    {
+      "k": 16,
+      "whole_power": 124,
+      "plus": "0374b498fd1d41a5cdee8d360b1df46879f42bc0ed4346a4ce5d982296610f1c5a",
+      "minus": "039bc766b8dc07b304d1fbae22da960fef2df7f14385d610cc6e0a8d6abe25f9e7",
+      "center": "020bfc0504a4b3235d065c0d426b8675fcb2c85d6f58275d791b43e1fe44a6db03",
+      "centered_plus": "0283103229d33bf8d4fbeb9cf2c0285b84fb52ad3716da931d341e075f234f08eb",
+      "centered_minus": "0383103229d33bf8d4fbeb9cf2c0285b84fb52ad3716da931d341e075f234f08eb",
+      "sum_to_whole": true,
+      "centered_reflection": true,
+      "doubles_back_plus": true,
+      "doubles_back_minus": true
+    },
+    {
+      "k": 32,
+      "whole_power": 108,
+      "plus": "0249bc1dfba0bdef344f7b7e1e381bc2fe500b0265df1a8763b762767105bf2886",
+      "minus": "0250fb0346b77f3f6364c4ed6f4ae338125585f75c6a0ccc116f39f287588118d5",
+      "center": "03c0c01f34ae41b8cfe466b4c9c6a5d5f614f570d6fcbef768a81a6c8f05ff4adb",
+      "centered_plus": "03f8d21f9e8b46dc4324c4d3beae846ae1451237a5ef6eba404dd6b0f60c606acf",
+      "centered_minus": "02f8d21f9e8b46dc4324c4d3beae846ae1451237a5ef6eba404dd6b0f60c606acf",
+      "sum_to_whole": true,
+      "centered_reflection": true,
+      "doubles_back_plus": true,
+      "doubles_back_minus": true
+    },
+    {
+      "k": 64,
+      "whole_power": 76,
+      "plus": "0294be5e03da55f1c9089a8bada367a0f38b0984aa164c645cd8c5b20b80c065ef",
+      "minus": "0245b8643ea28df7d0127a22c1fcf2b138192678709ce6b35fac24dbca01c0e0cc",
+      "center": "02107460520eec5c741683329a716622b0b81c03200807de973686f8800b188cbb",
+      "centered_plus": "02564854af63115888426ade5ee30f2f7a64eedfaa68f90b4c14f7b8ba2fd15369",
+      "centered_minus": "03564854af63115888426ade5ee30f2f7a64eedfaa68f90b4c14f7b8ba2fd15369",
+      "sum_to_whole": true,
+      "centered_reflection": true,
+      "doubles_back_plus": true,
+      "doubles_back_minus": true
+    },
+    {
+      "k": 100,
+      "whole_power": 40,
+      "plus": "03f65d8451fc7fe47c6537748e17fc7796b7d5c200663169d0f1e26c27c0109aa4",
+      "minus": "02c05414adc760c3c0a6df988badc3542b007038dd23fffe79fe992d284a65dded",
+      "center": "02c66c59cc454c2b9e18a2ad793821cde7518b3a93bfc39562e97d7d0475ba7fc2",
+      "centered_plus": "03d0d9bac16c451d193a12067f06862f67298dbd5c2e21fdca6396691c54b839ad",
+      "centered_minus": "02d0d9bac16c451d193a12067f06862f67298dbd5c2e21fdca6396691c54b839ad",
+      "sum_to_whole": true,
+      "centered_reflection": true,
+      "doubles_back_plus": true,
+      "doubles_back_minus": true
+    },
+    {
+      "k": 138,
+      "whole_power": 2,
+      "plus": "03a9f9349452ee7e3c2ca948b683a72665b2ac625f8fcdff80d4ee90f683c802c8",
+      "minus": "03e70e70d06faeff32e5fae2aa5506377bb92e7b57ad897c8107711a1ff579f8b7",
+      "center": "02c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5",
+      "centered_plus": "0344a6cb7bf65da82ac74bcd9c715a2422274afe66c7c7765c6cc01f22be85ccb1",
+      "centered_minus": "0244a6cb7bf65da82ac74bcd9c715a2422274afe66c7c7765c6cc01f22be85ccb1",
+      "sum_to_whole": true,
+      "centered_reflection": true,
+      "doubles_back_plus": true,
+      "doubles_back_minus": true
+    },
+    {
+      "k": 139,
+      "whole_power": 1,
+      "plus": "020aab2d55081f4b210ba08519a7274d36e9ec4affe19a3ef9e2d3e5fd0484ba9e",
+      "minus": "02703e6a9f45a71d38133546faabef92e796a1780e2a1ef80171d7aaf39c2d928f",
+      "center": "0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798",
+      "centered_plus": "022bcfee862cda255da2bc8b59c9e3cc2bf33ab9dbce6bfa5f6149c09eadad5d22",
+      "centered_minus": "032bcfee862cda255da2bc8b59c9e3cc2bf33ab9dbce6bfa5f6149c09eadad5d22",
+      "sum_to_whole": true,
+      "centered_reflection": true,
+      "doubles_back_plus": true,
+      "doubles_back_minus": true
+    }
+  ],
+  "interpretation": {
+    "two_paths": "The public pair has exactly two literal-halving rails obtained by repeated unique group halving.",
+    "minus_meaning": "The second rail is the negative of the first only after centering at the known half-whole point.",
+    "raw_source": "At level k the raw source labels are d/2^k and (2^140-d)/2^k, not d and n-d."
+  }
+}

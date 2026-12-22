@@ -1,0 +1,111 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=0.71in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,mathtools,microtype,xcolor,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=blue}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{remark}{Remark}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Fp}{\mathbb F}
+\newcommand{\defeq}{\mathrel{:=}}
+\title{Recursive Cross-Order Source Bridges by\\Complementary-Norm Zero Selection\\\large A Coefficient-Free Interpolation Update, Not a Constant-Work Inversion}
+\author{Causal Mathematics --- exact construction and computational audit}
+\date{October 22, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We derive a conditional recursive extension of a finite source-labelled bridge $\Psi_m$ between elliptic-curve groups of different orders to a bridge $\Psi_{2m}$ without constructing the new $m$ interpolation coefficients. The existing $m$-source polynomial and the two conjugates of the v44 complementary-norm producer classify the old block and the positive and negative new halves. One recursive bridge call and known complementary translations produce the correctly oriented target point. The v44 norm also constructs the doubled source polynomial by an exact quotient with zero remainder, retaining the neutral exception and nonzero QR inverse certificates. Four audits spanning distinct curves, distinct field primes, and both directions of a secp256k1-to-17-bit bridge find 1,536 correct signed source reports, 512 correct outside-block rejections, 30 exact polynomial norm checks and 688 secant-conjugate checks, all without discrepancies. The bridge is point-evaluable within a public bounded source block. Its preprocessing and membership predicates still contain block-dependent information; it is neither a constant-work recurrence nor an unrestricted elliptic discrete-logarithm inversion procedure.
+\end{abstract}
+
+\section{Source convention and retained boundaries}
+Let $E_C: y^2=x^3+b_C$ over $\Fp_{p_C}$, $C\in\{A,B\}$, with known generators $G_C$ of odd prime orders $n_C$. The field primes, cubic constants, generators, and orders are permitted to differ. For each integer producer $Z$ over a field boundary $p_C$, retain the unique exact quotient--remainder equality
+\[
+Z=q_Cp_C+r_C,\qquad 0\le r_C<p_C.
+\]
+A nonzero inverse certificate is $w\widehat w=1+q_Cp_C$. Define $P^C_j=[j]G_C$ and the positive source polynomial
+\[
+F_m^A(X)=\prod_{j=1}^{m}\bigl(X-x(P_j^A)\bigr).
+\]
+We represent the signed finite source domain as $\mathcal S_m^A=\{\pm P_j^A:1\le j\le m\}$. Assume $4m<\min(n_A,n_B)$ for the proposed doubling stage. The source roots are distinct, including after signed reflection. Assume the earlier public, point-evaluable bridge satisfies
+\begin{equation}
+\Psi_m(\pm P_j^A)=\pm P_j^B,\qquad 1\le j\le m.
+\tag{1}
+\end{equation}
+The base map $\Psi_1$ checks $P=G_A$ or $P=-G_A$ and returns $\pm G_B$ accordingly; it does not receive $j$.
+
+\section{Exact complementary zero selectors}
+Write $U_m=[m]G_A=(u,v)$. For $x_j=x(P_j^A)$ define the v44 (generalized constant $b_A$) producer
+\[
+W_j(X)=Xu(X+u)+2b_A-x_j(X-u)^2,
+\qquad H_m(X,Y)=\prod_{j=1}^m\bigl(W_j(X)-2vY\bigr),
+\]
+in the quadratic algebra $Y^2=X^3+b_A$. The signed conjugate is $H_m(X,-Y)$. On an affine regular chart with $x_P\ne u$, the signed secant identities give
+\begin{equation}
+\begin{aligned}
+H_m(x_P,y_P)&=(x_P-u)^{2m}F_m^A(x_{P+U_m}),\\
+H_m(x_P,-y_P)&=(x_P-u)^{2m}F_m^A(x_{P-U_m}).
+\end{aligned}\tag{2}
+\end{equation}
+Thus a common quadratic-algebra pair $A_m(X)+B_m(X)Y$ encodes both zero tests. The v44 complementary norm satisfies the polynomial identity
+\begin{equation}
+H_m(X,Y)H_m(X,-Y)=K_m(X-u)^{2m-1}F_{2m}^A(X),\tag{3}
+\end{equation}
+where $K_m=-4v^2\prod_{j=1}^{m-1}(u-x_j)^2$ is a nonzero field unit under the source bounds. The $j=m$ atom retains its neutral source label separately. Importantly, (3) is a polynomial identity before any attempted evaluation of a singular ratio.
+
+\begin{theorem}[Exact conditional doubling bridge]
+Suppose (1) holds and $4m<\min(n_A,n_B)$. For inputs on the finite source domain, and with the first branch checked before the secant exceptional chart, define
+\begin{equation}
+\boxed{\Psi_{2m}(P)=\begin{cases}
+\Psi_m(P),& F_m^A(x_P)=0,\\[1mm]
+\Psi_m(P-U_m)+[m]G_B,& H_m(x_P,-y_P)=0,\\[1mm]
+\Psi_m(P+U_m)-[m]G_B,& H_m(x_P,y_P)=0,\\[1mm]
+\perp,&\text{if none holds.}
+\end{cases}}\tag{4}
+\end{equation}
+Then $\Psi_{2m}(\pm[j]G_A)=\pm[j]G_B$ for every $1\le j\le2m$. For points outside $\mathcal S_{2m}^A$, the three membership tests reject them under the declared distinct-source bounds, except that chart handling must distinguish the neutral point from an affine input. The construction uses no newly interpolated $m$-root target coefficient packet.
+\end{theorem}
+\begin{proof}
+For $j\le m$, $F_m^A(x_{\pm P_j^A})=0$, so the first branch and (1) apply. For $P=P_{m+j}^A$, $P-U_m=P_j^A$, and the conjugate $H_m(x_P,-y_P)$ vanishes by (2); the other conjugate is nonzero by source-label separation. Thus (4) returns $P_j^B+[m]G_B=P_{m+j}^B$. For $P=-P_{m+j}^A$, $P+U_m=-P_j^A$, and $H_m(x_P,y_P)=0$, giving $-P_j^B-[m]G_B=-P_{m+j}^B$. Under $4m<n_A$, the possible shifted old-block indices produce no further affine roots beyond the declared old and new signed blocks. The points with $x_P=u$ are exactly $\pm U_m$, already captured by the first branch; a point at $\OO$ is handled as a typed input and cannot be substituted into affine secant denominators. At each recursion level, exactly one child bridge is evaluated.\qedhere
+\end{proof}
+
+\section{Cross-cancellation and the new-half polynomial}
+The v44 quadratic atoms $Q_{m,j}^A(X)$ have degree at most two, and the doubling identity provides
+\[
+F_{2m}^A(X)=\frac{X-u}{K_m}\prod_{j=1}^{m}Q_{m,j}^A(X).
+\]
+This notation denotes the nonzero field inverse of the certified unit $K_m$, not an undefined inverse at $X=u$. The product shares the entire old root factor $F_m^A(X)$, yielding an \emph{exact polynomial quotient} for the previously unknown new half:
+\begin{equation}
+\boxed{R_m^A(X)\defeq\frac{F_{2m}^A(X)}{F_m^A(X)}
+=\frac{\prod_{j=1}^{m}Q_{m,j}^A(X)}{K_m\,\bigl(F_m^A(X)/(X-u)\bigr)}.}\tag{5}
+\end{equation}
+Both displayed divisions by polynomial factors have zero polynomial remainder. All $m$ roots of $R_m^A$ are the next source abscissae $x(P_{m+j}^A)$, obtained without using them in the atom construction. Each field reduction in (5) has a retained integer quotient lane. In the root quotient algebra the old and new factors are coprime, hence exact CRT gluing is possible; however, expanding an explicit single polynomial representative typically costs a further linear number of coefficients. Formula (4) instead gives a conditional evaluation circuit and avoids that expansion.
+
+\section{Audited cases}
+Four independent source/target specifications were evaluated with exact Python integer QR cuts, using \nolinkurl{curves_qday.json} and the standard secp256k1 parameters. Every stage constructed $F_{2m}^A$ from its $m$ old v44 atom factors; only then was the new-half factor compared against a separately generated point-orbit oracle. Both selector implementations (translated polynomial membership and conjugate norm-pair membership) produced the same target outputs. Target source labels were oracle-only comparison inputs, not bridge-evaluation inputs.
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Source $\rightarrow$ target & Signed successes & Outside rejected & Exact norm identities\\
+\midrule
+17-bit $b=7\to$ 17-bit $b=6$ & 512 & 128 & 8\\
+17-bit $\to$ 18-bit & 512 & 128 & 8\\
+17-bit $\to$ secp256k1 & 256 & 128 & 7\\
+secp256k1 $\to$ 17-bit & 256 & 128 & 7\\
+\midrule
+Total & 1,536 & 512 & 30\\
+\bottomrule
+\end{tabular}
+\end{center}
+In addition, 688 directly evaluated conjugate/secant equalities were checked without discrepancy. The repeated 17-bit source audits are separate computations, not 30 distinct curve equations. Source membership polynomials through $m=256$ store 520 canonical field coefficients across the doubling levels; the quadratic norm pairs store another 1,012. For $m=128$, the corresponding counts are 263 and 501. These counts are not the size of an expanded $\Psi_{2m}$ interpolation polynomial.
+
+\section{Complexity and strict scope}
+With preconstructed dense source polynomials and norm pairs, the conditional evaluator performs one recursive bridge call per level, $O(\log m)$ group translations, and $O(m)$ total field-coefficient operations per query using ordinary Horner evaluation and a geometric degree sum. This is \emph{not} $O(\log m)$ total field work. The stored source factors and polynomial coefficient packets remain $O(m)$, and constructing norm pairs from the old labelled atom factors takes block-dependent preprocessing. The v44 baby/giant evaluator is a possible conditional route to fewer source visits for relevant progression products, but that improvement was not benchmarked in this bridge audit.
+
+For different prime orders, no nontrivial full-group homomorphism is inferred. Globally an integer source index must retain both quotient and remainder in $j=q_An_A+r_A=q_Bn_B+r_B$; a source point alone loses $q_A$ on wraparound. The bridge works on an explicitly bounded source interval, and testing membership within that interval has substantial cost. In particular, none of the reported results supplies a constant-width public map or a general blind discrete-logarithm algorithm.
+
+\paragraph{Files and reproducibility.} The executable is
+\nolinkurl{audit_recursive_cross_order_bridge.py}. It produces
+\nolinkurl{recursive_cross_order_bridge_audit.json} and
+\nolinkurl{recursive_cross_order_bridge_stages.csv}.
+The source references are \emph{Complementary-Norm Doubling and Sublinear QR Evaluation of Source-Labelled Elliptic Progressions} (v44), and \emph{Finite Source-Preserving Bridges Between Distinct-Order Elliptic-Curve Constructions} (v1), both dated October 22, 2026.
+\end{document}

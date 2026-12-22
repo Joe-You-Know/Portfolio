@@ -1,0 +1,321 @@
+{
+  "title": "Puzzle-140 sparse very-deep direct endpoint packet audit",
+  "depths": [
+    0,
+    512,
+    1024,
+    2048,
+    4096,
+    8192,
+    16384,
+    32768,
+    65536,
+    131072,
+    262144,
+    524288,
+    1048576
+  ],
+  "construction": {
+    "Pk": "[2^{-k}]P0 using one scalar pow(inv2,k,n), no sequential half trajectory",
+    "D(Pk)": "built from Pk plus one local public half [2^-1]Pk",
+    "block_packet": "QR_n(Phi(Pk)-Phi(P0)) on all six Vieta faces"
+  },
+  "no_intermediate_points_materialized": true,
+  "rows": [
+    {
+      "k": 0,
+      "relation_ok": true,
+      "half_ok": true,
+      "typed_singular": false,
+      "typed_tetra_reconstruction_ok": true,
+      "second_fold_ok": true,
+      "tetra_bits": [
+        259,
+        255,
+        259,
+        254
+      ]
+    },
+    {
+      "k": 512,
+      "relation_ok": true,
+      "half_ok": true,
+      "typed_singular": false,
+      "typed_tetra_reconstruction_ok": true,
+      "second_fold_ok": true,
+      "tetra_bits": [
+        258,
+        252,
+        258,
+        255
+      ]
+    },
+    {
+      "k": 1024,
+      "relation_ok": true,
+      "half_ok": true,
+      "typed_singular": false,
+      "typed_tetra_reconstruction_ok": true,
+      "second_fold_ok": true,
+      "tetra_bits": [
+        256,
+        255,
+        256,
+        254
+      ]
+    },
+    {
+      "k": 2048,
+      "relation_ok": true,
+      "half_ok": true,
+      "typed_singular": false,
+      "typed_tetra_reconstruction_ok": true,
+      "second_fold_ok": true,
+      "tetra_bits": [
+        259,
+        253,
+        259,
+        255
+      ]
+    },
+    {
+      "k": 4096,
+      "relation_ok": true,
+      "half_ok": true,
+      "typed_singular": false,
+      "typed_tetra_reconstruction_ok": true,
+      "second_fold_ok": true,
+      "tetra_bits": [
+        255,
+        256,
+        257,
+        255
+      ]
+    },
+    {
+      "k": 8192,
+      "relation_ok": true,
+      "half_ok": true,
+      "typed_singular": false,
+      "typed_tetra_reconstruction_ok": true,
+      "second_fold_ok": true,
+      "tetra_bits": [
+        259,
+        255,
+        259,
+        256
+      ]
+    },
+    {
+      "k": 16384,
+      "relation_ok": true,
+      "half_ok": true,
+      "typed_singular": false,
+      "typed_tetra_reconstruction_ok": true,
+      "second_fold_ok": true,
+      "tetra_bits": [
+        255,
+        251,
+        254,
+        257
+      ]
+    },
+    {
+      "k": 32768,
+      "relation_ok": true,
+      "half_ok": true,
+      "typed_singular": false,
+      "typed_tetra_reconstruction_ok": true,
+      "second_fold_ok": true,
+      "tetra_bits": [
+        260,
+        256,
+        260,
+        254
+      ]
+    },
+    {
+      "k": 65536,
+      "relation_ok": true,
+      "half_ok": true,
+      "typed_singular": false,
+      "typed_tetra_reconstruction_ok": true,
+      "second_fold_ok": true,
+      "tetra_bits": [
+        257,
+        250,
+        257,
+        255
+      ]
+    },
+    {
+      "k": 131072,
+      "relation_ok": true,
+      "half_ok": true,
+      "typed_singular": false,
+      "typed_tetra_reconstruction_ok": true,
+      "second_fold_ok": true,
+      "tetra_bits": [
+        259,
+        255,
+        259,
+        255
+      ]
+    },
+    {
+      "k": 262144,
+      "relation_ok": true,
+      "half_ok": true,
+      "typed_singular": false,
+      "typed_tetra_reconstruction_ok": true,
+      "second_fold_ok": true,
+      "tetra_bits": [
+        257,
+        253,
+        251,
+        255
+      ]
+    },
+    {
+      "k": 524288,
+      "relation_ok": true,
+      "half_ok": true,
+      "typed_singular": false,
+      "typed_tetra_reconstruction_ok": true,
+      "second_fold_ok": true,
+      "tetra_bits": [
+        258,
+        257,
+        259,
+        256
+      ]
+    },
+    {
+      "k": 1048576,
+      "relation_ok": true,
+      "half_ok": true,
+      "typed_singular": false,
+      "typed_tetra_reconstruction_ok": true,
+      "second_fold_ok": true,
+      "tetra_bits": [
+        256,
+        256,
+        255,
+        254
+      ]
+    }
+  ],
+  "direct_packets_from_zero": [
+    {
+      "k": 512,
+      "ok": true,
+      "endpoint_reconstruction_ok": true,
+      "typed_tetra_ok": true,
+      "reverse_ok": true,
+      "second_fold_ok": true
+    },
+    {
+      "k": 1024,
+      "ok": true,
+      "endpoint_reconstruction_ok": true,
+      "typed_tetra_ok": true,
+      "reverse_ok": true,
+      "second_fold_ok": true
+    },
+    {
+      "k": 2048,
+      "ok": true,
+      "endpoint_reconstruction_ok": true,
+      "typed_tetra_ok": true,
+      "reverse_ok": true,
+      "second_fold_ok": true
+    },
+    {
+      "k": 4096,
+      "ok": true,
+      "endpoint_reconstruction_ok": true,
+      "typed_tetra_ok": true,
+      "reverse_ok": true,
+      "second_fold_ok": true
+    },
+    {
+      "k": 8192,
+      "ok": true,
+      "endpoint_reconstruction_ok": true,
+      "typed_tetra_ok": true,
+      "reverse_ok": true,
+      "second_fold_ok": true
+    },
+    {
+      "k": 16384,
+      "ok": true,
+      "endpoint_reconstruction_ok": true,
+      "typed_tetra_ok": true,
+      "reverse_ok": true,
+      "second_fold_ok": true
+    },
+    {
+      "k": 32768,
+      "ok": true,
+      "endpoint_reconstruction_ok": true,
+      "typed_tetra_ok": true,
+      "reverse_ok": true,
+      "second_fold_ok": true
+    },
+    {
+      "k": 65536,
+      "ok": true,
+      "endpoint_reconstruction_ok": true,
+      "typed_tetra_ok": true,
+      "reverse_ok": true,
+      "second_fold_ok": true
+    },
+    {
+      "k": 131072,
+      "ok": true,
+      "endpoint_reconstruction_ok": true,
+      "typed_tetra_ok": true,
+      "reverse_ok": true,
+      "second_fold_ok": true
+    },
+    {
+      "k": 262144,
+      "ok": true,
+      "endpoint_reconstruction_ok": true,
+      "typed_tetra_ok": true,
+      "reverse_ok": true,
+      "second_fold_ok": true
+    },
+    {
+      "k": 524288,
+      "ok": true,
+      "endpoint_reconstruction_ok": true,
+      "typed_tetra_ok": true,
+      "reverse_ok": true,
+      "second_fold_ok": true
+    },
+    {
+      "k": 1048576,
+      "ok": true,
+      "endpoint_reconstruction_ok": true,
+      "typed_tetra_ok": true,
+      "reverse_ok": true,
+      "second_fold_ok": true
+    }
+  ],
+  "sparse_pair_tests": {
+    "pairs": 78,
+    "inverse_failures": 0,
+    "apply_failures": 0
+  },
+  "sparse_triangle_cocycle_tests": {
+    "triples": 286,
+    "failures": 0
+  },
+  "max_direct_sum_quotient_bit_length": 5,
+  "max_direct_product_quotient_bit_length": 262,
+  "all_direct_depth0_packets_passed": true,
+  "private_scalar_used": false,
+  "child_edge_packets_generated": false,
+  "block_length_used_in_packet_formula": false
+}

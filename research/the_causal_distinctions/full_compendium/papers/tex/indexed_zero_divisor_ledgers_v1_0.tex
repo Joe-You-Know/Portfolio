@@ -1,0 +1,366 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{newtxtext,newtxmath}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.65em}
+\setlist[itemize]{leftmargin=1.5em,itemsep=0.25em,topsep=0.25em}
+\setlist[enumerate]{leftmargin=1.7em,itemsep=0.25em,topsep=0.25em}
+
+\newtheorem{definition}{Definition}[section]
+\newtheorem{theorem}[definition]{Theorem}
+\newtheorem{corollary}[definition]{Corollary}
+\newtheorem{proposition}[definition]{Proposition}
+\newtheorem{remark}[definition]{Remark}
+
+\newcommand{\eqC}{=_{\!C}}
+\newcommand{\neqC}{\neq_{\!C}}
+\newcommand{\proj}{\pi}
+\newcommand{\DivC}{\operatorname{Div}_{C}}
+\newcommand{\Qzero}{Q_{0}}
+\newcommand{\Dzero}{D_{0}}
+\newcommand{\rank}{K}
+
+\title{\textbf{Indexed Zero-Divisor Ledgers}\\
+\large A Constructive Extension of Quotient--Remainder Evaluation}
+\author{Joseph Fredrickson}
+\date{July 17, 2026\\[0.4em]\small Research note and proposed amendment to \emph{Primitive Constructive Logic: Complete Proof v1.0}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Conventional arithmetic excludes division by zero from the scalar ratio grammar. Primitive Constructive Logic likewise establishes that a zero denominator supplies no positive divisor carrier and therefore cannot produce a completed ratio or reciprocal. That conclusion does not, however, force the underlying quotient--remainder evaluation to disappear. For a finite positive dividend report $X$ with $A$ indexed occurrences, each admissible quotient rank inherited from $X$ yields the valid scalar closure
+\[
+A=0\cdot k+A.
+\]
+The resulting constructive object is not one scalar quotient and not an arbitrary infinite family. It is a finite ledger of $A$ distinguishable zero quotient occurrences,
+\[
+\Qzero(X)=[0_1,0_2,\ldots,0_A],
+\]
+with the complete dividend retained as the invariant remainder. This note defines that ledger, proves its cardinality and remainder invariance, distinguishes it from a completed ratio, and derives the corresponding correction for pointwise function division. The phrase ``undefined'' is thereby localized to the scalar ratio projection rather than applied to the complete constructive evaluation.
+\end{abstract}
+
+\section{The semantic gap}
+
+Primitive Constructive Logic (PCL) defines division through complete group extraction rather than through multiplication by a pre-existing reciprocal. For a positive divisor report $B$, the complete division state retains the dividend $X$, the divisor template $B$, a quotient index family $Q$, the retained remainder $R$, and the extraction rule $\gamma$:\footnote{See Fredrickson, \emph{Primitive Constructive Logic: Complete Proof v1.0}, Sections 23--28.}
+\[
+D(X,B;\gamma)=(X,B,Q,R,\gamma),
+\qquad
+X\cong (Q\times B)\sqcup R.
+\]
+Its scalar projection is
+\[
+A=qB+r,
+\qquad 0\le r<B.
+\]
+
+The same work correctly observes that a numerical zero does not supply a positive divisor carrier. Hence $A/0$ is not a completed constructive ratio, and zero has no multiplicative reciprocal. The semantic problem arises only when this is strengthened into the claim that no constructive division evaluation exists at all.
+
+The scalar identity
+\[
+A=0\cdot q+A
+\]
+is valid for every scalar $q$. Taken extensionally, that produces unrestricted nonuniqueness. PCL does not admit arbitrary unconstructed indices, however. A quotient ledger must be indexed by an available constructive carrier. When the divisor contributes zero occurrences, the dividend itself supplies the finite admissible index carrier. The result is therefore neither a scalar quotient nor an unbounded family: it is a dividend-indexed zero ledger.
+
+\section{Finite dividend and zero-divisor reports}
+
+\begin{definition}[Finite positive dividend]
+Let
+\[
+X=(I_X,v_X)
+\]
+be a finite report with
+\[
+A=|I_X|\ge 1.
+\]
+The elements of $I_X$ are the distinguishable dividend occurrences.
+\end{definition}
+
+\begin{definition}[Zero-divisor report]
+A zero-divisor report $0_B$ is a distinguishable typed report whose numerical contribution is
+\[
+\mu(0_B)=0.
+\]
+The report exists constructively, but it supplies no positive occurrence template for complete group extraction.
+\end{definition}
+
+\begin{definition}[Admissible quotient-rank carrier]
+Let $K_X$ be a finite rank carrier in bijection with $I_X$:
+\[
+\beta_X:K_X\longrightarrow I_X.
+\]
+When a one-based rank convention is used,
+\[
+K_X=\{1,2,\ldots,A\}.
+\]
+The theorem depends on the bijection and cardinality, not on whether the source report is displayed with zero-based or one-based labels.
+\end{definition}
+
+The use of $K_X$ is the constructive bounding rule. The scalar equation alone does not prevent $q>A$. The PCL restriction is that the evaluation may not invent quotient indices not supplied by a realized carrier. Here the carrier is inherited from the dividend.
+
+\section{The indexed zero quotient ledger}
+
+\begin{definition}[Zero quotient occurrence]
+For each $k\in K_X$, define the zero quotient occurrence
+\[
+0^{Q}_{X:0_B,k}
+\]
+to be the typed report stating that, at admissible quotient rank $k$, the divisor contributes zero occurrences while the entire dividend remains unextracted. Its scalar closure is
+\[
+A=\mu(0_B)\cdot k+A=0\cdot k+A.
+\]
+\end{definition}
+
+\begin{definition}[Indexed zero quotient ledger]
+The indexed zero quotient ledger of $X$ relative to $0_B$ is
+\[
+\Qzero(X:0_B)
+=
+\bigl(K_X,\,k\mapsto 0^{Q}_{X:0_B,k}\bigr).
+\]
+Under one-based display notation,
+\[
+\Qzero(X:0_B)
+=
+[0_1,0_2,\ldots,0_A].
+\]
+\end{definition}
+
+\begin{definition}[Complete zero-divisor evaluation ledger]
+The complete zero-divisor evaluation is
+\[
+\Dzero(X,0_B)
+=
+\bigl(X,0_B,\Qzero(X:0_B),R_X,\gamma_0\bigr),
+\]
+where $R_X$ is the retained remainder source $X$ and $\gamma_0$ records, for every $k\in K_X$, the closure
+\[
+A=0\cdot k+A.
+\]
+The ledger may reference the same retained source $X$ at every rank; it need not create $A$ new copies of the dividend.
+\end{definition}
+
+\begin{theorem}[Finite zero-ledger theorem]
+For every finite positive dividend report $X$ and zero-divisor report $0_B$,
+\[
+|\Qzero(X:0_B)|_C=|I_X|=A.
+\]
+Moreover, distinct ranks produce constructively distinct zero occurrences:
+\[
+k\ne \ell
+\quad\Longrightarrow\quad
+0^{Q}_{X:0_B,k}\neqC 0^{Q}_{X:0_B,\ell}.
+\]
+\end{theorem}
+
+\begin{proof}
+The bijection $\beta_X:K_X\to I_X$ supplies exactly one admissible quotient rank for each dividend occurrence. Definition 3.1 assigns one zero quotient occurrence to each $k\in K_X$. Therefore the ledger contains exactly $|K_X|=|I_X|=A$ occurrences. Since the rank is retained as part of each report, unequal ranks identify unequal constructive occurrences even though all scalar value projections equal zero.
+\end{proof}
+
+\begin{corollary}[Projection collapse]
+The value projection of the ledger is
+\[
+\proj_{\mathrm{value}}\bigl(\Qzero(X:0_B)\bigr)
+=[0,0,\ldots,0],
+\]
+while its extensional set projection may collapse further to
+\[
+\proj_{\mathrm{ext}}\bigl(\Qzero(X:0_B)\bigr)=\{0\}.
+\]
+Neither projection preserves the constructive multiplicity $A$ unless the index carrier is retained separately.
+\end{corollary}
+
+\begin{theorem}[Remainder invariance]
+For every $k\in K_X$, the retained remainder is source-equivalent to the complete dividend:
+\[
+R_k\eqC X
+\]
+under the declared remainder-source criterion. At the scalar level,
+\[
+|R_k|=A.
+\]
+\end{theorem}
+
+\begin{proof}
+The divisor contributes zero positive occurrences. Consequently no dividend occurrence is assigned to a positive extracted divisor copy at any admissible rank. Every occurrence of $X$ remains in the remainder source. The quotient rank changes the indexed zero report but not the retained dividend.
+\end{proof}
+
+\section{Examples}
+
+For a one-occurrence dividend,
+\[
+\frac{1}{0}:
+\qquad
+1=0\cdot1+1.
+\]
+Hence
+\[
+\Qzero(1:0)=[0_1],
+\qquad R=1.
+\]
+
+For a two-occurrence dividend, both admissible ranks are evaluated:
+\[
+2=0\cdot1+2,
+\qquad
+2=0\cdot2+2.
+\]
+Hence
+\[
+\Qzero(2:0)=[0_1,0_2],
+\qquad R=2.
+\]
+The two zeros agree under scalar projection but remain distinct indexed occurrences:
+\[
+0_1=_{\mathrm{value}}0_2,
+\qquad
+0_1\neqC0_2.
+\]
+
+Likewise,
+\[
+\frac{3}{0}
+\quad\leadsto\quad
+\begin{aligned}
+3&=0\cdot1+3,\\
+3&=0\cdot2+3,\\
+3&=0\cdot3+3,
+\end{aligned}
+\qquad
+\Qzero(3:0)=[0_1,0_2,0_3].
+\]
+
+These ledgers do not assert that the scalar ratio $A/0$ equals zero. They assert that every dividend-supported quotient rank receives a zero quotient contribution and retains the complete dividend as remainder.
+
+\section{Ratio projection versus constructive evaluation}
+
+Three different claims must be separated.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.29\textwidth} >{\raggedright\arraybackslash}p{0.61\textwidth}}
+\toprule
+\textbf{Object} & \textbf{Zero-denominator result} \\
+\midrule
+Completed scalar ratio & No ratio value is produced. \\
+Multiplicative reciprocal & No reciprocal of zero is constructed. \\
+Constructive quotient--remainder evaluation & A finite dividend-indexed zero quotient ledger is produced, with invariant remainder $X$. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{theorem}[Refined zero-divisor theorem]
+Let $X$ be a finite positive dividend report and $0_B$ a zero-divisor report. Then:
+\begin{enumerate}
+\item $X/0_B$ is not a completed constructive ratio;
+\item $0_B$ has no multiplicative reciprocal in the positive-denominator ratio grammar;
+\item the complete quotient--remainder evaluation is nevertheless defined as the finite ledger $\Dzero(X,0_B)$;
+\item the quotient projection contains exactly $|X|_C$ indexed constructive zeros;
+\item the remainder source is $X$ at every admissible quotient rank.
+\end{enumerate}
+\end{theorem}
+
+The word ``undefined'' is therefore too broad when applied to the entire operation. It is accurate only after the codomain has been restricted to completed scalar ratios or reciprocals. The full constructive evaluator returns a different output type.
+
+\section{Pointwise function division}
+
+Let $f$ and $g$ be report-valued mappings, and let
+\[
+x\in\operatorname{dom}(f)\cap\operatorname{dom}(g).
+\]
+Suppose
+\[
+f(x)=X=(I_{f,x},v_{f,x}),
+\qquad |I_{f,x}|=A\ge1,
+\]
+and $g(x)$ is a typed zero-divisor report.
+
+\begin{definition}[Constructive pointwise division evaluator]
+Define
+\[
+\DivC(f,g)(x)=
+\begin{cases}
+D\bigl(f(x),g(x);\gamma_x\bigr), & \mu(g(x))>0,\\[3pt]
+\Dzero\bigl(f(x),g(x)\bigr), & \mu(g(x))=0.
+\end{cases}
+\]
+The first branch returns a positive-divisor extraction ledger. The second returns an indexed zero-divisor ledger.
+\end{definition}
+
+\begin{corollary}[Full evaluation domain]
+For typed finite report outputs,
+\[
+\operatorname{dom}(\DivC(f,g))
+=
+\operatorname{dom}(f)\cap\operatorname{dom}(g).
+\]
+At an input where $g(x)$ reports zero, $x$ is not removed from the full constructive evaluation domain. Instead,
+\[
+\proj_Q\bigl(\DivC(f,g)(x)\bigr)
+=
+[0_{x,1},0_{x,2},\ldots,0_{x,A}],
+\]
+with remainder $f(x)$.
+\end{corollary}
+
+The narrower completed-ratio projection still has the familiar restricted domain:
+\[
+\operatorname{dom}\!\left(\proj_{\mathrm{ratio}}\circ\DivC(f,g)\right)
+=
+\left\{x\in\operatorname{dom}(f)\cap\operatorname{dom}(g):\mu(g(x))>0\right\}.
+\]
+This restriction belongs to the projection, not to the existence of the underlying evaluation ledger.
+
+\section{Boundary conditions and deferred cases}
+
+The present theorem is deliberately finite and assumes a positive dividend occurrence carrier.
+
+\begin{itemize}
+\item \textbf{Zero dividend.} The case $0/0$ is not settled by the positive-dividend theorem. A zero-token dividend does not automatically supply a positive occurrence-rank carrier. It requires a separate typed rule.
+\item \textbf{Signed reports.} For signed dividends, the zero quotient ledger may inherit occurrence indices from the magnitude carrier while retaining orientation in the remainder source. This extension requires an explicit signed-index convention.
+\item \textbf{Completed infinite reports.} No indefinite or completed infinite zero ledger is introduced here. Any extension beyond finite carriers must specify its continuation rule and preservation obligations.
+\item \textbf{No scalar-value assignment.} The construction does not define $A/0$ as the scalar $0$, $A$, infinity, or any arbitrary number. It defines a different typed report object.
+\end{itemize}
+
+\section{Proposed amendment to PCL Complete Proof v1.0}
+
+The following statement may replace or immediately follow the existing zero-divisor theorem.
+
+\begin{theorem}[Proposed Theorem 38.1R --- Zero divisor: no ratio, retained indexed evaluation]
+A constructive ratio $R(A,B)$ requires a positive denominator carrier. Therefore $A/0$ is not a completed constructive ratio, and zero has no multiplicative reciprocal. Nevertheless, for every finite positive dividend report $X$, the quotient--remainder evaluator admits a finite zero-divisor ledger
+\[
+\Qzero(X:0)=[0_1,0_2,\ldots,0_{|X|_C}],
+\]
+indexed by a carrier in bijection with the dividend occurrences. For every admissible rank $k$,
+\[
+|X|=0\cdot k+|X|,
+\]
+and the complete dividend is retained as remainder. Thus zero denominator input blocks the completed ratio projection but does not erase the constructive evaluation.
+\end{theorem}
+
+\section{Conclusion}
+
+Division by a zero-contribution report should not be compressed into either a scalar value or an absence of mathematical output. The positive grouping operation cannot proceed, so no completed ratio and no reciprocal exist. Yet the finite dividend supplies an admissible index carrier, and every such index closes with zero quotient contribution and unchanged remainder. The complete result is
+\[
+\boxed{
+\Qzero(X:0)=[0_1,0_2,\ldots,0_{|X|_C}],
+\qquad R=X.
+}
+\]
+This construction preserves precisely the information discarded by the conventional word ``undefined'': how many indexed numerator positions were evaluated, which zero occurrence belongs to each position, and which source report remained after every zero extraction.
+
+\begin{thebibliography}{9}
+\bibitem{pcl}
+Joseph Fredrickson,
+\emph{Primitive Constructive Logic: Distinction, Report, Set, Index, Number, Operation, Constructive Zero, and the Foundations of Mathematical Meaning},
+Complete Proof v1.0, July 14, 2026. See especially Sections 23--29 and 36--38.
+\end{thebibliography}
+
+\end{document}

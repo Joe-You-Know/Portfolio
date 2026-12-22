@@ -1,0 +1,2 @@
+Counter({'other': 8214, 'isolated': 566, 'penetrating': 520, 'sliding': 108})
+Counter({'exit': 204, 'enter': 198, 'slide': 80})

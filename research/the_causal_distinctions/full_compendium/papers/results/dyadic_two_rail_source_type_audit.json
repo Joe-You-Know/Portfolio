@@ -1,0 +1,49 @@
+{
+  "definition": {
+    "rho_plus_k": "d mod 2^k",
+    "rho_minus_k": "(2^b-d) mod 2^k = -rho_plus_k mod 2^k",
+    "extension": "rho_{k+1} is either rho_k or rho_k+2^k",
+    "next_bit": "epsilon_k=(rho_{k+1}-rho_k)/2^k"
+  },
+  "audit": {
+    "solved_puzzles": 83,
+    "steps": 3767,
+    "failures": 0,
+    "all_pass": true
+  },
+  "toy_13": [
+    {
+      "k": 1,
+      "rho_plus": 1,
+      "rho_minus": 1,
+      "antisymmetric": true,
+      "extension_bit": 1,
+      "lift0": 0,
+      "lift1": 1,
+      "chosen_lift": 1,
+      "chosen_ok": true
+    },
+    {
+      "k": 2,
+      "rho_plus": 1,
+      "rho_minus": 3,
+      "antisymmetric": true,
+      "extension_bit": 0,
+      "lift0": 1,
+      "lift1": 3,
+      "chosen_lift": 1,
+      "chosen_ok": true
+    },
+    {
+      "k": 3,
+      "rho_plus": 5,
+      "rho_minus": 3,
+      "antisymmetric": true,
+      "extension_bit": 1,
+      "lift0": 1,
+      "lift1": 5,
+      "chosen_lift": 5,
+      "chosen_ok": true
+    }
+  ]
+}

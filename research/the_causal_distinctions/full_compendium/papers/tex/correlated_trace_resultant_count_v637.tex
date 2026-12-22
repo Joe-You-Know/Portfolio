@@ -1,0 +1,146 @@
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=0.76in]{geometry}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,booktabs,array,hyperref,xcolor}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newtheorem{proposition}{Proposition}
+\newcommand{\Fp}{\mathbb F_p}
+\newcommand{\Rem}{\operatorname{Rem}_p}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\title{\textbf{Correlated Integer-Lift Counting on a Folded Geometric Orbit}\\
+\large Reciprocal-Pair Resultants, Exact Root Populations, Dyadic Count Composition, and Quotient-Unique Stopping}
+\author{Joseph Fredrickson\\Causal Mathematics}
+\date{November 5, 2026 --- Technical addendum v6.37}
+\begin{document}
+\maketitle
+\begin{abstract}
+The v6.36 trace--product cancellation eliminates an orientation rail locally, but does not yet count canonical roots in large coordinate intervals without a per-pair computation. This note constructs an independent \emph{aggregate} count certificate by transporting the integer-coordinate interval through the common quadratic pair equation. For a folded trace polynomial $H_h$, a polynomial resultant $\mathcal R_I$ retains the correlation of both roots, and the exact root population is $\deg\gcd(H_h^2,\mathcal R_I)$ when the $2h$ indexed orbit roots are distinct. Binary high-prefix counts recover the block area quotient through one exact ceiling comparison; partial counts give certified quotient intervals and an exact early-stopping rule. The folded polynomial and its moments are constructed by finite geometric sums, without traversing the queried orbit. All displayed identities are exact. Toy-field controls verify the counts, dyadic composition, and one case in which a low bit-plane can be omitted. The present interval-resultant compiler nevertheless visits coordinate values in the queried interval: it is not a sublinear field-size algorithm, and does not imply a faster discrete logarithm method.
+\end{abstract}
+
+\section{Objects and full quotient--remainder convention}
+Every integer division retains $Z=QB+R$ with $0\le R<B$. The map $\Rem$ is the retained remainder with boundary $p$; all field identities below can be implemented as complete integer QR extractions. Fix an odd prime $p$, $d\in\Fp^\times$ with $n=\ord(d)$, and even $m=2h\le n$ with $m<p$. Fix $z\in\Fp^\times$. Let $u_t=\Rem(zd^t)$ and $v_t=\Rem(zd^{2h-1-t})$ for $0\le t<h$. They have common field product
+\[ C=\Rem(z^2d^{2h-1})\ne0,\qquad S_t=\Rem(u_t+v_t).\]
+The folded polynomial is
+\[ \boxed{H_h(W)=\prod_{t=0}^{h-1}(W-S_t)\ \text{in }\Fp[W].} \tag{1}\]
+The previous trace recurrence is preserved: $S_t=Ad^t+Bd^{-t}$ in $\Fp$ with $A=z$, $B=\Rem(zd^{2h-1})$, and $AB=C$.
+
+\begin{lemma}[Pair distinctness and folded squarefreeness]
+If $\ord(d)\ge2h$, then $u_t\ne v_t$ and $S_t\ne S_s$ for $t\ne s$ in $[0,h)$. Consequently $H_h$ is squarefree.
+\end{lemma}
+\begin{proof}
+The $2h$ exponents $0,\ldots,2h-1$ index distinct field elements, since their pairwise differences are positive and smaller than $\ord(d)$. If $S_t=S_s$, the two monic quadratics $X^2-S_tX+C$ and $X^2-S_sX+C$ coincide. Their unordered root pairs coincide. All $2h$ roots are distinct, so this forces $t=s$.
+\end{proof}
+
+\section{Correlated root count as a polynomial gcd}
+For a finite interval $I\subseteq\{1,\ldots,p-1\}$, define the interval factor and its \emph{paired} resultant
+\[
+E_I(X)=\prod_{a\in I}(X-a),\qquad
+\boxed{\mathcal R_I(W)=\prod_{a\in I}(a^2-aW+C).}\tag{2}
+\]
+Equivalently, $\mathcal R_I(W)=\Res_X(E_I(X),X^2-WX+C)$ under the standard monic-resultant convention.
+
+\begin{theorem}[Exact two-root interval population]
+Under the preceding distinctness hypothesis, the number of individual indexed roots from the block whose canonical integer representatives lie in $I$ is
+\[
+\boxed{N_I=\deg\gcd\bigl(H_h(W)^2,\mathcal R_I(W)\bigr).}\tag{3}
+\]
+The gcd is an ordinary Euclidean polynomial QR extraction over $\Fp$. No orientation choice between $u_t$ and $v_t$ is required.
+\end{theorem}
+\begin{proof}
+Fix $t$. Since $S_t=u_t+v_t$ and $C=u_tv_t$ in the field, $a^2-aS_t+C=(a-u_t)(a-v_t)$. Therefore $W-S_t$ occurs in $\mathcal R_I$ with multiplicity exactly ${\bf1}_{u_t\in I}+{\bf1}_{v_t\in I}\in\{0,1,2\}$: the pair members are distinct. By the lemma, $H_h^2$ contains each $W-S_t$ with multiplicity two and contains no other factor. Hence the gcd retains exactly the multiplicity demanded at each trace root. Degrees add, giving the integer count.
+\end{proof}
+\noindent If the distinctness assumption is dropped, multiplicities and double-root fibers must be handled explicitly; formula (3) must not be applied unchanged. For a single trace with a double pair root $u=v$ in $I$, its contribution is two although the interval resultant contains only one corresponding factor.
+
+\section{Closed-form folded moments and geometric composition}
+Define $G_h(x)=\sum_{t=0}^{h-1}x^t$ in the field. Its pair-doubling rule is $G_{2h}(x)=G_h(x)(1+x^h)$, so it is computed in $O(\log h)$ binary compositions. The folded power sums are
+\[
+\boxed{M_k=\sum_{\ell=0}^{k}{k\choose\ell}
+ A^\ell B^{k-\ell}G_h(d^{2\ell-k})}\tag{4}
+\]
+with field inverses understood through complete Euclidean QR. For $1\le k\le h<p$, Newton's identities
+\[ k e_k=\sum_{i=1}^k(-1)^{i-1}e_{k-i}M_i,\quad e_0=1\]
+construct the coefficients of $H_h$ with no orbit-point enumeration.
+
+For $h=h_1+h_2$ the trace polynomial splits geometrically:
+\[
+\boxed{H_h^{A,B}(W)=H_{h_1}^{A,B}(W)
+ H_{h_2}^{A d^{h_1},\,B d^{-h_1}}(W).}\tag{5}
+\]
+The product $C=AB$ remains fixed across children. Equation (3) therefore gives exact additive coordinate count transport
+\[ N_I(A,B;h_1+h_2)=N_I(A,B;h_1)+N_I(A d^{h_1},B d^{-h_1};h_2).\tag{6}\]
+The interval resultant also composes by multiplication for disjoint coordinate intervals, and its remainder may be retained relative to $H_h^2$ before a gcd is taken.
+
+\section{High-prefix bits and quotient-unique stopping}
+Choose $H=2^s$ such that $m(H-1)<p$, and decompose each source residue
+\[r_t=H b_t+\ell_t,\quad0\le\ell_t<H.\]
+The ordinary integer block area satisfies
+\[ A_m=\sum r_t=pK+\rho,\quad \rho=\Rem\bigl(zG_m(d)\bigr).\]
+Put $U=\sum b_t$ and $L=\sum\ell_t$. Then $0\le L\le m(H-1)<p$ and
+\[
+\boxed{K=\ceil{\frac{HU-\rho}{p}}.}\tag{7}
+\]
+Define, for bit index $b\ge0$, the \emph{integer} coordinate region
+\[ I_b=\{a\in\{1,\ldots,p-1\}:\operatorname{bit}_b(\lfloor a/H\rfloor)=1\}.\]
+This is a disjoint union of dyadic coordinate intervals. Theorem 1 gives its population
+\[\boxed{N_b=\deg\gcd(H_h^2,\mathcal R_{I_b})},\qquad U=\sum_b2^bN_b.\tag{8}\]
+After computing planes $b\ge k$, retain $U_-=\sum_{b\ge k}2^bN_b$. The still-unknown lower planes satisfy
+\[\boxed{U_-\le U\le U_+=U_-+m(2^k-1).}\tag{9}\]
+Monotonicity of (7) gives a certified quotient interval
+\[\boxed{K_- =\ceil{(HU_- -\rho)/p},\quad
+K_+ =\ceil{(HU_+ -\rho)/p}.}\tag{10}\]
+If $K_-=K_+$, the exact block quotient is known and remaining bit planes may be omitted. This is an exact stopping rule, not a statistical convergence test. The same certificates can be accumulated through the geometric child composition (5)--(6).
+
+\section{Computational controls and a successful early stop}
+All results below were produced by the bundled Python reference. The query side forms $H_h$ from closed moments, constructs $\mathcal R_I$ through integer coordinate factors reduced by $H_h^2$, and runs polynomial Euclidean gcd. An independent forward orbit is used \emph{only} to audit each integer count and area quotient.
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+$p$ & $m$ & start $z$ & $H$ & bit planes evaluated & exact $K$\\\midrule
+101&32&1&4&5 of 5&13\\
+607&64&1&8&7 of 7&31\\
+607&64&17&8&\textbf{6 of 7}&\textbf{33}\\
+607&64&53 (shift 11)&8&7 of 7&27\\
+2027&64&1&32&6 of 6&30\\\bottomrule
+\end{tabular}
+\end{center}
+For $p=607$, $d=64$, $m=64$, $z=17$, $H=8$, the public area remainder is $\rho=316$. The certified quotient intervals shrink by successive high-prefix bit planes:
+\begin{center}
+\begin{tabular}{rrrrrrr}
+\toprule
+Smallest evaluated bit &6&5&4&3&2&1\\\midrule
+$[K_-,K_+]$ &[7,60]&[20,46]&[27,40]&[30,36]&[32,34]&\textbf{[33,33]}\\\bottomrule
+\end{tabular}
+\end{center}
+The lowest bit plane is not evaluated. Direct whole-number verification gives $A_{64}=607\cdot33+316=20031$. The interval-resultant implementation visited 1,485 candidate \emph{field coordinate factors} for those six planes and zero queried orbit intermediates. This is not faster than the 64-step direct computation.
+
+Independent threshold experiments gave $N_{[256,607)}=36$ on a 64-root $p=607$ control, $N_{[512,607)}=9$ on the same control, and $N_{[1024,2027)}=28$ on a 64-root $p=2027$ control. Three separate split audits recovered parent counts as $17+19=36$, $5+3=8$, and $12+16=28$, respectively.
+
+\section{Why a fixed low-degree trace projector is insufficient}
+For comparison, an alternative exact construction assigns to every valid trace $S$ the integer root count $f_{I,C}(S)\in\{0,1,2\}$ and interpolates it over $\Fp$ to obtain a single field polynomial $\Phi_{I,C}(W)$. Then the block population is $\Rem\Tr_{\Fp[W]/H_h}(\Phi_{I,C})$. This polynomial trace identity is exact, but producing the global projector generally requires field-size work.
+\begin{proposition}[A concrete degree lower bound for any global polynomial classifier]
+Let $V_C$ be the set of field traces for which $X^2-SX+C$ splits. For $c\in\{0,1,2\}$, let $n_c$ be the number of $S\in V_C$ with $f_{I,C}(S)=c$. If two different values occur, every polynomial $F\in\Fp[W]$ agreeing with $f_{I,C}$ on all of $V_C$ has $\deg F\ge\max_c n_c$.
+\end{proposition}
+\begin{proof}
+For each attained value $c$, $F-c$ vanishes at $n_c$ distinct field elements. As another value is also attained, $F-c$ is not the zero polynomial; consequently its degree, equal to $\deg F$ for a nonconstant $F$, is at least $n_c$.
+\end{proof}
+On the $p=2027$, $C=438$, $I=[1024,2027)$ control, the valid traces are distributed across zero-, one-, and two-root sectors in counts $260$, $504$, and $250$. Thus a \emph{global} polynomial classifier must have degree at least $504$, although the queried folded block has degree only $32$. This does not rule out a low-degree \emph{block-specific remainder} $\Phi_{I,C}$ relative to $H_h$; it identifies the need to construct such a remainder without first building the global polynomial. The resultant/GCD construction is one exact alternative.
+
+\section{Proof status and the next nontrivial compiler}
+The exact algebraic construction solves the \emph{logical correlation} problem of v6.36: the two roots of a trace are counted together by a polynomial multiplicity, and the complete block quotient can be certified from prefix populations. It does not solve the \emph{cost} problem.
+
+The implemented interval resultant is computed as the recurrence $J\gets J(a^2-aW+C)$ followed by degree-$(2h)$ polynomial remainder for each $a\in I_b$, costing $O(h\sum_b|I_b|)$ field operations before polynomial gcd and moment preparation. On a 256-bit field the dyadic intervals are astronomically large even for a 65,536-root block. No claim of sublinear field-size runtime, sub-square-root inversion, or a secp256k1 cryptographic break follows.
+
+The precise next target is a \emph{bounded-degree interval-factorial remainder compiler}
+\[
+\boxed{\mathcal R_I(W)\ \text{reduced against}\ H_h(W)^2}\tag{11}
+\]
+from the two integer endpoints of $I$, without visiting each $a\in I$. Binary-shift product identities for $E_I$ and baby-step/giant-step factorial methods are candidate tools, but they have not been tested here. Even an $O(\sqrt{|I|})$ compilation would be far too expensive at 256-bit field scale; a useful break would require an additional target-local contraction or an independent bound strong enough to stop before those products are constructed.
+
+\paragraph{Reproducibility.} The accompanying bundle includes \texttt{v637\_resultant\_bit\_cert.py}, \texttt{v637\_resultant\_trial.py}, \texttt{v637\_trace\_projector\_trial.py}, supporting closed-moment routines, and JSON control data. The code uses standard Python, SymPy, and explicit integer QR. All reported finite controls were re-run locally. They certify exact identities on those inputs only.
+\end{document}

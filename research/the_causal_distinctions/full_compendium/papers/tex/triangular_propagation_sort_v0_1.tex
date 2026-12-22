@@ -1,0 +1,118 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.78in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,hyperref,microtype}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newcommand{\QR}{\operatorname{QR}}
+\newcommand{\remn}{\operatorname{Rem}}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\title{\textbf{Triangular Propagation Sorting, v0.1}\\\large Quotient-Native Three-Placement Cells, Local Reconstruction, and Three-Way Phase Sorting}
+\author{Causal Mathematics --- Working Research Note}
+\date{November 5, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We examine sorting finite sets by their generator-defined propagation, rather than by the numerical magnitude of their reported residues. The primitive local report is the predecessor--current--successor cell, with two edge quotients and one derived two-step closure. We prove a direct quotient--remainder predecessor inversion; derive an exact description of the fibers of the paired quotient key; and prove that the key is injective whenever the base squared exceeds the prime boundary. To recover source positions, we implement a three-child recursion of propagation-block polynomials, with an inverse-free coefficient transform and a scalar-blind membership descent. Across five small multiplicative subgroups, exhaustive tests recover all 1,789 phases. For groups with a three-primary component, we also use exact ternary group-order digits. The local-key injectivity theorem concerns state identity, not exponent recovery, and the present polynomial implementation is not faster than classical discrete-log methods.
+\end{abstract}
+\section{Primitive object and reporting boundary}
+Let $p$ be prime, $1<d<p$, and let $n$ be the multiplicative order of $d$. Define the reported orbit from a declared origin $R_0=1$ by the exact integer QR transitions
+\begin{equation}
+ dR_j=q_jp+R_{j+1},\qquad 0\le R_{j+1}<p.
+ \label{eq:forward}
+\end{equation}
+The desired discrete logarithm is the index $x\in\{0,\ldots,n-1\}$ for which $R_x=h$. A complete exponential-source report may instead be written $d^x=Q_xp+h$; its large quotient $Q_x$ differs from the bounded single-edge quotients $q_j\in\{0,\dots,d-1\}$. Distinguish (i) the state $h$, (ii) its local propagation edges, and (iii) its global source index $x$. An arbitrary rendering order need not coincide with the generator-induced order. For several disjoint cycles a cross-cycle ordering must be separately declared.
+
+\section{Three-placement closure and Euclidean predecessor}
+At an arbitrary nonzero center state $r$, write
+\begin{equation}
+ dr_-=q_-p+r,\quad dr=q_+p+r_+,\quad
+ \boxed{d^2r_-=p(dq_-+q_+)+r_+.}
+ \label{eq:triangle}
+\end{equation}
+The third relation is the composed outer edge of the three-placement cell; it introduces no independent source variable. It is a relational, not necessarily Euclidean-area, triangle.
+
+\begin{proposition}[Small-boundary predecessor inversion]
+Write $p=ad+b$ and $r=cd+s$, with $0<b<d$, $0\le s<d$. Let $bu=1+\lambda d$ be the normalized Euclidean inverse lift of $b$ against $d$. Resolve $-us=Ad+q_-$, $0\le q_-<d$. Then
+\begin{equation}\boxed{r_-=(r+pq_-)/d}\label{eq:pred}\end{equation}
+is an integer in $[0,p)$ satisfying $dr_-=pq_-+r$, and it is the unique predecessor.
+\end{proposition}
+\begin{proof} Since $p=ad+b$ and $r=cd+s$, the divisibility condition for $r+pq_-$ is $s+bq_-$ divisible by $d$. The Euclidean lift $bu=1+\lambda d$ and the selected remainder of $-us$ give precisely this condition. Since $0\le q_-<d$ and $0<r<p$, the numerator lies strictly between zero and $dp$, proving $0<r_-<p$. Uniqueness follows from uniqueness of the remainder class $q_-$ and exact division.\end{proof}
+
+\section{Paired quotient key and its exact fiber}
+Let $\mathcal K_d(r)=(q_-,q_+)$ be the two edge quotients in (\ref{eq:triangle}). This is a quotient-native coordinate on the local propagation cell.
+\begin{theorem}[Two-edge quotient fiber]
+Let $p=ad+b$ and write $r=cd+s$. From $q_-$ alone, the remainder upon division by $d$ is
+\begin{equation}
+\boxed{s=\remn_d(-bq_-).}
+\end{equation}
+Given also $q_+$, the possible integer quotients $c$ are exactly those in the interval
+\begin{equation}
+\boxed{
+\ceil{\frac{q_+p-ds}{d^2}}
+\le c\le
+\floor{\frac{(q_++1)p-1-ds}{d^2}}.}
+\label{eq:fiber}
+\end{equation}
+After enforcing $0<cd+s<p$, the key fiber has cardinality at most $\ceil{p/d^2}$. In particular, if $d^2\ge p$, $\mathcal K_d$ is injective over the nonzero field states.
+\end{theorem}
+\begin{proof}
+The incoming edge implies $s+bq_-$ is divisible by $d$, so $s$ is uniquely the indicated canonical remainder. The outgoing edge is equivalent to $q_+p\le dr<(q_++1)p$. Substituting $r=cd+s$, and accounting for integer endpoints, gives (\ref{eq:fiber}). Values of $r$ with the same incoming key lie in one arithmetic progression spaced by $d$; the outgoing quotient restricts $r$ to an interval of length $p/d$. Hence at most $\ceil{p/d^2}$ positions fit. When $d^2\ge p$ this number is one.\end{proof}
+
+For $p=2027,d=120,r=27$, $2027=16(120)+107$, $107(83)=1+74(120)$, and $-83(27)=-19(120)+39$. Therefore $q_-=39$, $r_-=659$, and $q_+=1$, $r_+=1213$. The two-step quotient is $120(39)+1=4681$. The key $(39,1)$ reconstructs $r=27$ without a source-index table, but it does not reveal $x=137$.
+
+\section{Three-child phase sorting without a forward atlas}
+Let $P_m(X)$ be the degree-$m$ monic polynomial with the $m$ consecutive generator powers as roots:
+\begin{equation}
+P_m(X)=\prod_{j=0}^{m-1}(X-d^j),\qquad P_1(X)=X-1,
+\label{eq:block}
+\end{equation}
+where coefficient projection at each operation is performed by explicit integer QR against $p$. Given $P_b(X)=\sum_{j=0}^{b}c_jX^j$, define the root-shift producer
+\begin{equation}
+\boxed{\mathcal T_a P_b(X)=\sum_{j=0}^{b}c_j\,d^{a(b-j)}X^j.}
+\label{eq:shift}
+\end{equation}
+It is the monic polynomial with roots $d^a,d^{a+1},\ldots,d^{a+b-1}$. This formula involves no inverse operation in the coefficient shift. Consequently,
+\begin{equation}
+\boxed{P_{a+b+c}(X)=P_a(X)\,(\mathcal T_aP_b)(X)\,(\mathcal T_{a+b}P_c)(X).}
+\label{eq:ternary}
+\end{equation}
+
+Partition an index interval into three consecutive subintervals. Construct each subinterval's polynomial through (\ref{eq:ternary}) and test target-root membership. Exactly one child contains $h$ if $h$ belongs to the declared subgroup and the interval length is at most $n$. Descend to a singleton index and verify $d^x=Q_xp+h$. This is a \emph{three-way causal membership sort}, rather than an ordering of numerical residues. It does not enumerate an exponent-to-residue lookup table. Its product polynomials do, however, materialize degree-proportional coefficient information; their construction is costly.
+
+When $n=m3^k$ with $m$ coprime to three, a separate smooth-order method extracts ternary digits. Put $b=d^m$, $t=h^m$, and $\omega=b^{3^{k-1}}$. Given $x_j$ with its lower $j$ ternary digits established, compute
+\begin{equation}
+ z_j=\left(tb^{-x_j}\right)^{3^{k-1-j}}=\omega^{a_j},\quad a_j\in\{0,1,2\},\quad x_{j+1}=x_j+a_j3^j.
+\end{equation}
+A small complementary-order test completes the index. This is the standard smooth-order digit-extraction phenomenon (a Pohlig--Hellman specialization), not a claimed new cryptographic shortcut. For a subgroup order with no factor of three, this digit mechanism is unavailable, although the local three-placement cell remains valid.
+
+\section{Computational audit and limits}
+\begin{center}
+\begin{tabular}{rrrrrrl}
+\toprule
+$p$&$d$&order $n$&target $h$&phase $x$&three-way correctness&ternary order digit\tabularnewline
+\midrule
+29&2&28&18&11&28/28&no\\
+101&2&100&18&39&100/100&no\\
+163&2&162&41&160&162/162&yes (4 digits)\\
+487&3&486&41&108&486/486&yes (5 digits)\\
+2027&120&1013&27&137&1013/1013&no\\
+\midrule
+\multicolumn{5}{r}{\textbf{Total}}&\textbf{1789/1789}&\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the prime-order $n=1013$ control, the target $h=27$ is classified by the nested phase intervals
+\[
+[0,1013)\supset[0,338)\supset[113,226)\supset[113,151)\supset[126,139)\supset[135,139)\supset\{137\}.
+\]
+The prototype used $87{,}491$ coefficient-product updates to construct its reusable block polynomials and $18$ root-membership evaluations for this target. An ordinary baby-step/giant-step control used a $32$-element baby table and found the target on its fifth giant check. The block method is structurally exact but is not competitive on this control. The order $n$ was supplied to each blind query; it was checked separately in the test fixture.
+
+The distinct-key counts over all nonzero residues were $28/28$ for $(p,d)=(29,6)$, $162/162$ for $(163,13)$, $486/486$ for $(487,23)$, and $2026/2026$ for $(2027,46)$ or $(2027,120)$. The near-threshold control $(2027,45)$ gave $2025$ unique keys with one size-two collision fiber. This agrees with the proven size bound.
+
+\paragraph{Status.} Exact results are (\ref{eq:triangle}), (\ref{eq:pred}), the fiber theorem, and the block-composition identity. Finite exhaustive tests establish implementation correctness on the tested groups. No sub-square-root, general prime-order discrete-log inversion follows. Quotient keys can be injective on states while their chronological source positions remain unknown. The next unresolved task is a \emph{public phase comparator} that can order two such keys by their generator distance without constructing a phase-indexed atlas or degree-proportional block polynomial.
+
+\paragraph{Reproducibility.} The accompanying \texttt{triangular\_propagation\_sort.py} implements QR-native inversion, paired-key fiber reconstruction, three-child block membership, smooth-order digit extraction, an independent baby-step/giant-step check, and optional full quotient--remainder tracing. The generated \texttt{triangular\_propagation\_audit.json} contains the control fixtures and recovered phase witnesses.
+\end{document}

@@ -1,0 +1,732 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,longtable,array}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{status}[theorem]{Status}
+\newcommand{\Czero}[1]{0^{\mathsf C}_{#1}}
+
+\title{\textbf{Bounded Quotient--Remainder Transport of Absolute Order in x-Only Elliptic-Curve Doubling}\\[0.4em]
+\large Public Cube-Labelled Attachment, Constructive-Zero Sensing, and a Finite Relative-Order State}
+\author{Joseph Fredrickson}
+\date{October 12, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We develop a quotient--remainder (QR) transport for a three-way absolute ordering state arising from integer lifts of elliptic-curve doubling. Every reduction is retained as a full quotient--remainder decomposition; an exact remainder zero is retained as a typed constructive closure report rather than erased.
+
+The construction begins with a ternary source determinant carrier
+\[
+\Sigma_d=\sigma_d p^2+\tau_d,\qquad \sigma_d\in\{-1,0,1\},
+\]
+and a second public determinant level
+\[
+D_d^{(2)}=q_d^{(2)}p^2+R_d^{(2)}.
+\]
+A further $p$-QR decomposition exposes three $2\times2$ minors with bounded normalization carries. In the sector $|q_d^{(2)}|=|\kappa_d|=1$ we prove the exact selector $\sigma_d=q_d^{(2)}\kappa_d$ and the next normalization carry vanishes. The same hypothesis produces two positive three-cell partitions of $p$ whose relative displacement yields a six-state ordering carrier $O_d\in S_3$.
+
+An independent attachment is supplied by the maximal sixth-power square/cube carrier $C_d=c_d^6$, whose lifted doubling law gives
+\[
+R=CU-hV,
+\]
+with coupled QR closure
+\[
+hr_V+r_R=TC,\qquad Q_R+hQ_V+T=U.
+\]
+The earlier relative-order and labelled-edge machinery gives an exact bounded ordering resolver once a labelled packet is available.
+
+The present revision replaces the formerly unresolved order-dependent labelled attachment by an intrinsically public cube-labelled frame. From a public $x$-coordinate and the retained cube QR $\omega x=q_cp+r$, the three public cube cells $(x,r,r_2)$ satisfy $x+r+r_2=\nu p$ with $\nu\in\{1,2\}$. Their labelled zero-sum edge triangle produces a public transport packet
+\[
+\widetilde X_i=\widetilde K_iL'-\widetilde K_i'L
+             =\widetilde\zeta_iLL'+\widetilde\upsilon_i,
+\]
+using the fixed public determinant row $(u,v)=(1,0)$. The quotient triangle yields
+\[
+\widetilde\Theta_\zeta:=\widetilde\zeta_1+\widetilde\zeta_2+\widetilde\zeta_3\in\{-1,0,1\},
+\]
+and the oriented public product determines a five-state packet
+\[
+(\widetilde\Theta_\zeta,\widetilde\alpha_\zeta)
+\in\{(0,0),(1,0),(1,-1),(-1,0),(-1,1)\}.
+\]
+A fixed-$64$ Sensor provides an independent public report of this packet, while the sixth-carrier Sensor resolves its nonzero-remainder chart and hands exact zero-remainder events to a typed constructive-zero fallback.
+
+A development-session public-runtime audit over the supplied cofactor-one controls of bit lengths $17$ through $22$ reported zero five-state violations, zero internal remainder inconsistencies, zero fixed-$64$ Sensor disagreements, and zero sixth-carrier/fallback disagreements over every represented nonidentity orbit state. A second scale audit on secp256k1 tested every scalar position from $16$ through $2^{20}-1$, equivalently the complete dyadic windows $[2^i,2^{i+1})$ for $4\le i\le19$. Across all $1{,}048{,}560$ states it reported zero five-state violations, zero cross-remainder inconsistencies, zero fixed-$64$ Sensor disagreements, and no degenerate cube spans. Moreover, every observed transport quotient satisfied $\widetilde\zeta_j\in\{-2,-1,0,1,2\}$. This five-symbol $\widetilde\zeta$ alphabet is an empirical secp256k1 observation, not yet an algebraic theorem. The old rank-two attachment is therefore replaced, on the tested controls, by a fully public cube-labelled compiler. No secp256k1 inversion or asymptotic runtime claim is made here.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+\section{Purpose, scope, and proof status}
+This note consolidates exact QR identities and exhaustive toy-curve experiments. Three proof levels are kept separate.
+\begin{enumerate}[label=\arabic*.]
+\item \textbf{Exact algebraic statements.} Integer equalities, determinant identities, centered QR bounds, cube-route identities, and lifted sixth-carrier equations.
+\item \textbf{Exhaustive finite-control statements.} Complete enumerations on the supplied $17$--$22$ bit cofactor-one curves.
+\item \textbf{Public-runtime statements.} The operational compiler may use only public point reports, public curve constants, and quotient--remainder ledgers derived from them; scalar labels are excluded from runtime state.
+\end{enumerate}
+No large-curve inversion claim is made here. The result is a bounded transport and ordering-resolution framework together with a public cube-labelled attachment verified on the stated finite controls.
+
+\section{Constructive QR convention}
+Every reduction is represented by the full integer equality
+\[
+Z=QB+R.
+\]
+The quotient $Q$ and remainder $R$ are both retained state. Centered QR with odd positive divisor $B$ is written
+\[
+Z=QB+R,\qquad -\frac B2<R\le \frac B2.
+\]
+Congruence may be used as a projected consequence, but it is not the operative state.
+
+When extraction closes exactly, the scalar remainder report $0$ is retyped as a constructive zero
+\[
+\Czero{X:B,\gamma},
+\]
+which records that the declared dividend $X$ has closed exactly under divisor $B$ and extraction rule $\gamma$. Two exact divisions may project to the same scalar zero while remaining different constructive closure events because their source obligations differ.
+
+The principal $17$-bit control curve is
+\[
+p=65647,\qquad n=65173,\qquad G=(12976,52834),
+\]
+with $n-1=65172$ nonidentity scalar positions. Scaling controls use the supplied cofactor-one curves of bit lengths $17$ through $22$.
+
+\section{Source and public determinant packets}
+Set $B=p^2$. Let the source QR-remainder vector be
+\[
+S_d=(R_{1,d},R_{2,d}),
+\]
+and define its adjacent determinant
+\begin{equation}
+\Sigma_d=R_{1,d}R_{2,d+1}-R_{2,d}R_{1,d+1}=\sigma_dB+\tau_d.
+\end{equation}
+Because each source remainder lies in $[0,p)$, $|\Sigma_d|<p^2$, so centered $B$-QR gives
+\[
+\sigma_d\in\{-1,0,1\}.
+\]
+The public determinant hierarchy begins with
+\[
+D_d^{(1)}=q_d^{(1)}B+R_d^{(1)}
+\]
+and
+\begin{equation}
+D_d^{(2)}=q_d^{(1)}R_{d+1}^{(1)}-R_d^{(1)}q_{d+1}^{(1)}
+=q_d^{(2)}B+R_d^{(2)}.
+\end{equation}
+Cross-cancel the common $B$ column:
+\begin{equation}
+\Xi_d:=\sigma_dD_d^{(2)}-q_d^{(2)}\Sigma_d
+      =\sigma_dR_d^{(2)}-q_d^{(2)}\tau_d.
+\end{equation}
+The entire $p^2$ producer disappears.
+
+\section{One boundary lower: the three minors}
+Write full centered $p$-QR decompositions
+\[
+\tau_d=a_dp+t_d,\qquad -\frac p2<t_d\le\frac p2,
+\]
+\[
+R_d^{(2)}=h_dp+s_d,\qquad -\frac p2<s_d\le\frac p2.
+\]
+For compactness write $q_d=q_d^{(2)}$ and define
+\begin{align}
+A_d&:=\sigma_dh_d-q_da_d,\\
+C_d&:=\sigma_ds_d-q_dt_d,\\
+\Omega_d&:=a_ds_d-h_dt_d.
+\end{align}
+Then $\Xi_d=pA_d+C_d$. Retain centered $p$-QR:
+\begin{align}
+A_d&=\kappa_dp+\alpha_d,\\
+C_d&=c_dp+\epsilon_d,\\
+\Omega_d&=\omega_dp+\varpi_d.
+\end{align}
+On the complete $17$-bit control, $\kappa_d,c_d\in\{-1,0,1\}$.
+
+The three minors satisfy the exact Pluecker identities
+\begin{align}
+\sigma_d\Omega_d-a_dC_d+t_dA_d&=0,\\
+q_d\Omega_d-h_dC_d+s_dA_d&=0.
+\end{align}
+Retaining intermediate exact-zero QR quotients and eliminating the wide $\omega_d$ gives
+\begin{equation}
+\sigma_d\lambda_{q,d}-q_d\lambda_{\sigma,d}
+=\kappa_d\epsilon_d-c_d\alpha_d.
+\end{equation}
+Define
+\[
+\Delta_d:=\kappa_d\epsilon_d-c_d\alpha_d.
+\]
+Since $\kappa_d,c_d\in\{-1,0,1\}$ and $\alpha_d,\epsilon_d$ are centered, $|\Delta_d|\le p-1$. Thus
+\begin{equation}
+\Delta_d=\delta_dp+\rho_d,\qquad \delta_d\in\{-1,0,1\}.
+\end{equation}
+
+\section{Exact source-sector selector}
+\begin{theorem}[Ternary source selector]
+Assume $|q_d|=|\kappa_d|=1$. Then
+\begin{equation}
+\sigma_d=q_d\kappa_d.
+\end{equation}
+Moreover,
+\begin{equation}
+\delta_d=0.
+\end{equation}
+\end{theorem}
+\begin{proof}
+Suppress the index $d$. From $\sigma h-qa=\kappa p+\alpha$ and the centered bounds, $\sigma=0$ is impossible because the left side would have magnitude at most $(p-1)/2$ while the right side, with $|\kappa|=1$, has magnitude at least $(p+1)/2$. Hence $\sigma\in\{-1,1\}$. Since $|\Sigma|<p^2$ and $\Sigma=\sigma p^2+\tau$ is centered, one has $\sigma\tau<0$. From $\tau=ap+t$ with centered $t$, this implies $\sigma a\le0$.
+
+Assume for contradiction that $\sigma=-q\kappa$. Multiplying $\sigma h-qa=\kappa p+\alpha$ by $\kappa$ gives
+\[
+-qh-q\kappa a=p+\kappa\alpha.
+\]
+The sign condition gives $-q\kappa a\le0$, so the left side is at most $(p-1)/2$, while the right side is at least $(p+1)/2$, contradiction. Therefore $\sigma=q\kappa$. The same sign resolution yields the positive partition in Section~\ref{sec:partitions}; substituting those signs into $\Delta=\kappa\epsilon-c\alpha$ leaves $\Delta$ inside the centered $p$-interval, hence $\delta=0$.
+\end{proof}
+The scaling audit over bits $17$--$22$ found zero violations among $10{,}642$ qualifying events. That audit is empirical; the selector identity itself is algebraic.
+
+\section{Positive $p$-partitions and the six-state ordering carrier}\label{sec:partitions}
+Under $|q|=|\kappa|=1$ and $\sigma=q\kappa$, the first minor equation can be rewritten
+\begin{equation}
+-\sigma a+qh-\kappa\alpha=p.
+\end{equation}
+All three terms are positive, so
+\begin{equation}
+|a|+|h|+|\alpha|=p.
+\end{equation}
+Whenever $|c|=1$, the lower QR layer similarly gives
+\begin{equation}
+|t|+|s|+|\epsilon|=p.
+\end{equation}
+Define
+\[
+(x,z,u):=(|a|,|h|,|\alpha|),\qquad
+(r,v,e):=(|t|,|s|,|\epsilon|).
+\]
+Then $x+z+u=p$ and $r+v+e=p$. The relative displacement
+\begin{equation}
+D_1=r-x,\qquad D_2=v-z,\qquad D_3=e-u
+\end{equation}
+satisfies
+\begin{equation}
+D_1+D_2+D_3=0.
+\end{equation}
+Define $A:=\sigma\lambda_\sigma$, $W:=\omega$, $Q:=q\lambda_q$. Then the determinant triangle gives
+\begin{align}
+W-A&=cD_1,\\
+Q-W&=cD_2,\\
+A-Q&=cD_3.
+\end{align}
+Thus the strict signs of the three differences determine one of six absolute orderings $O_d\in S_3$. All six states occur on the tested controls.
+
+\section{Independent sixth-power carrier}
+The independent attachment comes from the square/cube decomposition of the lifted curve point. Write
+\[
+x_d=a_d^2s_d,\qquad |\widetilde y_d|=b_d^3t_d,
+\]
+with maximal square and cube roots and
+\[
+c_d=\gcd(a_d,b_d),\qquad C_d=c_d^6.
+\]
+The exact sixth-carrier normalization is
+\begin{equation}
+C_d\Delta_d-pq_d=7.
+\end{equation}
+Combining it with the exact lifted x-only doubling law removes the universal curve constant and gives
+\begin{equation}
+R=CU-hV.
+\end{equation}
+If
+\[
+R=Q_RC+r_R,\qquad V=Q_VC+r_V,
+\]
+then the target QR closes through
+\begin{align}
+hr_V+r_R&=TC,\\
+Q_R+hQ_V+T&=U.
+\end{align}
+These identities are exact and independent of the relative-order determinant construction.
+
+\section{From the sixth probe to a $16\times16$ carrier}
+QR each displacement coordinate by $64$:
+\begin{equation}
+D_i=64\mu_i+\nu_i,\qquad -32<\nu_i\le32.
+\end{equation}
+When the total carry is zero,
+\[
+\mu_1+\mu_2+\mu_3=0,\qquad \nu_1+\nu_2+\nu_3=0.
+\]
+The three oriented area determinants coincide:
+\begin{equation}
+J=\mu_1\nu_2-\nu_1\mu_2
+ =\mu_2\nu_3-\nu_2\mu_3
+ =\mu_3\nu_1-\nu_3\mu_1.
+\end{equation}
+Cross-cancellation with a fixed sixth remainder gives
+\begin{equation}
+\nu_2\Theta_1-\nu_1\Theta_2=-r_VJ.
+\end{equation}
+Thus the sixth remainder multiplies a genuine oriented area carrier.
+
+One actual doubling gives the bounded pair closure
+\begin{equation}
+r_{2d}+w_d=64b_d+\rho_d,\qquad b_d\in\{0,1\}.
+\end{equation}
+Write $r_{2d}=4u+r_0$, $w_d=4v+w_0$. Since the relevant producer contains an explicit factor $4$,
+\[
+r_0+w_0=4e,\qquad e\in\{0,1\}.
+\]
+Writing $\rho_d=4\tau_d$ gives the exact $16$-cell closure
+\begin{equation}
+u+v+e=16b+\tau.
+\end{equation}
+
+\section{Relative-order QR carrier}
+Let the current strict ordering be
+\[
+X_0<X_1<X_2,\qquad \{X_0,X_1,X_2\}=\{A,W,Q\}.
+\]
+Define $g_1=X_1-X_0$, $g_2=X_2-X_1$, and $L=g_1+g_2$. From a bounded row $(u,v)$ form
+\begin{equation}
+K=ug_2-vg_1.
+\end{equation}
+Retain centered $L$-QR:
+\begin{equation}
+K=kL+\rho,\qquad -\frac L2<\rho\le\frac L2.
+\end{equation}
+For $0\le u,v\le15$, $k\in\{-15,\ldots,15\}$. Define $\epsilon:=\operatorname{sgn}(\rho)\in\{-1,0,1\}$. The bounded relative-order carrier is
+\begin{equation}
+\mathcal R_d=(O_d,k_d,\epsilon_d).
+\end{equation}
+
+\section{Exact transport of $k$ and $\epsilon$}
+At two consecutive doubling states write
+\[
+K_d=k_dL_d+\rho_d,\qquad K_{2d}=k_{2d}L_{2d}+\rho_{2d}.
+\]
+Cross-cancel:
+\begin{equation}
+X_d:=K_dL_{2d}-K_{2d}L_d.
+\end{equation}
+The remainder cross-term is $T_d=\rho_dL_{2d}-\rho_{2d}L_d$. Retain centered $L_dL_{2d}$-QR:
+\begin{equation}
+T_d=\gamma_dL_dL_{2d}+\upsilon_d.
+\end{equation}
+Because both normalized remainders lie in centered half-cells, $\gamma_d\in\{-1,0,1\}$. Write likewise $X_d=\zeta_dL_dL_{2d}+\upsilon_d$. Then
+\begin{equation}
+k_{2d}=k_d+\gamma_d-\zeta_d.
+\end{equation}
+For the sign coordinate define $\eta_d:=\operatorname{sgn}(\upsilon_d)$ and the ternary comparator
+\begin{equation}
+\beta_d:=\operatorname{sgn}(|\rho_d|L_{2d}-|\upsilon_d|).
+\end{equation}
+Hence $(k_d,\epsilon_d)+(\zeta_d,\gamma_d,\eta_d,\beta_d)\mapsto(k_{2d},\epsilon_{2d})$ is exact. On the $596$ strict one-doubling control transitions, the complete piecewise sign update had zero failures.
+
+\section{Restoring labelled edges resolves the six-state ordering}
+The sorted-gap construction stores the ordering label $O$ but discards labels of the three differences. Restore
+\begin{equation}
+E_1=W-A,\qquad E_2=Q-W,\qquad E_3=A-Q,
+\end{equation}
+so $E_1+E_2+E_3=0$. For a nonzero bounded row $(u,v)$ define
+\begin{align}
+K_1&=uE_2-vE_1,\\
+K_2&=uE_3-vE_2,\\
+K_3&=uE_1-vE_3.
+\end{align}
+Then $K_1+K_2+K_3=0$. Let $N=u^2+uv+v^2$. The transform is invertible on the zero-sum plane:
+\begin{align}
+NE_1&=-(u+v)K_1-uK_2,\\
+NE_2&=uK_1-vK_2,\\
+NE_3&=vK_1+(u+v)K_2.
+\end{align}
+QR each labelled determinant by the current span $L$:
+\begin{equation}
+K_i=\kappa_iL+\rho_i.
+\end{equation}
+Since $K_1+K_2+K_3=0$, $\kappa_1+\kappa_2+\kappa_3\in\{-1,0,1\}$. Across the supplied $17$--$22$ bit controls, the first nonzero retained base-$64$ digit row together with the labelled quotient triangle and only the signs of its three remainders recovered the target absolute ordering on all $596/596$ strict one-doubling transitions. In the previous version, public generation of this order-dependent labelled packet was the remaining attachment problem.
+
+\section{Public cube-labelled replacement of the old attachment}\label{sec:cubeattachment}
+The old attachment is replaced rather than repaired. Let $\omega$ be a fixed public nontrivial cube-root multiplier for the field. From the public coordinate $x$, retain the ordinary integer QR
+\begin{equation}
+\omega x=q_cp+r,\qquad 0<r<p.
+\end{equation}
+Let the second canonical cube placement be $r_2$. The three positive public cube cells satisfy
+\begin{equation}
+x+r+r_2=\nu p,\qquad \nu\in\{1,2\}.
+\end{equation}
+Define the intrinsically labelled edge triangle
+\begin{align}
+\widetilde E_1&=r-x,\\
+\widetilde E_2&=r_2-r,\\
+\widetilde E_3&=x-r_2.
+\end{align}
+Then
+\begin{equation}
+\widetilde E_1+\widetilde E_2+\widetilde E_3=0.
+\end{equation}
+No sorting or unknown order permutation occurs.
+
+Define the public span
+\begin{equation}
+L=\max(x,r,r_2)-\min(x,r,r_2).
+\end{equation}
+Repeat the construction at the public doubled point, obtaining $\widetilde E_i'$ and $L'$. For the operational public compiler fix once and for all
+\[
+(u,v)=(1,0).
+\]
+Then $N=u^2+uv+v^2=1$, and the labelled determinant triangle reduces to
+\begin{equation}
+\widetilde K_1=\widetilde E_2,\qquad
+\widetilde K_2=\widetilde E_3,\qquad
+\widetilde K_3=\widetilde E_1.
+\end{equation}
+Thus every $\widetilde K_i$ is public and $\sum_i\widetilde K_i=0$.
+
+Retain centered span-QR at both states:
+\begin{align}
+\widetilde K_i&=\widetilde\kappa_iL+\widetilde\rho_i,\\
+\widetilde K_i'&=\widetilde\kappa_i'L'+\widetilde\rho_i'.
+\end{align}
+Now form the public cross-carry
+\begin{equation}
+\boxed{\widetilde X_i=\widetilde K_iL'-\widetilde K_i'L.}
+\end{equation}
+Its low term is
+\[
+\widetilde T_i=\widetilde\rho_iL'-\widetilde\rho_i'L.
+\]
+Since each source remainder lies in a centered half-cell,
+\[
+|\widetilde T_i|<LL'.
+\]
+Retain centered $LL'$-QR
+\begin{equation}
+\widetilde T_i=\widetilde\gamma_iLL'+\widetilde\upsilon_i,
+\qquad \widetilde\gamma_i\in\{-1,0,1\}.
+\end{equation}
+Therefore
+\begin{equation}
+\boxed{\widetilde X_i=\widetilde\zeta_iLL'+\widetilde\upsilon_i,}
+\end{equation}
+with the explicit public quotient
+\begin{equation}
+\boxed{\widetilde\zeta_i=\widetilde\kappa_i-\widetilde\kappa_i'+\widetilde\gamma_i.}
+\end{equation}
+
+Because $\sum_i\widetilde X_i=0$, define
+\begin{equation}
+\widetilde\Theta_\zeta:=\widetilde\zeta_1+\widetilde\zeta_2+\widetilde\zeta_3.
+\end{equation}
+The sum of three centered half-cell remainders crosses at most one whole $LL'$ boundary, hence
+\begin{equation}
+\boxed{\widetilde\Theta_\zeta\in\{-1,0,1\}.}
+\end{equation}
+This quotient triangle is generated directly from public cube labels and no longer inherits the old order-dependent attachment.
+
+\section{Five-state public carrier and constructive-zero Sensors}\label{sec:fivestate}
+Define the public oriented product
+\begin{equation}
+\widetilde J_\zeta=r\widetilde\zeta_2-r_2\widetilde\zeta_1.
+\end{equation}
+Retain centered $p$-QR
+\begin{equation}
+\widetilde J_\zeta=\widetilde\chi_\zeta p+\widetilde s_\zeta.
+\end{equation}
+Define a second public oriented product
+\begin{equation}
+\widetilde D_\zeta=x\widetilde\zeta_1-r\widetilde\zeta_3
+=\widetilde\delta_\zeta p+\widetilde e_\zeta.
+\end{equation}
+Using $x=\nu p-r-r_2$ and $\sum_i\widetilde\zeta_i=\widetilde\Theta_\zeta$ gives the exact cross-cancellation
+\begin{equation}
+\widetilde D_\zeta
+=\nu p\widetilde\zeta_1+\widetilde J_\zeta-r\widetilde\Theta_\zeta.
+\end{equation}
+Therefore retain
+\begin{equation}
+\widetilde s_\zeta-r\widetilde\Theta_\zeta
+=\widetilde\alpha_\zeta p+\widetilde e_\zeta.
+\end{equation}
+Since $\widetilde s_\zeta$ is centered, $0<r<p$, and $\widetilde\Theta_\zeta\in\{-1,0,1\}$, the carry is directional:
+\[
+\widetilde\Theta_\zeta=0\Rightarrow \widetilde\alpha_\zeta=0,
+\]
+\[
+\widetilde\Theta_\zeta=1\Rightarrow \widetilde\alpha_\zeta\in\{-1,0\},
+\]
+\[
+\widetilde\Theta_\zeta=-1\Rightarrow \widetilde\alpha_\zeta\in\{0,1\}.
+\]
+Hence the public packet has exactly five nominal states:
+\begin{equation}
+\boxed{
+(\widetilde\Theta_\zeta,\widetilde\alpha_\zeta)
+\in\{(0,0),(1,0),(1,-1),(-1,0),(-1,1)\}.}
+\end{equation}
+Moreover
+\begin{equation}
+\widetilde\chi_\zeta
+=\widetilde\delta_\zeta-\nu\widetilde\zeta_1-\widetilde\alpha_\zeta.
+\end{equation}
+Every quantity on the right is generated by the public cube-labelled compiler.
+
+\subsection{Sixth-carrier Sensor}
+Let
+\begin{equation}
+\widetilde A_\zeta:=\widetilde s_\zeta-r\widetilde\Theta_\zeta-\widetilde e_\zeta
+=\widetilde\alpha_\zeta p.
+\end{equation}
+QR-divide the public field boundary by the true target sixth carrier,
+\[
+p=KC+h,
+\]
+and retain its coupled remainder packet $hr_V+r_R=TC$. Multiplication by $r_V$ gives
+\begin{equation}
+r_V\widetilde A_\zeta+\widetilde\alpha_\zeta r_R
+=\widetilde\alpha_\zeta(Kr_V+T)C.
+\end{equation}
+Thus the lawful five-state symbol produces an exact $C$-remainder closure. When $r_R\ne0$, the two admissible directional candidates differ by exactly one nonzero bounded sixth remainder, so the true symbol is uniquely selected.
+
+\subsection{Constructive-zero fallback}
+If the sixth carrier returns scalar remainders $r_V=r_R=0$, do not erase the event. Retain the typed Sensor report
+\begin{equation}
+\mathsf Z_{\rm sixth}
+=\left(\Czero{V:C,\gamma_V},\Czero{R:C,\gamma_R}\right).
+\end{equation}
+This report activates the fixed-$64$ Sensor. Write the centered public boundary QR
+\begin{equation}
+p=K_{64}(64)+h_{64},\qquad -32<h_{64}\le32.
+\end{equation}
+Since $\widetilde A_\zeta=\widetilde\alpha_\zeta p$ and $\widetilde\alpha_\zeta\in\{-1,0,1\}$, the centered $64$-remainder report is
+\begin{equation}
+R_{64}(\widetilde A_\zeta)=
+\begin{cases}
+h_{64},&\widetilde\alpha_\zeta=1,\\
+\Czero{\widetilde A_\zeta:64,\gamma_{64}},&\widetilde\alpha_\zeta=0,\\
+-h_{64},&\widetilde\alpha_\zeta=-1,
+\end{cases}
+\end{equation}
+with the ordinary centered normalization understood when a sign crosses the half-cell. On the $17$-bit control, $h_{64}=-17$, so the three reports are $-17$, the typed exact zero, and $17$.
+
+The causal grammar is therefore
+\[
+\boxed{
+\text{Sensor}\longrightarrow\text{Observation}\longrightarrow\text{Report},
+}
+\]
+where a scalar zero is never taken to mean absence of state. The true-sixth constructive zero and the fixed-$64$ constructive zero are distinct indexed events even though both project to the scalar numeral $0$.
+
+\section{Public-runtime audit on the $17$--$22$ bit controls}
+The revised compiler was audited with scalar labels excluded from runtime objects. The operational row was fixed to $(u,v)=(1,0)$, so no order-derived row state entered the compiler. The public cube packet was constructed from the point coordinate, field boundary, public cube multiplier, and public doubled point. The maximal sixth carrier was generated from the public target coordinate factor exponents and the public centered $|\widetilde y|$ report.
+
+The development-session exhaustive audit reported the following results over the represented nonidentity orbit states.
+
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+bits & represented states & five-state & internal QR & fixed-64 & sixth/fallback\\
+     &                    & failures   & failures    & failures & failures\\
+\midrule
+17 & 65,172   & 0 & 0 & 0 & 0\\
+18 & 130,578  & 0 & 0 & 0 & 0\\
+19 & 262,566  & 0 & 0 & 0 & 0\\
+20 & 524,268  & 0 & 0 & 0 & 0\\
+21 & 1,050,336& 0 & 0 & 0 & 0\\
+22 & 2,098,698& 0 & 0 & 0 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The centered fixed-$64$ field-boundary remainders were
+\[
+(-17,-13,9,-13,15,-5)
+\]
+for bit lengths $17,18,19,20,21,22$, respectively, and the fixed-$64$ Sensor agreed identically with the directly compiled $\widetilde\alpha_\zeta$ report.
+
+The sixth-carrier nonzero-remainder chart versus constructive-zero fallback split, counting the represented $x$-states used by that Sensor audit, was reported as follows.
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+bits & sixth nonzero & constructive-zero fallback & nonzero fraction\\
+\midrule
+17 & 899    & 31,687  & 2.759\%\\
+18 & 1,726  & 63,563  & 2.644\%\\
+19 & 3,654  & 127,629 & 2.783\%\\
+20 & 7,207  & 254,927 & 2.749\%\\
+21 & 14,506 & 510,662 & 2.762\%\\
+22 & 28,907 & 1,020,442 & 2.755\%\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+These are finite-control implementation audits, not substitutes for the algebraic identities. Their role is to check that the public compiler is implemented without hidden scalar metadata and that the independent Sensors agree with the directly retained QR packet.
+
+\section{secp256k1 dyadic-window audit and BSGS reference cost}\label{sec:secp-audit}
+The same scalar-free public compiler was next run on secp256k1 over consecutive dyadic scalar windows
+\[
+[2^i,2^{i+1}),\qquad 4\le i\le19.
+\]
+The scalar index was used only by the external audit harness to enumerate the public point $P=[d]G$; it was deleted from the runtime object before the compiler was called. The compiler received the public point, formed its public double, constructed the cube-labelled routes, and retained the complete QR state described in Sections~\ref{sec:cubeattachment}--\ref{sec:fivestate}.
+
+Across the complete range
+\[
+16\le d<2^{20},
+\]
+the audit therefore covered
+\[
+2^{20}-16=1{,}048{,}560
+\]
+consecutive scalar positions. The reported result was
+\[
+\boxed{
+\begin{aligned}
+\text{five-state violations}&=0,\\
+\text{cross-remainder inconsistencies}&=0,\\
+\text{fixed-64 Sensor disagreements}&=0,\\
+\text{degenerate cube spans}&=0.
+\end{aligned}}
+\]
+All five lawful states occurred. Over the full secp256k1 run their observed counts were
+\[
+\begin{array}{c|r}
+(\widetilde\Theta_\zeta,\widetilde\alpha_\zeta)&\text{count}\\
+\hline
+(0,0)&893{,}430\\
+(-1,0)&38{,}768\\
+(-1,1)&38{,}958\\
+(1,0)&38{,}789\\
+(1,-1)&38{,}615
+\end{array}
+\]
+and, throughout every tested window,
+\[
+\boxed{\widetilde\zeta_j\in\{-2,-1,0,1,2\}.}
+\]
+Equivalently, the largest observed transport-quotient magnitude was
+\[
+\boxed{\max_j|\widetilde\zeta_j|=2}
+\]
+in every completed window. This is presently an empirical scale observation. The algebra developed above proves boundedness of the public transport quotient, but the sharper five-symbol alphabet has not yet been derived algebraically.
+
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$i$ & window size $2^i$ & compiler failures & max. $|\widetilde\zeta_j|$\\
+\midrule
+4--8   & 16--256             & 0 & 2\\
+9--12  & 512--4,096          & 0 & 2\\
+13--15 & 8,192--32,768       & 0 & 2\\
+16     & 65,536              & 0 & 2\\
+17     & 131,072             & 0 & 2\\
+18     & 262,144             & 0 & 2\\
+19     & 524,288             & 0 & 2\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Standard expected BSGS work on the same interval widths}
+For reference only, consider a conventional baby-step--giant-step search for one unknown scalar known to lie in an interval of width
+\[
+N=2^i.
+\]
+Set
+\[
+m=\left\lceil\sqrt{N}\right\rceil=\left\lceil2^{i/2}\right\rceil.
+\]
+Under the simple operation-count convention used here, building the baby table costs approximately $m$ group steps and a uniformly located target requires approximately $m/2$ giant steps after that table has been built. Thus the standard expected group-step reference is
+\[
+\boxed{
+C_{\mathrm{BSGS}}^{\mathrm{exp}}(i)
+\approx
+\frac32\left\lceil2^{i/2}\right\rceil.
+}
+\]
+This benchmark deliberately ignores hash-table lookup constants, storage traffic, and implementation-specific batching; it records only the familiar square-root group-operation scale.
+
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$i$ & $N=2^i$ & $m=\lceil\sqrt N\rceil$ & expected BSGS group-step scale $3m/2$\\
+\midrule
+4  & 16      & 4   & 6\\
+5  & 32      & 6   & 9\\
+6  & 64      & 8   & 12\\
+7  & 128     & 12  & 18\\
+8  & 256     & 16  & 24\\
+9  & 512     & 23  & 34.5\\
+10 & 1,024   & 32  & 48\\
+11 & 2,048   & 46  & 69\\
+12 & 4,096   & 64  & 96\\
+13 & 8,192   & 91  & 136.5\\
+14 & 16,384  & 128 & 192\\
+15 & 32,768  & 182 & 273\\
+16 & 65,536  & 256 & 384\\
+17 & 131,072 & 363 & 544.5\\
+18 & 262,144 & 512 & 768\\
+19 & 524,288 & 725 & 1,087.5\\
+\bottomrule
+\end{tabular}
+\end{center}
+If one imagines sixteen independent one-target BSGS searches, one for each tested dyadic window $i=4,\ldots,19$, the sum of these expected reference costs is approximately
+\[
+\boxed{3{,}702\text{ group steps}.}
+\]
+This number is \emph{not} an operation count for the cube-labelled method and must not be compared with the $1{,}048{,}560$ states of the exhaustive audit as though the two computations solved the same task. The secp256k1 run above exhaustively verifies a local public compiler at every state; BSGS searches for one unknown target. At the present proof stage no end-to-end scalar-recovery operation count has been established for the cube-labelled construction. The BSGS table is included solely to fix the conventional square-root reference budget for the exact $2^i$ widths used in the scale audit.
+
+\section{Current result and claim boundary}
+The revised construction now separates into four layers.
+
+\textbf{Exact algebraic layer.} Exact identities include the source/public minor construction, the ternary source selector, the positive $p$-partitions, the relative-order transport, the invertible labelled determinant transform, the cube-labelled public triangle, the public $\widetilde\zeta$ cross-carry, the ternary quotient triangle $\widetilde\Theta_\zeta$, the five-state directional carry law, and the sixth-carrier/fixed-$64$ Sensor identities.
+
+\textbf{Constructive-zero layer.} An exact remainder zero is retained with Sensor, Observation, and Report provenance. The true-sixth zero and fixed-$64$ zero are distinct closure events even when their scalar projections coincide.
+
+\textbf{Exhaustive finite-control and secp256k1 scale layer.} The old ordering resolver retained its previously reported $596/596$ strict transition success once a labelled packet was supplied. The new cube-labelled compiler was reported to close publicly with zero failures across the represented $17$--$22$ bit nonidentity orbit states. On secp256k1 it additionally reported zero failures on every state from $16$ through $2^{20}-1$, with the observed five-symbol quotient alphabet $\widetilde\zeta_j\in\{-2,-1,0,1,2\}$. The latter alphabet remains an empirical observation pending proof.
+
+\textbf{Claim boundary.} The finite controls and secp256k1 scale audit do not establish asymptotic runtime, a secp256k1 inversion theorem, or a large-curve security break. In particular, the BSGS numbers in Section~\ref{sec:secp-audit} are conventional one-target search reference costs, not claimed speedups for the present compiler. The audits establish that the formerly order-dependent public-attachment obstruction is absent in the revised cube-labelled compiler on the tested controls, while the exact identities themselves are scale-free integer statements.
+
+\section{Conclusion}
+The original construction reduced absolute-order transport to a bounded relative-order state and an exact labelled determinant packet, but left public generation of that order-dependent packet open. The present revision changes the attachment frame rather than continuing to QR-reduce the old rank-two deformation.
+
+The public cube routes supply three canonical cells $(x,r,r_2)$ satisfying $x+r+r_2=\nu p$. Their labelled edge triangle is public by construction and zero-sum. Using the fixed public row $(1,0)$ gives a public determinant triangle at each state and hence the exact transport
+\[
+\widetilde X_i=\widetilde K_iL'-\widetilde K_i'L
+=\widetilde\zeta_iLL'+\widetilde\upsilon_i.
+\]
+The quotient triangle collapses to $\widetilde\Theta_\zeta\in\{-1,0,1\}$, and a second oriented product gives the five-state packet
+\[
+(\widetilde\Theta_\zeta,\widetilde\alpha_\zeta)
+\in\{(0,0),(1,0),(1,-1),(-1,0),(-1,1)\}.
+\]
+The sixth-carrier Sensor resolves the nonzero-remainder chart. Exact sixth-remainder closure is retained as a constructive-zero report and passed to the fixed-$64$ Sensor, whose centered boundary remainder gives an independent public observation of $\widetilde\alpha_\zeta$.
+
+On the supplied $17$--$22$ bit cofactor-one controls, the development-session public-runtime audit reported zero disagreements among the direct five-state compiler, the fixed-$64$ Sensor, and the sixth-carrier/constructive-zero fallback over every represented nonidentity orbit state. On secp256k1, the same public compiler subsequently reported zero failures over all $1{,}048{,}560$ consecutive states from $16$ through $2^{20}-1$. Across that complete scale run the transport quotient remained in the five-symbol empirical alphabet $\{-2,-1,0,1,2\}$. Accordingly, the paper's previous endpoint---an open rank-two public-attachment obstruction---is replaced on these tested controls by a fully public cube-labelled QR compiler.
+
+For context, a standard one-target BSGS search on a width-$2^i$ interval has expected square-root group-step scale approximately $\tfrac32\lceil2^{i/2}\rceil$ under the convention stated in Section~\ref{sec:secp-audit}. This is included only as a reference budget for the tested interval widths; the present work does not yet supply an end-to-end scalar-recovery operation count and therefore does not claim a BSGS speedup.
+
+The next appropriate work is to derive, if possible, the observed secp256k1 bound $|\widetilde\zeta_j|\le2$ algebraically, independently reproduce the scalar-free compiler, and then continue the scale study beyond $2^{20}$ while preserving the separation between exact identities, implementation audits, and complexity claims.
+
+\begin{thebibliography}{9}
+\bibitem{sixth}
+Joseph Fredrickson, \emph{Sixth-Carrier Quotient--Remainder Closure in x-Only Elliptic-Curve Doubling: Exact Integer Identities and an Exhaustive 17-Bit Control}, September 26, 2026.
+
+\bibitem{pcl}
+Joseph Fredrickson, \emph{Primitive Constructive Logic Complete Proof}, v1.0, 2026.
+
+\bibitem{pca}
+Joseph Fredrickson, \emph{Primitive Constructive Algebra: A Pre-Coordinate Algebra of Closure, Projection, Boundary, and Causal Trace}, Draft v0.4, 2026.
+
+\bibitem{midpoint}
+Joseph Fredrickson, \emph{Constructive Midpoint Scaling I: Recursive Mersenne Carrier Transport on secp256k1}, August 2026.
+
+\bibitem{dataset}
+Causal Mathematics project dataset, \texttt{curves\_qday.json}, 2026.
+\end{thebibliography}
+
+\end{document}

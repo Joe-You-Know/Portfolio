@@ -1,0 +1,125 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.78in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref,xcolor,microtype}
+\hypersetup{colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{remark}{Remark}
+\newcommand{\qrrem}[2]{\operatorname{rem}_{#2}(#1)}
+\newcommand{\QR}{\operatorname{QR}}
+\title{Positional QR Against a Near-Power Boundary:\\[2pt]\large A Bounded Carry, a Scalar-Sensitive Lift, and the Missing Origin Digit}
+\author{Causal Mathematics --- Research Addendum v4.9}
+\date{3 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We test whether two public integer quotient--remainder (QR) reports, $d^jh$ against $p$ and $d^jp$ against a shifted base-$d$ boundary, can yield a phase carrier for the exponent in $d^x=Qp+h$. The second report is a tautological digit shift. Holding $p$ fixed and exploiting $d^k=p+B$ instead yields an exact bounded public carry. An independent higher-precision QR computation produces a genuine nonzero coefficient of $x$, but also retains the unknown source quotient digit. We prove that the usual forward-shift cross-cancellation removes that digit only by removing $x$ as well. Exact prime-order controls support both statements; no blind discrete-logarithm recovery is claimed.
+\end{abstract}
+
+\section{Shifted prime digits and a fixed-boundary carrier}
+Let $p>1$, $d>1$, $0<h<p$ and $\gcd(p,d)=1$. Write the fixed base-$d$ representation $p=ad^m+b$ with $0\le b<d^m$ and $1\le a<d$. The digit-leading report at depth $j$ is identically
+\begin{equation}
+ d^jp=ad^{m+j}+bd^j.
+ \label{shift}
+\end{equation}
+Hence choosing $m_j=m+j$ yields $A_j=a$ and $B_j=bd^j$; these are not new prime-boundary crossings. In particular, comparing $d^jh$ with this moving boundary does not change the ratio $h/p$.
+
+Now suppose the \emph{fixed} boundary has a near-power certificate $d^k=p+B$, $0<B<p$. Retain every full quotient:
+\begin{equation}
+ d^jh=Q_jp+r_j,\qquad 0<r_j<p.
+\end{equation}
+\begin{theorem}[bounded cross-boundary carry]
+For every $j\ge0$,
+\begin{equation}
+ \boxed{\ C_j:=Q_{j+k}-B Q_j-d^jh
+ =\left\lfloor\frac{Br_j}{p}\right\rfloor,\qquad 0\le C_j<B.\ }
+ \label{carry}
+\end{equation}
+\end{theorem}
+\begin{proof}
+Multiply $d^jh=Q_jp+r_j$ by $d^k=p+B$, obtaining
+\[
+ d^{j+k}h=p(d^jh+B Q_j)+B r_j.
+\]
+The ordinary QR of $B r_j$ against $p$ produces quotient $C_j$ and the remainder $r_{j+k}$, proving the identity with every full quotient retained.
+\end{proof}
+
+\section{How much of the positional word is already public?}
+Let $W_m=\lfloor d^mh/p\rfloor$ and $d^mh=W_mp+r_m$, $0<r_m<p$. Then
+\begin{equation}
+ \frac{W_mp}{d^m}<h<\frac{(W_m+1)p}{d^m}.
+\end{equation}
+If $d^m>p$, this interval has length less than one, so its unique integer is
+\begin{equation}
+ \boxed{\ h=\left\lfloor\frac{(W_m+1)p-1}{d^m}\right\rfloor.\ }
+ \label{reconstructh}
+\end{equation}
+Thus a finite carry word of roughly $\lceil\log_d p\rceil$ digits exactly determines the \emph{target remainder} $h$. This is an exact preservation of positional information; it does not yet decode the index $x$ of $h$ along the orbit $1,d,d^2,\ldots$.
+
+The near-power carry of Eq.~\eqref{carry} is not a universal affine phase label. In the prime-period control below, the matrix with constant column and 22 near-power carry columns has rank 23 against the prime return length $T$, whereas appending the true canonical exponent has rank 24. A second test also includes the 22 ordinary base-$d$ carries; the corresponding ranks are 34 and 35. These finite rank witnesses rule out the tested fixed affine decoders, \emph{not} nonlinear positional decoders.
+
+\section{A higher-precision QR with a genuine exponent coefficient}
+Let $p$ be prime and $T$ the first positive return length of $d$ against $p$. Define the exact integers
+\begin{equation}
+ d^T=Dp+1,\qquad h^T=F_hp+1,
+ \label{higher}
+\end{equation}
+where the second equality holds whenever $h$ is in the power orbit. Their digits $\qrrem{D}{p}$ and $\qrrem{F_h}{p}$ are obtained by exponentiation using complete QR against $p^2$; no unknown exponent is needed.
+
+For a genuine target $d^x=Qp+h$, the two expansions of $d^{Tx}$, keeping all terms through the first $p$-quotient digit, yield
+\begin{equation}
+ \boxed{\ xD=F_h+TQv_h+Zp,\qquad h v_h=1+z p.\ }
+ \label{origin}
+\end{equation}
+Here $Z,z$ are integers and $v_h$ is a Euclidean inverse certificate. The coefficient $D$ of $x$ can be nonzero against $p$. Equation~\eqref{origin} is \emph{source sensitive}, but the retained digit $\qrrem{Q}{p}$ is not determined by $(p,d,h)$ using the preceding local shifts.
+
+To see why adding a forward shift does not remove $Q$ while retaining $x$, write $dh=cp+h_1$. Then the genuine full source quotient at exponent $x+1$ is $Q_1^{\mathrm{source}}=dQ+c$. Apply Eq.~\eqref{origin} at both source exponents, multiply the resulting integer relations by $dh$ and $h_1$, and subtract. The unknown $Q$ cancels, but so does $x$, leaving the public certificate
+\begin{equation}
+ \boxed{\ h_1F_{h_1}-dhF_h+Tc-h_1D=Wp.\ }
+ \label{public}
+\end{equation}
+This identity holds for every genuine source power and depends only on public QR data. It is \emph{not} an independently calibrated phase equation.
+
+\section{Exact finite-control audit}
+We used the prime-boundary control
+\[
+ p=4\,194\,287=4^{11}-17,\qquad d=4,\quad B=17,
+ \quad T=2\,097\,143\text{ (prime)},\quad p-1=2T.
+\]
+The source order is $T$ because $d^T$ has remainder $1$ against $p$ and $d\ne1$. At the independently planted exponent $x=12\,345$, the public target is $h=2\,332\,569$, and the first six carry digits in Eq.~\eqref{carry} are
+\[
+ (C_0,\ldots,C_5)=(9,3,15,10,6,8).
+\]
+At the $p^2$ level the source-sensitive certificate has the following digit values:
+\[
+ \begin{array}{c|r}
+ \text{Quantity}&\text{Value}\\\hline
+ \qrrem{D}{p}&2\,701\,445\\
+ \qrrem{F_h}{p}&2\,858\,591\\
+ \qrrem{Q}{p}&2\,028\,590\\
+ \qrrem{xD}{p}&562\,588
+ \end{array}
+\]
+The right-hand side of Eq.~\eqref{origin}, including the source quotient digit, has the same bounded remainder $562\,588$. The shift identity Eq.~\eqref{public} holds independently.
+
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Exact verification & Passed \\
+\midrule
+Moving-prime shift identities &184/184\\
+Bounded near-power carry identities &184/184\\
+Recovery of $h$ from its 11-digit carry word &8/8\\
+Source-sensitive $p^2$ and forward-shift identities &256/256\\
+Affine rank with 22 near-power carries &23 $\to$ 24 after adding $x$\\
+Affine rank with 44 combined carries &34 $\to$ 35 after adding $x$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The augmented ranks were computed by exact Euclidean elimination against the prime $T$ on 110 independently generated known-exponent controls. They are countercertificates to the tested \emph{affine} phase laws only. Nonorbit remainders also satisfy the fixed-boundary carry identity; for example, $h=5$ and $h=11$ each have $h^T$ remainder $p-1$, not $1$.
+
+\section{Next acceptance criterion}
+The fixed-boundary carrier $C_j$ meets the public-computability requirement. The higher-precision identity has a nonzero source coefficient, but retains the unknown source-quotient digit $\qrrem{Q}{p}$. A successful new construction must publicly determine that digit, or cross-cancel it against an \emph{independently constructed} integer constraint while retaining a nonzero coefficient of $x$.
+
+This separates three claims: deterministic power propagation is established; bounded public QR signatures are established; a general blind absolute-phase decoder is not yet established. The next search should be for a second, noncommuting \emph{origin-calibrated lift}, not another shift of Eq.~\eqref{public}.
+\end{document}

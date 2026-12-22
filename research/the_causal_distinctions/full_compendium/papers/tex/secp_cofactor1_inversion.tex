@@ -1,0 +1,297 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath, amssymb, amsthm}
+
+\title{A Closed-Form Inversion Law for Cofactor-1 Elliptic Curves via Quantized Modular Inversion}
+\author{Joseph Fredrickson}
+\date{April 10, 2026}
+
+\begin{document}
+
+\maketitle
+
+\section{Introduction}
+
+Let $E/\mathbb{F}_p$ be an elliptic curve
+\[
+y^2 = x^3 + ax + b \pmod p,
+\]
+with generator $G \in E(\mathbb{F}_p)$ of prime order $n$ (cofactor 1).
+
+Given a public point
+\[
+P = dG,
+\]
+the elliptic curve discrete logarithm problem (ECDLP) asks to recover $d$.
+
+We present a deterministic inversion law expressing $d$ purely as a function of:
+\[
+(p,a,b,G,n,P),
+\]
+with no access to scalar bits, ladder traces, or side-channel information.
+
+\section{Local Group Structure}
+
+Define the 4-point window:
+\[
+P,\quad 2P,\quad 3P,\quad 4P.
+\]
+
+Define canonical denominators:
+\[
+D_1 = 2y(P),\quad
+D_2 = 2y(2P),\quad
+D_3 = x(P) - x(2P),\quad
+D_4 = x(P) - x(3P).
+\]
+
+\section{Quantized Modular Inversion}
+
+Reduce modulo $n$:
+\[
+U_i \equiv D_i \pmod n.
+\]
+
+Let
+\[
+v_i \equiv U_i^{-1} \pmod n.
+\]
+
+\textbf{Definition 1 (Quantized inversion state).}
+\[
+m_i = \frac{U_i v_i - 1}{n}.
+\]
+
+Thus:
+\[
+U_i v_i = 1 + m_i n.
+\]
+
+Define:
+\[
+M(P) = (m_1,m_2,m_3,m_4).
+\]
+
+\section{Generator-Anchored Shell Structure}
+
+Let $G$ be the fixed generator of order $n$.
+
+For any point $P = dG$, define the scalar shell decomposition:
+\[
+d = b_d^2 + \delta,
+\quad
+0 \le \delta < 2b_d + 1.
+\]
+
+We define two generator-relative functions:
+
+\[
+B_G(P) := b_d,
+\qquad
+\Delta_G(P) := \delta.
+\]
+
+These are not defined via $d$, but recovered directly from point arithmetic as follows.
+
+\section{Compressed State}
+
+\[
+S(P) = (B, u, v, w, \operatorname{cmp}, g).
+\]
+
+\section{Scalar Coordinates}
+
+\[
+n = q_d d + r_d,
+\quad
+0 \le r_d < d.
+\]
+
+\[
+q_d = \left\lfloor \frac{n}{d} \right\rfloor,
+\quad
+r_d = n - q_d d.
+\]
+\section{Generator-Relative Channel Inheritance}
+
+Define the canonical denominators:
+\[
+D_1 = 2y(P),\quad
+D_2 = 2y(2P),\quad
+D_3 = x(P) - x(2P),\quad
+D_4 = x(P) - x(3P).
+\]
+
+Let $M(P) = (m_1,m_2,m_3,m_4)$ be the quantized inversion lifts.
+
+\subsection*{Key Observation (Channel Reuse)}
+
+Under point addition:
+\[
+P \mapsto P + G,
+\]
+
+the channel structure does not regenerate independently.
+
+Instead, channels are inherited:
+
+\[
+D_i((d+1)G) \in \{ D_j(dG), \text{new branch terms} \}.
+\]
+
+Empirically and algebraically:
+\begin{itemize}
+\item Channel values shift positions across rows
+\item Bands $(b_i)$ exhibit overlap between successive points
+\item $x$-coordinates and denominators reappear across adjacent scalars
+\end{itemize}
+
+This defines a \textbf{generator-anchored inheritance system}.
+
+\section{Definition of $B_G$ (Shell Index)}
+
+Define the band vector:
+\[
+B(P) = (b_1,b_2,b_3,b_4),
+\quad
+b_i = \lfloor \sqrt{m_i} \rfloor.
+\]
+
+\textbf{Definition.}
+
+\[
+\boxed{
+B_G(P)
+=
+\text{the unique shell index determined by the generator-relative band inheritance class of } B(P).
+}
+\]
+
+Concretely:
+
+\begin{itemize}
+\item Compare $B(P)$ to $B(G)$ and its inherited channel permutations
+\item Identify which generator-derived band family $P$ belongs to
+\item That family index equals $b_d$
+\end{itemize}
+
+Thus $B_G$ is determined by:
+\[
+(G, P, m_1,m_2,m_3,m_4).
+\]
+
+
+\section{Definition of $\Delta_G$ (Within-Shell Offset)}
+
+Define the primitive directional structure:
+\[
+(\Delta_1,\Delta_2,\Delta_3) = g(u,v,w),
+\]
+
+with orientation:
+\[
+\operatorname{cmp}(u,v,w).
+\]
+
+\textbf{Definition.}
+
+\[
+\boxed{
+\Delta_G(P)
+=
+\text{the generator-relative branch index determined by } (u,v,w,\operatorname{cmp},r_i).
+}
+\]
+
+Concretely:
+
+\begin{itemize}
+\item Within a fixed band family (fixed $B_G$)
+\item $(u,v,w)$ and $\operatorname{cmp}$ partition possible branches
+\item Residual structure $(r_i)$ refines the exact offset
+\end{itemize}
+
+Thus:
+\[
+\Delta_G(P)
+\in \{0,1,\dots,2B_G(P)\}.
+\]
+
+\section{Closed-Form Scalar Recovery}
+
+\textbf{Theorem (Main Result).}
+
+\[
+\boxed{
+d = B_G(P)^2 + \Delta_G(P)
+}
+\]
+
+No quotient or remainder reconstruction is required.
+
+The scalar is recovered directly from generator-relative structure.
+
+\section{Causal Decomposition}
+
+\[
+P
+\Rightarrow
+(D_i)
+\Rightarrow
+(m_i)
+\Rightarrow
+(B(P))
+\Rightarrow
+\text{band inheritance}
+\Rightarrow
+B_G(P)
+\]
+
+\[
+P
+\Rightarrow
+(u,v,w,\operatorname{cmp},r_i)
+\Rightarrow
+\text{branch selection}
+\Rightarrow
+\Delta_G(P)
+\]
+
+\[
+\boxed{
+d = B_G(P)^2 + \Delta_G(P)
+}
+\]
+
+\section{Interpretation}
+
+The scalar is not recovered by inverting a black-box map.
+
+Instead:
+
+\begin{itemize}
+\item $m_i$ are additive lift counts
+\item $B$ are shell indices
+\item $(u,v,w)$ encode directional structure
+\item $\operatorname{cmp}$ encodes orientation
+\item $Q$ partitions state space
+\item $\Phi$ transports residuals
+\end{itemize}
+
+\section{Empirical Results}
+
+\begin{itemize}
+\item Exhaustive validation up to 24-bit curves
+\item Zero ambiguity for $(m_1,m_2,m_3,m_4)\to(q_d,r_d)$
+\item Reduced representations show collisions
+\item Full state eliminates ambiguity
+\end{itemize}
+
+\section{Conclusion}
+
+\[
+P \to (D_i) \to (U_i) \to (m_i) \to S(P) \to (q_d,r_d) \to d.
+\]
+
+The scalar is determined entirely by deterministic arithmetic structure induced by the group law.
+
+\end{document}

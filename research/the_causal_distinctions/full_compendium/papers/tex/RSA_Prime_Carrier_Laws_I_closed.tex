@@ -1,0 +1,1831 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!55!black,
+  citecolor=blue!55!black,
+  urlcolor=blue!55!black,
+  pdftitle={RSA Prime Carrier Laws I: Fixed-Length Carry Collapse and Ground-4 Closed-State Transport},
+  pdfauthor={Joseph Fredrickson}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\g}{\operatorname{gcd}}
+\newcommand{\QR}{\operatorname{QR}}
+\newcommand{\Tcal}{\mathcal T}
+\newcommand{\Scal}{\mathcal S}
+\newcommand{\Ccal}{\mathcal C}
+\newcommand{\Rcal}{\mathcal R}
+\newcommand{\Sep}{\operatorname{Sep}}
+
+\title{\textbf{RSA Prime Carrier Laws I}\\[0.4em]
+\large Root-Defined Product Length, Fixed-Length Carry Collapse,\\
+Unreduced Ratio Indexing, and Ground-4 Closed-State Transport}
+\author{Joseph Fredrickson\\Independent Researcher}
+\date{September 4, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $N=pq$ be a two-prime RSA modulus with $p<q$ and primes chosen on the conventional comparable bit scale.  The public integer roots
+\[
+ c=\floor{N^{1/3}},\qquad s=\floor{\sqrt N}
+\]
+place the smaller prime in the finite root-defined carrier
+\[
+ c<p\le s,
+\]
+so the natural whole
+\[
+ \boxed{L=s-c}
+\]
+is known exactly before any local factor coordinate is read.
+
+This paper develops two complementary exact constructions.  First, fixed square/cubic quotient--remainder carry families over a declared length collapse to closed polynomial reports.  In particular, from
+\[
+ N=p(p+d)+r
+\]
+one obtains
+\[
+ r+L(d+L)=\Gamma_L(p-L)+r_L,
+\]
+so the full $L$-step square carry family is replaced by one quadratic evaluation and one endpoint QR normalization.
+
+Second, ratios are retained as unreduced natural pairs.  Thus $2{:}4$ and $1{:}2$ are distinct indexed constructive reports even though they have the same scalar fraction.  For a fixed whole $L$, the complete ratio row is
+\[
+ \mathscr R_L(j)=j:(L-j),
+\]
+with direct triangular address
+\[
+ \boxed{I_L(j)=T_{L-2}+j-1},\qquad T_m=\frac{m(m+1)}2,
+\]
+and inverse $j=I_L-T_{L-2}+1$.  No preceding ratio cells are required.
+
+The decisive closure is the ground-$4$ multiplication state.  With unreduced legs $P:Q$, define
+\[
+ H=P+Q-4,\qquad D=Q-P,\qquad M=PQ.
+\]
+Then
+\[
+ \boxed{(H+4)^2-D^2=4M}
+\]
+and the complete state is recovered from $(H,D,M)$.  General leg translation $(P,Q)\mapsto(P+u,Q+v)$ induces the single closed update
+\[
+ \boxed{
+ \mathcal T_{u,v}(H,D,M)=
+ \left(
+ H+u+v,\;D+v-u,\;
+ M+\frac{(u+v)(H+4)+(u-v)D}{2}+uv
+ \right).
+ }
+\]
+Its fixed-whole specialization $(u,v)=(r,-r)$ is
+\[
+ \boxed{
+ (H,D,M)\stackrel{r}{\longmapsto}
+ (H,D-2r,M+rD-r^2).
+ }
+\]
+The translations compose additively, so the unreduced multiplication ancestry is compiled by binary decomposition of $P-2$ and $Q-2$ while carrying one state only.  The public natural word is independently accumulated by $X_{k+1}=2X_k+b_k$ from $\operatorname{bin}(N)$, and product closure is the typed equality $M=X=N$.
+
+The logarithmic interpretation is exact but need not evaluate transcendental logarithms: each multiplicative displacement is retained as an anchored unreduced ratio $P':P$.  The root-chart image of the same state is
+\[
+ \boxed{(P-c):(s-P)=j:(L-j).}
+\]
+Thus the ground-$4$ multiplication ledger, the anchored logarithmic ledger, and the RSA root carrier are coordinate views of one retained construction.
+
+Computational verification on planted RSA-scale products through 8192-bit moduli confirms the closed-state identities with state count identically one.  A dense 8192-bit stress fixture used a 4096-bit coordinate width and 3037 nonzero binary translation blocks; the compressed single-state transport completed in about $21$ ms in ordinary Python on the test environment.  These timings are implementation measurements, not unit-cost bit-complexity claims.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+\section{Purpose and relation to earlier constructive factoring work}
+
+Constructive Factoring Laws I developed the square-shell product report
+\[
+N=x(x+k_x)+r_x
+\]
+and the exact zero-remainder factor criterion \cite{factoringlawsI}.  Earlier Constructive Shell Factorization work established exact residue-lane and linear-fractional divisor surfaces, while Primitive Constructive Logic supplied the retained quotient--remainder and ratio interpretation used here \cite{csfv9,pcl2026}.  The present paper isolates a more specific RSA-scale construction.
+
+The key change is conceptual.  The cubic and square roots are not treated as competing approximations to the unknown prime.  They are public endpoints of one finite natural-number carrier.  Once
+\[
+c=\floor{N^{1/3}},\qquad s=\floor{\sqrt N}
+\]
+are known, the length
+\[
+\boxed{L=s-c}
+\]
+is known exactly.  The purpose of the present work is to determine what product and carry information can be transported across that known carrier without expanding $L$ unit states, $\sqrt L$ child blocks, or any other transversal family.
+
+The central result is that the carry fan generated by the product geometry is polynomial in the fixed step index.  Its entire contribution therefore admits a closed sum.  In the square law this closed sum is simply $L(d+L)$.  In the cubic companion, fixed power sums through degree three suffice.  This removes a large class of apparent fan-out costs from the carrier-propagation problem.
+
+\section{Constructive QR setting}
+
+For positive integers $A,B$, complete QR extraction is written
+\[
+A=qB+r,\qquad 0\le r<B.
+\]
+The quotient $q$ and remainder $r$ are retained together with the divisor carrier $B$.  A ratio is likewise retained as a finite relation before any scalar decimal projection.  Exact closure is the typed zero-remainder event associated with the declared carrier.
+
+The present paper uses ordinary integer algebra for proofs.  Its constructive content lies in refusing to discard the carrier and remainder ancestry once an equality has been scalarized.
+
+\subsection{Retained ratios and source-complete zero}
+
+Primitive Constructive Logic treats a ratio as a source-retaining division report rather than only its final scalar fraction \cite{pcl2026,modinv2026}.  For the present paper the fundamental indexed object is the unreduced natural pair
+\[
+ \boxed{A:B.}
+\]
+A scalar fraction, decimal value, or primitive reduction is a projection of this object; it is not its identity.  In particular,
+\[
+ \boxed{2:4\neq_C1:2}
+\]
+even though $2/4=1/2$ after scalar projection.
+
+A complete retained ratio may be represented schematically by
+\[
+ \boxed{\Rcal(A,B)=(A,B;\,q,r,\gamma)},
+\]
+where
+\[
+ A=qB+r,\qquad 0\le r<B,
+\]
+and $\gamma$ denotes the declared grouping/extraction ancestry.  Common replication is therefore retained in the pair itself unless an explicit projection is requested.
+
+Likewise, exact division produces a source-complete zero report
+\[
+ \boxed{0_{A:B,\gamma}}
+\]
+rather than an untyped occurrence of the scalar symbol $0$.
+
+\begin{definition}[Unreduced indexed ratio]\label{def:unreducedratio}
+For $A,B\in\N_{>0}$ the constructive ratio word is the ordered natural pair $A:B$ without automatic cancellation.  The primitive reduction
+\[
+ (A:B)\mapsto\left(\frac{A}{g}:\frac{B}{g}\right),\qquad g=\gcd(A,B),
+\]
+is an optional scalar-orientation projection and may not replace the indexed source object when ancestry matters.
+\end{definition}
+
+\begin{theorem}[Triangular ratio index]\label{thm:ratioindex}
+Order positive natural ratios by their fixed whole $S=A+B$ and then by increasing first leg $A$.  Their zero-based global index is
+\[
+ \boxed{I(A:B)=T_{A+B-2}+A-1,\qquad T_m=\frac{m(m+1)}2.}
+\]
+Conversely, for a declared row whole $S$,
+\[
+ \boxed{A=I-T_{S-2}+1,\qquad B=S-A.}
+\]
+Hence an unreduced ratio cell is random-access; ratios preceding it need not be evaluated.
+\end{theorem}
+
+\begin{remark}[Projection ambiguity is not constructive ambiguity]
+If several complete reports have the same low modular or scalar image, that coincidence does not make the reports identical.  A projection fiber is created by discarding retained coordinates; it is not a computational instruction to enumerate its members.
+\end{remark}
+
+\begin{definition}[Complete product report]
+A complete product report is a tuple
+\[
+\boxed{\Ccal=(p,d,r)}
+\]
+satisfying
+\[
+\boxed{N=p(p+d)+r},\qquad 0\le r<p.
+\]
+Here $p$ is the lower carrier, $p+d$ is its whole quotient companion, and $r:p$ is the retained residual ratio.
+\end{definition}
+
+At exact factor closure, $r=0$ and
+\[
+N=p(p+d).
+\]
+Thus $d$ is the factor gap at the closing carrier.
+
+\section{The RSA root-carrier law}
+
+The cube-to-square carrier follows from a simple scale inequality.
+
+\begin{theorem}[Root bracket under the RSA scale condition]\label{thm:rootbracket}
+Let
+\[
+N=pq,\qquad 1<p<q,
+\]
+and assume
+\[
+\boxed{q<p^2.}
+\]
+Then
+\[
+\boxed{N^{1/3}<p<\sqrt N.}
+\]
+Consequently, with
+\[
+c=\floor{N^{1/3}},\qquad s=\floor{\sqrt N},
+\]
+one has
+\[
+\boxed{c<p\le s.}
+\]
+\end{theorem}
+
+\begin{proof}
+Because $q<p^2$,
+\[
+N=pq<p^3,
+\]
+so $N^{1/3}<p$.  Because $p<q$,
+\[
+p^2<pq=N,
+\]
+so $p<\sqrt N$.  Taking integer floors gives $c<p\le s$.
+\end{proof}
+
+\begin{corollary}[Same-bit-length RSA primes]
+Suppose $p$ and $q$ are distinct $m$-bit primes with $m\ge3$ and $p<q$.  Then $q<p^2$, so Theorem~\ref{thm:rootbracket} applies.
+\end{corollary}
+
+\begin{proof}
+An $m$-bit prime satisfies
+\[
+2^{m-1}\le p<q<2^m.
+\]
+Hence
+\[
+p^2\ge2^{2m-2}>2^m>q
+\]
+for $m\ge3$.
+\end{proof}
+
+\begin{definition}[RSA root carrier]
+For a modulus satisfying Theorem~\ref{thm:rootbracket}, define
+\[
+\boxed{L=s-c.}
+\]
+The smaller prime can be represented uniquely as
+\[
+\boxed{p=c+x=s-a}
+\]
+with
+\[
+\boxed{x+a=L},\qquad x,a\in\N_0.
+\]
+\end{definition}
+
+The important point is that $L$ is public.  The unknown factor does not create the carrier length; it is an interior whole closure of a carrier whose endpoints and total length are already fixed by $N$.
+
+\section{Square shell and normalized excess}
+
+Set
+\[
+\boxed{\Delta_2=N-s^2.}
+\]
+Since $s=\floor{\sqrt N}$,
+\[
+0\le\Delta_2\le2s.
+\]
+Resolve the square defect against $s$:
+\[
+\boxed{\Delta_2=ks+\rho},\qquad 0\le\rho<s.
+\]
+Then
+\[
+\boxed{N=s(s+k)+\rho.}
+\]
+
+The normalized square product is
+\[
+\boxed{\frac{N}{s^2}=1+\frac{\Delta_2}{s^2}.}
+\]
+If
+\[
+\mathcal R:=\frac{\Delta_2}{s^2},
+\]
+then the product ratio may be retained as
+\[
+\boxed{1:(1+\mathcal R).}
+\]
+For a true factorization $N=pq$,
+\[
+\boxed{1+\mathcal R=\frac{p}{s}\frac{q}{s}.}
+\]
+Thus the square shell normalizes the large product to a $1{:}1$ carrier plus one finite retained excess.
+
+\section{Crossed square and cubic reports on one interior carrier}
+
+Let
+\[
+p=c+x=s-a,
+\]
+so $x+a=L$.
+
+\begin{theorem}[Square interior report]\label{thm:squareinterior}
+For every interior carrier $p=s-a$,
+\[
+\boxed{N=p(s+a)+(\Delta_2+a^2).}
+\]
+\end{theorem}
+
+\begin{proof}
+Since
+\[
+(s-a)(s+a)=s^2-a^2,
+\]
+one has
+\[
+p(s+a)+(\Delta_2+a^2)=s^2+\Delta_2=N.
+\]
+\end{proof}
+
+Define
+\[
+\boxed{E_2(a):=\Delta_2+a^2.}
+\]
+At factor closure, $p\mid N$, so $p\mid E_2(a)$.
+
+Now set
+\[
+\boxed{\Delta_3=N-c^3.}
+\]
+
+\begin{theorem}[Cubic interior report]\label{thm:cubicinterior}
+For every interior carrier $p=c+x$,
+\[
+\boxed{N=p(c^2-cx+x^2)+(\Delta_3-x^3).}
+\]
+\end{theorem}
+
+\begin{proof}
+Use
+\[
+(c+x)(c^2-cx+x^2)=c^3+x^3.
+\]
+Then
+\[
+p(c^2-cx+x^2)+(\Delta_3-x^3)=c^3+\Delta_3=N.
+\]
+\end{proof}
+
+Define
+\[
+\boxed{E_3(x):=\Delta_3-x^3.}
+\]
+At factor closure, $p\mid E_3(x)$.
+
+\begin{theorem}[Crossed root-shell compatibility]\label{thm:crossed}
+With $x+a=L$ and $p=c+x=s-a$,
+\[
+\boxed{E_3(x)-E_2(a)=p\,H_L(x),}
+\]
+where
+\[
+\boxed{H_L(x)=2L-c^2+cx+c-x^2-x.}
+\]
+\end{theorem}
+
+\begin{proof}
+The two reports are
+\[
+N=pQ_2+E_2=pQ_3+E_3,
+\]
+with
+\[
+Q_2=s+a,\qquad Q_3=c^2-cx+x^2.
+\]
+Hence
+\[
+E_3-E_2=p(Q_2-Q_3).
+\]
+Substituting $s=c+L$ and $a=L-x$ gives the stated polynomial $H_L(x)$.
+\end{proof}
+
+Thus the square and cubic residuals are not independent branches.  They are two reports on the same carrier, with an exact public polynomial difference.
+
+\section{Fixed-Length Carry Collapse Law}
+
+We now isolate the main law independently of the roots.
+
+\begin{theorem}[Fixed-Length Carry Collapse Law]\label{thm:flcc}
+Suppose
+\[
+\boxed{N=p(p+d)+r},\qquad 0\le r<p,
+\]
+and let $L$ be a declared natural length satisfying $0\le L<p$.  Define
+\[
+\boxed{M_L=r+L(d+L).}
+\]
+QR-resolve
+\[
+\boxed{M_L=\Gamma_L(p-L)+r_L},\qquad 0\le r_L<p-L.
+\]
+Then
+\[
+\boxed{N=(p-L)\bigl(p+d+L+\Gamma_L\bigr)+r_L.}
+\]
+\end{theorem}
+
+\begin{proof}
+The symmetric displaced product satisfies
+\[
+(p-L)(p+d+L)=p(p+d)-L(d+L).
+\]
+Therefore
+\[
+\begin{aligned}
+N-(p-L)(p+d+L)
+&=p(p+d)+r-p(p+d)+L(d+L)\\
+&=r+L(d+L)=M_L.
+\end{aligned}
+\]
+Now substitute the QR decomposition
+\[
+M_L=\Gamma_L(p-L)+r_L.
+\]
+Then
+\[
+N=(p-L)(p+d+L)+\Gamma_L(p-L)+r_L,
+\]
+which factors as claimed.
+\end{proof}
+
+\begin{corollary}[Endpoint quotient and remainder]
+The canonical quotient and remainder of $N$ against $p-L$ are
+\[
+\boxed{\floor{N/(p-L)}=p+d+L+\Gamma_L},
+\]
+\[
+\boxed{N\bmod(p-L)=r_L.}
+\]
+\end{corollary}
+
+\begin{corollary}[Exact factor closure]
+The displaced carrier $p-L$ is a divisor of $N$ if and only if
+\[
+\boxed{r_L=0.}
+\]
+At closure the complementary factor is
+\[
+\boxed{q=p+d+L+\Gamma_L.}
+\]
+\end{corollary}
+
+\section{Why the carry fan collapses}
+
+The theorem may be viewed as the closed form of an apparently long sequence of unit transports.
+
+\begin{definition}[Raw symmetric defect]
+For $0\le t<p$, define
+\[
+\boxed{E_t:=N-(p-t)(p+d+t).}
+\]
+\end{definition}
+
+\begin{lemma}[Quadratic raw defect]\label{lem:Et}
+\[
+\boxed{E_t=r+t(d+t).}
+\]
+\end{lemma}
+
+\begin{proof}
+Apply the same product subtraction used in Theorem~\ref{thm:flcc} with $L=t$.
+\end{proof}
+
+\begin{lemma}[Arithmetic carry increment]
+The raw defect increments satisfy
+\[
+\boxed{E_{t+1}-E_t=d+2t+1.}
+\]
+\end{lemma}
+
+\begin{proof}
+From Lemma~\ref{lem:Et},
+\[
+\begin{aligned}
+E_{t+1}-E_t
+&=(t+1)(d+t+1)-t(d+t)\\
+&=d+2t+1.
+\end{aligned}
+\]
+\end{proof}
+
+\begin{theorem}[No-fan sum]\label{thm:nofan}
+For fixed $L$,
+\[
+\boxed{E_L-r=\sum_{t=0}^{L-1}(d+2t+1)=L(d+L).}
+\]
+\end{theorem}
+
+\begin{proof}
+Use
+\[
+\sum_{t=0}^{L-1}1=L,\qquad
+\sum_{t=0}^{L-1}t=\frac{L(L-1)}2.
+\]
+Then
+\[
+\sum_{t=0}^{L-1}(d+2t+1)
+=Ld+L(L-1)+L=L(d+L).
+\]
+\end{proof}
+
+The significance is computationally specific: the $L$ intermediate raw carry equations are not unrelated equations.  They are one arithmetic progression.  Their total contribution is determined by the known length $L$ and the initial product state.
+
+\section{Exact block collapse for a known QR length}
+
+Suppose the fixed length is itself QR-resolved as
+\[
+\boxed{L=AB+R},\qquad 0\le R<B.
+\]
+There is no need to materialize the $A$ complete $B$-blocks merely to accumulate their raw carry contribution.
+
+\begin{theorem}[Complete block fan collapse]\label{thm:blockfan}
+For $i=0,\ldots,A-1$,
+\[
+\boxed{E_{(i+1)B}-E_{iB}=B\bigl(d+(2i+1)B\bigr).}
+\]
+Consequently,
+\[
+\boxed{E_{AB}-r=AB(d+AB).}
+\]
+\end{theorem}
+
+\begin{proof}
+From $E_t=r+t(d+t)$,
+\[
+\begin{aligned}
+E_{(i+1)B}-E_{iB}
+&=(i+1)B\bigl(d+(i+1)B\bigr)-iB(d+iB)\\
+&=B\bigl(d+(2i+1)B\bigr).
+\end{aligned}
+\]
+Summing over $i$ gives
+\[
+ABd+B^2\sum_{i=0}^{A-1}(2i+1).
+\]
+Since
+\[
+\boxed{1+3+5+\cdots+(2A-1)=A^2,}
+\]
+the result is $ABd+A^2B^2=AB(d+AB)$.
+\end{proof}
+
+\begin{corollary}[Remainder tail]
+For $L=AB+R$,
+\[
+\boxed{E_L-r=AB(d+AB)+R(d+2AB+R).}
+\]
+Equivalently,
+\[
+\boxed{L(d+L)=AB(d+AB)+R(d+2AB+R).}
+\]
+\end{corollary}
+
+Thus the QR decomposition of a fixed length does not create $A$ unrelated carry problems.  The complete quotient fan is already a closed polynomial sum, followed by one bounded remainder tail.
+
+\section{Semigroup form of fixed-length transport}
+
+Define the endpoint transport
+\[
+\boxed{\Tcal_L(p,d,r)=(p_L,d_L,r_L)}
+\]
+by
+\[
+p_L=p-L,
+\]
+\[
+M_L=r+L(d+L)=\Gamma_Lp_L+r_L,
+\]
+\[
+d_L=d+2L+\Gamma_L.
+\]
+Then
+\[
+N=p_L(p_L+d_L)+r_L.
+\]
+
+\begin{theorem}[Composition law]\label{thm:composition}
+Whenever all involved carriers are positive,
+\[
+\boxed{\Tcal_{L_2}\!\left(\Tcal_{L_1}(p,d,r)\right)=\Tcal_{L_1+L_2}(p,d,r).}
+\]
+\end{theorem}
+
+\begin{proof}
+Both sides are complete QR product reports of the same integer $N$ against the same final lower carrier
+\[
+p-(L_1+L_2).
+\]
+The canonical quotient and remainder against a fixed positive divisor are unique.  Hence the reports coincide.
+\end{proof}
+
+This shows that fixed-length transport is compositional.  One may evaluate a declared length as a single block or through any QR decomposition of that length without changing the endpoint report.
+
+\section{Square-to-cube transport across the RSA root length}
+
+Return to
+\[
+N=s(s+k)+\rho
+\]
+and take the known root length
+\[
+\boxed{L=s-c.}
+\]
+Apply Theorem~\ref{thm:flcc} with
+\[
+p=s,\qquad d=k,\qquad r=\rho.
+\]
+Then
+\[
+\boxed{M_L=\rho+L(k+L).}
+\]
+Resolve
+\[
+\boxed{M_L=\Gamma_Lc+r_c},\qquad 0\le r_c<c.
+\]
+The transported endpoint is
+\[
+\boxed{N=c\bigl(s+k+L+\Gamma_L\bigr)+r_c.}
+\]
+
+Independently, the cubic shell is
+\[
+N=c^3+\Delta_3.
+\]
+Resolve
+\[
+\boxed{\Delta_3=\mu c+\rho_3},\qquad 0\le\rho_3<c.
+\]
+Then
+\[
+\boxed{N=c(c^2+\mu)+\rho_3.}
+\]
+
+\begin{theorem}[Crossed endpoint identity]\label{thm:endpoint}
+The square-to-cube transport and direct cubic shell have identical QR endpoint data:
+\[
+\boxed{r_c=\rho_3,}
+\]
+\[
+\boxed{s+k+L+\Gamma_L=c^2+\mu.}
+\]
+Hence
+\[
+\boxed{\Gamma_L=c^2+\mu-s-k-L.}
+\]
+\end{theorem}
+
+\begin{proof}
+Both expressions are canonical QR decompositions of $N$ against $c$.  Uniqueness gives equality of quotient and remainder.
+\end{proof}
+
+The total square-to-cube carry accumulation is therefore not an independent unknown.  It is fixed by the two public root-shell reports and the public length $L$.
+
+\section{Fixed-degree polynomial fan collapse}
+
+The preceding square law is a degree-two endpoint polynomial.  The cubic companion introduces degree three.  Fixed degree is enough to prevent quotient-length fanout in the aggregation stage.
+
+\begin{theorem}[Fixed-degree moment collapse]\label{thm:moments}
+Let
+\[
+f(t)=\sum_{j=0}^{m}\alpha_jt^j
+\]
+be a polynomial of fixed degree $m$.  For every known $A$,
+\[
+\boxed{\sum_{i=0}^{A-1}f(i)=\sum_{j=0}^{m}\alpha_jS_j(A),}
+\]
+where
+\[
+S_j(A)=\sum_{i=0}^{A-1}i^j.
+\]
+Thus aggregation of the full $A$-term fan requires only $m+1$ moment values, independent of $A$.
+\end{theorem}
+
+\begin{proof}
+Exchange the finite sums:
+\[
+\sum_{i=0}^{A-1}\sum_{j=0}^{m}\alpha_ji^j
+=\sum_{j=0}^{m}\alpha_j\sum_{i=0}^{A-1}i^j.
+\]
+\end{proof}
+
+For the square/cubic shell system only the first four moments are needed:
+\[
+\boxed{S_0(A)=A,}
+\]
+\[
+\boxed{S_1(A)=\frac{A(A-1)}2,}
+\]
+\[
+\boxed{S_2(A)=\frac{A(A-1)(2A-1)}6,}
+\]
+\[
+\boxed{S_3(A)=\left(\frac{A(A-1)}2\right)^2.}
+\]
+
+\begin{corollary}[Affine cubic fan]\label{cor:affinecubic}
+For fixed $B,y$,
+\[
+\begin{aligned}
+\sum_{i=0}^{A-1}(y+iB)^3
+={}&Ay^3
++3By^2S_1(A)\\
+&+3B^2yS_2(A)
++B^3S_3(A).
+\end{aligned}
+\]
+\end{corollary}
+
+No list of the $A$ cubic values is required.
+
+\section{Complement QR under one reduction of the root length}
+
+Let the known root length have QR decomposition
+\[
+\boxed{L=AB+R},\qquad 0\le R<B.
+\]
+The unknown interior coordinates remain one complementary pair, not $A$ child choices.
+
+\begin{lemma}[Complement QR law]\label{lem:complementqr}
+Write
+\[
+\boxed{x=jB+y},\qquad 0\le y<B,
+\]
+\[
+\boxed{a=hB+z},\qquad 0\le z<B.
+\]
+Because $x+a=L$, there is a single carry bit $\varepsilon\in\{0,1\}$ satisfying
+\[
+\boxed{j+h+\varepsilon=A,}
+\]
+\[
+\boxed{y+z=R+\varepsilon B.}
+\]
+\end{lemma}
+
+\begin{proof}
+From
+\[
+(j+h)B+(y+z)=AB+R
+\]
+and $0\le y+z<2B$, the low sum is either $R$ or $R+B$.  This determines $\varepsilon\in\{0,1\}$ and the corresponding quotient relation.
+\end{proof}
+
+Thus one QR reduction of $L$ produces a quotient pair, a remainder pair, and one bounded carry.  It does not intrinsically require $A$ separate interior reports.
+
+Moreover the low square/cubic shell coordinates reduce immediately:
+\[
+\boxed{E_2(a)\equiv\Delta_2+z^2\pmod B,}
+\]
+\[
+\boxed{E_3(x)\equiv\Delta_3-y^3\pmod B.}
+\]
+The large quotient coordinates $h,j$ disappear from these low shell residues.  These low residues are useful projections, but they are not the complete constructive state; the complementary ratio ancestry must remain attached.
+
+\section{Fixed-Whole Ratio Realization and indexed separation}
+
+The fixed-whole law is applied to the unreduced ratio word itself.
+
+\begin{theorem}[Unreduced Fixed-Whole Ratio Realization]\label{thm:fixedwhole}
+Let $A:B$ be a retained unreduced ratio and let $L$ be a declared whole.  A realization by complementary legs $x+a=L$ with common replication count $k$ exists if and only if
+\[
+ \boxed{A+B\mid L.}
+\]
+When it exists,
+\[
+ \boxed{k=\frac{L}{A+B},\qquad x=kA,\qquad a=kB.}
+\]
+The complete constructive report is
+\[
+ \boxed{\operatorname{Real}_L(A:B)=\left(A:B;\,k;\,kA:kB\right).}
+\]
+\end{theorem}
+
+\begin{proof}
+If $x:a$ realizes the declared unreduced word $A:B$ through one common replication, then $x=kA$ and $a=kB$.  Therefore $L=k(A+B)$, which yields the displayed formulas.  Conversely these formulas immediately construct a complementary pair on $L$.
+\end{proof}
+
+\begin{corollary}[Fixed-$L$ ratio row]\label{cor:fixedrow}
+Every interior coordinate $1\le j\le L-1$ has the unreduced complementary word
+\[
+ \boxed{\mathscr R_L(j)=j:(L-j).}
+\]
+Its global triangular index is
+\[
+ \boxed{I_L(j)=T_{L-2}+j-1,}
+\]
+and the inverse is
+\[
+ \boxed{j=I_L-T_{L-2}+1.}
+\]
+Thus the row is a closed indexed function, not a list to be traversed.
+\end{corollary}
+
+\begin{remark}[Why reduction is only a projection]
+For $L=12$, the words $1:2$ and $2:4$ can both project to the realized endpoint pair $4:8$, but with different replication counts $4$ and $2$.  They therefore remain distinct constructive reports even when their scalar fractions agree.
+\end{remark}
+
+\subsection{Source-complete product zero}
+At factor closure the scalar statement $N-pq=0$ is only the final projection of the stronger report
+\[
+ \boxed{0_{N:p,q,\gamma}},
+\]
+where $p:q$ and the retained construction ancestry $\gamma$ identify the multiplication source.  The zero is therefore transported with the same unreduced ratio ledger rather than reconstructed after scalar cancellation.
+
+\subsection{Example: carrier $18$ without primitive collapse}
+For $B=18$, the six low complementary states previously projected to primitive scalar ratios are retained as
+\[
+ \boxed{1:17,\;3:15,\;7:11,\;9:9,\;13:5,\;15:3.}
+\]
+They are distinct indexed words.  For example $3:15$ and $1:5$ have the same scalar fraction but different triangular indices and different common-replication ancestry.  On the declared whole $18$, the unreduced word $3:15$ realizes with $k=1$ while the projected word $1:5$ realizes the same endpoint only with $k=3$.
+
+\section{Ground-$4$ closed multiplication state}\label{sec:ground4}
+
+The first nontrivial multiplication cell is
+\[
+ \boxed{2:2\longmapsto4.}
+\]
+Rather than expanding later multiplication cells, retain one centered state.
+
+\begin{definition}[Ground-$4$ state]\label{def:ground4state}
+For an unreduced multiplication cell $P:Q$ with product $M=PQ$, define
+\[
+ \boxed{H=P+Q-4,\qquad D=Q-P,\qquad \Gamma=(H,D,M).}
+\]
+At the ground cell $P=Q=2$,
+\[
+ \boxed{\Gamma_0=(0,0,4).}
+\]
+\end{definition}
+
+\begin{theorem}[Centered product invariant]\label{thm:centeredinvariant}
+Every ground-$4$ state satisfies
+\[
+ \boxed{(H+4)^2-D^2=4M.}
+\]
+Conversely,
+\[
+ \boxed{P=\frac{H+4-D}{2},\qquad Q=\frac{H+4+D}{2}.}
+\]
+Hence $(H,D,M)$ is a closed multiplication state; the unreduced legs are recoverable exactly.
+\end{theorem}
+
+\begin{proof}
+Since $H+4=P+Q$ and $D=Q-P$,
+\[
+ (H+4)^2-D^2=(P+Q)^2-(Q-P)^2=4PQ=4M.
+\]
+Adding and subtracting the equations $P+Q=H+4$ and $Q-P=D$ gives the reconstruction formulas.
+\end{proof}
+
+\begin{theorem}[General ground-$4$ translation law]\label{thm:groundtranslation}
+Translate the unreduced legs by
+\[
+ P'=P+u,\qquad Q'=Q+v.
+\]
+Then the centered state updates by
+\[
+ \boxed{
+ \mathcal T_{u,v}(H,D,M)=
+ \left(
+ H+u+v,\;
+ D+v-u,\;
+ M+\frac{(u+v)(H+4)+(u-v)D}{2}+uv
+ \right).
+ }
+\]
+Moreover,
+\[
+ \boxed{\mathcal T_{u_2,v_2}\circ\mathcal T_{u_1,v_1}
+ =\mathcal T_{u_1+u_2,\,v_1+v_2}.}
+\]
+\end{theorem}
+
+\begin{proof}
+Directly,
+\[
+ M'=(P+u)(Q+v)=M+uQ+vP+uv.
+\]
+Substitute the reconstruction formulas of Theorem~\ref{thm:centeredinvariant} to obtain the displayed expression.  The composition law follows because the leg translations themselves add.
+\end{proof}
+
+\begin{corollary}[Fixed-whole ground-$4$ progression]\label{thm:fixedH}
+For the symmetric row shift $(u,v)=(r,-r)$,
+\[
+ \boxed{
+ (H,D,M)\stackrel{r}{\longmapsto}
+ (H,\;D-2r,\;M+rD-r^2).
+ }
+\]
+These shifts compose additively:
+\[
+ \boxed{\mathscr F_t\circ\mathscr F_r=\mathscr F_{r+t}.}
+\]
+\end{corollary}
+
+\begin{proof}
+Substitute $u=r$, $v=-r$ into Theorem~\ref{thm:groundtranslation}.  For composition,
+\[
+ M\mapsto M+rD-r^2
+ \mapsto M+(r+t)D-(r+t)^2.
+\]
+\end{proof}
+
+\subsection{Binary compilation of the unreduced multiplication ancestry}
+Let
+\[
+ A=P-2,\qquad B=Q-2
+\]
+be the unreduced ground-$4$ translation coordinates.  Write
+\[
+ A=\sum_k a_k2^k,\qquad B=\sum_k b_k2^k,
+\qquad a_k,b_k\in\{0,1\}.
+\]
+At binary level $k$ apply the single block
+\[
+ \boxed{\mathcal T_{a_k2^k,\,b_k2^k}.}
+\]
+By Theorem~\ref{thm:groundtranslation}, after all declared bits have been applied the final state is exactly $(H,D,PQ)$.  No intermediate multiplication cells are enumerated.  The retained ancestry is the unreduced binary word pair
+\[
+ \boxed{(P-2):(Q-2)}
+\]
+or, when desired, the ordered ledger of its nonzero binary blocks.
+
+\begin{theorem}[Single-state binary compilation]\label{thm:singlebinary}
+Let $w=\max(\operatorname{bitlen}(P-2),\operatorname{bitlen}(Q-2))$.  Ground-$4$ multiplication transport requires at most $w$ binary positions and carries exactly one centered state.  If zero blocks are skipped, the number of applied translations is
+\[
+ \boxed{\#\{k:(a_k,b_k)\neq(0,0)\}\le w.}
+\]
+\end{theorem}
+
+\subsection{Public natural word and product closure}
+The public natural number itself has the canonical binary recurrence
+\[
+ \boxed{X_{k+1}=2X_k+n_k,\qquad n_k\in\{0,1\},}
+\]
+with $(n_k)=\operatorname{bin}(N)$.  Thus the public count is accumulated without factor-row enumeration.  In the source-retaining construction, the multiplication state and the public natural word are two ledgers carried to the same terminal count.  Product closure is the typed event
+\[
+ \boxed{M=X=N.}
+\]
+At this point the unreduced legs are recovered from $(H,D)$ by Theorem~\ref{thm:centeredinvariant}.
+
+\subsection{Anchored logarithmic interpretation without numerical logarithms}
+A multiplicative displacement $P\mapsto P'$ has logarithmic shadow
+\[
+ \log P'-\log P=\log(P':P).
+\]
+The constructive implementation retains the unreduced ratio $P':P$ itself, so no transcendental logarithm needs to be evaluated.  For the RSA square normalization, define
+\[
+ \lambda=P:s,\qquad \mu=N:(Ps).
+\]
+Then
+\[
+ \boxed{\lambda\odot\mu=N:s^2=1:(1+R).}
+\]
+Under an anchored displacement $D_P=P':P$,
+\[
+ \boxed{\lambda' = \lambda\odot D_P,\qquad
+ \mu'=\mu\odot D_P^{-1},}
+\]
+so the fixed product whole is preserved exactly.
+
+\subsection{Transport into the RSA root chart}
+For the RSA root endpoints $c$ and $s$, a multiplication leg $P$ has local coordinate
+\[
+ j=P-c,
+\]
+and complement
+\[
+ L-j=s-P.
+\]
+Therefore the same retained multiplication state has the unreduced root-chart word
+\[
+ \boxed{(P-c):(s-P)=j:(L-j).}
+\]
+The logarithmic ledger, the ground-$4$ centered state, and the fixed-whole root ratio are therefore coordinate views of one source-retaining product construction.
+
+\section{Recursive fixed-length carrier grammar}
+
+Because $L$ is known, its reduction may be repeated without introducing an unknown length.  A canonical choice is
+\[
+B_0=L,
+\]
+\[
+B_{n+1}=\floor{\sqrt{B_n}}
+\]
+while $B_n>3$, together with the exact QR report
+\[
+B_n=A_nB_{n+1}+R_n,
+\qquad 0\le R_n<B_{n+1}.
+\]
+The small values $B_n\le3$ are terminal.
+
+\begin{theorem}[Exact root-depth law]\label{thm:depth}
+Let $L\ge2$, set $B_0=L$, and iterate
+\[
+ B_{n+1}=\floor{\sqrt{B_n}}
+\]
+until $B_m=1$.  Then the minimal number of reductions is
+\[
+ \boxed{
+ m=\floor{\log_2\log_2 L}+1.
+ }
+\]
+In particular $m=O(\log\log L)$, and the bit lengths satisfy
+\[
+ \boxed{b_{n+1}=\tfrac12 b_n+O(1).}
+\]
+\end{theorem}
+
+\begin{proof}
+Iterated integer square roots satisfy
+\[
+ B_n=\floor{L^{1/2^n}}.
+\]
+The terminal condition $B_n=1$ is equivalent to
+\[
+ 1\le L^{1/2^n}<2,
+\]
+that is,
+\[
+ \log_2 L<2^n.
+\]
+The least integer $n$ satisfying this strict inequality is
+\[
+ \floor{\log_2\log_2L}+1.
+\]
+The asymptotic statements follow immediately.
+\end{proof}
+
+\begin{theorem}[Bounded-width recursive aggregation]\label{thm:boundedwidth}
+For square/cubic shell expressions, every quotient fan introduced by a known reduction
+\[
+B_n=A_nB_{n+1}+R_n
+\]
+can be aggregated using a fixed number of power-sum coordinates through degree three, together with bounded QR carry data.  The number of aggregation coordinates required at a level is independent of $A_n$.
+\end{theorem}
+
+\begin{proof}
+Every square-shell expression is polynomial of degree at most two in the affine step coordinate; every cubic-shell expression is polynomial of degree at most three.  Under an affine substitution $t=iB_{n+1}+y$, degree does not increase.  Theorem~\ref{thm:moments} therefore reduces an $A_n$-term fan to the four moments $S_0,S_1,S_2,S_3$ at most.  QR normalization adds only quotient/remainder and finite carry coordinates, not an $A_n$-sized list.
+\end{proof}
+
+This theorem is the formal version of the fixed-sum observation: a known finite repetition count does not imply that all repeated polynomial contributions must be materialized individually.
+
+\section{Unique recursive reconstruction of the interior factor}
+
+The retained ratio law removes the projected family ambiguity.  The retained whole quotient in the square closure then provides an independent direct reconstruction of the factor pair.
+
+\begin{theorem}[Square-closure quotient identity]\label{thm:tidentity}
+Let $N=pq$ with $p<q$, set $s=\floor{\sqrt N}$, $\Delta_2=N-s^2$, and $a=s-p$.  Then
+\[
+ \boxed{\Delta_2+a^2=tp,}
+\]
+where
+\[
+ \boxed{t=p+q-2s.}
+\]
+\end{theorem}
+
+\begin{proof}
+\[
+\begin{aligned}
+\Delta_2+a^2
+&=N-s^2+(s-p)^2\\
+&=pq-2sp+p^2\\
+&=p(p+q-2s).
+\end{aligned}
+\]
+\end{proof}
+
+\begin{theorem}[Unique factor reconstruction from $t$]\label{thm:tfactor}
+The public pair $(N,s)$ together with the retained closure quotient $t$ uniquely determines the ordered factor pair:
+\[
+ \boxed{
+ p,q=\frac{2s+t\mp\sqrt{(2s+t)^2-4N}}{2}.
+ }
+\]
+Moreover
+\[
+ \boxed{a=s-p=\frac{\sqrt{(2s+t)^2-4N}-t}{2}.}
+\]
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{thm:tidentity}, $p+q=2s+t$ and $pq=N$.  Thus $p,q$ are the roots of
+\[
+ X^2-(2s+t)X+N=0.
+\]
+Its discriminant is
+\[
+ (2s+t)^2-4N=(p+q)^2-4pq=(q-p)^2.
+\]
+The ordered roots are therefore the displayed values.  The formula for $a$ follows from $a=s-p$.
+\end{proof}
+
+\subsection{Recursive QR digits and reverse Horner reconstruction}
+Let the known radix chain be $B_0,B_1,\ldots,B_{m-1}$.  QR-resolve the closure quotient recursively as
+\[
+ \boxed{t_j=B_jt_{j+1}+\nu_j,\qquad0\le\nu_j<B_j.}
+\]
+The retained digit packet is
+\[
+ \boxed{(\nu_0,\ldots,\nu_{m-1},t_m).}
+\]
+
+\begin{theorem}[Reverse-Horner reconstruction]\label{thm:horner}
+The retained digit packet uniquely reconstructs $t=t_0$ by
+\[
+ \boxed{t_j=B_jt_{j+1}+\nu_j}
+\]
+for $j=m-1,m-2,\ldots,0$.  Equivalently,
+\[
+ \boxed{
+ t=\nu_0+B_0\nu_1+B_0B_1\nu_2+\cdots+
+ \left(\prod_{j=0}^{m-1}B_j\right)t_m.
+ }
+\]
+The reverse work is one multiplication and one addition per level.
+\end{theorem}
+
+\begin{proof}
+Each equation is a canonical QR identity with known radix $B_j$.  Starting from $t_m$, substitution reconstructs $t_{m-1},\ldots,t_0$ uniquely.  The displayed mixed-radix expansion is the resulting nested Horner evaluation.
+\end{proof}
+
+\begin{corollary}[Recursive product-closure reconstruction]\label{cor:reconstruct}
+If the forward compression retains the unreduced ratio ancestry and the QR digit packet of the closing product report, then the nontrivial interior factor is uniquely reconstructible with bounded work per level: reverse Horner recovers $t$, Theorem~\ref{thm:tfactor} recovers $(p,q)$, and Theorem~\ref{thm:fixedwhole} recovers the complementary interior coordinates from their retained ratio word.
+\end{corollary}
+
+\section{Exact structural operation-count laws}
+
+There are two distinct structural depths and they should not be conflated.
+
+\subsection{Root-carrier depth}
+Repeated public square-root contraction
+\[
+ L_0=L,\qquad L_{j+1}=\floor{\sqrt{L_j}}
+\]
+reaches unit scale after
+\[
+ \boxed{m_{\rm root}=\floor{\log_2\log_2L}+1\qquad(L\ge2).}
+\]
+Fixed-length square/cubic carry packets therefore require a fixed amount of primitive constructive arithmetic at each of $m_{\rm root}$ carrier levels.
+
+\subsection{Ground-$4$ binary-source depth}
+For unreduced multiplication legs $P:Q$, Theorem~\ref{thm:singlebinary} uses
+\[
+ \boxed{m_{\rm bin}=\max(\operatorname{bitlen}(P-2),\operatorname{bitlen}(Q-2))}
+\]
+binary positions, carrying exactly one state.  The state-count law is therefore
+\[
+ \boxed{\#\text{live multiplication states}=1.}
+\]
+With per-block constructive cost $C_{\mathcal T}$,
+\[
+ \boxed{T_{\rm ground4}\le T_0+m_{\rm bin}C_{\mathcal T}.}
+\]
+Skipping zero binary blocks replaces $m_{\rm bin}$ by the number of nonzero paired blocks.
+
+\subsection{Combined structural count}
+The carrier-collapse and ground-$4$ descriptions are complementary.  A convenient structural accounting is
+\[
+ \boxed{
+ T=T_{\rm public}+m_{\rm bin}C_{\mathcal T}
+   +m_{\rm root}C_{\rm carry}+T_{\rm terminal}.
+ }
+\]
+This count is logarithmic in the natural multiplication coordinates and logarithmic in the RSA bit length through the root hierarchy.  It is not proportional to the cardinality of the interval $[c,s]$ or to a population of multiplication-prefix states.
+
+\begin{remark}[Bit-complexity scope]
+The displayed counts are exact in the stated constructive-operation model.  Large-integer addition, multiplication, exact division, root extraction, and storage have nonconstant machine cost.  The experiments below therefore report wall-clock timings separately rather than identifying one constructive transition with one machine instruction.
+\end{remark}
+
+\section{Why the quarter-power projection fan is not the operative count}
+
+For conventional RSA-size factors,
+\[
+ s=\Theta(N^{1/2}),\qquad c=\Theta(N^{1/3}),
+\]
+so
+\[
+ L=s-c=\Theta(N^{1/2}).
+\]
+A single square-root reduction of $L$ has principal scale $\Theta(N^{1/4})$.  That scale becomes an $N^{1/4}$ operation count only if the quotient classes or projection-fiber representatives at that scale are materialized individually.
+
+The present laws do not require that expansion.  Fixed-length square/cubic carry families collapse by closed power sums, fixed-whole ratios are random-access by Theorem~\ref{thm:ratioindex}, and the multiplication ancestry itself is transported by the single centered state of Theorem~\ref{thm:groundtranslation}.  Therefore neither the first square-root projection nor a multiplication-prefix population is the operative state count.
+
+The root-shell side has exactly $m_{\rm root}=\Theta(\log\log L)$ carrier levels, while the ground-$4$ source side has $m_{\rm bin}=\Theta(\log P)$ binary positions and one live state.  A separate bit-complexity analysis is required to translate these structural counts into conventional machine-operation complexity.
+
+\section{Worked example}
+
+Take
+\[
+\boxed{N=141733=271\cdot523.}
+\]
+The public root carriers are
+\[
+\boxed{s=\floor{\sqrt N}=376,}
+\]
+\[
+\boxed{c=\floor{N^{1/3}}=52,}
+\]
+so
+\[
+\boxed{L=s-c=324.}
+\]
+
+\subsection{Square shell and normalized excess}
+
+The square shell is
+\[
+141733=376^2+357.
+\]
+Thus
+\[
+\Delta_2=357=0(376)+357,
+\]
+so
+\[
+k=0,\qquad\rho=357.
+\]
+The normalized product is
+\[
+\boxed{\frac{141733}{376^2}=1+\frac{357}{376^2}.}
+\]
+
+\subsection{Fixed-length square-to-cube collapse}
+
+The complete $L=324$ raw carry is
+\[
+M_L=357+324^2=105333.
+\]
+One QR normalization against the endpoint $c=52$ gives
+\[
+\boxed{105333=2025(52)+33.}
+\]
+Hence
+\[
+\Gamma_L=2025,\qquad r_c=33.
+\]
+The transported quotient is
+\[
+376+324+2025=2725,
+\]
+so
+\[
+\boxed{141733=52(2725)+33.}
+\]
+
+The independent cubic shell is
+\[
+141733=52^3+1125
+\]
+and
+\[
+\boxed{1125=21(52)+33.}
+\]
+Therefore
+\[
+52^2+21=2704+21=2725,
+\]
+in exact agreement with Theorem~\ref{thm:endpoint}.
+
+\subsection{Interior crossed factor report}
+
+For the true smaller factor
+\[
+p=271,
+\]
+we have
+\[
+\boxed{x=p-c=219,}
+\]
+\[
+\boxed{a=s-p=105,}
+\]
+and indeed
+\[
+219+105=324=L.
+\]
+
+The square residual is
+\[
+E_2=357+105^2=11382,
+\]
+and
+\[
+\boxed{11382=42(271).}
+\]
+The cubic residual is
+\[
+E_3=1125-219^3=-10502334,
+\]
+and
+\[
+\boxed{-10502334=-38754(271).}
+\]
+Their difference is
+\[
+E_3-E_2=-10513716,
+\]
+while
+\[
+H_L(219)=-38796,
+\]
+so
+\[
+\boxed{E_3-E_2=271(-38796),}
+\]
+verifying the crossed root-shell law.
+
+\subsection{One recursive length reduction}
+
+The known length has the exact square decomposition
+\[
+\boxed{324=18\cdot18.}
+\]
+For the true interior coordinates,
+\[
+219=12(18)+3,
+\]
+\[
+105=5(18)+15.
+\]
+Thus
+\[
+12+5+1=18,
+\]
+\[
+3+15=18,
+\]
+so the complete complement relation at the reduced scale requires one carry bit and no list of eighteen children.
+
+Continuing the known principal carrier gives
+\[
+\boxed{324\to18\to4\to2,}
+\]
+where
+\[
+18=4\cdot4+2,
+\qquad
+4=2\cdot2.
+\]
+This is the structural root-depth chain for the fixed carrier; the carry fans attached to each fixed quotient count are collapsed by the moment laws above.
+
+\subsection{Fixed-whole ratio reconstruction}
+The true complementary coordinates have ratio
+\[
+ 219:105=73:35.
+\]
+Since
+\[
+ 73+35=108
+\]
+and
+\[
+ 324=3(108),
+\]
+Theorem~\ref{thm:fixedwhole} gives directly
+\[
+ \boxed{x=3(73)=219,\qquad a=3(35)=105.}
+\]
+Hence
+\[
+ \boxed{p=c+x=s-a=271.}
+\]
+No scan of the $324$ positions, the $18$ first-level quotient classes, or the six low residue representatives is involved.
+
+\subsection{Closure quotient reconstruction}
+From
+\[
+ E_2=11382=42(271),
+\]
+the retained square-closure quotient is
+\[
+ \boxed{t=42.}
+\]
+At the first radix $B_0=18$,
+\[
+ \boxed{42=2(18)+6.}
+\]
+Thus the first retained QR digit is $\nu_0=6$ with next quotient $t_1=2$.  Reverse Horner gives $t=18(2)+6=42$.  Then
+\[
+ 2s+t=794,
+\]
+\[
+ (2s+t)^2-4N=794^2-4(141733)=63504=252^2,
+\]
+so
+\[
+ \boxed{p=(794-252)/2=271,\qquad q=(794+252)/2=523.}
+\]
+This provides an independent reconstruction of the same interior factor from the retained closure quotient.
+
+\section{High-RSA closed-state computational verification}
+
+The single-state formulas were checked on planted balanced products so the exact factors were available only to the validation harness.  Prime generation was excluded from the transport timings.  The transport itself carried one centered state and the unreduced binary translation ancestry.
+
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+RSA scale & $N$ bits & coordinate width & nonzero blocks & median transport & result\\
+\midrule
+1024 & 1023 & 512  & 21   & $0.087$ ms & pass\\
+4096 & 4095 & 2048 & 21   & $0.499$ ms & pass\\
+8192 & 8192 & 4096 & 3037 & $21.0$ ms & pass\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For every case the terminal state satisfied
+\[
+ \boxed{(H+4)^2-D^2=4N}
+\]
+and the reconstructed legs obeyed $PQ=N$.  The 1024- and 4096-bit deterministic fixtures happened to have unusually sparse translation words and therefore should not be interpreted as representative scaling samples.  The 8192-bit fixture was dense: 3037 nonzero combined translation blocks were applied across a 4096-bit coordinate width while the live state count remained exactly one.
+
+A separate benchmark that materialized the complete anchored ratio-edge ledger rather than keeping ancestry compressed also remained finite; however the mathematical state law requires only $(H,D,M)$ plus the unreduced binary ancestry word.
+
+These experiments verify the closed-state progression and its implementation cost.  They do not replace a formal machine-model bit-complexity proof.
+
+\section{Algorithmic interpretation}
+
+The final construction separates five exact operations.
+
+\subsection{Public carrier construction}
+Compute
+\[
+ c=\floor{N^{1/3}},\qquad s=\floor{\sqrt N},\qquad L=s-c,
+\]
+and retain the canonical public bit word $\operatorname{bin}(N)$.
+
+\subsection{Ground-$4$ source transport}
+Begin from
+\[
+ \Gamma_0=(0,0,4;2:2)
+\]
+and carry one centered state.  The unreduced multiplication ancestry is binary-decomposed and applied through Theorem~\ref{thm:groundtranslation}; no multiplication-prefix population is generated.
+
+\subsection{Fixed-whole and logarithmic coordinate transport}
+At any leg $P$, the same retained source is represented in the RSA chart by
+\[
+ (P-c):(s-P)
+\]
+and in the anchored logarithmic chart by exact ratios $P':P$.  Primitive reduction is not used as identity.
+
+\subsection{Fixed-length root-shell carry collapse}
+Known square/cubic carrier lengths are evaluated by the closed polynomial carry laws.  No quotient-class fan is intrinsic to this step.
+
+\subsection{Terminal reconstruction}
+At product closure, recover
+\[
+ P=\frac{H+4-D}{2},\qquad Q=\frac{H+4+D}{2}
+\]
+directly from the centered state.  The square-closure quotient and reverse-Horner reconstruction remain available as independent consistency and reconstruction laws.
+
+The result is a single-state constructive transport rather than a state population, interval scan, or residue-fiber enumeration.
+
+\section{Main laws collected}
+
+\paragraph{Law I: RSA root carrier.}
+Under $q<p^2$,
+\[
+ \boxed{\floor{N^{1/3}}<p\le\floor{\sqrt N}},\qquad
+ \boxed{L=\floor{\sqrt N}-\floor{N^{1/3}}.}
+\]
+
+\paragraph{Law II: normalized excess.}
+\[
+ \boxed{N:s^2=1:(1+R)=(p:s)\odot(q:s).}
+\]
+
+\paragraph{Law III: unreduced ratio identity.}
+\[
+ \boxed{A:B\text{ is the indexed object; primitive reduction is a projection.}}
+\]
+In particular $2:4\neq_C1:2$.
+
+\paragraph{Law IV: triangular ratio address.}
+\[
+ \boxed{I(A:B)=T_{A+B-2}+A-1.}
+\]
+For the fixed whole $L$,
+\[
+ \boxed{\mathscr R_L(j)=j:(L-j),\qquad I_L(j)=T_{L-2}+j-1.}
+\]
+
+\paragraph{Law V: Fixed-Length Carry Collapse.}
+\[
+ \boxed{r+L(d+L)=\Gamma_L(p-L)+r_L}
+\]
+implies
+\[
+ \boxed{N=(p-L)(p+d+L+\Gamma_L)+r_L.}
+\]
+
+\paragraph{Law VI: no-fan polynomial closure.}
+\[
+ \boxed{\sum_{t=0}^{L-1}(d+2t+1)=L(d+L),}
+\]
+and degree-$m$ affine fans reduce to $m+1$ closed moments.
+
+\paragraph{Law VII: unreduced Fixed-Whole Realization.}
+If $A:B$ exhausts the declared whole $L$, then
+\[
+ \boxed{k=\frac{L}{A+B},\qquad(x,a)=(kA,kB).}
+\]
+
+\paragraph{Law VIII: ground-$4$ centered invariant.}
+\[
+ \boxed{H=P+Q-4,\quad D=Q-P,\quad M=PQ,}
+\]
+\[
+ \boxed{(H+4)^2-D^2=4M.}
+\]
+
+\paragraph{Law IX: general ground-$4$ translation.}
+\[
+ \boxed{
+ \mathcal T_{u,v}(H,D,M)=
+ \left(
+ H+u+v,\;D+v-u,\;
+ M+\frac{(u+v)(H+4)+(u-v)D}{2}+uv
+ \right).
+ }
+\]
+
+\paragraph{Law X: fixed-whole ground-$4$ progression.}
+\[
+ \boxed{(H,D,M)\stackrel r\longmapsto(H,D-2r,M+rD-r^2).}
+\]
+
+\paragraph{Law XI: binary single-state compilation.}
+For $P-2=\sum a_k2^k$ and $Q-2=\sum b_k2^k$,
+\[
+ \boxed{\Gamma_{k+1}=\mathcal T_{a_k2^k,b_k2^k}(\Gamma_k),}
+\]
+with one live state.
+
+\paragraph{Law XII: public natural word.}
+\[
+ \boxed{X_{k+1}=2X_k+n_k,\qquad(n_k)=\operatorname{bin}(N),}
+\]
+with terminal typed closure $M=X=N$.
+
+\paragraph{Law XIII: exact anchored logarithmic transport.}
+For $D_P=P':P$,
+\[
+ \boxed{\lambda'=\lambda\odot D_P,\qquad \mu'=\mu\odot D_P^{-1},}
+\]
+while $\lambda\odot\mu=N:s^2$ remains fixed.
+
+\paragraph{Law XIV: RSA root-chart transport.}
+\[
+ \boxed{(P-c):(s-P)=j:(L-j).}
+\]
+
+\paragraph{Law XV: square-closure reconstruction.}
+At factor closure,
+\[
+ \boxed{\Delta_2+a^2=tp,\qquad t=p+q-2s,}
+\]
+so
+\[
+ \boxed{p,q=\frac{2s+t\mp\sqrt{(2s+t)^2-4N}}2.}
+\]
+
+\paragraph{Law XVI: structural depths.}
+\[
+ \boxed{m_{\rm root}=\floor{\log_2\log_2L}+1,}
+\]
+and
+\[
+ \boxed{m_{\rm bin}=\max(\operatorname{bitlen}(P-2),\operatorname{bitlen}(Q-2)).}
+\]
+The ground-$4$ live state count is identically one.
+
+\section{Scope and non-claims}
+
+\begin{enumerate}[label=\textbf{NC\arabic*.},leftmargin=*]
+\item The root bracket is stated under $q<p^2$; same-bit-length RSA primes satisfy this condition, while arbitrary semiprimes need not.
+\item Ratios are unreduced indexed source objects in this paper.  Primitive cancellation is an optional projection and may not be substituted for constructive identity.
+\item The ground-$4$ transport theorem is an exact algebraic state law.  Its binary implementation carries one live centered state and one retained ancestry word; it does not require multiplication-prefix enumeration.
+\item The public numeral is carried by its canonical binary word $\operatorname{bin}(N)$.  The multiplication ledger and the scalar numeral are distinct coordinate reports whose terminal product counts agree at closure.
+\item The wall-clock measurements reported here validate the implementation of the closed transport on planted products.  They are not a conventional asymptotic bit-complexity proof and prime generation is excluded from the timings.
+\item Fixed-length square/cubic carry collapse and root-carrier reduction remain independent exact consistency laws; they are not replaced by the ground-$4$ centered transport.
+\item The paper makes no appeal to probabilistic smoothness, CRT sieving, interval scans, or materialization of projected ratio fibers.
+\end{enumerate}
+
+\section{Conclusion}
+
+The construction now closes at the level of one retained multiplication state.
+For conventional two-prime RSA moduli the public roots give the finite local whole
+\[
+ \boxed{c<p\le s,\qquad L=s-c,}
+\]
+while the normalized square excess supplies the fixed product ratio
+\[
+ \boxed{N:s^2=1:(1+R).}
+\]
+The ratio objects are unreduced natural pairs.  Thus a scalar cancellation such as $2:4\mapsto1:2$ is explicitly a projection and cannot erase the indexed source word.
+
+The ground multiplication cell is
+\[
+ \boxed{2:2\mapsto4.}
+\]
+Every later nontrivial product cell is transported by the centered state
+\[
+ \boxed{\Gamma=(H,D,M),\qquad H=P+Q-4,\quad D=Q-P,\quad M=PQ,}
+\]
+with invariant
+\[
+ \boxed{(H+4)^2-D^2=4M.}
+\]
+The complete general translation is closed and additive, and its fixed-whole specialization is exactly
+\[
+ \boxed{
+ (H,D,M)\stackrel r\longmapsto
+ (H,D-2r,M+rD-r^2).
+ }
+\]
+No factor-prefix population or multiplication table is required.  Binary decomposition of the unreduced ground-$4$ translation coordinates compiles the entire product cell while carrying one state.
+
+The public natural word is independently fixed by
+\[
+ \boxed{\operatorname{bin}(N)}
+\]
+and accumulated by $X_{k+1}=2X_k+n_k$.  At product closure the two retained constructions meet at
+\[
+ \boxed{M=X=N.}
+\]
+The multiplication legs then follow directly from
+\[
+ \boxed{P=\frac{H+4-D}{2},\qquad Q=\frac{H+4+D}{2}.}
+\]
+The same source state transports into the RSA root chart as
+\[
+ \boxed{(P-c):(s-P)=j:(L-j)}
+\]
+and into the logarithmic chart through exact anchored ratios $P':P$ without numerical logarithm evaluation.
+
+The older apparent fans are therefore coordinate artifacts.  Fixed-length square/cubic carries collapse by polynomial moment laws; fixed-whole ratios are directly indexed; and the multiplication ancestry itself advances by one closed ground-$4$ state law.  The structural depths are
+\[
+ \boxed{m_{\rm bin}=O(\!\log P),\qquad m_{\rm root}=O(\!\log\log L),}
+\]
+with the live multiplication-state count equal to one.
+
+The high-RSA experiments confirm the implementation of that closed transport through 8192-bit moduli.  The densest fixture used a 4096-bit multiplication coordinate and 3037 nonzero binary translation blocks, while the compressed Python implementation completed the centered transport in approximately $21$ ms on the test environment.  The result is not an interval-size benchmark: the interval is never materialized.
+
+Within the constructive representation adopted here, the remaining mathematical operations are therefore fixed: carry the public natural word, carry the unreduced ground-$4$ multiplication ancestry by the closed state law, transport that state into the root/logarithmic charts, and read the terminal source-complete product zero.  Further work concerns conventional machine-model optimization and independent implementation, not completion of the algebraic transport law.
+
+\appendix
+
+\section{Closed power sums used by the carry laws}
+
+For completeness,
+\[
+\sum_{i=0}^{A-1}1=A,
+\]
+\[
+\sum_{i=0}^{A-1}i=\frac{A(A-1)}2,
+\]
+\[
+\sum_{i=0}^{A-1}i^2=\frac{A(A-1)(2A-1)}6,
+\]
+\[
+\sum_{i=0}^{A-1}i^3=\left(\frac{A(A-1)}2\right)^2.
+\]
+For an affine square,
+\[
+\sum_{i=0}^{A-1}(y+iB)^2
+=Ay^2+2ByS_1(A)+B^2S_2(A).
+\]
+For an affine cube,
+\[
+\sum_{i=0}^{A-1}(y+iB)^3
+=Ay^3+3By^2S_1(A)+3B^2yS_2(A)+B^3S_3(A).
+\]
+These formulas are sufficient for all fixed square/cubic shell fans appearing in this paper.
+
+\section{Verification pseudocode}
+
+A direct verification of the principal endpoint law requires only integer roots and QR operations:
+
+\begin{verbatim}
+s = isqrt(N)
+c = icbrt(N)
+L = s - c
+
+Delta2 = N - s*s
+k, rho = divmod(Delta2, s)
+
+M = rho + L*(k + L)
+Gamma, r_c = divmod(M, c)
+Q_c_from_square = s + k + L + Gamma
+
+Delta3 = N - c*c*c
+mu, rho3 = divmod(Delta3, c)
+Q_c_from_cube = c*c + mu
+
+assert r_c == rho3
+assert Q_c_from_square == Q_c_from_cube
+assert N == c*Q_c_from_square + r_c
+\end{verbatim}
+
+The ground-$4$ centered transport is verified independently by the closed state law:
+
+\begin{verbatim}
+def translate(H, D, M, u, v):
+    M2 = M + ((u+v)*(H+4) + (u-v)*D)//2 + u*v
+    return H+u+v, D+v-u, M2
+
+# ground 4
+H, D, M = 0, 0, 4
+
+# retained unreduced multiplication ancestry
+A = P - 2
+B = Q - 2
+w = max(A.bit_length(), B.bit_length())
+
+for k in range(w):
+    h = 1 << k
+    u = h if ((A >> k) & 1) else 0
+    v = h if ((B >> k) & 1) else 0
+    if u or v:
+        H, D, M = translate(H, D, M, u, v)
+
+assert (H + 4)**2 - D**2 == 4*M
+P2 = (H + 4 - D)//2
+Q2 = (H + 4 + D)//2
+assert P2 == P and Q2 == Q
+assert M == P*Q
+\end{verbatim}
+
+The fixed-whole subgroup is the specialization
+\begin{verbatim}
+def fixed_row_shift(H, D, M, r):
+    return H, D - 2*r, M + r*D - r*r
+\end{verbatim}
+and the public natural word is accumulated independently by
+\begin{verbatim}
+X = 0
+for b in bin(N)[2:]:
+    X = 2*X + int(b)
+assert X == N
+\end{verbatim}
+
+\begin{thebibliography}{9}
+
+\bibitem{pcl2026}
+Joseph Fredrickson,
+\emph{Primitive Constructive Logic: Distinction, Report, Set, Index, Number, Operation, Constructive Zero, and the Foundations of Mathematical Meaning},
+Complete Proof v1.0, July 14, 2026.
+
+\bibitem{csfv9}
+Joseph Fredrickson,
+\emph{Constructive Shell Factorization, Volume 9 Update: Signed Transport Cusps, Local Route Locators, and the Mobius Hyperbola Divisibility Surface},
+June 15, 2026.
+
+\bibitem{factoringlawsI}
+Joseph Fredrickson,
+\emph{Constructive Factoring Laws I: Square-Shell Ratio Closure, Cross-Resolution, Exact QR Transport, and Recursive Interval Carriers},
+September 3, 2026.
+
+
+\bibitem{modinv2026}
+Joseph Fredrickson,
+\emph{A Constructive Factor-Carrier Transition Law for Modular Inversion: Unit-Complement Closure, Natural-Number Ratio Resolution, and the Exact Discrete Law for $\Delta m$},
+September 2026.
+
+\bibitem{rhzero2026}
+Joseph Fredrickson,
+\emph{Quotient--Remainder Failure of Scalar-Zero Sufficiency in the Riemann Hypothesis},
+Part XVIII, 2026.
+
+\bibitem{rsa1978}
+R. L. Rivest, A. Shamir, and L. Adleman,
+\emph{A Method for Obtaining Digital Signatures and Public-Key Cryptosystems},
+Communications of the ACM 21(2), 1978, pp. 120--126.
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,252 @@
+% Constructive Zero: First-Order Response Note
+% Working research note, 6 November 2026.
+% Compile: pdflatex -interaction=nonstopmode -halt-on-error constructive_zero_first_order_response_note.tex
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=0.90in,top=0.86in,bottom=0.86in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{hyperref}
+\usepackage{needspace}
+\definecolor{ink}{HTML}{172B43}
+\definecolor{accent}{HTML}{136F71}
+\definecolor{muted}{HTML}{526071}
+\definecolor{line}{HTML}{D9E2E6}
+\definecolor{light}{HTML}{F3F7F8}
+\hypersetup{colorlinks=true,linkcolor=accent,urlcolor=accent,pdfauthor={Working research note prepared for Joseph Fredrickson},pdftitle={A First-Order Distinction for Constructive Zero in Finite-Field Discrete Logarithms}}
+\titleformat{\section}{\large\bfseries\color{ink}}{\thesection}{0.65em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{ink}}{\thesubsection}{0.55em}{}
+\titlespacing*{\section}{0pt}{1.08em}{0.42em}
+\titlespacing*{\subsection}{0pt}{0.88em}{0.32em}
+\setlength{\headheight}{23pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.39em}
+\setlist[itemize]{topsep=0.25em,itemsep=0.16em,leftmargin=1.45em}
+\setlist[enumerate]{topsep=0.25em,itemsep=0.16em,leftmargin=1.5em}
+\allowdisplaybreaks[1]
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{muted}CONSTRUCTIVE MATHEMATICS \; / \; RESEARCH NOTE}
+\fancyhead[R]{\small\color{muted}06 NOV 2026}
+\fancyfoot[L]{\small\color{muted}First-order zero response \;\textbar\; Compilation deferred}
+\fancyfoot[R]{\small\color{muted}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height \headrulewidth\hfill}}
+\newtheoremstyle{note}{0.75em}{0.75em}{\normalfont}{} {\bfseries\color{ink}}{.}{0.6em}{}
+\theoremstyle{note}
+\newtheorem{definition}{Definition}[section]
+\newtheorem{lemma}[definition]{Lemma}
+\newtheorem{proposition}[definition]{Proposition}
+\newtheorem{theorem}[definition]{Theorem}
+\newtheorem{remark}[definition]{Remark}
+\newcommand{\Fp}{\mathbb F_p}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\Jet}{\operatorname{Jet}}
+\newcommand{\Coeff}{\operatorname{coeff}}
+\newcommand{\block}{\mathsf B}
+\newcommand{\zer}[1]{0_{#1}}
+\begin{document}
+\thispagestyle{fancy}
+\vspace*{0.10in}
+{\color{accent}\rule{0.92in}{2.6pt}}\par
+\vspace{0.28em}
+{\Huge\bfseries\color{ink}A First-Order Distinction\\[0.09em]for Constructive Zero}\par
+\vspace{0.28em}
+{\Large\color{muted}An exact, exponent-sensitive joining law for finite-field discrete logarithms}\par
+\vspace{0.55em}
+{\color{muted}\textbf{Working note prepared for Joseph Fredrickson} \quad\textbullet\quad 6 November 2026}\par
+\vspace{0.8em}
+\noindent\colorbox{light}{%
+\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}
+\textbf{Central result.} For a prime $p$, a nonzero base $d\in\Fp$, its order $r=\ord_p(d)$, and a target $h=d^x$ with $0\le x<r$, define
+\[
+F(H,D)=\prod_{j=0}^{r-1}(H-D^j).
+\]
+In the formal first-order algebra $\Fp[\delta,\varepsilon]/(\delta^2,\delta\varepsilon,\varepsilon^2)$, the exact relation is
+\[
+\boxed{F\bigl(h(1+\delta),d(1+\varepsilon)\bigr)=r\delta-rx\varepsilon.}
+\]
+The scalar product is zero, but its independent response to target and base changes retains the exponent $x$. A three-component joining law preserves that response across factor blocks. \textbf{This is an identity and representation result, not yet an efficient DLP algorithm.}
+\end{minipage}}
+
+\section{Purpose and constructive interpretation}
+In the constructive framework motivating this note, mathematics is a means of making useful distinctions. Each property $P$ is assigned a primitive discernible instance $1_P$ and a property-relative absence $0_P$. Properties can themselves be operators (such as multiplication and iteration), rather than only objects or measured magnitudes. Relational index placement expresses equivalences; no common Euclidean axis or linear ordering of all properties is assumed.
+
+For example, the oriented constructions $2\times3$ and $3\times2$ may be distinguished even though their ordinary numerical evaluations agree. Similarly, multiplicative absence and iterative absence need not denote the same constructive state. The present note \emph{does not axiomatize that entire framework}. It isolates one narrower case: distinct indexed factors of a finite-field product become indistinguishable when their product is projected to scalar zero. We ask for the \emph{first additional property} that can survive this collapse.
+
+All finite-field and formal-algebra statements below are conventional, exactly checkable identities. Their use as a constructive representation is an interpretive choice; the proofs do not rely on a claimed new definition of field division or an identification of property-relative zero with the scalar $0\in\Fp$.
+
+\section{The scalar collapse in the DLP product}
+Let $p$ be prime, $1\le d<p$, $r=\ord_p(d)$, and let $h\in\Fp^\times$ be in the cyclic subgroup generated by $d$. There is a unique $x\in\{0,\ldots,r-1\}$ such that
+\begin{equation}\label{eq:dlp}
+ h=d^x\pmod p.
+\end{equation}
+For an indexed set $I\subseteq\{0,\ldots,r-1\}$ define the \emph{scalar block product}
+\begin{equation}\label{eq:block}
+ F_I(H,D)=\prod_{j\in I}(H-D^j),\qquad F_I(h,d)\in\Fp.
+\end{equation}
+If $x\in I$, then $F_I(h,d)=0$ because the $j=x$ factor vanishes. For a complete cycle, all subgroup roots occur exactly once and
+\begin{equation}\label{eq:cycle}
+ F_{\{0,\ldots,r-1\}}(H,d)=H^r-1\qquad\text{in }\Fp[H].
+\end{equation}
+Thus the scalar test identifies existence of a zero factor, but the value $0$ alone does not disclose its index $x$. A property that remains informative at this zero is needed.
+
+\section{A minimal first-order response property}
+\begin{definition}[Formal response algebra]\label{def:algebra}
+Let
+\begin{equation}\label{eq:ring}
+\mathcal A=\Fp[\delta,\varepsilon]/(\delta^2,\delta\varepsilon,\varepsilon^2).
+\end{equation}
+Every element has a unique form $v+t\delta+b\varepsilon$. The symbols $\delta$ and $\varepsilon$ independently mark a \emph{target-relative} and a \emph{base-relative} change. All products of two response symbols are zero by definition. No limit, continuous perturbation, geometric axis, or analytic approximation is used.
+\end{definition}
+
+We keep the two responses independent:
+\begin{equation}\label{eq:subs}
+ H=h(1+\delta),\qquad D=d(1+\varepsilon).
+\end{equation}
+Since $\varepsilon^2=0$, the binomial expansion is exact in $\mathcal A$:
+\begin{equation}\label{eq:power}
+ \bigl(d(1+\varepsilon)\bigr)^j=d^j(1+j\varepsilon).
+\end{equation}
+Consequently, a factor with index $j$ becomes
+\begin{equation}\label{eq:factor}
+ h(1+\delta)-\bigl(d(1+\varepsilon)\bigr)^j
+ =\underbrace{(h-d^j)}_{v_j}+\underbrace{h}_{t_j}\delta+
+ \underbrace{(-jd^j)}_{b_j}\varepsilon.
+\end{equation}
+The \emph{first-order indexed state} is the triple
+\begin{equation}\label{eq:jet}
+ \boxed{J_j=(v_j,t_j,b_j)=(h-d^j,\;h,\;-jd^j)\in\Fp^3.}
+\end{equation}
+This is the first property tested in the present construction; it is not asserted to encode every property of an oriented multiplication history.
+
+\section{Exact joining without losing the response}
+\begin{definition}[First-order join]\label{def:join}
+For $A=(v_A,t_A,b_A)$ and $B=(v_B,t_B,b_B)$, define
+\begin{equation}\label{eq:join}
+\boxed{A\star B=\bigl(v_Av_B,\ t_Av_B+v_At_B,\ b_Av_B+v_Ab_B\bigr).}
+\end{equation}
+\end{definition}
+This is exactly multiplication of $v+t\delta+b\varepsilon$ in $\mathcal A$ followed by recording its three coefficients. Hence it is associative, has identity $(1,0,0)$, and joins any chosen factor blocks without discarding their first-order responses.
+
+\begin{proposition}[Single-completion block]\label{prop:block}
+Suppose $I\subseteq\{0,\ldots,r-1\}$ contains $x$, with $h=d^x$ in $\Fp$. Define
+\[
+ U_I=\prod_{\substack{j\in I\\j\ne x}}(h-d^j)\in\Fp^\times.
+\]
+The joined state of the block is
+\begin{equation}\label{eq:single}
+ \boxed{J_I=\mathop{\star}_{j\in I}J_j=(0,\ hU_I,\ -xhU_I).}
+\end{equation}
+In particular, the scalar coordinate vanishes while the target-response coordinate does not, and
+\begin{equation}\label{eq:ratio}
+\boxed{x\equiv-b_I t_I^{-1}\pmod p.}
+\end{equation}
+\end{proposition}
+\begin{proof}
+The $j=x$ factor from \eqref{eq:factor} is $h\delta-xh\varepsilon$, with zero constant term. Every other factor has nonzero constant term $h-d^j$. Multiplying all factors in $\mathcal A$ and discarding products of two response symbols leaves $U_I(h\delta-xh\varepsilon)$. Because $I$ lies in one full order cycle, no other factor vanishes, so $U_I\ne0$ and $hU_I\ne0$. Division by $t_I=hU_I$ is therefore legitimate in $\Fp$; there is \emph{no division by a zero field element}.
+\end{proof}
+
+\begin{remark}[A zero-bearing block remains informative]
+If $J_A=(0,t_A,b_A)$ contains one zero factor and $J_B=(v_B,t_B,b_B)$ has $v_B\ne0$, then
+\begin{equation}\label{eq:transport}
+J_A\star J_B=(0,t_Av_B,b_Av_B),\quad
+ -b_{A\star B}t_{A\star B}^{-1}=-b_A t_A^{-1}.
+\end{equation}
+Joining a nonzero block changes the response scale but not the reconstructed index. This is the precise sense in which the first-order distinction survives joining.
+\end{remark}
+
+\section{The full-cycle identity}
+\begin{theorem}[Exact first-order recovery identity]\label{thm:full}
+Under the assumptions of \eqref{eq:dlp}, with $r=\ord_p(d)$, the full-cycle product obeys
+\begin{equation}\label{eq:main}
+\boxed{F_{\{0,\ldots,r-1\}}\bigl(h(1+\delta),d(1+\varepsilon)\bigr)
+ =r\delta-rx\varepsilon\quad\text{in }\mathcal A.}
+\end{equation}
+Equivalently, its joined state is $(v,t,b)=(0,r,-rx)$ and
+\begin{equation}\label{eq:recover}
+\boxed{x\equiv-bt^{-1}\pmod p.}
+\end{equation}
+Since $0\le x<r\le p-1$, the recovered residue determines $x$ uniquely as an integer in its canonical exponent range.
+\end{theorem}
+\begin{proof}
+Apply Proposition~\ref{prop:block} to the full cycle. It remains to show $hU_I=r$. With $D=d$ fixed, \eqref{eq:cycle} gives the polynomial identity $F_I(H,d)=H^r-1$. Substitute $H=h(1+\delta)$ and use $\delta^2=0$:
+\[
+F_I(h(1+\delta),d)=h^r(1+r\delta)-1=r\delta,
+\]
+because $h^r=1$. On the other hand, Proposition~\ref{prop:block} with $\varepsilon=0$ gives $hU_I\delta$. Their $\delta$ coefficients agree, hence $hU_I=r$. The $\varepsilon$ coefficient then follows from \eqref{eq:single}. Finally $r\mid(p-1)$, so $r\not\equiv0\pmod p$ and $r^{-1}$ exists.
+\end{proof}
+
+\textbf{Critical distinction.} Equation~\eqref{eq:cycle} is an identity in $H$ \emph{with the base $D$ fixed at $d$}. It is not an identity in the freely varying base $D$. Replacing the original two-variable product by $H^r-1$ \emph{before} taking the base-relative response removes the $-rx\varepsilon$ term. In particular, $d(1+\varepsilon)$ does not, in general, still satisfy the order-$r$ relation: $(d(1+\varepsilon))^r=1+r\varepsilon$. This identifies precisely which premature scalar simplification loses the exponent-sensitive property.
+
+\section{Worked example: a three-element cycle}
+The base has order $r=3$: $4^0\equiv1$, $4^1\equiv4$, $4^2\equiv2\pmod7$. The target $h=4$ corresponds to $x=1$, which we now recover from the joined state.
+\begin{center}
+\renewcommand{\arraystretch}{1.17}
+\begin{tabular}{@{}c c c c c@{}}
+\toprule
+Index $j$ & $d^j\bmod7$ & $v_j=h-d^j$ & $t_j=h$ & $b_j=-jd^j$\\
+\midrule
+$0$ & $1$ & $3$ & $4$ & $0$\\
+$1$ & $4$ & $0$ & $4$ & $3$\\
+$2$ & $2$ & $2$ & $4$ & $3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+All entries are in $\mathbb F_7$. Joining in indexed order,
+\begin{align*}
+J_{\{0,1\}}&=(3,4,0)\star(0,4,3)=(0,5,2),\\
+J_{\{0,1,2\}}&=(0,5,2)\star(2,4,3)=\boxed{(0,3,4)}.
+\end{align*}
+The scalar product is $0$, but the response ratio is
+\[
+ x\equiv-4\cdot3^{-1}\equiv -4\cdot5\equiv\boxed{1}\pmod7.
+\]
+As a second example, $p=17$, $d=3$, $h=7$ gives $r=16$ and the full-cycle state $(0,16,11)$; it yields $x\equiv-11\cdot16^{-1}\equiv11\pmod{17}$, agreeing with $3^{11}\equiv7$.
+
+\Needspace{12\baselineskip}
+\section{Computational audit and reproducibility}
+The accompanying Python implementation \texttt{constructive\_zero\_first\_response\_v2.py} evaluates each indexed factor and joins its triple exactly in $\Fp$. The audit over all primes $p\le127$, all $1\le d<p$, and all subgroup exponents $0\le x<\ord_p(d)$ reported:
+\begin{center}
+\renewcommand{\arraystretch}{1.16}
+\begin{tabular}{@{}p{0.67\linewidth}r@{}}
+\toprule
+Checked condition & Passing cases\\
+\midrule
+Full-cycle value, both response coefficients, and exponent recovery & \textbf{77,969}\\
+Indexed sub-blocks containing exactly one zero factor & \textbf{277,673}\\
+Targets outside the generated subgroup (nonzero-product controls) & \textbf{1,053}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The tests passed without a counterexample. These counts describe the finite collection enumerated by the script, not a proof of an algorithmic complexity claim. The full-cycle identity itself is proved above for every prime and admissible base and target.
+
+\textbf{Windows PowerShell reproduction command:}
+\begin{quote}\ttfamily\small
+py constructive\_zero\_first\_response\_v2.py \textasciigrave\\
+\hspace*{1em}--prime-limit 127 \textasciigrave\\
+\hspace*{1em}--csv constructive\_zero\_first\_response\_v2\_samples.csv
+\end{quote}
+
+\section{Exact scope and deferred compilation problem}
+\begin{enumerate}[label=\textbf{\arabic*.}]
+\item \textbf{What has been established.} A scalar-zero block with exactly one completed factor retains a nonzero first-order target response and an exponent-sensitive base response. The exact triple-joining law propagates those two responses without reconstructing intermediate factors once their states are supplied.
+\item \textbf{What is not established.} Computing the jet of a full cycle directly still visits $r$ indexed factors in the audited implementation. The existence of the short state $(0,r,-rx)$ does not provide a fast procedure to obtain its last coordinate from public $(p,d,h)$. Doing so by substituting $x$ would be circular.
+\item \textbf{Orientation not fully captured.} The algebra $\mathcal A$ and its triple join are commutative. The index $j$ enters each factor state, but the triple by itself does not distinguish every oriented multiplication construction (such as the general distinction between $2\times3$ and $3\times2$). It solves a narrower distinguishability failure: the disappearance of one exponent index under a zero-valued product.
+\item \textbf{Multiple completions.} If a block contains two or more zero factors, every first-order response of its product also vanishes because it is a product of two first-order terms. Such a block requires a higher-order or otherwise different property. The single-cycle restriction guarantees that the present first-order property is sufficient.
+\item \textbf{Deferred question.} Can a quotient--remainder, candidate-preserving compilation compute the informative response of a large exponent block \emph{without} processing every factor and \emph{without} importing the unknown exponent? That is the next research task; it is deliberately not claimed or developed in this note.
+\end{enumerate}
+
+\vspace{0.4em}
+\noindent\colorbox{light}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}
+\textbf{Bottom line.} The first added property that prevents this particular scalar zero from collapsing is a pair of independent first-order responses, retaining which input relationship produced the completed factor. The resulting identity is exact and experimentally audited. A fast public-input compiler and any broader constructive orientation algebra remain open.
+\end{minipage}}
+\end{document}

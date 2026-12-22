@@ -1,0 +1,59 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{geometry}
+\usepackage{hyperref}
+\usepackage{graphicx}
+\usepackage{listings}
+\usepackage{enumitem}
+\usepackage{makeidx}
+\usepackage[numbers]{natbib}
+
+\makeindex
+\geometry{margin=1in}
+
+\title{Latex Assessment}
+\author{Joseph Fredrickson}
+\date{\today}
+
+\begin{document}
+
+\textbf{Problem:} Let $\Re$ be the region bounded by $y = 0$, $y = x$, and $x = 1$. Using Fubini’s Theorem, evaluate the double integral of $f(x,y)=e^{-x^2}$ over $\Re$.
+
+\textbf{Solution:} By Fubini’s Theorem, we carefully express the integration domain $\Re$ using a primitive array to strictly align the bounding inequalities:
+
+$$
+\Re=\left\{(x,y)\in\textbf{R}^2 \;\middle|\;
+\begin{array}{l}
+0\le y\le x\\
+0\le x\le 1
+\end{array}
+\right\}
+$$
+
+Integrating with respect to $y$ first bypasses the non-elementary antiderivative of $e^{-x^2}$. Utilizing manual negative kerning between the nested integrals, we evaluate the inner step:
+
+$$
+\int_0^1 \int_0^x e^{-x^2}\,dy\,dx
+=
+\int_0^1 \left[ye^{-x^2}\right]_{y=0}^{y=x} dx
+=
+\int_0^1 xe^{-x^2} dx
+$$
+
+Applying the standard substitution $u=-x^2$, which implies $du=-2x\,dx$, we transform the integral and map the boundaries:
+
+$$
+-\frac{1}{2}\int_0^{-1} e^u du
+=
+\left[-\frac{1}{2}e^u\right]_0^{-1}
+$$
+
+Evaluating this expression directly yields the exact value.
+
+\textbf{Final Answer:}
+
+$$
+\frac{1-e^{-1}}{2}
+$$
+
+\end{document}

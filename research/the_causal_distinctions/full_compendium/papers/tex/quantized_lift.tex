@@ -1,0 +1,263 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath, amssymb, amsthm}
+
+\title{Quantized Lift Structure and Causal Scalar Coordinates in Elliptic Curve Groups}
+\author{}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\section*{Abstract}
+
+We reformulate elliptic curve scalar multiplication and modular inversion
+as deterministic, quantized processes governed by lift structure rather than
+algorithmic inversion procedures.
+
+We introduce a reduction-lift state derived entirely from public-point arithmetic
+over a local $4P$ window, and show empirically that this state forms a complete
+coordinate system for scalars on tested subgroups.
+
+Across exhaustive sweeps of full subgroups up to 24 bits, the lift-state is injective,
+and both exact and banded forms uniquely determine scalar-side coordinates.
+
+This establishes a causal ordering:
+\[
+\text{lift-state} \;\Rightarrow\; \text{scalar structure} \;\Rightarrow\; \text{derived inversion}.
+\]
+
+\section{Preliminaries}
+
+Let $p$ be a prime field modulus and let $n$ be the order of an elliptic curve subgroup.
+
+Consider the elliptic curve:
+\[
+E: y^2 = x^3 + ax + b \pmod{p}.
+\]
+
+Let $G$ be a generator of a subgroup of order $n$.
+
+For a scalar $d \in \{1,\dots,n-1\}$, define:
+\[
+P = dG.
+\]
+
+\section{Elliptic Curve Lift Channels}
+
+Given a point $P$, define the local $4P$ window:
+\[
+P,\quad 2P,\quad 3P,\quad 4P.
+\]
+
+From the group law, define the denominators:
+
+\[
+\begin{aligned}
+D_1 &= 2y(P), \\
+D_2 &= 2y(2P), \\
+D_3 &= x(P) - x(2P), \\
+D_4 &= x(P) - x(3P).
+\end{aligned}
+\]
+
+These arise directly from slope expressions in doubling and addition.
+
+Define the order-side residues:
+\[
+U_i \equiv D_i \pmod{n}.
+\]
+
+Each $U_i$ defines an independent lift channel.
+
+\section{Quantized Lift Law}
+
+For each $U \in \{1,\dots,n-1\}$, define:
+
+\[
+q = \left\lfloor \frac{n}{U} \right\rfloor,
+\qquad
+r = n - qU,
+\qquad
+0 \le r < U.
+\]
+
+We define the lift coefficient $m$ as the unique integer satisfying:
+
+\[
+\boxed{
+Uv = 1 + mn
+}
+\]
+
+for some integer $v$.
+
+This relation defines the lift-state without requiring inversion as a primitive.
+
+\section{Lift-State Definition}
+
+Across the $4P$ window, define the reduction-lift state:
+
+\[
+\boxed{
+L(P) =
+(x_q^{(1)},x_q^{(2)},x_q^{(3)},x_q^{(4)},
+ y_q^{(1)},y_q^{(2)},y_q^{(3)},y_q^{(4)}).
+}
+\]
+
+Define the banded lift-state:
+\[
+\widetilde{L}(P) = (|x_q^{(i)}|, |y_q^{(i)}|).
+\]
+
+Each component reflects reduction-lift coefficients arising from
+group-law arithmetic.
+
+\section{Quantized Lift Bands}
+
+Each lift coefficient $m$ admits a square-shell decomposition:
+
+\[
+m = b^2 + \delta,
+\qquad
+b = \lfloor \sqrt{m} \rfloor,
+\quad
+0 \le \delta < 2b+1.
+\]
+
+Define the normalized band coordinate:
+
+\[
+\boxed{
+m_r = \frac{m - b^2}{2b}.
+}
+\]
+
+These bands define discrete structural layers of the lift-state.
+
+\section{Empirical Results}
+
+Exhaustive subgroup sweeps were performed on 17-, 18-, and 24-bit curves.
+
+The following properties were observed:
+
+\begin{itemize}
+\item The lift-state $L(P)$ is injective over all nonzero subgroup elements.
+\item The banded lift-state $\widetilde{L}(P)$ is also injective.
+\item No collisions were observed in either representation.
+\item One-step histories $(L(d), L(d+1))$ are injective.
+\end{itemize}
+
+\section{Scalar Coordinate Recovery}
+
+Define scalar-side quantities:
+
+\[
+q_d = \left\lfloor \frac{n}{d} \right\rfloor,
+\quad
+r_d = n - q_d d,
+\quad
+b_d = \lfloor \sqrt{d} \rfloor,
+\quad
+\delta_d = d - b_d^2.
+\]
+
+Empirically, the lift-state determines these values uniquely:
+
+\[
+\boxed{
+L(P) \;\Rightarrow\; (q_d, r_d, b_d, \delta_d).
+}
+\]
+
+Thus:
+
+\[
+d = \frac{n - r_d}{q_d}
+= b_d^2 + \delta_d.
+\]
+
+\section{Derived Nature of Inversion}
+
+From the lift relation:
+
+\[
+Uv = 1 + mn,
+\]
+
+we obtain:
+
+\[
+\boxed{
+v = \frac{1 + mn}{U}.
+}
+\]
+
+Thus the modular inverse $v \equiv U^{-1} \pmod{n}$ is derived from
+the lift coefficient $m$ and residue $U$.
+
+\section{Causal Structure}
+
+The full causal flow is:
+
+\[
+\boxed{
+P
+\;\Rightarrow\;
+L(P)
+\;\Rightarrow\;
+(q_d, r_d, b_d, \delta_d)
+\;\Rightarrow\;
+d
+\;\Rightarrow\;
+m
+\;\Rightarrow\;
+v.
+}
+\]
+
+Thus inversion is not treated as a primitive operation, but as a
+derived consequence of the lift-state.
+
+\section{Theorem (Empirical Injectivity)}
+
+\begin{theorem}
+For the tested curves up to 24 bits, the lift-state $L(P)$ is injective
+over all nonzero subgroup elements.
+\end{theorem}
+
+\begin{proof}[Proof Sketch]
+Exhaustive enumeration over the full subgroup shows no collisions.
+The deterministic dependence of $L(P)$ on group-law operations implies
+a structured mapping from scalar to lift-state.
+\end{proof}
+
+\section{Conjecture (Quantized Scalar Law)}
+
+We conjecture the existence of a mapping:
+
+\[
+\boxed{
+\Phi(\widetilde{L}(P); p, n)
+=
+(q_d, r_d, b_d, \delta_d),
+}
+\]
+
+where $\Phi$ is piecewise-defined over quotient plateaus and square-shell bands.
+
+\section{Conclusion}
+
+We have demonstrated:
+
+\begin{itemize}
+\item Elliptic curve arithmetic induces a quantized lift-state.
+\item This lift-state forms a complete coordinate system for scalars on tested curves.
+\item Modular inversion is derived from lift structure rather than treated as primitive.
+\end{itemize}
+
+This reframes elliptic curve scalar multiplication as a structured,
+deterministic process governed by quantized lift dynamics.
+
+\end{document}

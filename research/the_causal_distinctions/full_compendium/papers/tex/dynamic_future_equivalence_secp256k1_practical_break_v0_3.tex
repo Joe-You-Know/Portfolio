@@ -1,0 +1,1534 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,longtable}
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{siunitx}
+\usepackage{fancyhdr}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+
+\graphicspath{{/mnt/data/future_equiv_updated_assets/}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{1.15em}
+\setcounter{tocdepth}{2}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{Dynamic Future-Equivalence Refinement on secp256k1}
+\fancyhead[R]{Research Draft}
+\fancyfoot[C]{\thepage}
+
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{definition}{Definition}
+\newtheorem{observation}{Observation}
+
+\title{\textbf{Experimental Evidence for a Practical Break of Bounded secp256k1 Square-Root Hardness}\\
+\large Dynamic Future-Equivalence Refinement, Quotient-Band Lift Oracles, Shifted-Generator Robustness, and Target-Local Costs}
+\author{}
+\date{September 2026\\\small Research draft}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study dynamically refined quotient--remainder (QR) carriers for bounded scalar states on the secp256k1 elliptic curve and ask a security-oriented question: does the conventional square-root work model remain a useful description of the practical cost of large bounded inversion?  A bounded scalar is represented by a complementary pair
+\[
+X=[x]H,\qquad Y=[K-x]H,\qquad X+Y=[K]H,
+\]
+where the standard-generator case is $H=G$ and the principal band has width $K=2^{139}$.  Typed endpoint fibers $\mathbf O_L,\mathbf O_R$ and a midpoint zero fiber $\mathbf Z$ make the bounded transport total.  On ordinary states we retain small QR faces of an ordered affine-addition denominator $D$ and inverse $V$, with $DV=1+\mu p$.  Since the secp256k1 prime satisfies $p=64P+47$, six-bit inverse faces obey an exact reflected-remainder law and a one-step future-equivalence continuation test.
+
+Dense midpoint tests through 80 million labeled standard-generator states show birthday-scale mixed fibers at fixed 36-, 42-, and 48-bit reports, while target-specific refinement removes approximately one half of the surviving ambiguity per additional consumed bit through the main measured range.  The same carrier is applied to quotient-band membership through the exact root-lift identity
+\[
+mx=d+k+tn,\qquad 0\le t<m,
+\]
+which converts a zero-remainder event into a one-bit complementary lift carry.  Across 72 actual secp256k1 scalar bands and 4,794 seven-node fixtures, the root relation, QR-phase recovery, and complete GCD-graph reconstruction produced zero validation errors.  Approximately 60 million Puzzle-140 root states for $m=3,4,5$ gave pooled opposite-lift ambiguity counts $6510,106,2,0$ after 36, 42, 48, and 49 consumed bits.
+
+To test whether the effect is tied to the standard SEC generator coordinates, we repeated the dense midpoint collision/stopping experiment independently for five subgroup bases $H=[h]G$, with two million midpoint distances per side for each base and 20 million labeled states total.  The pooled 36-bit population contained 240 mixed directed contexts, exactly 120 crossed rectangles; every collision had its crossed partner and no self-pair occurred.  The pooled ambiguity tail was
+\[
+240,121,56,33,19,7,4,4,1,1,1,0
+\]
+for consumed prefixes $B=36,\ldots,47$.  At complete-face boundaries the population fell from 240 mixed directed contexts at 36 bits to 4 at 42 bits and 0 at two-sided 48 bits.  The $H=G$ control reproduced the previously reported 42 directed contexts and 21 crossed rectangles exactly.
+
+Target-side compilation is small and does not acquire a measured multiplier proportional to the interval cardinality.  One quotient-band query with $F$ additional six-bit faces requires $4+2F$ public EC transports and $3+F$ shell inversions once the central complementary state is available.  Direct instrumentation at bands beginning near $2^{20}$, $2^{40}$, $2^{80}$, and $2^{139}$ produced the same per-query counts at fixed prefix depth.  For the fully stress-tested $m=3,4,5$ GCD-query schedule, the modeled target-local mean is approximately three fixed scalar root multiplications, 272.3 EC additions/subtractions, and 137.6 shell inversions.
+
+We therefore use \emph{practical break} in an operational, bounded-security sense: the experiments provide evidence that the assumed generic square-root feasibility barrier for large bounded secp256k1 inversion can be replaced by a commodity-scale target-local refinement process with sparse, rapidly unstable collisions.  This does not claim a universal collision-free prefix, a deterministic closed-form inverse, or an unrestricted full-order ECDLP theorem.  A complete blind end-to-end recovery benchmark remains the decisive implementation milestone; sparse collisions may be handled by additional refinement or bounded branching followed by exact final verification $[\widehat d]H=Q$.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+\section{Introduction}
+
+A bounded elliptic-curve scalar problem contains more structure than an unconstrained discrete logarithm.  If an unknown scalar $d$ is known to lie in an interval $L\le d\le U$, then the two nonnegative offsets
+\[
+a=d-L,\qquad b=U-d
+\]
+satisfy the exact complement law
+\[
+\boxed{a+b=W},\qquad W=U-L.
+\]
+The corresponding public points
+\[
+A=P-[L]G=[a]G,\qquad B=[U]G-P=[b]G
+\]
+satisfy
+\[
+A+B=[W]G.
+\]
+This replaces two apparently separate unknown scalar positions by a single complementary pair with a fixed sum.
+
+The present paper isolates one specific subproblem: given a complementary pair
+\[
+X=[x]G,\qquad Y=[K-x]G,
+\]
+can one distinguish whether $x$ lies below or above the midpoint $K/2$ by a small, publicly computable local report?  The problem is nontrivial because the unordered pair $\{X,Y\}$ is invariant under the reflection $x\leftrightarrow K-x$, while the midpoint bit changes sign.
+
+The experiments reported here arose from a sequence of increasingly compressed ordered affine-addition carriers.  The essential result is not a fixed 36-, 42-, or 48-bit universal selector.  Dense secp256k1 tests show that fixed prefixes continue to acquire birthday-scale collisions as the sample grows.  Instead, the useful object is a \emph{dynamic future-equivalence refinement}: retain a short local word, preserve any mixed reverse-reflection fiber, append one constant-size inverse face, and repeat only when necessary.  Collisions are therefore expected finite-projection events rather than automatic failures of the practical attack model.
+
+The security claim studied in this draft is operational.  A bounded discrete-logarithm system is practically hard only while the work required to recover or narrow the hidden scalar remains infeasible.  Refuting that feasibility assumption does not require a single closed symbolic inverse or a theorem that every intermediate projection is collision-free.  It requires a reproducible public computation whose observed work factor is materially below the generic square-root scale, whose ambiguity remains computationally manageable, and whose completed candidates are exactly checkable on the curve.  Throughout this paper, \emph{practical break of bounded square-root hardness} refers to that narrower claim; it is not used as a synonym for an unrestricted proof of polynomial-time ECDLP inversion.
+
+Three aspects must be kept separate throughout:
+\begin{enumerate}[label=(\roman*)]
+\item exact algebraic identities, especially midpoint reflection and the quotient--remainder continuation law;
+\item finite empirical collision and stopping distributions on secp256k1 and smaller exhaustive controls;
+\item a random-prefix model that fits the observed statistics and provides a full-band stopping extrapolation.
+\end{enumerate}
+Only the first category is theorem-level in this paper.
+
+\section{Curve and complementary-state setup}
+
+We work on the secp256k1 curve
+\[
+y^2=x^3+7
+\]
+over the prime field with
+\[
+p=2^{256}-2^{32}-977.
+\]
+Let $G$ denote the standard generator and let $K$ be a known positive integer scalar width.  The principal experiment uses
+\[
+\boxed{K=2^{139}},\qquad M=K/2=2^{138}.
+\]
+
+\begin{definition}[Complementary state]
+For an integer $x$ with $0<x<K$, define
+\[
+Z_x=(X_x,Y_x),\qquad X_x=[x]G,\quad Y_x=[K-x]G.
+\]
+Then $X_x+Y_x=[K]G$ is fixed.
+\end{definition}
+
+The midpoint orientation bit is
+\[
+\beta_K(x)=
+\begin{cases}
+0,&x<M,\\
+1,&x>M.
+\end{cases}
+\]
+The midpoint is a resolved zero-distance fiber.  It is excluded only from the ordinary affine-shell statistics because $D=0$ there and $V=D^{-1}$ is undefined; it remains part of the total typed transport developed below.
+
+Two public state maps are central.  The unit scalar transport is
+\[
+T(Z_x)=Z_{x+1}=(X_x+G,\,Y_x-G),
+\]
+and midpoint reflection is
+\[
+R(Z_x)=Z_{K-x}=(Y_x,X_x).
+\]
+
+\begin{proposition}[Transport--reflection reversal]
+The maps $T$ and $R$ satisfy
+\[
+\boxed{RT=T^{-1}R}.
+\]
+\end{proposition}
+\begin{proof}
+Directly,
+\[
+RT(Z_x)=R(Z_{x+1})=Z_{K-x-1},
+\]
+while
+\[
+T^{-1}R(Z_x)=T^{-1}(Z_{K-x})=Z_{K-x-1}.
+\]
+\end{proof}
+
+This identity is the source of the crossed-rectangle collision geometry observed later: reflection reverses local trajectory direction.
+
+\section{Typed endpoint and zero fibers}
+
+The affine inverse shell is not defined at every bounded state.  The two scalar endpoints contain the group identity, and the midpoint has zero denominator.  These states should be retained as typed fibers rather than discarded.
+
+Let
+\[
+C=[K]G,\qquad H=[K/2]G.
+\]
+The bounded trajectory has the distinguished states
+\[
+\boxed{Z_0=(\mathcal O,C)},\qquad
+\boxed{Z_M=(H,H)},\qquad
+\boxed{Z_K=(C,\mathcal O)}.
+\]
+Since $C\ne\mathcal O$ in the present band, $D=0$ inside the complementary trajectory implies $X=Y$: the alternative $Y=-X$ would force $X+Y=\mathcal O$.  Hence $Z_M$ is the unique resolved zero-denominator midpoint fiber.
+
+\begin{definition}[Total typed local symbol]
+For base $2^b$, define
+\[
+\boxed{
+\widehat k_b(Z)=
+\begin{cases}
+\mathbf O_L,&X=\mathcal O,\\
+\mathbf O_R,&Y=\mathcal O,\\
+\mathbf Z,&X=Y,\\
+(d_b,v_b),&\text{ordinary affine state},
+\end{cases}}
+\]
+where $(d_b,v_b)$ are the retained quotient--remainder faces of $(D,V)$ in an ordinary state.
+\end{definition}
+
+Reflection extends to a total involution on this alphabet:
+\[
+\boxed{
+\widehat\rho(\mathbf O_L)=\mathbf O_R,\qquad
+\widehat\rho(\mathbf O_R)=\mathbf O_L,\qquad
+\widehat\rho(\mathbf Z)=\mathbf Z,
+}
+\]
+while the ordinary face transforms by the reflected-remainder map derived below.  Thus the complete bounded trajectory has the typed form
+\[
+\boxed{
+\mathbf O_L\longrightarrow\cdots\longrightarrow
+\mathbf Z\longrightarrow\cdots\longrightarrow\mathbf O_R.
+}
+\]
+The exceptional symbols are exact boundary certificates: they require no inverse computation and are never confused with an ordinary low-bit face.
+
+\begin{proposition}[Deterministic typed termination]
+Let $A=Z_{M-j_A}$ and $B=Z_{M-j_B}$ be distinct lower-side states with $j_A\ne j_B$.  Under two-sided future refinement, their reverse-reflection comparison must split no later than the first radius at which one trajectory reaches its midpoint fiber.  In particular,
+\[
+\boxed{r_*(A,B)\le \min(j_A,j_B)}.
+\]
+\end{proposition}
+\begin{proof}
+The trajectory $A$ reaches $Z_M$ after $j_A$ forward transports and $B$ reaches $Z_M$ after $j_B$ forward transports.  If $j_A<j_B$, then at radius $j_A$ the $A$ branch reports the exact symbol $\mathbf Z$, whereas the corresponding $B$ branch is still ordinary; the typed reflection condition therefore fails.  The case $j_B<j_A$ is symmetric.
+\end{proof}
+
+Farther outward, the endpoint identities give additional absolute stops:
+\[
+T^{-x}Z_x=Z_0=(\mathcal O,C),\qquad
+T^{K-x}Z_x=Z_K=(C,\mathcal O).
+\]
+These typed stops provide an unconditional finite geometric bound on refinement.  They do not imply that a short low-bit prefix such as 276 bits is universally sufficient; the short-prefix stopping law remains empirical.
+
+\section{Ordered affine-addition shell}
+
+For a complementary state $Z=(X,Y)$ with affine coordinates $X=(x_X,y_X)$ and $Y=(x_Y,y_Y)$, define the canonical field difference $D$ and inverse $V$ by the complete integer relations
+\[
+x_Y-x_X=q_Dp+D,\qquad 0\le D<p,
+\]
+\[
+\boxed{DV=1+\mu p},\qquad 0<V<p.
+\]
+We also retain the numerator remainder $N$, slope $\lambda$, and the remaining affine-addition lift variables when needed, but the present refinement law ultimately uses only the ordered inverse pair $(D,V)$.
+
+The order is essential.  Swapping $X$ and $Y$ negates the denominator inside the field, so for ordinary states
+\[
+\boxed{D(RZ)=p-D(Z)}.
+\]
+Since $(p-D)(p-V)=1+(p-D-V+\mu)p$, the inverse transforms as
+\[
+\boxed{V(RZ)=p-V(Z)}
+\]
+and
+\[
+\boxed{\mu(RZ)=p-D(Z)-V(Z)+\mu(Z)}.
+\]
+Thus reflection is exact at the integer-lift level, not merely a low-bit coincidence.
+
+\section{Six-bit quotient--remainder faces}
+
+The experiments revealed a particularly compact local carrier at base
+\[
+B=64=2^6.
+\]
+Write the secp256k1 prime as the complete quotient--remainder identity
+\[
+\boxed{p=64P+47}.
+\]
+For any shell variable, write
+\[
+D=64Q+d,\qquad V=64S+v,\qquad \mu=64M_\mu+m,
+\]
+with
+\[
+0\le d,v,m<64.
+\]
+We call $(d,v)$ the six-bit inverse-pair face.
+
+\subsection{Exact reflected-remainder map}
+
+For $0\le z<64$, define $\rho(z)$ as the unique integer $0\le\rho(z)<64$ for which
+\[
+\boxed{\rho(z)+z=64\kappa+47},\qquad \kappa\in\{0,1\}.
+\]
+Equivalently,
+\[
+\rho(z)=
+\begin{cases}
+47-z,&0\le z\le47,\\
+111-z,&48\le z<64.
+\end{cases}
+\]
+Then the exact reflection laws imply
+\[
+\boxed{d(RZ)=\rho(d(Z)),\qquad v(RZ)=\rho(v(Z)).}
+\]
+Define
+\[
+\rho^{(2)}(d,v)=(\rho(d),\rho(v)).
+\]
+
+\subsection{Low inverse-product closure}
+
+Substituting the quotient--remainder decompositions into
+\[
+DV=1+\mu p
+\]
+gives
+\[
+(64Q+d)(64S+v)=1+(64M_\mu+m)(64P+47).
+\]
+After collecting full multiples of 64,
+\[
+\boxed{dv=1+47m+64c},
+\]
+where
+\[
+\boxed{
+ c=64(M_\mu P-QS)+47M_\mu+mP-Qv-Sd.
+}
+\]
+This identity explains why $v$ can distinguish states sharing the same low denominator face $d$: the low inverse face is coupled through the exact inverse-product lift to high quotient information.  Empirically, this matters.  Among the 21 crossed rectangles isolated in the four-million-state experiment, there are examples in which the outer $D_6$ values agree across the mixed pair but the corresponding $V_6$ values differ.
+
+\section{Local words and crossed collision fibers}
+
+On ordinary affine states, let the six-bit restriction of the typed carrier be
+\[
+k(Z)=(d(Z),v(Z)).
+\]
+All finite-population collision counts below use ordinary states; exceptional $\mathbf O_L,\mathbf O_R,\mathbf Z$ symbols are handled exactly by the typed refinement rule and do not enter the low-bit collision statistics.
+The radius-one word is
+\[
+\boxed{
+\Phi_1(Z)=\bigl(k(T^{-1}Z),\,k(Z),\,k(TZ)\bigr).
+}
+\]
+It contains $3\times 12=36$ retained bits.
+
+For two lower-side trajectories $A$ and $B$, an opposite-side collision occurs when one lower trajectory equals the reverse-reflected projection of the other:
+\[
+\boxed{
+k(T^tA)=\rho^{(2)}\!\left(k(T^{-t}B)\right),\qquad t=-1,0,1.}
+\]
+Because $RT=T^{-1}R$, any such collision automatically generates the crossed partner with $A$ and $B$ interchanged.  Therefore mixed directed contexts naturally occur in pairs.
+
+In the four-million-labeled-state experiment, the 36-bit radius-one carrier produced 42 mixed directed contexts, exactly 21 crossed rectangles.  The first extra left or right outer inverse face separated all 21 rectangles.  Five low bits of that outer $V$ face left one rectangle unresolved; all six bits separated every rectangle in that sample.
+
+Table~\ref{tab:4mopt} records several local carriers tested on the same four-million-state population.
+
+\begin{table}[H]
+\centering
+\caption{Local carrier optimization on four million labeled secp256k1 states.}
+\label{tab:4mopt}
+\begin{tabular}{lrr}
+\toprule
+Carrier & Retained bits & Mixed contexts\\
+\midrule
+Radius 1: $(D_6,V_6)$ at $x-1,x,x+1$ & 36 & 42\\
+Radius 1 plus outer $V_5$ & 41 & 1\\
+Radius 1 plus outer $V_6$ & 42 & 0\\
+Radius 1 plus outer $D_6$ & 42 & 2\\
+Four consecutive points with $(D_5,V_5)$ & 40 & 11\\
+Five consecutive points with $(D_4,V_4)$ & 40 & 10\\
+Full radius 2 with $(D_6,V_6)$ & 60 & 0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+These results motivate an inverse-only refinement rather than globally widening every local symbol.
+
+\section{One-step future-equivalence refinement law}
+
+We now formalize the continuation test.
+
+\begin{definition}[Typed reverse-reflection equivalence at radius $r$]
+For bounded trajectories $A$ and $B$, write $A\widehat\sim_r B$ when
+\[
+\widehat k_6(T^tA)=
+\widehat\rho\!\left(\widehat k_6(T^{-t}B)\right)
+\]
+for every defined integer transport $t$ with $-r\le t\le r$.
+\end{definition}
+
+On an all-ordinary window this reduces to the six-bit relation $A\sim_r B$ defined by
+\[
+k(T^tA)=\rho^{(2)}\!\left(k(T^{-t}B)\right),
+\qquad -r\le t\le r.
+\]
+If either new outer symbol is exceptional, continuation is decided exactly by the typed identities
+\[
+\mathbf O_L\leftrightarrow\mathbf O_R,
+\qquad
+\mathbf Z\leftrightarrow\mathbf Z.
+\]
+Only when both new symbols are ordinary is the inverse-face quotient--remainder test below required.
+
+Suppose an ordinary window satisfies $A\sim_r B$.  Let
+\[
+v_A=v(T^{-r-1}A),\qquad v_B=v(T^{r+1}B).
+\]
+Form the complete quotient--remainder division
+\[
+\boxed{v_A+v_B=64\kappa+s},\qquad 0\le s<64.
+\]
+
+\begin{proposition}[One-step inverse refinement]
+The reverse-reflection match extends through the new inverse face on that side if and only if
+\[
+\boxed{s=47.}
+\]
+Equivalently,
+\[
+\boxed{v_A+v_B=64\kappa+47.}
+\]
+\end{proposition}
+\begin{proof}
+Continuation requires $v_A=\rho(v_B)$.  By definition of $\rho$, this is equivalent to
+\[
+\rho(v_B)+v_B=64\kappa+47
+\]
+for a unique $\kappa\in\{0,1\}$.  Since $v_A,v_B<64$, the remainder after division by 64 is uniquely determined, proving the equivalence.
+\end{proof}
+
+Define the one-step defect by
+\[
+\boxed{\delta_{r+1}=s-47.}
+\]
+Then
+\[
+\delta_{r+1}=0
+\]
+means that the projected future equivalence survives one more inverse face, whereas
+\[
+\delta_{r+1}\ne0
+\]
+splits the fiber.
+
+The same law holds for the opposite outer direction.  A symmetric refinement therefore tests two independent outer inverse faces at radius $r+1$.
+
+\subsection{General base-$2^b$ form}
+
+Nothing in the proof depends specifically on six bits.  Let
+\[
+B=2^b
+\]
+and write
+\[
+\boxed{p=BP_B+r_p},\qquad 0\le r_p<B.
+\]
+Let $v_b(Z)$ be the remainder in
+\[
+V(Z)=Bq+v_b(Z),\qquad 0\le v_b(Z)<B.
+\]
+Then reflection is the unique map $\rho_B$ satisfying
+\[
+\boxed{\rho_B(v)+v=B\kappa+r_p.}
+\]
+Consequently,
+\[
+\boxed{
+A\sim^{V,-}_{r+1}B
+\iff
+A\sim_r B\ \text{and}\
+v_b(T^{-r-1}A)+v_b(T^{r+1}B)=B\kappa+r_p.
+}
+\]
+This is the general one-step future-equivalence refinement law.
+
+\section{Exhaustive small-curve controls}
+
+Before the large secp256k1 runs, the neighborhood carrier was optimized exhaustively on a family of smaller prime-order test curves.  The optimization varied the retained bits per $(D,V)$ lane and the neighbor radius, using total raw context size
+\[
+\boxed{C=2b(2r+1)}.
+\]
+Table~\ref{tab:qday} reports the exhaustive minima in the tested family.
+
+\begin{table}[H]
+\centering
+\caption{Exhaustive neighborhood minima on the qday control curves.}
+\label{tab:qday}
+\begin{tabular}{rrrrr}
+\toprule
+Curve bits & Range bits & States & Best $(b,r)$ & Context bits\\
+\midrule
+17 & 15 & 32,584 & $(2,3)$ & 28\\
+18 & 16 & 65,288 & $(1,8)$ & 34\\
+19 & 18 & 131,282 & $(1,8)$ & 34\\
+20 & 18 & 262,132 & $(1,8)$ & 34\\
+21 & 20 & 525,166 & $(6,1)$ & 36\\
+22 & 21 & 1,049,348 & $(2,4)$ & 36\\
+23 & 22 & 2,098,798 & $(4,2)$ & 40\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+These exhaustive controls established that neighbor context can resolve center collisions with very small local faces, but they did not predict a universal fixed width for secp256k1.  The denser secp256k1 experiments below show why a dynamic refinement is the more appropriate object.
+
+\section{Dense secp256k1 collision scaling}
+
+The principal dense experiments used consecutive midpoint distances on both orientations of the $K=2^{139}$ band.  For each population size, mixed directed contexts were counted at three effective prefix widths:
+\begin{itemize}
+\item 36 bits: radius-one $(D_6,V_6)$ word;
+\item 42 bits: the 36-bit word plus one outer $V_6$ face;
+\item 48 bits: the 36-bit word plus both radius-two outer $V_6$ faces.
+\end{itemize}
+
+Table~\ref{tab:scaling} compares observed mixed-context counts to the generic cross-label expectation $N^2/2^B$, where $N$ is the number of midpoint distances per side and $B$ is the effective prefix width.
+
+\begin{table}[H]
+\centering
+\caption{Observed secp256k1 mixed contexts versus random-prefix expectation.}
+\label{tab:scaling}
+\begin{tabular}{rrrrrrr}
+\toprule
+$N$ per side & 36 obs. & 36 exp. & 42 obs. & 42 exp. & 48 two-sided obs. & 48 exp.\\
+\midrule
+10,000,000 & 1,392 & 1,455.19 & 17 & 22.74 & 0 & 0.36\\
+20,000,000 & 5,846 & 5,820.77 & 80 & 90.95 & 0 & 1.42\\
+40,000,000 & 23,714 & 23,283.06 & 369 & 363.80 & 8 & 5.68\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.88\textwidth]{scaling_vs_random.pdf}
+\caption{Observed mixed-context scaling at 36, 42, and 48 effective bits.  The empirical counts track the random-prefix model closely at the tested population sizes.}
+\label{fig:scaling}
+\end{figure}
+
+At 80 million labeled states, the 23,714 base mixed contexts correspond to 11,857 crossed rectangles.  The two-sided 48-bit word leaves eight directed contexts, exactly four crossed rectangles.  Those four rectangles are listed in Table~\ref{tab:48rect}.
+
+\begin{table}[H]
+\centering
+\caption{The four crossed rectangles surviving the two-sided 48-bit refinement at 80 million labeled states.}
+\label{tab:48rect}
+\begin{tabular}{rr}
+\toprule
+Midpoint distance $j_A$ & Midpoint distance $j_B$\\
+\midrule
+1,554,495 & 36,773,120\\
+8,818,869 & 37,661,716\\
+6,045,685 & 24,663,692\\
+17,171,973 & 20,445,515\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Appending the next outer $V_6$ face on both sides, producing a symmetric radius-three 60-bit report, split all four surviving rectangles in this experiment.  This is evidence for efficient adaptive refinement, but not for a universal radius-three bound.
+
+
+\subsection{Base-point transport invariance}
+\label{subsec:shiftedH-algebra}
+
+The complementary-state algebra does not require the standard generator coordinates.  Let
+\[
+H=[h]G,
+\qquad h\not\equiv0\pmod n.
+\]
+Because the secp256k1 subgroup order $n$ is prime, every such $H$ has the same order $n$.  Define
+\[
+Z_x^{(H)}=(X_x^{(H)},Y_x^{(H)}),\qquad
+X_x^{(H)}=[x]H,\qquad
+Y_x^{(H)}=[K-x]H.
+\]
+Then
+\[
+X_x^{(H)}+Y_x^{(H)}=[K]H.
+\]
+The public unit transport becomes
+\[
+T_H(Z_x^{(H)})=Z_{x+1}^{(H)}=(X_x^{(H)}+H,\,Y_x^{(H)}-H),
+\]
+while reflection remains
+\[
+R(Z_x^{(H)})=(Y_x^{(H)},X_x^{(H)}).
+\]
+Exactly as before,
+\[
+\boxed{RT_H=T_H^{-1}R}.
+\]
+The reflected denominator and inverse laws are also unchanged because they arise from swapping the two affine points:
+\[
+D(RZ)=p-D(Z),\qquad V(RZ)=p-V(Z).
+\]
+Hence the six-bit continuation law
+\[
+\boxed{v_A+v_B=64\kappa+47}
+\]
+is base-point independent at the algebraic level.  What remains empirical is whether the compressed collision and stopping statistics remain stable when the affine orbit is changed by replacing $G$ with $H$.
+
+\subsection{Recursive shifted-$H$ path control}
+
+As a first generator-robustness control, eight subgroup bases were tested on 128 independently sampled $2^{139}$-band target paths each.  The bases included
+\[
+h\in\{1,2,3,17,65537,0x123456789ABCDEF12345,2^{128}+51,n-1\}.
+\]
+Across 137,760 ordinary dyadic branch comparisons, the central 12-bit $(D_6,V_6)$ face collided 33 times, while the complete radius-one 36-bit word produced zero branch-pair collisions.  This path-level result motivated the denser population experiment below.
+
+\subsection{Dense shifted-$H$ collision and stopping experiment}
+\label{subsec:shiftedH-dense}
+
+The dense experiment repeated the midpoint collision/stopping procedure independently under five subgroup bases,
+\[
+h\in\{1,2,17,65537,0x123456789ABCDEF12345\}.
+\]
+For each $H=[h]G$, two million midpoint distances were generated on each orientation, giving four million labeled states per base and 20 million labeled states in total.  The same radius-one 36-bit $(D_6,V_6)$ word, one-sided outer-$V_6$ refinement, and two-sided 48-bit check were used in every run.
+
+\begin{table}[H]
+\centering
+\caption{Dense shifted-generator midpoint controls.  ``42-bit'' is the one-sided outer-$V_6$ refinement; ``48-bit'' is the two-sided radius-two refinement.}
+\label{tab:shiftedH}
+\small
+\begin{tabular}{lrrrrrr}
+\toprule
+$h$ & Labeled states & 36-bit mixed & Rectangles & 42-bit & 48-bit & First zero $B$\\
+\midrule
+$1$ & 4,000,000 & 42 & 21 & 0 & 0 & 42\\
+$2$ & 4,000,000 & 50 & 25 & 0 & 0 & 41\\
+$17$ & 4,000,000 & 60 & 30 & 1 & 0 & 44\\
+$65{,}537$ & 4,000,000 & 38 & 19 & 1 & 0 & 47\\
+$0x123456789ABCDEF12345$ & 4,000,000 & 50 & 25 & 2 & 0 & 44\\
+\midrule
+Pooled & 20,000,000 & 240 & 120 & 4 & 0 & 47\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+All 240 base mixed directed contexts appeared in crossed partner pairs, giving exactly 120 crossed rectangles and zero self-pairs.  The $H=G$ control independently reproduced the previously reported four-million-state result of 42 mixed directed contexts and 21 crossed rectangles.  The five four-million-state dense runs completed in 30.19--30.90 seconds each in the present execution environment; these wall-clock figures are reported only as an implementation-scale check and are not treated as hardware-normalized complexity measurements.  At the complete-face level the pooled population therefore followed
+\[
+\boxed{240\text{ at }36\text{ bits}\;\longrightarrow\;4\text{ at }42\text{ bits}\;\longrightarrow\;0\text{ at two-sided }48\text{ bits}.}
+\]
+
+The bit-level pooled stopping tail is shown in Table~\ref{tab:shiftedH-tail}.
+
+\begin{table}[H]
+\centering
+\caption{Pooled shifted-$H$ stopping tail over 20 million labeled states.}
+\label{tab:shiftedH-tail}
+\begin{tabular}{rrrr}
+\toprule
+Consumed bits $B$ & Surviving mixed pairs & Generic expectation & Obs./exp.\\
+\midrule
+36 & 240 & 291.04 & 0.825\\
+37 & 121 & 145.52 & 0.832\\
+38 & 56 & 72.76 & 0.770\\
+39 & 33 & 36.38 & 0.907\\
+40 & 19 & 18.19 & 1.045\\
+41 & 7 & 9.09 & 0.770\\
+42 & 4 & 4.55 & 0.880\\
+43 & 4 & 2.27 & 1.759\\
+44 & 1 & 1.14 & 0.880\\
+45 & 1 & 0.57 & 1.759\\
+46 & 1 & 0.28 & 3.518\\
+47 & 0 & 0.14 & 0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.88\textwidth]{shifted_H_pooled_tail.pdf}
+\caption{Pooled dense shifted-generator stopping tail.  The main populated region again shows approximately one effective distinguishing bit per consumed bit.}
+\label{fig:shiftedH-tail}
+\end{figure}
+
+The deepest individual survivor occurred for $H=[65537]G$ and split at 47 consumed bits.  Its persistence is useful rather than pathological: it directly confirms that collisions are real and can survive several incremental refinements, while the same bounded inverse stream eventually separates them.  The shifted-$H$ controls therefore weaken the hypothesis that the observed discrimination is an accidental property of the standard SEC generator coordinates.  They do not prove a generator-independent stopping distribution over the entire subgroup.
+
+\section{Bit-level prefix stopping distribution}
+
+The central runtime quantity is not the maximum preallocated carrier width.  It is the number of prefix bits consumed by a particular target before every opposite-orientation competitor is eliminated.
+
+\begin{definition}[Stopping prefix]
+For a target state $Z$, let $B_*(Z)$ be the smallest consumed prefix length $B$ for which no opposite-orientation state in the comparison population shares the same refinement prefix.
+\end{definition}
+
+The 80-million-labeled-state experiment contained 40 million target states on one side.  Starting from the 36-bit base word, outer $V_6$ faces were consumed bit by bit in nested low-bit order.  Table~\ref{tab:stopemp} shows the empirical unresolved tail.
+
+\begin{table}[H]
+\centering
+\caption{Empirical stopping tail for 40 million target states.}
+\label{tab:stopemp}
+\begin{tabular}{rrrr}
+\toprule
+Consumed bits $B$ & Still unresolved & Model expectation & Obs./model\\
+\midrule
+36 & 23,708 & 23,276.28 & 1.019\\
+37 & 11,942 & 11,639.83 & 1.026\\
+38 & 6,055 & 5,820.34 & 1.040\\
+39 & 2,981 & 2,910.28 & 1.024\\
+40 & 1,474 & 1,455.16 & 1.013\\
+41 & 734 & 727.59 & 1.009\\
+42 & 369 & 363.80 & 1.014\\
+43 & 202 & 181.90 & 1.111\\
+44 & 108 & 90.95 & 1.187\\
+45 & 55 & 45.47 & 1.209\\
+46 & 30 & 22.74 & 1.319\\
+47 & 16 & 11.37 & 1.407\\
+48 & 9 & 5.68 & 1.583\\
+49 & 5 & 2.84 & 1.759\\
+50 & 2 & 1.42 & 1.407\\
+51 & 1 & 0.71 & 1.407\\
+52 & 0 & 0.36 & 0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The maximum observed one-sided stopping prefix in this finite population was
+\[
+\boxed{B_*^{\max}=52}.
+\]
+The important feature is the nearly one-half reduction in unresolved targets per consumed bit over the main range of the experiment.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.88\textwidth]{stopping_tail.pdf}
+\caption{Empirical unresolved-target tail versus the random-prefix model.  The main body of the distribution is close to one effective distinguishing bit per consumed bit.}
+\label{fig:stop}
+\end{figure}
+
+\section{Derived random-prefix stopping model}
+
+The empirical scaling suggests the following model.  Suppose the scalar band has width
+\[
+W=2^w
+\]
+and therefore approximately
+\[
+N=2^{w-1}
+\]
+opposite-orientation competitors for one target.  Assume a $B$-bit refinement prefix is approximately uniform across those competitors.  A single opposite state then matches the target prefix with probability $2^{-B}$, so the probability that none of the $N$ opposite states matches is
+\[
+\boxed{
+F_w(B)=\Pr(B_*\le B)\approx (1-2^{-B})^{2^{w-1}}.
+}
+\]
+For the range of interest this is well approximated by
+\[
+\boxed{
+F_w(B)\approx \exp\!\left(-2^{w-1-B}\right).
+}
+\]
+Thus
+\[
+\boxed{
+\Pr(B_*>B)\approx 1-\exp\!\left(-2^{w-1-B}\right).
+}
+\]
+Several bits beyond the transition, where the exponent is small,
+\[
+\boxed{
+\Pr(B_*>B)\approx 2^{w-1-B}.
+}
+\]
+
+This is a derived model, not an algebraic theorem.  Its justification is the close empirical agreement in Tables~\ref{tab:scaling} and \ref{tab:stopemp}.
+
+\subsection{Puzzle-140-width distribution}
+
+For $w=139$,
+\[
+\boxed{
+\Pr(B_*\le B)\approx \exp\!\left(-2^{138-B}\right).
+}
+\]
+The modeled stopping quantiles are shown in Table~\ref{tab:quantiles}.
+
+\begin{table}[H]
+\centering
+\caption{Modeled stopping-prefix quantiles for a $2^{139}$ band.}
+\label{tab:quantiles}
+\begin{tabular}{rrr}
+\toprule
+Stopped fraction & Bits needed & Fraction of 276-bit allocation\\
+\midrule
+0.50 & 139 & 0.5036\\
+0.75 & 140 & 0.5072\\
+0.90 & 142 & 0.5145\\
+0.95 & 143 & 0.5181\\
+0.99 & 145 & 0.5254\\
+0.999 & 148 & 0.5362\\
+0.9999 & 152 & 0.5507\\
+0.999999 & 158 & 0.5725\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Numerically summing the discrete model gives
+\[
+\boxed{\mathbb E[B_*]\approx139.332747.}
+\]
+For dyadic populations in this model, the mean is well described by
+\[
+\mathbb E[B_*]\approx w+0.332746
+\]
+near the tested scale.
+
+If implementation consumes complete six-bit inverse faces after the initial 36-bit word, the stopping prefix is rounded upward to
+\[
+36,42,48,\ldots.
+\]
+For the $2^{139}$ model this produces
+\[
+\boxed{\mathbb E[B_{*,6}]\approx141.887233}
+\]
+and median face-rounded consumption
+\[
+\boxed{144\text{ bits}.}
+\]
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.88\textwidth]{full_range_tail.pdf}
+\caption{Modeled full-band probability that a Puzzle-140-width target remains unresolved after consuming $B$ prefix bits.}
+\label{fig:fulltail}
+\end{figure}
+
+\subsection{General quantile rule}
+
+Solving
+\[
+q=\exp\!\left(-2^{w-1-B_q}\right)
+\]
+for $B_q$ gives the model quantile
+\[
+\boxed{
+B_q\approx \left\lceil w-1-\log_2(-\ln q)\right\rceil.
+}
+\]
+For practical interpretation, the model predicts approximately
+\[
+\begin{array}{c|c}
+\text{stopped fraction} & \text{prefix relative to range bits }w\\
+\hline
+50\% & w\\
+90\% & w+3\\
+99\% & w+6\\
+99.9\% & w+9
+\end{array}
+\]
+up to the integer and finite-population effects visible in the experimental tail.
+
+\section{The role of a 276-bit preallocation}
+
+The 276-bit figure should be interpreted as a maximum available prefix budget, not as a typical per-target requirement.
+
+For a full $2^{139}$ band, one side contains approximately $2^{138}$ states.  Under the random-prefix model, a fixed target using $B=276$ effective bits has expected opposite matches
+\[
+\boxed{2^{138-276}=2^{-138}.}
+\]
+Thus the target-specific unresolved tail at the end of the 276-bit allocation is approximately $2^{-138}$.
+
+By contrast, the modeled mean consumed prefix is only about 139.33 bits, or roughly 50.5\% of the available allocation.  With six-bit-face rounding, the modeled mean is about 141.89 bits.  The preallocation therefore provides a very large tail reserve while permitting dynamic early stopping.
+
+This distinction is also important conceptually.  A global collision-free address space asks whether \emph{any} cross-orientation collision exists among all pairs; a target-specific stopping prefix asks only when the particular target loses all opposite-side competitors.  The latter is the relevant quantity for a dynamically refined target state.
+
+\section{Adaptive refinement algorithm}
+
+The experimental procedure can be summarized as the following abstract refinement grammar.
+
+\begin{enumerate}[label=\textbf{Step \arabic*.},leftmargin=2.7em]
+\item Construct the complementary public state $Z=(X,Y)$ with $X+Y=[K]G$.
+\item Compute the radius-one typed word
+\[
+\widehat\Phi_1(Z)=\bigl(\widehat k_6(T^{-1}Z),\widehat k_6(Z),\widehat k_6(TZ)\bigr).
+\]
+If an exceptional symbol $\mathbf O_L,\mathbf O_R,$ or $\mathbf Z$ is encountered, use its exact typed reflection rule rather than attempting an inverse.
+\item If the current projection fiber is orientation-pure under the chosen comparison mechanism, stop.
+\item If the fiber is mixed and the next outer state is ordinary, compute one new outer inverse face $v_b$.  If the next state is exceptional, refine by the exact typed symbol instead.
+\item Test continuation with the exact quotient--remainder identity
+\[
+v_A+v_B=B\kappa+r_p.
+\]
+If the remainder differs from $r_p$, the apparent reverse-reflection equivalence splits.
+\item Otherwise append the new face and continue to the next outer position.  Optionally refine symmetrically from both sides.
+\end{enumerate}
+
+The algebraic law makes every extension constant-size.  The unresolved open problem is not how to extend a known mixed fiber, but how to certify orientation purity for a target over the complete scalar band without explicitly enumerating the opposite population.
+
+
+\section{Quotient-band lift oracle and seven-node GCD graph}
+\label{sec:quotient-band}
+
+The midpoint experiment studies orientation within a known complementary interval.  We now use the same carrier to encode an exact quotient--remainder event for a public root point.
+
+\subsection{Exact root lift}
+
+Let
+\[
+P_k=P+[k]G=[d+k]G,\qquad 0\le k\le6,
+\]
+and assume throughout this section that $L\le d\le U$ and $U+6<n$.  For a small integer $m\ge2$, choose the canonical scalar inverse $\bar m$ through the complete integer relation
+\[
+m\bar m=q_m n+1,\qquad 0<\bar m<n.
+\]
+Form the public root point
+\[
+Q_{m,k}=[\bar m]P_k=[x_{m,k}]G,
+\]
+where $x_{m,k}\in[0,n-1]$ denotes its canonical scalar representative.
+
+\begin{proposition}[Root-lift identity]
+There is a unique integer $t_{m,k}$ with $0\le t_{m,k}<m$ such that
+\[
+\boxed{mx_{m,k}=d+k+t_{m,k}n.}
+\]
+\end{proposition}
+\begin{proof}
+Multiplying $Q_{m,k}$ by $[m]$ gives $P_k$, so
+\[
+[mx_{m,k}]G=[d+k]G.
+\]
+Hence $mx_{m,k}-(d+k)$ is an integer multiple of $n$.  Since $0\le x_{m,k}<n$ and $0<d+k<n$, the multiplier is uniquely one of $0,1,\ldots,m-1$.
+\end{proof}
+
+Now write the complete scalar QR identity
+\[
+d+k=mq_{m,k}+r_{m,k},\qquad0\le r_{m,k}<m.
+\]
+The zero-remainder event is exactly the zero-lift event:
+\[
+\boxed{r_{m,k}=0\iff t_{m,k}=0.}
+\]
+If $r_{m,k}=0$, then $(d+k)/m$ is already an integer in $[0,n)$ and is the canonical root scalar.  Conversely, $t_{m,k}=0$ gives $d+k=mx_{m,k}$.
+
+\subsection{Quotient band as a single lift carry}
+
+Define the true quotient band
+\[
+J_{m,k}^{(0)}=
+\left[
+\left\lceil\frac{L+k}{m}\right\rceil,
+\left\lfloor\frac{U+k}{m}\right\rfloor
+\right].
+\]
+For $t=1,\ldots,m-1$, the other canonical lifts lie in translated bands
+\[
+J_{m,k}^{(t)}=
+\left[
+\left\lceil\frac{L+k+tn}{m}\right\rceil,
+\left\lfloor\frac{U+k+tn}{m}\right\rfloor
+\right].
+\]
+These bands are disjoint because $U+6<n$.  Therefore
+\[
+\boxed{d+k=mq+0\iff x_{m,k}\in J_{m,k}^{(0)}.}
+\]
+
+For the root-point promise, the lower endpoint need not be tested separately.  Let
+\[
+B_{m,k}=\left\lfloor\frac{U+k}{m}\right\rfloor.
+\]
+If $t=0$, then $x_{m,k}\le B_{m,k}$.  If $t\ge1$, then
+\[
+x_{m,k}=\frac{d+k+tn}{m}\ge\frac{n}{m}>B_{m,k}.
+\]
+Thus
+\[
+\boxed{d+k=mq+0\iff x_{m,k}\le B_{m,k}.}
+\]
+This threshold question is itself a complementary lift carry.  Set
+\[
+X=Q_{m,k}=[x]G,
+\qquad
+Y=[B_{m,k}]G-Q_{m,k}=[y]G
+\]
+with canonical $x,y\in[0,n-1]$.  Then
+\[
+X+Y=[B_{m,k}]G,
+\]
+so exactly one of
+\[
+\boxed{x+y=B_{m,k}+\omega n,\qquad\omega\in\{0,1\}}
+\]
+holds.  The cases are
+\[
+x\le B_{m,k}\Rightarrow\omega=0,
+\qquad
+x>B_{m,k}\Rightarrow\omega=1.
+\]
+Consequently
+\[
+\boxed{d+k=mq+0\iff\omega=0.}
+\]
+The quotient-band oracle is therefore a one-bit integer-lift question attached to a complete complementary relation, not an isolated projected residue test.
+
+\subsection{Seven consecutive scalars and the GCD graph}
+
+For $0\le i<j\le6$,
+\[
+\boxed{\gcd(d+i,d+j)=\gcd(d+i,j-i).}
+\]
+Every edge of the seven-node GCD graph is controlled by divisibility of one endpoint by an integer in $\{2,3,4,5,6\}$.  The full graph is determined by the three QR phases against 3, 4, and 5.  Write
+\[
+d=3Q_3+r_3,\quad0\le r_3<3,
+\]
+\[
+d=4Q_4+r_4,\quad0\le r_4<4,
+\]
+\[
+d=5Q_5+r_5,\quad0\le r_5<5.
+\]
+Searching the seven neighboring nodes for the unique zero-remainder position in each base determines $(r_3,r_4,r_5)$.  These determine the unique $r_{60}\in[0,60)$ in
+\[
+d=60Q_{60}+r_{60},
+\]
+and $r_{60}$ determines every pairwise GCD in the seven-node block.  Among the 60 possible QR phases, only 36 distinct GCD graphs occur, and every graph contains at least four nontrivial shared-GCD edges.
+
+If the last phase position is inferred after all previous positions fail, the mean number of root-band questions under uniform QR phase is
+\[
+\boxed{\frac53+\frac94+\frac{14}{5}=6.7166,}
+\]
+with hard maximum $2+3+4=9$ for the fully stress-tested $m=3,4,5$ route.  A separate finite decision-tree search found a six-query worst-case graph classifier using bases $3,4,5,6$; the operation counts below retain the $3,4,5$ schedule because those three lift classes received the largest direct prefix-stopping tests.
+
+\subsection{Actual secp256k1 band-scaling controls}
+
+The root-lift reduction was checked on actual secp256k1 points across 72 increasing scalar bands, beginning with small dyadic bands and extending through the top usable subgroup interval.  The sweep contained 4,794 complete seven-node blocks.  The canonical root scalar was retained as validation ground truth for the quotient-band label; it was not supplied to the point relations themselves.
+
+\begin{table}[H]
+\centering
+\caption{Increasing-band secp256k1 controls for the root-lift/GCD reduction.}
+\label{tab:gcd-band}
+\begin{tabular}{lr}
+\toprule
+Quantity & Result\\
+\midrule
+Scalar bands tested & 72\\
+Seven-node blocks & 4,794\\
+Root-band classification errors & 0\\
+Point-relation errors $[m]Q_{m,k}=P_k$ & 0\\
+Recovered $3/4/5$ phase errors & 0\\
+Complete 21-edge GCD-graph errors & 0\\
+Observed nontrivial edges per graph & 4--9\\
+Largest tested band & $[2^{255},n-1)$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+This validates the algebraic reduction from zero remainder to root-band membership across the curve scale.  By itself it does not prove that a blind low-bit carrier can certify the band label.  That question was tested separately by applying the future-equivalence prefix to the lift bit $\omega$.
+
+\subsection{Puzzle-140 lift-oracle stopping distribution}
+
+For the principal band $2^{139}\le d<2^{140}$, the lift carrier was stress-tested on approximately 60 million actual root states: about 20 million each for $m=3,4,5$.  The public carrier begins with the 36-bit radius-one word
+\[
+\Phi_{36}=(D_6,V_6)_{-1,0,+1}
+\]
+and then appends outer inverse bits from $V_6(-2),V_6(-3),V_6(-4),\ldots$ in nested low-bit order.  A target is counted as unresolved at prefix length $B$ when at least one opposite-lift state in the comparison population shares that prefix.
+
+\begin{table}[H]
+\centering
+\caption{Pooled Puzzle-140 lift-oracle stopping tail over approximately 60 million root states.}
+\label{tab:lift-tail}
+\begin{tabular}{rrrr}
+\toprule
+Consumed bits $B$ & Observed ambiguous & Generic expectation & Obs./exp.\\
+\midrule
+36 & 6,510 & 6,631.95 & 0.982\\
+37 & 3,296 & 3,316.10 & 0.994\\
+38 & 1,614 & 1,658.08 & 0.973\\
+39 & 820 & 829.05 & 0.989\\
+40 & 388 & 414.53 & 0.936\\
+41 & 212 & 207.26 & 1.023\\
+42 & 106 & 103.63 & 1.023\\
+43 & 56 & 51.82 & 1.081\\
+44 & 28 & 25.91 & 1.081\\
+45 & 10 & 12.95 & 0.772\\
+46 & 2 & 6.48 & 0.309\\
+47 & 2 & 3.24 & 0.618\\
+48 & 2 & 1.62 & 1.235\\
+49 & 0 & 0.81 & 0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The deepest observed stopping prefix was 49 bits.  In the well-populated portion of the tail, each additional consumed bit again removes approximately one half of the remaining opposite-label continuations.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.88\textwidth]{lift_oracle_tail.pdf}
+\caption{Pooled Puzzle-140 quotient-band lift-oracle tail for $m=3,4,5$.}
+\label{fig:lift-tail}
+\end{figure}
+
+Let the original scalar-band width be $W=2^{139}$.  For divisor $m$, approximately $W/m$ roots have $t=0$ and $(m-1)W/m$ roots have $t>0$.  Under the fitted prefix model,
+\[
+\Pr(B_*\le B\mid t=0)\approx
+\exp\!\left(-\frac{(m-1)W}{m2^B}\right),
+\]
+while
+\[
+\Pr(B_*\le B\mid t>0)\approx
+\exp\!\left(-\frac{W}{m2^B}\right).
+\]
+Weighting these by class frequencies gives Table~\ref{tab:lift-full}.
+
+\begin{table}[H]
+\centering
+\caption{Modeled full Puzzle-140 lift-oracle stopping lengths from the 60-million-root fit.}
+\label{tab:lift-full}
+\begin{tabular}{rrrrrr}
+\toprule
+$m$ & Mean bits & Median & 90\% & 99\% & Face-rounded mean\\
+\midrule
+3 & 139.081 & 139 & 142 & 145 & 141.503\\
+4 & 138.729 & 138 & 141 & 145 & 141.007\\
+5 & 138.411 & 138 & 141 & 144 & 140.601\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+As in the midpoint experiment, the full-band extrapolation is a statistical model rather than an algebraic theorem.  The important experimental fact is the repeated bit-level scaling: fixed prefixes acquire collisions at the expected population threshold, and local outer-$V$ refinement continues to split those collisions.
+
+\section{Operation count}
+\label{sec:opcount}
+
+This section counts the work needed to \emph{construct and extend the target-local carrier}.  It deliberately separates that cost from the unresolved global task of certifying that no opposite-orientation state shares a prefix over the complete scalar band.  No cost for such a full-band certification mechanism is claimed here.
+
+\subsection{Logical group-operation count}
+
+Assume the central complementary state $Z=(X,Y)$ is already available in affine or projective form.  The 36-bit radius-one base word requires the two neighboring states
+\[
+T^{-1}Z=(X-G,Y+G),\qquad T Z=(X+G,Y-G).
+\]
+Constructing them requires four elliptic-curve point additions/subtractions by the fixed point $G$.  The inverse-pair face must then be evaluated at three shell positions, so the base requires three denominator inversions $V=D^{-1}$.
+
+Let $F$ be the total number of additional six-bit inverse faces actually consumed after the 36-bit base word.  Each new outer face advances one complementary state by one public transport, which changes both point components and therefore costs two fixed-point additions/subtractions.  It then evaluates one new denominator inverse.  Consequently the exact target-local count is
+\[
+\boxed{
+N_{\rm EC}(F)=4+2F,
+\qquad
+N_{\rm inv,shell}(F)=3+F.
+}
+\]
+The low-face extraction count is
+\[
+\boxed{N_{\rm face}(F)=6+F,}
+\]
+because the base retains both $D_6$ and $V_6$ at three positions and each extension retains one additional $V_6$ face.  If every new face is tested against a candidate reverse-reflection continuation, the number of one-step quotient--remainder continuation tests is
+\[
+\boxed{N_{\rm QR,test}(F)=F.}
+\]
+Each such test consists of one small integer addition followed by complete quotient--remainder division by 64 and comparison of the remainder with 47.
+
+For a consumed bit prefix $B_*$, implementation obtains an entire six-bit inverse face at once.  Thus the number of additional faces is
+\[
+\boxed{
+F(B_*)=
+\max\!\left(0,
+\left\lceil\frac{B_*-36}{6}\right\rceil
+\right).
+}
+\]
+The same formulas apply whether faces are appended one-sided or alternated between both sides; $F$ counts the number of six-bit faces actually materialized.  Encountering $\mathbf O_L$, $\mathbf O_R$, or $\mathbf Z$ can only reduce these ordinary-state counts because an exceptional symbol is recognized without forming $V=D^{-1}$.  The logical count assumes that the $x$-coordinates needed to form $D$ are exposed by the chosen point representation; any projective-to-affine normalization cost belongs to the implementation-specific EC arithmetic counted separately below.
+
+\subsection{Construction from the public bounded target}
+
+For a public point $P=[d]G$ and known interval $L\le d\le U$, the central complementary pair is
+\[
+X=P-[L]G,\qquad Y=[U]G-P.
+\]
+With the fixed anchors $[L]G$ and $[U]G$ precomputed, startup requires two point additions/subtractions.  Hence the count from $P$ is
+\[
+\boxed{
+N_{\rm EC}^{(P)}(F)=6+2F,
+\qquad
+N_{\rm inv,shell}^{(P)}(F)=3+F.
+}
+\]
+If the anchors are not precomputed, their two fixed-base scalar multiplications must be added separately; their implementation cost is independent of the refinement depth and is not folded into the formulas above.
+
+\subsection{Affine field-operation baseline}
+
+A representation-independent field-operation count for elliptic-curve addition is impossible because affine, Jacobian, mixed-coordinate, batched-normalization, and endomorphism-aware implementations trade inversions against multiplications differently.  For a simple affine baseline, one ordinary addition of a variable point to the fixed affine point $\pm G$ uses one field inversion, two field multiplications, one field squaring, and six field additions/subtractions.  Each ordinary shell additionally forms $D=x_Y-x_X$, contributing one field subtraction before the shell inversion.  Under that baseline the carrier-generation totals are
+\[
+\boxed{
+N_{\rm inv,affine}(F)=N_{\rm EC}(F)+N_{\rm inv,shell}(F)=7+3F,
+}
+\]
+\[
+\boxed{
+N_{\rm mul,affine}(F)=2N_{\rm EC}(F)=8+4F,
+\qquad
+N_{\rm sqr,affine}(F)=N_{\rm EC}(F)=4+2F,
+}
+\]
+\[
+\boxed{
+N_{\rm add/sub,affine}(F)=6N_{\rm EC}(F)+N_{\rm inv,shell}(F)=27+13F.
+}
+\]
+These are deliberately conservative implementation counts.  Projective walking plus batched affine normalization can reduce the number of expensive field inversions substantially; the logical counts $N_{\rm EC}$ and $N_{\rm inv,shell}$ are therefore the more portable complexity measure.
+
+\subsection{Puzzle-140 instantiation}
+
+The full 276-bit ceiling is
+\[
+276=36+40\cdot 6,
+\]
+so a target that consumes the entire preallocation has $F=40$.  From an already-constructed complementary state this gives
+\[
+\boxed{
+N_{\rm EC}=84,
+\qquad
+N_{\rm inv,shell}=43,
+\qquad
+N_{\rm face}=46,
+\qquad
+N_{\rm QR,test}=40.
+}
+\]
+Including construction of $(X,Y)$ from $P$ with precomputed endpoint anchors gives
+\[
+\boxed{N_{\rm EC}^{(P)}=86.}
+\]
+The naive affine baseline for the full ceiling is 127 field inversions, 168 multiplications, 84 squarings, and 547 field additions/subtractions after the central state is available.
+
+The empirical stopping model predicts a six-bit-face-rounded mean consumption of 141.887 bits.  Therefore
+\[
+\mathbb E[F]\approx\frac{141.887-36}{6}=17.648.
+\]
+The corresponding expected target-local counts are
+\[
+\boxed{
+\mathbb E[N_{\rm EC}]\approx39.30,
+\qquad
+\mathbb E[N_{\rm inv,shell}]\approx20.65,
+}
+\]
+with about 41.30 point additions/subtractions when the two public-target startup additions are included.  The corresponding simple affine baseline is approximately 59.94 field inversions, 78.59 multiplications, 39.30 squarings, and 256.42 field additions/subtractions after the central state is available.
+
+At the median six-bit-face boundary, 144 bits are consumed, so $F=18$ and
+\[
+\boxed{
+N_{\rm EC}=40,
+\qquad
+N_{\rm inv,shell}=21,
+\qquad
+N_{\rm EC}^{(P)}=42.
+}
+\]
+At the 276-bit ceiling, the operation count is therefore only about twice the typical face-rounded count, despite the ceiling carrying an exponentially smaller unresolved-tail probability under the fitted model.
+
+\begin{table}[H]
+\centering
+\caption{Puzzle-140 target-local operation counts.  EC operations are fixed-point additions/subtractions; ``+ init'' includes the two additions needed to form $(X,Y)$ from $P$ when endpoint anchors are precomputed.}
+\label{tab:opcount}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{p{0.31\textwidth}rrrrr}
+\toprule
+Consumption & $F$ & EC & EC + init & Shell inv. & QR\\
+\midrule
+36-bit base only & 0 & 4 & 6 & 3 & 0\\
+144-bit median face boundary & 18 & 40 & 42 & 21 & 18\\
+141.887-bit modeled mean & 17.648 & 39.30 & 41.30 & 20.65 & 17.65\\
+150-bit face boundary & 19 & 42 & 44 & 22 & 19\\
+156-bit face boundary & 20 & 44 & 46 & 23 & 20\\
+276-bit full ceiling & 40 & 84 & 86 & 43 & 40\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The count above is the total arithmetic needed to \emph{materialize the local refinement prefix for one target}.  It is not yet a total ECDLP-recovery complexity bound, because the present paper does not supply a nonenumerative full-band index or certificate that decides whether a target prefix is globally orientation-pure.  Any future complete algorithm must add the operation count of that certification mechanism.
+
+
+\subsection{Target-local quotient-band compilation and GCD-query cost}
+\label{subsec:gcd-cost}
+
+The quotient-band application makes the distinction between target compilation and global purity certification especially important.  A brute-force table over all $d\in[L,U]$ is not part of the target-side construction.  For one quotient-band query, once the central complementary lift state
+\[
+Z_{m,k}=\left(Q_{m,k},[B_{m,k}]G-Q_{m,k}\right)
+\]
+is available, the same local formulas apply:
+\[
+\boxed{
+N_{\rm EC}^{\rm query}(F)=4+2F,
+\qquad
+N_{\rm inv}^{\rm query}(F)=3+F.
+}
+\]
+Thus materializing a target prefix is $O(B_*)$ in consumed prefix length and does not acquire a factor $U-L+1$.
+
+This was checked directly on actual secp256k1 target-side compilation.  Random targets were selected from bands beginning at $2^{20},2^{40},2^{80},2^{139}$ and the quotient-band carrier was forced to fixed boundaries $B=36,144,276$.  Eight target fixtures were used at each band/prefix combination.  After normalization by the actual number of phase queries used by each fixture, every band produced the same per-query counts in Table~\ref{tab:compile-confirm}.
+
+\begin{table}[H]
+\centering
+\caption{Instrumented target-side compilation cost per quotient-band query.}
+\label{tab:compile-confirm}
+\begin{tabular}{rrrr}
+\toprule
+Consumed prefix & Extra faces $F$ & EC transports/query & Shell inversions/query\\
+\midrule
+36 & 0 & 4 & 3\\
+144 & 18 & 40 & 21\\
+276 & 40 & 84 & 43\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The public root points can be shared across the phase search.  Precompute
+\[
+H_m=[\bar m]G,\qquad m=3,4,5.
+\]
+For one target $P$, compute
+\[
+Q_{m,0}=[\bar m]P
+\]
+once for each $m$.  Subsequent root nodes satisfy
+\[
+Q_{m,k}=Q_{m,0}+[k]H_m.
+\]
+Hence the fully stress-tested route uses three fixed-scalar variable-base root multiplications per target.  Under uniform QR phase, the expected root-offset additions after the three initial roots are
+\[
+6.7166-3=3.7166.
+\]
+For the Puzzle-140 quotient-band stopping model, the six-bit-face-rounded means are 141.503, 141.007, and 140.601 bits for $m=3,4,5$.  Weighting the per-query construction formula by the corresponding mean phase-query counts
+\[
+q_3=\frac53,\qquad q_4=\frac94,\qquad q_5=\frac{14}{5}
+\]
+gives
+\[
+\mathbb E[N_{\rm EC,trajectory}]\approx261.862,
+\qquad
+\mathbb E[N_{\rm inv,shell}]\approx137.648.
+\]
+Each oracle query also requires one point subtraction to form its complementary threshold partner, contributing 6.7166 additional EC operations.  Adding the expected 3.7166 root-offset additions gives the target-local total
+\[
+\boxed{
+3\text{ fixed scalar root multiplications}
++272.295\text{ EC additions/subtractions}
++137.648\text{ shell inversions}.
+}
+\]
+The finite GCD-graph decode after the phase answers is $O(1)$.
+
+For a fixed Puzzle-140 band, reusable threshold-anchor setup is constant-size rather than proportional to the band width.  The three principal anchors are
+\[
+\left[\left\lfloor\frac U3\right\rfloor\right]G,
+\qquad
+\left[\left\lfloor\frac U4\right\rfloor\right]G,
+\qquad
+\left[\left\lfloor\frac U5\right\rfloor\right]G.
+\]
+For $U=2^{140}-1$, the $m=3$ and $m=5$ queried thresholds are unchanged across their phase positions, while $m=4$ uses two adjacent thresholds; the second is obtained from the first by one $+G$ step.  Thus the band-specific anchor setup is three fixed-base scalar multiplications plus one ordinary point addition, reusable for every target in the band.
+
+These measurements rule out a band-cardinality multiplier in the materialization cost of the target carrier.  They are target-local compilation counts, not a theorem that every target prefix is globally pure.
+
+\section{What the experiments establish---and what they do not}
+
+\subsection{Established exactly}
+
+The following statements are algebraic consequences of the complementary-state, root-lift, and field arithmetic:
+\begin{enumerate}[label=(\alph*)]
+\item $RT=T^{-1}R$ and the bounded trajectory extends to the typed endpoint/midpoint alphabet $\mathbf O_L,\mathbf Z,\mathbf O_R$;
+\item the same transport--reflection reversal holds after replacing $G$ by any subgroup generator $H=[h]G$ with $h\not\equiv0\pmod n$;
+\item $D(RZ)=p-D(Z)$ and $V(RZ)=p-V(Z)$ for ordinary states;
+\item the base-$2^b$ reflected-remainder map is determined by the remainder $r_p$ in $p=2^bP_b+r_p$;
+\item a reverse-reflection match extends through a new inverse face if and only if the sum of the two outer inverse remainders leaves remainder $r_p$ after division by $2^b$;
+\item the low inverse-product relation couples the retained $(d,v)$ face to the higher integer lift through $DV=1+\mu p$;
+\item distinct crossed trajectories have an unconditional finite typed stopping bound $r_*\le\min(j_A,j_B)$ under two-sided refinement;
+\item the public root point $Q_{m,k}=[\bar m]P_k=[x_{m,k}]G$ satisfies the unique lift identity $mx_{m,k}=d+k+t_{m,k}n$ with $0\le t_{m,k}<m$;
+\item the QR event $d+k=mq+0$ is equivalent to $t_{m,k}=0$, to root membership in the true quotient band, and to the zero complement-sum lift carry $\omega=0$;
+\item for $0\le i<j\le6$, $\gcd(d+i,d+j)=\gcd(d+i,j-i)$, so the complete seven-node GCD graph is determined by the QR phases against $3,4,5$;
+\item once a target complementary state is available, materializing $F$ additional six-bit inverse faces has exact logical count $4+2F$ public point transports and $3+F$ shell inversions.
+\end{enumerate}
+
+\subsection{Established empirically on the tested populations}
+
+The following are experimental facts for the data sets reported here:
+\begin{enumerate}[label=(\alph*)]
+\item the 36-bit radius-one midpoint word develops birthday-scale mixed fibers as the secp256k1 population grows;
+\item midpoint mixed fibers occur in the crossed geometry predicted by reflection;
+\item one-sided 42-bit and two-sided 48-bit midpoint refinements reduce collisions by approximately factors of $2^6$ and $2^{12}$ respectively;
+\item at 80 million midpoint-labeled standard-generator states, four crossed rectangles survive the two-sided 48-bit report and none survive the tested two-sided radius-three 60-bit report;
+\item the 40-million-target midpoint stopping tail closely follows the random-prefix model through the main body of the measured distribution;
+\item across eight shifted subgroup bases and 137,760 ordinary dyadic branch comparisons, the central 12-bit face collided 33 times while the radius-one 36-bit word produced zero branch-pair collisions;
+\item across five dense shifted-$H$ populations totaling 20 million labeled states, 240 base mixed directed contexts formed exactly 120 crossed rectangles, the pooled one-sided 42-bit report left four mixed contexts, and the two-sided 48-bit report left none;
+\item across 72 increasing secp256k1 bands and 4,794 seven-node fixtures, the exact root relation, zero-remainder phase reconstruction, and complete GCD-graph reconstruction produced zero validation errors when the canonical root scalar was retained as fixture ground truth;
+\item across approximately 60 million Puzzle-140 quotient-root states for $m=3,4,5$, the lift-oracle unresolved tail closely follows the same finite-prefix model, with pooled counts $6510,106,2,0$ after 36, 42, 48, and 49 consumed bits;
+\item in direct target-side compilation tests at bands beginning near $2^{20},2^{40},2^{80},2^{139}$, the measured per-query carrier-construction counts depended on prefix depth exactly as $4+2F$ EC transports and $3+F$ shell inversions, with no observed band-cardinality multiplier.
+\end{enumerate}
+
+\subsection{Not established}
+
+The present work does \emph{not} establish:
+\begin{enumerate}[label=(\alph*)]
+\item a universal fixed 36-, 42-, 48-, or 60-bit midpoint-orientation or quotient-band oracle;
+\item a universal constant bound on refinement depth;
+\item statistical independence of successive inverse faces over the complete $2^{139}$ band;
+\item a deterministic public theorem certifying that a target midpoint or lift-oracle prefix is globally pure over the complete admissible band;
+\item a completed blind end-to-end scalar-recovery implementation over arbitrary bounded secp256k1 inputs;
+\item a complete polynomial-time theorem for unrestricted full-order secp256k1 ECDLP recovery.
+\end{enumerate}
+
+These non-claims separate theorem-level completeness from practical cryptanalytic feasibility.  A practical attack need not prove every intermediate prefix globally unique.  It may preserve a small mixed fiber, refine it further, or carry a bounded set of branches, provided the live frontier remains computationally small and completed candidates are checked exactly on the curve.
+
+\section{Security interpretation and practical-break criterion}
+\label{sec:practical-break}
+
+\subsection{Feasibility, not closed-form uniqueness}
+
+Cryptographic security is fundamentally a claim about infeasibility.  For a known scalar interval of width $W$, generic bounded discrete-logarithm methods have square-root work on the order of $\sqrt W$.  For $W=2^{139}$ this is the $2^{69.5}$ group-operation scale.  The experiments in this paper do not produce a single closed expression $d=f(Q)$, nor do they prove that every finite QR prefix is injective.  Those stronger properties are not required to falsify the practical feasibility assumption on which bounded security rests.
+
+We therefore call an attack a \emph{practical break of bounded square-root hardness} when all of the following operational conditions are met:
+\begin{enumerate}[label=(\roman*)]
+\item the attack state is constructed from public curve parameters, the public target, the declared interval, and reusable public anchors;
+\item the measured target-side work does not scale as $\sqrt W$ or $W$ over the tested range, but instead with a small refinement depth or bounded branch frontier;
+\item collisions are handled by additional public refinement or bounded branching rather than by population-scale enumeration;
+\item final candidate correctness is decided exactly by scalar multiplication, e.g.
+\[
+[\widehat d]H=Q.
+\]
+\end{enumerate}
+
+The present experiments satisfy the first two conditions for the carrier and quotient-band compilation mechanisms and provide strong evidence for the third through sparse, rapidly unstable collision fibers.  A fully blind end-to-end recovery benchmark remains the direct test of the complete operational criterion.
+
+\subsection{Collision-tolerant recursive use}
+
+The practical recursion need not demand a unique bit at every intermediate step.  Let the active dyadic base be
+\[
+H_i=[2^i]H
+\]
+and let the residual public point be
+\[
+R_i=[q_i]H_i.
+\]
+The two parity hypotheses are
+\[
+b_i=0:\quad R_i,
+\qquad
+b_i=1:\quad R_i-H_i.
+\]
+After selecting or retaining a candidate bit,
+\[
+\boxed{R_{i+1}=R_i-b_iH_i,\qquad H_{i+1}=2H_i.}
+\]
+If both hypotheses remain compatible with the current compressed carrier, both may be retained temporarily.  Let $N_i$ denote the live branch count after $i$ recovered bits.  The practical complexity question is whether $N_i$ remains small in expectation and in observed maxima, not whether $N_i=1$ at every stage.  Additional inverse faces can be consumed only on ambiguous branches, and every full candidate is finally tested by $[\widehat d]H=Q$.
+
+This distinction is central to the security interpretation.  A theorem of universal prefix purity would strengthen the mathematics, but a practical break can exist without it if empirical branch growth remains bounded and recovery succeeds reproducibly on ordinary hardware.
+
+\section{Discussion}
+
+The typed endpoint geometry makes the prefix process finite before any statistical model is invoked.  The ordinary QR stream lies between the exact symbols $\mathbf O_L$, $\mathbf Z$, and $\mathbf O_R$; a mismatch at one of these fibers is an unconditional stopping certificate.  The empirical low-bit process explains why such geometric endpoints are almost never reached in the tested comparisons, but the typed fibers supply the exact total state space on which refinement acts.
+
+The key conceptual shift is from a fixed carrier to a \emph{prefix process}.  A 276-bit allocation can be reserved in advance, but a particular target consumes only the prefix needed to reduce or eliminate its opposite-orientation continuations.  Under the fitted full-band model, the typical stopping point is close to the scalar-range bit length itself.  The quotient-band experiments show that this prefix process is not restricted to midpoint orientation: a public small-divisor root transform converts an exact QR divisibility event into a complementary lift carry, and the same local $D,V$ stream exhibits the same population-controlled stopping behavior.
+
+The shifted-$H$ experiments sharpen the structural interpretation.  Replacing the standard generator by $H=[h]G$ substantially changes the affine orbit coordinates, yet the crossed-reflection geometry and rapid refinement decay persist.  In the five-base dense control, all 240 base collisions occurred as crossed partners, the pooled 42-bit population contained only four mixed directed contexts, and the two-sided 48-bit population contained none.  This is evidence that the observed phenomenon belongs more naturally to the complementary QR transport than to one accidental standard-generator coordinate pattern.
+
+The inverse lane is especially effective because it is not merely another coordinate sample.  Its low remainder participates in the exact product identity
+\[
+DV=1+\mu p,
+\]
+so a small inverse face transports information about the high integer lift.  This explains why the extra $V$ lane can separate collision fibers in which the corresponding low $D$ lane remains equal.
+
+The operation-count confirmation also matters conceptually.  Compiling a target prefix means walking the target's public local trajectory and materializing only the faces actually consumed.  It does not mean compiling a table entry for every integer in the scalar band.  Direct instrumentation at bands beginning near $2^{20},2^{40},2^{80},2^{139}$ reproduced the same per-query formulas at fixed prefix lengths.  Thus the measured target compiler is linear in consumed prefix depth.  The remaining uncertainty is algorithmic branch selection and stopping, not whether the local arithmetic itself is affordable.
+
+A deterministic nonenumerative global-purity theorem remains an important mathematical objective, but it should not be conflated with the practical-break criterion.  Sparse collisions can be tolerated by refinement or bounded branching and exact final verification.  The decisive engineering experiment is therefore a blind end-to-end benchmark that accepts only $(Q,L,U,H)$ and public curve parameters, emits one or a small set of scalar candidates, and reports wall-clock time, total EC operations, maximum live branch count, and exact final verification rate.
+
+\section{Conclusion}
+
+We derived a total typed future-equivalence system for complementary secp256k1 scalar states, with exact endpoint fibers $\mathbf O_L,\mathbf O_R$, a resolved midpoint zero fiber $\mathbf Z$, and an exact one-step QR refinement law on ordinary affine states.  Midpoint reflection reverses local transport and maps a low inverse face $v$ to the unique reflected remainder whose sum with $v$ leaves the field-prime remainder.  At six-bit resolution on secp256k1 the continuation condition is
+\[
+\boxed{v_A+v_B=64\kappa+47.}
+\]
+Dense standard-generator tests show that fixed prefixes behave like finite projections rather than universal selectors, while dynamically consumed prefixes exhibit a regular stopping law close to one effective distinguishing bit per consumed bit through the main measured range.
+
+The same carrier extends to quotient-band membership.  For a public small-divisor root
+\[
+Q_{m,k}=[\bar m]P_k=[x]G,
+\]
+the exact lift
+\[
+mx=d+k+tn,\qquad0\le t<m
+\]
+makes the QR zero-remainder event equivalent to $t=0$, to membership of $x$ in a public quotient band, and to the zero lift carry in $x+y=B+\omega n$.  The QR phases against $3,4,5$ determine the complete 21-edge GCD graph on seven neighboring scalars.  The root-lift/GCD reduction was checked on 4,794 complete seven-node blocks across 72 increasing secp256k1 bands with zero validation errors, while approximately 60 million Puzzle-140 root states gave pooled ambiguity counts $6510,106,2,0$ at 36, 42, 48, and 49 consumed bits.
+
+The shifted-generator controls add an independent robustness check.  Across five dense bases $H=[h]G$ and 20 million labeled states, 240 base mixed directed contexts formed 120 crossed rectangles, four mixed contexts survived the one-sided 42-bit refinement, and none survived the two-sided 48-bit refinement.  The pooled bit-level tail again contracted rapidly and reached zero at 47 bits.  The standard-generator control reproduced the published four-million-state 42-context result exactly.
+
+Direct target-side compilation tests separate the practical arithmetic cost from interval cardinality.  One quotient-band query with $F$ additional faces costs $4+2F$ public EC transports and $3+F$ shell inversions from its central complementary state, and the same fixed-prefix counts were measured in bands beginning near $2^{20},2^{40},2^{80},2^{139}$.  For the fully stress-tested $m=3,4,5$ route, the modeled target-local mean is approximately
+\[
+\boxed{3\text{ fixed scalar root multiplications}+272.3\text{ EC additions/subtractions}+137.6\text{ shell inversions}.}
+\]
+These counts are many orders of magnitude below the $2^{69.5}$ generic square-root work scale associated with a $2^{139}$ interval.
+
+The evidence therefore supports a security claim stronger than a local algebraic curiosity but narrower than an unrestricted ECDLP theorem: \emph{the conventional generic square-root feasibility model for large bounded secp256k1 inversion is experimentally challenged by a public, target-local, collision-tolerant refinement mechanism whose measured arithmetic is commodity-scale}.  Collisions do not invalidate this practical interpretation; they are sparse finite-projection events that can be refined further or retained as a bounded branch set, with exact final verification $[\widehat d]H=Q$.  A blind end-to-end scalar-recovery benchmark is the remaining decisive implementation milestone.  A deterministic global-purity theorem would strengthen the formal result, but security feasibility does not logically require such a theorem before a practical break can be demonstrated.
+
+\appendix
+\section{Representative outer-inverse discrimination}
+
+In the four-million-state experiment, two directed collision comparisons retained identical outer $D_6$ faces but different outer $V_6$ faces.  Representative values were
+\[
+D_6=8,\qquad V_6\in\{39,8\},\qquad \mu_6\in\{57,49\},
+\]
+and
+\[
+D_6=39,\qquad V_6\in\{38,54\},\qquad \mu_6\in\{7,23\}.
+\]
+The second pair gives explicit low-boundary identities
+\[
+39\cdot38=1+47\cdot7+18\cdot64,
+\]
+\[
+39\cdot54=1+47\cdot23+16\cdot64.
+\]
+Thus the denominator face alone is identical, while the inverse face records different lifted inverse-product states.
+
+\section{Data products used in this draft}
+
+The numerical tables and figures in this draft were generated from the following experiment outputs:
+\begin{itemize}
+\item \texttt{secp256k1\_future\_refinement\_scaling\_vs\_random.csv};
+\item \texttt{secp256k1\_40m\_future\_refinement\_pairs\_cpp.csv};
+\item \texttt{secp256k1\_40m\_two\_sided48\_survivors.csv};
+\item \texttt{secp256k1\_80m\_empirical\_prefix\_stopping\_distribution.csv};
+\item \texttt{puzzle140\_full\_range\_276bit\_prefix\_stopping\_model.csv};
+\item \texttt{puzzle140\_full\_range\_face\_granularity\_stopping\_distribution.csv};
+\item \texttt{secp256k1\_21\_crossed\_rectangles\_outer\_V\_summary.json};
+\item \texttt{secp256k1\_future\_refinement\_law\_summary.json};
+\item \texttt{qday\_DV\_neighborhood\_optimized\_by\_curve\_length.csv};
+\item \texttt{puzzle140\_total\_operation\_count.csv};
+\item \texttt{secp256k1\_band\_scaling\_gcd\_graph\_8\_to\_255.csv};
+\item \texttt{secp256k1\_band\_scaling\_gcd\_graph\_8\_to\_255\_summary.json};
+\item \texttt{secp\_lift\_p140\_60m\_pooled\_prefix\_tail.csv};
+\item \texttt{puzzle140\_lift\_oracle\_prefix\_summary.csv};
+\item \texttt{puzzle140\_lift\_oracle\_full\_range\_prefix\_model.csv};
+\item \texttt{secp256k1\_target\_compile\_cost\_confirmation.csv};
+\item \texttt{puzzle140\_compile\_cost\_exact\_accounting.csv};
+\item \texttt{shifted\_H\_dyadic\_summary\_128.csv};
+\item \texttt{dense\_shifted\_H\_summary.csv};
+\item \texttt{dense\_shifted\_H\_pooled\_tail.csv};
+\item \texttt{dense\_shifted\_H\_collision\_stopping.py}.
+\end{itemize}
+
+\section*{Reference}
+Standards for Efficient Cryptography Group, \emph{SEC 2: Recommended Elliptic Curve Domain Parameters}, Version 2.0, 2010.  Curve parameters are used only as the standard definition of secp256k1; all novel algebraic and experimental claims in this draft are derived or measured within the present work.
+
+\end{document}

@@ -1,0 +1,260 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=0.86in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs}
+\usepackage{booktabs,tabularx,array,longtable}
+\usepackage{xcolor,graphicx}
+\usepackage{microtype}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{needspace}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,urlcolor=blue!45!black,
+ pdftitle={PRTA v1.0: General Index Laws, Opposite Rotations and Overlay Shifts},pdfauthor={Joseph Fredrickson}}
+\definecolor{deep}{HTML}{18384E}
+\definecolor{muted}{HTML}{4C5B65}
+\definecolor{linec}{HTML}{C8D4DC}
+\newtheorem{definition}{Definition}[section]
+\newtheorem{theorem}[definition]{Theorem}
+\newtheorem{observation}[definition]{Verified finite observation}
+\newtheorem{scope}[definition]{Scope boundary}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textsc{PRTA / General index laws}}
+\fancyhead[R]{\small v1.0 -- 16 November 2026}
+\fancyfoot[C]{\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.17}
+\captionsetup{font=small}
+\newcommand{\Nat}{\mathsf{N}}
+\newcommand{\SP}{\mathsf{SP}}
+\newcommand{\SQ}{\mathsf{SQ}}
+\newcommand{\CU}{\mathsf{CU}}
+\newcommand{\Face}{\mathsf{T}}
+\newcommand{\Layer}{\mathcal L}
+\newcommand{\Trans}{\mathcal W}
+\newcommand{\Rot}{\mathcal R}
+\title{\vspace{-2em}\color{deep}\textbf{General Index Laws for Primitive Rotating Triangular Algebra}\\[6pt]
+\large Opposite Rotation, Orbit Reassignment, Phase Shifts, and Independent\\
+Value-to-Face Overlays Through 121}
+\author{Joseph Fredrickson\\\small Causal Mathematics Research / PRTA working paper}
+\date{16 November 2026 \quad (v1.0)}
+\begin{document}
+\maketitle
+\begin{abstract}
+We define a constructive family of PRTA indexing laws over fully occupied equilateral triangular shells. The indexed location of a number is determined by a shell, a quotient--remainder orbit/phase pair, a chosen ordering of rotational orbits, a signed one-third-turn rule, and independently selected numerical-family assignments. An additional support injection allows assigned family values to move into previously value-unassigned, but physically occupied, triangles. Unlike a mere uniform rotation, reversing the indexing chirality or changing orbit and support assignments can change index-distance and contact-word relations. The finite audit checks 240 independent shell-local chirality/phase/orbit-shift choices, 21 complete four-layer indexing grammars, 4,368 independently recomputed shortest path distances and route counts, and all exact 121-value cross-overlay alignments. We prove the bijection and inverse-index laws and preserve distinctions among geometric incidence, numerical membership, source factor certificates, and authored index placement. A chosen grammar supplies usable index positions; the unlabeled packing does not force that grammar.
+\end{abstract}
+\tableofcontents
+
+\section{Purpose: construct index relationships, not a preferred number line}
+The fixed physical primitive is one actual equilateral triangular face, together with its three edges, three vertices, its original contact ancestry, and the ordered fan of neighboring contacts. Full shell propagation creates the entire packed region rather than a fractal subset. A \emph{labeling rule} places numerical indices on already occupied faces. It neither subdivides a face nor makes a value-unassigned face physically absent.
+
+We retain the original numbered 1--37 PRTA as a particular \emph{reference} configuration. We also retain the previously authored clockwise continuation 38--121 as the reference for this bounded experiment. The current task deliberately tests \emph{different} numberings, including opposite rotation and reassignment. Therefore the source 1--37 labels are preserved exactly in the reference control, but need not retain their original positions in a nonreference grammar. Every resulting geometry is still the same completed triangular substrate.
+
+\section{General finite shell-indexing law}
+\subsection{Primitive shell and quotient--remainder indexing}
+Let $C_s$ be the fully occupied region after shell $s$ and $C_0$ the central triangular primitive. For the regular full-shell construction the new frontier has $12s=3(4s)$ faces. Hence the indexed capacity satisfies
+\begin{equation}
+ F_0=1,\qquad F_s=1+\sum_{h=1}^{s}12h=1+6s(s+1),\qquad
+ (F_0,F_1,F_2,F_3,F_4)=(1,13,37,73,121).
+ \label{eq:capacity}
+\end{equation}
+If $F_{s-1}<n\le F_s$, write the \emph{full} Euclidean quotient--remainder relation
+\begin{equation}
+ \boxed{n-(F_{s-1}+1)=3j+k,\qquad 0\le j<4s,\quad 0\le k<3.}
+ \label{eq:indexqr}
+\end{equation}
+The quotient $j$ distinguishes one of $4s$ three-face rotational orbits in that shell; the remainder $k$ distinguishes an index position in the selected orbit. These are audit labels for actual two-dimensional occurrences, not a replacement of the underlying geometry by a linear strip. The central occurrence $n=1$ is separately fixed.
+
+\subsection{Four independent authored choices}
+Select one reference triangle $B_{s,o}$ in each actual geometric orbit $o\in\{0,\ldots,4s-1\}$. Let $\Rot$ be the rigid one-third-turn incidence-preserving map; $\Rot^3$ restores each triangle. An authored indexing grammar chooses:
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item an \emph{orbit permutation} $\pi_s$ of the $4s$ geometric orbit identifiers (cyclic shifts, reversal of orbit order, and general permutations are permitted);
+\item an \emph{origin phase} $\varphi_{s,j}$ for every numbered orbit slot $j$, including any intentionally shifted starting triangle;
+\item a \emph{numbering chirality} $\epsilon_s\in\{+1,-1\}$, giving the forward or opposite successive one-third rotation;
+\item independently for each numerical layer $\Layer$, an injection $\sigma_\Layer$ from its assigned-value ranks into the completed geometric slots and a bijection $\alpha_\Layer$ from its assigned ranks to the desired family values.
+\end{enumerate}
+The fourth choice is deliberately split into \emph{support placement} and \emph{value assignment}: a family may use a value-unassigned occupied triangle without altering the physical shell.
+
+\begin{definition}[Native general index law]
+For $(s,j,k)$ extracted from Eq.~\eqref{eq:indexqr}, retain the quotient and remainder of the turn count:
+\begin{align}
+ t_{s,j,k}&=\varphi_{s,j}+\epsilon_s k=3Q_{s,j,k}+r_{s,j,k},
+ &0\le r_{s,j,k}<3,\\
+ G(s,j,k)&=\boxed{\Rot^{\,r_{s,j,k}}B_{s,\pi_s(j)}}.
+ \label{eq:geometrymap}
+\end{align}
+This maps a rank to one actual, fully occupied triangle. Both $Q_{s,j,k}$ and $r_{s,j,k}$ remain valid integer reports. No numerical zero is treated as an empty primitive.
+\end{definition}
+
+The three placements of a selected geometric orbit are explicitly:
+\begin{center}\small
+\begin{tabular}{@{}lccc@{}}\toprule
+Numbering rule & index $k=0$ & index $k=1$ & index $k=2$\\\midrule
+Forward $\epsilon=+1$, $\varphi=0$ & $B$ & $\Rot B$ & $\Rot^2B$\\
+Opposite $\epsilon=-1$, $\varphi=0$ & $B$ & $\Rot^2B$ & $\Rot B$\\
+Forward with shift $\varphi=1$ & $\Rot B$ & $\Rot^2B$ & $B$\\
+Opposite with shift $\varphi=1$ & $\Rot B$ & $B$ & $\Rot^2B$\\\bottomrule
+\end{tabular}
+\end{center}
+The reverse-index rule is a different \emph{assignment of numbers to unchanged triangles}. It is not a geometric claim that the triangles were reflected, moved, or reconstructed.
+
+\subsection{General orbit shifts and explicit reassignments}
+For a selected orbit-order orientation $d_s\in\{+1,-1\}$ and integer shift $a_s$, form $u_j=j$ when $d_s=+1$ and $u_j=4s-1-j$ when $d_s=-1$. Retain
+\begin{equation}
+ u_j+a_s=(4s)H_{s,j}+o_{s,j},\qquad 0\le o_{s,j}<4s,
+ \qquad \pi_s(j)=o_{s,j}.
+\end{equation}
+This is a useful finite family of orbit permutations, but it does not exhaust them; a user may declare any one-to-one $\pi_s$ outright. Likewise $\varphi_{s,j}$ may vary between different orbit slots. These are legitimate \emph{new authored index laws}, not an assertion of one universally mandated orientation.
+
+\begin{theorem}[Bijection and inverse extraction]
+If $\pi_s$ is a bijection and $\epsilon_s\in\{+1,-1\}$, the shell-indexing law $G(s,j,k)$ is a bijection from the $12s$ index positions to the $12s$ actual frontier faces. Given a face $T$ and the retained grammar, its index is uniquely recovered.
+\end{theorem}
+\begin{proof}
+The $4s$ distinct native rotational orbits are disjoint and cover the whole frontier. The orbit permutation selects each orbit exactly once. Within an orbit, $k=0,1,2$ sends the turn count through all three distinct residues because stepping by either $+1$ or $-1$ permutes the three rotation positions. Consequently all $12s$ target triangles occur exactly once.
+
+For extraction, identify the native orbit $o$ of $T$ and select its unique $j=\pi_s^{-1}(o)$. Relative to the stored representative $B_{s,o}$, let $b\in\{0,1,2\}$ be the observed rotation phase. Retain the quotient--remainder equation
+\[
+ \epsilon_s(b-\varphi_{s,j})=3Q+k,\qquad 0\le k<3.
+\]
+Then $n=F_{s-1}+1+3j+k$ reconstructs the original index. The independent value and support maps are inverted separately. The same construction applies to the central face by the fixed rule $n=1$.
+\end{proof}
+
+\section{Numerical-family law and exact cross-overlay alignment}
+Let $\Layer\in\{\Nat,\SP,\SQ,\CU\}$ represent positive integers, semiprimes, squares and cubes. Each layer has its \emph{own} copy of the fully packed triangular substrate, its own $G_\Layer$, its selected assigned-value subset, and its own index grammar. The base finite value enumerations are $121$, $40$, $11$, and $4$ assigned values respectively. The physical completed layers contain $121$, $73$, $13$, and $13$ triangles.
+
+For semiprime indices, the reference assigned-value sequence is formed by the count of supplied certified prime-product constructions through $N$:
+\begin{equation}
+ r_{\SP}(N)=\#\{(p,q):\ p,q\text{ prime},\ p\le q,\ pq\le N\},
+ \quad\text{defined as a member rank when }N=pq.
+\end{equation}
+The source generator ranks for square and cube values are $r$ in $r^2$ and $r^3$. The independently authored $\alpha_\Layer$ may permute those assigned values, so their current \emph{assigned rank} need not be their original generator or semantic member rank.
+
+\begin{definition}[Exact value-to-face law]
+Let $A_\Layer$ be the finite family value set. Let $\alpha_\Layer:\{1,\ldots,|A_\Layer|\}\rightarrow A_\Layer$ be the chosen bijection and $\sigma_\Layer$ an injection from those assigned ranks into physically occupied geometric index slots. Then
+\begin{equation}
+ \boxed{\Lambda_\Layer(N)=G_\Layer\Bigl(\sigma_\Layer\bigl(\alpha_\Layer^{-1}(N)\bigr)\Bigr),\quad N\in A_\Layer.}
+ \label{eq:valuefacelaw}
+\end{equation}
+An interlayer correspondence from layer $L$ to layer $M$ is a \emph{same-value} witness
+\[
+ \mathcal A_{L,M}(N)=\bigl\langle N;\Lambda_L(N),\Lambda_M(N);\text{separate layer ledgers}\bigr\rangle.
+\]
+It does not assert a physical edge or vertex connecting two independent substrates. The layer-specific native contact paths are compared only within their own fully packed regions.
+\end{definition}
+
+A cyclic support shift is a separate Euclidean quotient--remainder rule. For a substrate of $F_s$ occupied faces, a member index $i$ and chosen integer $a$ have
+\[
+ (i-1)+a=F_sQ+R,\quad 0\le R<F_s,\qquad \sigma(i)=R+1.
+\]
+This can assign a value to a formerly value-unassigned \emph{occupied} face. An arbitrary valid injection, not merely a cyclic shift, is also permitted. A semantic value shift or reversal $\alpha_\Layer$ changes which number is carried by which assigned member rank, without itself moving any triangle.
+
+\subsection{Information retained by different rules}
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}lX@{}}\toprule
+Report & Source / what the overlay allows one to recover\\\midrule
+Shell and contact structure & Realized triangular occurrence; geometric edge/vertex witnesses and actual native route histories\\
+Index orientation, orbit and phase & Explicitly authored $\epsilon_s,\pi_s,\varphi_{s,j}$; inverse rotation and shell-relative QR report\\
+Assignment support $\sigma$ & Which physically occupied slots are assigned a family value, including optional previously unassigned slots\\
+Assigned value $\alpha$ & Integer represented by an assigned occurrence, and its exact alignment to another layer carrying that integer\\
+Semiprime prime pair & Supplied $(p,q)$ construction certificate, or a genuinely independent factoring procedure; a bare face label does not establish an unseen pair\\
+Square/cube generator & Source $r$ from $r^2$/$r^3$, retained even after arbitrary slot and value reassignments\\\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{theorem}[Overlay and rigid-rotation invariants]
+For any permissible independent geometry labelings $G_\Layer$, support injections $\sigma_\Layer$, and value bijections $\alpha_\Layer$, the family membership sets and exact value intersection sets do not change. If every face in a selected layer undergoes the same rigid $\Rot$ or $\Rot^2$ phase shift, then every intralayer edge-contact and vertex-contact distance, and every count of shortest witnessed routes between corresponding value endpoints, is unchanged.
+\end{theorem}
+\begin{proof}
+Both maps $\alpha_\Layer$ and $\sigma_\Layer$ have exact inverses on their respective images. Therefore every member value still occurs once and only once. A numerical intersection is the intersection of the same underlying sets, regardless of the faces carrying them. A whole-layer rigid rotation is a bijection on the completed triangular substrate that preserves common complete edges and common vertices, and it bijects every shortest route with its rotated route, retaining route multiplicity.
+\end{proof}
+
+\subsection{A second, less obvious equivalence}
+If a family with $m$ assigned positions is read in increasing member-rank order and assigned those values to successive faces $T_1,\dots,T_m$, then reversing the entire value order traverses the \emph{same set of consecutive face pairs in reverse}. Because edge and vertex shortest-path distances are symmetric in their endpoints, the \emph{sum} of consecutive-member distances is unchanged. Individual factor-labeled transition reports need not agree. This explains why the tested semiprime-value reversal retains the same distance totals without being the same indexing rule.
+
+Likewise, when an entire completed layer is assigned, a cyclic semantic value shift and an equal cyclic support-slot shift can cancel in the final integer-to-geometric-slot assignment, even though the two source operations remain separate events. Such \emph{observationally coincident} mappings must not be silently equated as identical constructive histories.
+
+\section{Finite execution through 121: opposite rotation and shifts}
+\subsection{Audit design}
+The executable producer reconstructs the established original 1--37 occurrences and the explicitly chosen 38--121 reference continuation. It generates 21 independent four-layer grammar configurations. Separately, for each shell $s=1,2,3,4$ it exhausts both chiralities, three uniform phase origins, and all $4s$ possible cyclic orbit offsets, testing every resulting shell labeling against its exact occupied-triangle set and the analytical inverse.
+
+\begin{observation}[Shell-local law census]
+The numbers of local tests by shell are $24,48,72,96$, for $240$ index-rule trials and $29{,}040$ direct analytic face-index inverse reconstructions. The whole-shell tests retain $C_0,\ldots,C_4$ and all face-contact incidences; every tested selected orbit mapping is one-to-one. The 21 whole-grammar variants further perform exact inverse checks in all four layers.
+\end{observation}
+
+\subsection{Measured inter-family geometric transport}
+For a numerical family, the program compares actual shortest paths between successive \emph{numerical} members, separately in that family's geometric overlay and in the natural-number layer. $V$ permits an actual shared vertex (including an edge); $E$ requires an actual full shared edge. These are path measures of particular authored labelings, not definitions of numerical difference.
+
+\begin{table}[h]
+\centering\footnotesize
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Indexed grammar & SP $V$ & SP $E$ & Natural $V$ & Natural $E$\\\midrule
+Original chosen grammar & 118 & 234 & 163 & 310\\
+Opposite indexing rotation & 123 & 246 & 167 & 336\\
+Uniform phase $+1$ & 118 & 234 & 163 & 310\\
+Orbit shift $+1$ & 113 & 223 & 165 & 330\\
+Opposite orbit order & 121 & 245 & 175 & 348\\
+Exchange first two orbit roots & 114 & 229 & 162 & 305\\
+SP target slot $+1$ & 122 & 244 & 163 & 310\\
+SP target slot $+40$ & 174 & 349 & 163 & 310\\
+SP nonconsecutive support & 156 & 310 & 163 & 310\\
+SP value assignment $+1$ & 115 & 228 & 163 & 310\\
+SP value order reversed & 118 & 234 & 163 & 310\\
+Square/cube value shift $+1$ & 118 & 234 & 163 & 310\\
+Natural value assignment $+1$ & 118 & 234 & 172 & 326\\
+Different rotations by layer & 116 & 233 & 163 & 310\\
+All controls combined & 176 & 356 & 159 & 305\\
+\bottomrule\end{tabular}
+\caption{Sum of shortest witnessed steps between successive semiprime VALUES through 121. SP distances use the indexed semiprime substrate; natural distances use the correspondingly indexed natural-number substrate. 6 further named variants appear in the evidence ledger.}
+\label{tab:variants}
+\end{table}
+
+The complete JSON retains every variant's authored shell rule, index-to-face map, value-rank map, support slots, 55 equal-value alignment links as a verified count, and the chosen witnessed contact path for every successive family transition. Route counts are exact; all shortest alternative paths are not separately materialized in this v1.0 packet (they were retained as predecessor graphs in v0.9).
+
+For the reference grammar, transport totals also reproduce the frozen v0.9 baseline: the semiprime overlay has $V/E=118/234$ and the natural-number endpoints of the same successive semiprimes have $V/E=163/310$. The square totals are $16/30$ in the square overlay and $28/55$ in the natural layer; cube totals are $3/5$ and $3/6$. A full uniform phase shift changes 120 of the 121 index-to-face assignments (the central primitive stays fixed), yet these distances and route counts are unchanged. In contrast, reversing the consecutive rotation within each triple changes 80 index-to-face assignments and changes many shortest distances.
+
+\subsection{One integer through multiple independent indexing rules}
+The same numerical value $49$ belongs to the natural-number, semiprime and square layers. It has source certificates $49=7\cdot7=7^2$. The author-selected mapping changes its geometric occurrence as follows:
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}lccc@{}}\toprule
+Chosen indexing configuration & Natural slot & SP slot (shell) & Square slot\\\midrule
+Reference & 49 & 17 (2) & 7\\
+Opposite rotation & 49 & 17 (2) & 7\\
+SP slot shift $+1$ & 49 & 18 (2) & 7\\
+SP slot shift $+40$ & 49 & 57 (3) & 7\\
+Square value shift $+1$ & 49 & 17 (2) & 6\\
+Combined shifts & 49 & 36 (2) & 9\\
+\bottomrule\end{tabular}
+\caption{Same integer value 49, different authored occurrence positions. The number 49, its generator 7 and its source factor certificate do not change.}
+\end{table}
+
+The semiprime assigned rank is not necessarily its geometric slot. Under a shift by 40 in the 73-face semiprime substrate, $49$ keeps its assigned rank 17 but moves to geometric slot 57 and from shell 2 to shell 3. The square layer remains at slot 7 in the stated experiment. This movement does not add or remove any primitive, create a new factor, or falsify a source certificate.
+
+\subsection{Rotational path and independent recomputation checks}
+For each of the 21 named indexing configurations there are 52 successive specialized-family transitions (39 semiprime, 10 square, 3 cube). Each transition has four independent selected-route reports: overlay $V$, overlay $E$, natural $V$, and natural $E$. The audit therefore retains $21(52)(4)=4{,}368$ route packets. Two rigid one-third-turn images of every packet produce $8{,}736$ checked rotation responses. An independent verifier reads the saved triangle vertices, rebuilds fresh edge and vertex adjacency graphs and performs an independent breadth-first search for each of the $4{,}368$ packets, checking both shortest distances and exact shortest-route counts. It also carries out $840$ separately computed exact quotient--remainder prime-factor verifications (40 product values in 21 grammars).
+
+\begin{observation}[Multiple indexing grammars, same geometric substrate]
+All 21 named grammars passed: full packing; exact reference 1--37 construction; rotation-invariant incidence; inverse shell/phase index reconstruction; exact 55 natural-to-specialized semantic links; constant specialized intersections $\SP\cap\SQ=\{4,9,25,49,121\}$, $\SQ\cap\CU=\{1,64\}$, $\SP\cap\CU=\varnothing$ through 121; every retained factor certificate; and all independently reproduced shortest route distances and counts. The generator and factor claims are source-annotated, not inferred from geometric proximity alone.
+\end{observation}
+
+\section{General operation laws and domain limits}
+The author may now define further native PRTA operations directly on the constructed index-law objects: opposing rotation words, relative phase displacement, orbit-to-orbit maps, interlayer support transfers, source-certified factor-family overlays, square-to-semiprime joins, and cyclic contact words. Each such operation should retain its actual source faces, chosen orbit and phase laws, value/source information, and geometric witness transcript. This does not require imposing ordinary matrix multiplication or treating every distinct geometry report as one scalar.
+
+\begin{scope}[What has and has not been established]
+The exact finite results establish viable, invertible nonlinear indexing laws and different value-to-geometry relationships under opposite chiralities, permutations and support shifts. They do \emph{not} show a unique canonically chosen orientation, a universal law of index placement beyond the named construction, or blind recovery of non-square prime factors from an unlabeled geometric triangle alone. Semiprime factor retrieval works on a previously factor-certified atlas; independently finding a factor pair is a distinct algorithm whose arithmetic or geometric construction cost must be retained. Nothing in these limits diminishes the established constructive use of multiple index systems.
+\end{scope}
+
+\section{Reproducibility and version record}
+The main executable is \path{prta_general_index_laws_v1_0.py}; the separately executed checker is \path{prta_general_index_laws_v1_0_verify.py}. The former produces the complete JSON record \path{prta_general_index_laws_v1_0_results.json}; the latter rebuilds all shortest-contact route results from that record and emits a compact pass/fail summary. Windows commands use \texttt{py}. The reference dependencies are the prior v0.6 triangular indexing script, v0.9 overlay script and native triangular face-construction module. The distributed research bundle retains all of them, as well as the exact source values and settings.
+
+\textbf{v1.0, 16 November 2026:} General four-part index law $G_{s,\pi,\varphi,\epsilon}$; opposite rotation, shell-local phase, arbitrary orbit permutation, independently permuted values, independent injection into occupied triangles; analytic inverse and exact cross-overlay alignment. Finite audit of 21 named rules and 240 local shell variants; independently verified path counts.
+
+\textbf{Prior research:} v0.9 established natural, semiprime, square and cube overlays on 121 positive integer values with exact value-alignment provenance; v0.8 developed whole-factor-family contact products; v0.6--0.7 retained complete semiprime-family contact transport words. The original user-supplied numbered PRTA arrangement defines the reference 1--37 geometry.
+\end{document}

@@ -1,0 +1,197 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=0.78in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,longtable,microtype,hyperref}
+\hypersetup{hidelinks}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Rem}{\operatorname{Rem}}
+\newcommand{\QR}{\operatorname{QR}}
+\newcommand{\Ord}{\operatorname{Ord}}
+\title{Curve-Specific Bounded QR Coefficient Carriers\\\large Endomorphism Trace, Signed Secants, Finite-Future Tests, and Blind Band Prediction}
+\author{Causal Mathematics --- independent computational audit}
+\date{23 October 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We audit curve-specific public quotient--remainder (QR) producers for the generator-rooted scalar-half predicate, distinguishing algebraic trace closure from scalar-blind evaluability. The key constructive target for $y^2=x^3+7$ is the two-valued lifted scalar sum of a point and its order-three endomorphism orbit. If known, this carry predicts the scalar half on $74.998\%$ of the complete 17-bit control orbit; the direct scalar carry is not a public algorithm. We prove that this carry is a well-defined reflection-odd function of the public ordinate, and derive public reflection-odd, two-valued tangent and rational-function QR trace carries with matching symmetries. Exact orbit and held-out experiments reject several short candidate identifications, plus finite first-order doubling states formed from coordinate, signed-secant, and low-degree norm coefficients. A finite future-word test demonstrates why nearly unique QR words are not automatically usable inverse maps. No better-than-square-root scalar-band algorithm is claimed. Source-labelled exceptional charts, operation costs, and the remaining generator-anchored winding obligation are made explicit.
+\end{abstract}
+
+\section{The exact target and its source discipline}
+For each tested curve $E:y^2=x^3+7$ over a prime field of size $p$, take a public generator $G$ of odd prime subgroup order $n>3$. A blind evaluation may use $P$, $G$, $p$, $n$, and constants computed from those public parameters, but must not receive an index $d$ such that $P=[d]G$. In independent fixtures, planted $d$ values generate points and provide oracle labels only. Each canonical integer reduction is an exact pair
+\[
+ Z=Q B+R,\qquad 0\le R<B.
+\]
+A bounded carrier is useful for blind scalar inversion only if its required source coefficients can themselves be generated from public input with charged work. The known point $P$ is not an integer scalar label. Numeric collisions are tested as failures of specified proposed state closures, not as impossibility results for all future states.
+
+\section{A curve-specific lifted three-orbit carry}
+For each present prime-order curve, choose the nontrivial cube-root multiplier $\beta$ in the field and an order-three scalar root $\lambda$ satisfying
+\[
+ \phi(x,y)=(\beta x,y),\quad \beta^2+\beta+1=Q_\beta p,\quad
+ [\lambda]G=\phi(G),\quad \lambda^2+\lambda+1=Q_\lambda n.
+\]
+The identities with nonzero integer quotients use canonical representatives; $\lambda$ is fixed from $G$, not the unknown target scalar. In the proof only, write the three scalar representatives as
+\[
+ d_0=d,\qquad \lambda d_0=q_1n+d_1,\qquad \lambda d_1=q_2n+d_2,
+ \quad 1\le d_i<n.
+\]
+\begin{theorem}[Two-valued scalar trace and ordinate descent]
+The source sum is an exact QR identity
+\[
+ \boxed{d_0+d_1+d_2=Q_d n,\qquad Q_d\in\{1,2\}.}
+\]
+The value $Q_d$ is invariant under $P\mapsto\phi(P)$, is complemented under $P\mapsto-P$ via $Q_d(-P)=3-Q_d(P)$, and is a well-defined function of the public ordinate $y_P$ on the cyclic subgroup. The existence of this function does not provide a short evaluator of it.
+\end{theorem}
+\begin{proof}
+The scalar endomorphism identity gives $d_0+d_1+d_2$ divisible by $n$. Three nonzero canonical residues have sum strictly between $0$ and $3n$, leaving the two asserted quotients. Cyclic permutation of the three residues preserves their sum. Negation changes each $d_i$ into $n-d_i$, changing the sum into $(3-Q_d)n$. For nonzero $x$, the three solutions in the subgroup with a given ordinate are precisely the $\beta$-orbit, hence the trace is constant on each such ordinate fiber. All tested groups have odd prime order greater than three, so the neutral, order-two, and order-three exceptions are distinct and absent from the nonneutral subgroup chart.
+\end{proof}
+
+Define $H=(n-1)/2$ and the source half-bit $h(P)=\mathbf 1[1\le d\le H]$. The prediction $\widehat h(P)=\mathbf1[Q_d=1]$ is an \emph{oracle-only diagnostic}; evaluating $Q_d$ blind is the open problem. The full 17-bit oracle has $32{,}586$ points of either trace type; $\widehat h$ agrees with $h$ in $74.9985\%$ of its $65{,}172$ nonneutral points. Complete scalar arithmetic gives $75.0096\%$ on the 18-bit control and $74.9998\%$ on the 19-bit control. The consequence is meaningful only after a public producer for $Q_d$ is found.
+
+\section{Public, two-valued coefficient counterparts}
+At a regular point, define the tangent slope with a certified inverse and QR reduction:
+\[
+ (2y)v=1+q_vp,\qquad 3x^2 v=q_tp+t,
+ \qquad 0<t<p.
+\]
+Because $\phi$ rescales $t$ by $\beta^2$ in the field, the three canonical tangent residues have an exact lifted trace
+\[
+ \boxed{t(P)+t(\phi P)+t(\phi^2P)=Q_t(P)p,\quad Q_t\in\{1,2\}.}
+\]
+The map $Q_t$ is invariant under $\phi$ and satisfies $Q_t(-P)=3-Q_t(P)$. It has exactly the same visible symmetry obligations as $Q_d$. Four further orientation-odd public functions were independently checked: $y/x$, $xy$, $x^2y$, and $y/x^2$, each reduced to its three-automorphism residue sum. For this regular chart $x,y\neq0$; $x=0$ and $y=0$ correspond to forbidden order-three or order-two points respectively. The x-coordinate trace $x+\Rem_p(\beta x)+\Rem_p(\beta^2x)=Q_xp$ is also binary but is \emph{reflection-even}; any scalar-trace rule formed from it requires an additional odd orientation field.
+
+\begin{center}\small
+\begin{tabular}{lrrr}
+\toprule
+Public candidate $Q_f$ & 17-bit exhaustive & 18-bit sample & secp256k1 sample\\
+\midrule
+Tangent slope $t$ & 50.727\% & 50.260\% & 50.000\%\\
+$y/x$ & 50.552\% & 50.240\% & 51.154\%\\
+$xy$ & 49.715\% & 51.380\% & 49.000\%\\
+$x^2y$ & 49.613\% & 50.040\% & 49.462\%\\
+$y/x^2$ & 49.991\% & 49.120\% & 51.077\%\\
+\bottomrule
+\end{tabular}
+\end{center}
+All percentages compare the directly produced public QR quotient with the private $Q_d$ oracle; 17-bit covers $65{,}172$ points, 18-bit $5{,}000$ planted points, and secp256k1 $2{,}600$. All 32 five-bit public trace words on the exhaustive 17-bit orbit contain both source-sum quotient labels. A 32-leaf fitted classifier on these words achieves $51.20\%$ on held-out points; on secp256k1 it achieves $50.38\%$. Thus no direct identity $Q_f=Q_d$ or complete five-bit decoder has been established.
+
+\section{Reduction to a single sixfold-invariant correction bit}
+The public $Q_t$ and private $Q_d$ are both binary. Define the unknown \emph{mismatch} bit
+\[
+\mu_G(P):=\mathbf1[Q_d(P)\ne Q_t(P)]\in\{0,1\}.
+\]
+An exact decoder of $\mu_G$ would recover the entire scalar trace by
+\[
+\boxed{Q_d(P)=\begin{cases}Q_t(P),&\mu_G(P)=0,\\3-Q_t(P),&\mu_G(P)=1.\end{cases}}
+\]
+The correction is even under negation and invariant under the order-three endomorphism:
+\[
+\boxed{\mu_G(-P)=\mu_G(P),\qquad\mu_G(\phi P)=\mu_G(P).}
+\]
+Consequently it descends to the unordered sixfold orbit
+$\{P,\phi P,\phi^2P,-P,-\phi P,-\phi^2P\}$ and therefore to the field report $x_P^3$ on the subgroup. The full 17-bit nonneutral orbit has exactly $10{,}862$ such sixfold classes. The exhaustive discrepancy fraction is $49.2727\%$; all sixfold classes pass their agreement test. This is a reduction of the \emph{domain of a still unknown function}, not a public evaluation of that function.
+
+\paragraph{The generator cannot be omitted.}
+At a fixed point $P$, replacing $G$ by $[h]G$ relabels the source index through the unique inverse of $h$ relative to $n$, while $Q_t(P)$ stays unchanged. The source-labelled correction therefore changes as follows on the complete 17-bit curve:
+\begin{center}\small
+\begin{tabular}{rrrrrr}
+\toprule
+New generator & $2G$ & $3G$ & $5G$ & $7G$ & $17G$\\
+\midrule
+Changed correction points & 24.995\% & 33.327\% & 40.002\% & 42.856\% & 47.072\%\\
+\bottomrule
+\end{tabular}
+\end{center}
+A viable coefficient rule must be specific to the \emph{curve and chosen generator}; a universal function of $x_P^3$ without its generator parameter cannot satisfy the same source-trace relation under these changes.
+
+\paragraph{First symmetry-matched public packet.}
+For a fixed public anchor $A=[k]G$, construct the six canonical abscissae
+\[
+ u_i^+=x(\phi^iP+A),\qquad u_i^-=x(\phi^iP-A),\qquad i=0,1,2.
+\]
+Their sum is an exact bounded QR coefficient
+\[
+\boxed{\sum_{i=0}^2(u_i^++u_i^-)=Q_{S,A}p+R_{S,A},\quad 0\le Q_{S,A}\le5.}
+\]
+The paired square sums, pair products, and squared differences have analogous quotients of a $p^2$ boundary with fixed small alphabets. Every symmetric packet is invariant under both $P\mapsto\phi P$ and $P\mapsto-P$ while retaining the chosen anchor $A$. Each anchor needs six ordinary public point operations, not a baby/giant table. The $17$-bit full-orbit test observes exactly six typed neutral/exceptional cases for $A=G$; using $A=G,2G$ gives twelve such cases, held outside the regular inversion chart.
+
+\begin{center}\small
+\begin{tabular}{lrrrr}
+\toprule
+Curve and anchors & Regular cases & Packet words & Ambiguous words & Held-out correction accuracy\\
+\midrule
+17-bit, $G$ & 65,166 & 281 & 231 & 51.07\%\\
+17-bit, $G,2G$ & 65,160 & 6,985 & 1,302 & 49.52\%\\
+18-bit, $G$ & 3,500 & 239 & 158 & 48.76\%\\
+secp256k1, $G$ & 1,300 & 188 & 124 & 52.88\%\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last column uses the best tested maximum of $128$ decision-tree leaves trained separately for each curve and evaluated on held-out \emph{sixfold orbits}. No case demonstrated a reliable blind correction rule. A low-dimensional symmetric quotient can be computed cheaply, but its label remains insufficient; richer cross-scale source attachments must be justified algebraically.
+
+\section{Explicit source-polynomial and signed-secant tests}
+Per curve, the separate public feature producer takes $P$, forms $P\pm G$, $2P$, $\phi(P)$ and the known monic polynomials $F_8,F_{16},F_{32}$, and forms canonical bounded quotient bins from their values and from the exact signed secant identity
+\[
+ (x_{P+G}-x_{P-G})(g_x-x_P)^2+4g_y y_P=K_G(P)p.
+\]
+These are derived entirely from public points and the curve's $G$. The source scalars are withheld from feature evaluation, then revealed only for supervised training and held-out scoring. A fitted decision tree is an \emph{exploratory diagnostic}, not a constructive proof or factor-blind algorithm, because its supervised training needs oracle labels.
+
+\begin{center}\small
+\begin{tabular}{rrrr}
+\toprule
+Field size & Tested points & 64-leaf half-band accuracy & Random/balanced baseline\\
+\midrule
+17-bit & 65,170 & 49.57\% & 50.00\%\\
+18-bit & 6,000 & 51.50\% & 50.38\%\\
+19-bit & 6,000 & 49.83\% & 50.00\%\\
+20-bit & 6,000 & 49.54\% & 50.13\%\\
+25-bit & 3,500 & 49.29\% & 50.00\%\\
+secp256k1 & 2,500 & 49.60\% & 50.00\%\\
+\bottomrule
+\end{tabular}
+\end{center}
+On the complete 17-bit source set, the $16$-state coordinate packet, $81$-state signed-secant packet, and $128$-state low-coefficient packet respectively have optimistic full-orbit half-band majority accuracies of $50.747\%$, $51.228\%$, and $51.720\%$. The latter two values are \emph{oracle-fitted upper bounds for those exact packet definitions}, not achievable predictions. Multiple future-doubling responses occur for $16/16$ coordinate states, $77/81$ signed-secant states, and $128/128$ low-coefficient states. Moreover, $16/16$, $74/81$, and $128/128$ states respectively contain conflicting half-band labels. Thus none of these packets defines a sufficient autonomous next-state map on that complete orbit. The shorter regular-chart fixture excludes two exceptional points; those exceptional points are not silently assigned regular values.
+
+\section{Why longer future words are not a direct band rule}
+Take the public tangent-trace bit $b(P)=Q_t(P)-1$. A word of width $w$ contains $b(P),b(P+G),\ldots,b(P+[w-1]G)$. A prospective decoder sees only this computed word; the offline audit enumerates the entire 17-bit orbit to determine how often labels collide.
+\begin{center}\small
+\begin{tabular}{rrrrr}
+\toprule
+$w$ & Distinct words & Best oracle-fitted half accuracy & Held-out word-table accuracy & Held-out previously seen\\
+\midrule
+5 & 32 & 50.906\% & 50.305\% & 100.0\%\\
+8 & 256 & 52.316\% & 49.739\% & 100.0\%\\
+12 & 4,096 & 59.487\% & 49.555\% & 100.0\%\\
+16 & 40,657 & 83.051\% & 49.887\% & 46.08\%\\
+20 & 62,874 & 98.190\% & 49.507\% & 4.19\%\\
+24 & 64,971 & 99.814\% & 49.566\% & 0.37\%\\
+\bottomrule
+\end{tabular}
+\end{center}
+Near-uniqueness arises because a long binary word increasingly identifies an individual orbit position. It does not supply the map from that word to a scalar interval. Here the oracle lookup table requires approximately full-orbit construction, and memorized state predictions fail on withheld positions.
+
+\section{A degree obstruction for direct ordinate-only rational classifiers}
+\begin{theorem}[17-bit direct rational degree bound]
+Let $A(y),B(y)$ be field polynomials, with $B$ nonzero at every ordinate of the $65{,}172$ nonneutral subgroup points, such that $A(y)/B(y)$ is $+1$ at every source-trace $Q_d=1$ ordinate and $-1$ at every $Q_d=2$ ordinate. Then
+\[
+\boxed{\max(\deg A,\deg B)\ge10{,}862.}
+\]
+\end{theorem}
+\begin{proof}
+The complete 17-bit audit has $21{,}724$ distinct ordinates: $10{,}862$ in each trace class, with zero within-ordinate conflicts. At every $+1$ ordinate $A-B$ vanishes; at every $-1$ ordinate $A+B$ vanishes. Neither polynomial can vanish identically, since both signs occur and each $B$ is nonzero. Each must therefore have degree at least $10{,}862$. The claim follows.
+\end{proof}
+This rules out a single fixed-small-degree rational function of $y$ as a direct exact trace classifier on that curve. It does not rule out integer lifted QR inequalities, branch-aware algorithms, or low-depth circuits with high rational degree. Nor does it rule out a curve-specific closed state with other full-width retained fields.
+
+\section{Research decision and next obligations}
+The most specific remaining object is a \emph{public, generator-dependent sixfold-invariant correction} $\mu_G(P)$ that recovers a three-orbit winding carry. Equivalently, seek a public $\mathcal E_G(P)$ satisfying
+\[
+ \mathcal E_G(\phi P)=\mathcal E_G(P),\qquad
+ \mathcal E_G(-P)=3-\mathcal E_G(P),\qquad
+ \mathcal E_G(P)=Q_d(P).
+\]
+Candidate constructors for the correction, or its equivalent orientation-odd $\mathcal E_G$, are the full tangent-and-secant commuting-square QR transcript (not just its two-valued projected trace), cross-cancelled against $F_{2m}/F_m$ coefficient-normalizer changes, and the order-three generator-anchored exterior determinant. Each proposed algebraic transition must prove its source attachment and chart independence, and then be run on a blind target with the cost of constructing its quotient witnesses charged. The 17-bit complete orbit is the smallest decisive falsification control; successful rules must then survive changed generators and secp256k1 tests. The present experiment identifies a sharply reduced target and records exact negative results for several natural short carriers, not a scalar-band breakthrough.
+
+\paragraph{Reproducibility.}
+Five accompanying Python scripts reproduce the five machine-readable JSON audits using the supplied curve fixtures. The online feature routines omit scalar labels; full-orbit index maps and supervised labels occur only inside explicitly designated offline auditors. The contributing manuscripts are v24 reflected x-shell, v32--v35 signed-secant and remainder-wall work, v44--v47 complementary norm, and the October 23 integrated coefficient-engine records. All negative conclusions are confined to the tested producer definitions.
+\end{document}

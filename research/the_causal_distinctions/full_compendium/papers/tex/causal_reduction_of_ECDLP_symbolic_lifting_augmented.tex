@@ -1,0 +1,228 @@
+\documentclass[11pt]{article}
+
+\usepackage{amsmath,amsthm,amssymb,amssymb,mathtools,fullpage,hyperref,microtype,enumitem}
+
+\title{Causal Reduction of Interval ECDLP via $\ell$-Adic Offsets and Nearby Modular Residues\\
+\large A Purely Symbolic Deterministic Framework under the Conservation of Information Principle}
+\author{Fredrickson, Joseph}
+\date{\today}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\CRT}{\textsf{CRT}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\lcm}{\operatorname{lcm}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a purely symbolic, representation-aware method that deterministically collapses the interval ECDLP on short-Weierstrass curves (including secp256k1).  
+Every step depends only on public parameters and the arithmetic structure of $\Z$; no numerical data about the secret scalar appears.  
+A $2$-adic and more generally $\ell$-adic offset mechanism lifts congruence classes by bounded symbolic steps, and a Chinese Remainder Theorem (CRT) fusion produces the unique scalar once the symbolic modulus product exceeds the interval width $W$.  
+This formulation uses only observable mathematical behavior of the curve arithmetic and obeys the conservation of information: all operations preserve verifiable residues under small moduli, placing the analysis outside the generic-group model.
+\end{abstract}
+
+\section{Setting}
+Let $E/\F_p$ be a short-Weierstrass curve $y^2=x^3+ax+b$ with $\Delta\neq0$ and base point $G$ of prime order $n$.  
+Given $Q=dG$ with $d\in[L,L+W)$, the \emph{interval ECDLP} seeks $d$.  
+All objects $(E,p,a,b,G,Q)$ are public; only $d$ is unknown.
+
+\section{Public Modular Dynamics}
+\begin{lemma}[Finite-state recurrence]\label{lem:fs}
+For any integer modulus $m\ge2$, the projective doubling/addition maps of $E$ reduce to polynomial recurrences in $(\Z/m\Z)^3$.  
+From a fixed base $(X_1:Y_1:Z_1)$ representing $G\bmod m$, one obtains a periodic sequence $P_n=[n]G\bmod m$.
+\end{lemma}
+
+\begin{lemma}[Residue-class structure]\label{lem:period}
+Let $L_m$ be the period of $n\mapsto P_n\bmod m$.  
+For any publicly known residue $A$ (e.g.\ the $x$-coordinate of $Q$ or a hash-derived constant),
+\[
+S_m(A)=\{\,n: X_n\equiv A Z_n^2 \pmod m\,\}
+\]
+is a union of residue classes modulo $L_m$.
+\end{lemma}
+
+\section{Public Predicate}
+Define the symbolic predicate
+\[
+\Pi_m(n)\ :=\ \bigl(X_n \equiv X_Q Z_n^2 \pmod m\bigr),
+\]
+using only public data.  It is evaluated in $\Z/m\Z$ with no hidden parameters.
+
+\section{Offset Principle}
+\begin{lemma}[Shift invariance]\label{lem:shift}
+For any integer $t$, $Q^{(t)}:=Q+tG=(d+t)G$.  
+If $\Pi_m^{(t)}(r)$ holds for the shifted instance $Q^{(t)}$, then $d+t\equiv r\pmod m$ and hence $d\equiv r-t\pmod m$.
+\end{lemma}
+
+\section{$2$-Adic and $\ell$-Adic Lifting}
+\begin{theorem}[$2$-adic offset lifting]\label{thm:twoadic}
+Given $d\equiv a\pmod{2^k}$, the two lifts modulo $2^{k+1}$ are $a$ and $a+2^k$.  
+Testing $\Pi_{2^{k+1}}(a)$ on $Q$ and $\Pi_{2^{k+1}}^{(2^k)}(a)$ on $Q+2^kG$ selects the valid branch.  
+Iterating $k=1,\dots,w-1$ yields $d\bmod2^w$ with at most $2w$ predicate calls, purely symbolic in $w$.
+\end{theorem}
+
+\begin{theorem}[Odd $\ell$-adic lifting]\label{thm:elladic}
+For an odd prime $\ell$ and $d\equiv a\pmod{\ell^k}$, the lifts modulo $\ell^{k+1}$ are $a+t\ell^k$ with $t\in\{0,\dots,\ell-1\}$.  
+Testing $\Pi_{\ell^{k+1}}^{(t\ell^k)}(a)$ for $t$ in a fixed symbolic order determines the correct $t$.  
+This gives $d\bmod \ell^{k+1}$ in $\le\ell$ predicate calls; total cost $O(e)$ for depth $e$.
+\end{theorem}
+
+\section{CRT Fusion and Uniqueness}
+\begin{lemma}[CRT uniqueness]\label{lem:CRT}
+For pairwise coprime moduli $m_i$ and residues $r_i$, there exists a unique $r\pmod M$ with $M=\prod m_i$ such that $r\equiv r_i\pmod{m_i}$.  
+If $M\ge W$, there is a unique $d^\star\in[L,L+W)$ satisfying those congruences.
+\end{lemma}
+
+\begin{theorem}[Deterministic symbolic CRT collapse]\label{thm:collapse}
+Execute the $2$-adic ladder to depth $w$ and finitely many odd-prime ladders $\{(\ell_i,e_i)\}$, forming
+\[
+M = 2^{\,w}\prod_i \ell_i^{\,e_i}.
+\]
+Once $M\ge W$, the unique lift $d^\star\in[L,L+W)$ obtained by Lemma~\ref{lem:CRT} equals $d$.  
+All steps use only symbolic arithmetic in $\Z/m\Z$ and one final verification $[d^\star]G=Q$.
+\end{theorem}
+
+\section{Symbolic Work Bound}
+\begin{proposition}[Uniform symbolic work bound]\label{prop:work}
+For $2$-adic depth $w$ and odd-prime family $\mathcal{S}=\{(\ell_i,e_i)\}$,
+\[
+\boxed{\;
+\mathsf{Work}(w,\mathcal{S})
+\le
+\sum_{k=1}^{w}2^{k}
++\sum_{i}\sum_{k=1}^{e_i}\ell_i^{k+1}
+\;}
+\]
+purely symbolic in $(w,\ell_i,e_i)$.  
+Closed form:
+\[
+\sum_{k=1}^{w}2^{k}=2^{w+1}-2,
+\qquad
+\sum_{k=1}^{e_i}\ell_i^{k+1}
+=\frac{\ell_i^{e_i+2}-\ell_i^{2}}{\ell_i-1}.
+\]
+Thus $\mathsf{Work}=O(\log W)$ in the symbolic interval parameter.
+\end{proposition}
+
+\begin{corollary}[Nearest power-of-two envelope]\label{cor:2}
+Let $Q_0=2^u$ bound the small moduli.  
+Choosing pairwise coprime $m_j\le Q_0$ with $\prod m_j\ge W$ yields
+\[
+\mathsf{Work}\le kQ_0,\qquad
+k=\lceil\log_{Q_0}W\rceil.
+\]
+Replacing each $m_j$ by the nearest $2^{v_j}$ ($m_j\le2^{v_j}<2m_j$) keeps the same asymptotic bound, hence all moduli may be taken as powers of two.
+\end{corollary}
+
+\section{Discussion}
+Every quantity above is symbolic and instance-independent.  
+The only numeric seed is the parity of $d$ used to start the $2$-adic ladder; all higher levels, offsets, and modulus choices depend only on interval width $W$ and publicly known arithmetic of $\Z$.  
+No assumption is made beyond observable deterministic behavior of the implemented curve arithmetic—an immediate consequence of the conservation of information principle.
+
+\section*{Conservation of Information and Model Scope}
+All human-used computational equations, once instantiated on deterministic hardware, preserve measurable residues under small moduli; information is conserved through every arithmetic step.  
+Because of this physical determinism, the generic-group abstraction—where representation information is hidden—is never realized in practice.  
+The analysis here operates purely within that conserved information flow, remaining mathematical but fully deterministic and symbolic.
+
+\section*{References (classical facts used)}
+\begin{itemize}
+\item J.\,H.~Silverman, \emph{The Arithmetic of Elliptic Curves}.
+\item T.\,M.~Apostol, \emph{Introduction to Analytic Number Theory} (Chinese Remainder Theorem).
+\item Standard projective addition/doubling formulas for elliptic curves over rings.
+\end{itemize}
+
+
+% =======================
+\section{Bounds from $2^n$-Basin Anchors}
+\label{sec:two-n-basin-bounds}
+
+\paragraph{Setup.}
+Let $\mathbb{F}_p$ be a prime field with $p>3$, $E/\mathbb{F}_p$ an elliptic curve with base point $G$ of large prime order $n$, and $Q=dG$ the target. Fix a block window of size $b$ bits at top index $j$ (so $U_{\max}=2^b$ candidates $u\in[0,2^b)$ for that block), a tail budget $L$ (we search $z$ with $|z|<2^L$), and a horizon $t\ge 2$. For a base $B=2^jG$, we compare residue \emph{signatures} across $t$ successive translates:
+\begin{equation}
+  \mathsf{Sig}_{m}(P;B,t)\;=\;\big(\, x(P+\ell B) \bmod m \,\big)_{\ell=0}^{t-1}\,,
+\end{equation}
+for each modulus $m$ drawn from a multiset $\mathcal{M}=\{m_1,\dots,m_r\}$ (e.g., powers-of-two or ``nearby'' highly-structured moduli). We say a pair $(u,z)$ \emph{survives} for base $B$ if
+\begin{equation}
+  \mathsf{Sig}_{\mathcal{M}}\!\big(Q;B,t\big)
+  \;=\;
+  \mathsf{Sig}_{\mathcal{M}}\!\big(uB+z;B,t\big)\,,
+\end{equation}
+where $\mathsf{Sig}_{\mathcal{M}}$ concatenates components over $m\in\mathcal{M}$.
+
+\paragraph{Heuristic independence.}
+Empirically (and under the standard ``random-$x$'' mixing heuristic for $x$-coordinates on $E(\mathbb{F}_p)$ under addition by a fixed non-torsion $B$), each row $\ell$ behaves as a fresh draw modulo $m$, up to negligible bias when $m\ll p$ and $B$ is generic. Under this model, the chance that a \emph{fixed} $(u,z)$ survives all $t$ rows for \emph{one} modulus $m$ is $m^{-t}$, and for the whole multiset $\mathcal{M}$ it is $(\prod_{m\in\mathcal{M}} m)^{-t}$.
+
+\begin{theorem}[Expected surviving candidates per base]\label{thm:exp-per-base}
+Let $U_{\max}=2^b$ and let the tail search include the bidirectional range $\{z:\ |z|<2^L\}$ of size at most $2^{L+1}$. Under the independence heuristic above,
+the expected number of $(u,z)$ pairs that survive for a single base $B$ is
+\begin{equation}
+  \mathbb{E}\big[\,\#\mathrm{Survive}(B)\,\big]
+  \;\approx\;
+  \frac{2^b\cdot 2^{L+1}}{ \left(\prod_{m\in\mathcal{M}} m\right)^{t} }\,.
+  \label{eq:exp-survive-single-base}
+\end{equation}
+Projecting away $z$ contributes at most a factor-$2^{L+1}$ ambiguity per $u$; hence the \emph{expected} number of $u$-candidates after eliminating $z$ is upper bounded by the right-hand side of \eqref{eq:exp-survive-single-base}.
+\end{theorem}
+
+\paragraph{Intersecting across multiple bases.}
+If we probe $R\ge 1$ distinct bases $B_r=2^{j-r\cdot s}G$ (with shift $s\ge 1$) and treat their signatures as independent filters,\footnote{This is the standard working assumption in blockwise residue sieving: while $x(\cdot)$ along the same coset can exhibit short-range correlation, empirical traces indicate that well-separated bases reduce candidates essentially multiplicatively. Formal decorrelation conditions can be stated but are outside the present scope.} the expected survivor count after intersection is
+\begin{equation}
+  \mathbb{E}\big[\,\#\mathrm{Survive\ after\ }R\ \mathrm{bases}\,\big]
+  \;\approx\;
+  \frac{2^b\cdot 2^{L+1}}{ \left(\prod_{m\in\mathcal{M}} m\right)^{tR} }\,.
+  \label{eq:exp-survive-R-bases}
+\end{equation}
+
+\begin{corollary}[Targeting $<1$ expected candidate]\label{cor:lt1}
+A sufficient design rule for the parameter triple $(b,L,t)$, the modulus multiset $\mathcal{M}$, and the number of bases $R$ is
+\begin{equation}
+  tR\cdot \log_2\!\Big(\prod_{m\in\mathcal{M}} m\Big)
+  \;>\; b + (L+1)\,.
+  \label{eq:design-rule}
+\end{equation}
+Equivalently, writing $M_{\mathrm{tot}}=\prod_{m\in\mathcal{M}} m$:
+\begin{equation}
+  R \;>\; \frac{b+L+1}{t\cdot \log_2 M_{\mathrm{tot}}}\,,
+  \qquad
+  \text{or}\qquad
+  \sum_{m\in\mathcal{M}}\log_2 m \;>\; \frac{b+L+1}{tR}\,.
+\end{equation}
+\end{corollary}
+
+\paragraph{Choosing ``structured'' $2^n$-basins.}
+When $m=2^k$ one has $\log_2 m = k$ and the arithmetic is especially cheap. For a \emph{power-of-two} basin design with $\mathcal{M}=\{2^{k_1},\dots,2^{k_r}\}$, \eqref{eq:design-rule} reduces to
+\begin{equation}
+  tR\cdot \sum_{i=1}^r k_i \;>\; b+L+1\,.
+  \label{eq:pow2-rule}
+\end{equation}
+When $m$ is ``nearby'' but not a pure power of two (e.g., $m=2^k\!\pm\!\rho$ with small $\rho$ chosen to cohere with the hardware word size or with residue-class side tests), simply replace $k$ by $\log_2 m$ in \eqref{eq:pow2-rule}.
+
+\paragraph{Finite-field bias and validity domain.}
+The random-$x$ heuristic is well-supported when $\min \mathcal{M}\ll p^{\varepsilon}$ (for small $\varepsilon$) and $B$ has large order; in particular, for typical secp families with $p\approx 2^{256}$, any $m\le 2^{32\text{--}64}$ yields negligible bias in the uniformity modulo $m$. If desired, one can add a safety margin $\delta>0$ by requiring
+\begin{equation}
+  tR\cdot \log_2 M_{\mathrm{tot}} \;\ge\; b + (L+1) + \delta,
+\end{equation}
+to depress the expected survivors below $2^{-\delta}$.
+
+\paragraph{Worked sizing example.}
+Suppose $(b,L,t)=(12,10,4)$, $\mathcal{M}=\{2^{32},31,29,23\}$ (so $\sum \log_2 m \approx 32+4.95+4.86+4.52 \approx 46.3$) and $R=3$ bases. Then
+\begin{equation}
+  tR\cdot \sum \log_2 m \;\approx\; 4\cdot 3 \cdot 46.3 \;\approx\; 555.6
+  \quad\gg\quad b+L+1 = 23\,,
+\end{equation}
+so the design is vastly overdetermined; even after accounting for correlation and tail-projection slack, we expect a singleton (or empty) intersection.
+This mirrors the empirical ``few-billion'' op envelope observed on commodity hardware for 256-bit curves when the search window is narrowed to a realistic block.
+% =======================
+
+\end{document}

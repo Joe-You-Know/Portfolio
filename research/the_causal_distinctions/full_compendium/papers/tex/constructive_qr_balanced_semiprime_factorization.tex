@@ -1,0 +1,1315 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,longtable,array}
+\usepackage{enumitem}
+\usepackage{algorithm}
+\usepackage{float}
+\usepackage{algpseudocode}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\QR}{\operatorname{QR}}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\Eval}{\operatorname{Eval}}
+\newcommand{\1}{\mathbf 1}
+
+\title{\textbf{Constructive Quotient--Remainder Compression for Balanced Semiprime Factorization}}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $N=pq$, $p<q$, be a balanced semiprime for which a public interval $P\le p\le U$ is known. We develop an exact constructive quotient--remainder framework for representing the resulting factor-search geometry without requiring enumeration of the full candidate interval merely to define the reduction.
+
+The construction begins with a unimodular Stern--Brocot description of the ratio $q/p$. In the degenerate entrance case $K=1$, the primitive cell is shown to be rigid: it is necessarily a consecutive-integer cell, and in the balanced regime it is the entrance cell $1<q/p<2$. The factor relation is then transferred to a modular-hyperbola description over a fixed CRT ladder.
+
+A sequence of exact quotient--remainder reductions is derived. Bilinear displacement coordinates produce product strips indexed by a quotient $Q_E$. Their reciprocal boundaries admit a finite quotient-phase description and a common M\"obius scale transport. A cross-determinant identity reduces two reciprocal endpoint quotients to one endpoint remainder and a normalization carry. The remaining reciprocal remainder family decomposes into quotient-drop blocks on which the remainder evolves affinely. The quotient-drop coordinate is recursively encoded by mixed-radix digits using the same future-prime ladder that governs CRT survival, yielding a joint CRT--quotient state.
+
+The remaining aggregate problem is a reciprocal arithmetic-progression floor sum. We derive an exact reciprocity identity that transforms such a block into a single dual arithmetic-progression block plus endpoint quotient--remainder terms. The transformed problem has the same structural form with denominator spacing and quotient modulus exchanged. If a dual block does not contract, exact quotient--remainder splitting provides a finite divide-and-compose fallback.
+
+We prove correctness of the local identities, closure of the block grammar, and constructive termination of the evaluator. We then state a global correctness theorem showing that the complete factor-recovery procedure preserves all factor-compatible states and returns the true factor pair once the terminal divisibility test is reached. No worst-case polynomial or polylogarithmic runtime claim is made. Realized node count, dual contraction frequency, future-equivalence merge rate, and empirical scaling remain implementation questions.
+\end{abstract}
+
+\tableofcontents
+
+\section{Introduction}
+
+Let $N=pq$, $p<q$, be a balanced semiprime. A direct search for the smaller factor $p$ naturally occupies an interval of width $\Theta(\sqrt N)$. The objective of this paper is not to eliminate those candidates one at a time. Instead, we repeatedly replace large integer coordinates by quotient--remainder pairs,
+\[
+X=mQ+r,\qquad 0\le r<m,
+\]
+retain the future-visible remainder data, and recurse on the unresolved quotient.
+
+The central question is therefore not whether every transformation contracts immediately. It is whether every large coordinate remains in a form on which exact quotient--remainder reduction can be applied again, while preserving the factor-compatible branch.
+
+The resulting construction combines four ideas:
+\begin{enumerate}[label=(\roman*)]
+\item unimodular Stern--Brocot residual coordinates;
+\item bilinear displacement and product-strip geometry;
+\item CRT future refinement and mixed-radix quotient digits;
+\item reciprocal arithmetic-progression duality with exact block splitting.
+\end{enumerate}
+
+The paper proves exact algebraic identities, a finite constructive recursion, and a global correctness statement. It does \emph{not} claim a worst-case polylogarithmic factoring runtime. Runtime behavior is left to implementation studies.
+
+\section{Notation}
+
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.20\textwidth} >{\raggedright\arraybackslash}p{0.72\textwidth}}
+\toprule
+Symbol & Meaning \\
+\midrule
+\endfirsthead
+\toprule
+Symbol & Meaning \\
+\midrule
+\endhead
+$N=pq$ & Semiprime with $p<q$. \\
+$P,U$ & Public lower and upper bounds for the smaller factor $p$. \\
+$a/b<a'/b'$ & Primitive Stern--Brocot cell containing $q/p$. \\
+$r_L,r_R$ & Positive residuals $r_L=bq-ap$, $r_R=a'p-b'q$. \\
+$K$ & Squared-residual parameter $K=a'b'-ab$. \\
+$M$ & Current smooth CRT modulus. \\
+$\ell$ & Current quotient-phase prime. \\
+$\lambda$ & Next future CRT prime. \\
+$P+x,Q_0+y$ & Displacement form of the factor pair. \\
+$B$ & Constant displacement term $PQ_0-N$. \\
+$L$ & Linear displacement term $Q_0x+Py$. \\
+$E$ & Bilinear displacement term $xy$. \\
+$Q_A,R_A$ & Quotient and remainder of $B+L$ modulo $M$. \\
+$Q_E,R_E$ & Quotient and remainder of $E$ modulo $M$. \\
+$\kappa$ & Bounded carry in $R_A+R_E=\kappa M+\rho$. \\
+$Q$ & Fixed product-strip quotient $Q_E$. \\
+$\beta,\gamma$ & Reciprocal quotient-phase coordinates. \\
+$c,g$ & Residues in $\beta=\ell t+c$, $\gamma=\ell v+g$. \\
+$w$ & Combined index $w=Qt+v$. \\
+$z,r$ & QR decomposition $w=Qz+r$; here $r$ is an index coordinate. \\
+$D_0,D_1$ & Correlated reciprocal denominators. \\
+$\Delta_z$ & Denominator gap $D_1-D_0=\ell z+c+1$. \\
+$I(r)$ & Scale-invariant cross-cancellation $I(r)=D_0-Q\Delta_z=\ell r+g-Q$. \\
+$A_0,A_1$ & Reciprocal numerators $MQ-1$, $M(Q+1)-1$. \\
+$R_0,R_1$ & Endpoint remainders for $A_0\bmod D_0$, $A_1\bmod D_1$. \\
+$\chi$ & Endpoint quotient difference/carry. \\
+$k$ & Quotient-drop coordinate. \\
+$p$ & Remaining quotient $p=q-k$ within a quotient-drop block. \\
+$\lambda_i$ & Successive future CRT primes. \\
+$\Lambda_j$ & Product $\prod_{i=1}^j\lambda_i$. \\
+$\tau_j,s_j$ & Mixed-radix remainder and unresolved quotient in $k=\Lambda_js_j+\tau_j$. \\
+$\sigma_{j+1}$ & Next mixed-radix quotient digit. \\
+$\varepsilon_{j+1}$ & Next CRT-survival remainder digit. \\
+$\eta_j$ & CRT cofactor after division by the accumulated future modulus: $pq-N=M_0\Lambda_j\eta_j$. \\
+$u$ & Transport offset within a quotient-drop block, so $D(u)=D_\circ+\ell u$. \\
+$\theta_j$ & Finite structural QR/CRT packet carried at level $j$. \\
+$F(A;m,\nu;L,b,n)$ & Reciprocal arithmetic-progression block sum. \\
+$\mathfrak B$ & Compact reciprocal block $(A;m,\nu;L,b,n)$. \\
+$\mathfrak D(\mathfrak B)$ & Reciprocal dual block. \\
+\bottomrule
+\end{longtable}
+
+\section{Stern--Brocot Entrance Geometry}
+
+Assume
+\[
+\frac ab<\frac qp<\frac{a'}{b'},\qquad a'b-ab'=1.
+\]
+Define
+\[
+r_L=bq-ap,\qquad r_R=a'p-b'q.
+\]
+
+\begin{lemma}[Unimodular residual inversion]\label{lem:residual-inversion}
+The factor pair satisfies
+\[
+p=br_R+b'r_L,\qquad q=ar_R+a'r_L.
+\]
+Moreover,
+\[
+(b+b')q-(a+a')p=r_L-r_R.
+\]
+\end{lemma}
+
+\begin{proof}
+Invert the unimodular linear system. The determinant is $ab'-a'b=-1$. The mediant identity follows by adding the two residual definitions.
+\end{proof}
+
+Set
+\[
+X=r_L^2,\qquad Y=r_R^2,\qquad T=4r_Lr_R,
+\]
+\[
+D=X-Y,\qquad S=X+Y,
+\]
+and
+\[
+C=ab'+a'b,\qquad K=a'b'-ab.
+\]
+
+\begin{proposition}[Squared-residual closure]\label{prop:squared-closure}
+The residual packet satisfies
+\[
+4N=4a'b'X+4abY+CT,
+\]
+\[
+4D^2+T^2=4S^2,
+\]
+and the relative polynomial
+\[
+F(D)=D^2-4KND+4N^2
+\]
+has discriminant
+\[
+16N^2(K^2-1).
+\]
+\end{proposition}
+
+\begin{proof}
+Substitute the formulas of Lemma~\ref{lem:residual-inversion} into $pq=N$, collect terms, and use the definitions of $D,S,T$. The discriminant is immediate.
+\end{proof}
+
+\begin{theorem}[$K=1$ rigidity]\label{thm:k1-rigidity}
+If
+\[
+a'b-ab'=1,
+\qquad
+a'b'-ab=1,
+\]
+then
+\[
+b=b'=1,\qquad a'=a+1.
+\]
+Hence every primitive $K=1$ cell is a consecutive-integer cell
+\[
+a<q/p<a+1.
+\]
+For balanced factors with $1<q/p<2$, the unique $K=1$ entrance cell is
+\[
+1<q/p<2.
+\]
+\end{theorem}
+
+\begin{proof}
+Subtract the two equations to obtain $(b-b')(a'-a)=0$. Since the endpoints are distinct, $a'\ne a$, hence $b=b'$. Then $b(a'-a)=1$, forcing $b=b'=1$ and $a'=a+1$.
+\end{proof}
+
+\begin{corollary}[Canonical balanced factor interval]\label{cor:canonical-interval}
+In the balanced entrance regime,
+\[
+\sqrt{N/2}<p<\sqrt N.
+\]
+Therefore one may take
+\[
+P=\floor{\sqrt{N/2}}+1,\qquad U=\floor{\sqrt N},
+\]
+whose width satisfies
+\[
+U-P+1=\left(1-\frac1{\sqrt2}\right)\sqrt N+O(1).
+\]
+\end{corollary}
+
+\section{CRT Hyperbola and Bilinear Displacement}
+
+Let $M$ be a smooth modulus with $\gcd(M,N)=1$. Every compatible residue pair lies on
+\[
+pq\equiv N\pmod M.
+\]
+
+Write
+\[
+p=P+x,\qquad q=Q_0+y,\qquad Q_0=\ceil{N/U}.
+\]
+Define
+\[
+B=PQ_0-N,\qquad L=Q_0x+Py,\qquad E=xy.
+\]
+
+\begin{lemma}[Bilinear decomposition]\label{lem:bilinear}
+One has
+\[
+pq-N=B+L+E.
+\]
+If
+\[
+B+L=Q_AM+R_A,\qquad E=Q_EM+R_E,
+\]
+and
+\[
+R_A+R_E=\kappa M+\rho,
+\]
+then every compatible point has $\rho=0$, hence
+\[
+\frac{pq-N}{M}=Q_A+Q_E+\kappa.
+\]
+\end{lemma}
+
+\begin{proof}
+Expand $(P+x)(Q_0+y)-N$. For a compatible point $M\mid pq-N$, so the combined remainder is zero modulo $M$.
+\end{proof}
+
+Fix
+\[
+Q:=Q_E.
+\]
+Then
+\[
+QM\le xy<(Q+1)M.
+\]
+
+\section{Reciprocal Product-Strip Geometry}
+
+For fixed $x>0$,
+\[
+L_Q(x)=\ceil{\frac{QM}{x}},\qquad U_Q(x)=\floor{\frac{(Q+1)M-1}{x}}.
+\]
+Write
+\[
+M=\beta x+s,\qquad 0\le s<x,
+\]
+\[
+Qs-1=\gamma x+r,\qquad 0\le r<x,
+\]
+and
+\[
+r+s=\kappa x+\rho,\qquad \kappa\in\{0,1\}.
+\]
+
+\begin{lemma}[Correlated reciprocal quotients]\label{lem:reciprocal-quotients}
+\[
+\floor{\frac{QM-1}{x}}=Q\beta+\gamma,
+\]
+\[
+\floor{\frac{(Q+1)M-1}{x}}=(Q+1)\beta+\gamma+\kappa.
+\]
+\end{lemma}
+
+\begin{proof}
+Substitute $M=\beta x+s$ and use the two remainder decompositions above.
+\end{proof}
+
+Decompose
+\[
+\beta=\ell t+c,\qquad \gamma=\ell v+g,
+\]
+with $0\le c,g<\ell$, and define
+\[
+V_g=\floor{\frac{Q-1-g}{\ell}}.
+\]
+Since $V_g<Q$, the map $w=Qt+v$ is injective for fixed $g$. QR once more:
+\[
+w=Qz+r,\qquad 0\le r\le V_g.
+\]
+Define
+\[
+D_0(z,r)=\ell Qz+\ell r+Qc+g,
+\]
+\[
+\Delta_z=\ell z+c+1,
+\]
+\[
+D_1=D_0+\Delta_z.
+\]
+
+\begin{lemma}[Scale-invariant cross-cancellation]\label{lem:I}
+The quantity
+\[
+I(r):=D_0-Q\Delta_z
+\]
+is independent of $z$ and equals
+\[
+I(r)=\ell r+g-Q.
+\]
+\end{lemma}
+
+\begin{proof}
+Direct substitution cancels the $z$ and $c$ terms.
+\end{proof}
+
+\begin{proposition}[M\"obius scale transport]\label{prop:mobius}
+For
+\[
+X_z^{(Q)}=\frac{MQ}{D_0(z,r)},\qquad X_z^{(Q+1)}=\frac{M(Q+1)}{D_1(z,r)},
+\]
+both families satisfy
+\[
+\frac1{X_{z+1}}=\frac1{X_z}+\frac{\ell}{M}.
+\]
+Equivalently,
+\[
+X_{z+1}=\Phi(X_z),\qquad \Phi(X)=\frac{MX}{M+\ell X},
+\]
+and
+\[
+\Phi^h(X)=\frac{MX}{M+h\ell X}.
+\]
+\end{proposition}
+
+\begin{proof}
+Use $D_0(z+1)=D_0(z)+\ell Q$ and $D_1(z+1)=D_1(z)+\ell(Q+1)$.
+\end{proof}
+
+\section{CRT Survival Requires Point Residues}
+
+For a compatible point,
+\[
+h:=\frac{pq-N}{M}=Q_A+Q+\kappa.
+\]
+At the next prime $\lambda\nmid M$, survival requires $h\equiv0\pmod\lambda$. Let
+\[
+\xi=x\bmod\lambda,\qquad \psi=y\bmod\lambda.
+\]
+
+\begin{lemma}[Finite next-prime survival graph]\label{lem:survival-graph}
+Modulo $\lambda$,
+\[
+h\equiv M^{-1}\left[(P+\xi)(Q_0+\psi)-N\right].
+\]
+Hence survival is equivalent to
+\[
+(P+\xi)(Q_0+\psi)\equiv N\pmod\lambda.
+\]
+If $P+\xi\not\equiv0\pmod\lambda$, then
+\[
+\psi\equiv N(P+\xi)^{-1}-Q_0\pmod\lambda.
+\]
+\end{lemma}
+
+\begin{proof}
+Reduce $Mh=pq-N$ modulo $\lambda$ and invert $M$.
+\end{proof}
+
+\begin{remark}
+The geometric invariant $I(r)$ alone does not determine $Q_A\bmod\lambda$. The next-prime survival relation retains point-residue information.
+\end{remark}
+
+\section{Correlated Endpoint Reduction}
+
+Define
+\[
+A_0=MQ-1,\qquad A_1=M(Q+1)-1.
+\]
+The integer strip endpoints are represented by
+\[
+U=\floor{\frac{A_0}{D_0}},\qquad L-1=\floor{\frac{A_1}{D_1}}.
+\]
+
+\begin{lemma}[Endpoint cross-determinant]\label{lem:crossdet}
+With $I=I(r)$ and $\Delta=\Delta_z$,
+\[
+A_0D_1-A_1D_0=-MI-\Delta.
+\]
+\end{lemma}
+
+\begin{proof}
+Use $D_1=D_0+\Delta$ and $D_0=Q\Delta+I$.
+\end{proof}
+
+QR only the first endpoint:
+\[
+A_0=q_0D_0+R_0,\qquad 0\le R_0<D_0.
+\]
+
+\begin{theorem}[One-endpoint carry law]\label{thm:one-endpoint}
+Let
+\[
+C=A_0D_1-A_1D_0.
+\]
+Then
+\[
+\chi:=\floor{\frac{A_0}{D_0}}-\floor{\frac{A_1}{D_1}}
+\]
+is determined by $R_0$ through
+\[
+\boxed{\chi=-\floor{\frac{R_0D_1-C}{D_0D_1}}=\ceil{\frac{C-R_0D_1}{D_0D_1}}.}
+\]
+Moreover,
+\[
+\boxed{R_1=\frac{R_0D_1-C}{D_0}+\chi D_1.}
+\]
+\end{theorem}
+
+\begin{proof}
+From $A_1D_0=A_0D_1-C$ and $A_0=q_0D_0+R_0$,
+\[
+A_1=q_0D_1+\frac{R_0D_1-C}{D_0}.
+\]
+Divide by $D_1$ and compare quotient and remainder.
+\end{proof}
+
+\section{The One-Remainder Family}
+
+Set
+\[
+A=MQ-1,\qquad d=Qc+g,
+\]
+and
+\[
+D(w)=\ell w+d.
+\]
+At an anchor,
+\[
+A=qD+R.
+\]
+Advance by $h$:
+\[
+D_h=D+h\ell.
+\]
+
+\begin{lemma}[Direct remainder transport]\label{lem:remainder-transport}
+Let
+\[
+q_h=\floor{\frac{A}{D_h}},\qquad \delta_h=q-q_h.
+\]
+Then
+\[
+\boxed{\delta_h=\ceil{\frac{qh\ell-R}{D+h\ell}}}
+\]
+and
+\[
+\boxed{R_h=R-qh\ell+\delta_h(D+h\ell).}
+\]
+\end{lemma}
+
+\begin{proof}
+Write $A=q(D+h\ell)+(R-qh\ell)$ and normalize the remainder into $[0,D_h)$.
+\end{proof}
+
+\begin{proposition}[Affine quotient-drop blocks]\label{prop:affine-drop}
+On a region where $\delta_h=k$,
+\[
+R_h=R+kD-(q-k)\ell h.
+\]
+Writing $p=q-k$,
+\[
+\boxed{R_h=A-p(D+\ell h).}
+\]
+\end{proposition}
+
+\begin{proof}
+Substitute $\delta_h=k$ into Lemma~\ref{lem:remainder-transport} and use $A=qD+R$.
+\end{proof}
+
+\section{Mixed-Radix Quotient Refinement}
+
+Let
+\[
+\Lambda_0=1,\qquad \Lambda_j=\prod_{i=1}^j\lambda_i.
+\]
+
+\begin{definition}[Quotient-digit state]
+At depth $j$, write
+\[
+\boxed{k=\Lambda_js_j+\tau_j,\qquad 0\le\tau_j<\Lambda_j.}
+\]
+\end{definition}
+
+\begin{lemma}[One-prime digit update]\label{lem:digit-update}
+If
+\[
+s_j=\lambda_{j+1}s_{j+1}+\sigma_{j+1},\qquad 0\le\sigma_{j+1}<\lambda_{j+1},
+\]
+then
+\[
+\Lambda_{j+1}=\Lambda_j\lambda_{j+1},
+\]
+\[
+\tau_{j+1}=\tau_j+\Lambda_j\sigma_{j+1},
+\]
+and
+\[
+k=\Lambda_{j+1}s_{j+1}+\tau_{j+1}.
+\]
+\end{lemma}
+
+\begin{proof}
+Substitute the QR decomposition of $s_j$ into $k=\Lambda_js_j+\tau_j$.
+\end{proof}
+
+\begin{theorem}[Exact mixed-radix termination]\label{thm:mixed-termination}
+Suppose $0\le k\le K$ and define
+\[
+d_k(K)=\min\{j:\Lambda_j>K\}.
+\]
+Then at depth $d_k(K)$,
+\[
+s_j=0,\qquad \tau_j=k.
+\]
+\end{theorem}
+
+\begin{proof}
+If $\Lambda_j>K$, then $0\le k<\Lambda_j$. Euclidean uniqueness in $k=\Lambda_js_j+\tau_j$ forces $s_j=0$.
+\end{proof}
+
+\begin{corollary}[Prime-ladder depth]\label{cor:depth}
+For a consecutive-prime ladder beginning at a fixed finite index,
+\[
+d_k(K)=\Theta\!\left(\frac{\log K}{\log\log K}\right).
+\]
+If $K\lesssim\sqrt N$, then
+\[
+d_k=O\!\left(\frac{\log N}{\log\log N}\right).
+\]
+\end{corollary}
+
+\section{Joint CRT--Quotient State and Explicit Structural Packet}
+
+The previous scalar trajectory notation must be augmented when a state represents an aggregate mixed-prefix class.  We therefore separate an immutable arithmetic frame from the unresolved mixed-radix interval and from the exact reconstruction map.
+
+\begin{definition}[Immutable outer frame]\label{def:outer-frame}
+For one fixed outer type, define
+\[
+\boxed{
+\Phi=
+(N,P,Q_0,M,\ell,Q,c,g,\kappa;A,d,w_\circ,D_\circ,q_\circ,R_\circ),
+}
+\]
+where
+\[
+A=MQ-1,\qquad d=Qc+g,\qquad D_\circ=\ell w_\circ+d,
+\]
+and
+\[
+A=q_\circ D_\circ+R_\circ,\qquad 0\le R_\circ<D_\circ.
+\]
+\end{definition}
+
+For a transport offset $u\ge0$, let
+\[
+w=w_\circ+u,
+\qquad
+z=\floor{w/Q},
+\qquad
+r=w-Qz.
+\]
+Then
+\[
+D_0(w)=\ell w+d,
+\qquad
+\Delta(w)=\ell z+c+1,
+\qquad
+D_1(w)=D_0(w)+\Delta(w).
+\]
+
+\begin{definition}[Original-candidate reconstruction map]\label{def:reconstruction}
+For a witness $(s,u)$, the quotient-drop coordinate is reconstructed from the current mixed-radix state by
+\[
+\boxed{k(s)=\tau_j+\Lambda_j s.}
+\]
+The transport coordinate is $w=w_\circ+u$.  The corresponding integer $x$-cell is reconstructed from the exact product-strip pullback:
+\[
+\boxed{
+\mathcal X_0(w)=
+\left[
+\ceil{\frac{M(Q+1)}{D_1(w)}},
+\ceil{\frac{MQ}{D_0(w)}}-1
+\right]
+}
+\]
+for $\kappa=0$, while for $\kappa=1$,
+\[
+\boxed{
+\mathcal X_1(w)=
+\left[
+\ceil{\frac{MQ}{D_0(w)+1}},
+\ceil{\frac{M(Q+1)}{D_1(w)}}-1
+\right].
+}
+\]
+Every represented original factor candidate is therefore
+\[
+\boxed{p=P+x,\qquad x\in\mathcal X_\kappa(w_\circ+u).}
+\]
+At primitive width the interval $\mathcal X_\kappa(w)$ is empty or a singleton, after which exact divisibility $p\mid N$ is tested.
+\end{definition}
+
+\begin{definition}[Explicit structural packet]\label{def:structural-packet}
+At depth $j$, define
+\[
+\boxed{
+\theta_j=(\Phi;S_j^-,S_j^+;\mathcal R_j),
+}
+\]
+where $[S_j^-,S_j^+]$ is the unresolved mixed-radix quotient interval and $\mathcal R_j$ is the exact reconstruction rule
+\[
+k(s)=\tau_j+\Lambda_js,
+\qquad
+p_{\rm rem}(s)=q_\circ-k(s),
+\]
+together with the quotient-block transport bounds
+\[
+\boxed{
+U_-(p)=
+\floor{
+\frac{\floor{A/(p+1)}-D_\circ}{\ell}
+}+1,
+}
+\]
+\[
+\boxed{
+U_+(p)=
+\floor{
+\frac{\floor{A/p}-D_\circ}{\ell}
+}.
+}
+\]
+Thus a represented witness is a pair $(s,u)$ satisfying
+\[
+S_j^-\le s\le S_j^+,
+\qquad
+U_-(p_{\rm rem}(s))\le u\le U_+(p_{\rm rem}(s)),
+\]
+and its original factor candidates are reconstructed by Definition~\ref{def:reconstruction}.
+\end{definition}
+
+Write the CRT discrepancy as
+\[
+\boxed{pq-N=M_0\Lambda_j\eta_j.}
+\]
+This notation reserves $u$ for the transport offset and avoids overloading the previous symbol $h$.
+
+\begin{definition}[Joint witness state]\label{def:joint-state}
+For an individual witness,
+\[
+\boxed{\mathcal S_j=(\Lambda_j,\tau_j,s_j;\eta_j,\theta_j).}
+\]
+\end{definition}
+
+At the next prime $\lambda=\lambda_{j+1}$, perform
+\[
+s_j=\lambda s_{j+1}+\sigma,
+\qquad
+\eta_j=\lambda\eta_{j+1}+\varepsilon,
+\]
+with $0\le\sigma,\varepsilon<\lambda$.
+
+\begin{proposition}[Single joint witness update]\label{prop:joint-update}
+The exact update is
+\[
+\Lambda_{j+1}=\Lambda_j\lambda,
+\qquad
+\tau_{j+1}=\tau_j+\Lambda_j\sigma.
+\]
+The witness survives the next CRT condition if and only if
+\[
+\boxed{\varepsilon=0.}
+\]
+On survival,
+\[
+\boxed{
+\mathcal S_{j+1}
+=(\Lambda_{j+1},\tau_{j+1},s_{j+1};\eta_{j+1},\theta_{j+1}).
+}
+\]
+\end{proposition}
+
+\begin{proof}
+The quotient update is Lemma~\ref{lem:digit-update}.  Since
+\[
+pq-N=M_0\Lambda_j(\lambda\eta_{j+1}+\varepsilon),
+\]
+divisibility by $M_0\Lambda_j\lambda$ is equivalent to $\varepsilon=0$.
+\end{proof}
+
+For an aggregate interval, the same digit $\sigma$ gives an exact disjoint partition.
+
+\begin{lemma}[Aggregate structural-packet update]\label{lem:theta-update}
+For fixed $\sigma\in\{0,\ldots,\lambda-1\}$, define
+\[
+\boxed{
+S_{j+1}^-(\sigma)=
+\ceil{\frac{S_j^--\sigma}{\lambda}},
+\qquad
+S_{j+1}^+(\sigma)=
+\floor{\frac{S_j^+-\sigma}{\lambda}}.
+}
+\]
+If $S_{j+1}^-(\sigma)>S_{j+1}^+(\sigma)$, the digit class is empty. Otherwise the child packet is
+\[
+\boxed{
+\theta_{j+1}^{(\sigma)}
+=
+(\Phi;S_{j+1}^-(\sigma),S_{j+1}^+(\sigma);\mathcal R_{j+1}^{(\sigma)}),
+}
+\]
+where
+\[
+\boxed{
+\mathcal R_{j+1}^{(\sigma)}(s',u)
+=
+\mathcal R_j(\lambda s'+\sigma,u).
+}
+\]
+Equivalently,
+\[
+k=\tau_{j+1}+\Lambda_{j+1}s'.
+\]
+The parent witness set is the disjoint union of these digit children.
+\end{lemma}
+
+\begin{proof}
+Euclidean division gives a unique representation $s=\lambda s'+\sigma$. The endpoint formulas are precisely the integer values of $s'$ for which $S_j^-\le\lambda s'+\sigma\le S_j^+$. Substitution gives the reconstruction rule.
+\end{proof}
+
+\begin{corollary}[Fused depth]
+If quotient refinement requires depth $d_k$ and CRT filtration requires depth $d_{\rm CRT}$, simultaneous use of the same ladder requires
+\[
+\boxed{d_{\rm joint}=\max(d_k,d_{\rm CRT}).}
+\]
+\end{corollary}
+
+\section{Candidate-Preserving Whole-Block Survivor Counting}
+
+Consider one aggregate child after a mixed-radix digit has been fixed. Let its unresolved quotient interval be
+\[
+S^-\le s\le S^+,
+\]
+and put
+\[
+\Lambda'=\Lambda_j\lambda,
+\qquad
+\tau'=\tau_j+\Lambda_j\sigma.
+\]
+The remaining reciprocal quotient is
+\[
+p_{\rm rem}(s)=q_\circ-\tau'-\Lambda's.
+\]
+Reverse the order using
+\[
+i=S^+-s,
+\qquad
+0\le i<n,
+\qquad
+n=S^+-S^-+1.
+\]
+Then
+\[
+\boxed{p_i=L+bi,}
+\]
+where
+\[
+\boxed{b=\Lambda',\qquad L=q_\circ-\tau'-\Lambda'S^+.}
+\]
+Since $\lambda\mid b$, every $p_i$ has the same residue modulo $\lambda$.
+
+Let
+\[
+m=\ell\lambda.
+\]
+For a fixed $p_i$, the transport value
+\[
+n_u=D_\circ+\ell u
+\]
+must satisfy
+\[
+\floor{\frac{A}{p_i+1}}<n_u\le\floor{\frac A{p_i}}.
+\]
+Next-prime survival is
+\[
+A-p_in_u\equiv0\pmod\lambda.
+\]
+If $p_i\not\equiv0\pmod\lambda$, this becomes
+\[
+n_u\equiv Ap_i^{-1}\pmod\lambda.
+\]
+Together with $n_u\equiv D_\circ\pmod\ell$, CRT gives a unique class
+\[
+\boxed{n_u\equiv\nu\pmod m,}
+\]
+and $\nu$ is constant throughout the mixed-prefix child because $p_i\bmod\lambda$ is constant. If $p_i\equiv0\pmod\lambda$, the block is handled separately: it has no survivors when $A\not\equiv0\pmod\lambda$, while the $\lambda$-condition is automatic when $A\equiv0\pmod\lambda$.
+
+\begin{definition}[Candidate-preserving survivor set]\label{def:omega}
+In the generic unit case define
+\[
+\boxed{
+\Omega(A;m,\nu;L,b,n)
+=
+\left\{
+(i,u):
+\begin{array}{l}
+0\le i<n,\\
+p_i=L+bi,\\
+\floor{A/(p_i+1)}<D_\circ+\ell u\le\floor{A/p_i},\\
+D_\circ+\ell u\equiv\nu\pmod m
+\end{array}
+\right\}.
+}
+\]
+Each element maps back uniquely by
+\[
+\boxed{s=S^+-i,\qquad k=\tau'+\Lambda's,\qquad w=w_\circ+u,}
+\]
+and then by Definition~\ref{def:reconstruction} to the represented original factor candidate set.
+\end{definition}
+
+For scalar evaluation define
+\[
+F(A;m,\nu;L,b,n)
+=
+\sum_{i=0}^{n-1}
+\floor{\frac{\floor{A/(L+bi)}-\nu}{m}}.
+\]
+
+\begin{lemma}[Exact mixed-prefix survivor count]\label{lem:prefix-count}
+The cardinality of the represented survivor set is
+\[
+\boxed{
+|\Omega(A;m,\nu;L,b,n)|
+=
+F(A;m,\nu;L,b,n)-F(A;m,\nu;L+1,b,n).
+}
+\]
+\end{lemma}
+
+\begin{proof}
+For fixed $i$, the difference of the two floor terms counts exactly the integers $n_u\equiv\nu\pmod m$ in
+\[
+\left(\floor{A/(p_i+1)},\floor{A/p_i}\right].
+\]
+These are precisely the transport offsets satisfying the quotient-block condition and next-prime CRT condition. Summing over $i$ counts every pair $(i,u)$ exactly once.
+\end{proof}
+
+\begin{remark}[Role of reciprocal duality]\label{rem:duality-count-only}
+Reciprocal AP duality is an exact \emph{count evaluator} for the scalar quantities $F$. It does not replace $\Omega$ by the dual block and does not, by itself, carry candidate identity. Candidate identity remains attached to the original mixed-prefix descriptor and its reconstruction map.
+\end{remark}
+
+\section{Reciprocal Arithmetic-Progression Blocks}
+
+For
+\[
+d_i=L+bi,\qquad 0\le i<n,
+\]
+define
+\[
+\boxed{F(A;m,\nu;L,b,n)=\sum_{i=0}^{n-1}\floor{\frac{\floor{A/d_i}-\nu}{m}}.}
+\]
+
+\begin{lemma}[Nested-floor cancellation]\label{lem:nested-floor}
+For positive $d,m$,
+\[
+\boxed{\floor{\frac{\floor{A/d}-\nu}{m}}=\floor{\frac{A-\nu d}{md}}.}
+\]
+\end{lemma}
+
+\begin{proof}
+Let $A=qd+r$, $0\le r<d$. Both sides equal $\floor{(q-\nu)/m}$.
+\end{proof}
+
+\section{Reciprocal QR Duality}
+
+Let
+\[
+U=L+b(n-1),
+\]
+\[
+q_-=\floor{A/U},\qquad q_+=\floor{A/L},
+\]
+and
+\[
+f(q)=\floor{\frac{q-\nu}{m}}.
+\]
+Define
+\[
+C(q)=\#\{i:L+bi\le\floor{A/q}\}.
+\]
+
+\begin{lemma}[Summation-by-parts collapse]\label{lem:sbp}
+\[
+F=nf(q_-)+\sum_{q=q_-+1}^{q_+}(f(q)-f(q-1))C(q),
+\]
+and
+\[
+f(q)-f(q-1)=\1_{q\equiv\nu\pmod m}.
+\]
+Hence
+\[
+\boxed{F=n\floor{\frac{q_--\nu}{m}}+\sum_{\substack{q_-<q\le q_+\\q\equiv\nu\pmod m}}C(q).}
+\]
+\end{lemma}
+
+\begin{proof}
+Group the denominator progression by the exact value of $\floor{A/d_i}$ and apply discrete summation by parts.
+\end{proof}
+
+Now
+\[
+C(q)=1+\floor{\frac{\floor{A/q}-L}{b}}=\floor{\frac{A-(L-b)q}{bq}}.
+\]
+QR
+\[
+L-b=cb+\rho,\qquad 0\le\rho<b.
+\]
+Let $Q^\star$ be the first integer greater than $q_-$ satisfying $Q^\star\equiv\nu\pmod m$, and let
+\[
+n^\star=\max\left(0,1+\floor{\frac{q_+-Q^\star}{m}}\right).
+\]
+
+\begin{theorem}[Reciprocal arithmetic-progression duality]\label{thm:duality}
+\[
+\boxed{
+\begin{aligned}
+F(A;m,\nu;L,b,n)
+={}&n\floor{\frac{q_--\nu}{m}}-c\,n^\star\\
+&+F(A;b,\rho;Q^\star,m,n^\star).
+\end{aligned}}
+\]
+Thus reciprocal duality exchanges the quotient modulus $m$ and denominator spacing $b$.
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{lem:sbp}, retain only the arithmetic progression $q=Q^\star+mj$. Since $L-b=cb+\rho$,
+\[
+C(q)=\floor{\frac{A-\rho q}{bq}}-c=\floor{\frac{\floor{A/q}-\rho}{b}}-c.
+\]
+Summing yields the dual block.
+\end{proof}
+
+\section{Neighboring-Lane Closure}
+
+Define
+\[
+C_L(q)=1+\floor{\frac{\floor{A/q}-L}{b}}.
+\]
+
+\begin{lemma}[Neighboring-lane cancellation]\label{lem:neighbor}
+\[
+\boxed{C_L(q)-C_{L+1}(q)=\1_{\floor{A/q}\equiv L\pmod b}.}
+\]
+\end{lemma}
+
+\begin{proof}
+Use $\floor{x/b}-\floor{(x-1)/b}=\1_{x\equiv0\pmod b}$.
+\end{proof}
+
+\section{Block Composition and QR Splitting}
+
+Define
+\[
+\mathfrak B=(A;m,\nu;L,b,n).
+\]
+For adjacent blocks
+\[
+\mathfrak B_1=(A;m,\nu;L,b,n_1),
+\]
+\[
+\mathfrak B_2=(A;m,\nu;L+bn_1,b,n_2),
+\]
+define
+\[
+\mathfrak B_1\star\mathfrak B_2=(A;m,\nu;L,b,n_1+n_2).
+\]
+
+\begin{lemma}[Additive block composition]\label{lem:additive}
+\[
+F(\mathfrak B_1\star\mathfrak B_2)=F(\mathfrak B_1)+F(\mathfrak B_2).
+\]
+\end{lemma}
+
+If a dual block has length $n^\star$, QR it by $2$:
+\[
+n^\star=2q+\varepsilon,\qquad \varepsilon\in\{0,1\}.
+\]
+
+\begin{definition}[Binary QR split]\label{def:split}
+For
+\[
+\mathfrak B^\star=(A;m,\nu;L,b,n^\star),
+\]
+define
+\[
+\mathfrak B_L=(A;m,\nu;L,b,q),
+\]
+\[
+\mathfrak B_R=(A;m,\nu;L+bq,b,q+\varepsilon).
+\]
+Then $\mathfrak B^\star=\mathfrak B_L\star\mathfrak B_R$.
+\end{definition}
+
+\begin{theorem}[Constructive termination of the block evaluator]\label{thm:block-termination}
+Every finite reciprocal block
+\[
+\mathfrak B=(A;m,\nu;L,b,n)
+\]
+admits a finite exact divide-and-compose evaluation using reciprocal duality, endpoint QR, and finite-radix QR splitting.
+\end{theorem}
+
+\begin{proof}
+If $n\le1$, evaluate directly. Otherwise apply Theorem~\ref{thm:duality}. If the dual block is accepted recursively, continue. If a noncontracting dual block must be subdivided, use Definition~\ref{def:split}. Both child lengths are strictly smaller than $n^\star$ when $n^\star>1$. Repeated fallback splitting therefore terminates along every branch. Exactness follows from Theorem~\ref{thm:duality} and Lemma~\ref{lem:additive}.
+\end{proof}
+
+\section{Algorithms}
+
+\begin{algorithm}[H]
+\caption{Joint CRT--Quotient Witness Refinement}\label{alg:joint}
+\begin{algorithmic}[1]
+\Require Current witness $\mathcal S_j=(\Lambda_j,\tau_j,s_j;\eta_j,\theta_j)$, next prime $\lambda$.
+\State Compute $(s_{j+1},\sigma)\gets\QR(s_j,\lambda)$.
+\State Compute $(\eta_{j+1},\varepsilon)\gets\QR(\eta_j,\lambda)$.
+\State $\Lambda_{j+1}\gets\Lambda_j\lambda$.
+\State $\tau_{j+1}\gets\tau_j+\Lambda_j\sigma$.
+\If{$\varepsilon\ne0$}
+    \State \Return $\textsc{Dead}(\varepsilon,\sigma)$.
+\Else
+    \State Construct $\theta_{j+1}^{(\sigma)}$ by Lemma~\ref{lem:theta-update}.
+    \State \Return $(\Lambda_{j+1},\tau_{j+1},s_{j+1};\eta_{j+1},\theta_{j+1}^{(\sigma)})$.
+\EndIf
+\end{algorithmic}
+\end{algorithm}
+
+\begin{algorithm}[H]
+\caption{Reciprocal Block Dualization (Count Oracle)}\label{alg:dual}
+\begin{algorithmic}[1]
+\Require $\mathfrak B=(A;m,\nu;L,b,n)$, $n>0$.
+\State $U\gets L+b(n-1)$.
+\State $q_-\gets\floor{A/U}$, $q_+\gets\floor{A/L}$.
+\State Compute $(c,\rho)\gets\QR(L-b,b)$.
+\State $Q^\star\gets$ first integer $>q_-$ with $Q^\star\equiv\nu\pmod m$.
+\State $n^\star\gets\max\left(0,1+\floor{(q_+-Q^\star)/m}\right)$.
+\State $E\gets n\floor{(q_--\nu)/m}-cn^\star$.
+\State $\mathfrak B^\star\gets(A;b,\rho;Q^\star,m,n^\star)$.
+\State \Return $(E,\mathfrak B^\star)$.
+\end{algorithmic}
+\end{algorithm}
+
+\begin{algorithm}[H]
+\caption{Exact Divide-and-Compose Count Evaluator}\label{alg:eval}
+\begin{algorithmic}[1]
+\Function{Eval}{$\mathfrak B=(A;m,\nu;L,b,n)$}
+\If{$n=0$}
+    \State \Return $0$.
+\ElsIf{$n=1$}
+    \State \Return $\floor{(\floor{A/L}-\nu)/m}$.
+\EndIf
+\State $(E,\mathfrak B^\star)\gets\Call{Dualize}{\mathfrak B}$.
+\If{$\mathfrak B^\star.n<n$}
+    \State \Return $E+\Call{Eval}{\mathfrak B^\star}$.
+\Else
+    \State Write $\mathfrak B^\star.n=2q+\varepsilon$, $\varepsilon\in\{0,1\}$.
+    \State Construct $\mathfrak B_L,\mathfrak B_R$ as in Definition~\ref{def:split}.
+    \State \Return $E+\Call{Eval}{\mathfrak B_L}+\Call{Eval}{\mathfrak B_R}$.
+\EndIf
+\EndFunction
+\end{algorithmic}
+\end{algorithm}
+
+\begin{algorithm}[H]
+\caption{Candidate-Preserving Mixed-Prefix Resolution}\label{alg:resolve}
+\begin{algorithmic}[1]
+\Require Original candidate block $\mathcal B=(\Phi,\Lambda,\tau;S^-,S^+)$ at a fixed next-prime class.
+\State $n\gets S^+-S^-+1$, $b\gets\Lambda$, $L\gets q_\circ-\tau-\Lambda S^+$.
+\State Compute the constant CRT residue $\nu$ for the block; handle the nonunit case separately.
+\State $C\gets\Call{Eval}{(A;m,\nu;L,b,n)}-\Call{Eval}{(A;m,\nu;L+1,b,n)}$.
+\If{$C=0$}
+    \State \Return $\varnothing$.
+\ElsIf{$S^-=S^+$}
+    \State Construct the exact surviving $u$-progression from Definition~\ref{def:omega}.
+    \State \Return the resulting witness block with its reconstruction map.
+\Else
+    \State Write $n=2q+\varepsilon$, $\varepsilon\in\{0,1\}$.
+    \State Split the \emph{original} interval into $\mathcal B_L:[S^-,S^-+q-1]$ and $\mathcal B_R:[S^-+q,S^+]$.
+    \State \Return $\Call{Resolve}{\mathcal B_L}\ \dot\cup\ \Call{Resolve}{\mathcal B_R}$, omitting zero-count children.
+\EndIf
+\end{algorithmic}
+\end{algorithm}
+
+\begin{algorithm}[H]
+\caption{Constructive Factor-Recovery Skeleton}\label{alg:factor}
+\begin{algorithmic}[1]
+\Require Balanced semiprime candidate $N$, fixed smooth CRT ladder.
+\State Set $P\gets\floor{\sqrt{N/2}}+1$, $U\gets\floor{\sqrt N}$.
+\State Construct the entrance $K=1$ product-strip representation and finite outer types $(Q,c,g,\kappa)$.
+\For{each retained outer type}
+    \State Construct the immutable frame $\Phi$ and explicit structural packet $\theta_0$.
+    \State Form $D_0,\Delta,I(r)$ and the one-endpoint remainder carrier $R_0$.
+    \State Use Theorem~\ref{thm:one-endpoint} to reconstruct endpoint carry information.
+    \State Group the remainder trajectory into quotient-drop blocks and encode large drop ranges by mixed-radix states.
+    \State For each next-prime digit, update the aggregate interval by Lemma~\ref{lem:theta-update}.
+    \State Attach to each original mixed-prefix child the exact survivor-count query of Lemma~\ref{lem:prefix-count}.
+    \State Evaluate count queries by Algorithm~\ref{alg:eval}; resolve candidate membership by Algorithm~\ref{alg:resolve}.
+    \State Merge future-equivalent blocks only as tagged disjoint unions retaining their source descriptors/reconstruction maps.
+\EndFor
+\State Continue until every retained reconstructed $x$-cell is primitive.
+\For{each terminal integer candidate $p=P+x$}
+    \If{$p\mid N$}
+        \State \Return $(p,N/p)$.
+    \EndIf
+\EndFor
+\State \Return \textsc{No factor in represented entrance interval}.
+\end{algorithmic}
+\end{algorithm}
+
+\section{Correctness of the Complete Factor-Recovery Procedure}
+
+\begin{definition}[Exact represented family]
+An aggregate state is \emph{exact} if it consists of a disjoint family of original-coordinate candidate blocks, each equipped with a reconstruction map, whose represented witness sets are exactly the states claimed by the construction. A scalar count may be attached to a block as metadata but never substitutes for its candidate set.
+\end{definition}
+
+\begin{lemma}[Candidate identity through mixed-prefix conversion]\label{lem:candidate-identity}
+For a fixed mixed-prefix child, Definition~\ref{def:omega} gives a bijection between its next-prime surviving witnesses and the pairs $(i,u)\in\Omega(A;m,\nu;L,b,n)$. The inverse map is
+\[
+s=S^+-i,
+\qquad
+k=\tau+\Lambda s,
+\qquad
+w=w_\circ+u,
+\]
+followed by Definition~\ref{def:reconstruction}. Thus conversion to a reciprocal AP \emph{count query} preserves candidate membership because the original block and reconstruction map remain unchanged.
+\end{lemma}
+
+\begin{proof}
+The map $i=S^+-s$ reverses the finite $s$-interval bijectively. The quotient-block inequalities in Definition~\ref{def:omega} are exactly the transport interval for the corresponding remaining quotient, and the CRT congruence is exactly the next-prime survival condition. The transport identity $w=w_\circ+u$ and Definition~\ref{def:reconstruction} recover the original $x$-cell. No dual count-evaluation coordinate is used as a candidate identifier.
+\end{proof}
+
+\begin{lemma}[Exactness preservation under local transforms]\label{lem:local-exact}
+Each of the following preserves exact represented families:
+\begin{enumerate}[label=(\roman*)]
+\item unimodular residual inversion;
+\item bilinear displacement;
+\item product-strip quotient-phase decomposition;
+\item the $w=Qz+r$ QR reduction;
+\item one-endpoint carry reconstruction;
+\item quotient-drop blocking;
+\item mixed-radix quotient refinement and the explicit packet update of Lemma~\ref{lem:theta-update};
+\item CRT survival filtering;
+\item candidate-preserving mixed-prefix partitioning by Algorithm~\ref{alg:resolve};
+\item finite-radix QR splitting of candidate intervals.
+\end{enumerate}
+Reciprocal AP duality preserves the exact scalar count attached to a candidate block, but is not itself a candidate-set transformation.
+\end{lemma}
+
+\begin{proof}
+Items (i)--(iv) are algebraic bijections or unique Euclidean decompositions. Item (v) is Theorem~\ref{thm:one-endpoint}. Item (vi) partitions the remainder trajectory by exact constant quotient. Item (vii) follows from Euclidean uniqueness and Lemma~\ref{lem:theta-update}. Item (viii) removes exactly those witnesses whose next CRT remainder is nonzero. Item (ix) is the disjoint original-coordinate partition of Algorithm~\ref{alg:resolve}, whose counts are certified by Lemma~\ref{lem:prefix-count}. Item (x) partitions a finite original interval exactly. The scalar equality used inside the count oracle is Theorem~\ref{thm:duality}.
+\end{proof}
+
+\begin{theorem}[Candidate-preserving correctness of constructive factor recovery]\label{thm:global-correctness}
+Assume:
+\begin{enumerate}[label=(\alph*)]
+\item $N=pq$ with $p<q$ lies in the balanced entrance interval of Corollary~\ref{cor:canonical-interval};
+\item every local transformation is performed according to the exact identities, candidate partitions, and QR decompositions proved above;
+\item reciprocal duality is used only to evaluate exact block counts and never as a substitute for candidate identity;
+\item recursion continues until each surviving reconstructed $x$-cell is primitive;
+\item every primitive terminal candidate is validated by exact divisibility $p\mid N$.
+\end{enumerate}
+Then Algorithm~\ref{alg:factor} maintains at every level a disjoint family
+\[
+\mathcal F_j=\{\mathcal B_{j,1},\ldots,\mathcal B_{j,r_j}\}
+\]
+with reconstruction maps such that
+\[
+\boxed{
+\Omega_j
+=
+\bigsqcup_{\mathcal B\in\mathcal F_j}\Omega(\mathcal B)
+}
+\]
+is exactly the set of represented witnesses satisfying all imposed CRT conditions through level $j$. Consequently:
+\begin{enumerate}[label=(\roman*)]
+\item the true factor-compatible witness is never removed by an exact transformation or satisfied CRT filter;
+\item every returned pair $(p,N/p)$ is an exact factorization of $N$;
+\item if the represented entrance interval contains the true factor and the finite recursion is run to completion, the algorithm returns the true factor pair.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{thm:k1-rigidity} and Corollary~\ref{cor:canonical-interval}, the true balanced factor lies in the initial represented interval. Lemma~\ref{lem:local-exact} shows inductively that every candidate-set transformation is a bijective reparameterization, an exact disjoint partition, or an exact CRT filter. Lemma~\ref{lem:candidate-identity} supplies the previously missing bridge through the mixed-prefix stage: a reciprocal AP block is only an attached count query, while each surviving witness retains the inverse map to $(s,u)$, then to $w$, then to the original $x$-cell and factor candidate.
+
+Theorem~\ref{thm:duality} changes only how the scalar count $|\Omega(\mathcal B)|$ is evaluated. Algorithm~\ref{alg:resolve} partitions the original mixed-prefix interval whenever identities of the survivors are required, and its child witness sets form a disjoint union equal to the parent survivor set. Theorem~\ref{thm:block-termination} guarantees finite evaluation of every count query under the fallback grammar, while binary splitting of the original finite candidate interval guarantees finite membership resolution when needed.
+
+At primitive width, Definition~\ref{def:reconstruction} yields the associated integer $p=P+x$. Exact divisibility $p\mid N$ accepts only genuine factors. Since the true represented witness is preserved through every satisfied exact condition, completion returns the true factor pair.
+\end{proof}
+
+\begin{remark}[Tagged future-equivalence merges]
+Two blocks may be merged for future transition purposes only if candidate recovery remains possible. A merge is therefore represented as a tagged disjoint union of source block descriptors or equivalent reconstruction maps. A bare multiplicity is sufficient for counting but is insufficient for final factor recovery.
+\end{remark}
+
+\begin{remark}[Scope]
+Theorem~\ref{thm:global-correctness} proves correctness of the specified candidate-preserving reduction grammar. It does not imply a polynomial bound on generated recursive nodes, frequent future-equivalence merging, or systematic one-step contraction of dual blocks.
+\end{remark}
+
+\section{Complexity Interpretation}
+
+Let
+\[
+n=\ceil{\log_2N}.
+\]
+The mixed-radix depth is
+\[
+d_k=O\!\left(\frac{n}{\log n}\right)
+\]
+under a fixed-offset consecutive-prime ladder and a quotient range polynomial in $N$. This is a depth bound, not a total-work bound.
+
+Let $B_j$ be the number of active block summaries at recursive depth $j$, and let $C_j$ be the arithmetic cost of processing one block. Then
+\[
+\boxed{T(N)=\sum_jB_jC_j.}
+\]
+The present paper proves finite depth and exact block composition but does not prove a worst-case polynomial bound on $B_j$.
+
+The following quantities are therefore empirical implementation properties rather than assumptions required for correctness:
+\begin{enumerate}[label=(\roman*)]
+\item average number of generated nodes;
+\item frequency of immediate dual contraction;
+\item frequency of sibling/future-equivalence merging;
+\item empirical block-count growth with semiprime bit length;
+\item memory and big-integer arithmetic cost per block.
+\end{enumerate}
+
+\section{Discussion}
+
+The construction repeatedly applies the same primitive operation:
+\[
+\boxed{\text{large integer}\longrightarrow\text{quotient}+\text{bounded remainder}.}
+\]
+The remainder records future-visible arithmetic distinctions. The quotient becomes a new scale coordinate and is reduced again.
+
+At the geometric level,
+\[
+x\to(\beta,\gamma)\to(t,v)\to w\to(z,r).
+\]
+At the reciprocal level,
+\[
+D\to R\to k\to(s,\tau).
+\]
+At the aggregate level,
+\[
+\text{mixed prefix class}\to\text{reciprocal AP block}\to\text{dual block}\to\text{QR-split child blocks}.
+\]
+The important closure property is not universal one-step contraction. It is that every nonprimitive object remains expressible in the same quotient--remainder language.
+
+\section{Conclusion}
+
+We have constructed an exact quotient--remainder grammar for balanced semiprime factorization. The main chain is
+\[
+\boxed{
+\begin{aligned}
+&\text{balanced factor interval}
+\to K=1\text{ entrance}
+\to\text{bilinear product strips}
+\\
+&\to\text{quotient-phase coordinates}
+\to\text{M\"obius scale transport}
+\to\text{one-endpoint remainder carrier}
+\\
+&\to\text{affine quotient-drop blocks}
+\to\text{mixed-radix future-prime digits}
+\to\text{joint CRT--quotient recursion}
+\\
+&\to\text{reciprocal AP blocks}
+\to\text{dual QR blocks}
+\to\text{exact divide-and-compose recursion}.
+\end{aligned}}
+\]
+The construction preserves factor-compatible states, terminates constructively through exact QR splitting, and returns the true factor pair when the terminal divisibility test is reached.
+
+The realized runtime of this representation remains an empirical property. That distinction is deliberate: the mathematical contribution is the exact reduction grammar and its correctness, while the practical compression achieved by implementations is to be measured directly.
+
+\end{document}

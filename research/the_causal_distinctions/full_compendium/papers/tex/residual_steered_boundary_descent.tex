@@ -1,0 +1,685 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath, amssymb, amsthm, mathtools}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{microtype}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue!60!black,
+    citecolor=blue!60!black,
+    urlcolor=blue!60!black
+}
+
+\pdfstringdefDisableCommands{%
+  \def\to{ to }%
+  \def\Longleftrightarrow{ iff }%
+  \def\Rightarrow{ implies }%
+  \def\Phi{Phi}%
+  \def\Delta{Delta}%
+  \def\rho{rho}%
+  \def\mathbb#1{#1}%
+  \def\mathrm#1{#1}%
+  \def\operatorname#1{#1}%
+}
+
+\title{\textbf{Residual-Steered Boundary Descent}\\[0.35em]
+\large Recursive Shell-Correction and Modular Boundary Collapse for Factor Recovery}
+\author{Joseph Fredrickson}
+\date{\today}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{definition}{Definition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{conjecture}{Conjecture}
+\newtheorem{proposition}{Proposition}
+\newtheorem{observation}{Observation}
+\newtheorem{remark}{Remark}
+
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\cmod}{\operatorname{cmod}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\RSBD}{\operatorname{RSBD}}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Fermat factorization searches for a square overshoot above an odd composite integer
+\(N\), and therefore advances through a linear square-centered coordinate frame.  Earlier
+balance-residue work introduced a lower-shell alternative: for exponent \(x\), use the
+completed shell \(c_x=\lfloor N^{1/x}\rfloor\), the quotient decomposition \(N=c_xq_x+\rho_x\),
+and prime-supported residue channels to generate verifiable factor candidates.  This paper
+formalizes a newer operational refinement: residual-steered boundary descent.  In this method
+\(N\) remains fixed.  Recursive shell analysis does not replace \(N\) by smaller factoring
+problems; instead, it generates correction terms for a moving pair of boundary divisors
+\(C-D_t\) and \(C+D_t\), usually with \(C=\lfloor\sqrt N\rfloor\).  At every step the actual
+observable is
+\[
+    N \bmod (C-D_t), \qquad N \bmod (C+D_t).
+\]
+The change in these residuals supplies a direction signal.  If one residual decreases, that
+boundary channel is approaching divisibility.  If a residual reaches zero, a factor has been
+found by direct verification.  Prime correction targets are not terminal; they are treated as
+boundary atoms and continued by an adjacent value.  The resulting algorithm reframes factor
+search as modular boundary collapse driven by recursively generated shell-correction terms.
+The method is deterministic and every returned factorization is verified.  Completeness and
+worst-case complexity are left as conjectural and empirical questions.
+\end{abstract}
+
+\tableofcontents
+
+\section{Motivation}
+
+Classical Fermat factorization represents an odd composite integer as
+\[
+    N=A^2-B^2=(A-B)(A+B).
+\]
+It begins at \(A=\lceil\sqrt N\rceil\) and moves upward until \(A^2-N\) is a square.  This is
+powerful when the two factors are close to \(\sqrt N\), but it can be extremely slow for
+unbalanced semiprimes.
+
+The balance-residue viewpoint begins from a different principle:
+
+\begin{quote}
+A factor-recovery observable should be derived from completed lower shells and their frontier
+residues, not only from future square overshoots.
+\end{quote}
+
+The earlier balance-residue method used lower power shells \(c_x^x\leq N\), frontier residues
+\(\rho_x=N\bmod c_x\), and prime-supported residue channels to construct verified candidates
+of the form
+\[
+    f=A c_x+r.
+\]
+The present paper keeps that lower-shell generator, but changes the role of recursion.  The
+recursive target is not the new number to factor.  It is a correction term for a fixed modular
+boundary test on the original \(N\).
+
+This distinction is central.  If the algorithm produces a smaller value \(T\), we do not ask
+whether \(T\) is the final factorization problem.  Instead, we use the shell state of \(T\) to
+produce a correction term \(g\), add \(g\) to a cumulative boundary displacement \(D_t\), and
+then test the original number \(N\) modulo the updated moving boundary divisors.
+
+\section{Background: Lower-Shell Box States}
+
+We first recall the lower-shell objects used by balance-residue candidate recovery.
+
+\begin{definition}[Accessible lower-shell root]
+Let \(N>1\) and let \(x\geq 2\).  Define
+\[
+    c_x(N)=\lfloor N^{1/x}\rfloor.
+\]
+The completed lower shell is
+\[
+    S_x(N)=c_x(N)^x.
+\]
+\end{definition}
+
+\begin{definition}[Shell excess, strip carry, and frontier residue]
+For \(c=c_x(N)\), define the shell excess
+\[
+    \Delta_x(N)=N-c^x.
+\]
+Decompose the excess by strips of length \(c\):
+\[
+    \Delta_x(N)=\kappa_x(N)c+\rho_x(N), \qquad 0\leq \rho_x(N)<c.
+\]
+Equivalently,
+\[
+    \kappa_x(N)=\left\lfloor\frac{\Delta_x(N)}{c}\right\rfloor, \qquad
+    \rho_x(N)=\Delta_x(N)\bmod c.
+\]
+Since \(c^x\equiv 0\pmod c\), the frontier residue also satisfies
+\[
+    \rho_x(N)=N\bmod c.
+\]
+\end{definition}
+
+\begin{definition}[Lower-shell state]
+The lower-shell state at exponent \(x\) is
+\[
+    \mathcal S_x(N)=(x,c_x,c_x^x,\Delta_x,\kappa_x,q_x,\rho_x),
+\]
+where
+\[
+    q_x=\left\lfloor\frac{N}{c_x}\right\rfloor, \qquad N=c_xq_x+\rho_x.
+\]
+\end{definition}
+
+The earlier balance-residue paper used these states to generate direct factor candidates.  The
+present paper uses them to generate correction terms for a moving boundary.
+
+\section{Fixed-N Moving Boundary}
+
+Let \(N\) be fixed throughout the descent.  Choose a boundary exponent \(b\geq 2\).  In the
+factor-search setting of this paper, \(b=2\) is the default and
+\[
+    C=C_b(N)=\lfloor N^{1/b}\rfloor=\lfloor\sqrt N\rfloor.
+\]
+
+\begin{definition}[Moving boundary divisors]
+For a nonnegative displacement \(D\), define the lower and upper boundary divisors
+\[
+    L(D)=C-D, \qquad U(D)=C+D.
+\]
+Whenever \(L(D)>1\), the lower residual is
+\[
+    R^-(D)=N\bmod L(D).
+\]
+Whenever \(U(D)>1\), the upper residual is
+\[
+    R^+(D)=N\bmod U(D).
+\]
+\end{definition}
+
+The actual factoring test is therefore not a ratio comparison and not a factorization test on the
+correction target.  It is always a modular test on the original integer:
+\[
+    R^-(D)=0 \quad \text{or} \quad R^+(D)=0.
+\]
+
+\begin{proposition}[Verified boundary collapse]
+If \(R^-(D)=0\) and \(1<L(D)<N\), then \(L(D)\) is a nontrivial factor of \(N\).  If
+\(R^+(D)=0\) and \(1<U(D)<N\), then \(U(D)\) is a nontrivial factor of \(N\).
+\end{proposition}
+
+\begin{proof}
+This is immediate from the definition of modular remainder.  If \(N\bmod d=0\), then \(d\mid N\).
+The nontriviality condition excludes \(d=1\) and \(d=N\).
+\end{proof}
+
+\section{Initial Displacement}
+
+The natural starting displacement is the square-frontier residue itself.
+
+\begin{definition}[Initial boundary displacement]
+For boundary base \(C=\lfloor N^{1/b}\rfloor\), define
+\[
+    D_0=N\bmod C.
+\]
+For the standard square boundary \(b=2\), this is the square-frontier residue
+\[
+    D_0=N\bmod \lfloor\sqrt N\rfloor.
+\]
+\end{definition}
+
+The first boundary divisors are therefore
+\[
+    L_0=C-D_0, \qquad U_0=C+D_0.
+\]
+These are not assumed to be factors.  They are the first lower and upper boundary probes.
+
+\section{Recursive Shell-Correction Generator}
+
+Let \(T_t\) be the current correction target.  At depth \(t\), the algorithm examines lower-shell
+states of \(T_t\), not for the purpose of factoring \(T_t\), but to generate the next displacement
+increment.
+
+\begin{definition}[Correction row]
+For a correction target \(T\) and exponent \(x\geq 2\), define
+\[
+    c_x(T)=\lfloor T^{1/x}\rfloor,
+\]
+\[
+    \Delta_x(T)=T-c_x(T)^x,
+\]
+\[
+    \kappa_x(T)=\left\lfloor \frac{\Delta_x(T)}{c_x(T)}\right\rfloor,
+\]
+\[
+    \rho_x(T)=\Delta_x(T)\bmod c_x(T).
+\]
+The tuple
+\[
+    (x,c_x,q_x,\Delta_x,\kappa_x,\rho_x)
+\]
+is called a correction row.
+\end{definition}
+
+\begin{definition}[Minimum-rho selector]
+Given a finite exponent set \(X\subset\{2,3,4,\ldots\}\), select an exponent
+\[
+    x_t\in \arg\min_{x\in X}\rho_x(T_t),
+\]
+with deterministic tie-breaking by the implemented row order or by a fixed lexicographic rule.
+\end{definition}
+
+\begin{definition}[Generated correction term]
+The correction term generated at depth \(t\) is
+\[
+    g_t=c_{x_t}(T_t)+\rho_{x_t}(T_t).
+\]
+The next correction target is
+\[
+    T_{t+1}=g_t.
+\]
+\end{definition}
+
+\section{Residual-Steered Displacement Update}
+
+The displacement sequence is cumulative:
+\[
+    D_{t+1}=D_t+g_t.
+\]
+After updating the displacement, the algorithm recomputes residuals against the original \(N\):
+\[
+    R^-_{t+1}=N\bmod (C-D_{t+1}),
+\]
+\[
+    R^+_{t+1}=N\bmod (C+D_{t+1}).
+\]
+
+\begin{definition}[Residual deltas]
+The lower and upper residual deltas are
+\[
+    \delta^-_t=R^-_{t+1}-R^-_t,
+\]
+\[
+    \delta^+_t=R^+_{t+1}-R^+_t.
+\]
+\end{definition}
+
+\begin{definition}[Direction signal]
+The residual-steering direction is classified as follows:
+\begin{itemize}[leftmargin=2em]
+    \item \emph{upper} if \(\delta^+_t<0\) and \(\delta^-_t\geq 0\),
+    \item \emph{lower} if \(\delta^-_t<0\) and \(\delta^+_t\geq 0\),
+    \item \emph{both} if \(\delta^-_t<0\) and \(\delta^+_t<0\),
+    \item \emph{diverge} if neither residual decreases.
+\end{itemize}
+\end{definition}
+
+The direction signal is not itself a proof of factorization.  It is a local observable indicating which
+moving boundary channel is approaching smaller modular remainder.  Exact factorization is only
+returned when one residual reaches zero.
+
+\section{Prime Correction Targets and Adjacent Continuation}
+
+A correction target may become prime.  In the present method, that is not a terminal state.
+The correction target is not the original factoring target, so primality of \(T_t\) does not imply
+failure or success.  Instead, a prime correction target is treated as a boundary atom.
+
+\begin{definition}[Adjacent continuation]
+Fix an integer step \(s\), usually \(s=1\).  If \(T_t\) is detected as prime, replace the active
+correction target by
+\[
+    T'_t=T_t+s.
+\]
+If \(T_t\) is not prime, set \(T'_t=T_t\).  The shell-correction generator is then applied to \(T'_t\).
+\end{definition}
+
+This rule formalizes the limit-style continuation: do not stop at a prime correction point; move to
+an adjacent value and continue observing the fixed-\(N\) residual field.
+
+\section{Algorithm}
+
+\begin{quote}
+\textbf{Algorithm 1: Residual-Steered Boundary Descent}
+\end{quote}
+
+\noindent\textbf{Input.} Odd integer \(N>1\), boundary exponent \(b=2\), correction exponent set
+\(X\), maximum depth \(m\), adjacent prime step \(s\).
+
+\noindent\textbf{Output.} A nontrivial factorization of \(N\), if boundary collapse is found.
+
+\begin{enumerate}[leftmargin=2em]
+    \item Set \(C=\lfloor N^{1/b}\rfloor\).
+    \item Set \(D_0=N\bmod C\).
+    \item Set \(T_0=N\).
+    \item For \(t=0,1,2,\ldots,m\):
+    \begin{enumerate}[leftmargin=2em]
+        \item Compute
+        \[
+            L_t=C-D_t, \qquad U_t=C+D_t.
+        \]
+        \item Compute
+        \[
+            R^-_t=N\bmod L_t, \qquad R^+_t=N\bmod U_t,
+        \]
+        when the divisors are greater than \(1\).
+        \item If \(R^-_t=0\), return \((L_t,N/L_t)\).  If \(R^+_t=0\), return
+        \((U_t,N/U_t)\).
+        \item If \(T_t\) is prime, set \(T'_t=T_t+s\); otherwise set \(T'_t=T_t\).
+        \item For each \(x\in X\), compute \(c_x(T'_t)\), \(\Delta_x(T'_t)\),
+        \(\kappa_x(T'_t)\), and \(\rho_x(T'_t)\).
+        \item Select \(x_t\in\arg\min_{x\in X}\rho_x(T'_t)\).
+        \item Generate
+        \[
+            g_t=c_{x_t}(T'_t)+\rho_{x_t}(T'_t).
+        \]
+        \item Update
+        \[
+            D_{t+1}=D_t+g_t, \qquad T_{t+1}=g_t.
+        \]
+        \item Compute the residual deltas \(\delta^-_t,\delta^+_t\) and record the direction signal.
+    \end{enumerate}
+    \item If no zero residual is found by depth \(m\), return failure for the tested parameters.
+\end{enumerate}
+
+\section{Correctness of Returned Factors}
+
+\begin{theorem}[Soundness]
+If Algorithm 1 returns a pair \((d,N/d)\), then \(d\) is a nontrivial factor of \(N\).
+\end{theorem}
+
+\begin{proof}
+Algorithm 1 returns \((d,N/d)\) only after computing \(N\bmod d=0\), where
+\(d=L_t=C-D_t\) or \(d=U_t=C+D_t\), and only when the divisor is nontrivial.  Therefore
+\(d\mid N\), so \((d,N/d)\) is a valid factorization.
+\end{proof}
+
+\begin{remark}
+The soundness theorem is intentionally modest.  It says that returned factors are correct.  It does
+not say that the method is complete for all composites or efficient in the worst case.
+\end{remark}
+
+\section{Semiprime Boundary Collapse}
+
+Let \(N=pq\) be an odd semiprime with \(1<p\leq q\).  Set \(C=\lfloor\sqrt N\rfloor\).  The true
+factor locations relative to \(C\) are
+\[
+    d_p=C-p,
+\]
+\[
+    d_q=q-C.
+\]
+These values are generally not equal because \(C\) is the square boundary, not the arithmetic
+midpoint \((p+q)/2\).  Thus the method tests both sides independently.
+
+A zero collapse occurs if
+\[
+    D_t=d_p \quad \text{or} \quad D_t=d_q.
+\]
+Equivalently,
+\[
+    N\bmod(C-D_t)=0
+\]
+or
+\[
+    N\bmod(C+D_t)=0.
+\]
+
+\begin{conjecture}[Residual-steered boundary collapse]
+Let \(N=pq\) be an odd semiprime.  For suitable exponent set \(X\), adjacent continuation rule,
+and search depth, the residual-steered displacement sequence generated by minimum-rho shell
+corrections reaches a displacement \(D_t\) satisfying
+\[
+    N\bmod(C-D_t)=0
+\]
+or
+\[
+    N\bmod(C+D_t)=0.
+\]
+For prime \(N\), no such zero-collapse exists; the residual trace eventually becomes divergent,
+cyclic, or non-collapsing under the chosen parameters.
+\end{conjecture}
+
+This conjecture is the main empirical target of the method.  It should be tested independently and
+at scale.
+
+\section{Worked Example: Large Semiprime Trace}
+
+Consider
+\[
+    N=7,813,957,812,150,358,991.
+\]
+The known factorization is
+\[
+    N=2,401,934,651\cdot 3,253,193,341.
+\]
+The square boundary is
+\[
+    C=\lfloor\sqrt N\rfloor=2,795,345,741.
+\]
+The initial displacement is
+\[
+    D_0=N\bmod C=423,519,910.
+\]
+Thus
+\[
+    L_0=C-D_0=2,371,825,831,
+\]
+\[
+    U_0=C+D_0=3,218,865,651.
+\]
+The initial residuals are
+\[
+    R^-_0=1,956,703,631,
+\]
+\[
+    R^+_0=2,141,133,086.
+\]
+
+At depth \(0\), the correction generator evaluates square and cube rows for the original \(N\):
+\[
+\begin{array}{c|r|r|r|r|r}
+ x & c_x & q_x & \Delta_x & \kappa_x & \rho_x \\
+\midrule
+ 2 & 2,795,345,741 & 2,795,345,741 & 423,519,910 & 0 & 423,519,910 \\
+ 3 & 1,984,374 & 3,937,744,503,884 & 8,596,324,093,367 & 4,332,008 & 50,375
+\end{array}
+\]
+The minimum-rho row is the cube row.  Therefore
+\[
+    g_0=1,984,374+50,375=2,034,749.
+\]
+The displacement updates to
+\[
+    D_1=423,519,910+2,034,749=425,554,659.
+\]
+The new boundary divisors are
+\[
+    L_1=2,369,791,082,
+\]
+\[
+    U_1=3,220,900,400.
+\]
+The new residuals are
+\[
+    R^-_1=2,118,444,523,
+\]
+\[
+    R^+_1=570,922,191.
+\]
+Thus
+\[
+    \delta^-_0=161,740,892,
+\]
+\[
+    \delta^+_0=-1,570,210,895.
+\]
+The upper channel sharply decreases, so the direction signal is \emph{upper}.
+
+At depth \(1\), the generated target \(2,034,749\) is prime, so adjacent continuation uses
+\[
+    T'_1=2,034,750.
+\]
+The cube row has
+\[
+    c_3=126, \qquad \rho_3=102,
+\]
+so
+\[
+    g_1=126+102=228.
+\]
+Then
+\[
+    D_2=425,554,659+228=425,554,887.
+\]
+The lower residual drops from \(2,118,444,523\) to \(313,747,423\), while the upper residual rises.
+The direction signal is therefore \emph{lower}.
+
+This example demonstrates the key point: the recursive values \(2,034,749\), \(228\), and so on
+are not replacements for the original factoring problem.  They are correction terms applied to the
+fixed-\(N\) moving boundary test.
+
+\section{Comparison with Direct Balance-Residue Candidate Recovery}
+
+The earlier direct balance-residue framework generated candidates of the form
+\[
+    f=A c+r
+\]
+from a shell state \((c,q,\rho)\).  When \(\rho\) splits into compatible prime-supported residues,
+this can reveal a factor with far fewer tests than Fermat.
+
+For example, for
+\[
+    N=1,000,031,900,057=100003\cdot 10000019,
+\]
+the cube shell gives
+\[
+    c=\lfloor N^{1/3}\rfloor=10000,
+\]
+\[
+    N=10000\cdot 100003190+57,
+\]
+so
+\[
+    \rho=57=3\cdot 19.
+\]
+The candidate family
+\[
+    f=A\cdot 10000+3
+\]
+recovers
+\[
+    f=10\cdot 10000+3=100003.
+\]
+Direct verification gives
+\[
+    100003\mid N,
+\]
+therefore
+\[
+    N=100003\cdot 10000019.
+\]
+
+Residual-steered boundary descent is complementary.  Instead of only testing candidates generated
+from one lower-shell box, it uses the lower-shell signal to move the boundary displacement and
+then tests the original \(N\) modulo the moving boundary divisors.  In this sense, direct
+balance-residue recovery is a candidate generator, while residual-steered descent is a boundary
+motion law.
+
+\section{Relation to Lifted Shell Phase Partitions}
+
+The prime-exponent shell-balance paper studied the identity
+\[
+    d^x+x^2N-y_x^x=E_x
+\]
+and the resulting congruence
+\[
+    x^2N\equiv y_x^x-d^x+E_x \pmod {p^k}.
+\]
+There, higher exponent layers were shown empirically to recover square-boundary branch
+information lost under shallow projection.  Branch residuals were interpreted as lifted phase
+partitions of an exact shell-balance equation.
+
+Residual-steered boundary descent can be interpreted as an active version of that idea.  Instead
+of only classifying branch residuals, the algorithm uses higher exponent shell states to generate
+successive displacement corrections.  These corrections are then tested against the original square
+boundary through
+\[
+    N\bmod(C-D_t), \qquad N\bmod(C+D_t).
+\]
+Thus, the lifted shell signal is converted into a moving modular boundary probe.
+
+\section{Complexity Considerations}
+
+Let \(m\) be the maximum recursive depth and let \(X\) be the correction exponent set.  Ignoring
+optional candidate scanning inside each correction row, the shell-correction part requires
+\[
+    O(m|X|)
+\]
+integer root and modular operations.  The moving boundary test adds only two modular reductions
+per depth.
+
+If direct candidate scanning is also enabled for each correction target, the cost depends on the
+residue window and multiplier bound.  That layer is optional for the residual-steering law.  The
+core steering observable is simply the residual trace of the original \(N\).
+
+A meaningful complexity theorem would require a bound on the number of correction steps needed
+to reach the semiprime displacement \(d_p\) or \(d_q\).  No such general bound is claimed here.
+The method should therefore be described as a deterministic, verifiable search accelerator and a
+candidate-generating boundary flow, not yet as a complete polynomial-time factoring theorem.
+
+\section{Limitations}
+
+The current framework has several important limitations.
+
+\begin{enumerate}[leftmargin=2em]
+    \item The minimum-rho selector is deterministic but not yet proven optimal.
+    \item The adjacent continuation rule for prime correction targets is heuristic, though it matches
+    the intended boundary-continuation behavior.
+    \item A decreasing residual is a steering signal, not a proof of future zero collapse.
+    \item The method currently tests a cumulative displacement in one direction.  Variants may need
+    signed corrections, side-specific corrections, or backtracking.
+    \item Completeness for all semiprimes is unproven.
+    \item Worst-case complexity is unknown.
+    \item Prime divergence must be formalized as a detectable condition rather than an informal
+    observation.
+\end{enumerate}
+
+\section{Validation Protocol}
+
+The next validation phase should separate three questions.
+
+\subsection{Correction-stream behavior}
+For random odd semiprimes, record whether the generated displacement stream approaches
+\(d_p=C-p\) or \(d_q=q-C\), and how quickly.
+
+\subsection{Residual-collapse behavior}
+Measure whether one of the residual channels reaches zero, and compare the number of recursive
+steps to Fermat's square-walk distance.
+
+\subsection{Prime divergence behavior}
+For primes of comparable size, record whether residual traces diverge, cycle, or fail to maintain a
+monotone collapsing channel.
+
+Recommended logged quantities are:
+\[
+    T_t,
+    \quad x_t,
+    \quad c_{x_t},
+    \quad \rho_{x_t},
+    \quad g_t,
+    \quad D_t,
+    \quad R^-_t,
+    \quad R^+_t,
+    \quad \delta^-_t,
+    \quad \delta^+_t.
+\]
+
+\section{Conclusion}
+
+Residual-steered boundary descent formalizes the insight that recursive shell values should not be
+treated as smaller factoring targets.  They are correction terms for a fixed modular boundary test
+on the original integer.  The original \(N\) remains the object under analysis at every step.
+
+The method begins at a square or power boundary \(C=\lfloor N^{1/b}\rfloor\), initializes a
+displacement \(D_0=N\bmod C\), recursively generates shell-correction terms \(g_t\), updates
+\(D_{t+1}=D_t+g_t\), and tests
+\[
+    N\bmod(C-D_t), \qquad N\bmod(C+D_t).
+\]
+Residual decreases supply direction.  Residual zero supplies verified factor closure.
+
+The conceptual shift is compact:
+\[
+    \text{recursive shell residue} \longrightarrow \text{boundary correction} \longrightarrow
+    \text{fixed-}N\text{ modular collapse}.
+\]
+This distinguishes the method from Fermat search and from direct trial division.  Fermat walks
+upward through square overshoots.  Balance-residue candidate recovery searches lifted box closure.
+Residual-steered boundary descent moves the boundary itself, using recursively generated shell
+corrections and accepting only exact modular collapse as a returned factor.
+
+\end{document}

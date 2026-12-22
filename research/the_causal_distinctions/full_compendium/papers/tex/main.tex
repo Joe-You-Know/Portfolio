@@ -1,0 +1,409 @@
+\documentclass[11pt]{article}
+
+\usepackage{amsmath, amssymb, amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{geometry}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{float}
+\geometry{margin=1in}
+
+\title{
+Causal Reconstruction of Bell-Test Timing Data:\\
+A Constructive-Closure Interpretation under the Causal Impedance Model
+}
+
+\author{Joseph Fredrickson}
+
+\date{June 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Bell-test timing records are commonly interpreted through probabilistic quantum formalism and relativistic clock synchronization. This paper presents an alternative reconstruction under the Causal Impedance Model (CIM), in which clocks are treated as discrete counters of physical change and propagation is treated as causal progression through impedance. The analysis uses publicly available Bell-test event data and reconstructs paired Alice--Bob timing records through multiple coincidence pairing strategies, additive channel-delay models, joint-channel delay subtraction, residual tests, and constructive closure normalization. Initial event streams exhibit apparent effective progression rates exceeding the ordinary vacuum photon benchmark \(c \approx 3\times 10^8\,\mathrm{m/s}\). These records remain causally traceable and internally consistent. After correcting for apparatus-level channel structure, residual anomalies localize to channel-specific event classes and disappear when those system-level channels are excluded. Under CIM, the result is interpreted not as acausal signaling, but as evidence that the same clock-consistent record admits a variable causal progression interpretation: distance remains fixed, causal closure remains intact, and the impedance-dependent progression interval changes. The paper further introduces a constructive geometric basis \(3A=1\), \(4V=1\), treating Cartesian area and volume as coordinate reports rather than primitive causal containers.
+\end{abstract}
+
+\section{Introduction}
+
+Bell-test experiments are among the most important empirical probes of quantum correlation, nonlocality, and the relationship between measurement and causality. In standard interpretation, Bell correlations are modeled through probabilistic quantum states, while timing consistency is interpreted through relativistic clock synchronization and the invariance of \(c\).
+
+This paper does not attempt to invalidate standard quantum theory or relativity as predictive frameworks. Instead, it asks whether the same timing records can be reconstructed under a different causal ontology.
+
+The central premise of the Causal Impedance Model (CIM) is:
+
+\begin{quote}
+All observations arise from causal progression of physical states. Clocks measure discrete change; they do not directly measure time as an independent physical substance.
+\end{quote}
+
+Under this view, the observed quantity is not ``time itself dilating,'' but rather physical processes changing rate relative to other physical processes. The interpretive difference is therefore not in the empirical record, but in what is taken as primitive.
+
+\section{Framework}
+
+\subsection{Standard Interpretive Layer}
+
+In the standard framework, Bell-test timing records are interpreted using:
+\begin{itemize}
+    \item fixed invariant speed \(c\);
+    \item relativistic clock synchronization;
+    \item probabilistic quantum state resolution;
+    \item nonlocal correlations without controllable superluminal signaling.
+\end{itemize}
+
+Within that framework, the clock record is treated as an externally consistent reference layer. Apparent faster-than-\(c\) coordination is therefore categorized as correlation rather than signal propagation.
+
+\subsection{Causal Impedance Model Interpretation}
+
+CIM instead models the record as causal progression through impedance. Let \(d_{\mathrm{geo}}\) be the fixed measured geometric separation between stations. CIM does not shorten this distance. The trace is taken seriously as evidence that the causal event spans the measured distance.
+
+The variable quantity is the impedance-dependent causal progression interval:
+\[
+v_{\mathrm{eff}}=\frac{d_{\mathrm{geo}}}{\Delta s_I},
+\]
+where \(\Delta s_I\) is the causal progression interval under effective impedance \(I\).
+
+Define relative impedance:
+\[
+I_{\mathrm{rel}}=\frac{c}{v_{\mathrm{eff}}}.
+\]
+Then:
+\[
+I_{\mathrm{rel}}<1
+\]
+corresponds to progression faster than the ordinary vacuum photon benchmark, without implying violation of causal closure.
+
+The CIM claim is therefore:
+\[
+I_{\mathrm{eff}}\downarrow \quad \Rightarrow \quad \Delta s_I\downarrow \quad \Rightarrow \quad v_{\mathrm{eff}}\uparrow.
+\]
+
+\section{Constructive Closure Basis}
+
+A central correction introduced here is that Cartesian square and cubic coordinates are not treated as primitive geometric construction. CIM uses constructive closure primitives.
+
+The primitive line is:
+\[
+L=1.
+\]
+
+The primitive area closure is not the Cartesian right-triangle expression \(A=\frac12 x^2\), since that assumes a square and introduces a diagonal closure constraint not equal to the primitive unit. Instead, the minimum regular area closure is the equilateral triangular relation:
+\[
+3A=1,
+\]
+so that
+\[
+A=\frac13
+\]
+in closure-normalized primitive units.
+
+Likewise, primitive three-dimensional closure is not a Cartesian cube. The regular tetrahedral closure is the primitive volumetric transition:
+\[
+4V=1,
+\]
+so that
+\[
+V=\frac14
+\]
+in closure-normalized primitive units.
+
+Thus, Cartesian density is treated as a coordinate report, not the primitive causal container. A measured energy density \(u\) may be reported in \(\mathrm{J/m^3}\), but CIM converts that report into tetrahedral closure cells:
+\[
+E_{\mathrm{tet}}=u\,V_{\mathrm{tet}},
+\]
+where
+\[
+V_{\mathrm{tet}}=\frac{L^3}{4}.
+\]
+
+This prevents artificial loss introduced by projecting a causal signal onto the wrong primitive measurement basis. In CIM terms, decoherence can appear lossy when the signal is measured in a coordinate geometry that did not carry the causal progression.
+
+\section{CMB as Base Vacuum Impedance}
+
+The cosmic microwave background (CMB) is used as a measurable nonzero base vacuum state. The observed vacuum is not empty; it contains background radiation energy density, pressure, equivalent mass density, and photon number density.
+
+Using \(T_{\mathrm{CMB}}=2.72548\,\mathrm{K}\), the radiation energy density is:
+\[
+u_{\mathrm{CMB}}\approx 4.17\times10^{-14}\,\mathrm{J/m^3}.
+\]
+
+The corresponding radiation pressure is:
+\[
+P_{\mathrm{CMB}}=\frac{u_{\mathrm{CMB}}}{3}\approx 1.39\times10^{-14}\,\mathrm{Pa}.
+\]
+
+This establishes an observed base impedance state:
+\[
+I_{\mathrm{base}}=I_{\mathrm{CMB}},
+\]
+rather than a metaphysical empty vacuum. Mechanical closure can then be expressed as:
+\[
+\text{energy density} \rightarrow \text{radiation pressure} \rightarrow \text{momentum flux} \rightarrow F=ma.
+\]
+
+In the constructive closure basis, the CMB background is interpreted as energy distributed through tetrahedral causal closure cells, not as primitive Cartesian cubic space.
+
+\section{Dataset and Reconstruction Pipeline}
+
+\subsection{Dataset}
+
+The analysis uses publicly available Bell-test event logs containing timestamped Alice and Bob event streams. Each event includes:
+\begin{itemize}
+    \item a timestamp;
+    \item a channel identifier;
+    \item station assignment through the Alice/Bob file structure.
+\end{itemize}
+
+\subsection{Pairing Strategies}
+
+To test pairing dependence, multiple event pairing strategies were evaluated:
+\begin{itemize}
+    \item nearest-neighbor pairing;
+    \item random pairing within the coincidence window;
+    \item first-match pairing;
+    \item last-match pairing.
+\end{itemize}
+
+The purpose was not to assume a single reconstruction, but to determine whether timing structure persisted across pairing methods.
+
+\subsection{Delay Models}
+
+Three correction layers were applied.
+
+First, an additive channel delay model:
+\[
+\Delta t_{\mathrm{obs}}=D_A+D_B+\epsilon.
+\]
+
+Second, a full joint-pair delay model:
+\[
+\Delta t_{\mathrm{obs}}=D_{A,B}+\epsilon.
+\]
+
+Third, residual extraction:
+\[
+\Delta t_{\mathrm{residual}}=\Delta t_{\mathrm{obs}}-D_{A,B}.
+\]
+
+This ensures that any remaining timing structure is not merely the median delay associated with a specific Alice--Bob channel pair.
+
+\section{Results}
+
+\subsection{Raw Channel Structure}
+
+Initial reconstruction revealed strong channel-dependent timing structure. The raw channel matrix is shown in Figure~\ref{fig:raw-matrix}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\textwidth]{figures/raw_matrix.png}
+\caption{Raw/windowed channel-pair count matrix. The raw record contains strong channel structure, indicating that event channels include apparatus-level information rather than pure physical outcome labels alone.}
+\label{fig:raw-matrix}
+\end{figure}
+
+Balancing surviving joint pairs reduces count dominance and allows residual timing structure to be tested more fairly.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\textwidth]{figures/balanced_matrix.png}
+\caption{Balanced channel-pair matrix. Balancing equalizes surviving joint channel pairs for residual testing.}
+\label{fig:balanced-matrix}
+\end{figure}
+
+\subsection{Joint Delay Correction}
+
+A full joint-pair delay matrix was computed and subtracted. This model removes the median delay for each Alice--Bob channel pair.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\textwidth]{figures/joint_delay_heatmap.png}
+\caption{Joint channel delay heatmap. Each Alice--Bob channel pair has its own fitted median timing delay.}
+\label{fig:joint-delay}
+\end{figure}
+
+After subtraction, high-count pairs collapsed to residuals at the detector-jitter scale. Remaining residual structure localized to channel-0-involving event classes.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\textwidth]{figures/residual_distribution.png}
+\caption{Residual distribution after joint-delay subtraction before excluding channel 0. Residual structure is localized rather than global.}
+\label{fig:residual-before}
+\end{figure}
+
+\subsection{Channel-0 Localization}
+
+When channel 0 was excluded, residual timing structure vanished. The Kruskal and permutation tests became statistically consistent with random residual variation, and predictive lift collapsed.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\textwidth]{figures/residual_distribution_no_channel0.png}
+\caption{Residual distribution after excluding channel 0. The remaining residuals collapse to narrow detector-scale jitter.}
+\label{fig:residual-no0}
+\end{figure}
+
+The before/after comparison is shown in Figure~\ref{fig:before-after}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\textwidth]{figures/residual_before_after_channel0.png}
+\caption{Residual structure before and after excluding channel 0. The apparent anomaly is localized to channel-0 event classes.}
+\label{fig:before-after}
+\end{figure}
+
+\subsection{Constructive CIM Trace Result}
+
+The constructive closure test preserved the fixed geometric distance:
+\[
+d_{\mathrm{geo}}=580\,\mathrm{m}.
+\]
+
+The ordinary photon benchmark delay is:
+\[
+\Delta t_c=\frac{580}{c}\approx 1.934672\times 10^{-6}\,\mathrm{s}.
+\]
+
+Using the reconstructed event trace, the median effective progression was:
+\[
+\mathrm{median}\left(\frac{v_{\mathrm{eff}}}{c}\right)\approx 8448.
+\]
+
+The corresponding median relative impedance was:
+\[
+\mathrm{median}(I_{\mathrm{rel}})\approx 1.18\times10^{-4}.
+\]
+
+This is interpreted as:
+\[
+\text{fixed distance} + \text{lower impedance} \Rightarrow \text{shorter causal progression interval}.
+\]
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\textwidth]{figures/rate_over_c_by_pair.png}
+\caption{Median effective progression rate relative to \(c\) by joint pair. Distance is not shortened; the computed rate reflects the causal progression interval associated with each trace.}
+\label{fig:rate-over-c}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\textwidth]{figures/relative_impedance_by_pair.png}
+\caption{Median relative impedance \(I_{\mathrm{rel}}=c/v_{\mathrm{eff}}\) by joint pair. Lower values correspond to lower effective impedance and faster causal progression.}
+\label{fig:relative-impedance}
+\end{figure}
+
+\section{Interpretation}
+
+\subsection{Causal Traceability Does Not Imply Fixed-\(c\) Ontology}
+
+The fact that an event is traceable does not imply that it propagated at the ordinary vacuum photon benchmark. It implies causal closure.
+
+In CIM, the trace is not external to the event. The timestamp record is produced within the same causal progression being measured. Therefore, clock consistency cannot be used by itself to prove that the underlying causal progression was fixed at \(c\).
+
+\subsection{Entanglement as Reduced-Impedance Causal Progression}
+
+Within CIM, entanglement is not interpreted as acausal nonlocality. It is interpreted as causal photon progression through a reduced-impedance relation. The event remains:
+\begin{itemize}
+    \item distance-spanning;
+    \item traceable;
+    \item causally closed;
+    \item clock-consistent.
+\end{itemize}
+
+The difference is that the causal progression interval is reduced relative to ordinary photon-mediated propagation.
+
+\subsection{Interpretive Equivalence}
+
+This dataset does not uniquely determine ontology. It is compatible with:
+\begin{itemize}
+    \item standard fixed-\(c\) relativistic interpretation;
+    \item CIM variable causal progression interpretation.
+\end{itemize}
+
+The result is therefore not a contradiction of existing theory. It is evidence that fixed-\(c\) ontology is not uniquely forced by the record.
+
+\section{Discussion}
+
+The analysis shows three main results.
+
+First, raw Bell-test timing records contain strong apparatus-level channel structure. Interpreting these records without reconstructing the apparatus layer risks mistaking system effects for physical anomalies.
+
+Second, after full joint-delay correction and channel-0 localization, the apparent residual anomaly disappears. This closes the apparatus-level explanation of the residual structure in this dataset.
+
+Third, under constructive CIM normalization, the same fixed-distance trace can be expressed as reduced-impedance causal progression. The effective progression rate can exceed the ordinary vacuum photon benchmark while preserving causal closure.
+
+The key interpretive point is:
+
+\begin{quote}
+Causality is preserved; the fixed-vacuum-photon benchmark is not necessarily the primitive causal ceiling.
+\end{quote}
+
+\section{Conclusion}
+
+We have reconstructed Bell-test timing data under a deterministic causal framework. The pipeline tested pairing robustness, additive channel delays, joint-pair delays, residual distributions, channel-0 localization, CMB base impedance, and constructive closure geometry.
+
+The final result is:
+\begin{enumerate}
+    \item the measured distance remains fixed;
+    \item the event trace remains causal;
+    \item apparatus-level anomalies can be isolated and removed;
+    \item the remaining clock-consistent record is compatible with variable causal progression through impedance.
+\end{enumerate}
+
+CIM does not require violation of causality. It requires treating causal progression and impedance as primitive, while treating clock time and Cartesian coordinates as measurement reports.
+
+Future work should design experiments that distinguish fixed-\(c\) propagation ontology from variable causal progression models directly, preferably by controlling impedance conditions rather than only comparing final clock states.
+
+\appendix
+
+\section{Core Equations}
+
+Effective progression:
+\[
+v_{\mathrm{eff}}=\frac{d_{\mathrm{geo}}}{\Delta s_I}.
+\]
+
+Relative impedance:
+\[
+I_{\mathrm{rel}}=\frac{c}{v_{\mathrm{eff}}}.
+\]
+
+Causal progression relation:
+\[
+I_{\mathrm{eff}}\downarrow \Rightarrow \Delta s_I\downarrow \Rightarrow v_{\mathrm{eff}}\uparrow.
+\]
+
+Constructive primitive area:
+\[
+3A=1.
+\]
+
+Constructive primitive volume:
+\[
+4V=1.
+\]
+
+CMB energy density:
+\[
+u_{\mathrm{CMB}}=aT^4.
+\]
+
+CMB pressure:
+\[
+P_{\mathrm{CMB}}=\frac{u_{\mathrm{CMB}}}{3}.
+\]
+
+\section{Reproducibility Notes}
+
+The generated analysis files include:
+\begin{itemize}
+    \item raw/windowed channel-pair matrices;
+    \item balanced channel-pair matrices;
+    \item joint-delay heatmaps;
+    \item residual distributions before and after excluding channel 0;
+    \item constructive closure trace summaries;
+    \item relative impedance plots;
+    \item effective progression rate plots.
+\end{itemize}
+
+\end{document}

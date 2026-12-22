@@ -1,0 +1,464 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array,longtable,enumitem,mathtools}
+\usepackage[letterpaper,margin=1.04in,headheight=15pt]{geometry}
+\usepackage{graphicx,xcolor,fancyhdr,microtype}
+\definecolor{ink}{HTML}{162F43}
+\definecolor{accent}{HTML}{006D69}
+\usepackage[colorlinks=true,linkcolor=accent,urlcolor=accent,citecolor=accent,bookmarksnumbered=true]{hyperref}
+\setlength{\emergencystretch}{4em}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\setcounter{tocdepth}{1}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.13}
+\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{accent}CAUSAL MATHEMATICS\quad / \quad \vol}
+\fancyhead[R]{\sffamily\small\color{ink}\shortname}
+\fancyfoot[L]{\small\sffamily Joseph Fredrickson\quad / \quad Integrated edition}
+\fancyfoot[R]{\sffamily\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\opening}[2]{\hypersetup{pdftitle={#1},pdfauthor={Joseph Fredrickson, research compiled with Codex}}\thispagestyle{empty}
+\noindent{\color{accent}\large\sffamily\bfseries CAUSAL MATHEMATICS\hfill PAPER \vol}\par
+\vspace{9mm}\noindent{\color{ink}\sffamily\bfseries\huge #1\par}
+\vspace{3mm}\noindent{\large\color{accent}#2\par}
+\vspace{4mm}\noindent\textbf{Joseph Fredrickson}\quad Original research\par
+\noindent{\small Integrated with Codex \quad 21 December 2026 \quad Private research edition}\par
+\noindent{\color{ink}\rule{\linewidth}{0.7pt}}\par}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+
+\usepackage{listings}
+\lstdefinestyle{isa}{
+    basicstyle=\ttfamily\small,
+    columns=fullflexible,
+    frame=single,
+    breaklines=true,
+    backgroundcolor=\color{gray!5}
+}
+
+\lstdefinestyle{net}{basicstyle=\ttfamily\small,frame=single,breaklines=true,backgroundcolor=\color{gray!5}}
+
+
+\def\vol{10}
+\def\shortname{Event hardware}
+\begin{document}
+\opening{Weighted NAND and Event Hardware}{From a transistor transition to a constructive instruction}
+\begin{abstract}
+Consider two input changes to a two-input NAND gate. From input 11, a change to 01 charges the output through one transistor. A simultaneous change to 00 makes two charging paths available. The final bit is identical. The different paths matter if the next event depends on arrival time. This paper combines the weighted-NAND transistor model with the proposed Primitive Constructive Algebra instruction set. A worked transition connects transistor resistance, routed load, recurrence and ledger updates. It also gives a condition under which the capacitance assigned to a closure reservoir can improve timing balance. The numerical example evaluates the model with illustrative parameters. No fabricated device or measured speed advantage is claimed.
+\end{abstract}
+
+\section{The event seen by the instruction set}
+The instruction proposal distinguishes a construction from the report requested of it. At a positive integer boundary $n$, for example, the record $a=qn+r$, $0\leq r<n$, retains the count of completed crossings. With $n=16$, both 19 and 35 report remainder 3. Their quotient lanes contain 1 and 2, respectively. Once the remainder is the only surviving field, a later reader cannot distinguish these histories.
+
+The proposed register of width $W$ extends this idea to ten fields. We use the transistor paper's star on the carry field throughout.
+\[
+ \Lambda_W=(P,N,C^*,Q,R,B,\Omega,\tau,G,\Gamma).
+\]
+\begin{center}
+\begin{tabular}{cl}
+\toprule
+Field & Information retained\\
+\midrule
+$P$ & Positive impulses by position\\
+$N$ & Negative impulses by position\\
+$C^*$ & Unresolved carry or compression state\\
+$Q$ & Quotient or transport across a boundary\\
+$R$ & Visible bit or remainder associated with a projection\\
+$B$ & Signed residual at the arithmetic boundary\\
+$\Omega$ & Orientation and face route\\
+$\tau$ & Transition time or encoded delay class\\
+$G$ & Local closure mismatch carried forward\\
+$\Gamma$ & History or certificate metadata\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The designation $\Lambda_{512}$ fixes the positional width. It leaves open the storage cost of time, history and transport. Two uncompressed 512-bit impulse planes already occupy 128 bytes together. A physical comparison must specify which other fields occupy registers, which are shared and which the system regenerates. A certificate that refers to an external trace incurs storage and retrieval costs there.
+
+Fredrickson's \emph{Initial Transistor-Level Formalization of a PCA Weighted-NAND Event Cell} (June 23, 2026, sections 1--3) adds electrical drive $V$ and input slew class $s$ to the impulse $(b,w,\Omega,\phi,\tau,G)$. The scheduler assigns output weight $2^k$ at position $k$. A change of voltage in the same physical gate can therefore serve different weights on different invocations. The Boolean projection remains $R_Y=\neg(R_A\land R_B)$ for one-bit inputs. Nothing in the truth table specifies how to merge histories, bound the size of $\Gamma$ or update every arithmetic field. These remain semantic obligations for the instruction designer.
+
+
+
+\subsection{From a face to a closed edge}
+A routing operation advances a marked face and records the number of
+completed cycles. For a six-phase tile write \(\phi+1=6q+\phi'\)
+with \(0\le\phi'<6\). The coordinate angle of one step can be
+reported afterwards. In three dimensions the same counting question
+has a different answer. The internal dihedral angle of a regular
+tetrahedron is \(\theta=\arccos(1/3)\), from the dot product of the
+two outward unit normals, \(-1/3\). Since
+\(60^\circ<\theta<72^\circ\), five such angles leave a gap around
+an edge and six exceed a full turn. The integer count alone cannot
+represent closure. A policy for \(G\) must say how to measure a
+deficit and when to credit a fill. Equating a geometric deficit to
+electrical capacitance would require a calibration law.
+\section{The physical path that sets the delay}
+The subcircuit below connects two pMOS devices in parallel from the supply to $Y$ and two nMOS devices in series from $Y$ through an internal node to ground. Its nominal widths are $1\,\mu{\rm m}$ for each nMOS and $2\,\mu{\rm m}$ for each pMOS, with $45$ nm lengths and zero added capacitance initially. These are netlist parameters. A transistor model, supply, stimulus and load are still needed to obtain timing.
+
+For a falling edge both nMOS devices conduct. For a rising edge the conducting pMOS set $\mathcal P$ contains one or two devices. The first-order model gives
+\[
+\begin{aligned}
+ R_\downarrow&\simeq R_{n,A}+R_{n,B}+R_{{\rm route},\downarrow},\\
+ R_\uparrow&\simeq\left(\sum_{j\in\mathcal P}1/R_{p,j}\right)^{-1}
+                 +R_{{\rm route},\uparrow},\\
+ C_Y&=C_{\rm diff}+C_{\rm wire}+C_{\rm fanout}+C_G,\qquad
+ t_p\simeq0.69R_{\rm edge}C_Y .
+\end{aligned}
+\]
+Here $C_Y$ is electrical capacitance in farads. The unresolved carry $C_Y^*$ has no such unit. The optional capacitor $C_G$ loads the node even when its associated ledger policy absorbs no mismatch. The model assigns zero output transition delay when the bit stays fixed. Internal switching may still consume energy.
+
+The event time and remaining mismatch follow separate updates,
+\[
+\begin{aligned}
+ \tau_Y&=\max(\tau_A,\tau_B)+\tau_{\rm cell}+\tau_{\rm route}+\tau_{\rm closure},\\
+ G_Y&=G_A+G_B+G_{\rm cell}+G_{\rm route}-G_{\rm fill}.
+\end{aligned}
+\]
+One consistent accounting convention includes the local interconnect in $R_{\rm edge}C_Y$ and charges only further transport to $\tau_{\rm route}$. Charging the same wire twice can reverse a comparison between layouts. Likewise, a calibration must connect $G_{\rm fill}$ to an actual change in arrival time before it earns any timing credit.
+
+
+
+\subsection{From a switch state to a timed impulse}
+The simulator receives two records
+\(I_j=(b_j,w_j,\Omega_j,\phi_j,\tau_j,G_j,V_j,s_j)\) for \(j=A,B\).
+A measured delay is meaningful only for a stated drive \(V_j\), slew
+class \(s_j\), output load and transition. To derive the coefficient
+in the first-order proxy, write \(V_f\) for the final voltage and
+\(V_0\) for the initial voltage. With constant effective resistance
+\(R\) and capacitance \(C\), charge conservation gives
+\[
+ C\frac{dV}{dt}=\frac{V_f-V}{R},\qquad
+ V(t)-V_f=(V_0-V_f)\exp[-t/(RC)].
+\]
+A threshold halfway between the rails therefore takes \(RC\log 2\).
+Under a common threshold rule the cell contribution is
+\[
+ \tau_{\rm cell}=
+ \begin{cases}
+ t_{p\downarrow}&(b_Y^{\rm old},b_Y)=(1,0),\\
+ t_{p\uparrow}&(b_Y^{\rm old},b_Y)=(0,1),\\
+ 0&b_Y^{\rm old}=b_Y .
+ \end{cases}
+\]
+This last row records no output crossing. For instance the input
+change \(01\to10\) can pass through \(11\) when the rising input
+arrives first. A simulator that samples only the final bits would
+miss a transient discharge. The record must retain the input order
+or specify the simultaneous-step approximation.
+
+\begin{center}\small
+\begin{tabular}{llll}
+\toprule
+Initial inputs & Final inputs & Active path at final state & Output\\\midrule
+11&01&one pMOS at \(A\)&rise\\
+11&10&one pMOS at \(B\)&rise\\
+11&00&two parallel pMOS devices&rise\\
+00, 01, 10&11&both series nMOS devices&fall\\
+\bottomrule
+\end{tabular}
+\end{center}
+Among sixteen ordered pairs of old and new input states, these rows
+cover three rising and three falling events. The other ten have no
+net transition. With equal pMOS resistance \(R_p\), simultaneous
+turn-on halves only the device resistance. The delay ratio compared
+with a single conducting path at identical load is
+\((R_p/2+R_{\rm route})/(R_p+R_{\rm route})\).
+As the route dominates, the apparent two-path advantage vanishes.
+
+\section{Physical Layout Parameters}
+
+The minimum physical cell model should expose the following parameters.
+
+\begin{longtable}{>{\ttfamily}p{0.25\textwidth}p{0.65\textwidth}}
+\toprule
+Parameter & Meaning \\
+\midrule
+WnA, WnB & nMOS widths for A and B pull-down devices \\
+WpA, WpB & pMOS widths for A and B pull-up devices \\
+Ln, Lp & effective gate lengths \\
+VDD & supply voltage \\
+Vthn, Vthp & threshold voltages \\
+Cg, Cd & gate and diffusion capacitance estimates \\
+Cwire & local route capacitance \\
+Cfanout & driven load capacitance \\
+Cgap & optional closure-defect reservoir capacitance \\
+faceA, faceB, faceY & native input/output face channels \\
+phasePolicy & recurrence-phase update policy \\
+defectPolicy & rule for computing and absorbing $G$ \\
+\bottomrule
+\end{longtable}
+
+
+
+\subsection{Three controlled layouts}
+Use a rectangular cell with orthogonal pins as the control. Hold
+the Boolean netlist fixed and assign input and output faces to a
+triangular tile for the second condition. For the third add a
+load \(C_G\) to the output. Holding the other extracted
+capacitances fixed isolates the reservoir contribution. A real
+rerouting can change all of them, so also compare the extracted
+whole layouts.
+\section{SPICE Skeleton}
+
+The first SPICE-level experiment can use a conventional NAND netlist with added annotations for face route and closure-defect metadata.
+
+\begin{lstlisting}[style=net]
+* PCA Weighted-NAND event cell skeleton
+* Electrical NAND remains CMOS; PCA ledger fields are measured/annotated.
+
+.subckt WNAND2 A B Y VDD VSS params: WN=1u WP=2u LN=45n LP=45n CGAP=0f
+
+* pull-up network: pMOS in parallel
+MPA Y A VDD VDD PMOS W={WP} L={LP}
+MPB Y B VDD VDD PMOS W={WP} L={LP}
+
+* pull-down network: nMOS in series
+MNA Y A NINT VSS NMOS W={WN} L={LN}
+MNB NINT B VSS VSS NMOS W={WN} L={LN}
+
+* optional closure-defect reservoir / slack capacitance
+CG Y VSS {CGAP}
+
+.ends WNAND2
+\end{lstlisting}
+
+The simulator should record for each transition:
+\[
+    (b_A,b_B,b_Y,t_p,E_{switch},f_A,f_B,f_Y,\phi_Y,G_Y).
+\]
+
+
+\section{A falling edge through the last face phase}
+Suppose $A$ is high, $B$ rises and $Y$ falls. Assign the output to position 4. The result has weight 16 and projected bit zero. In the triangular tile the selected pair of input faces determines an admissible output face. The face update $F_\Omega(\Omega_A,\Omega_B,\Omega_{\rm cell})$ depends on the layout. For the six-phase recurrence retain both components of
+\[
+ \phi_{\rm cell}+1=6q_\phi+\phi_Y,\qquad 0\leq\phi_Y<6 .
+\]
+At phase 5 this records one completed cycle and phase 0. The cycle count belongs to the route history. It need not increment an arithmetic quotient.
+
+For an illustrative calculation take the two nMOS resistances as $1\,{\rm k}\Omega$ each, local route resistance as $0.2\,{\rm k}\Omega$ and the diffusion, wire and fanout loads as 2, 3 and 5 fF. With $C_G=0$ the predicted delay is $0.69(2.2)(10)=15.18$ ps. If inputs are ready at 12 and 20 ps, subsequent transport takes 4 ps and closure takes 1 ps, the output time is $40.18$ ps. With mismatch entries $G_A=2$, $G_B=1$, $G_{\rm cell}=1$, $G_{\rm route}=2$ and $G_{\rm fill}=0$ the output carries six units. A policy that can absorb two units would leave four. That subtraction alone cannot establish the capacitance required.
+
+\section{When deliberately adding load helps}
+Adding 2 fF increases the example delay by $0.69(2.2)(2)=3.036$ ps. With other costs fixed the output now arrives at $43.216$ ps. Against a second path arriving at 45 ps the mismatch falls from 4.82 to 1.784 ps. The later arrival remains 45 ps, so this improvement in skew produces no reduction in completion time. At a hypothetical 1 V supply, a full additional charge and discharge of that ideal capacitance costs $C_GV_{\rm DD}^2=2$ fJ from the supply, excluding leakage and short-circuit current.
+
+More generally let the initial lead of the faster path be $d>0$ and let added delay be $x$. The new skew is $|d-x|$. An improvement requires $0<x<2d$, with equality of arrival times at $x=d$. Avoiding any increase in the later arrival imposes the stronger condition $x\leq d$. Under fixed resistance and unchanged routing, the largest added capacitance satisfying this second condition is $d/(0.69R_{\rm edge})$. The example gives about 3.18 fF. A single capacitor affects both rising and falling edges, so a design must check the bound for each relevant input pattern.
+
+
+\section{ISA Overview}
+
+The initial ISA is organized into seven instruction families:
+
+\begin{enumerate}[label=(\arabic*)]
+    \item configuration instructions;
+    \item ledger movement and projection instructions;
+    \item weighted-NAND and impulse-cone instructions;
+    \item unreduced arithmetic instructions;
+    \item quotient and boundary-lane instructions;
+    \item simplex recurrence routing instructions;
+    \item certification and verification instructions.
+\end{enumerate}
+
+\subsection{Configuration Instructions}
+
+\begin{lstlisting}[style=isa]
+SETW        512 | 1024 | 2048 | ...     ; set active ledger width
+SETMOD      m                           ; set division boundary
+SETGEOM     TRI_FACE | TETRA_FACE       ; set native routing grammar
+SETCLOSURE  policy                      ; set closure/defect policy
+\end{lstlisting}
+
+\subsection{Ledger Movement and Projection}
+
+\begin{lstlisting}[style=isa]
+LLOAD       Ld, [addr]          ; load full ledger
+LSTORE      [addr], Ls          ; store full ledger
+LZERO       Ld                  ; zero all ledger lanes
+LCOPY       Ld, Ls              ; copy full construction ledger
+LPROJ.R     Rd, Ls              ; project visible residue shadow
+LPROJ.Q     Rd, Ls              ; project quotient lane
+LPROJ.B     Rd, Ls              ; project balance residual
+LPROJ.G     Rd, Ls              ; project closure-defect pressure
+LPROJ.TAU   Rd, Ls              ; project causal trace class
+\end{lstlisting}
+
+\subsection{Weighted NAND and Impulse Cones}
+
+\begin{lstlisting}[style=isa]
+WNAND.L     Ld, La, Lb          ; weighted NAND ledger event
+WNOT.L      Ld, La              ; weighted NOT through NAND(a,a)
+WAND.L      Ld, La, Lb          ; weighted AND cone
+WXOR.L      Ld, La, Lb          ; weighted XOR cone
+WMAJ.L      Ld, La, Lb, Lc      ; majority cone for carry structures
+WCH.L       Ld, Le, Lf, Lg      ; conditional selection cone
+\end{lstlisting}
+
+\subsection{Unreduced Arithmetic}
+
+\begin{lstlisting}[style=isa]
+LADD.U      Ld, La, Lb          ; unreduced ledger addition
+LSUB.BAL    Ld, La, Lb          ; signed balance-ledger subtraction
+LMUL.CONE   Ld, La, Lb          ; multiplication as weighted impulse cone
+LCARRY.S    Ld, La              ; local carry-save compression
+LCARRY.F    Ld, La              ; forced carry closure
+LBAL.NORM   Ld, La              ; normalize positive/negative planes
+\end{lstlisting}
+
+\subsection{Boundary and Quotient-Lane Instructions}
+
+\begin{lstlisting}[style=isa]
+QNORM       Ld, La              ; normalize q,r without discarding q
+QBOUND      Pd, La, qmin,qmax   ; test quotient-lane admissibility
+QMERGE      Ld, La, Lb          ; merge compatible quotient lanes
+BAND.INT    Ld, La, band        ; intersect with admissible boundary band
+QREPAIR     Ld, La              ; request closure repair
+REDUCE.P    Rd, La              ; final projected residue only
+\end{lstlisting}
+
+\subsection{Simplex Recurrence Routing}
+
+\begin{lstlisting}[style=isa]
+FACE.TURN       Ld, La, dir       ; advance one native face transition
+FACE.PHASE      Ld, La, phase     ; update recurrence phase index
+EDGE.MOVE       Ld, La, edge      ; move along native edge channel
+EDGE.CLOSURE    Ld, La            ; test or enforce edge-cycle closure
+SIMPLEX.PACK    Ld, La, k         ; pack k simplex events around boundary
+GAP.ACC         Ld, La            ; accumulate closure-defect pressure
+GAP.FILL        Ld, La, policy    ; route through defect reservoir
+CLOSURE.RESID   Ld, La            ; compute structured closure residual
+ROUTE.MIN       Ld, La, target    ; choose minimal local causal route
+\end{lstlisting}
+
+\subsection{Certification and Verification}
+
+\begin{lstlisting}[style=isa]
+LCERT       Cd, La              ; emit construction certificate
+VERIFY      Pd, Cd              ; verify ledger certificate
+TRACE.CMP   Pd, La, Lb          ; compare causal traces
+BOUND.CMP   Pd, La, Lb          ; compare boundary events
+\end{lstlisting}
+
+
+\subsection{A register trace with delayed closure}
+Consider width 512 with a boundary of 16 and positive planes representing
+19 and 35. Clear the negative and carry planes. The following trace asks
+for both outputs before exporting one.
+\begin{lstlisting}[style=isa]
+SETW 512
+SETMOD 16
+LADD.U L2, L0, L1
+LCARRY.F L3, L2
+QNORM L4, L3
+LPROJ.Q R0, L4
+LPROJ.R R1, L4
+LCERT C0, L4
+\end{lstlisting}
+The first two decompositions are \(19=16+3\) and \(35=32+3\).
+Combining the group counts and adding the remaining units gives
+\(54=16(3)+6\). A bit-level check has both inputs active at weights
+one and two. The first collision contributes weight two to the next
+column. That column now has three units, hence one surviving unit
+and one carry into weight four. The final set bits have weights
+\(32,16,4,2\). This checks the projected output independently of
+the retained routing trace. A certificate purporting to prove an
+actual time or energy cost also needs an execution record. The
+instruction list specifies intended semantics and leaves binary
+encoding, overflow and certificate format to an implementation.
+
+\subsection{An alternative schedule for the same operands}
+The original 512-bit addition example uses local compression before
+a quotient-band query. Keep the same operands as above, choose a
+quotient interval \([3,4]\) and a remainder range \([5,7]\), and
+store the result of the query without destroying the operands.
+\begin{lstlisting}[style=isa]
+SETW 512
+SETMOD 16
+LLOAD L0, [a]
+LLOAD L1, [b]
+LADD.U L2, L0, L1
+LCARRY.S L2, L2
+QBOUND P0, L2, [3,4]
+BAND.INT L2, L2, [5,7]
+REDUCE.P R2, L2
+\end{lstlisting}
+Here the bracketed ranges denote abstract operands. To justify the
+compression, count the incoming unit bits \(m_k\) at weight \(2^k\)
+and write \(m_k=2c_k+s_k\) with \(0\le s_k<2\). Each column then
+satisfies
+\[
+ 2^k m_k=2^k s_k+2^{k+1}c_k .
+\]
+Thus retaining the carry plane conserves the decoded sum. For 19
+and 35 the two planes represent 48 and 6, respectively, when the
+carry plane is read at its shifted weights. Their sum is 54, so
+the whole quotient and remainder are 3 and 6. Both tests pass.
+An implementation that looked at 48 alone would return zero for
+the remainder and reject the valid row. This example tests the
+difference between deferred closure and discarded carry evidence.
+
+If only an interval \([L,U]\) for the decoded count is known, write
+\(L=nq_L+r_L\) and \(U=nq_U+r_U\). Monotonicity puts its quotient
+in \([q_L,q_U]\). A disjoint requested interval can be rejected.
+Overlap alone does not certify an exact result. Even when the query
+passes, the last projection may still require the same carry work as
+the eager schedule. Both schedules must preserve any carry out of the
+highest represented column or report overflow.
+
+
+\subsection{Arithmetic checks before device simulation}
+The independent check enumerated all 16 ordered input changes and
+all \(256^2=65{,}536\) ordered byte pairs. For each pair, explicit
+column division produced the two planes. Their recombined sum and
+the full division record at boundary 16 agreed with ordinary integer
+addition in every case. At the much larger width, adding one to
+\(2^{512}-1\) produces planes \(2^{512}-2\) and 2. Their sum
+requires the extra position. Keeping only the low 512 positions
+after closure would turn that overflow into a false zero report.
+The check also reproduced both load calculations with exact decimal
+inputs. These tests exercise the stated arithmetic, including an
+overflow boundary. They do not establish the electrical approximation.
+
+\section{From a cell to a reproducible comparison}
+Pages 4--7 of the instruction proposal group operations into configuration, movement and projection, logic, unreduced arithmetic, boundary handling, routing and certification. A simple execution loads two ledgers with \texttt{LLOAD}, applies \texttt{WNAND.L}, records the turn with \texttt{FACE.TURN} and requests the bit and delay through \texttt{LPROJ.R} and \texttt{LPROJ.TAU}. If the gate already advances its phase, the turn must describe that event or an explicitly separate hop. Counting it again misstates the route. A later \texttt{LCERT} should identify the input records, selected face, timing policy and resulting fields well enough for an independent replay.
+
+The same distinction applies to local carry compression and forced closure. A comparison between \texttt{LCARRY.S} and \texttt{LCARRY.F} must continue until both schedules deliver the requested output. Deferring a carry saves work only if later operations avoid it or absorb it at lower total cost.
+
+The first layout comparison should measure detours, buffering and parasitic load under matched fanout. The second should isolate the additional capacitor while sweeping transistor widths, input slew, route length and load. Record the actual pin transitions, face history, skew, energy, area and certificate traffic for each case. The SPICE skeleton and structural event counters in sections 6--8 of the cell note define the starting point for that experiment. They leave the ranking of the three layouts open.
+
+
+
+\subsection{How to falsify the efficiency claims}
+First compare forced and deferred closure on identical input traces,
+counting the terminal read, all rejected requests and spills. Then
+schedule the same Boolean cone with the same fanout and load using
+both routing rules. Keep cell area, extracted wire length, buffer count
+and measured arrival times separate. Finally change only the reservoir
+and repeat both input orders at each slew. The electrical energy for
+one event is the integral of supply voltage times supply current over
+a stated observation window. An idle run of equal duration separates
+leakage from the switching estimate. Comparing only endpoint bits
+would lose glitch energy and prevent a fair comparison.
+
+For a batch of \(N\) requests, let \(T_F\) denote the total cost of
+forced closure, \(T_S\) the local compression and query cost,
+\(T_R\) the remaining closure and materialization cost and \(T_H\)
+the extra storage and history cost, all measured in the same time
+units. A timing advantage requires \(T_S+T_R+T_H<T_F\) for the same
+accepted outputs and failure reports. Reducing a structural counter
+need not reduce any of these elapsed times. The cell note and
+instruction proposal supply no extracted-device timings establishing
+this inequality.
+
+\section*{Sources and scope}
+Joseph Fredrickson, \emph{Initial Transistor-Level Formalization of a
+PCA Weighted-NAND Event Cell}, June 23, 2026, Sections 1--9, and
+the register, routing, arithmetic and evaluation portions of
+\emph{A PCA-Native Weighted-NAND Processor ISA}, especially Sections
+4--10. The two numeric traces and transition census evaluate declared
+semantics. No gate was fabricated or simulated in SPICE for this study.
+\end{document}

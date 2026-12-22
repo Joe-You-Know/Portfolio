@@ -1,0 +1,145 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.77in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,amsthm,booktabs,microtype,array}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=blue]{hyperref}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\calK}{\mathcal K}
+\newcommand{\QR}{\operatorname{QR}}
+\newcommand{\Rem}{\operatorname{Rem}}
+\newtheorem{proposition}{Proposition}
+\title{One-Step--Doubling Cross-Cancellation in Enlarged Dyadic Point Arithmetic\\\large Exact QR Transcripts, an Order-Two Gauge, and the Source-Order Test (v16)}
+\author{Causal Mathematics Research Note}
+\date{24 October 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We compare one generator step and one doubling at the \emph{same public elliptic point} over nested composite arithmetic bases $2^{256}p$ and $2^{257}p$. Both paths to $2P+G$ are constructed using genuine lifted point operations, with formal-chart inverse witnesses, unreduced output producers, full integer quotients and remainders, and independent composite-ring homogeneous checks. Their ordered QR difference closes exactly. We prove that a nontrivial correction $T=[2^{255}]H$ changes the one-step intermediate point but disappears under doubling and at the common endpoint. It therefore survives the local cross-cancellation. A \emph{global}, independently evaluated source-order doubling defect rejects a uniform $T$-gauge, but constructing such a globally normalized public section remains the unresolved task. All tests below use known source indices only to generate independent oracle inputs and canonical control sections.
+\end{abstract}
+\section{Lifts and the two routes}
+Let $E(\mathbf F_p)$ contain a generator $G$ of odd order $n$. At enlarged arithmetic base $B_i=2^i p$, use the compatible prime-field and auxiliary $2$-primary point components. The auxiliary component is the formal smooth chart of $y^2=x^3+7$, with identity $\OO$ and generator $H$ of order $2^{256}$ at the top base $2^{257}p$. Define
+\begin{equation}
+ \calK=[n]H,\quad T=[2^{255}]H,\quad T\ne\OO,\quad [2]T=\OO,
+ \quad \calK\notin\{\OO,T\}.
+ \label{eq:top}
+\end{equation}
+For public $P$, choose any publicly computable auxiliary lift $S=\eta(P)$. Construct the actual point-operation intermediates
+\begin{equation}
+V=\operatorname{Add}(S,H),\qquad W=\operatorname{Double}(S),
+\end{equation}
+and two paths to the same public output:
+\begin{equation}
+\boxed{Z_A=\operatorname{Add}(W,H),\quad
+Z_B=\operatorname{Add}(V,S),\quad Z_A=Z_B=[2]S+H.}
+\label{eq:diamond}
+\end{equation}
+The prime-field projections are respectively $P+G$, $[2]P$ and $[2]P+G$. No source label enters these point constructions.
+
+\section{Complete inverse and output QR cross-cancellation}
+Every auxiliary formal addition is evaluated in the unit-denominator chart. For each inverse denominator $D_i$, the canonical inverse $I_i$ and integer witness $W_i$ obey
+\begin{equation}
+\boxed{D_iI_i=1+2^iW_i.}
+\end{equation}
+If compatible input lifts give $D_{i+1}=D_i+2^i\tau_i$ and $I_{i+1}=I_i+2^i\beta_i$, expansion yields the exact inverse-witness transport
+\begin{equation}
+\boxed{W_i+D_i\beta_i+\tau_iI_i+2^i\tau_i\beta_i=2W_{i+1}.}
+\label{eq:inverse}
+\end{equation}
+The unreduced formal output producers $N_i^t,N_i^w$ are calculated \emph{after} both inverse witnesses are constructed. In each channel their full QR satisfies
+\begin{equation}
+N_i=2^iq_i+r_i,\quad 0\le r_i<2^i,\quad
+N_{i+1}-N_i=2^i\Theta_i.
+\end{equation}
+Consequently,
+\begin{equation}
+\boxed{q_i+\Theta_i=2q_{i+1}+c_i,\quad
+r_{i+1}=r_i+2^ic_i,\quad c_i\in\{0,1\}.}
+\label{eq:qr}
+\end{equation}
+For each lifted point there is also an independently computed homogeneous Jacobian doubling producer $(N_X,N_Y,N_Z)$, with
+\begin{equation}
+N_J=B_iQ_J+R_J,\qquad 0\le R_J<B_i,\qquad J\in\{X,Y,Z\},
+\end{equation}
+and an identical two-base version of \eqref{eq:qr} with $B_i=2^ip$.
+
+The two routes in \eqref{eq:diamond} produce the same \emph{reduced} auxiliary output $r_A=r_B$. Their unreduced producers need not match. The complete integer cross-cancellation is
+\begin{equation}
+\boxed{N_A-N_B=2^i(q_A-q_B),\qquad r_A=r_B.}
+\label{eq:pathqr}
+\end{equation}
+At successive dyadic levels, subtracting \eqref{eq:qr} for the two routes eliminates their identical output carry:
+\begin{equation}
+\boxed{\Theta_A-\Theta_B=2(q_{A,i+1}-q_{B,i+1})
+-(q_{A,i}-q_{B,i}).}
+\label{eq:cancel}
+\end{equation}
+This is an exact cancellation of the bounded remainder carry, \emph{not} an unaccounted extra scalar-orientation bit.
+
+\section{A top-rung correction survives the local cross-cancellation}
+\begin{proposition}[Order-two invariance of the common endpoint]
+For $S^\star=S+T$ with $T$ as in \eqref{eq:top}, the two actual lifted point operations satisfy
+\begin{equation}
+\boxed{V^\star=V+T,\qquad W^\star=W,\qquad
+Z_A^\star=Z_A,\qquad Z_B^\star=Z_B.}
+\label{eq:gauge}
+\end{equation}
+Therefore the common-endpoint equations and their full normalized QR packets cannot distinguish $S$ from $S+T$, although the one-step intermediate and its full QR packets differ.
+\end{proposition}
+\begin{proof}
+Associative lifted point arithmetic gives $(S+T)+H=V+T$ and $[2](S+T)=[2]S+[2]T=W$. Hence each route reaches $[2]S+H$. Their canonical output coordinate representatives, and therefore all QR packets computed from those representatives, coincide. The unreduced operation-level numerators need not coincide, but \eqref{eq:pathqr} holds in both cases. At the lower $2^{256}p$ base $T$ is neutral, while at $2^{257}p$ it is nonneutral; this creates distinct compatible upper-scale lift histories with the same final output.
+\end{proof}
+
+\section{What a globally independent source-order section would add}
+For a \emph{single, independently evaluable} lift rule $\eta$ define its unit and doubling defects
+\begin{equation}
+\delta(P)=\eta(P+G)-\eta(P)-H,\qquad
+\varepsilon(P)=\eta([2]P)-[2]\eta(P).
+\label{eq:defects}
+\end{equation}
+For the canonical source-order section $\chi([d]G)=[d]H$, $0\le d<n$, the scalar QR equations $d+1=c_1n+r_1$ and $2d=c_2n+r_2$ imply
+\begin{equation}
+\boxed{\delta_\chi(P)=-c_1\calK,\qquad
+\varepsilon_\chi(P)=-c_2\calK,\qquad c_1,c_2\in\{0,1\}.}
+\label{eq:canonical}
+\end{equation}
+The two paths to $2P+2G$ yield the public-point \emph{integrability identity}, valid for any $\eta$:
+\begin{equation}
+\boxed{2\delta(P)+\varepsilon(P+G)-\varepsilon(P)
+=\delta([2]P)+\delta([2]P+G).}
+\label{eq:integrability}
+\end{equation}
+This identity is an exact cross-cancellation, but remains universal until the defects are constrained to the two allowed canonical values.
+
+A locally constant auxiliary correction $\eta^\star(Q)=\chi(Q)+T$ on nonexceptional queried points preserves the one-step defect but changes the \emph{independently normalized} doubling defect:
+\begin{equation}
+\boxed{\delta_{\eta^\star}(P)=\delta_\chi(P),\qquad
+\varepsilon_{\eta^\star}(P)=\varepsilon_\chi(P)+T.}
+\label{eq:twist}
+\end{equation}
+Because $T\notin\{\OO,\pm\calK\}$, this is not a permitted canonical doubling defect. Thus a global section satisfying \eqref{eq:canonical} rejects the gauge. It would be circular, however, to use $\chi([2]P)$ as the independently supplied upper lift: a new publicly computed QR normalization for $\eta([2]P)$ is still required.
+
+\section{Independent numerical audit and scope}
+The script accompanying this note computes all four operations in \eqref{eq:diamond} twice, at auxiliary bases $2^{256}$ and $2^{257}$, and separately checks all four associated CRT homogeneous points over full bases $2^{256}p$ and $2^{257}p$. It retains both inverse quotients for every formal operation; both unreduced output producers and their complete QR; and all three projective doubling producers.
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Quantity & Passed / tested\\ \midrule
+Public inputs (17-, 18-, 19-bit and secp256k1) & $36/36$\\
+Different compatible upper-scale source lifts & $36/36$ pairs\\
+Formal one-step/doubling path equalities & $144/144$\\
+Complete endpoint producer QR cross-cancellations & $288/288$\\
+Inverse-quotient cross-scale transports & $576/576$\\
+Formal producer QR cross-scale transports & $576/576$\\
+Homogeneous x/y/z QR cross-scale transports & $864/864$\\
+One-step intermediate changed under $T$ & $36/36$\\
+Doubling and common endpoint unchanged under $T$ & $36/36$ each\\
+Global oracle-normalized $T$-gauges rejected by doubling & $32/32$\\
+Public coordinate-normalized lifts passing both defect tests & $0/72$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The labels $d$ in the test harness are used only to generate prime-field public points and to independently check the canonical source sections; they are never supplied to the two competing public lifted point constructions. The observed QR counts establish exact algebraic compatibility, not a sublinear discrete-logarithm solver.
+
+\section{Conclusion}
+The requested one-step/doubling cross-cancellation has been performed with the complete inverse, producer, quotient and remainder witnesses. It \emph{does} reject the $2^{255}$ order-two correction when one assumes a single independent global source-order normalization at all points. But a local operation diagram and all of its exact bounded QR carries are invariant under an order-two correction at the source. Therefore the present arithmetic equations alone do not yet select the canonical source-order lift. The actionable next target is a bounded public QR procedure producing $\eta([2]P)$ \emph{independently} of $\eta(P)$ and proving that the joint defects in \eqref{eq:canonical} are restricted to the canonical winding corrections.
+\end{document}

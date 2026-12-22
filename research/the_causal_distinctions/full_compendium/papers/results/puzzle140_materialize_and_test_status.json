@@ -1,0 +1,25 @@
+{
+  "puzzle": 140,
+  "public_Q": "031f6a332d3c5c4f2de2378c012f429cd109ba07d69690c6c701b6bb87860d6640",
+  "public_complement_C": "020c04bdd9c6408386d157c7b2190bf137d19c0ea94217ef10fa872fef32b8aaa1",
+  "terminal_plus": "020aab2d55081f4b210ba08519a7274d36e9ec4affe19a3ef9e2d3e5fd0484ba9e",
+  "terminal_minus": "02703e6a9f45a71d38133546faabef92e796a1780e2a1ef80171d7aaf39c2d928f",
+  "terminal_centered_plus": "022bcfee862cda255da2bc8b59c9e3cc2bf33ab9dbce6bfa5f6149c09eadad5d22",
+  "terminal_centered_minus": "032bcfee862cda255da2bc8b59c9e3cc2bf33ab9dbce6bfa5f6149c09eadad5d22",
+  "centered_reflection": true,
+  "symbolic_scalar_labels": {
+    "d": "2^139 + a",
+    "complement": "2^139 - a",
+    "terminal_plus": "1 + a/2^139",
+    "terminal_minus": "1 - a/2^139"
+  },
+  "numeric_candidate_materialization": {
+    "d0": null,
+    "d1": null,
+    "reason": "The present rail construction carries the public points but does not produce the numeric centered offset a. Recovering a from terminal_centered_plus is equivalent to bounded scalar inversion."
+  },
+  "final_multiplication_test": {
+    "possible_now": false,
+    "condition": "Would be trivial once explicit d0,d1 are numerically materialized: test [d_i]G == Q."
+  }
+}

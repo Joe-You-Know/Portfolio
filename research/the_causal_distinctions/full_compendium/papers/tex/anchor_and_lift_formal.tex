@@ -1,0 +1,239 @@
+
+\documentclass[11pt]{article}
+
+% Packages
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathtools}
+\usepackage{hyperref}
+\usepackage{geometry}
+\usepackage{listings}
+\usepackage{color}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+
+\geometry{margin=1in}
+
+% Theorem environments
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+
+% Shortcuts
+\newcommand{\Features}{\text{Inv flags}\times r_m\times\Delta(\lambda^2)\times\text{branch/inf}}
+
+% Code listing style
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+
+\lstdefinestyle{mystyle}{
+    backgroundcolor=\color{backcolour},
+    commentstyle=\color{codegray},
+    keywordstyle=\color{blue},
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codepurple},
+    basicstyle=\ttfamily\footnotesize,
+    breaklines=true,
+    numbers=left,
+    numbersep=5pt,
+    showstringspaces=false,
+    tabsize=4,
+    frame=single
+}
+\lstset{style=mystyle}
+
+% Hyperref
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue
+}
+
+% Title
+\title{Deterministic Anchor-and-Lift for secp Curves:\\
+A Structured 2-adic Inspection Framework}
+\author{Joseph Fredrickson}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+We present a deterministic, auditable method for recovering scalars on secp-style elliptic curves by exposing structured behavior across nearby moduli.
+By recomputing group-law formulas under carefully chosen moduli and leveraging 2-adic inverse series and square-gap parities, we obtain a reproducible ``anchor-and-lift'' procedure that maps scalars to points without brute-force search.
+The framework is accompanied by an injectivity theorem under growing 2-adic precision, a simple complexity model, and an audit ledger design.
+\end{abstract}
+
+\section{Introduction}
+Classical discrete-log solvers on elliptic curves either rely on generic square-root algorithms (Baby-step--Giant-step, Pollard rho) or exploit special structure.
+We show that for short Weierstrass curves over $\mathbb{F}_p$, one can \emph{deterministically} expose structure by re-evaluating the group-law polynomials as integers modulo a family of nearby (composite) moduli.
+The observable invariants---invertibility of denominators, Bézout carry quotients, and $\lambda^2$ gap parities---act as anchors for each bit of the scalar.
+A short, finite step horizon and modest 2-adic precision suffice to disambiguate candidate anchors in finite windows; escalating the precision yields a monotone, auditable recovery.
+
+\section{Definitions}
+\begin{definition}[Curve]
+Let $E/\mathbb{F}_p$ be the short Weierstrass curve $E: y^2 = x^3 + 7 \pmod p$ with base point $G$ of prime order $n$.
+Given a public point $P=dG\in E(\mathbb{F}_p)$, the goal is to recover $d\in\{0,\dots,n-1\}$.
+\end{definition}
+
+\begin{definition}[Featured Moduli]
+Fix a finite set $K\subset\mathbb{N}$ (e.g., $K=\{6,8,10,12,14,16\}$) and define
+\[
+\mathcal{M}=\{\,p,\, p+1,\, p+3,\, p+4,\, p+5,\, p+2^k:\ k\in K\,\}.
+\]
+For each $m\in\mathcal{M}$ we evaluate the group-law polynomials (denominators, slopes, and their squares) as integer expressions reduced modulo $m$; we do \emph{not} form a group over $m$.
+\end{definition}
+
+\section{Feature Extraction}
+For $Q=(x_Q,y_Q)$ and $G=(x_G,y_G)$, define the denominators
+\[
+D_x=x_G-x_Q,\qquad D_{2y}=2y_Q.
+\]
+A forward step $Q\mapsto Q+G$ (mod $p$) uses the slope
+\[
+\lambda=\begin{cases}
+\dfrac{y_G-y_Q}{x_G-x_Q} & \text{if }Q\neq\pm G,\\[0.6em]
+\dfrac{3x_Q^2}{2y_Q} & \text{if }Q=G,
+\end{cases}
+\qquad
+x'=\lambda^2-x_Q-x_G,\quad
+y'=\lambda(x_Q-x')-y_Q.
+\]
+For each $m\in\mathcal{M}$ we compute integer features:
+\begin{itemize}
+  \item Invertibility flags $\mathrm{inv}_m(D)=\big[\gcd(D,m)=1\big]$ for $D\in\{D_x,D_{2y}\}$.
+  \item Bézout carry quotient $r_m(D)$: if $Du+mv=1$ then $r_m(D)\coloneqq -v$.
+  \item $\lambda_m$ (when defined), $\lambda_m^2\bmod m$, and the inter-step square gap $\Delta_m(\lambda^2)$ over a horizon of $t\in\{2,3\}$ steps.
+  \item Branch/infinity flags (\textsf{add}, \textsf{dbl}, \textsf{neg}, \textsf{id}).
+\end{itemize}
+\begin{remark}[2-adic series]
+For odd $a$, writing $a=\pm(1+2k)$ gives the truncated 2-adic inverse series $a^{-1}\equiv \pm\big(1-2k+4k^2-\cdots\big)\pmod{2^n}$, which explains the stability of carry patterns across $p+2^k$.
+\end{remark}
+
+\section{Anchors and Classification}
+For bit index $i$, define mixed anchors $A_{i,\delta}=(2^i+\delta)G$ for $\delta\in\{-1,0,+1,+2\}$.
+We group them into two \emph{buckets}: bit $0$ bucket $\{-1,0\}$ and bit $1$ bucket $\{+1,+2\}$.
+Given the target $P$, we compare its feature sequences (over $t$ steps and all $m\in\mathcal{M}$) to each bucket using the scoring rule:
+\begin{itemize}
+  \item $+3$ if branch and infinity flags match;
+  \item $+2$ per matching invertibility flag (for $D_x$ and $D_{2y}$);
+  \item $+5$ if carry quotients are equal; $+1$ if their parity matches;
+  \item $+3$ if square gaps are equal; $+1$ if their parity matches;
+  \item $+1$ if $(x,y)$ coordinates match (tie-breaker).
+\end{itemize}
+Let $S_0,S_1$ be totals against each bucket. If $|S_0-S_1|>\tau$ (threshold), we decide the bit; otherwise we escalate by adding a third step or increasing 2-adic precision.
+
+\section{Lifting Procedure}
+Let $B=\lceil\log_2 n\rceil$. Initialize $\hat b_i=\text{None}$.
+Proceed in stages $s=0,1,2,\dots$: enlarge $\mathcal{M}$ by adding $p+2^{k_s}$, re-score undecided bits with horizon $t=2$ (or $t=3$ on ties), and set $\hat b_i$ when $|S_0-S_1|>\tau$.
+When all bits are decided, reconstruct $d_{\text{anchor}}=\sum_{i=0}^{B-1}\hat b_i2^i$ and verify $d_{\text{anchor}}G=P$ in $\mathbb{F}_p$.
+If verification fails, continue staging.
+
+\section{Lemmas and Theorem}
+\begin{lemma}[2-adic Unit Determinism]\label{lem:units}
+In $\mathbb{Z}/2^k$, odd integers are units and even integers are not.
+At modulus $8$, all odd $a$ satisfy $a^2\equiv 1$, hence $a\equiv a^{-1}$.
+\end{lemma}
+
+\begin{lemma}[Bézout Carry Stability]\label{lem:carry}
+For fixed integer $D$ with $\gcd(D,2)=1$, the Bézout quotient $r_{2^k}(D)$ stabilizes modulo $2^\ell$ as $k$ grows.
+\end{lemma}
+
+\begin{lemma}[Square-gap Structure]\label{lem:gap}
+Let $\lambda_{\text{cur}},\lambda_{\text{prev}}$ be successive slopes (as integers).
+Then $\Delta(\lambda^2)=(\lambda_{\text{cur}}-\lambda_{\text{prev}})(\lambda_{\text{cur}}+\lambda_{\text{prev}})$.
+Hence distinct slope sequences yield distinct gap parities for some $2^k$.
+\end{lemma}
+
+\begin{theorem}[A2 Injectivity]\label{thm:A2}
+Fix a finite anchor window $W=\{(2^i+\delta)G:\ \delta\in\{-1,0,+1,+2\}\}$ and a bounded step horizon $t$.
+There exists a finite set of 2-adic moduli $K$ such that the feature map
+\[
+\Phi_{K,t}: W \longrightarrow \prod_{m\in\mathcal{M}} \Features
+\]
+is injective.
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+Since $W$ is finite, only finitely many integer denominators and slope differences occur.
+By Lemma~\ref{lem:units}, 2-adic unit tests separate even/odd denominators immediately; increasing $k$ refines valuations.
+By Lemma~\ref{lem:carry}, $r_{2^k}(D)$ stabilizes and distinguishes equal-parity denominators at higher precision.
+By Lemma~\ref{lem:gap}, square-gap parities differ for distinct slope sequences.
+Thus for sufficiently large $K$ (i.e., sufficiently large 2-adic precision), no two anchors in $W$ share identical feature vectors; injectivity follows.
+\end{proof}
+
+\begin{corollary}[Deterministic Recovery]
+Under Theorem~\ref{thm:A2}, the staged classifier with thresholding recovers the true binary expansion of $d\bmod n$ in finitely many stages, yielding $d_{\text{anchor}}$ with $d_{\text{anchor}}G=P$ over $\mathbb{F}_p$.
+\end{corollary}
+
+\section{Complexity and Auditability}
+With a cached doubling chain, forming $(2^i+\delta)G$ requires $O(1)$ additions from $2^iG$, so anchor prep across all bits is $O(B\cdot|\Delta|)$ group ops with $|\Delta|\in\{2,4\}$.
+Each bit uses $t\in\{2,3\}$ target steps.
+Feature evaluation under $\approx 8$--$10$ moduli is integer arithmetic.
+Brute force is $\Theta(d)$ group ops.
+\medskip
+
+\noindent\textbf{Audit ledger.} For each bit $i$ record: moduli used; target and anchor invertibility flags, $r_m(D_x),r_m(D_{2y})$; $\Delta_m(\lambda^2)$ parities; branch/inf; bucket scores $S_0,S_1$ and gap $\Delta_i=|S_0-S_1|$; decision or escalation.
+
+\begin{remark}[Confidence policy]
+Declare a bit decided only if $\Delta_i>\tau$ (e.g., $\tau=2$).
+Otherwise, add a single higher $2^{k_*}$ to $\mathcal{M}$ or extend the horizon to $t=3$ for that bit.
+\end{remark}
+
+\appendix
+\section{Prototype Algorithm (Pseudocode)}
+\begin{algorithm}[H]
+\caption{Anchor-and-Lift Bit Recovery}
+\begin{algorithmic}[1]
+\State \textbf{Input:} prime $p$, base point $G$ of order $n$, public $P=dG$
+\State $B \gets \lceil \log_2 n \rceil$, \ $\hat b_i \gets \text{None}$ for $i=0,\dots,B-1$
+\For{$s=0,1,2,\dots$}
+  \State Augment $\mathcal{M}\leftarrow \{p, p+1, p+3, p+4, p+5\} \cup \{p+2^{k}\}$ with larger $k$
+  \For{each undecided bit $i$}
+    \State Form anchors $A_{i,\delta}=(2^i+\delta)G$ for $\delta\in\{-1,0,+1,+2\}$
+    \State Compute feature sequences for $P$ and each $A_{i,\delta}$ under all $m\in\mathcal{M}$ for $t$ steps
+    \State Score buckets $S_0,S_1$; \hspace{0.35em} \textbf{if} $|S_0-S_1|>\tau$ \textbf{then} set $\hat b_i$
+  \EndFor
+  \If{all bits decided}
+    \State $d_{\text{anchor}} \gets \sum_{i=0}^{B-1} \hat b_i 2^i \bmod n$
+    \If{$d_{\text{anchor}}G = P$ \text{ in } $\mathbb{F}_p$} \Return $d_{\text{anchor}}$ \EndIf
+  \EndIf
+\EndFor
+\end{algorithmic}
+\end{algorithm}
+
+\section{Minimal Prototype Code (Python)}
+\begin{lstlisting}[language=Python]
+def egcd(a, b):
+    if b == 0: return (a, 1, 0)
+    g, x1, y1 = egcd(b, a % b)
+    return (g, y1, x1 - (a // b) * y1)
+
+def inv_mod(a, m):
+    a %= m
+    g, x, v = egcd(a, m)
+    if g != 1: raise ValueError("no inverse")
+    return x % m
+
+def carry_quotient(D, m):
+    D %= m
+    g, u, v = egcd(D, m)
+    return None if g != 1 else (-v)  # exact r in D*u = 1 + r*m
+
+# Evaluate add/dbl formulas as integer polynomials modulo m (no group over m)
+def ec_add_features(P, Q, m):
+    # returns: branch/inf, invertibility flags for Dx, D2y, r_m, lambda^2 and its gaps (omit here for brevity)
+    ...
+
+# Per-bit decision compares target features to anchors A_{i,delta} across moduli
+def classify_bit(P, G, p, mods, i, horizon=2, tau=2):
+    # build anchors, compute features, score buckets; return (bit or None, confidence)
+    ...
+\end{lstlisting}
+
+\end{document}

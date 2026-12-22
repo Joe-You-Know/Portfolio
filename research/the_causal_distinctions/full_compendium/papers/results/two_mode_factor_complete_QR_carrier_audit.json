@@ -1,0 +1,246 @@
+{
+  "title": "Factor-complete QR audit of the H10/H11 oriented two-mode carrier",
+  "exact_laws": {
+    "Delta": "a10*b11-a11*b10",
+    "R": "[[sigma,-Delta],[kappa,tau]]=F10^-1 F11",
+    "unit": "sigma*tau+kappa*Delta=1",
+    "raw": "Delta_raw=g10*g11*Delta",
+    "QR": "tau=q_tau D+r; sigma=q_sigma D+s; D=|Delta|",
+    "inverse_shell": "s*r=1+m*D",
+    "closure": "eps*kappa=-(q_sigma*q_tau*D+q_sigma*r+q_tau*s+m)",
+    "gauge": "r=tau mod D and s=sigma mod D are invariant under unit-source gauge shifts"
+  },
+  "results": [
+    {
+      "bits": 17,
+      "p": 65647,
+      "n": 65173,
+      "I": 32768,
+      "normal_records": 32761,
+      "delta_zero_records": 0,
+      "delta_zero_z_histogram": {},
+      "failures": {},
+      "typed_counts": {
+        "qtau_zero": 16464,
+        "qsigma_zero": 16395,
+        "atom_or_exception": 2
+      },
+      "purity": {
+        "full_bounded_shell": {
+          "keys": 32582,
+          "max_z_per_key": 2,
+          "ambiguous_keys": 89,
+          "same_z_collapsed_rows": 90
+        },
+        "without_m": {
+          "keys": 32582,
+          "max_z_per_key": 2,
+          "ambiguous_keys": 89,
+          "same_z_collapsed_rows": 90
+        },
+        "unit_shell_only": {
+          "keys": 32582,
+          "max_z_per_key": 2,
+          "ambiguous_keys": 89,
+          "same_z_collapsed_rows": 90
+        },
+        "without_D": {
+          "keys": 32582,
+          "max_z_per_key": 2,
+          "ambiguous_keys": 89,
+          "same_z_collapsed_rows": 90
+        },
+        "rs_only": {
+          "keys": 32582,
+          "max_z_per_key": 2,
+          "ambiguous_keys": 89,
+          "same_z_collapsed_rows": 90
+        },
+        "m_only_with_orientation": {
+          "keys": 32580,
+          "max_z_per_key": 2,
+          "ambiguous_keys": 89,
+          "same_z_collapsed_rows": 92
+        },
+        "D_and_m": {
+          "keys": 32582,
+          "max_z_per_key": 2,
+          "ambiguous_keys": 89,
+          "same_z_collapsed_rows": 90
+        },
+        "D_r_s": {
+          "keys": 32582,
+          "max_z_per_key": 2,
+          "ambiguous_keys": 89,
+          "same_z_collapsed_rows": 90
+        },
+        "quotient_lanes": {
+          "keys": 11,
+          "max_z_per_key": 3,
+          "ambiguous_keys": 8,
+          "same_z_collapsed_rows": 0
+        },
+        "full_with_quotients": {
+          "keys": 32582,
+          "max_z_per_key": 2,
+          "ambiguous_keys": 89,
+          "same_z_collapsed_rows": 90
+        }
+      }
+    },
+    {
+      "bits": 18,
+      "p": 131251,
+      "n": 130579,
+      "I": 65536,
+      "normal_records": 65529,
+      "delta_zero_records": 0,
+      "delta_zero_z_histogram": {},
+      "failures": {},
+      "typed_counts": {
+        "qtau_zero": 32957,
+        "qsigma_zero": 32727,
+        "atom_or_exception": 2
+      },
+      "purity": {
+        "full_bounded_shell": {
+          "keys": 65285,
+          "max_z_per_key": 2,
+          "ambiguous_keys": 122,
+          "same_z_collapsed_rows": 122
+        },
+        "without_m": {
+          "keys": 65285,
+          "max_z_per_key": 2,
+          "ambiguous_keys": 122,
+          "same_z_collapsed_rows": 122
+        },
+        "unit_shell_only": {
+          "keys": 65285,
+          "max_z_per_key": 2,
+          "ambiguous_keys": 122,
+          "same_z_collapsed_rows": 122
+        },
+        "without_D": {
+          "keys": 65285,
+          "max_z_per_key": 2,
+          "ambiguous_keys": 122,
+          "same_z_collapsed_rows": 122
+        },
+        "rs_only": {
+          "keys": 65285,
+          "max_z_per_key": 2,
+          "ambiguous_keys": 122,
+          "same_z_collapsed_rows": 122
+        },
+        "m_only_with_orientation": {
+          "keys": 65283,
+          "max_z_per_key": 2,
+          "ambiguous_keys": 122,
+          "same_z_collapsed_rows": 124
+        },
+        "D_and_m": {
+          "keys": 65285,
+          "max_z_per_key": 2,
+          "ambiguous_keys": 122,
+          "same_z_collapsed_rows": 122
+        },
+        "D_r_s": {
+          "keys": 65285,
+          "max_z_per_key": 2,
+          "ambiguous_keys": 122,
+          "same_z_collapsed_rows": 122
+        },
+        "quotient_lanes": {
+          "keys": 8,
+          "max_z_per_key": 3,
+          "ambiguous_keys": 8,
+          "same_z_collapsed_rows": 0
+        },
+        "full_with_quotients": {
+          "keys": 65285,
+          "max_z_per_key": 2,
+          "ambiguous_keys": 122,
+          "same_z_collapsed_rows": 122
+        }
+      }
+    },
+    {
+      "bits": 19,
+      "p": 262153,
+      "n": 262567,
+      "I": 262144,
+      "normal_records": 262137,
+      "delta_zero_records": 0,
+      "delta_zero_z_histogram": {},
+      "failures": {},
+      "typed_counts": {
+        "qtau_zero": 131212,
+        "qsigma_zero": 130853,
+        "atom_or_exception": 2
+      },
+      "purity": {
+        "full_bounded_shell": {
+          "keys": 131280,
+          "max_z_per_key": 2,
+          "ambiguous_keys": 65429,
+          "same_z_collapsed_rows": 65428
+        },
+        "without_m": {
+          "keys": 131280,
+          "max_z_per_key": 2,
+          "ambiguous_keys": 65429,
+          "same_z_collapsed_rows": 65428
+        },
+        "unit_shell_only": {
+          "keys": 131280,
+          "max_z_per_key": 2,
+          "ambiguous_keys": 65429,
+          "same_z_collapsed_rows": 65428
+        },
+        "without_D": {
+          "keys": 131280,
+          "max_z_per_key": 2,
+          "ambiguous_keys": 65429,
+          "same_z_collapsed_rows": 65428
+        },
+        "rs_only": {
+          "keys": 131280,
+          "max_z_per_key": 2,
+          "ambiguous_keys": 65429,
+          "same_z_collapsed_rows": 65428
+        },
+        "m_only_with_orientation": {
+          "keys": 131277,
+          "max_z_per_key": 3,
+          "ambiguous_keys": 65427,
+          "same_z_collapsed_rows": 65427
+        },
+        "D_and_m": {
+          "keys": 131280,
+          "max_z_per_key": 2,
+          "ambiguous_keys": 65429,
+          "same_z_collapsed_rows": 65428
+        },
+        "D_r_s": {
+          "keys": 131280,
+          "max_z_per_key": 2,
+          "ambiguous_keys": 65429,
+          "same_z_collapsed_rows": 65428
+        },
+        "quotient_lanes": {
+          "keys": 8,
+          "max_z_per_key": 3,
+          "ambiguous_keys": 8,
+          "same_z_collapsed_rows": 0
+        },
+        "full_with_quotients": {
+          "keys": 131280,
+          "max_z_per_key": 2,
+          "ambiguous_keys": 65429,
+          "same_z_collapsed_rows": 65428
+        }
+      }
+    }
+  ]
+}

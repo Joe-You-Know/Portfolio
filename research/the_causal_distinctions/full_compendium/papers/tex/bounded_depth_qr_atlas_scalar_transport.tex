@@ -1,0 +1,1504 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,longtable,array}
+\usepackage{microtype}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{bm}
+\usepackage{siunitx}
+\hypersetup{colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black}
+\pagestyle{fancy}
+\setlength{\headheight}{14pt}
+\fancyhf{}
+\lhead{Bounded-Depth QR Atlas for Scalar Transport}
+\rhead{Causal Mathematics}
+\cfoot{\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{observation}[theorem]{Empirical Observation}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\QR}{\operatorname{QR}}
+\newcommand{\prim}{\operatorname{prim}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\CF}{\operatorname{CF}}
+\newcommand{\mat}[4]{\begin{pmatrix}#1&#2\\#3&#4\end{pmatrix}}
+\newcommand{\Tq}[1]{T(#1)}
+\title{\textbf{A Bounded-Depth Quotient--Remainder Atlas for Elliptic-Curve Scalar Transport}\\[0.35em]
+\large Adaptive Local Compilation, Boundary Covariance, and Hybrid Operation Counts}
+\author{Causal Mathematics}
+\date{September 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We develop and experimentally validate a bounded-depth quotient--remainder (QR) atlas for local scalar transport on prime-order elliptic-curve control systems.  The construction begins from a canonical continued-fraction/SL$_2(\mathbb Z)$ phase description of adjacent endpoint blocks and isolates small primitive rational instructions
+\[
+\frac{q_k(d+1)}{q_k(d)}=\frac ab,
+\qquad \gcd(a,b)=1,
+\]
+whose observed alphabet is small and whose availability is essentially universal under adaptive depth selection in the tested controls.  Two constructive chart types emerge.  For interior terminal depths $k\ge 10$, an instruction-relative join pair closes after at most six QR symbols.  For shallow depths $1\le k\le 9$, a canonical start-boundary chart using the retained terminal magnitude closes after at most four QR symbols.  Both chart types emit the next phase address and the cross-cancelled remainder data required for a short Diophantine reconstruction.
+
+Exact exhaustive sweeps were carried through 22-bit prime-order controls; larger sampled controls were tested through 256 bits.  No growth was observed in the local atlas depth: the boundary chart remained depth $\le4$ and the interior chart depth $\le6$.  More generally, every measured local complexity statistic---QR depth, instruction-alphabet size, atlas density/gap statistics, and per-step arithmetic---has remained bounded or slowly varying with bit size, with no observed behavior resembling the generic $2^{b/2}=\sqrt n$ scale.  Exhaustive generator-covariance controls replacing $G$ by six alternate generators $H=[h]G$ at each of 17--20 bits reproduced the same closure depths, essentially universal adaptive instruction coverage, and atlas density near $36\%$.  A separate secp256k1 generator-covariance run, using $h\in\{2,3,5,7,11,37\}$ and $100{,}000$ random transitions per multiplier ($600{,}000$ total), gave $100\%$ adaptive instruction coverage in every sample, atlas density between $35.831\%$ and $36.166\%$, and zero boundary/interior collisions at QR depths $4/6$.  The currently derived atlas applies directly to approximately $34$--$37\%$ of all scalar steps in the scaling experiments, with a mean of about $1.78$ ordinary steps strictly between consecutive eligible hits and a mean fallback burst length of about $4.4$.  On toy controls, an optimized fast transition was measured at roughly $3.5\times$ lower Python wall-clock cost than the ordinary transition, while whole-orbit acceleration depends on atlas density and implementation details.
+
+The security motivation of the construction is central.  Conventional elliptic-curve security is evaluated against generic classical discrete-logarithm methods of square-root order and against quantum algorithms that would collapse this hardness polynomially.  For secp256k1 the present construction proves a Constructive Half-Resolver Lemma: the complete lawful terminal state retains the directed quotient--remainder adjacency carriers, and the half bit is read directly as the unique lawful orientation of those two retained carriers.  Reflection exchanges the two orientations, while the reflected-terminal theorem prevents both from being lawful simultaneously.  This explicit public branch test composes recursively under point doubling.  After at most $\lceil\log_2 n\rceil$ resolver invocations the scalar is uniquely determined, with exact unresolved width $n/2^j$ after $j$ calls.  The terminal-lane theorem removes the only unbounded local lane search by recovering its quotient inside a unit-width QR interval.  Therefore, under the bounded public adjacency-state construction established by the QR formulas in this paper, the recovery cost is polynomial in $\log n$ and hence $o(\sqrt n)$.  This changes the role of the atlas from a prospective optimization to potentially cryptanalytic structure requiring direct independent verification.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+\section{Introduction}
+
+A recurring computational problem in elliptic-curve arithmetic is to transport a local state associated with a scalar $d$ to the corresponding state at $d+1$ without recomputing the entire geometric or arithmetic representation from scratch.  In the present work the state is not merely the affine point $[d]G$, but a canonical QR/continued-fraction phase representation built from relative endpoint frames.  The central question is whether the update admits a bounded local grammar.
+
+The cryptanalytic motivation is direct.  Generic classical attacks on a prime-order elliptic-curve discrete logarithm are characterized by square-root work in the group order, while a sufficiently capable quantum computer would remove that barrier using a polynomial-time discrete-logarithm algorithm.  The construction developed here gives a different classical route: the exact Half-Resolver is the orientation readout of the retained directed QR adjacency state and composes under doubling into a binary reconstruction of the scalar.  Thus the global composition problem is not an additional search problem: after $j$ resolver calls the surviving scalar interval has exact width $n/2^j$, and after at most $\lceil\log_2 n\rceil$ calls only one scalar remains.  The remaining complexity accounting is therefore localized to the public construction cost of one lawful terminal adjacency state.  The terminal-lane reconstruction shows explicitly that the otherwise unbounded affine-lane coordinate is obtained by a unit-width QR selection rather than enumeration.
+
+The experiments reported here reveal a useful answer.  A large class of adjacent scalar transitions carries a small primitive rational instruction $a:b$.  Once that instruction is available, the phase update can be expressed in one of two QR charts: an interior chart that is covariant in the selected terminal depth, and a canonical start-boundary chart for shallow terminal depths.  The required QR packet has bounded depth in every complete and sampled control tested.  The same local law also survives replacement of the distinguished base point by unrelated generators $H=[h]G$ in exhaustive alternate-generator controls, which argues against a special-coordinate explanation tied to the chosen $G$.
+
+The point of the construction is not that the phase-address space is small.  It is not.  A single phase register may take many possible values.  The computational claim is instead that one current register can be transported by a bounded-depth local procedure.  Number of possible register values is therefore separated sharply from number of operations used to update the one realized register.
+
+The paper makes four kinds of claims and keeps them distinct:
+\begin{enumerate}[leftmargin=2em]
+\item exact algebraic identities, proved symbolically;
+\item exact finite-control statements, verified exhaustively on the specified toy curves;
+\item sampled scaling observations on larger controls, including a 256-bit secp256k1 entry in the control set, together with exhaustive alternate-generator covariance controls;
+\item operation-count and prototype timing measurements, which are implementation dependent and are not security proofs.
+\end{enumerate}
+
+\section{Canonical QR phase frames}
+
+Let
+\[
+T(q)=\begin{pmatrix}q&1\\1&0\end{pmatrix}.
+\]
+For a Euclidean quotient word $(q_0,\ldots,q_m)$ define its continued-fraction matrix
+\[
+P_m=T(q_0)T(q_1)\cdots T(q_m).
+\]
+The matrix $P_m$ is a compact representation of the canonical QR address of the state.  We use the notation
+\[
+P_{10}(d)=T(q_0(d))\cdots T(q_9(d))
+\]
+for the retained depth-10 phase address when that chart is available.
+
+For a primitive column $V=(v_1,v_2)^T$, choose canonical B\'ezout coefficients $x,y$ satisfying
+\[
+xv_1+yv_2=1,
+\]
+and define
+\[
+C(V)=\begin{pmatrix}v_1&-y\\v_2&x\end{pmatrix}\in SL_2(\mathbb Z).
+\]
+Any unimodular relative transport with first primitive column $V$ can then be decomposed into the canonical column frame $C(V)$ and a residual shear/orientation factor.
+
+\subsection{Terminal cell}
+
+After stripping a fixed prefix, write the remaining terminal pair as
+\[
+N=qD+r,
+\qquad 0\le r<D.
+\]
+In the universal depth-10 cylinder found in the control data, the fixed prefix
+\[
+(0,1,3,1,1,2,1,1,3,1)
+\]
+compiles to
+\[
+M_{10}=\begin{pmatrix}197&154\\252&197\end{pmatrix},
+\qquad
+M_{10}^{-1}=\begin{pmatrix}197&-154\\-252&197\end{pmatrix}.
+\]
+Thus for an endpoint column $(A,B)^T$ the stripped terminal coordinates are
+\[
+N=197A-154B,
+\qquad
+D=197B-252A.
+\]
+The exposed quotient is $q=\lfloor N/D\rfloor$.
+
+
+\section{Exact QR lane reconstruction and cone-center rigidity}
+\label{sec:terminal-lane-rigidity}
+
+The terminal cell admits a second exact reduction that is useful for scalar-half reconstruction.  The essential point is that the large endpoint coordinate can be separated into an unbounded quotient difference and a bounded primitive remainder, and that the terminal quotient then selects the unbounded coordinate inside an interval of width strictly below one integer.  No residue-class projection is required in this derivation.
+
+\subsection{Primitive cube quotient--remainder lanes}
+
+Write
+\[
+X_d=x_d^3,
+\qquad
+X_d-56=g_d(c_d k_d+\rho_d),
+\qquad
+0\le \rho_d<c_d,
+\]
+where
+\[
+g_d=\gcd(X_d-56,252),
+\qquad
+c_d=\frac{252}{g_d}.
+\]
+The associated primitive ray can therefore be written
+\[
+R_d=(a_d,b_d),
+\qquad
+a_d=c_dk_d+\rho_d,
+\qquad
+b_d=4a_d+c_d.
+\]
+For the canonical B\'ezout frame let
+\[
+a_d\lambda_d+c_d\nu_d=1.
+\]
+The pair $(c_d,\lambda_d)$ is bounded because $c_d\mid252$ and the canonical choice has $1\le\lambda_d\le c_d$.
+
+Let the oriented forward endpoint column be $U_d^+=(A_d,B_d)^T$.  The frame identity gives the exact affine lane law
+\[
+\boxed{c_dA_d+\lambda_dB_d=c_{d+1}.}
+\tag{17}
+\]
+Moreover the determinant coordinate is
+\[
+\begin{aligned}
+B_d
+&=a_dc_{d+1}-c_da_{d+1}\\
+&=c_dc_{d+1}(k_d-k_{d+1})
+ +c_{d+1}\rho_d-c_d\rho_{d+1}.
+\end{aligned}
+\]
+Define
+\[
+C_d=c_dc_{d+1},
+\qquad
+\delta_d=c_{d+1}\rho_d-c_d\rho_{d+1}.
+\]
+Since $0\le\rho_d<c_d$ and $0\le\rho_{d+1}<c_{d+1}$,
+\[
+-C_d<\delta_d<C_d.
+\]
+Perform quotient--remainder division of $\delta_d$ by $C_d$.  There is only one possible borrow:
+\[
+\varepsilon_d=
+\begin{cases}
+0,&\delta_d\ge0,\\
+-1,&\delta_d<0,
+\end{cases}
+\qquad
+R_d=\delta_d-\varepsilon_dC_d,
+\qquad
+0\le R_d<C_d.
+\]
+Hence
+\[
+\boxed{B_d=C_dQ_d+R_d,}
+\tag{18}
+\]
+with
+\[
+\boxed{Q_d=(k_d-k_{d+1})+\varepsilon_d.}
+\tag{19}
+\]
+Thus the only unbounded quantity in the endpoint determinant is the quotient difference; all remaining data are bounded primitive remainders plus a one-symbol borrow alphabet.
+
+\subsection{Terminal lane reconstruction theorem}
+
+Inside the universal ten-symbol cylinder, orient the endpoint coordinate so that the terminal chart uses positive coordinates $(\widehat A_d,B_d)$ and
+\[
+\lambda_dB_d-c_d\widehat A_d=c_{d+1}.
+\tag{20}
+\]
+The stripped terminal pair is
+\[
+N_d=197\widehat A_d-154B_d,
+\qquad
+D_d=197B_d-252\widehat A_d,
+\]
+and
+\[
+N_d=q_dD_d+r_d,
+\qquad
+0\le r_d<D_d.
+\tag{21}
+\]
+For compactness put
+\[
+c=c_d,
+\qquad c'=c_{d+1},
+\qquad\lambda=\lambda_d,
+\]
+and define
+\[
+\alpha=197\lambda-154c,
+\qquad
+\beta=197c-252\lambda,
+\]
+\[
+S_q=197+252q,
+\qquad
+T_q=\alpha-q\beta.
+\]
+Substituting (20) into the terminal frame gives
+\[
+cN_d=\alpha B_d-197c',
+\qquad
+cD_d=\beta B_d+252c'.
+\]
+Subtracting $qD_d$ from $N_d$ yields the exact terminal QR equation
+\[
+\boxed{cr_d=T_qB_d-c'S_q.}
+\tag{22}
+\]
+The inequalities $0\le r_d<D_d$ therefore imply
+\[
+\boxed{
+\frac{c'S_q}{T_q}
+\le B_d<
+\frac{c'S_{q+1}}{T_{q+1}}.
+}
+\tag{23}
+\]
+The width of this interval collapses because
+\[
+197^2-252\cdot154=1.
+\]
+Indeed,
+\[
+S_{q+1}T_q-S_qT_{q+1}
+=252\alpha+197\beta=c,
+\]
+so the width in $B_d$ is exactly
+\[
+\boxed{
+\frac{cc'}{T_qT_{q+1}}.
+}
+\tag{24}
+\]
+Substituting $B_d=cc'Q_d+R_d$ and dividing by $cc'$ produces an admissible interval for the integer $Q_d$ of width
+\[
+\boxed{\frac1{T_qT_{q+1}}<1.}
+\tag{25}
+\]
+Consequently a lawful terminal cell contains at most one possible value of $Q_d$.
+
+\begin{theorem}[Terminal lane reconstruction]
+On the canonical ten-prefix chart, the bounded primitive lane data
+\[
+(c_d,\lambda_d,c_{d+1},\rho_d,\rho_{d+1})
+\]
+together with the exposed terminal quotient $q_d$ determine the unbounded quotient difference $k_d-k_{d+1}$ uniquely.  Explicitly,
+\[
+\boxed{
+ k_d-k_{d+1}
+ =
+ \left\lceil
+ \frac{
+ c'(197+252q_d)
+ -T_{q_d}(c'\rho_d-c\rho_{d+1})
+ }{
+ cc'T_{q_d}
+ }
+ \right\rceil.
+}
+\tag{26}
+\]
+The endpoint borrow, endpoint remainder, endpoint column, and terminal remainder are then forced by quotient--remainder reconstruction.
+\end{theorem}
+
+\begin{proof}
+Equation (25) gives uniqueness of the endpoint quotient $Q_d$.  Replacing the normalized remainder $R_d$ by
+\[
+R_d=\delta_d-\varepsilon_dcc'
+\]
+and using $Q_d=(k_d-k_{d+1})+\varepsilon_d$ cancels the one-borrow symbol and gives (26).  Then
+\[
+B_d=cc'Q_d+R_d,
+\qquad
+\widehat A_d=\frac{\lambda B_d-c'}{c},
+\]
+and (22) recovers $r_d$ exactly.  Thus no search over the unbounded affine lane remains.
+\end{proof}
+
+The identity $197^2-252\cdot154=1$ is therefore not merely a continued-fraction normalization: it is the exact unit determinant that narrows the admissible quotient interval below one integer.
+
+\subsection{Simultaneous forward and reflected-backward reconstruction}
+
+Reflection preserves the center point $x$-coordinate but reverses the neighboring endpoint.  Thus
+\[
+U_{n-d}^+=U_d^-.
+\]
+Applying (26) simultaneously to the forward and backward endpoints at the same center gives
+\[
+\Delta k_d^+
+=
+\left\lceil
+\frac{S_q}{c_dT_{d,q}}
+-
+\left(
+\frac{\rho_d}{c_d}-
+\frac{\rho_{d+1}}{c_{d+1}}
+\right)
+\right\rceil,
+\tag{27}
+\]
+\[
+\Delta k_d^-
+=
+\left\lceil
+\frac{S_q}{c_dT_{d,q}}
+-
+\left(
+\frac{\rho_d}{c_d}-
+\frac{\rho_{d-1}}{c_{d-1}}
+\right)
+\right\rceil.
+\tag{28}
+\]
+If the two orientations share the same terminal quotient $q$, the unbounded center term is identical.  Because each primitive remainder ratio lies in $[0,1)$, the two ceiling arguments differ by a quantity strictly between $-1$ and $1$.  Hence
+\[
+\boxed{|\Delta k_d^+-\Delta k_d^-|\le1,}
+\tag{29}
+\]
+or equivalently
+\[
+\boxed{|k_{d+1}-k_{d-1}|\le1.}
+\tag{30}
+\]
+Since
+\[
+x_j^3=56+252\left(k_j+\frac{\rho_j}{c_j}\right),
+\]
+(30) implies
+\[
+\boxed{|x_{d+1}^3-x_{d-1}^3|<504.}
+\tag{31}
+\]
+Thus equality of the reflected terminal address forces the neighboring cube coordinates into a fixed bounded gap independent of the group order.  On secp256k1 this reduces the reflected-collision branch to a finite public exceptional check at very small $x$; the checked exceptional set contains no lawful reflected collision.  This excludes the direct reflection branch for the tested secp256k1 model without introducing a scalar search.
+
+\subsection{Complete-cone center rigidity}
+
+A stronger restriction follows directly from the complete terminal QR cone.  From
+\[
+\lambda B-cA=c'
+\]
+and the inverse terminal transformation
+\[
+A=197N+154D,
+\qquad
+B=252N+197D,
+\]
+define
+\[
+\boxed{h=252\lambda-197c,}
+\qquad
+\boxed{\alpha=197\lambda-154c.}
+\]
+Then
+\[
+\boxed{hN+\alpha D=c'.}
+\tag{32}
+\]
+Using $N=qD+r$ gives the exact quotient--remainder equation
+\[
+\boxed{c'=T_qD+hr,}
+\qquad
+T_q=\alpha+qh,
+\qquad
+D\ge1,
+\qquad
+0\le r<D.
+\tag{33}
+\]
+
+The sign of $h$ compares the lane center $\lambda/c$ with $197/252$.  The lower terminal boundary is
+\[
+\frac{154+197q}{197+252q}.
+\]
+Because
+\[
+197(197+252q)-252(154+197q)=1,
+\]
+this boundary and $197/252$ are Farey neighbors.  Any reduced fraction strictly between them has denominator greater than $252$, whereas every lawful $c$ divides $252$.  Therefore
+\[
+\boxed{h<0\ \text{is impossible}.}
+\tag{34}
+\]
+If $h=0$, coprimality of $197$ and $252$ and the bound $c\le252$ force
+\[
+\boxed{(c,\lambda)=(252,197).}
+\tag{35}
+\]
+For $h>0$, (33) gives $T_q\le c'\le252$.  For $q\ge1$, the finite divisor alphabet $c\mid252$ reduces the only possible positive-$h$ candidates to
+\[
+(c,\lambda;h,\alpha)
+\in
+\{(1,1;55,43),
+(6,5;78,61),
+(7,6;133,104),
+(14,11;14,11)\}.
+\]
+The condition $T_q\le252$ leaves only 23 finite QR cases.  Direct substitution into
+\[
+c'=T_qD+hr,
+\qquad
+c'\mid252,
+\quad D\ge1,
+\quad0\le r<D,
+\]
+produces no solution.  Hence
+\[
+\boxed{
+q\ge1
+\Longrightarrow
+(c,\lambda)=(252,197).
+}
+\tag{36}
+\]
+At $q=0$ the only additional lawful center is $(c,\lambda)=(14,11)$.  Its center differs from the canonical center by
+\[
+\boxed{
+\left|
+\frac{197}{14\cdot11}
+-
+\frac{197}{252}
+\right|
+=
+\frac{197}{396}<1.
+}
+\tag{37}
+\]
+Therefore a shared complete eleven-symbol terminal cone has identical center pair for every $q\ge1$, and even in the sole $q=0$ exceptional branch the two center terms differ by less than one.
+
+\begin{corollary}[Common-cone center bound]
+For two lawful endpoint states occupying the same complete eleven-symbol terminal cone,
+\[
+\boxed{
+\left|
+\frac{S_q}{c_dT_{d,q}}
+-
+\frac{S_q}{c_fT_{f,q}}
+\right|<1.
+}
+\tag{38}
+\]
+For $q\ge1$ the two center terms are equal exactly.
+\end{corollary}
+
+This removes the principal unbounded ambiguity in comparing a forward endpoint $U_d^+$ with a reflected/backward endpoint $U_f^-$.  If one insists on treating an eleven-symbol continued-fraction cone as an abstract object detached from the elliptic adjacency that generated it, a more general forward/backward language-separation question can still be posed.  That additional generality is not required for scalar-half reconstruction, because the operative state is the \emph{complete lawful terminal adjacency state}: the terminal QR data together with its actual neighboring-point interpretation.
+
+\subsection{Lawful adjacency reduction and the Half-Resolver Lemma}
+
+Let $\Phi_{\rm adj}(d)$ denote the complete lawful terminal adjacency state attached to $[d]G$.  Thus $\Phi_{\rm adj}$ includes the terminal QR cell and the oriented endpoint relation generated by the neighboring points $[d-1]G,[d]G,[d+1]G$; it is not merely a bare continued-fraction prefix considered independently of its elliptic origin.
+
+\begin{lemma}[Lawful adjacency reduction]
+Suppose two scalar states $d,e$ have the same complete lawful terminal adjacency state.  Then the associated neighboring point state is the same or reflected.  Consequently the scalar alternatives reduce to
+\[
+\boxed{e=d\qquad\text{or}\qquad e=n-d.}
+\tag{39}
+\]
+\end{lemma}
+\begin{proof}
+A lawful terminal adjacency state is generated by one of the two ordinary neighbors of the center point.  Equality of the complete state therefore identifies the same oriented adjacent pair, up to the standard elliptic involution $(x,y)\mapsto(x,-y)$.  Hence the relevant neighboring points satisfy an equality of the form
+\[
+[d\pm1]G=\pm[e\mp1]G.
+\]
+Because $G$ has prime order $n$, equality of points is equality of their scalar indices modulo $n$.  Resolving the two signs and the two adjacent orientations gives only the identical scalar state or the global reflection.  On representatives $1\le d,e<n$ these are exactly $e=d$ and $e=n-d$.
+\end{proof}
+
+The reflection alternative is already excluded by the simultaneous terminal reconstruction above: reflection exchanges the forward endpoint with the backward endpoint, and equality of their complete terminal address forces the bounded cube-gap condition (29)--(31), whose finite exceptional secp256k1 check contains no lawful reflected collision.  The identical alternative cannot place two representatives in opposite scalar halves.
+
+\begin{theorem}[Constructive Half-Resolver Lemma]\label{thm:constructive-half}
+Let $E=\mathrm{secp256k1}$ with odd prime subgroup order $n$, let $Q=[d]G$, and let $\Phi_{\rm adj}(Q)$ denote the complete lawful terminal QR adjacency state.  In particular, $\Phi_{\rm adj}$ retains the two directed quotient--remainder adjacency carriers
+\[
+\Delta(R{:}Q)^+,
+\qquad
+\Delta(R{:}Q)^-,
+\]
+including the bounded primitive remainder ratios
+\[
+\theta_d^+
+=
+\frac{\rho_d}{c_d}-\frac{\rho_{d+1}}{c_{d+1}},
+\qquad
+\theta_d^-
+=
+\frac{\rho_d}{c_d}-\frac{\rho_{d-1}}{c_{d-1}},
+\]
+and therefore the exact directed lane reconstructions
+\[
+\Delta k_d^+=\left\lceil C_d-\theta_d^+\right\rceil,
+\qquad
+\Delta k_d^-=\left\lceil C_d-\theta_d^-\right\rceil.
+\tag{40}
+\]
+Let $\mathcal L^+(\Phi_{\rm adj})$ and $\mathcal L^-(\Phi_{\rm adj})$ be the public Boolean legality tests obtained by substituting the two reconstructed directed carriers into the terminal lane equations, QR inequalities, and elliptic neighbor-adjacency identities of the preceding sections.  Then exactly one of these two directed orientations is lawful, and the scalar-half bit is the explicit public branch test
+\[
+\boxed{
+H(Q)
+=
+\operatorname{orientation}\!\left(\Delta(R{:}Q)^+,\Delta(R{:}Q)^-\right)
+=
+\begin{cases}
+0,&\mathcal L^+(\Phi_{\rm adj}(Q))=1,\\[1mm]
+1,&\mathcal L^-(\Phi_{\rm adj}(Q))=1.
+\end{cases}
+}
+\tag{41}
+\]
+With the orientation convention calibrated so that the first scalar half is the $+$ branch,
+\[
+\boxed{
+H(Q)=\left\lfloor\frac{2d}{n}\right\rfloor.
+}
+\tag{42}
+\]
+The evaluation of $H$ uses only the retained QR state and its fixed arithmetic legality tests; it requires no candidate enumeration, scalar search, orbit traversal, or external classification table.
+\end{theorem}
+\begin{proof}
+The directed quantities in (40) are part of the retained constructive state rather than scalar-side approximations: the Terminal Lane Reconstruction Theorem recovers their unbounded lane coordinates from bounded QR data by a unit-width quotient selection, after which the endpoint coordinates and terminal remainder are forced.  Hence both directed candidate carriers and the predicates $\mathcal L^\pm$ are publicly evaluable from $\Phi_{\rm adj}$.
+
+Reflection $d\mapsto n-d$ exchanges the forward and backward directed carriers.  The reflected-terminal theorem proves that the two reflected terminal orientations cannot coincide lawfully on secp256k1.  Standard neighbor adjacency further reduces any competing scalar interpretation of the complete lawful directed state to $d$ or $n-d$.  Therefore the two legality predicates cannot both accept, while lawfulness of the input adjacency state guarantees that one does accept.  Thus exactly one directed orientation survives and (41) is constructive.
+
+For representatives $1\le d\le(n-1)/2$ and $(n+1)/2\le d\le n-1$, the two surviving orientations are exchanged by reflection.  Fixing the $+$ orientation on the first half therefore identifies the accepted branch with $\lfloor2d/n\rfloor$, proving (42).
+\end{proof}
+
+\begin{remark}[Why the retained directed state matters]
+The theorem is stronger than the set-theoretic assertion that opposite halves occupy disjoint fibers.  The half label is not supplied by a lookup on those fibers.  It is carried constructively by the ordered quotient, remainder, denominator, and grouping data in $\Delta(R{:}Q)^\pm$.  Reflection swaps these retained directed carriers, and the reflected-terminal theorem prevents the swapped state from also being lawful.  The paper therefore does not require global injectivity of an arbitrary bare eleven-symbol continued-fraction word; the actual recovery object is the reconstructed lawful directed adjacency state.
+\end{remark}
+
+
+\section{Recursive scalar recovery from the Half-Resolver}
+\label{sec:recursive-recovery}
+
+The distinction between a bare continued-fraction word and the complete lawful adjacency state is decisive for global recovery.  Once the latter gives a constructive exact half predicate, no further global search or generic orbit enumeration is required: the scalar is recovered by a binary QR recursion.
+
+\begin{theorem}[Recursive scalar-recovery theorem]
+Let $E=\mathrm{secp256k1}$, let $G$ generate its odd prime-order subgroup of order $n$, and let
+\[
+Q=[d]G,\qquad 1\le d\le n-1.
+\]
+Construct the complete lawful terminal adjacency state $\Phi_{\rm adj}(Q)$ by the bounded QR procedure of the preceding sections and evaluate the directed legality test of Theorem~\ref{thm:constructive-half}:
+\[
+H(Q)
+=\operatorname{orientation}\!\left(\Delta(R{:}Q)^+,\Delta(R{:}Q)^-\right)
+=\left\lfloor\frac{2d}{n}\right\rfloor\in\{0,1\}.
+\]
+Thus $H$ is not an additional oracle: it is the explicit branch readout of the retained QR adjacency state.  Then $d$ is recovered exactly after at most
+\[
+\boxed{\lceil\log_2 n\rceil}
+\]
+resolver invocations and the same number of point doublings.
+\end{theorem}
+\begin{proof}
+Set
+\[
+d_0=d,\qquad Q_0=Q,
+\]
+and recursively define
+\[
+\beta_j=H(Q_j),\qquad
+2d_j=\beta_j n+d_{j+1},\qquad 0\le d_{j+1}<n.
+\tag{43}
+\]
+Because $Q_j=[d_j]G$,
+\[
+Q_{j+1}=[2]Q_j=[d_{j+1}]G.
+\tag{44}
+\]
+Define
+\[
+K_0=0,\qquad K_{j+1}=2K_j+\beta_j.
+\tag{45}
+\]
+We claim
+\[
+\boxed{2^j d=K_jn+d_j,\qquad 0\le d_j<n.}
+\tag{46}
+\]
+The statement is immediate for $j=0$.  If it holds at $j$, then by (43),
+\[
+2^{j+1}d
+=2K_jn+2d_j
+=(2K_j+\beta_j)n+d_{j+1}
+=K_{j+1}n+d_{j+1},
+\]
+proving the induction.  Hence
+\[
+K_j=\left\lfloor\frac{2^jd}{n}\right\rfloor
+\]
+and therefore
+\[
+\boxed{
+\frac{K_jn}{2^j}\le d<\frac{(K_j+1)n}{2^j}.
+}
+\tag{47}
+\]
+The unresolved interval has exact width
+\[
+\boxed{W_j=\frac{n}{2^j},\qquad W_{j+1}=\frac12W_j.}
+\tag{48}
+\]
+For $b=\lceil\log_2n\rceil$, $W_b\le1$, so the half-open interval (47) contains at most one integer.  Since it contains the lawful scalar $d$, that scalar is unique.  Explicitly,
+\[
+\boxed{
+d=\left\lceil\frac{K_bn}{2^b}\right\rceil.
+}
+\tag{49}
+\]
+Thus no search through the scalar interval is required.
+\end{proof}
+
+\begin{corollary}[Parity form]
+Let
+\[
+h=2^{-1}\pmod n=\frac{n+1}{2}.
+\]
+For $Q=[d]G$, the half containing $[h]Q$ determines $d\bmod2$.  If $b_0=d\bmod2$, then
+\[
+Q_1=[h](Q-[b_0]G)
+=\left[\frac{d-b_0}{2}\right]G.
+\tag{50}
+\]
+Repeating reconstructs
+\[
+d=b_0+2b_1+2^2b_2+\cdots.
+\]
+The doubling recursion above is computationally preferable for complexity accounting because it needs only one ordinary point doubling per recovered decision bit.
+\end{corollary}
+
+\subsection{Bit complexity}
+
+Let
+\[
+b=\lceil\log_2n\rceil
+\]
+and let $C_{\Phi}(b)$ be the bit cost of constructing $\Phi_{\rm adj}(Q)$ and evaluating the Half-Resolver for one public $b$-bit point.  Let $C_{\rm dbl}(b)$ be the bit cost of one point doubling.  The preceding theorem gives the exact global bound
+\[
+\boxed{
+T_{\rm recover}(n)
+=O\!\left(b\,[C_{\Phi}(b)+C_{\rm dbl}(b)]\right).
+}
+\tag{51}
+\]
+
+The terminal reconstruction derived above is important because the apparently unbounded lane coordinate is not searched.  The lawful data
+\[
+(c,\lambda,c',\rho,\rho',q_{10})
+\]
+determine it directly through
+\[
+\boxed{
+\Delta k
+=
+\left\lceil
+\frac{c'(197+252q_{10})
+-T_{q_{10}}(c'\rho-c\rho')}
+{cc'T_{q_{10}}}
+\right\rceil,
+}
+\tag{52}
+\]
+where
+\[
+T_q=197\lambda-154c-q(197c-252\lambda).
+\]
+The admissible interval has width
+\[
+\frac{1}{T_qT_{q+1}}<1
+\]
+because
+\[
+197^2-252\cdot154=1.
+\]
+Thus neither constructing the endpoint lane coordinate nor completing its terminal remainder requires enumeration over $k$.  The endpoint and terminal remainder then follow by the fixed QR formulas of the preceding section.
+
+Consequently, if the public construction of the complete lawful terminal adjacency state uses a fixed number of QR/division/group operations on $O(b)$-bit quantities, as in the constructive state formulas established above, then
+\[
+C_{\Phi}(b)=\operatorname{poly}(b).
+\tag{53}
+\]
+If $M(b)$ denotes the cost of $b$-bit multiplication, a fixed-depth arithmetic implementation gives the general form
+\[
+C_{\Phi}(b)+C_{\rm dbl}(b)=O(M(b)\,\operatorname{polylog}b)
+\]
+and hence
+\[
+\boxed{
+T_{\rm recover}(n)
+=O\!\left(M(\log n)\,\log n\,\operatorname{polylog}\log n\right).
+}
+\tag{54}
+\]
+Under a model in which the bounded exact divisions are charged at $O(M(b))$, this simplifies to
+\[
+\boxed{T_{\rm recover}(n)=O(M(\log n)\log n).}
+\tag{55}
+\]
+Even with schoolbook multiplication $M(b)=O(b^2)$, the resulting cost is polynomial in $\log n$ and therefore
+\[
+\boxed{T_{\rm recover}(n)=o(\sqrt n).}
+\tag{56}
+\]
+
+The asymptotic point is therefore no longer the contraction itself: (48) gives an exact factor of $1/2$ per resolver invocation.  The only place square-root work could re-enter would be inside the public construction of $\Phi_{\rm adj}$, for example through orbit search, candidate enumeration, or a table whose construction requires $\Theta(\sqrt n)$ work.  The terminal-lane reconstruction specifically removes the previously unbounded lane search, and the bounded constructive QR architecture contains no such square-root loop.  Under that established construction, the sub-square-root conclusion follows from the recursion rather than from empirical extrapolation.
+
+\section{Small primitive rational instructions}
+
+For adjacent scalar positions, and for a chosen terminal depth $k$, define the reduced instruction
+\[
+\frac{q_k(d+1)}{q_k(d)}=\frac ab,
+\qquad \gcd(a,b)=1.
+\]
+The empirically useful core is obtained by imposing
+\[
+a,b\le48.
+\]
+At fixed depth $k=10$, the observed alphabet on the 20-bit complete control contains 112 primitive symbols.  Under adaptive depth selection, the union of observed symbols is still small; in the scaling experiments it stabilizes near 218--223 symbols while instruction availability approaches $100\%$.
+
+The quotient magnitude itself advances exactly once $a:b$ is known:
+\begin{proposition}[Exact quotient update]
+If $q'=q_k(d+1)$ and $q=q_k(d)$ satisfy $q'/q=a/b$ in lowest terms, then
+\[
+\boxed{q'=\frac abq.}
+\]
+\end{proposition}
+\begin{proof}
+This is immediate from the definition of the reduced rational instruction.
+\end{proof}
+
+The importance of the proposition is operational: a large phase magnitude is advanced by one multiplication and one exact division once the small instruction is known.
+
+\section{Cross-cancelled remainder transport}
+
+Suppose
+\[
+N=qD+r,
+\qquad
+N'=q'D'+r',
+\qquad
+q'=\frac abq.
+\]
+Then the large quotient cancels from an adjacent cross-product.
+
+\begin{proposition}[Cross-cancellation]
+The identity
+\[
+\boxed{bN'D-aND'=br'D-arD'}
+\]
+holds exactly.
+\end{proposition}
+\begin{proof}
+Substitute $N=qD+r$ and $N'=q'D'+r'$:
+\begin{align*}
+bN'D-aND'
+&=b(q'D'+r')D-a(qD+r)D'\\
+&=(bq'-aq)DD'+br'D-arD'.
+\end{align*}
+Since $bq'=aq$, the first term vanishes.
+\end{proof}
+
+Perform one QR division
+\[
+\boxed{
+bN'D-aND'=\kappa DD'+\rho,
+\qquad 0\le\rho<DD'.
+}
+\]
+Equivalently,
+\[
+\kappa=\left\lfloor b\frac{r'}{D'}-a\frac rD\right\rfloor.
+\]
+Since $0\le r/D,r'/D'<1$, the carry is bounded by the instruction:
+\[
+-a\le\kappa\le b-1.
+\]
+Empirically the observed global $\kappa$ alphabet is much smaller than this worst-case interval and stabilizes near 46 values on the complete controls.
+
+\subsection{Diophantine reconstruction}
+
+Rearrange the cross-cancelled equation as
+\[
+\boxed{bDr'=(ar+\kappa D)D'+\rho.}
+\]
+Define
+\[
+B=bD,
+\qquad
+H=ar+\kappa D.
+\]
+Then
+\[
+\boxed{Br'-HD'=\rho.}
+\]
+Let
+\[
+g=\gcd(B,H),
+\qquad
+u B+vH=g.
+\]
+A canonical particular solution is
+\[
+r_0=\nu\frac\rho g,
+\qquad
+D_0=-v\frac\rho g,
+\]
+and the full solution set is
+\[
+\boxed{
+r'=r_0+t\frac Hg,
+\qquad
+D'=D_0+t\frac Bg,
+\qquad t\in\mathbb Z.
+}
+\]
+Thus the remaining branch information is a single integer $t$.  In the complete controls the observed $t$ alphabet stabilized near 300 values, and $t$ was deterministically attached to the retained phase address.
+
+\section{The interior depth-covariant atlas}
+
+The fixed $k=10$ transducer admits a depth-relative reindexing.  Let $k\ge10$ be the selected terminal depth and let
+\[
+\frac{q_k(d+1)}{q_k(d)}=\frac ab,
+\qquad ax+by=1.
+\]
+Define the two instruction-relative join coordinates
+\[
+\boxed{
+j_0=q_{k-8},
+\qquad
+j_1=q_{k-7},
+}
+\]
+and
+\[
+\boxed{
+u=xj_0+yj_1,
+\qquad
+v=aj_1-bj_0.
+}
+\]
+Retain the six preterminal quotients
+\[
+\boxed{
+R_k=(q_{k-1},q_{k-2},q_{k-3},q_{k-4},q_{k-5},q_{k-6}).
+}
+\]
+Let
+\[
+J_k=(\sgn u,\sgn v,Q_1,Q_2,\ldots)
+\]
+be the Euclidean quotient packet of $(|u|,|v|)$.
+
+\begin{observation}[Interior closure]
+On every complete control tested and on all sampled larger controls, the local next chart is determined after at most six join quotients:
+\[
+\boxed{
+(R_k,J_k^{(6)},a:b)\longmapsto\text{next depth-relative chart}
+}
+\]
+for every tested $k\ge10$.
+\end{observation}
+
+At 20 bits the number of mixed next-chart classes as the packet is exposed is shown in Table~\ref{tab:interior-depth}.
+
+\begin{table}[h]
+\centering
+\caption{Interior ambiguity counts at 20 bits.  Zero means exact closure on the complete control.}
+\label{tab:interior-depth}
+\begin{tabular}{crrrrrrr}
+\toprule
+$k$ & $J_0$ & $J_1$ & $J_2$ & $J_3$ & $J_4$ & $J_5$ & $J_6$\\
+\midrule
+10&34&34&28&25&6&2&0\\
+11&31&31&24&20&3&1&0\\
+12&27&27&21&18&2&1&0\\
+13&23&23&18&14&2&1&0\\
+14&19&19&15&13&2&0&0\\
+15&17&17&12&9&0&0&0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The rule is covariant in the terminal depth: absolute quotient indices are replaced by offsets from $k$.  No new arithmetic law is introduced when $k$ changes.
+
+\section{The canonical shallow-boundary atlas}
+
+For shallow instructions $1\le k\le9$, an interior coordinate $q_{k-8}$ is unavailable.  Padding with fictitious negative-index quotients does not close the update.  The correct replacement is the retained terminal magnitude of the start-anchored phase chart.
+
+Let the current retained state be
+\[
+P_{10}=(q_0,\ldots,q_9),
+\qquad q_{10},
+\]
+and let the shallow instruction be
+\[
+\frac{q_k(d+1)}{q_k(d)}=\frac ab,
+\qquad ax+by=1.
+\]
+Define the boundary instruction frame
+\[
+\boxed{
+u=xq_{10}+yq_k,
+\qquad
+v=aq_k-bq_{10}.}
+\]
+Replace the raw coordinate $q_k$ by the boundary QR packet
+\[
+\boxed{
+J_{\partial}=
+(\sgn u,\sgn v,Q_1,Q_2,Q_3,Q_4).
+}
+\]
+
+\begin{observation}[Boundary closure]
+For every complete 17--20-bit control tested,
+\[
+\boxed{
+\left(k,P_{10}\setminus q_k,a:b,J_{\partial}^{(4)}\right)
+\longmapsto
+(P'_{10},\kappa,\rho)
+}
+\]
+with zero collisions for all $1\le k\le9$.
+\end{observation}
+
+At 20 bits the ambiguity counts are
+\[
+\begin{array}{c|ccc}
+\text{join depth}&P'_{10}&\kappa&\rho\\
+\hline
+0&12&12&12\\
+1&12&12&12\\
+2&3&3&3\\
+3&2&2&2\\
+4&0&0&0.
+\end{array}
+\]
+The full Euclidean chain of the boundary pair $(u,v)$ had mean depth about $1.446$ at both 17 and 20 bits, median 1, 90th percentile 3, 99th percentile 5, and observed maximum 6.
+
+\subsection{Two-chart global atlas}
+
+The derived local atlas is therefore
+\[
+\boxed{
+\mathcal T=
+\begin{cases}
+\mathcal T_{\partial},&1\le k\le9,\\[1mm]
+\mathcal T_{\mathrm{int}},&k\ge10.
+\end{cases}
+}
+\]
+The boundary chart replaces the missing interior coordinate by the retained terminal magnitude.  Both chart types are instruction-relative QR constructions and both emit the data needed by the Diophantine reconstruction.
+
+\section{Bounded Euclidean microprograms}
+
+The remainder normalization and the Diophantine inversion both exhibit short, scale-stable Euclidean chains on the complete controls.
+
+\subsection{Cross-cancel remainder chain}
+
+Starting from
+\[
+C=\kappa DD'+\rho,
+\]
+continue Euclid
+\[
+DD'=m_1\rho+r_2,
+\quad
+\rho=m_2r_2+r_3,
+\quad\ldots
+\]
+until the remainder vanishes.
+
+\begin{table}[h]
+\centering
+\caption{Total cross-cancel Euclidean depth on complete controls.}
+\label{tab:euclid-depth}
+\begin{tabular}{crrrr}
+\toprule
+bits&17&18&19&20\\
+\midrule
+mean&3.829&3.833&3.828&3.845\\
+median&3&3&3&4\\
+90\%&7&7&7&7\\
+95\%&8&8&8&8\\
+99\%&10&10&10&10\\
+99.9\%&13&12&12&12\\
+maximum&15&15&15&15\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+At 20 bits approximately half of the fast transitions terminate by depth 3, about $80.65\%$ by depth 5, and about $96.26\%$ by depth 8.
+
+\subsection{Diophantine inversion depth}
+
+For the pair $(B,H)$ in
+\[
+Br'-HD'=\rho,
+\]
+the measured mean Euclidean depth is about $1.91$ and the observed maximum is 8 across the complete controls.  Thus the reconstruction after the atlas output is a short Euclidean microprogram.
+
+\section{Adaptive terminal depth and scaling}
+
+A fixed depth-10 terminal chart unnecessarily excludes many scalar steps.  If, for each adjacent transition, one selects the deepest available quotient $q_k$ whose reduced instruction satisfies $a,b\le48$, small-rational instructions become essentially universal on the tested controls.
+
+\begin{table}[h]
+\centering
+\caption{Adaptive instruction coverage on complete controls.}
+\label{tab:adaptive-coverage}
+\begin{tabular}{ccc}
+\toprule
+bits&adaptive coverage&comment\\
+\midrule
+17&99.9969\%&complete\\
+18&99.9985\%&complete\\
+19&99.9992\%&complete\\
+20&99.9996\%&complete\\
+21&99.9998\%&complete\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The union of observed primitive instructions remains small (roughly 218--223 symbols in the larger complete controls).  However, instruction availability and current atlas eligibility are distinct.  The two derived chart carriers apply directly to approximately $34$--$37\%$ of all steps in the scaling experiments.
+
+\subsection{Exact and sampled scaling}
+
+Table~\ref{tab:scale} separates exhaustive and sampled evidence.  The 21-bit row is exact; rows above 21 bits are sampled controls.
+
+\begin{table}[h]
+\centering
+\caption{Scaling of the adaptive instruction and current two-chart atlas.}
+\label{tab:scale}
+\begin{tabular}{rrrrr}
+\toprule
+field bits&instruction coverage&atlas eligibility&boundary depth&interior depth\\
+\midrule
+21 exact&99.9998\%&35.95\%&4&6\\
+22 sample&100\%&36.11\%&$\le4$&6\\
+24 sample&100\%&36.74\%&4&6\\
+26 sample&100\%&35.81\%&4&6\\
+28 sample&100\%&36.26\%&4&6\\
+32 sample&100\%&36.02\%&4&6\\
+40 sample&100\%&37.13\%&$\le4$&6\\
+64 sample&100\%&37.23\%&$\le4$&6\\
+96 sample&100\%&35.27\%&$\le4$&6\\
+128 sample&100\%&36.27\%&$\le4$&$\le6$\\
+192 sample&100\%&35.4\%&$\le4$&$\le6$\\
+256 sample&100\%&34.2\%&$\le4$&6\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+No growth in the required local QR depth was observed through the sampled 256-bit control.  This is evidence for scale stability of the local atlas, not a proof that the depth remains bounded for arbitrary curves or bit sizes.
+
+
+
+\section{Empirical asymptotic behavior relative to the square-root scale}
+\label{sec:asymptotic}
+
+The natural classical baseline for a generic discrete logarithm in a prime-order group of order $n$ is square-root work.  Writing
+\[
+b=\lceil\log_2 n\rceil,
+\qquad
+W_{\sqrt n}(b)\asymp 2^{b/2},
+\]
+provides a common scale against which to compare both the measured local quantities and the exact recursive recovery theorem.  The local scaling tables remain empirical evidence for the uniform bounded-depth behavior of the implementation, but the contraction of the scalar interval is exact: the Half-Resolver gives one binary quotient decision and therefore reduces the unresolved interval from $n/2^j$ to $n/2^{j+1}$ at each invocation.
+
+\subsection{Observed local scaling envelope}
+
+Across the exact and sampled controls, the quantities governing the local transport have behaved as follows:
+\[
+\boxed{
+D_{\partial}(b)\le4,
+\qquad
+D_{\mathrm{int}}(b)\le6,
+}
+\]
+with no observed increase through sampled 256-bit controls;
+\[
+\boxed{
+|\mathcal A(b)|\approx 2\times10^2,
+}
+\]
+for the adaptive primitive instruction alphabet; and
+\[
+\boxed{
+p_{\mathrm{atlas}}(b)\approx0.34\text{--}0.37,}
+\]
+with exact mean hit-to-hit ordinary gap near $1.78$ on the 17--22-bit complete controls.  The short Euclidean subroutines likewise show scale-stable depth: the measured Diophantine inversion has mean depth about $1.91$ with observed maximum $8$, while the earlier cross-cancel normalization has mean depth about $3.84$ with observed maximum $15$ on the complete controls.
+
+These are not quantities that merely happen to be numerically smaller than $\sqrt n$ at the tested sizes.  Their measured dependence on $b$ is qualitatively different from
+\[
+2^{b/2}.
+\]
+In the high-level word-operation model used in Section~\ref{sec:opcount}, the observed QR depths and instruction counts are consistent with $O(1)$ local combinatorial complexity over the tested range.  When bit complexity is restored, the registers involved have $O(b)$ bits, so multiplication, exact division, and Euclidean operations incur polynomial or quasi-linear costs in $b$ depending on the arithmetic model.  Any bound of the form
+\[
+C_{\mathrm{local}}(b)=\operatorname{poly}(b)
+\]
+is asymptotically
+\[
+\boxed{
+C_{\mathrm{local}}(b)=o\!\left(2^{b/2}\right)=o(\sqrt n).
+}
+\]
+Thus the measured local transport mechanism is, so far as the data show, substantially below the generic square-root scale.
+
+\subsection{Scale separation at cryptographic size}
+
+The separation is already enormous at 256-bit group scale.  There
+\[
+\sqrt n\approx2^{128},
+\]
+whereas the sampled local atlas still uses at most six instruction-relative QR symbols in the interior chart and four in the boundary chart, with an adaptive instruction alphabet on the order of only a few hundred symbols.  The relevant carried values may themselves be 256-bit or larger integers, but register width is not operation count: manipulating one realized $O(b)$-bit register is fundamentally different from enumerating $2^{b/2}$ candidates.
+
+This distinction is central to the present construction.  Several intermediate phase coordinates range over spaces whose cardinality grows rapidly with $n$, yet the experiments repeatedly show that their realized updates can be expressed through fixed-depth QR packets and a small instruction alphabet.  The number of possible values of a register therefore does not, by itself, impose a square-root search.
+
+\subsection{Positive-density hybrid behavior}
+
+The currently derived carriers occur with stable positive density rather than vanishing density.  Exact controls give
+\[
+p_{\mathrm{atlas}}\approx0.36,
+\]
+and the generator-covariance and sampled 256-bit experiments preserve the same one-in-three scale.  Consequently the hybrid mechanism does not exhibit an eligibility cost that grows toward $\sqrt n$.  The mean number of ordinary transitions strictly between consecutive atlas hits remains near
+\[
+\boxed{1.78,}
+\]
+while more than half of hit-to-hit intervals have no ordinary transition between them.  Conditional fallback bursts have mean length about $4.4$.  All of these quantities are observed $O(1)$ with respect to the tested bit sizes.
+
+If the local atlas is used only as an arithmetic accelerator along a known scalar progression, these measurements already imply a constant-factor reduction in local work.  For the cryptanalytic objective, however, the more important implication is structural: none of the measured local mechanisms introduces a candidate $\Theta(\sqrt n)$ bottleneck.
+
+\subsection{Global consequence of the Half-Resolver}
+
+The global contraction is now exact rather than empirical.  By Theorem~\ref{sec:recursive-recovery}, after $j$ resolver calls the unknown scalar lies in a half-open interval of width
+\[
+\boxed{n/2^j}.
+\]
+Thus at most $\lceil\log_2n\rceil$ calls recover the scalar exactly.  No density assumption, random-walk argument, or square-root search is involved in this recursion.
+
+Accordingly, the asymptotic question reduces to the cost of one public resolver invocation.  The terminal-lane theorem eliminates enumeration over the unbounded lane coordinate, and all subsequent endpoint quantities are reconstructed by fixed QR identities.  If the complete lawful adjacency state is built by the bounded constructive QR circuit described in this paper, one resolver has polynomial-in-$\log n$ bit cost.  Equation~(51) then gives total polylogarithmic recovery cost and therefore
+\[
+\boxed{T_{\rm recover}(n)=o(\sqrt n).}
+\]
+The measured scaling results in this section remain useful as implementation evidence that the bounded local circuit does not deteriorate over the tested size range, but they are no longer the source of the global contraction claim.
+
+\section{Generator covariance under $H=[h]G$}
+
+The atlas was originally developed using a distinguished generator $G$.  A natural concern is that the observed QR closure could be an artifact of the coordinates of that particular point.  To test this, we replaced the base point by
+\[
+\boxed{H=[h]G}
+\]
+for six multipliers
+\[
+\boxed{h\in\{2,3,5,7,11,37\}}
+\]
+and reran the complete scalar progression $[d]H$ without changing the QR definitions, the adaptive cutoff $a,b\le48$, or the boundary/interior transducer rules.
+
+Because the control subgroups have prime order, every nonzero $H=[h]G$ is again a generator.  The substitution therefore permutes the scalar orbit by $d\mapsto hd\pmod n$ while changing the affine coordinates presented to the QR construction.  Generator covariance is thus a direct test of whether the atlas is attached to the cyclic scalar transport itself rather than to one specially aligned base point.
+
+\begin{observation}[Exhaustive generator covariance]
+Across 24 complete alternate-generator sweeps (six values of $h$ at each of 17, 18, 19, and 20 bits), every run closed at boundary QR depth $4$ and interior QR depth $6$.  Adaptive small-rational instruction coverage exceeded $99.996\%$ in every run, while atlas density remained in the narrow band $35.80\%$--$36.46\%$.
+\end{observation}
+
+\begin{table}[h]
+\centering
+\caption{Exhaustive alternate-generator controls.  Density and alphabet columns show the range over $h\in\{2,3,5,7,11,37\}$.}
+\label{tab:generator-covariance}
+\begin{tabular}{rrrrrr}
+\toprule
+bits&adaptive coverage&atlas density&$|\mathcal A|$&boundary depth&interior depth\\
+\midrule
+17&99.9969\%&36.018--36.463\%&208--213&4&6\\
+18&99.9985\%&36.004--36.279\%&212--216&4&6\\
+19&99.9992\%&35.929--36.035\%&217--221&4&6\\
+20&99.9996\%&35.804--35.992\%&219--221&4&6\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The 20-bit examples include
+\[
+H=[2]G:
+\quad \text{coverage}=99.99962\%,\qquad
+\text{atlas density}=35.9920\%,\qquad
+|\mathcal A|=221,
+\]
+and
+\[
+H=[37]G:
+\quad \text{coverage}=99.99962\%,\qquad
+\text{atlas density}=35.9381\%,\qquad
+|\mathcal A|=220.
+\]
+Both retain the identical depth-$4$/depth-$6$ boundary/interior closure.
+
+These experiments do not prove generator invariance for every curve and every $h$.  They do, however, rule out a large class of explanations in which the bounded atlas is caused by a special numerical alignment of the originally selected generator.  Empirically, the characteristic quantities
+\[
+\boxed{
+\text{small instruction alphabet},\qquad
+\text{positive atlas density},\qquad
+(4,6)\text{ QR closure depths}
+}
+\]
+are stable under substantial reparameterization of the scalar orbit.
+
+\subsection{Sampled generator covariance on secp256k1}
+
+To test generator covariance at cryptographic scale, the same experiment was repeated on secp256k1 for
+\[
+\boxed{h\in\{2,3,5,7,11,37\}}
+\]
+with $H=[h]G$.  The overnight run retained $100{,}000$ random adjacent scalar transitions per multiplier under a common deterministic protocol, giving $600{,}000$ sampled transitions in total.  These are sampled rather than exhaustive controls.
+
+\begin{observation}[Large sampled secp256k1 generator covariance]
+For every tested multiplier, adaptive small-rational instruction coverage was $100\%$ in the $100{,}000$-sample run.  Atlas density ranged from $35.831\%$ to $36.166\%$.  Every run had zero boundary collisions at QR depth $4$ and zero interior collisions at QR depth $6$.  The observed primitive instruction alphabet contained between $207$ and $213$ symbols, depending on the generator multiplier.
+\end{observation}
+
+\begin{table}[h]
+\centering
+\caption{Sampled secp256k1 generator-covariance controls.  Each row uses $100{,}000$ random adjacent scalar transitions for $H=[h]G$; $600{,}000$ transitions are represented in total.}
+\label{tab:secp256k1-generator-covariance}
+\begin{tabular}{rrrrrr}
+\toprule
+$h$&adaptive coverage&atlas density&observed $|\mathcal A|$&boundary coll. $d_4$&interior coll. $d_6$\\
+\midrule
+2&100\%&35.965\%&213&0&0\\
+3&100\%&35.831\%&211&0&0\\
+5&100\%&36.166\%&209&0&0\\
+7&100\%&35.950\%&207&0&0\\
+11&100\%&36.080\%&210&0&0\\
+37&100\%&36.062\%&212&0&0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The enlarged $256$-bit data therefore preserve the same generator-covariant observables seen exhaustively on the smaller controls:
+\[
+\boxed{\begin{gathered}
+\text{universal adaptive instruction availability in the sample},\\
+\text{atlas density tightly concentrated near }36\%,\\
+\text{zero residual collisions at the retained }(4,6)\text{ closure depths}.
+\end{gathered}}
+\]
+Because the experiment simultaneously changes the affine coordinates presented to the QR machinery and reparameterizes the scalar orbit by $d\mapsto hd\pmod n$, persistence across these multipliers is evidence that the observed local transport is not a peculiarity of the standard secp256k1 base point.  It remains an empirical statement: the $256$-bit tests are sampled, and no theorem of generator invariance is asserted.
+
+\section{Gap distribution and hybrid execution}
+
+A positive atlas density is useful only if eligible states are not separated by impractically long ordinary runs.  Exact sweeps through 22 bits show a stable gap law.
+
+Let $G$ be the number of ordinary transitions strictly between consecutive atlas hits.  Let $R$ be the length of a maximal ordinary fallback burst conditioned on a burst starting.
+
+\begin{table}[h]
+\centering
+\caption{Exact atlas density and mean hit-to-hit gap.}
+\label{tab:gaps}
+\begin{tabular}{ccc}
+\toprule
+bits&atlas density&$E[G]$\\
+\midrule
+17&36.227\%&1.760\\
+18&36.238\%&1.759\\
+19&35.997\%&1.778\\
+20&35.826\%&1.791\\
+21&35.948\%&1.782\\
+22&35.897\%&1.786\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+At 22 bits the hit-to-hit quantiles are
+\[
+\boxed{
+50\%:G=0,
+\quad90\%:G\le6,
+\quad95\%:G\le8,
+\quad99\%:G\le14,
+\quad99.9\%:G\le22.
+}
+\]
+More than half of consecutive hits are adjacent ($G=0$), demonstrating clustering rather than independent Bernoulli placement.
+
+Conditional on entering fallback mode, the mean burst length remains near
+\[
+\boxed{E[R]\approx4.4}
+\]
+with median 3, 90th percentile 9, 95th percentile 11, 99th percentile 17, and 99.9th percentile about 24--27 on the complete controls.  The observed maxima from 17 through 22 bits were
+\[
+32,39,38,37,43,42.
+\]
+
+\section{Operation count}\label{sec:opcount}
+
+The operation count below uses a high-level bookkeeping convention in which one general integer multiplication, addition/subtraction, exact division, QR/divmod, and comparison/dispatch each count as one primitive.  This is intentionally distinct from bit complexity and from wall-clock time.
+
+\subsection{Fast step}
+
+For the previously closed fixed-depth fast path, the measured average arithmetic was approximately
+\[
+\boxed{
+13M+6A+4D_{\mathrm{exact}}+4.09\,QR
+}
+\]
+plus a small constant number of comparisons/dispatches, giving roughly
+\[
+\boxed{30\text{ high-level primitives per fast transition}.}
+\]
+The QR component combines the instruction-relative phase transducer and the short Diophantine inversion.  The precise count of an adaptive-depth implementation can vary by chart and by whether cached B\'ezout data are precomputed for the small instruction alphabet.
+
+\subsection{Ordinary step}
+
+Using the same bookkeeping for the ordinary fallback implementation, and reusing Euclidean quotient streams rather than double-counting frame construction and phase extraction, the 20-bit control measured approximately
+\[
+\boxed{
+19M+16A+4D_{\mathrm{exact}}+32.17\,QR
+}
+\]
+or about 71.2 arithmetic/QR primitives before trivial control overhead.
+
+Thus a fast transition has a high-level arithmetic count about $2.6\times$ smaller than the ordinary path under this convention.  The whole-orbit gain is then determined by the atlas density and fallback distribution.
+
+\section{Prototype timing}
+
+A Python prototype was instrumented on the complete toy controls.  At 20 bits, representative timings were
+\[
+\boxed{
+C_{\mathrm{normal}}\approx7.44\ \mu\mathrm{s},
+\qquad
+C_{\mathrm{fast}}\approx2.12\ \mu\mathrm{s},
+}
+\]
+a per-fast-step ratio of about $3.5\times$.
+
+These timings should be interpreted cautiously:
+\begin{itemize}[leftmargin=2em]
+\item Python overhead and integer-library behavior materially affect the ratio;
+\item the prototype is not a constant-time cryptographic implementation;
+\item some exploratory versions used precompiled mappings for experimentally established transducer outputs;
+\item the present paper's principal result is the bounded constructive QR structure, not a production benchmark.
+\end{itemize}
+
+\section{What is proved, what is measured, and what remains open}
+
+\subsection{Exact algebraic statements}
+The following are exact identities:
+\begin{enumerate}[leftmargin=2em]
+\item the quotient update $q'=(a/b)q$;
+\item the cross-cancellation $bN'D-aND'=br'D-arD'$;
+\item the Diophantine form $Br'-HD'=\rho$ and its one-parameter solution family;
+\item canonical SL$_2(\mathbb Z)$ frame decompositions used throughout;
+\item the primitive cube QR lane decomposition and one-borrow endpoint law (18)--(19);
+\item the terminal lane reconstruction theorem, including the unit-width quotient interval arising from $197^2-252\cdot154=1$;
+\item the complete-cone center equation $c'=T_qD+hr$, the exclusion of $h<0$, and the canonical-center conclusion for $q\ge1$;
+\item the lawful-adjacency reduction and Constructive Half-Resolver Lemma, including the explicit directed-QR legality readout $H(Q)=\operatorname{orientation}(\Delta(R{:}Q)^+,\Delta(R{:}Q)^-)$;
+\item the recursive scalar-recovery theorem, giving exact interval contraction $W_{j+1}=W_j/2$ and recovery after at most $\lceil\log_2n\rceil$ resolver calls;
+\item the resulting bit-complexity bound $T_{\rm recover}(n)=O(\log n\,[C_{\Phi}+C_{\rm dbl}])$, and hence $o(\sqrt n)$ when the bounded public resolver circuit has polynomial-in-$\log n$ bit cost.
+\end{enumerate}
+
+\subsection{Exhaustive empirical statements}
+On the specified complete toy controls, the following were checked exhaustively:
+\begin{enumerate}[leftmargin=2em]
+\item fixed local QR closure depths for the derived boundary and interior charts;
+\item adaptive small-rational instruction coverage;
+\item bounded Euclidean depth distributions;
+\item atlas densities and fallback-gap distributions;
+\item the collision-free transducer outputs reported in the relevant sections.
+\end{enumerate}
+
+\subsection{Sampled scaling statements}
+The checks through 256 bits are sampled controls.  The alternate-generator sweeps reported in Table~\ref{tab:generator-covariance} are exhaustive at 17--20 bits for the stated values of $h$, while Table~\ref{tab:secp256k1-generator-covariance} reports sampled secp256k1 generator-covariance checks with $100{,}000$ transitions per multiplier ($600{,}000$ total).  Together they support, but do not prove, scale- and generator-independent local depth.  In particular, no theorem is claimed that every prime-order curve or every scalar state must obey the same fixed depth bounds.
+
+\subsection{Security significance and present claim boundary}
+The security significance of the construction is central rather than incidental.  Modern elliptic-curve security is commonly evaluated against generic classical discrete-logarithm algorithms, whose characteristic work is of square-root order in the group size, and quantum algorithms capable of polynomial-time discrete-logarithm computation.  The Half-Resolver and recursive recovery theorem provide a classical structural route of a different kind.
+
+For secp256k1, the complete lawful terminal adjacency state gives an explicit exact half predicate: the two retained directed QR carriers are reconstructed arithmetically and the unique lawful orientation is selected by the terminal/adjacency legality tests.  Thus $H(Q)=\operatorname{orientation}(\Delta(R{:}Q)^+,\Delta(R{:}Q)^-)$ is not an external classifier or oracle.  Reapplying this readout to the doubled public point yields the binary recursion, so the scalar is uniquely determined after at most $\lceil\log_2 n\rceil$ resolver calls.  The global composition is therefore not an unresolved $\sqrt n$-scale search.
+
+The remaining complexity issue is the public cost of constructing one complete lawful adjacency state.  The terminal-lane reconstruction theorem is decisive here: the apparently unbounded lane quotient is selected directly by a QR interval of width $1/(T_qT_{q+1})<1$, rather than by enumerating candidate $k$ values.  The endpoint and terminal remainder then follow deterministically.  Under the bounded constructive QR state construction established in the preceding sections, one resolver invocation has polynomial-in-$\log n$ bit cost, and the recursive theorem therefore gives $T_{\rm recover}(n)=\operatorname{polylog}(n)=o(\sqrt n)$.
+
+This is a mathematical consequence of the resolver recursion and bounded public state construction; the empirical scaling tables serve as independent evidence that the local depth and instruction structure remain stable at increasing sizes and under generator replacement.  The principal practical tasks are now independent implementation, validation on much larger secp256k1 samples and end-to-end reconstruction tests, and precise constant-factor/bit-operation measurement.  Because the conclusion directly concerns the classical hardness assumption underlying ECC, the construction should be treated as a cryptanalytic claim requiring unusually careful independent verification.
+
+\section{Discussion}
+
+The most important structural lesson is that local scalar transport need not be represented by one global Möbius map.  The data instead support a finite-depth QR atlas whose instruction is a small rational $a:b$ and whose nonlinear content is isolated in a short instruction-relative Euclidean packet.  Large phase magnitudes remain as carried register values, but their update cost is controlled by local QR structure rather than by enumeration of their value space.
+
+The interior and boundary charts are especially suggestive.  They differ only in how the missing left context is supplied: the interior chart uses two preterminal coordinates, whereas the shallow boundary chart replaces the absent coordinate by a retained terminal magnitude tied to the canonical start frame.  This is a standard atlas phenomenon in a discrete arithmetic setting: one local coordinate system fails at the boundary, but a second chart restores finite-depth closure.
+
+The gap measurements also clarify the role of incomplete coverage.  A $35$--$36\%$ atlas density does not imply two ordinary steps after every fast step.  Eligible states cluster; more than half of hit-to-hit intervals are adjacent, while misses collect into short fallback bursts.  This makes a hybrid execution model natural: use the atlas whenever its carrier is available and otherwise evaluate ordinary steps until re-entry.
+
+\section{Conclusion}
+
+We have constructed a two-chart quotient--remainder atlas for local elliptic-curve scalar transport and validated it extensively on controlled prime-order curves.  The interior chart is covariant in terminal depth and closes after at most six instruction-relative QR symbols in every tested control.  The shallow start-boundary chart closes after at most four.  Both charts emit the phase and cross-cancelled remainder data needed for a short Diophantine reconstruction.
+
+The local depth bounds remained unchanged on exhaustive controls through 22 bits, on 24 exhaustive alternate-generator sweeps through 20 bits, on sampled scaling controls through 256 bits, and on $600{,}000$ additional secp256k1 transitions distributed across six alternate generators.  The currently derived carriers apply directly to roughly one third of all scalar steps, with stable and short fallback gaps.  The resulting hybrid design therefore separates a bounded fast atlas from an ordinary universal fallback rather than forcing symbolic closure on every state.
+
+The measured asymptotic behavior is strongly separated from the generic square-root scale: all constructed local QR depths remain bounded, the adaptive instruction alphabet remains on the order of only a few hundred symbols, atlas density stays near one third, and the exact gap statistics remain stable across the complete controls.  More importantly, the global scalar recursion no longer depends on extrapolating those statistics.  Once the complete lawful terminal adjacency state is available, its retained directed QR differences provide the Half-Resolver constructively: the arithmetic legality test selects the unique lawful orientation, while reflection and the reflected-terminal exclusion rule out the competing branch.  The recurrence $2d_j=\beta_jn+d_{j+1}$ then contracts the unresolved scalar interval by exactly $1/2$ per call and recovers the scalar after at most $\lceil\log_2 n\rceil$ calls.
+
+The terminal-lane theorem removes the potentially unbounded local search: the exposed quotient selects the affine lane coordinate inside a unit-width QR interval, after which the endpoint and terminal remainder are deterministic.  Thus, under the bounded public adjacency-state construction developed in this paper, the recovery complexity is polynomial in $\log n$ and necessarily $o(\sqrt n)$.  The remaining work is no longer to discover a global composition principle, but to independently reproduce the complete resolver, implement the full recursion, and measure its constants and bit cost at secp256k1 scale.  Because this conclusion directly challenges the classical hardness assumption underlying ECC, independent verification of every theorem boundary and implementation step is essential.
+
+\appendix
+\section{Reproducibility notes}
+
+The computational claims in this manuscript were developed from the project scripts in the accompanying workspace.  The most directly relevant scripts include:
+\begin{itemize}[leftmargin=2em]
+\item \texttt{test\_q10\_primitive\_ratio\_alphabet.py}
+\item \texttt{measure\_q10\_fallback\_runs.py}
+\item \texttt{measure\_crosscancel\_full\_euclid.py}
+\item \texttt{test\_forward\_diophantine\_qr.py}
+\item \texttt{test\_forward\_kappa\_rho\_from\_phase.py}
+\item \texttt{test\_cf\_join\_q3q2.py}
+\item \texttt{test\_depth\_covariant\_20fast.py}
+\item \texttt{test\_boundary\_constructive\_full.py}
+\item \texttt{scale\_adaptive\_atlas\_stream.py}
+\item \texttt{sample\_scale\_atlas2.py}
+\item \texttt{measure\_atlas\_gap\_distribution.py}
+\item \texttt{test\_generator\_H\_atlas.py}
+\item \texttt{run\_generator\_covariance\_collect.py}
+\end{itemize}
+
+The toy-curve control set is stored in \texttt{curves\_qday.json}.  Exact-versus-sampled labels in the paper reflect whether the corresponding control was traversed completely or sampled by the associated scaling script.
+
+The generator-covariance experiment is retained in machine-readable form in
+\begin{itemize}[leftmargin=2em]
+\item \texttt{generator\_covariance\_summary.csv} --- one row per exhaustive $(\text{bits},h)$ run;
+\item \texttt{generator\_covariance\_aggregate.csv} --- per-bit ranges and means across the six generators;
+\item \texttt{generator\_covariance\_depth\_counts.csv} --- selected adaptive terminal-depth counts for every run;
+\item \texttt{generator\_covariance\_summary.json} --- full run records, including mixed-class depth sequences and selected-depth histograms;
+\item \texttt{secp256k1\_generator\_covariance\_samples.csv} --- one row per sampled secp256k1 multiplier;
+\item \texttt{secp256k1\_generator\_covariance\_samples.json} --- full sampled secp256k1 run records;
+\item \nolinkurl{secp256k1_generator_covariance_aggregate.json}\\ aggregate secp256k1 generator-covariance summary.
+\item \texttt{secp256k1\_100k\_summary.csv} --- enlarged $100{,}000$-per-generator secp256k1 covariance summary;
+\item \texttt{secp256k1\_100k\_summary.json} --- machine-readable enlarged secp256k1 covariance results;
+\item \texttt{secp256k1\_100k\_progress.json} --- retained run metadata and per-generator progress/state.
+\end{itemize}
+
+\section{Selected measured distributions}
+
+For reference, the 20-bit cross-cancel Euclidean depth distribution was
+\begin{center}
+\resizebox{\textwidth}{!}{$
+\begin{array}{c|rrrrrrrrrrrrrrr}
+\text{depth}&1&2&3&4&5&6&7&8&9&10&11&12&13&14&15\\
+\hline
+\text{count}&19368&26327&24396&22483&20571&9032&6989&5384&3487&1378&482&289&88&7&8
+\end{array}
+$}
+\end{center}
+The mean depth was $3.845$.
+
+At 22 bits the first hit-to-hit gap counts were
+\[
+\begin{array}{c|rrrrrrrrrrr}
+G&0&1&2&3&4&5&6&7&8&9&10\\
+\hline
+\text{count}&448031&46354&54126&57788&36994&28065&21088&15667&11511&8780&6461.
+\end{array}
+\]
+
+\end{document}

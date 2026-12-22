@@ -1,0 +1,437 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{microtype}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue
+}
+
+\newtheorem{definition}{Definition}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newtheorem{proposition}{Proposition}
+\newtheorem{conjecture}{Conjecture}
+\newtheorem{remark}{Remark}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\floor}[1]{\left\lfloor #1 \right\rfloor}
+
+\title{The Power-Shell Carry Law\\
+Root-Bounded Residual Channels for Multiplicative Factor Search}
+\author{Joseph Fredrickson}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Classical factor search often treats composite structure through divisibility sieves or square-centered coordinates. This paper develops a power-shell alternative. For an integer $N>1$ and an exponent $e\geq 2$, let $c_e=\floor{N^{1/e}}$. We prove that $N$ admits a canonical lower-shell decomposition
+\[
+  N=c_e^e+\kappa_e c_e+\rho_e,\qquad 0\leq \rho_e<c_e,
+\]
+where $\rho_e=N\bmod c_e$ is a root-bounded frontier residue and $\kappa_e$ is a strip carry. The maximum possible carry is governed exactly by the binomial carry polynomial
+\[
+  K_e(c)=\frac{(c+1)^e-c^e-1}{c}
+       =\sum_{j=1}^{e-1}\binom{e}{j}c^{j-1}.
+\]
+Thus increasing the factor-count power raises the carry layer by one polynomial degree while preserving the same bounded residual channel. This law is theorem-grade for all integers and all exponents. Its use as a factoring accelerator is presented as a deterministic research program: replace blind sieve enumeration with power-indexed shell states, residual channels, and verified boundary collapse. Returned factors are always certified by exact divisibility, while completeness and worst-case complexity remain empirical and conjectural.
+\end{abstract}
+
+\tableofcontents
+
+\section{Motivation}
+
+Fermat factorization searches for a square overshoot above an odd composite integer $N$:
+\[
+  N=A^2-B^2=(A-B)(A+B).
+\]
+This is effective when the two factors are near $\sqrt N$, but it gives a square-centered coordinate system even when the composite has three, four, or more factor components.
+
+The power-shell view begins from a different premise. If the object under examination behaves like a product of $e$ multiplicative components, then the natural lower boundary is not only the square shell $\floor{\sqrt N}^2$, but the completed lower power shell
+\[
+  \floor{N^{1/e}}^e.
+\]
+The key observation is that the surplus above this shell does not become arbitrary as $e$ increases. It decomposes into root-width carry strips plus a final bounded residue. The carry layer grows with $e$, but the final frontier residue remains a modular observable below the root.
+
+This paper formalizes that observation as the \emph{Power-Shell Carry Law}. The law itself is an elementary theorem. Its relevance to factoring is that it supplies a deterministic, power-indexed residual field from which correction terms and boundary probes may be generated. The goal is not to claim that sieves are already obsolete. The goal is to isolate a structural law strong enough to support a sieve-free research program.
+
+\section{Lower Power Shells}
+
+\begin{definition}[Power root and completed shell]
+Let $N>1$ and $e\geq 2$. Define the accessible lower power root
+\[
+  c_e(N)=\floor{N^{1/e}}.
+\]
+The completed lower $e$-power shell is
+\[
+  P_e(N)=c_e(N)^e.
+\]
+When the value of $N$ is clear, we write $c$ for $c_e(N)$.
+\end{definition}
+
+\begin{definition}[Shell surplus]
+The shell surplus at power $e$ is
+\[
+  \Delta_e(N)=N-c_e(N)^e.
+\]
+Because $c_e^e\leq N<(c_e+1)^e$, this surplus satisfies
+\[
+  0\leq \Delta_e(N)<(c_e+1)^e-c_e^e.
+\]
+\end{definition}
+
+\begin{definition}[Strip carry and frontier residue]
+Decompose the surplus into strips of width $c_e$:
+\[
+  \Delta_e(N)=\kappa_e(N)c_e(N)+\rho_e(N),\qquad 0\leq \rho_e(N)<c_e(N).
+\]
+The integer $\kappa_e$ is the \emph{strip carry}. The integer $\rho_e$ is the \emph{frontier residue}.
+\end{definition}
+
+\begin{definition}[Power-shell state]
+The power-shell state of $N$ at exponent $e$ is
+\[
+  \mathcal S_e(N)=(e,c_e,c_e^e,\Delta_e,\kappa_e,\rho_e).
+\]
+For factor search, this state should be interpreted as a power-indexed measurement of $N$, not as an assumed factorization of $N$.
+\end{definition}
+
+\section{The Power-Shell Carry Law}
+
+\begin{theorem}[Power-Shell Carry Law]
+Let $N>1$, let $e\geq 2$, and let $c=\floor{N^{1/e}}$. Then there exist unique integers $\kappa_e$ and $\rho_e$ such that
+\[
+  N=c^e+\kappa_e c+\rho_e,\qquad 0\leq \rho_e<c.
+\]
+Moreover,
+\[
+  \rho_e=N\bmod c
+\]
+and
+\[
+  0\leq \kappa_e\leq K_e(c),
+\]
+where
+\[
+  K_e(c)=\frac{(c+1)^e-c^e-1}{c}
+       =\sum_{j=1}^{e-1}\binom{e}{j}c^{j-1}.
+\]
+\end{theorem}
+
+\begin{proof}
+By definition, $c^e\leq N<(c+1)^e$. Set $\Delta_e=N-c^e$. Euclidean division of $\Delta_e$ by $c$ gives unique integers $\kappa_e$ and $\rho_e$ satisfying
+\[
+  \Delta_e=\kappa_e c+\rho_e,\qquad 0\leq \rho_e<c.
+\]
+Therefore
+\[
+  N=c^e+\kappa_e c+\rho_e.
+\]
+Since $c^e\equiv 0\pmod c$, we have
+\[
+  \rho_e\equiv N\pmod c.
+\]
+The range $0\leq \rho_e<c$ makes this residue exactly $N\bmod c$.
+
+For the carry bound, use
+\[
+  0\leq \Delta_e\leq (c+1)^e-c^e-1.
+\]
+Since $\kappa_e=\floor{\Delta_e/c}$,
+\[
+  \kappa_e\leq \floor{\frac{(c+1)^e-c^e-1}{c}}.
+\]
+Expanding binomially,
+\[
+  (c+1)^e-c^e-1=\sum_{j=1}^{e-1}\binom{e}{j}c^j.
+\]
+Dividing by $c$ gives
+\[
+  K_e(c)=\sum_{j=1}^{e-1}\binom{e}{j}c^{j-1},
+\]
+which is an integer polynomial. This proves the stated bound.
+\end{proof}
+
+\begin{proposition}[Tightness]
+For every $e\geq 2$ and every $c\geq 1$, the carry bound is sharp.
+\end{proposition}
+
+\begin{proof}
+Set
+\[
+  N=(c+1)^e-1.
+\]
+Then $\floor{N^{1/e}}=c$, and
+\[
+  \Delta_e=N-c^e=(c+1)^e-c^e-1=cK_e(c).
+\]
+Hence $\rho_e=0$ and $\kappa_e=K_e(c)$.
+\end{proof}
+
+\begin{corollary}[Carry degree]
+For fixed $e$, the carry capacity has polynomial degree $e-2$ in $c$:
+\[
+  K_e(c)=e c^{e-2}+O(c^{e-3}).
+\]
+Thus each increase in reference power raises the carry layer by one polynomial degree, while the frontier residue remains bounded by $c$.
+\end{corollary}
+
+\section{Explicit Low-Power Cases}
+
+The first cases explain the empirical behavior observed in square, cube, and fourth-power samples.
+
+\begin{center}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Reference power & Shell & Carry capacity & Frontier residue \\
+\midrule
+$e=2$ & square & $K_2(c)=2$ & $0\leq \rho_2<c$ \\
+$e=3$ & cube & $K_3(c)=3c+3$ & $0\leq \rho_3<c$ \\
+$e=4$ & fourth power & $K_4(c)=4c^2+6c+4$ & $0\leq \rho_4<c$ \\
+$e$ & $e$-power & $K_e(c)=\sum_{j=1}^{e-1}\binom{e}{j}c^{j-1}$ & $0\leq \rho_e<c$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+This table is the main structural message. The residual channel is stable across power. The carry layer is what scales.
+
+\section{Factor Count as a Reference Power}
+
+Suppose $N$ is a product of $e$ factors,
+\[
+  N=f_1f_2\cdots f_e.
+\]
+The Power-Shell Carry Law does not require knowing these factors. It applies to every $N$ and every $e$. However, when the reference power matches the number of multiplicative components under investigation, the lower shell $c_e^e$ becomes a natural symmetric baseline for the product.
+
+This gives a clean interpretation:
+
+\begin{itemize}[leftmargin=1.5em]
+\item Semiprimes are naturally read through the square shell.
+\item Triprimes are naturally read through the cube shell.
+\item Four-factor composites are naturally read through the fourth-power shell.
+\item General $e$-factor composites are naturally read through the $e$-power shell.
+\end{itemize}
+
+The factor-count layer does not change the kind of terminal residual. It changes the number and growth rate of carry strips needed before that terminal residual is reached.
+
+\section{Empirical Validation on Generated Multiprime Samples}
+
+The theorem above does not need empirical support. The data matter because they show that the same law remains visible in the generated multiplicative samples and that the carry layer behaves exactly as predicted.
+
+The following three data sets were checked:
+
+\begin{itemize}[leftmargin=1.5em]
+\item \texttt{semiprime\_square\_info\_all\_with\_log\_2.csv}
+\item \texttt{multiprime\_power\_info\_all.csv}
+\item \texttt{Pasted text.txt}, containing the quarterprime fourth-power sample
+\end{itemize}
+
+For each row, the following identities were verified directly:
+\[
+  \texttt{lower\_power}=c^e,
+\]
+\[
+  \texttt{delta\_from\_lower\_power}=N-c^e,
+\]
+\[
+  \texttt{remainder\_mod\_root}=N\bmod c,
+\]
+\[
+  \Delta_e=\kappa_e c+\rho_e,
+\]
+with $\kappa_e=\texttt{quotient\_by\_root}-c^{e-1}$.
+
+\begin{center}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Data set & $e$ & Rows & Root range & Max $\kappa$ & Max $K_e(c)$ & Max $\rho/c$ \\
+\midrule
+Semiprime square & 2 & 4,924 & 3--531 & 1 & 2 & 0.9977 \\
+Triprime cube & 3 & 171,700 & 2--541 & 1,527 & 1,626 & 0.9981 \\
+Quarterprime fourth power & 4 & 5,270 & 2--14 & 758 & 872 & 0.9286 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The fourth-power sample contains a row that reaches the theoretical fourth-power carry bound exactly:
+\[
+  N=38415=3\cdot 5\cdot 13\cdot 197,
+\]
+with
+\[
+  c=13,
+\]
+\[
+  \Delta_4=9854,
+\]
+\[
+  \rho_4=0,
+\]
+and
+\[
+  \kappa_4=758=K_4(13)=4\cdot 13^2+6\cdot 13+4.
+\]
+This row demonstrates that the fourth-power carry layer is not merely a loose theoretical envelope. In the sampled four-factor data, the quadratic carry capacity is actually attained.
+
+\section{Implications for Factor Search}
+
+The Power-Shell Carry Law suggests a different search architecture from classical sieving.
+
+A sieve eliminates candidate divisors by modular tests against many small primes. A power-shell method instead measures $N$ through one or more power-indexed shell states and generates correction targets from the root-bounded residual channel.
+
+The guiding principle is:
+
+\begin{quote}
+Do not enumerate divisors blindly. Measure the completed lower shell, decompose its surplus into carry strips and a frontier residue, and use those residues to steer verified boundary probes on the original integer.
+\end{quote}
+
+The important certification rule is unchanged:
+\[
+  \text{a factor is accepted only if }N\bmod d=0.
+\]
+Thus the method can be aggressive in generating candidate boundaries while remaining conservative in what it returns.
+
+\section{Power-Shell Boundary Probing}
+
+Let $N$ be fixed. Choose a boundary exponent $b$, usually $b=2$, and define
+\[
+  C=\floor{N^{1/b}}.
+\]
+For a displacement $D\geq 0$, define the lower and upper boundary probes
+\[
+  L(D)=C-D,
+\]
+\[
+  U(D)=C+D.
+\]
+The verified residual tests are
+\[
+  R_-(D)=N\bmod L(D),
+\]
+\[
+  R_+(D)=N\bmod U(D),
+\]
+whenever the divisors are greater than $1$.
+
+A power-shell correction stream can be formed by evaluating $\mathcal S_e(T)$ on a sequence of correction targets $T$ and using combinations of $c_e(T)$, $\kappa_e(T)$, and $\rho_e(T)$ to update $D$.
+
+\subsection*{Basic deterministic probe}
+
+\begin{enumerate}[leftmargin=1.5em]
+\item Input $N$, a boundary exponent $b$, a set of reference powers $E$, and a maximum depth.
+\item Set $C=\floor{N^{1/b}}$ and initialize a displacement $D_0$.
+\item For each reference power $e\in E$, compute $\mathcal S_e(T_t)$ for the active correction target $T_t$.
+\item Generate a deterministic correction atom $g_t$ from the shell state, for example $g_t=c_e+\rho_e$, $g_t=\rho_e+1$, or a selected function of $(c_e,\kappa_e,\rho_e)$.
+\item Update $D_{t+1}=D_t+g_t$ or branch over a controlled set of signed updates.
+\item Test $N\bmod(C-D_{t+1})$ and $N\bmod(C+D_{t+1})$.
+\item Return a factor only when one of these residuals is zero.
+\end{enumerate}
+
+This is not yet a complete algorithmic theorem. It is the deterministic framework in which the power-shell law can be exploited.
+
+\section{Toward Sieve-Free Factoring}
+
+The strongest possible goal is to replace sieve enumeration with structural residual propagation. This paper does not prove that goal. It does, however, identify why such a program is plausible enough to test seriously.
+
+\begin{enumerate}[leftmargin=1.5em]
+\item The residual channel $\rho_e=N\bmod \floor{N^{1/e}}$ exists for every power $e$.
+\item The residual channel remains bounded below the root at every power.
+\item The carry growth is not arbitrary; it is exactly governed by a binomial polynomial.
+\item Power increases produce predictable carry-degree increases.
+\item Every proposed factor can still be verified by one exact modular divisibility test.
+\end{enumerate}
+
+A sieve-free method would need to show that these structured shell states generate sufficiently few boundary probes, or sufficiently strong directional signals, to outperform or replace standard sieving in relevant regimes.
+
+\begin{conjecture}[Power-adaptive residual factoring]
+Let $N$ be an odd composite with $e$ significant multiplicative components. There exists a deterministic power-adaptive correction rule using shell states $\mathcal S_j(N)$ for $2\leq j\leq e$ such that the resulting boundary displacement sequence reaches a nontrivial factor boundary in substantially fewer probes than blind divisor enumeration.
+\end{conjecture}
+
+\begin{conjecture}[Sieve-free residual sufficiency]
+For broad families of composites, small-prime sieve elimination can be replaced by a finite set of power-shell residual channels and verified boundary probes, without losing practical factor recovery performance.
+\end{conjecture}
+
+These conjectures are intentionally stated as research targets, not as proved theorems.
+
+\section{Validation Protocol}
+
+The next stage should test the factoring consequences separately from the structural theorem.
+
+\subsection*{Structural validation}
+
+For sampled composites and sampled powers $e$, verify:
+\[
+  N=c_e^e+\kappa_e c_e+\rho_e,
+\]
+\[
+  \rho_e=N\bmod c_e,
+\]
+\[
+  0\leq \kappa_e\leq K_e(c_e).
+\]
+This validation is expected to pass universally because it follows from the theorem.
+
+\subsection*{Search validation}
+
+For proposed correction rules, record:
+
+\begin{itemize}[leftmargin=1.5em]
+\item number of boundary probes,
+\item number of modular tests,
+\item depth until factor recovery,
+\item comparison against Fermat steps,
+\item comparison against trial division or sieve-assisted baselines,
+\item behavior on primes and non-collapsing composites,
+\item sensitivity to using wrong reference powers.
+\end{itemize}
+
+\subsection*{Failure validation}
+
+A serious factoring paper must also preserve failures. If a residual stream diverges, cycles, or fails to collapse within a depth budget, that trace is data. The method should distinguish productive residual descent from unproductive residual motion.
+
+\section{Limitations}
+
+The Power-Shell Carry Law is exact. The factoring interpretation is not yet complete.
+
+The following claims are not proved here:
+
+\begin{itemize}[leftmargin=1.5em]
+\item that the method factors every composite efficiently,
+\item that it replaces all sieves in practice,
+\item that a single correction rule is optimal,
+\item that the correct factor count is always knowable in advance,
+\item that residual decrease is a guaranteed monotone path to divisibility.
+\end{itemize}
+
+The paper proves the shell law and frames a deterministic research program. It does not pretend that empirical acceleration is already a worst-case complexity theorem.
+
+\section{Conclusion}
+
+The power-shell decomposition
+\[
+  N=c_e^e+\kappa_e c_e+\rho_e
+\]
+reveals a simple but powerful invariant. Across square, cube, fourth-power, and general $e$-power shells, the frontier residue remains root-bounded:
+\[
+  0\leq \rho_e<c_e.
+\]
+What scales with increasing power is the carry layer:
+\[
+  \kappa_e\leq K_e(c_e)=\sum_{j=1}^{e-1}\binom{e}{j}c_e^{j-1}.
+\]
+Therefore, higher factor count does not destroy the residual structure. It only increases the polynomial depth of the carry layer before the bounded frontier residue is reached.
+
+This is the mathematical basis for power-indexed residual factoring. Whether it can eliminate sieves entirely is an empirical and algorithmic question. The law proved here gives that question a precise form.
+
+\end{document}

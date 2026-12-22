@@ -1,0 +1,129 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=0.76in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,mathtools,microtype,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=blue}
+\newtheorem{theorem}{Theorem}
+\newtheorem{remark}{Remark}
+\newcommand{\Fp}{\mathbb{F}_p}
+\newcommand{\QQ}{\mathrm{QR}}
+\title{Coefficient-Only Complementary-Norm Doubling\\\large A Source-Atom-Free Update for Recursive Cross-Order Bridges}
+\author{Causal Mathematics --- constructive polynomial transport audit}
+\date{October 22, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We derive an exact coefficient-only update of the source polynomial and its signed complementary-norm pair for $E_b:y^2=x^3+b$ over a prime field. The retained state consists of the degree-$m$ monic source polynomial $F_m$, the known anchor $U_m=[m]G$, and, for cross-order evaluation, corresponding target anchors at powers of two. A homogeneous Horner construction yields the complete quadratic-algebra norm pair without revisiting any of the $m$ individual generator source atoms. Its norm and a formal-derivative normalizer recover $F_{2m}$ through an exact polynomial quotient. Thirty-nine doubling stages across five curves, including secp256k1, agree with two independently constructed oracles; four cross-order conditional bridges produce 1,536 correct signed point reports and 160 outside-block rejections. The evaluated implementation uses $O(m^2)$ elementary coefficient operations and $O(m)$ state size per level; thus the construction removes source-atom enumeration, not growing coefficient work or the bounded-domain condition.
+\end{abstract}
+
+\section{Typed source data and the coefficient-state problem}
+Let $E_b:y^2=x^3+b$ over $\Fp$, let $G$ have odd prime order $n$, and assume $4m<n$, $m\geq1$, and $U_m=[m]G=(u,v)$ with $v\ne0$. Every field arithmetic producer $Z$ retains its division certificate $Z=qp+r$, $0\leq r<p$. Inverses are used only with nonzero remainders and carry a certificate $z\widehat z=1+qp$. Let
+\[
+F_m(X)=\prod_{j=1}^{m}(X-x_{[j]G})=\sum_{j=0}^{m}c_jX^j,\qquad c_m=1.
+\]
+The previous v44 atom procedure constructs the norm producer as $\prod_{j=1}^{m}(W_j-2vY)$ and accordingly visits the individual source abscissae. We instead accept only the coefficient packet $c_0,\ldots,c_m$ and the one known group anchor $U_m$. The old individual points are not inputs to the update.
+
+\section{Homogeneous rational-coordinate substitution}
+Work in the quadratic algebra $\Fp[X,Y]/(Y^2-X^3-b)$ and define
+\[
+\begin{split}
+t(X)&=(X-u)^2,\\
+s(X)&=uX(X+u)+2b,\\
+W(X,Y)&=s(X)-2vY.
+\end{split}
+\]
+For $P=(X,Y)$ away from $X=u$, the group-coordinate identity gives
+\[
+x_{P+U_m}=\frac{W(X,Y)}{t(X)}.
+\]
+The apparent rational expression is only a guide to the following \emph{entirely polynomial} producer:
+\begin{equation}
+\boxed{\mathcal H_m(X,Y)=\sum_{j=0}^{m}c_jW(X,Y)^jt(X)^{m-j}.}\tag{1}
+\end{equation}
+The right side involves no division by $t$, including at its zeros.
+\begin{theorem}[Coefficient-only norm doubling]
+For the stated source bounds, write $\mathcal H_m=A_m+B_mY$ and set
+\[
+\mathcal N_m=A_m^2-(X^3+b)B_m^2,\qquad
+K_m=-4v^2\bigl(F'_m(u)\bigr)^2.
+\]
+Here $F'_m$ denotes the formal polynomial derivative, not a limit. The nonzero $K_m$ has a certified field inverse, and the following quotient is exact with zero polynomial remainder:
+\begin{equation}
+\boxed{F_{2m}(X)=\frac{\mathcal N_m(X)}{K_m(X-u)^{2m-1}}.}\tag{2}
+\end{equation}
+The complete source and norm state updates as $(F_m,U_m)\mapsto (F_{2m},\mathcal H_m,U_{2m})$, where $U_{2m}=2U_m$. No individual $[j]G$ for $1\leq j<m$ is accessed.
+\end{theorem}
+\begin{proof}
+On regular points, (1) equals $t^m F_m(x_{P+U_m})$. Substituting the root factorization of $F_m$ gives
+\[
+\mathcal H_m(X,Y)=\prod_{j=1}^{m}\bigl(s(X)-x_{[j]G}t(X)-2vY\bigr),
+\]
+which is exactly the v44 complementary-norm pair, as a polynomial identity in the quadratic algebra. Its conjugate under $Y\mapsto-Y$ has the same old source factors with the opposite signed translation. The v44 complementary-norm identity consequently supplies
+\[
+\mathcal N_m(X)=K_m(X-u)^{2m-1}F_{2m}(X).
+\]
+Because $u=x_{[m]G}$ is a simple root of $F_m$, its formal derivative evaluates to
+\[
+F'_m(u)=\prod_{j=1}^{m-1}\bigl(u-x_{[j]G}\bigr).
+\]
+The displayed product establishes equality of the derivative normalizer with the v44 normalizer without computing that product. Distinct source abscissae and $v\ne0$ certify $K_m\ne0$. Both polynomial quotients and the field-unit inverse are therefore lawful with retained QR certificates. Point doubling obtains $U_{2m}$ independently of the individual sources.
+\end{proof}
+
+\section{Source-free executable recurrence}
+To implement (1), initialize $Z_m=1$ and $t_0=1$. For $k=m-1,m-2,\ldots,0$, perform
+\[
+t_{m-k}=t\,t_{m-k-1},\qquad
+Z_k=W Z_{k+1}+c_k t_{m-k}.
+\]
+At the end $Z_0=\mathcal H_m$. Represent every intermediate $Z=A+BY$ by two coefficient arrays and multiply using the fixed quadratic rule
+\[
+(A+BY)(C+DY)=(AC+(X^3+b)BD)+(AD+BC)Y.
+\]
+No inverse is taken in this Horner phase. Compute $\mathcal N_m$, divide exactly by $X-u$ a total of $2m-1$ times, and multiply by the certified inverse of $K_m$. Finally double the public anchor. This construction does not require a source-point orbit table or new Lagrange coefficients.
+
+\section{Independent exact audit and operation costs}
+The input data were the project's \texttt{curves\_qday.json} controls and secp256k1. For each stage the new state was first built using only $(F_m,U_m)$. \emph{After} construction, an independently generated orbit and the old source-atom implementation were used as oracles. All $F_{2m}$ polynomials and all $A_m,B_m$ coefficient packets matched exactly.
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Curve & Doubling stages & Largest constructed block \\
+\midrule
+17-bit $x^3+7$ & 8 & 256 \\
+17-bit $x^3+6$, different order & 8 & 256 \\
+18-bit $x^3+7$ & 8 & 256 \\
+19-bit $x^3+7$ & 8 & 256 \\
+secp256k1 & 7 & 128 \\
+\midrule
+Total & 39 & --- \\
+\bottomrule
+\end{tabular}
+\end{center}
+Using only preconstructed coefficient states and the power-of-two anchor dictionaries, the earlier conditional signed bridge was independently exercised on $17\to17$ (different order), $17\to18$, $17\to\mathrm{secp256k1}$ and $\mathrm{secp256k1}\to17$. It returned $1,536$ exact signed source points and rejected $160$ outside-block points, with no mismatches. The full orbit tables in the audit are used only to supply and check oracle query points, not by the bridge evaluator or source-state update.
+
+A matched QR-cut comparison against the existing labelled-atom product method on the 17-bit curve gave:
+\begin{center}
+\begin{tabular}{rrrc}
+\toprule
+Old width $m$ & Coefficient-only QR cuts & Atom-product QR cuts & Ratio \\
+\midrule
+8 & 2,317 & 1,050 & 2.21 \\
+16 & 8,981 & 3,816 & 2.35 \\
+32 & 35,365 & 14,150 & 2.50 \\
+64 & 140,357 & 53,636 & 2.62 \\
+128 & 559,237 & 207,106 & 2.70 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Both methods used the same elementary coefficient arithmetic. The atom-product measurement excludes the cost of obtaining the old source list as an input; the coefficient-only method does not need that list. \emph{In this implementation the coefficient-only method is slower and uses more QR cuts.} It eliminates an upstream data dependency, not the current arithmetic cost.
+
+\section{What has and has not become compressed}
+The state has a constant number of \emph{polynomial objects}, but its degree and coefficient count grow with $m$. The homogeneous Horner and exact-division implementation takes $O(m^2)$ elementary coefficient work, and at least $\Omega(m)$ coefficient writes are necessary if the full degree-$2m$ polynomial is explicitly output. For a recursive cross-order bridge, the target requires only its own power-of-two anchor sequence and the same source polynomial selectors as in the previous audit. The source-labelled transport is valid on the declared finite interval, not across unrestricted order wraparound.
+
+To obtain a genuinely sublinear update, one would need a factorized, straight-line, or resultant-based representation supporting \emph{both} next-stage construction and zero-safe evaluation without expanding all coefficients. Such a structure has not been derived or benchmarked here; retaining formal signed zeros and nonzero leading units is mandatory whenever shared factors are cross-cancelled. Hence (1)--(2) solve the \emph{atom-free state update} question, but not constant-width scalar transport or general discrete-logarithm inversion.
+
+\paragraph{Reproducibility.} Executables and output data:\par\smallskip
+\noindent\url{audit_compressed_v44_state_update.py}\par
+\noindent\url{benchmark_v44_state_atom_methods.py}\par
+\noindent\url{compressed_v44_state_update_stages.csv}\par
+\noindent\url{compressed_v44_state_update_audit.json}\par\smallskip
+\noindent Based on \emph{Complementary-Norm Doubling and Sublinear QR Evaluation of Source-Labelled Elliptic Progressions} (v44, October 22, 2026) and \emph{Recursive Cross-Order Source Bridges} (v2, October 22, 2026).
+\end{document}

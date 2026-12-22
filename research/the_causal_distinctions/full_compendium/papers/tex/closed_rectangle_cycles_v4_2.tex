@@ -1,0 +1,170 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.82in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,microtype,xcolor,hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue}
+\newcommand{\QRrem}{\operatorname{QRrem}}
+\newcommand{\phase}{\mathsf L}
+\newcommand{\FF}{\mathcal F}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\title{\textbf{Closed Four-Corner QR Networks at the secp256k1 Field Prime}\\[2pt]
+\large Complementary-divisor and sheared rectangle certificates (v4.2)}
+\author{Causal Mathematics Research Notes}
+\date{3 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We explicitly construct integer linear combinations of four near-square rectangle phase rows in which \emph{every} newly introduced producer and private-factor coordinate cancels. Sixteen complementary-divisor quartets reduce to the public $B$-hub; three further sheared quartets reduce to existing dyadic or quartic source rows, including one that cancels two formerly targeted primes simultaneously. All 76 new rectangle QR rows are audited against the 256-bit field prime using exact integer division. Projected rank remains unchanged after adjoining them to the v4.1 network. Thus exact closure is attained, while a \emph{new independent} absolute phase relation is not yet attained.
+\end{abstract}
+\section{Exact prime-boundary and phase frame}
+Write
+\[
+T=2^{128},\quad B=2^{32}+977=3^3\cdot23\cdot79\cdot87547,\quad p=T^2-B.
+\]
+For integer offsets $s,t$ strictly smaller than $T$ in absolute value, define the signed residual
+\[
+S_{st}=st-B+T(s-t),\qquad (T-s)(T+t)+S_{st}=p. \tag{1}
+\]
+Let $p-1=CQ$, where $C=564522$ is even and $Q$ is the certified large prime from the v4.1 audit. The complete QR remainder $g=\QRrem_p(2^C)$ has first return length $Q$. Define the phase of any integer $z$ coprime to $p$ by the unique $0\le \phase(z)<Q$ satisfying
+\[
+\QRrem_p(z^C)=\QRrem_p\bigl(g^{\phase(z)}\bigr).
+\]
+Every occurrence of $\phase$ below is a shorthand for this exact common-remainder certificate, not a supplied discrete-logarithm oracle. Multiplicativity gives $\phase(uv)=\phase(u)+\phase(v)+KQ$ for some integer quotient $K$. Because $C$ is even, $\phase(-z)$ and $\phase(z)$ are identical. Thus each signed rectangle in (1) supplies
+\[
+R_{st}:=\phase(T-s)+\phase(T+t)-\phase(|S_{st}|)=K_{st}Q.\tag{2}
+\]
+The $\phase(T-s)$ and $\phase(T+t)$ terms may be retained as \emph{opaque producer coordinates}: they need not be factored if they cancel in an integer row combination.
+
+\section{A closed four-corner construction with no private residuals}
+\begin{theorem}[Complementary-divisor rectangle closure]
+Choose positive integers $a,b$ with $ab=B$ and $a\ne b$. Set $\delta=b-a$. The four residuals obey
+\[
+\begin{aligned}
+S_{aa}&=-a\delta,& S_{bb}&=b\delta,\\
+S_{ab}&=-T\delta,& S_{ba}&=T\delta.
+\end{aligned}\tag{3}
+\]
+All producer coordinates and all prime factors of $\delta$ cancel in
+\[
+\boxed{R_{aa}+R_{bb}-R_{ab}-R_{ba}
+=256\phase(2)-3\phase(3)-\phase(23)-\phase(79)-\phase(87547)+KQ.}\tag{4}
+\]
+The right-hand side is the already known $B$-hub equation.
+\end{theorem}
+\begin{proof}
+The four factors in (3) follow by substitution of $ab=B$ in (1). In (2), $\phase(T-a)$ appears once with a positive and once with a negative coefficient, and likewise $\phase(T-b)$, $\phase(T+a)$, and $\phase(T+b)$. The remaining factor phases combine as
+\[
+-\phase(a\delta)-\phase(b\delta)
++\phase(T\delta)+\phase(T\delta)
+=2\phase(T)-\phase(ab)+KQ.
+\]
+The $\delta$ coordinate cancels twice, irrespective of its prime factorization. Substituting $T=2^{128}$ and $ab=B$ gives (4). The underlying integer determinant also certifies exactness:
+\[
+S_{aa}S_{bb}-S_{ab}S_{ba}
+=(T^2-B)\delta^2=p\delta^2.\tag{5}
+\]
+\end{proof}
+
+\subsection{Explicit 283-factor cancellation}
+Choose
+\[
+a=49059=3^3\cdot23\cdot79,\qquad b=87547,\qquad
+\delta=38488=2^3\cdot17\cdot283.
+\]
+The complete prime factorizations of the four absolute residuals are
+\[
+\begin{array}{rcl}
+|S_{aa}|&=&2^3 3^3 17\cdot23\cdot79\cdot283,\\
+|S_{bb}|&=&2^3 17\cdot283\cdot87547,\\
+|S_{ab}|&=&2^{131}17\cdot283,\\
+|S_{ba}|&=&2^{131}17\cdot283.
+\end{array}\tag{6}
+\]
+Consequently the $\phase(17)$ and $\phase(283)$ coefficients are $-1-1+1+1=0$. All four opaque 128-bit producer coordinates also cancel. The only survivors are the five known coordinates in (4). Numerically (5) has exact integer quotient $38488^2=1{,}481{,}326{,}144$ and remainder zero against $p$.
+
+\section{Sixteen closed quartets and three shared-prime overlaps}
+The full factorization $B=3^3\cdot23\cdot79\cdot87547$ has 32 positive divisors and hence 16 unordered complementary pairs. For every pair, we construct the four QR rows (2), verify the complete integer identity (1), factor only the at-most-32-bit displacement $|b-a|$, and check the cancellation vector exactly. The selected pairs below connect directly to private primes from the v4.0--v4.1 network.
+\begin{center}\small
+\begin{tabular}{@{}r r r l@{}}
+\toprule
+$a$ & $b$ & $\delta=b-a$ & Deliberately reused factor\\
+\midrule
+23 & 186737751 & 186737728 & 29\\
+207 & 20748639 & 20748432 & 47\\
+49059 & 87547 & 38488 & 283\\
+\bottomrule
+\end{tabular}
+\end{center}
+All 16 four-row combinations have precisely the same coefficient vector (4). Subtracting any two of them gives a genuine \emph{eight-rectangle integer null combination}, with zero coefficient on \emph{every} prime and opaque producer. In particular the 29--47, 47--283, and 29--283 contrasts passed independent exact coefficient checks. This is a constructed closed incidence network, not merely a connected graph.
+
+\section{The sheared construction closes onto a selected source row}
+There is a more general construction that does not stop at the $B$-hub.
+\begin{theorem}[Sheared rectangle closure]
+Choose $k$ with $0<k<T$ and any nonzero integers $u,v$ satisfying
+\[
+uv=B-k^2.\tag{7}
+\]
+Set $a=u-k$, $b=v+k$, and $\delta=a-b$. When these are lawful rectangle offsets, the four residuals factor \emph{exactly} as
+\[
+\begin{aligned}
+S_{aa}&=u\delta,& S_{bb}&=-v\delta,\\
+S_{ab}&=(T+k)\delta,&S_{ba}&=(k-T)\delta.
+\end{aligned}\tag{8}
+\]
+Consequently
+\[
+\boxed{R_{aa}+R_{bb}-R_{ab}-R_{ba}
+=\phase(T-k)+\phase(T+k)-\phase(|B-k^2|)+KQ.}\tag{9}
+\]
+Thus every newly introduced producer and every prime factor of $\delta$ disappears, while the right side is \emph{exactly} the existing diagonal rectangle row at offset $k$.
+\end{theorem}
+\begin{proof}
+Identity (7) gives $ab=B+k(a-b)$. Substituting this equality in (1) yields (8). All four producers cancel as in the preceding theorem, and the repeated factor $\delta$ disappears. The surviving factors are $|u|,|v|,T-k,T+k$, with $|uv|=|B-k^2|$. Equation (9) follows by exact phase addition, retaining its integer $Q$ quotient.
+\end{proof}
+
+Three independently audited choices give exact closures onto \emph{previously certified} diagonal rows:
+\begin{center}\small
+\begin{tabular}{@{}l r r r l@{}}
+\toprule
+Destination & $k$ & $u$ & $v$ & Newly introduced factors eliminated\\
+\midrule
+D14 & 16384 & 85670911 & 47 & 594709\\
+D26 & 67108864 & 899100685247 & $-5009$ & 47, 3187, 375097\\
+S30 & 3240000 & 388640927101 & $-27$ & 29, 47, 337, 105761\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example the D26 shear has $a=899033576383$, $b=67103855$, and
+\[
+\delta=898966472528=2^4\cdot47\cdot3187\cdot375097.
+\]
+Its four constructed rectangles close to the already certified 40-bit-factor D26 row: every factor introduced by the displacement is eliminated. The S30 shear similarly eliminates $29$ and $47$ \emph{simultaneously}. No full factoring of the newly introduced 128-bit producer integers is required.
+
+\section{Exact rank: closure versus new information}
+The exact sparse elimination uses integer coefficients and Euclidean inversion against the prime $Q$. Opaque producers are independent nuisance coordinates until eliminated. For a fixed target set $F$, the independent projected rank is
+\[
+\mathcal R_F=\operatorname{rank}_Q(M)-\operatorname{rank}_Q(M_{\mathrm{nuisance}}).\tag{10}
+\]
+The 16 complementary quartets alone contain 64 QR rows, full rank 49, nuisance rank 48, and \emph{one} projected equation: the already known $B$-hub.
+\begin{center}\small
+\begin{tabular}{@{}l r r r r@{}}
+\toprule
+Network & QR rows & Full rank & Nuisance rank & Projected rank\\
+\midrule
+v4.1, original 83 coordinates & 25 & 25 & 19 & 6\\
+Plus 76 new four-corner rows & 101 & 82 & 76 & \textbf{6}\\
+\midrule
+v4.1, original plus $B$-hub coordinates & 25 & 25 & 18 & 7\\
+Plus 76 new four-corner rows & 101 & 82 & 75 & \textbf{7}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Interpretation.} We have met the literal cancellation objective: private-factor coordinates disappear from explicit four-row combinations, with exact independent verifier checks. However, all resulting target rows are already implied by public equations or earlier source rectangles. The net new independent anchor rank is \emph{zero}. This is a testable obstruction for these selected constructions, not an impossibility statement about other rectangle families.
+
+\paragraph{Next independent-rank criterion.}
+To make closure yield a \emph{new} phase anchor, construct a four-row closure (9) with a target offset $k$ whose completely factored diagonal relation is \emph{not} in the span of the existing fixed-anchor system, and whose surviving factors lie in that fixed basis. Then the exact projected-rank difference in (10), rather than merely cancellation count, determines success.
+
+\paragraph{Reproducibility.} The companion Python audit \texttt{closed\_rectangle\_cycles\_v42.py} uses only integer \texttt{divmod}, repeated-square QR, small-integer trial factorization, the pre-existing certified factor lists for D14/D26/S30, and exact sparse rank elimination. The JSON includes each of the 16 four-corner products, the 283 cancellation certificate, the three sheared closures, and the original v4.1 projected-rank comparison. No unknown exponent, full power orbit, large polynomial, or general-purpose 128-bit factorization is used.
+\end{document}

@@ -1,0 +1,131 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.78in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array,longtable,microtype,xcolor,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=blue}
+\newtheorem{proposition}{Proposition}
+\newtheorem{observation}{Observation}
+\newcommand{\calE}{\mathcal{E}}
+\newcommand{\pr}{\operatorname{Rem}}
+\title{Coherent Two-Anchor Frequency Transport\\\large Exact Measurements at $Lp$, $Up$, and Consecutive $jp$ Boundaries}
+\author{Constructive arithmetic research note}
+\date{23 October 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We impose one coherent progression before measuring its projections at two fixed enlarged boundaries and at each consecutive moving boundary. Two explicitly distinguished systems are tested: an integer translation carrier, whose anchor-return periods are exactly $L$ and $U$, and a generator-coupled projective curve lift, whose independently constructed auxiliary components have different periods. The former exhibits an exact one-step anchor beat, while the latter shows a genuine recurring parity law with a single, non-reselected generator. Neither phase is presently extracted from an arbitrary public curve point. All equalities are expressed through exact integer equations and retained quotient/remainder witnesses.
+\end{abstract}
+
+\section{Fixed complementary anchors}
+Use the supplied small secp-form control
+\[
+ p=65647,\qquad n=65173,\qquad G=(12976,52834),\qquad E:\ y^2=x^3+7.
+\]
+Fix
+\[
+ L=16293,\quad U=48880,\quad L+U=n,\quad U=3L+1,\quad n=4L+1.
+\]
+The two integer boundaries and their common carrier are
+\begin{align*}
+ Lp&=1\,069\,586\,571,\\
+ Up&=3\,208\,825\,360,\\
+ M_0=pLU&=52\,281\,391\,590\,480.
+\end{align*}
+As $\gcd(L,U)=1$, the two reports are compatible projections of a single integer at $M_0$. Here and below $\pr_B(A)$ denotes the unique $R$ in the exact division $A=QB+R$, $0\le R<B$. No field reduction is silently substituted for a different integer boundary.
+
+\section{One shared integer translation carrier}
+Start at $z_0=0$ and apply the \emph{same} transition $z_{j+1}=z_j+p$, thus $z_j=jp$. Measure it separately at both anchors, not with independently chosen states:
+\[
+ jp=Lp\,q_{L,j}+r_{L,j}=Up\,q_{U,j}+r_{U,j},
+ \quad 0\le r_{L,j}<Lp,\quad 0\le r_{U,j}<Up.
+\]
+Write $a_j=r_{L,j}/p$ and $b_j=r_{U,j}/p$, which are integers because both boundary factors contain $p$. Their exact updates are
+\[
+ a_{j+1}=\begin{cases}a_j+1&a_j<L-1,\\0&a_j=L-1,\end{cases}\qquad
+ b_{j+1}=\begin{cases}b_j+1&b_j<U-1,\\0&b_j=U-1.\end{cases}
+\]
+\begin{proposition}
+The two first-return periods of these measured anchor channels are exactly $L$ and $U$; their joint first-return period is $LU$. The return events at $3L$ and $U$ are one step apart, as are the events at $4L$ and $n$.
+\end{proposition}
+\begin{proof}
+For $a_j=0$, the exact equation $jp=qLp$ is equivalent to $j=qL$; the least positive $j$ is $L$. The same argument gives $U$. The simultaneous return requires $j$ to be a common positive multiple of $L,U$; coprimality gives $LU$. The two beat gaps follow from $U=3L+1$ and $n=4L+1$.\qedhere
+\end{proof}
+\begin{center}\small
+\begin{tabular}{r r r l}
+\toprule
+Step $j$ & $a_j$ & $b_j$ & Event\\\midrule
+$16292$&16292&16292&before first $L$ return\\
+$16293$&0&16293&first $L$ return\\
+$32586$&0&32586&second $L$ return\\
+$48878$&16292&48878&one step before third $L$ return\\
+$48879$&0&48879&third $L$ return\\
+$48880$&1&0&first $U$ return\\
+$48881$&2&1&one step after $U$ return\\
+$65172$&0&16292&fourth $L$ return\\
+$65173$&1&16293&original $n$ boundary\\
+\bottomrule
+\end{tabular}
+\end{center}
+A sequential program checked $65\,176$ integer steps through $j=n+2$. The $L$ and $U$ phases and their carry events matched the two recurrence equations at every step. This proves a literal anchor-frequency law for the \emph{enlarged integer carrier}, not yet a way to attach its phase to an unspecified point $P=[d]G$.
+
+\section{One fixed generator-coupled projective lift}
+We next ask which patterns survive when an enlarged carrier must project to exactly the original curve progression. To avoid illicit affine inversions at nonunit denominators, use the homogeneous equation
+\[
+ \boxed{\ Y^2Z-X^3-7Z^3=MQ,\qquad Q\in\mathbb Z.\ }
+\]
+Represent a finite point by $(x:y:1)$ and the neutral point by $(0:1:0)$. The common carrier is $M_0=pLU$; for a moving boundary $jp$ use the common refinement
+\[
+ M_j=p\,\mathrm{lcm}(L,U,j).
+\]
+A single auxiliary generator is specified by its components at the prime-power factors of $M_j$:\begin{itemize}\setlength{\itemsep}{1pt}
+\item at $p$, the supplied point $G$;
+\item at $5431\mid L$, the public point $H=(1,195)$, of measured exact order $5439$;
+\item at each $2^e\mid M_j$, the order-two point $H_{2^e}=(\rho_e,0)$, where the unique odd $\rho_e$ satisfies $\rho_e^3+7=2^e k_e$; these points are compatible as $e$ increases;
+\item at every other prime-power factor, the neutral point $(0:1:0)$.
+\end{itemize}
+For each $j$, calculate the $j$th multiple \emph{of the same componentwise generator}, then construct the unique canonical-coordinate Chinese-remainder representative $(X_j:Y_j:Z_j)$ at $M_j$. This is one fixed progression, not a newly selected auxiliary point for each transition. Point addition is calculated in the two prime-field factors; the exact order-two and neutral components are advanced by their proved group laws. The resulting integer triple satisfies
+\[
+ Y_j^2Z_j-X_j^3-7Z_j^3=M_jQ_j
+\]
+and is primitive at every prime-power component. Its projections to $p$, $Lp$, $Up$, and $jp$ are mutually compatible.
+
+\begin{proposition}
+The projected generator order at $Lp$ is $\operatorname{lcm}(65173,5439)=354475947$; at $Up$ it is $\operatorname{lcm}(65173,2)=130346$. The original $p$-projection has period $65173$ in both cases.
+\end{proposition}
+\begin{proof}
+At a product of coprime prime-power boundaries, point equality holds componentwise. The $p$ component has order $65173$, the $5431$ component has order $5439$, the $2^e$ component has order $2$, and all others are neutral. The order of a product point is the least common positive multiple of its component orders.\qedhere
+\end{proof}
+
+\section{Sequential parity measurements and chart survival}
+At the even boundary $Up$, the homogeneous coordinate parity is intrinsic to the chosen primitive representatives up to odd-unit projective scaling. The $2^4$-component forces
+\[
+ \boxed{\quad j\ \text{odd}:\ (X_j,Y_j,Z_j)\text{ parity }101;
+ \qquad j\ \text{even}:\ 010.\quad}
+\]
+At the odd boundary $Lp$, the parity of \emph{canonical integer representatives} is recorded, but is not invariant under changing the representative by $Lp$. The intrinsic measured auxiliary coordinates at the $5431$ component instead follow the explicitly selected curve orbit.
+\begin{center}\small
+\begin{tabular}{r r r c c}
+\toprule
+$j$ & $5431$-component $(x,y)$ & its canonical $xy$ parity & $Up$ $XYZ$ parity & $jp$ $XYZ$ parity\\\midrule
+1&(1,195)&11&101&001\\
+2&(168,2185)&01&010&010\\
+3&(3702,1070)&00&101&101\\
+4&(3646,4678)&00&010&010\\
+5&(4910,2606)&00&101&001\\
+6&(3877,2975)&11&010&010\\
+7&(904,2537)&01&101&101\\
+8&(1785,5180)&10&010&010\\
+9&(1269,122)&10&101&011\\
+10&(3854,3509)&01&010&010\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first $64$ paired states passed exact cubic integer-identity and compatibility checks. All $64$ states have primitive projective triples at all three reported boundaries. The particular seeded progression gives $0$ affine charts at $Lp$, $0$ at $Up$, and $1$ among the moving $jp$ charts. This is a genuine chart-selection effect: the other states are valid projective points, not failures of the cubic. A requirement that every transported point remain affine would \emph{exclude this lawful coherent construction}. At $Up$, $32$ odd-step and $32$ even-step chart parities were measured.
+
+\section{Attachment test and precise limitation}
+The enlargement has multiple lawful phases above the \emph{same} original public point. At the common carrier, keep the $p$ component fixed at $G$, then independently choose either $H_{16}$ or the neutral point at $16$, and choose $H$, $-H$, or the neutral point at $5431$. All six combinations satisfy the homogeneous cubic equation and reduce to the same $G$ at $p$. Their $Up$ projective parities include both $101$ and $010$.
+
+Thus two results must be kept distinct. \emph{Measured and proved:} a single enlarged generator orbit yields exact, simultaneously compatible $Lp$, $Up$, and $jp$ patterns; the separate integer translation carrier has return periods exactly $L$ and $U$ and a one-step beat. \emph{Not established:} a public rule taking an arbitrary curve point $P$ to the unique phase on either enlarged orbit, without first knowing its source index. Additional constraints could define such a rule; this audit does not presume one.
+
+\paragraph{Replay.} The accompanying archive contains independent executable scripts for the additive anchor sequence, the single-seed projective curve progression, component-coordinate parity measurements, and the six-lift attachment counterexample, with CSV and JSON witnesses.
+\end{document}

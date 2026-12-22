@@ -1,0 +1,688 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,longtable,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{calc,arrows.meta,positioning,patterns,decorations.pathreplacing}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\usepackage{caption}
+\usepackage{subcaption}
+
+\definecolor{deepblue}{RGB}{28,78,121}
+\definecolor{softblue}{RGB}{225,238,249}
+\definecolor{softgray}{RGB}{245,245,245}
+\definecolor{darkred}{RGB}{145,30,30}
+
+\hypersetup{
+  pdftitle={Constructive Ring and Circle Closure - Draft v0.11},
+  pdfauthor={Joseph Fredrickson}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{hypothesis}[theorem]{Hypothesis}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{principle}[theorem]{Principle}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\oplusC}{\mathbin{\oplus_{\!C}}}
+\newcommand{\minusC}{\mathbin{\ominus_{\!C}}}
+\newcommand{\Tri}{\Delta_L}
+\newcommand{\Shell}{\mathcal{S}}
+\newcommand{\Core}{\mathcal{C}}
+\newcommand{\Ledger}{\Lambda}
+\newcommand{\Null}{0_{\mathrm{op}}}
+\newcommand{\Bnd}{\partial}
+
+\title{\textbf{Constructive Ring and Circle Closure}\\[3pt]
+\large Primitive Triangle Shells, Geometric Quotient--Remainder, Balanced Constraint Rings, and Constructive Circle Stabilization}
+\author{Joseph Fredrickson\\Independent Researcher\\Orem, Utah, USA\\\texttt{josephfredrickson@live.com}\\ORCID: 0009-0005-3327-4408}
+\date{Draft v0.11 -- July 10, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This paper rebuilds constructive ring and circle closure from fixed positive unit lines and the least balanced positive-area primitive, the complete regular triangle. No boundary line is divided and no primitive length tends to zero. A core is any simple closed polygonal ledger formed from complete equal-length constraints; regularity is not assumed. Complete regular triangles are propagated by full-edge adjacency to form finite inner, outer, and interstitial shell complexes. The universal incidence identity $3N=2I+P$ relates primitive-triangle count $N$, shared-edge count $I$, and exposed unit-boundary count $P$.
+
+The resulting shell state is expressed by exact quotient--remainder ledgers rather than fractional area. The first nonprimitive zero-remainder milestone is the six-triangle hexagon. More generally, the complete hexagonal shell of lattice level $q$ contains $6q^2$ primitive triangles and has $6q$ exposed unit edges, so its shell division state is $(q,0;6q)$. For an arbitrary $n$-constraint core, the line ledger $n=6q+r$ locates the construction between adjacent complete hexagonal milestones, while a separate triangle quotient records complete shell depth and whole-triangle residue.
+
+A balanced constraint ring is the equal-line closure whose hinge transition is distributed uniformly around the cycle; this is the constructive regular polygon target. The shell ledger then compares an arbitrary unbalanced core directly with its balanced target through whole-line remainder, whole-triangle packing difference, orientation residue, and the finite band between adjacent zero-remainder shell milestones. The constructive circle is not obtained by an $x\to0$ limit. It is defined as the stable lineage of balanced equal-unit rings for which the primitive-shell defect is eventually dominated by the completed shell construction. Under a fixed local-incidence bound, the unresolved shell contribution is boundary-order while the complete hexagonal comparison shell is quadratic in the completed quotient, yielding an integer-dominance theorem without infinitesimal primitives or a prior value of $\pi$.
+\end{abstract}
+
+\noindent\textbf{Keywords:} constructive geometry; primitive measure; unit line; regular triangle; shell complex; quotient--remainder; ring closure; regular polygon; constructive limit; circle class
+
+\tableofcontents
+
+\section{Introduction}
+A conventional circle limit is commonly described by increasing the number of polygon sides while allowing each side to become arbitrarily small. That account is unsuitable when the primitive line is an absolute completed contribution: a line may be copied, joined, reversed, and compared, but it is not replaced by an object of primitive count strictly between zero and one.
+
+The alternative developed here keeps the primitive line length $L$ fixed. Construction grows by adding complete constraints and complete area primitives. The least balanced positive-area closure sharing the same boundary primitive is the regular triangle. Finite polygonal cores can therefore be compared through the number, adjacency, orientation, and remainder of complete regular triangles admitted by their inner and outer shell relations.
+
+The essential transition is not
+\[
+L\longrightarrow 0.
+\]
+It is
+\[
+\text{completed constraint count exceeds every fixed count, while shell defect is dominated by completed construction.}
+\]
+The circle is consequently a stable constructive class of balanced finite rings, not a completed infinitary object inserted before the construction.
+
+This draft replaces the earlier span-first route with a shell-native route. The hinge ledger remains important, but its role is now to certify balanced orientation progression around a ring already grounded in primitive line and triangle construction.
+
+\section{Formal prerequisites and scope}
+This paper treats the Primitive Measure Theorem (PMT), Primitive Constructive Algebra (PCA), and finite quotient--remainder arithmetic as prerequisites \cite{PMT,PCA,QR}.
+
+\begin{principle}[Positive construction]
+A primitive constructive object is a positive completed contribution. The symbol $\Null$ records absence or non-invocation; it is not a positive object.
+\end{principle}
+
+\begin{principle}[Dimensional distinction]
+A complete line contributes one-dimensional extension and may participate in a boundary, but positive area begins only when a two-dimensional closure is completed. Under equal primitive boundaries and no privileged edge, the least balanced positive-area primitive is the complete regular triangle.
+\end{principle}
+
+\begin{principle}[Typed subtraction]
+Subtraction is retained as removal, opposition, or cancellation of supplied positive contributions. A negative scalar report is not treated as a primitive negative object.
+\end{principle}
+
+\begin{principle}[Ratio state]
+A ratio is represented first by a finite relation or quotient--remainder ledger. A field-valued fraction is a later report of that relation and does not divide a primitive object below one.
+\end{principle}
+
+\subsection{Scope and non-claims}
+\begin{enumerate}[label=NC\arabic*.,leftmargin=2.2em]
+\item No line length tends to zero.
+\item No circle, radius, angle measure, radian, or value of $\pi$ is used to generate the native shell construction.
+\item A core need not be regular. A rhombus, trapezoid, irregular equilateral polygon, or balanced regular polygon may all be admissible cores.
+\item The primitive shell uses only complete regular triangles and complete line residues. A boundary-crossed or unresolved primitive is retained as a whole ledger entry rather than cut.
+\item ``Nearest hexagonal quotient'' and ordinary quotient are distinct ledgers. The former measures deformation distance; the latter records completed construction history.
+\item The circle class defined here is relational. Because $L$ remains fixed while the constraint count grows, the native objects become larger rather than converging to one bounded embedded curve.
+\item Equality with conventional circumference-to-diameter $\pi$ is outside the native theorem chain and may be studied by a later projection theorem.
+\end{enumerate}
+
+\section{Primitive lines, area cells, and polygonal cores}
+
+\begin{definition}[Absolute unit-line event]
+Fix a positive primitive line length $L$. A unit-line event $\ell_L$ is a completed one-dimensional extension with two boundary incidences, an orientation state, and a construction history. Its opposite $-\ell_L$ is the same complete extension type with reversed orientation.
+\end{definition}
+
+\begin{definition}[Primitive regular triangle]
+Let $\Tri$ be the least balanced positive-area closure made from three complete unit-line events of length $L$. Its primitive area count is one.
+\end{definition}
+
+\begin{definition}[Equal-line core]
+An $n$-constraint core $C_n$ is a simple closed cyclic ledger
+\[
+C_n=(\ell_0,h_0,\ell_1,h_1,\ldots,\ell_{n-1},h_{n-1})
+\]
+with $n\ge3$, every $\ell_j$ a complete line of length $L$, and every $h_j$ a nonidentity hinge transition joining consecutive lines. No regularity is assumed.
+\end{definition}
+
+\begin{definition}[Balanced constraint ring]
+A balanced $n$-constraint ring $R_n$ is an equal-line core whose hinge transitions belong to one repeated positive orientation class $T_n$ of exact cyclic order $n$:
+\[
+T_n^n=I,
+\qquad
+T_n^j\ne I\quad(0<j<n).
+\]
+The repeated transition distributes closure uniformly around the boundary. Its conventional realization is the regular $n$-gon, but regularity is represented natively by equal line constraints and equal hinge progression.
+\end{definition}
+
+\begin{remark}
+The desired symmetric outcome is therefore always a balanced constraint ring. The shell construction does not assume that the starting core is regular; it supplies a literal comparison between the starting core and the balanced target having the same number of unit constraints.
+\end{remark}
+
+\section{Primitive triangle complexes}
+
+\begin{definition}[Admissible primitive-triangle complex]
+A finite primitive-triangle complex $K$ is a finite collection of copies of $\Tri$ satisfying:
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+\item every cell is complete;
+\item two cells may meet only in a complete shared edge, a complete vertex, or not at all;
+\item interiors do not overlap;
+\item a shared edge is oppositely oriented in the ledgers of the two incident cells;
+\item adjacency, orientation, source edge, and construction history are retained.
+\end{enumerate}
+\end{definition}
+
+\begin{definition}[Incidence counts]
+For a finite primitive-triangle complex $K$, let
+\begin{align*}
+N(K)&=\text{number of complete primitive triangles},\\
+I(K)&=\text{number of complete edges shared by two triangles},\\
+P(K)&=\text{number of exposed complete unit edges}.
+\end{align*}
+\end{definition}
+
+\begin{theorem}[Primitive triangle incidence identity]
+Every finite primitive-triangle complex satisfies
+\[
+\boxed{3N(K)=2I(K)+P(K).}
+\]
+\end{theorem}
+
+\begin{proof}
+Every triangle contributes three edge incidences, for a total of $3N(K)$. Every shared edge contributes two incidences and every exposed edge contributes one. Partitioning all incidences into shared and exposed classes gives the identity.
+\end{proof}
+
+\begin{remark}
+This identity is independent of regularity, global coordinates, and the number of boundary components. Simplified formulas involving cycle rank require additional connectivity and topology assumptions and are not used as universal identities.
+\end{remark}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.05,line cap=round,line join=round]
+\def\h{0.8660254}
+% triangle
+\begin{scope}[shift={(0,0)}]
+\draw[very thick] (0,0)--(1,0)--(.5,\h)--cycle;
+\node[below=5pt] at (.5,0) {$N=1,\ P=3$};
+\node[above=3pt] at (.5,\h) {triangle};
+\end{scope}
+% rhombus
+\begin{scope}[shift={(2.3,0)}]
+\draw[very thick] (0,0)--(1,0)--(1.5,\h)--(.5,\h)--cycle;
+\draw[thin] (1,0)--(.5,\h);
+\node[below=5pt] at (.75,0) {$N=2,\ P=4$};
+\node[above=3pt] at (.75,\h) {rhombus};
+\end{scope}
+% trapezoid
+\begin{scope}[shift={(5.2,0)}]
+\draw[very thick] (0,0)--(2,0)--(1.5,\h)--(.5,\h)--cycle;
+\draw[thin] (.5,\h)--(1,0)--(1.5,\h);
+\node[below=5pt] at (1,0) {$N=3,\ P=5$};
+\node[above=3pt] at (1,\h) {trapezoid};
+\end{scope}
+% hexagon
+\begin{scope}[shift={(9,0.25)}]
+\coordinate (O) at (0,0);
+\foreach \a in {0,60,...,300}{\coordinate (V\a) at (\a:1);}
+\draw[very thick] (V0)--(V60)--(V120)--(V180)--(V240)--(V300)--cycle;
+\foreach \a in {0,60,...,300}{\draw[thin] (O)--(V\a);}
+\node[below=11pt] at (0,-1) {$N=6,\ P=6$};
+\node[above=3pt] at (0,1) {first balanced shell};
+\end{scope}
+\end{tikzpicture}
+\caption{Complete primitive triangles form valid closures before global symmetry is reached. The rhombus and trapezoid are not failed regular polygons; they are complete finite triangle complexes. The six-triangle hexagon is the first nonprimitive milestone with equal primitive count and exposed-edge count.}
+\label{fig:first-complexes}
+\end{figure}
+
+\section{Inner, outer, and interstitial shells}
+
+\begin{definition}[Shell side]
+For an oriented boundary edge of a core, the inner side is the side selected by the core's closure orientation and the outer side is the opposite side. This local rule does not require a global ``up,'' ``down,'' or predeclared center.
+\end{definition}
+
+\begin{definition}[Admissible shell region]
+A shell region $\mathcal R$ is a finite closure ledger bounded by complete unit-line relations. It may be:
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+\item an inner region of a core;
+\item an outer band between a core and a declared comparison boundary;
+\item an interstitial region between two completed cores.
+\end{enumerate}
+The shell type is retained in the construction ledger.
+\end{definition}
+
+\begin{definition}[Admissible shell realization]
+An admissible shell realization of $\mathcal R$ is a primitive-triangle complex contained in $\mathcal R$ whose cells are connected to the declared seed boundary by a finite chain of full-edge adjacencies.
+\end{definition}
+
+\begin{definition}[Maximum shell count]
+Let $\mathfrak A(\mathcal R)$ be the finite family of admissible realizations generated by the declared finite frontier and collision rules. Define
+\[
+M_\Delta(\mathcal R)=\max_{K\in\mathfrak A(\mathcal R)}N(K).
+\]
+The word \emph{maximum} is essential: a merely maximal greedy realization may depend on attachment order and need not contain the greatest number of complete primitives.
+\end{definition}
+
+\begin{definition}[Geometric division state]
+Let $C$ have $P(C)=n$ exposed unit constraints, and let $M_\Delta(C)$ be the selected inner or outer shell count. Euclidean division of the whole-triangle count by the whole-line count gives
+\[
+M_\Delta(C)=q_\Delta(C)n+\tau_\Delta(C),
+\qquad
+0\le\tau_\Delta(C)<n.
+\]
+The geometric shell division state is
+\[
+\operatorname{ShellDiv}_\Delta(C)=\bigl(q_\Delta(C),\tau_\Delta(C);n\bigr).
+\]
+Here $q_\Delta$ counts complete boundary-equivalent shell levels and $\tau_\Delta$ is a whole-triangle remainder.
+\end{definition}
+
+\begin{remark}
+The line remainder, triangle remainder, and orientation residue are different types. They may be related only through an explicitly defined construction map; they are never added as though they were one scalar species.
+\end{remark}
+
+\section{Hexagonal zero-remainder milestones}
+
+\begin{definition}[Complete hexagonal shell]
+Let $H_q$ be the regular hexagonal triangle complex whose six boundary sides each contain $q$ unit edges, with $q\ge1$.
+\end{definition}
+
+\begin{theorem}[Hexagonal shell counts]
+For every $q\ge1$,
+\[
+P(H_q)=6q,
+\qquad
+N(H_q)=6q^2.
+\]
+The new layer from $H_q$ to $H_{q+1}$ contains
+\[
+N(H_{q+1})-N(H_q)=12q+6=6(2q+1)
+\]
+complete primitive triangles.
+\end{theorem}
+
+\begin{proof}
+The boundary has six sides of $q$ unit edges, hence $P(H_q)=6q$. The base shell $H_1$ contains six triangles. Passing from level $j$ to $j+1$ adds six strips of odd length $2j+1$, hence $6(2j+1)$ triangles. Therefore
+\[
+N(H_q)=6+\sum_{j=1}^{q-1}6(2j+1)
+=6\sum_{j=1}^{q}(2j-1)=6q^2.
+\]
+The layer formula follows by subtraction.
+\end{proof}
+
+\begin{corollary}[Zero-remainder shell division]
+Every complete hexagonal shell satisfies
+\[
+N(H_q)=qP(H_q),
+\]
+so
+\[
+\boxed{\operatorname{ShellDiv}_\Delta(H_q)=(q,0;6q).}
+\]
+\end{corollary}
+
+\begin{remark}
+The hexagon is not assumed as the universal desired shape. It is the first and simplest zero-remainder milestone produced by the primitive triangle's sixfold adjacency closure. Other balanced constraint counts are measured relative to these milestones and then deformed into their own regular closures.
+\end{remark}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.72,line cap=round,line join=round]
+\foreach \a in {0,60,...,300}{\coordinate (P2\a) at (\a:2);}
+\foreach \a in {0,60,...,300}{\coordinate (P3\a) at (\a:3);}
+\fill[softblue,opacity=.7] (P30)--(P360)--(P3120)--(P3180)--(P3240)--(P3300)--cycle;
+\fill[white] (P20)--(P260)--(P2120)--(P2180)--(P2240)--(P2300)--cycle;
+\draw[very thick,deepblue] (P20)--(P260)--(P2120)--(P2180)--(P2240)--(P2300)--cycle;
+\draw[very thick,darkred] (P30)--(P360)--(P3120)--(P3180)--(P3240)--(P3300)--cycle;
+\foreach \a in {0,60,...,300}{\draw[thin,gray] (0,0)--(P3\a);}
+\node at (0,0) {$H_q$};
+\node[darkred] at (0,-3.55) {next zero-remainder shell $H_{q+1}$};
+\node[deepblue] at (0,-2.35) {completed shell $H_q$};
+\draw[decorate,decoration={brace,amplitude=6pt},darkred] (3.2,0.1)--(2.1,0.1) node[midway,above=8pt] {$12q+6$ whole-triangle band};
+\end{tikzpicture}
+\caption{Adjacent complete hexagonal milestones. The finite shell band is retained as whole primitive triangles; it does not become an infinitesimal boundary.}
+\label{fig:hex-band}
+\end{figure}
+
+\section{Constraint quotient and deformation remainder}
+For an arbitrary $n$-constraint core, ordinary division by the first sixfold milestone gives
+\[
+n=6q_n+r_n,
+\qquad
+0\le r_n<6.
+\]
+
+\begin{definition}[Construction quotient]
+The pair $(q_n,r_n)$ is the ordinary sixfold construction quotient. It records $q_n$ complete six-constraint packets and $r_n$ additional complete lines.
+\end{definition}
+
+\begin{definition}[Nearest-milestone deformation state]
+Let
+\[
+d_6(n)=\min\{r_n,6-r_n\}.
+\]
+A signed nearest remainder may be retained as
+\[
+\widehat r_n=
+\begin{cases}
+r_n,&0\le r_n<3,\\
+\{+3,-3\},&r_n=3,\\
+r_n-6,&3<r_n<6.
+\end{cases}
+\]
+The two-valued state at $r_n=3$ retains the exact tie between the lower and upper milestones rather than resolving it arbitrarily.
+\end{definition}
+
+\begin{remark}
+The ordinary remainder is used for construction history. The nearest remainder is used for deformation cost. They are not interchangeable.
+\end{remark}
+
+\begin{definition}[Balanced deformation]
+An admissible deformation of $C_n$ preserves the number of line events, their common length $L$, cyclic order, simple closure, and parent lineage while changing the hinge ledger. A balanced deformation is one whose terminal hinge ledger is the repeated exact-order state of $R_n$.
+\end{definition}
+
+\begin{definition}[Core-to-balanced comparison ledger]
+For an arbitrary core $C_n$ and balanced target $R_n$, define
+\[
+\mathcal D(C_n\to R_n)=
+\bigl(
+ r_n,
+ \widehat r_n,
+ \Delta M_n,
+ \Delta\tau_n,
+ \mathcal R_{\Omega,n}
+\bigr),
+\]
+where
+\begin{align*}
+\Delta M_n&=M_\Delta(R_n)-M_\Delta(C_n),\\
+\Delta\tau_n&=\tau_\Delta(R_n)-\tau_\Delta(C_n),
+\end{align*}
+and $\mathcal R_{\Omega,n}$ is the retained hinge/orientation deformation trace. The components remain typed; $\Delta M_n$ and $\Delta\tau_n$ are signed reports of differences between positive whole counts, while $\mathcal R_{\Omega,n}$ is a relation ledger.
+\end{definition}
+
+\begin{conjecture}[Shell regularization]
+Among admissible equal-line $n$-constraint cores with the same lineage class, the balanced ring $R_n$ maximizes symmetric shell capacity and minimizes orientation/collision defect. Equality is unique up to placement, reversal, and global orientation.
+\end{conjecture}
+
+\begin{remark}
+The shell-regularization statement is a central publication gate. The present native construction defines the comparison precisely; a complete proof must show that uniform hinge progression is forced by minimization of the shell defect, rather than inserted as a conventional symmetry assumption.
+\end{remark}
+
+\section{Lower and upper shell milestones}
+Let $n=6q+r$ with $0\le r<6$. The adjacent complete shell milestones are $H_q$ and $H_{q+1}$, with counts
+\[
+N_q^-=6q^2,
+\qquad
+N_q^+=6(q+1)^2.
+\]
+Their whole-triangle difference is
+\[
+B_q=N_q^+-N_q^-=12q+6.
+\]
+
+\begin{definition}[Milestone shell interval]
+The milestone interval associated with the line quotient $n=6q+r$ is the whole-count interval
+\[
+\mathfrak I_n=[N_q^-,N_q^+]
+=[6q^2,6(q+1)^2].
+\]
+It is a comparison ledger between adjacent zero-remainder shell constructions, not a claim that every arbitrary core literally contains one milestone or is contained in the other.
+\end{definition}
+
+\begin{definition}[Primitive-shell defect]
+For a selected shell realization $K_n$ of the balanced ring $R_n$, define the milestone defect ledger
+\[
+E_n=
+\bigl(
+|N(K_n)-N_q^-|,
+|N_q^+-N(K_n)|,
+B_q,
+\mathcal R_{\Omega,n}
+\bigr).
+\]
+The scalar boundary-band report used in dominance estimates is any declared nonnegative whole-count bound $e_n$ that dominates the unresolved triangle and collision entries of $E_n$.
+\end{definition}
+
+\section{Constructive domination}
+The constructive limit is stated through completed counts, not through a primitive length approaching zero.
+
+\begin{definition}[Integer dominance]
+For nonnegative integer-ledger sequences $a_n$ and positive completed-count sequences $b_n$, write
+\[
+a_n\prec b_n
+\]
+when, for every positive integer $m$, there exists a completed stage $N_m$ such that
+\[
+ma_n<b_n
+\]
+for every later stage.
+\end{definition}
+
+\begin{hypothesis}[Fixed local shell incidence]
+There exists a positive integer $\mu$, independent of $n$, such that each exposed unit-line constraint participates in at most $\mu$ unresolved collision, gap, or boundary triangle obligations in the declared shell compiler.
+\end{hypothesis}
+
+\begin{lemma}[Linear shell-defect bound]
+Under fixed local shell incidence, the unresolved whole-triangle defect satisfies
+\[
+e_n\le \mu n + B_q,
+\]
+where $n=6q+r$ and $B_q=12q+6$.
+\end{lemma}
+
+\begin{proof}
+At most $\mu n$ unresolved local obligations are charged to the $n$ exposed constraints. The complete uncertainty between adjacent zero-remainder milestones is the whole-triangle band $B_q$. Adding these two whole-count bounds gives the result.
+\end{proof}
+
+\begin{theorem}[Balanced-Constraint / Primitive-Shell Stabilization]
+Let $R_n$ be the balanced equal-$L$ constraint ring and let $n=6q+r$, $0\le r<6$. Under fixed local shell incidence, the unresolved shell defect is dominated by the completed lower hexagonal milestone:
+\[
+e_n\prec 6q^2.
+\]
+Equivalently, for every positive integer $m$, there exists $Q_m$ such that
+\[
+m e_n<6q^2
+\]
+for all $q\ge Q_m$ and all $n=6q+r$ with $0\le r<6$.
+\end{theorem}
+
+\begin{proof}
+Because $n=6q+r<6q+6$,
+\[
+e_n\le \mu(6q+5)+(12q+6)
+=(6\mu+12)q+(5\mu+6).
+\]
+The right side is linear in the completed quotient $q$, while $6q^2$ is quadratic. For a given positive integer $m$, choose $Q_m$ larger than both $m(6\mu+12)$ and a sufficient integer bound for the constant term. Then for all $q\ge Q_m$,
+\[
+m\bigl((6\mu+12)q+(5\mu+6)\bigr)<6q^2.
+\]
+Therefore $me_n<6q^2$. Every quantity remains a whole-count report at every stage.
+\end{proof}
+
+\begin{corollary}[Bounded line remainder domination]
+The sixfold line remainder satisfies
+\[
+r_n\prec n.
+\]
+\end{corollary}
+
+\begin{proof}
+Since $0\le r_n<6$, for every positive integer $m$ choose $n>6m$. Then $mr_n<6m<n$.
+\end{proof}
+
+\section{Constructive circle class}
+
+\begin{definition}[Balanced constraint lineage]
+A balanced constraint lineage is a sequence
+\[
+\mathfrak R=(R_{n_1},R_{n_2},\ldots)
+\]
+of balanced equal-$L$ rings whose completed constraint counts exceed every fixed positive integer and whose parent/deformation ledgers are retained.
+\end{definition}
+
+\begin{definition}[Constructive circle class]
+A constructive circle class is the equivalence class of balanced constraint lineages for which:
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+\item the primitive line length $L$ remains fixed and complete;
+\item every finite stage is a simple balanced equal-line ring;
+\item the sixfold line remainder is dominated by completed constraint count;
+\item the primitive-shell defect is dominated by completed shell construction;
+\item equivalent lineages agree in all stable whole-count, orientation, and closure reports after finite reindexing.
+\end{enumerate}
+\end{definition}
+
+\begin{theorem}[Native circle stabilization]
+Under the fixed local-incidence hypothesis and the existence of balanced shell realizations, every balanced constraint lineage determines a constructive circle class. No primitive line or triangle tends to zero. Stabilization means that every fixed multiple of the retained line and shell defects is eventually exceeded by the corresponding completed construction.
+\end{theorem}
+
+\begin{proof}
+Bounded line-remainder domination follows from the preceding corollary. Primitive-shell domination follows from the stabilization theorem. The remaining conditions are inherited from the definition of balanced constraint lineage and the declared equivalence relation. Thus the lineage has a stable closure class even though every stage remains finite and every primitive remains complete.
+\end{proof}
+
+\begin{remark}
+Because $L$ is fixed, the native lineage grows in physical reporting scale. A conventional fixed-radius circle may be obtained only through a later scale-report projection. That projection is not part of the primitive construction.
+\end{remark}
+
+\section{Role of the hinge ledger}
+The hinge algebra is retained but no longer bears the entire burden of geometric realization.
+
+\begin{enumerate}[label=\textbf{H\arabic*.},leftmargin=2.8em]
+\item PMT supplies the least balanced area primitive $\Tri$.
+\item Full-edge adjacency supplies finite shell complexes.
+\item Incidence counting supplies the exact shell boundary identity.
+\item Quotient--remainder supplies completed shell depth and whole residue.
+\item The hinge ledger supplies the orientation trace of balanced deformation and exact cyclic return.
+\item Integer dominance supplies the constructive limit.
+\end{enumerate}
+
+For a balanced $n$-constraint ring, the hinge packet $T_n$ must satisfy exact order $n$. A later PCA completion theorem may construct $T_n$ without an angle scalar. The shell theory developed here is modular with respect to the particular exact representation of that packet.
+
+\section{Audit and reproduction program}
+A v0.11 implementation should retain only claims used by the native theorem chain.
+
+\subsection{Finite-complex audit}
+For generated triangle complexes, verify:
+\begin{itemize}[leftmargin=1.7em]
+\item every cell is a complete regular triangle;
+\item full-edge adjacency and opposite shared-edge orientation;
+\item no interior overlap;
+\item the incidence identity $3N=2I+P$;
+\item boundary-component and lineage metadata.
+\end{itemize}
+
+\subsection{Hexagonal milestone audit}
+For shell levels $q$ through a declared finite bound, verify:
+\[
+P(H_q)=6q,
+\qquad
+N(H_q)=6q^2,
+\qquad
+N(H_{q+1})-N(H_q)=12q+6.
+\]
+
+\subsection{Core-to-balanced comparison audit}
+For each constraint count $n$ and sampled unbalanced cores $C_n$:
+\begin{itemize}[leftmargin=1.7em]
+\item compute ordinary and nearest sixfold remainders;
+\item generate or optimize admissible shell realizations;
+\item compare $M_\Delta(C_n)$ with $M_\Delta(R_n)$;
+\item retain collision, gap, and orientation residues;
+\item test the shell-regularization conjecture rather than assuming it.
+\end{itemize}
+
+\subsection{Dominance audit}
+Given a certified local-incidence bound $\mu$, verify the integer inequalities in the stabilization theorem over increasing completed quotient levels. Numerical ratios may be printed as secondary reports but are not theorem premises.
+
+\section{Claim status and remaining gates}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.25\textwidth}>{\raggedright\arraybackslash}p{0.22\textwidth}>{\raggedright\arraybackslash}p{0.45\textwidth}}
+\toprule
+\textbf{Claim} & \textbf{v0.11 status} & \textbf{Exact scope / remaining burden}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Claim} & \textbf{v0.11 status} & \textbf{Exact scope / remaining burden}\\
+\midrule
+\endhead
+Primitive line and triangle & Inherited & PMT/PCA supply the absolute line and least balanced positive-area primitive.\\
+Triangle incidence identity & Proved & $3N=2I+P$ for every finite admissible triangle complex.\\
+Geometric shell division & Defined & Requires a finite admissible-region compiler and maximum, not merely maximal, packing.\\
+Hexagonal milestone counts & Proved & $P=6q$, $N=6q^2$, layer count $12q+6$, zero remainder.\\
+Constraint quotient & Proved/defined & Ordinary and nearest sixfold remainder ledgers are explicitly separated.\\
+Balanced target & Defined through PCA hinge order & Existence/uniqueness of exact-order packets must be cited or proved in PCA.\\
+Shell regularization & Open theorem gate & Must prove that balanced hinge progression maximizes shell symmetry/capacity and minimizes defect.\\
+Local incidence bound & Hypothesis & Needs a shell-compiler-specific integer certificate $\mu$.\\
+Primitive-shell domination & Proved conditionally & Follows from fixed local incidence and adjacent hexagonal milestone counts.\\
+Constructive circle class & Defined / conditional theorem & Exists for balanced lineages satisfying the shell-realization and incidence hypotheses.\\
+Conventional $\pi$ equivalence & Removed from native scope & May be treated in a separate reporting-equivalence paper.\\
+\bottomrule
+\end{longtable}
+
+\section{Conclusion}
+The ring and circle can be constructed without shrinking a primitive line and without inserting a circular constant. Begin with one complete line length $L$. The least balanced positive-area closure sharing that boundary is the complete regular triangle. Full-edge adjacency produces finite triangle complexes, and the exact identity
+\[
+3N=2I+P
+\]
+retains their area count, shared structure, and exposed boundary.
+
+The first nonprimitive zero-remainder milestone is the six-triangle hexagon. Complete hexagonal shell level $q$ has $6q^2$ primitive triangles and $6q$ exposed unit edges, so the level itself is the shell quotient. Arbitrary $n$-constraint cores are compared with adjacent milestones by the exact line relation $n=6q+r$, by whole-triangle shell division, and by retained orientation and collision residues.
+
+The desired symmetric result for each $n$ is the balanced constraint ring: equal primitive lines with one uniformly repeated exact-order hinge relation. The constructive circle is the stable class of these balanced rings when the bounded line remainder and boundary-order primitive-shell defect are dominated by the completed construction. Nothing becomes infinitesimal. The construction becomes larger, more populated, and increasingly insensitive to every fixed finite defect.
+
+The main remaining native theorem is now sharply isolated: prove that the shell balance functional forces the balanced hinge progression and therefore selects the regular $n$-constraint ring from the class of admissible equal-line cores. Once that regularization theorem and a fixed local-incidence certificate are supplied, the ring-to-circle chain is complete inside the PMT/PCA shell framework.
+
+\begin{thebibliography}{9}
+\bibitem{PMT}
+J. Fredrickson,
+\emph{The Primitive Measure Theorem: Constructive Measure and Minimal Simplex Closure},
+working manuscript, revised June 2026.
+
+\bibitem{PCA}
+J. Fredrickson,
+\emph{Primitive Constructive Algebra: A Pre-Coordinate Algebra of Closure, Projection, Boundary, and Causal Trace},
+Draft v0.4, June 2026.
+
+\bibitem{QR}
+J. Fredrickson,
+\emph{Quotient--Remainder Emergence of the Critical Half: Finite Division States, Square--Bivector Compilation, and Constructive Zero Confinement},
+working manuscript, July 2026.
+
+\bibitem{PriorRing}
+J. Fredrickson,
+\emph{Constructive Ring and Circle Closure}, Draft v0.10, July 2026.
+\end{thebibliography}
+
+\appendix
+\section{Minimal core and shell ledgers}
+A reproducible core ledger should retain:
+\begin{itemize}[leftmargin=1.7em]
+\item core identifier and parent lineage;
+\item ordered unit-line events and hinge transitions;
+\item simple-closure certificate;
+\item ordinary and nearest sixfold quotient states;
+\item balanced target identifier.
+\end{itemize}
+
+A reproducible shell ledger should retain:
+\begin{itemize}[leftmargin=1.7em]
+\item primitive-triangle identifiers;
+\item source edge and shell side;
+\item full-edge adjacency graph;
+\item orientation and opposite-edge certificates;
+\item overlap/collision tests;
+\item counts $N$, $I$, and $P$;
+\item maximum-packing certificate or optimization trace;
+\item shell quotient and whole-triangle remainder;
+\item unresolved boundary and orientation residue.
+\end{itemize}
+
+\section{Useful exact formulas}
+For complete hexagonal shell level $q$:
+\[
+P_q=6q,
+\qquad
+N_q=6q^2,
+\qquad
+I_q=\frac{3N_q-P_q}{2}=9q^2-3q.
+\]
+The next-layer count is
+\[
+N_{q+1}-N_q=12q+6.
+\]
+For an arbitrary constraint count:
+\[
+n=6q+r,
+\qquad
+0\le r<6.
+\]
+The lower milestone grows quadratically:
+\[
+6q^2,
+\]
+while the adjacent shell band grows linearly:
+\[
+12q+6.
+\]
+This is the exact count separation used by the constructive domination theorem.
+
+\end{document}

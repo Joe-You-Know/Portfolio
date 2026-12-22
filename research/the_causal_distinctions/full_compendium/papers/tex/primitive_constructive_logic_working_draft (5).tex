@@ -1,0 +1,1820 @@
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\usepackage{bookmark}
+\usepackage{array,booktabs,longtable,tabularx}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!45!black,
+  citecolor=blue!45!black,
+  urlcolor=blue!45!black,
+  pdftitle={Primitive Constructive Logic},
+  pdfsubject={Working foundational draft on distinction, report, set, index, number, operation, ratio, zero, and positional notation},
+  pdfkeywords={primitive constructive logic, distinction, report, set, index, number, constructive zero, ratio, positional notation},
+  pdfauthor={Joseph Fredrickson}
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{Primitive Constructive Logic}
+\fancyhead[R]{Working Draft v0.1}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{14pt}
+
+\newtheorem{definition}{Definition}[section]
+\newtheorem{theorem}[definition]{Theorem}
+\newtheorem{lemma}[definition]{Lemma}
+\newtheorem{proposition}[definition]{Proposition}
+\newtheorem{corollary}[definition]{Corollary}
+\newtheorem{principle}[definition]{Principle}
+\newtheorem{remark}[definition]{Remark}
+\newtheorem{example}[definition]{Example}
+\newtheorem{axiom}[definition]{Axiom}
+
+\newcommand{\Ceq}{=_{\mathrm C}}
+\newcommand{\Cneq}{\neq_{\mathrm C}}
+\newcommand{\Req}{=_{\mathrm R}}
+\newcommand{\typeeq}{=_{\mathrm{type}}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Rep}{\operatorname{Rep}}
+\newcommand{\Iter}{\operatorname{Iter}}
+\newcommand{\Rel}{\operatorname{Rel}}
+\newcommand{\ind}{\operatorname{ind}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Count}{\operatorname{Count}}
+\newcommand{\Rec}{\operatorname{Rec}}
+\newcommand{\bal}{\operatorname{Bal}}
+\newcommand{\Nat}{\mathbb N}
+
+\title{\textbf{Primitive Constructive Logic}\\
+\large Distinction, Report, Set, Index, Number, Operation, Constructive Zero, and the Foundations of Mathematical Meaning}
+\author{Joseph Fredrickson}
+\date{July 14, 2026\\\small Unfinished working draft v0.1}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This working manuscript asks what must already be constructible before mathematics can be stated. It begins from realized distinction rather than from a pre-existing number line, coordinate grid, field, or set-theoretic universe. A report is understandable only when its components are distinguishable; distinguishability requires whole report placements; and those placements provide a pre-coordinate geometry prior to Cartesian representation. Objects, sets, indices, counts, arithmetic operations, ratios, and zero are then reconstructed in dependency order.
+
+The manuscript distinguishes an object's projected type or value from its indexed occurrence. Repeated equal values remain distinct occurrences when they occupy distinct report positions. Ordinary extensional collapse is therefore a later projection and cannot be used where multiplicity, source, orientation, or construction history matters. Addition is derived as the count of a source-preserving join, multiplication as indexed equal repetition, subtraction as retained removal, and division as complete group extraction with a quotient and remainder. Fractions are retained ratio relations, not partial objects; reciprocals are compiled unit-to-denominator ratios; and the scalar half is derived from two equal complementary carriers through the integer balance condition $2A-B=0$.
+
+Zero is treated with the same discipline. Literal absence has no report, index, or membership. Any written zero or empty-set mark is instead a distinguishable report object representing a typed absence, cancellation, remainder closure, or lack of admitted members. The manuscript therefore develops a universal constructive-zero distinction before any later application to analysis or the Riemann Hypothesis. The present version ends with finite positional notation and base expansion derived from repeated quotient--remainder extraction. Later sections will treat completion, limits, negative orientation, real and complex reports, and analytic application.
+\end{abstract}
+
+\noindent\textbf{Draft status.} This is an intentionally unfinished foundational manuscript. New material is to be appended after the final completed section rather than replacing earlier sections without an explicit revision pass.
+
+\tableofcontents
+\newpage
+
+\part{The Existence of Mathematical Report}
+
+\section{Primitive foundation}
+
+\begin{axiom}[Realized distinction]
+At least one distinction is realized.
+\end{axiom}
+
+This axiom does not initially assert a number, coordinate, set, duration, spatial axis, or arithmetic operation. It asserts only that some distinguishable state exists.
+
+\begin{definition}[Existence]
+An \emph{existence} is anything capable of participating in a realized distinction. An existence may be a thing, state, measurement, idea, relation, or pattern.
+\end{definition}
+
+\begin{definition}[Thinker]
+A \emph{thinker} is an existence capable of distinguishing.
+\end{definition}
+
+\begin{definition}[Thought]
+A \emph{thought} is a distinction realized by a thinker.
+\end{definition}
+
+The statement ``I think, therefore I am'' is reconstructed as
+\[
+\text{a realized distinction occurs}
+\Longrightarrow
+\text{an existence capable of distinction occurs}.
+\]
+The cogito establishes existence through distinction. It does not yet establish number, arithmetic, geometry, ordering, comparison, or an ultimate object of comparison.
+
+\begin{definition}[Observation]
+An \emph{observation} is a thought rendered as a distinction in reality. An observation therefore distinguishes that which is observed, that from which it is distinguished, and the relation by which the distinction is retained.
+\end{definition}
+
+\begin{definition}[Measurement]
+A \emph{measurement} is an observation that distinguishes an object, state, placement, pattern, or relation. A measurement need not initially be numerical. Numerical measurement is a later report of a previously distinguished relation.
+\end{definition}
+
+\begin{definition}[Joined measurement]
+A \emph{joined measurement} is a relation in which two or more distinguishers retain an equivalent observation. It does not require identical private thoughts; it requires separately rendered observations that admit a shared distinguishable relation.
+\end{definition}
+
+\begin{definition}[Report]
+A \emph{report} is a distinguishable rendering of one or more thoughts or measurements. A report must be understandable, and understandability requires its components to remain distinguishable.
+\end{definition}
+
+Hence
+\[
+\boxed{
+\text{no understandable report exists without distinguishable report placements}.
+}
+\]
+Every report is consequently geometric in the primitive sense: its distinguishable components occupy distinct placements within the report. This geometry is prior to Cartesian coordinates and requires no orthogonal axes.
+
+\begin{theorem}[Geometric report theorem]
+Every understandable nonempty report contains distinguishable placements. Therefore every understandable report possesses pre-coordinate geometry.
+\end{theorem}
+
+\begin{proof}
+If two report components possessed no distinguishable placement, relation, or identity, then the report could not distinguish them and they would not be separately understandable. Every separately understandable component must therefore occupy a distinguishable report role. A collection of distinguishable placements and their relations is geometric before any coordinate projection is chosen.
+\end{proof}
+
+\section{Object, index, and primitive set-report}
+
+\begin{definition}[Object]
+An \emph{object} is any existence admitted as one distinguishable component of a report. An object may be physical, observational, relational, conceptual, patterned, or state-like. Calling something an object means that it has been distinguished as one reportable existence.
+\end{definition}
+
+\begin{definition}[Report index]
+Every distinguishable component of a report occupies one complete report position. That position is its \emph{index} within that rendering.
+\end{definition}
+
+For a report $R$, write
+\[
+R=(r_i)_{i\in I_R},
+\]
+where $I_R$ is the family of whole report positions and $r_i$ is the object rendered at position $i$.
+
+There is no fractional admission of an object into a report. An object is either rendered as one distinguishable component or it is not rendered. A purported half-index must either remain indistinguishable, in which case it is not a report position, or become distinguishable, in which case it is another whole position in a refined report.
+
+\begin{definition}[Primitive set-report]
+A \emph{primitive set-report} is an understandable report grouping distinguishable objects. Formally, it is a pair
+\[
+S=(I_S,v_S),
+\]
+where $I_S$ is an index carrier and
+\[
+v_S:I_S\to\mathcal O
+\]
+assigns a reported object, value, or type to each whole report index.
+\end{definition}
+
+At the primitive level, the members of the report define its admitted grouping. A later intensional rule may generate or test membership, but such a rule must itself be reported and cannot replace the already necessary distinguishability of admitted occurrences.
+
+\begin{definition}[Reindexing]
+Two set-reports are \emph{reindexing-equivalent} when a bijection between their index carriers preserves their reported occurrences while changing only presentation order.
+\end{definition}
+
+Thus
+\[
+[a_0,a_1,a_2]
+\sim_{\mathrm{perm}}
+[a_2,a_0,a_1].
+\]
+The ordinary unordered set is a projection invariant under such reindexing. Therefore
+\[
+\boxed{
+\text{unordered means reindexing-invariant, not unindexed}.
+}
+\]
+
+\section{Literal absence, empty reports, and constructive zero}
+
+\begin{definition}[Literal absence]
+\emph{Literal absence} is the absence of every distinguishable object and every report. Literal absence has no index, placement, identity, membership, or reportable mark.
+\end{definition}
+
+Literal absence cannot render itself. The moment a mark is used to denote absence, that mark is a distinguishable report object.
+
+\begin{theorem}[Unreportability of literal emptiness]
+A literally empty set cannot be rendered as an understandable report.
+\end{theorem}
+
+\begin{proof}
+An understandable report requires at least one distinguishable rendered component. Literal emptiness contains no component capable of occupying a report position. Therefore it cannot itself produce an understandable rendering.
+\end{proof}
+
+\begin{definition}[Empty-set token]
+The symbol $\varnothing$ is an \emph{empty-set token}: one distinguishable report object interpreted as ``no member-object has been admitted under the referenced condition.'' It is not literal absence.
+\end{definition}
+
+Likewise, the symbol $0$ is not literal absence. It is a distinguishable report object whose declared interpretation may be no contribution, exact cancellation, unchanged state, no remainder, or closure.
+
+\begin{definition}[Constructive zero]
+A \emph{constructive zero} is a distinguishable report object representing the absence of a declared contribution, member, remainder, change, or surviving obligation.
+\end{definition}
+
+If
+\[
+0_S\in S,
+\]
+then $0_S$ is one whole indexed object in $S$. It may report no contribution, but it cannot be literal nothingness because it has been distinguished and admitted.
+
+\begin{theorem}[Constructive-zero necessity]
+If a zero appears in a set-report, then that zero is constructive:
+\[
+0_S\in S
+\Longrightarrow
+0_S\text{ is a whole indexed report object}.
+\]
+\end{theorem}
+
+\begin{remark}
+The statements
+\[
+|\{0_S\}|=1
+\qquad\text{and}\qquad
+\mu(0_S)=0
+\]
+are compatible. The first counts the report object; the second reports its declared contribution. Object count and reported contribution are different relations.
+\end{remark}
+
+\section{First geometric relations}
+
+\begin{definition}[Primitive point]
+A \emph{primitive point} is one indexed occurrence considered as a distinguishable placement within a report. If $r_i$ occupies index $i$, its placement may be denoted
+\[
+p_i=(i,r_i).
+\]
+\end{definition}
+
+A point is not initially a dimensionless Cartesian coordinate. It is the minimum distinguishable placement event.
+
+\begin{definition}[Successor placement]
+When a report retains a successor relation, one may write
+\[
+p_i\to p_{i+1}.
+\]
+One successor transition is the minimum complete positional difference:
+\[
+\Delta i=1.
+\]
+\end{definition}
+
+\begin{definition}[Primitive line]
+A \emph{primitive line} is a measurement relating the placement of one distinguishable point to another. For adjacent placements,
+\[
+\ell_i=(p_i,p_{i+1}).
+\]
+\end{definition}
+
+There is no half of an adjacency event. Refining an adjacency introduces additional whole placements and a ratio between the original and refined reports.
+
+\part{Distinguishable Multiplicity and the First Operations}
+
+\section{Distinguishable occurrences}
+
+A report cannot contain an object without rendering that object at a distinguishable report position. Therefore an object's reported value and its occurrence within the report must be kept separate.
+
+\begin{definition}[Report occurrence]
+Let $R$ be an understandable report. An \emph{occurrence} in $R$ is a pair
+\[
+\omega_i=(i,v_i),
+\]
+where $i$ is the occurrence's report index and $v_i$ is the value, identity, pattern, or type reported at that index.
+\end{definition}
+
+Two occurrences are distinct whenever their indices are distinct:
+\[
+i\neq j
+\Longrightarrow
+\omega_i\Cneq\omega_j,
+\]
+even when
+\[
+v_i=v_j.
+\]
+Accordingly,
+\[
+v_i=v_j
+\nRightarrow
+\omega_i=\omega_j.
+\]
+
+\subsection{Repetition requires distinct indices}
+
+Consider
+\[
+R=[a_0,a_1],
+\qquad
+\pi(a_0)=\pi(a_1)=a.
+\]
+The two occurrences have the same projected report but occupy different positions:
+\[
+\ind(a_0)=0,
+\qquad
+\ind(a_1)=1.
+\]
+Therefore $a_0\Cneq a_1$, and
+\[
+|R|_{\mathrm C}=2.
+\]
+By contrast,
+\[
+R'=[a_0]
+\]
+contains one occurrence, so
+\[
+[a_0,a_1]\Cneq[a_0].
+\]
+
+If both occurrences are projected only to their common value $a$, an extensional report may collapse them:
+\[
+\pi_{\mathrm{ext}}([a_0,a_1])
+=
+\{a\}
+=
+\pi_{\mathrm{ext}}([a_0]).
+\]
+That equality belongs to the projection. It is not equality of the original reports.
+
+\begin{theorem}[Occurrence preservation]
+Let
+\[
+R=(I_R,v_R)
+\]
+be a report with value-reporting map $v_R:I_R\to V$. Its constructive multiplicity is
+\[
+N_{\mathrm C}(R)=|I_R|,
+\]
+while its projected extensional value collection is
+\[
+E(R)=\im(v_R).
+\]
+Then
+\[
+|E(R)|\le N_{\mathrm C}(R),
+\]
+with strict inequality whenever distinct indices carry the same projected value.
+\end{theorem}
+
+\begin{proof}
+If $i\neq j$ but $v_R(i)=v_R(j)$, the constructive report retains both $i$ and $j$, while the image contains only one copy of their common value. Hence projection may reduce multiplicity.
+\end{proof}
+
+\begin{corollary}
+A value projection may be used to count occurrences only after injectivity has been proved:
+\[
+v_R(i)=v_R(j)\Longrightarrow i=j.
+\]
+\end{corollary}
+
+\section{Primitive set equality and source-preserving join}
+
+\begin{definition}[Constructive set equality]
+Two primitive set-reports
+\[
+S=(I_S,v_S),
+\qquad
+T=(I_T,v_T)
+\]
+are constructively equal only when an index correspondence preserves every structure declared relevant. At minimum, there must be a bijection $\phi:I_S\to I_T$ satisfying
+\[
+v_S(i)=v_T(\phi(i))
+\]
+for every $i\in I_S$.
+\end{definition}
+
+If source, order, orientation, or construction history matters, those structures must also be preserved.
+
+\begin{definition}[Source-preserving join]
+For reports $A=(I_A,v_A)$ and $B=(I_B,v_B)$, their source-preserving join is the tagged disjoint join
+\[
+A\sqcup B
+=
+(\{A\}\times I_A)
+\cup
+(\{B\}\times I_B).
+\]
+\end{definition}
+
+The source tags preserve which report contributed each occurrence. Even when
+\[
+A=[a_0],
+\qquad
+B=[a_1],
+\qquad
+\pi(a_0)=\pi(a_1),
+\]
+the join contains two source-distinct occurrences:
+\[
+A\sqcup B=[a_0,a_1].
+\]
+Thus
+\[
+|A\sqcup B|=|A|+|B|.
+\]
+Ordinary extensional union may later erase repeated values, but it cannot replace source-preserving join when multiplicity matters.
+
+\section{Iteration and the first natural numbers}
+
+Number cannot be introduced before distinguishable multiplicity.
+
+\begin{definition}[Single occurrence and one]
+Let $A=[a_0]$. The report $A$ contains one occurrence. The primitive numerical report associated with this completed occurrence is denoted $1$.
+\end{definition}
+
+The numeral does not create the occurrence. It reports that exactly one distinguishable occurrence has been retained.
+
+\begin{definition}[Iteration]
+Given a report $A$, an \emph{iteration} of $A$ is a new occurrence produced under the same declared type or construction rule while receiving a new index.
+\end{definition}
+
+If
+\[
+A=[a_0],
+\]
+then one additional iteration produces
+\[
+\Iter(A)=[a_0,a_1],
+\]
+where $a_0\Cneq a_1$ even when $\pi(a_0)=\pi(a_1)$. The count report is then $2$.
+
+\begin{definition}[Constructive natural number]
+A constructive natural number $n$ is the count report of a set containing $n$ whole distinguishable occurrences:
+\[
+n\equiv |I_S|.
+\]
+\end{definition}
+
+The primitive dependency is
+\[
+\text{occurrence}
+\longrightarrow
+\text{iteration}
+\longrightarrow
+\text{count}
+\longrightarrow
+\text{numeral}.
+\]
+
+\section{Primitive addition}
+
+\begin{definition}[Primitive addition]
+Addition is the count report produced by source-preserving joining:
+\[
+|A\sqcup B|=|A|+|B|.
+\]
+\end{definition}
+
+For two singleton reports,
+\[
+|A|=1,
+\qquad
+|B|=1,
+\]
+and hence
+\[
+|A\sqcup B|=2.
+\]
+The equation
+\[
+1+1=2
+\]
+is a compressed report of the prior construction
+\[
+[a_0]\sqcup[a_1]=[a_0,a_1].
+\]
+Addition does not create the objects. It reports the multiplicity of their retained join.
+
+\begin{theorem}[Addition preserves constructive multiplicity]
+For source-disjoint reports $A$ and $B$,
+\[
+N_{\mathrm C}(A\sqcup B)
+=
+N_{\mathrm C}(A)+N_{\mathrm C}(B).
+\]
+\end{theorem}
+
+Projecting equal-valued occurrences to a single extensional value before counting destroys this law.
+
+\section{Removal and primitive subtraction}
+
+\begin{definition}[Constructive removal]
+Let $A$ be a report and let $B$ identify occurrences already contained in $A$. Constructive subtraction removes the occurrences indexed by $B$ from $A$ while retaining the relation describing what was removed and from where:
+\[
+A\ominus B=R.
+\]
+The complete subtraction state is $(A,B,R)$.
+\end{definition}
+
+For example,
+\[
+A=[a_0,a_1,a_2],
+\qquad
+B=[a_1]
+\]
+gives
+\[
+A\ominus B=[a_0,a_2],
+\]
+and the count report $3-1=2$.
+
+If every occurrence of $A$ is removed by an occurrence-identical copy of $A$, no positive contribution remains:
+\[
+A\ominus A=0_A.
+\]
+Here $0_A$ is the constructive zero report indexed to the removal of $A$. It certifies complete removal of the declared source occurrences. It is not literal nonexistence, because the subtraction relation $(A,A,0_A)$ remains understandable.
+
+\section{Two placements construct a line}
+
+\begin{definition}[Primitive line relation]
+Given two distinguishable points $p_i\neq p_j$, a primitive line is the measurement relation
+\[
+\ell_{ij}=\Rel(p_i,p_j).
+\]
+\end{definition}
+
+If the two points are adjacent in a declared report order, their index difference is one transition:
+\[
+|\ind(p_j)-\ind(p_i)|=1.
+\]
+
+\begin{proposition}
+Two distinguishable points can construct a line but cannot construct an area.
+\end{proposition}
+
+\begin{proof}
+With two points there is only one undirected pairwise relation. That relation remains open and cannot distinguish an interior from an exterior.
+\end{proof}
+
+\section{Three placements construct minimum area}
+
+\begin{definition}[Closed three-point relation]
+Let
+\[
+P=\{p_0,p_1,p_2\}.
+\]
+The boundary relations
+\[
+\ell_{01},\qquad \ell_{12},\qquad \ell_{20}
+\]
+form the cycle
+\[
+p_0\to p_1\to p_2\to p_0.
+\]
+\end{definition}
+
+\begin{theorem}[Minimum area closure]
+A finite polygonal area requires at least three distinguishable placements and at least three boundary relations. Three placements with cyclic pairwise boundary relations are sufficient for the minimum polygonal enclosure.
+\end{theorem}
+
+\begin{proof}
+One placement provides no inter-placement boundary. Two placements provide one line and leave the boundary open. Three placements permit three relations arranged as a closed cycle, which is the first finite relation capable of distinguishing an interior from an exterior.
+\end{proof}
+
+The three points need not possess different projected types. If
+\[
+\pi(p_0)=\pi(p_1)=\pi(p_2)=a,
+\]
+they remain distinct because their indices are distinct. Area arises from distinguishable placement and closed incidence, not from variation in labels.
+
+A three-singleton construction may be written
+\[
+A=[a_0],\qquad B=[a_1],\qquad C=[a_2],
+\]
+with
+\[
+A=_{\pi}B=_{\pi}C
+\]
+but pairwise source distinction under $=_{\mathrm C}$. Their join supplies three placements; the three pairwise boundary relations supply the minimum enclosure.
+
+Equivalently, a one-plus-two decomposition
+\[
+A=[a_0],
+\qquad
+B=[a_1,a_2]
+\]
+has
+\[
+|A|=1,
+\qquad
+|B|=2,
+\qquad
+A\sqcup B=[a_0,a_1,a_2].
+\]
+
+\section{Equal-sized reports and the grid}
+
+\begin{definition}[Placement product]
+For reports $X=(I_X,v_X)$ and $Y=(I_Y,v_Y)$, their placement product is
+\[
+X\times Y
+=
+\{(x_i,y_j):i\in I_X,\ j\in I_Y\}.
+\]
+Each ordered pair occupies one whole product index.
+\end{definition}
+
+\begin{definition}[Grid]
+A \emph{grid} is a placement product of two indexed reports. An equal grid satisfies $|I_X|=|I_Y|$. A square grid is therefore a product construction over two equal-sized index carriers; it is not primitive merely because its sides are reported as equal.
+\end{definition}
+
+For
+\[
+X=[0,1],
+\qquad
+Y=[0,1],
+\]
+the product is
+\[
+X\times Y
+=
+\{(0,0),(0,1),(1,0),(1,1)\}.
+\]
+The mixed cells remain distinct:
+\[
+(0,1)\Cneq(1,0).
+\]
+
+Apply the scalar addition report
+\[
+\pi_+(i,j)=i+j.
+\]
+Then
+\[
+\pi_+(0,0)=0,
+\quad
+\pi_+(0,1)=1,
+\quad
+\pi_+(1,0)=1,
+\quad
+\pi_+(1,1)=2.
+\]
+The value $1$ has the two-element source fiber
+\[
+\pi_+^{-1}(1)=\{(0,1),(1,0)\}.
+\]
+Scalar equality has not erased source distinction.
+
+\section{First projection-collapse law}
+
+\begin{theorem}[Equal reports do not imply equal constructions]
+Let
+\[
+\pi:\mathcal C\to V
+\]
+be a report map from constructive objects to projected values. From
+\[
+\pi(C_1)=\pi(C_2)
+\]
+it does not follow that
+\[
+C_1=C_2.
+\]
+Constructive equality follows from equal reports only after injectivity or an equivalent fiber-constancy result has been proved over the relevant domain.
+\end{theorem}
+
+The $2\times2$ grid supplies the first explicit example:
+\[
+\pi_+(0,1)=1=\pi_+(1,0),
+\]
+while
+\[
+(0,1)\Cneq(1,0).
+\]
+Commutative scalar equality is therefore report equality, not source identity.
+
+\part{Repetition, Product, Division, and Remainder}
+
+\section{Repeated equal joining}
+
+\begin{definition}[Constructive copy]
+Let $A=(I_A,v_A)$ be a primitive set-report. A \emph{constructive copy} of $A$ is a new report
+\[
+A^{(k)}=(I_A^{(k)},v_A^{(k)})
+\]
+together with an occurrence-preserving correspondence
+\[
+c_k:I_A\to I_A^{(k)}.
+\]
+Corresponding occurrences may be equal under a declared type projection while remaining source-distinct.
+\end{definition}
+
+\begin{definition}[Repetition index]
+Let
+\[
+K=[k_0,k_1,\ldots,k_{n-1}]
+\]
+be a report containing $n$ repetition indices. The repeated equal join of $A$ over $K$ is
+\[
+\Rep_K(A)
+=
+\bigsqcup_{k\in K}A^{(k)}.
+\]
+Each output occurrence retains the complete source address $(k,i)\in K\times I_A$.
+\end{definition}
+
+\begin{theorem}[Repetition count]
+If $A$ contains $m$ occurrences and $K$ contains $n$ repetition indices, then $\Rep_K(A)$ contains one occurrence for every ordered source pair $(k,i)\in K\times I_A$. Its constructive count is therefore reported as $n\cdot m$.
+\end{theorem}
+
+\section{Primitive multiplication}
+
+\begin{definition}[Multiplication by repetition]
+Let $m$ report the count of an occurrence family $A$, and let $n$ report the count of a repetition-index family $K$. The multiplication report
+\[
+n\cdot m
+\]
+is the count of the repeated equal join $\Rep_K(A)$.
+\end{definition}
+
+Thus multiplication is derived through
+\[
+\begin{aligned}
+\text{occurrence}
+&\to \text{equal constructive copy}
+\to \text{indexed repetition}\\
+&\to \text{source-preserving join}
+\to \text{count report}.
+\end{aligned}
+\]
+
+For
+\[
+A=[a_0,a_1],
+\qquad
+K=[k_0,k_1,k_2],
+\]
+the multiplication ledger contains
+\[
+(k_0,a_0),(k_0,a_1),
+(k_1,a_0),(k_1,a_1),
+(k_2,a_0),(k_2,a_1),
+\]
+whose scalar count is $3\cdot2=6$.
+
+\section{Multiplication as a placement product}
+
+The complete multiplication ledger is
+\[
+K\times A=\{(k_i,a_j)\}.
+\]
+The repeated-join view groups cells by repetition index:
+\[
+K\times A
+=
+\bigsqcup_{k\in K}(\{k\}\times A).
+\]
+Therefore
+\[
+\boxed{
+\text{multiplication ledger}=
+\text{ordered placement product},
+}
+\]
+while scalar multiplication is the count projection of that ledger.
+
+The grid used to display multiplication is not the primitive source of area. Multiplication requires indexed pairing; area additionally requires closed boundary relations. A scalar product does not become area merely because its ledger can be arranged rectangularly.
+
+\section{Orientation and commutative projection}
+
+Let $A\times B$ contain cells $(a_i,b_j)$ and let $B\times A$ contain cells $(b_j,a_i)$.
+
+\begin{definition}[Transposition]
+The transposition map
+\[
+\tau_{A,B}:A\times B\to B\times A
+\]
+is defined by
+\[
+\tau_{A,B}(a_i,b_j)=(b_j,a_i).
+\]
+\end{definition}
+
+This map is a bijection, so
+\[
+|A\times B|=|B\times A|.
+\]
+Hence
+\[
+|A|\cdot|B|=|B|\cdot|A|.
+\]
+But source ledgers remain orientation-distinct unless a separate equivalence deliberately identifies them.
+
+\begin{theorem}[Constructive commutativity]
+Multiplication is commutative at the scalar-count level because transposition pairs every cell of $A\times B$ with exactly one cell of $B\times A$:
+\[
+A\times B\cong B\times A.
+\]
+In general this is an isomorphism, not literal source identity.
+\end{theorem}
+
+\section{One-copy and zero-copy reports}
+
+If $K_1=[k_0]$ contains one repetition index, then
+\[
+K_1\times A=\{(k_0,a):a\in A\}
+\]
+and there is an occurrence-preserving correspondence $(k_0,a)\leftrightarrow a$. Therefore
+\[
+1\cdot|A|=|A|.
+\]
+The full ledger may nevertheless retain that a one-copy operation occurred.
+
+A zero repetition report means that no copy-selection event has occurred. It cannot be represented by literal absence if the operation is to remain understandable. The complete state therefore contains a typed closure marker
+\[
+0_{\Rep(A)}
+\]
+meaning that no occurrence of $A$ was selected into the repeated join. The scalar projection is
+\[
+0\cdot|A|=0.
+\]
+
+\section{Associative regrouping}
+
+The product $(A\times B)\times C$ contains $((a,b),c)$, while $A\times(B\times C)$ contains $(a,(b,c))$. Define
+\[
+\alpha((a,b),c)=(a,(b,c)).
+\]
+This reassociation is bijective, so
+\[
+(A\times B)\times C
+\cong
+A\times(B\times C),
+\]
+and therefore
+\[
+(|A|\cdot|B|)\cdot|C|
+=
+|A|\cdot(|B|\cdot|C|).
+\]
+Scalar associativity follows from structure-preserving correspondence, not from literal identity of nested source syntax.
+
+\section{Constructive distribution}
+
+For a source-preserving join $B\sqcup C$, the product $A\times(B\sqcup C)$ contains two source-distinct classes:
+\[
+\{(a,b):a\in A,b\in B\}
+\]
+and
+\[
+\{(a,c):a\in A,c\in C\}.
+\]
+Thus
+\[
+A\times(B\sqcup C)
+\cong
+(A\times B)\sqcup(A\times C).
+\]
+Taking counts gives
+\[
+|A|(|B|+|C|)
+=
+|A||B|+|A||C|.
+\]
+Distributivity is a decomposition theorem for a source-preserving product ledger.
+
+\section{Primitive comparison by containment}
+
+Division requires comparison, but comparison cannot yet rely on fractions, decimals, or a continuous number line.
+
+\begin{definition}[Constructive containment comparison]
+For finite occurrence reports $A$ and $B$, write
+\[
+A\preceq_{\mathrm C}B
+\]
+when every occurrence of $A$ can be injectively matched to a distinct occurrence of $B$.
+\end{definition}
+
+Write $A\prec_{\mathrm C}B$ when $A\preceq_{\mathrm C}B$ but no occurrence-preserving bijection exists. The scalar reports are $|A|\le |B|$ and $|A|<|B|$. Numerical order is therefore derived from whole-occurrence containability.
+
+Two reports have equal size when each can be injected into the other, equivalently when their index carriers admit a bijection. Size equality does not imply full constructive identity.
+
+\section{Complete group extraction}
+
+Let $X$ be a dividend report and let $B$ be a positive divisor template.
+
+\begin{definition}[Extraction copy]
+An extraction copy of $B$ from $X$ is an injective occurrence map
+\[
+e_k:I_B\to I_X
+\]
+whose image identifies one complete $B$-sized group inside $X$.
+\end{definition}
+
+Distinct extraction copies must have disjoint images.
+
+\begin{definition}[Extraction family]
+Let
+\[
+Q=[q_0,q_1,\ldots,q_{r-1}]
+\]
+index a family of complete, source-disjoint extractions of $B$ from $X$. The extracted family is represented by $Q\times B$. The dividend occurrences not assigned to an extraction form the remainder carrier $R$.
+\end{definition}
+
+The complete decomposition is
+\[
+X\cong(Q\times B)\sqcup R.
+\]
+Its scalar report is
+\[
+|X|=|Q||B|+|R|.
+\]
+
+\section{Primitive division}
+
+\begin{definition}[Constructive quotient]
+The \emph{constructive quotient} is the indexed report $Q$ counting how many complete copies of $B$ were extracted from $X$. Its scalar count is $q=|Q|$.
+\end{definition}
+
+\begin{definition}[Constructive remainder]
+The \emph{constructive remainder} is the source-retained report of dividend occurrences not assigned to a complete extracted copy of $B$.
+\end{definition}
+
+Write
+\[
+R=R_{X,B,Q,\gamma},
+\]
+where $\gamma$ records the declared extraction or grouping rule. The complete division state is
+\[
+\mathcal D(X,B;\gamma)
+=(X,B,Q,R,\gamma).
+\]
+Its scalar projection is
+\[
+|X|=q|B|+|R|.
+\]
+
+Extraction is complete when the remainder cannot contain another full divisor copy:
+\[
+B\not\preceq_{\mathrm C}R.
+\]
+At the scalar level this is reported as
+\[
+0\le |R|<|B|.
+\]
+The inequality summarizes the constructive fact that no further complete extraction is available.
+
+\section{Quotient uniqueness and decomposition multiplicity}
+
+For fixed finite counts $A=|X|$ and $B=|B|>0$, the quotient count $q$ and remainder count $r$ satisfying
+\[
+A=qB+r,
+\qquad
+0\le r<B
+\]
+are unique. The source grouping need not be unique.
+
+For example, if
+\[
+X=[x_0,x_1,x_2,x_3]
+\]
+and the divisor size is two, one grouping may use $[x_0,x_1]$ and $[x_2,x_3]$, while another may use $[x_0,x_2]$ and $[x_1,x_3]$. Both project to $q=2$ and $r=0$, but their grouping ledgers differ.
+
+\begin{theorem}[Scalar uniqueness does not imply ledger uniqueness]
+The quotient and remainder counts are uniquely determined by the dividend and divisor counts. The source decomposition is uniquely determined only when the admissible extraction rule is deterministic or all admissible decompositions are proved equivalent for the property under study.
+\end{theorem}
+
+\section{Exact division and constructive zero}
+
+\begin{definition}[Exact-remainder zero]
+The exact-remainder zero
+\[
+0_{X:B,\gamma}
+\]
+is the typed closure object meaning that, under extraction rule $\gamma$, every occurrence of $X$ has been assigned to one complete copy of $B$ and no positive occurrence remains unassigned.
+\end{definition}
+
+The complete state is
+\[
+\mathcal D(X,B;\gamma)
+=(X,B,Q,0_{X:B,\gamma},\gamma),
+\]
+whose scalar projection is
+\[
+A=qB+0.
+\]
+The zero certifies exact closure of a declared extraction obligation.
+
+\begin{theorem}[Exact division requires indexed zero]
+An exact quotient cannot be reported without distinguishing the condition that no positive remainder survives. Therefore exact division necessarily produces a constructive zero typed to the dividend, divisor, quotient family, and extraction rule.
+\end{theorem}
+
+Two exact divisions may both project to scalar remainder zero while remaining different closure events.
+
+\section{Division precedes reciprocal notation}
+
+At this stage, no reciprocal object has been constructed. Therefore division cannot be primitively defined by
+\[
+A/B=A\cdot B^{-1}.
+\]
+That formula presupposes a reciprocal carrier, multiplication on that carrier, an identity object, and a proof that the reciprocal closes the declared multiplication obligation.
+
+Primitive division instead proceeds through
+\[
+\begin{aligned}
+\text{whole dividend occurrences}
+&\to \text{complete divisor-copy extraction}\\
+&\to \text{quotient count}
+\to \text{retained remainder}.
+\end{aligned}
+\]
+Only later may a reciprocal be introduced as a report reproducing quotient behavior in an extended carrier.
+
+\section{The complete quotient--remainder identity}
+
+The complete constructive division law is
+\[
+\boxed{
+X\cong(Q\times B)\sqcup R
+}
+\]
+with
+\[
+B\not\preceq_{\mathrm C}R.
+\]
+Its scalar-count projection is
+\[
+\boxed{
+A=qB+r,
+\qquad
+0\le r<B.
+}
+\]
+The first expression retains dividend, divisor, quotient family, extracted product cells, remainder source, and extraction rule. The second retains only counts.
+
+\part{Ratios, Reciprocals, and Constructive Balance}
+
+\section{Ratio as a retained relation}
+
+When $|X|<|B|$, no complete divisor copy can be extracted. The quotient count is zero, but the dividend has not disappeared:
+\[
+Q=0_{X:B},
+\qquad
+R=X.
+\]
+The scalar quotient alone reports zero; the complete state reports
+\[
+|X|=0\cdot|B|+|X|.
+\]
+
+\begin{definition}[Constructive ratio]
+Let $A$ and $B$ be finite occurrence reports with $|B|>0$. The \emph{constructive ratio of $A$ to $B$} is
+\[
+\mathcal R(A,B)
+=
+(A,B,\mathcal D(A,B)).
+\]
+It retains numerator source, denominator source, quotient family, remainder, and grouping rule.
+\end{definition}
+
+The notation
+\[
+\frac{|A|}{|B|}
+\]
+is the scalar report of this retained relation. The dependency is
+\[
+(A,B)
+\to
+\mathcal D(A,B)
+\to
+\mathcal R(A,B)
+\to
+\frac{|A|}{|B|}.
+\]
+The fraction notation is last.
+
+\section{Proper ratios retain a full residual carrier}
+
+Suppose
+\[
+0<|A|<|B|.
+\]
+Then
+\[
+q=0,
+\qquad
+R=A,
+\]
+and the complete finite state is
+\[
+|A|=0\cdot|B|+|A|.
+\]
+
+Let $U=[u_0]$ be a singleton and $D=[d_0,d_1]$ a two-occurrence denominator. Then
+\[
+1=0\cdot2+1.
+\]
+The exact constructive ratio is represented by
+\[
+(q,R;B)=(0,1;2),
+\]
+and only after the denominator is retained does the coordinate notation become $1/2$.
+
+The pair $(0,1)$ alone is insufficient because it also occurs for $1/3$, $1/4$, and every larger denominator. Their complete states
+\[
+(0,1;2),
+\quad
+(0,1;3),
+\quad
+(0,1;4)
+\]
+are distinct. The denominator is part of the ratio object.
+
+\section{A fraction does not divide an occurrence}
+
+In the state $(0,1;2)$, the residual occurrence remains whole. Nothing has become half an occurrence. One whole singleton is being compared with one whole two-occurrence denominator family.
+
+\begin{proposition}[Whole-index preservation]
+Ratio formation does not produce partial indices. Every occurrence in numerator and denominator retains a whole source index.
+\end{proposition}
+
+\begin{proof}
+Ratio formation compares and groups already indexed reports. It introduces no operation that partially admits an occurrence. The fractional scalar reports relative counts rather than subdivided identity.
+\end{proof}
+
+Thus
+\[
+\boxed{
+\frac12\text{ reports one whole occurrence relative to a two-occurrence carrier}.
+}
+\]
+
+\section{Ratio equality}
+
+\begin{definition}[Scalar ratio equality]
+Constructive ratios $\mathcal R(A,B)$ and $\mathcal R(C,D)$ with positive denominators are scalar-equal when
+\[
+|A\times D|=|C\times B|.
+\]
+\end{definition}
+
+Equivalently,
+\[
+|A||D|=|C||B|.
+\]
+This equality is established without assuming a pre-existing field of fractions.
+
+For counts $1/2$ and $2/4$,
+\[
+1\cdot4=2\cdot2.
+\]
+The ratios therefore share a scalar report while their source ledgers need not be constructively identical.
+
+\section{Common replication and cancellation}
+
+Let $K$ be a positive repetition carrier. Replicate both numerator and denominator:
+\[
+K\times A,
+\qquad
+K\times B.
+\]
+
+\begin{theorem}[Common-replication invariance]
+For every positive $K$,
+\[
+\mathcal R(A,B)
+=_{\mathrm{ratio}}
+\mathcal R(K\times A,K\times B).
+\]
+At the scalar level,
+\[
+\frac{|A|}{|B|}
+=
+\frac{|K||A|}{|K||B|}.
+\]
+\end{theorem}
+
+\begin{proof}
+The cross-products $A\times(K\times B)$ and $(K\times A)\times B$ both contain one occurrence for each triple $(k,a,b)\in K\times A\times B$, up to reassociation and transposition.
+\end{proof}
+
+\begin{definition}[Constructive cancellation]
+Constructive cancellation removes a common declared replication carrier $K$ only after decompositions
+\[
+A\cong K\times A',
+\qquad
+B\cong K\times B'
+\]
+have been established.
+\end{definition}
+
+Cancellation is a theorem about retained product structure, not merely a symbolic deletion of a common written factor.
+
+\section{Mixed quotient--ratio reports}
+
+If
+\[
+A=qB+R,
+\qquad
+0<|R|<|B|,
+\]
+the complete ratio separates into $q$ complete copies of $B$ and the retained proper ratio $\mathcal R(R,B)$:
+\[
+\mathcal R(A,B)=q+\mathcal R(R,B).
+\]
+Its coordinate report is
+\[
+\frac AB=q+\frac RB.
+\]
+This is a report of the source decomposition
+\[
+A\cong(Q\times B)\sqcup R.
+\]
+
+For example,
+\[
+5=2\cdot2+1
+\]
+gives
+\[
+\frac52=2+\frac12.
+\]
+The final half remains the finite relation $(0,1;2)$.
+
+\section{Reciprocal reports}
+
+\begin{definition}[Unit report]
+A \emph{unit report} $U$ is a singleton occurrence report, so $|U|=1$.
+\end{definition}
+
+\begin{definition}[Reciprocal of a positive report]
+For a positive report $B$, its reciprocal report is
+\[
+\Rec(B)=\mathcal R(U,B).
+\]
+Its coordinate notation is
+\[
+\frac1{|B|}.
+\]
+\end{definition}
+
+The reciprocal is not an independently primitive scalar. It is the relation of one unit occurrence to a positive denominator carrier.
+
+\section{Multiplication by a reciprocal}
+
+Once reciprocal reports exist, the conventional identity can be recovered as a theorem. Multiplying $A$ by $\Rec(B)$ produces
+\[
+\mathcal R(A\times U,B).
+\]
+Since $A\times U\cong A$,
+\[
+A\cdot\Rec(B)
+=_{\mathrm{ratio}}
+\mathcal R(A,B).
+\]
+Thus
+\[
+A/B=A\cdot B^{-1}
+\]
+is a compiled identity, not the primitive definition of division.
+
+\section{Zero ratio and the absence of a reciprocal}
+
+For positive $B$, the ratio
+\[
+\mathcal R(0_A,B)
+\]
+is well formed and reports
+\[
+\frac0{|B|}=0.
+\]
+It means that no numerator occurrence contributes relative to the declared denominator carrier.
+
+To construct the reciprocal of numerical zero would require
+\[
+\mathcal R(U,0).
+\]
+But numerical zero supplies no positive divisor carrier. There is no complete occurrence template against which extraction can be performed.
+
+\begin{theorem}[Division by zero is not a completed ratio]
+A constructive ratio $\mathcal R(A,B)$ requires $|B|>0$. If the denominator contribution is zero, no positive grouping template exists, no maximal complete extraction family is defined, and no remainder bound $0\le R<B$ can be constructed.
+\end{theorem}
+
+Therefore $A/0$ is not automatically infinity, zero, or an arbitrary value. It is a failure to supply the positive divisor structure required by division.
+
+\section{Ratio multiplication}
+
+For ratios with positive denominators,
+\[
+\mathcal R(A,B)\otimes\mathcal R(C,D)
+=
+\mathcal R(A\times C,B\times D).
+\]
+Its scalar report is
+\[
+\frac{|A|}{|B|}\cdot\frac{|C|}{|D|}
+=
+\frac{|A||C|}{|B||D|}.
+\]
+The product retains all four source families. A later reduced scalar may cancel common replication carriers, but such reduction does not by itself erase the original multiplication history.
+
+\section{Ratio addition and subtraction}
+
+Ratio addition requires a shared comparison carrier. Construct
+\[
+B\times D,
+\qquad
+A\times D,
+\qquad
+C\times B.
+\]
+Then define
+\[
+\mathcal R(A,B)\oplus\mathcal R(C,D)
+=
+\mathcal R((A\times D)\sqcup(C\times B),B\times D).
+\]
+Its scalar projection is
+\[
+\frac{|A|}{|B|}+\frac{|C|}{|D|}
+=
+\frac{|A||D|+|C||B|}{|B||D|}.
+\]
+The two numerator lanes remain source-distinct.
+
+When $C\times B$ can be constructively removed from $A\times D$, define
+\[
+\mathcal R(A,B)\ominus\mathcal R(C,D)
+=
+\mathcal R((A\times D)\ominus(C\times B),B\times D).
+\]
+If the numerator lanes close exactly, the result is a typed constructive zero recording which contributions were matched.
+
+\section{Complement inside a finite carrier}
+
+Let $B$ be positive and let $A$ be retained as a source-preserving subreport of $B$. Its complement is the report $C$ satisfying
+\[
+B\cong A\sqcup C.
+\]
+At the scalar level,
+\[
+|B|=|A|+|C|.
+\]
+The complementary ratios satisfy
+\[
+\mathcal R(A,B)\oplus\mathcal R(C,B)
+=
+\mathcal R(B,B).
+\]
+The ratio $\mathcal R(B,B)$ reports one complete extraction and therefore has coordinate report $1$.
+
+\section{Constructive balance}
+
+\begin{definition}[Balanced complement partition]
+A decomposition
+\[
+B\cong A\sqcup C
+\]
+is \emph{balanced} when
+\[
+|A|=|C|.
+\]
+\end{definition}
+
+Then
+\[
+|B|=|A|+|A|=2|A|.
+\]
+The native balance condition may be written
+\[
+|A|-|C|=0
+\]
+or
+\[
+2|A|-|B|=0.
+\]
+
+\begin{definition}[Integer balance lane]
+Define
+\[
+H(A;B)=2|A|-|B|.
+\]
+Equivalently, when $C$ is the complement,
+\[
+H(A;B)=|A|-|C|.
+\]
+\end{definition}
+
+Then $H(A;B)=0$ exactly when the complementary carriers have equal size.
+
+\section{Derivation of the half}
+
+\begin{theorem}[Constructive half theorem]
+A ratio reports one half precisely when its numerator carrier is size-equal to its retained complement inside the denominator carrier:
+\[
+\frac{|A|}{|B|}=\frac12
+\iff
+B\cong A\sqcup C
+\text{ with }
+|A|=|C|.
+\]
+Equivalently, the half is the normalized scalar report of
+\[
+2|A|-|B|=0.
+\]
+\end{theorem}
+
+\begin{proof}
+If $B\cong A\sqcup C$ and $|A|=|C|$, then $|B|=2|A|$, so cross-product balance with a singleton over a two-occurrence carrier gives the ratio $1/2$. Conversely, if $2|A|=|B|$ and $A$ is retained inside $B$, then the complement has count $|B|-|A|=|A|$.
+\end{proof}
+
+The half is not a primitive object and is not half of an index. Balance precedes its normalized coordinate report.
+
+\section{The half does not identify either side}
+
+A balanced decomposition retains source-distinct complementary families:
+\[
+A\Cneq C,
+\qquad
+|A|=|C|.
+\]
+Both may report
+\[
+\frac{|A|}{|B|}
+=
+\frac{|C|}{|B|}
+=
+\frac12,
+\]
+without becoming the same construction. The scalar value records equal size relative to the whole; it does not preserve which side was selected.
+
+\section{Reflection of a balanced carrier}
+
+Let $B\cong A\sqcup C$ be balanced. A reflection map
+\[
+\rho_B:A\to C
+\]
+may pair each occurrence of $A$ with one occurrence of $C$. The reflection exchanges the complementary ratio reports.
+
+The integer balance lane changes sign:
+\[
+H(A;B)=|A|-|C|,
+\]
+while
+\[
+H(C;B)=|C|-|A|=-H(A;B).
+\]
+At balance, $H=0$. The half is the fixed scalar report of complementary reflection, while the integer lane retains which side is larger away from balance.
+
+\section{No primitive critical half}
+
+The primitive sequence is
+\[
+\text{whole carrier }B,
+\]
+\[
+\text{whole subreport }A,
+\]
+\[
+\text{whole complement }C,
+\]
+\[
+B\cong A\sqcup C,
+\]
+\[
+|A|-|C|=0,
+\]
+followed by the normalized report
+\[
+\frac{|A|}{|B|}=\frac12.
+\]
+Therefore
+\[
+\boxed{\text{balance precedes the half}.}
+\]
+Every later critical-half statement may be rewritten without a primitive fractional scalar:
+\[
+\frac AB=\frac12
+\quad\Longleftrightarrow\quad
+2A-B=0,
+\]
+provided the carrier and complement relation have been retained.
+
+\section{Primitive ratio hierarchy}
+
+The construction may be summarized as
+\[
+\text{whole occurrences}
+\Downarrow
+\text{source-preserving grouping}
+\Downarrow
+A\cong(Q\times B)\sqcup R
+\Downarrow
+(q,R;B)
+\Downarrow
+\mathcal R(A,B)
+\Downarrow
+\frac AB.
+\]
+
+Consequently:
+\begin{enumerate}[label=(\arabic*)]
+\item the denominator is part of every ratio object;
+\item a proper ratio retains the dividend as residual carrier;
+\item a fraction does not require a fractional occurrence;
+\item equivalent fractions are equal under cross-product balance;
+\item scaling is common replication;
+\item cancellation removes a proven common carrier;
+\item reciprocals are unit-to-denominator ratios;
+\item division by zero fails because no positive divisor carrier exists;
+\item fraction arithmetic is common-carrier construction;
+\item the half is the normalized report of equal complementary carriers;
+\item the integer condition $2A-B=0$ is prior to the coordinate report $A/B=1/2$.
+\end{enumerate}
+
+\part{Finite Positional Reports}
+
+\section{Finite positional notation and base expansion}
+
+Positional notation must be derived after counting, multiplication, division, and remainder. A written digit string is not the number prior to those constructions. It is an indexed report generated by repeated quotient--remainder extraction relative to a declared base carrier.
+
+\subsection{Base carrier and digit carrier}
+
+\begin{definition}[Base carrier]
+A \emph{base carrier} $B_b$ is a positive finite occurrence report whose count is the base
+\[
+b=|B_b|,
+\qquad
+b\ge 2.
+\]
+\end{definition}
+
+The condition $b\ge2$ ensures that repeated extraction can distinguish at least a null digit report from one positive digit report. The base is not merely a subscript on a numeral. It is part of the positional grammar.
+
+\begin{definition}[Digit report]
+A \emph{digit report in base $b$} is a remainder-count report $d$ satisfying
+\[
+0\le d<b.
+\]
+Constructively, $d$ reports the remainder carrier left after extracting complete copies of $B_b$ from a current dividend state.
+\end{definition}
+
+Thus a digit is not primitively chosen from a written alphabet. Its allowed range is derived from the remainder condition.
+
+\subsection{Repeated quotient--remainder extraction}
+
+Let $N_0$ be a finite occurrence report with count $n_0$. Divide by the base carrier:
+\[
+n_0=q_0b+d_0,
+\qquad
+0\le d_0<b.
+\]
+The remainder $d_0$ is the least-position digit report. The quotient carrier becomes the next dividend:
+\[
+q_0=q_1b+d_1.
+\]
+Continue recursively:
+\[
+q_k=q_{k+1}b+d_{k+1},
+\qquad
+0\le d_{k+1}<b.
+\]
+Because the initial report is finite and each positive quotient is smaller than its preceding positive dividend when $b\ge2$, the process terminates at some stage $m$ with
+\[
+q_m=0.
+\]
+
+\begin{definition}[Finite positional ledger]
+The \emph{finite positional ledger} of $N_0$ in base $b$ is the ordered remainder sequence
+\[
+\Lambda_b(N_0)
+=
+[d_m,d_{m-1},\ldots,d_1,d_0],
+\]
+together with the retained base, digit indices, quotient chain, and termination zero.
+\end{definition}
+
+The displayed numeral
+\[
+d_md_{m-1}\cdots d_1d_0{}_b
+\]
+is a compressed projection of this ledger.
+
+\begin{theorem}[Finite base-expansion theorem]
+Every finite natural-number report $N_0$ and every declared base $b\ge2$ generate a terminating quotient--remainder ledger. The resulting digit sequence reconstructs the original count uniquely when the base and digit positions are retained.
+\end{theorem}
+
+\begin{proof}
+At each step, quotient--remainder uniqueness gives unique $q_k$ and $d_k$. The quotient chain strictly descends while positive, so it terminates. Substituting the equations backward reconstructs the initial count. Uniqueness follows recursively from uniqueness at each division step.
+\end{proof}
+
+\subsection{Place weights without primitive powers}
+
+Define the first place carrier as the unit report
+\[
+W_0=U.
+\]
+Define each later place carrier recursively by repeated base product:
+\[
+W_{k+1}=B_b\times W_k.
+\]
+Its count is
+\[
+|W_{k+1}|=b|W_k|.
+\]
+Only after repeated multiplication has been established may this count be abbreviated as
+\[
+|W_k|=b^k.
+\]
+Thus exponent notation is a compressed report of a recursively constructed place carrier.
+
+The complete reconstruction of the numeral ledger is
+\[
+N_0
+\cong
+\bigsqcup_{k=0}^{m}(D_k\times W_k),
+\]
+where $D_k$ is a digit carrier of count $d_k$. Its scalar projection is
+\[
+n_0=\sum_{k=0}^{m}d_kb^k.
+\]
+The sum and powers are not primitive ingredients; they summarize the retained place-product ledger.
+
+\subsection{A zero digit is an indexed placeholder}
+
+A zero digit does not mean that the report position is absent. It means that no positive copy of the corresponding place carrier contributes at that retained index.
+
+For example, the base-two report
+\[
+[1,0,1]_2
+\]
+contains three digit positions. The middle position is occupied by a constructive zero digit reporting no $2^1$-place contribution. Removing that position would change the positional report:
+\[
+[1,0,1]_2\neq_{\mathrm C}[1,1]_2.
+\]
+Their reconstructed counts are different because the remaining $1$ digits are attached to different place carriers.
+
+\begin{theorem}[Positional-zero theorem]
+Whenever a zero digit occurs between retained positional digits, it is a whole indexed report object preserving a place relation. It cannot be replaced by literal absence without changing the positional ledger.
+\end{theorem}
+
+Leading zero digits require a declared width or boundary to remain significant. Thus
+\[
+[0,1]_2
+\]
+and
+\[
+[1]_2
+\]
+may share a normalized scalar count while remaining different fixed-width reports. Normalization that deletes leading zeros is another projection and must be declared.
+
+\subsection{Base dependence and report equality}
+
+The same constructive count may admit different positional reports in different bases. For example,
+\[
+[1,0]_2,
+\qquad
+[2]_{10},
+\]
+report the same count but use different base carriers, digit alphabets, and place ledgers.
+
+Therefore
+\[
+[1,0]_2=_{\mathrm{count}}[2]_{10}
+\]
+does not imply full constructive identity. Positional equality is typed by at least:
+\begin{enumerate}[label=(\alph*)]
+\item the base carrier;
+\item the ordered digit positions;
+\item the digit values;
+\item any retained width or leading-zero boundary;
+\item the radix boundary, when present;
+\item and the quotient--remainder construction history if that history is relevant.
+\end{enumerate}
+
+\subsection{Radix expansion of a proper ratio}
+
+Let a proper constructive ratio have numerator count $A$ and positive denominator count $D$:
+\[
+0<A<D.
+\]
+Its initial quotient--remainder state is
+\[
+A=0\cdot D+A.
+\]
+To generate a base-$b$ positional report after the radix boundary, replicate the current remainder by the base carrier and divide by the retained denominator:
+\[
+bR_k=d_{k+1}D+R_{k+1},
+\qquad
+0\le R_{k+1}<D.
+\]
+The quotient $d_{k+1}$ is the next digit report, and the remainder $R_{k+1}$ carries the unresolved ratio obligation into the next position.
+
+\begin{definition}[Finite radix-state prefix]
+After $m$ recurrence steps, the finite radix-state prefix is
+\[
+0.d_1d_2\cdots d_m{}_b
+\]
+together with the retained remainder $R_m$ and denominator $D$.
+\end{definition}
+
+The written prefix alone is not the complete ratio. The exact finite state is
+\[
+(d_1,\ldots,d_m;R_m,D,b).
+\]
+
+\subsection{Examples of base-dependent ratio reports}
+
+For the ratio $1/2$ in base two, begin with remainder $R_0=1$ and denominator $D=2$:
+\[
+2R_0=2=1\cdot2+0.
+\]
+Thus the first digit is $1$ and the remainder closes:
+\[
+\frac12=0.1_2.
+\]
+
+For the same ratio in base ten,
+\[
+10R_0=10=5\cdot2+0,
+\]
+so
+\[
+\frac12=0.5_{10}.
+\]
+The ratio construction is the same; the positional reports differ because the base carriers differ.
+
+For $1/3$ in base ten,
+\[
+10\cdot1=3\cdot3+1.
+\]
+The next remainder is again $1$, so the same state recurs and the digit $3$ repeats. The exact constructive object remains the ratio $\mathcal R(1,3)$ together with a one-state decimal remainder cycle. The notation
+\[
+0.333\ldots_{10}
+\]
+is a report of that recurring state, not an infinite pile of already completed written digits.
+
+\subsection{Termination and recurrence}
+
+\begin{theorem}[Termination criterion]
+A radix expansion terminates exactly when some generated remainder is the typed exact-remainder zero:
+\[
+R_m=0_{A:D,b}.
+\]
+\end{theorem}
+
+\begin{theorem}[Finite remainder recurrence]
+For a fixed positive denominator $D$, every nonzero remainder satisfies
+\[
+1\le R_k<D.
+\]
+There are only finitely many possible positive remainder counts. Therefore a nonterminating radix recursion must eventually revisit a prior remainder state, after which its digit and remainder sequence recurs under the same deterministic division rule.
+\end{theorem}
+
+\begin{proof}
+The remainder condition restricts each state to one of $D-1$ positive counts. If no zero state is reached, a deterministic sequence with more than $D-1$ steps must repeat a prior state. Equal current remainder, denominator, and base produce equal next quotient and remainder by division uniqueness.
+\end{proof}
+
+Thus every rational ratio has either a terminating or recurring positional ledger in a finite base grammar. The recurrence is a finite-state property of retained remainders.
+
+\subsection{The radix point is a report boundary}
+
+The radix point is not a geometric point inserted into the counted object. It is a report marker separating complete base-place extractions from recursively scaled residual-place reports.
+
+To the left of the radix boundary, positions report complete place carriers. To the right, positions report repeated base scaling of an unresolved remainder relative to the retained denominator. The boundary is part of the notation grammar, not a primitive location in reality.
+
+\subsection{Finite prefixes are not completed limits}
+
+A finite prefix of a recurring expansion retains a nonzero remainder. Therefore it is not constructively identical to a completed scalar that a later real-number grammar may associate with the full recurrence.
+
+For example, each finite decimal prefix
+\[
+0.9,
+\quad
+0.99,
+\quad
+0.999,
+\quad\ldots
+\]
+retains a positive unresolved remainder relative to its finite place carrier. No finite prefix is constructively equal to the complete unit report. Any later statement identifying an indefinitely recurring positional rule with $1$ must specify a completion or limit operation and prove what information that operation preserves.
+
+This manuscript has not yet introduced such a completion. It therefore retains the distinction among:
+\begin{enumerate}[label=(\arabic*)]
+\item a finite digit prefix;
+\item its current remainder state;
+\item a finite recurring-state description;
+\item and a later completed real-number report.
+\end{enumerate}
+
+\subsection{Positional-report preservation theorem}
+
+\begin{theorem}[Positional-report preservation]
+A positional numeral is a lossless report of its finite quotient--remainder construction only when the following are retained:
+\begin{enumerate}[label=(\roman*)]
+\item the base carrier;
+\item digit order and whole digit indices;
+\item the value of every digit, including zero placeholders;
+\item the radix boundary when present;
+\item the termination zero or current remainder;
+\item and any fixed-width or normalization rule relevant to identity.
+\end{enumerate}
+If any of these are discarded, equal displayed values need not imply equal constructive reports.
+\end{theorem}
+
+The next section will require an explicit account of completion and limits. In particular, it must distinguish stabilization of a finite remainder rule from the unsupported claim that fixed positive primitives literally become zero.
+
+% === APPEND NEW SECTIONS IMMEDIATELY ABOVE THIS LINE ===
+
+\end{document}

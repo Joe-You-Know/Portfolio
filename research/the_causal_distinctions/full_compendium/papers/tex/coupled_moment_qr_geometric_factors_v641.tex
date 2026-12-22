@@ -1,0 +1,143 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=0.82in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,hyperref,xcolor}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\rem}{\operatorname{Rem}}
+\newcommand{\QR}{\operatorname{QR}}
+\title{Coupled Higher-Moment Quotient--Remainder Determinants\\for Unresolved Geometric Factors\\\large Causal Mathematics Technical Addendum v6.41}
+\author{Constructive QR Research Series}
+\date{5 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We test whether the first two canonical integer moments of an unresolved factor of the folded multiplicative-orbit polynomial restrict the number of coordinate roots above a dyadic boundary without splitting its roots. All computations retain the full integer quotients rather than identifying a field identity with an integer identity. A sharp category-conditioned squared-sum feasibility test eliminates zero boundary-count candidates across the 127 dyadically aligned factors of the original 256-bit, 128-coordinate-root control. It does eliminate a few candidates in smaller fields at the smallest factor sizes. An oracle ablation shows the discriminating information lies in independently recovering the second-moment lift, which remains unconstructed. We derive and audit an exact symmetric-pair QR transfer tying the moment quotients to the pair sum/product lifts. This locates the next independently needed carrier but does not establish a faster discrete-logarithm algorithm.
+\end{abstract}
+\section{Unresolved factor and canonical moments}
+Fix a prime $p$, nonzero $d,z\in\mathbb F_p$ with $m=2h$ less than the multiplicative order of $d$. With canonical representatives $u_t=\rem_p(zd^t)$ and $C=\rem_p(z^2d^{m-1})$, complementary pairs $(u_t,u_{m-1-t})$ have common field product $C$. Their canonical field traces $S_t=\rem_p(u_t+u_{m-1-t})$ are distinct for $0\le t<h$. The folded polynomial is $H_h(W)=\prod_{t<h}(W-S_t)$.
+
+Take an unresolved factor $F(W)$ of degree $a$, representing $r=2a$ coordinate roots $x_1,\ldots,x_r$ (these need not have been individually constructed). The symmetric coefficient packet of $X^aF(X+C/X)$ gives two public field-moment remainders $s_1,s_2\in[0,p)$, where
+\begin{equation}
+ S_1:=\sum_i x_i=s_1+q_1p,\qquad S_2:=\sum_i x_i^2=s_2+q_2p. \tag{1}
+\end{equation}
+The full integer lifts $q_1,q_2$ are \emph{unknown}; the experiment preserves them symbolically and verifies their true values only in the independent oracle audit. We always use literal division with quotient and remainder; no residue-only equality is substituted for (1).
+
+\section{Hankel QR cross-cancellation}
+The coupled $2\times2$ moment determinant is
+\begin{align}
+ D&=\begin{vmatrix}r&S_1\\S_1&S_2\end{vmatrix}=rS_2-S_1^2
+ =\sum_{i<j}(x_i-x_j)^2\ge0.\tag{2}
+\end{align}
+Perform the complete QR of its field-derived part $rs_2-s_1^2=pQ_0+R_0$, $0\le R_0<p$. Cross-cancellation gives
+\begin{equation}
+ \boxed{D=p\bigl[Q_0+r q_2-2s_1q_1-pq_1^2\bigr]+R_0.}\tag{3}
+\end{equation}
+The bracketed expression is the \emph{full determinant quotient}. In particular, setting the field remainder of (2) to zero, or assuming its quotient is small, would discard the unresolved information.
+
+\section{Sharp necessary square-sum bounds for each crossing count}
+Fix $1<B<p$ and a hypothesized count $c$ of roots $\ge B$. The remaining $\ell=r-c$ roots are in $[1,B-1]$. Their integer sum $S=s_1+q_1p$ is possible only if
+\begin{equation}
+ cB+\ell\ \le S\le c(p-1)+\ell(B-1). \tag{4}
+\end{equation}
+Set the sum of the $c$ upper-band roots to $T$. Its exact allowed interval at fixed $S$ is
+\begin{equation}
+ T_- =\max\{cB,S-\ell(B-1)\},\quad
+ T_+=\min\{c(p-1),S-\ell\}. \tag{5}
+\end{equation}
+For $n>0$ and integer $V$, let $V=nq+t$, $0\le t<n$, and define the balanced square-sum
+\begin{equation}
+ \operatorname{Bal}(n,V)=(n-t)q^2+t(q+1)^2,
+ \qquad\operatorname{Bal}(0,0)=0.\tag{6}
+\end{equation}
+For $n$ entries in $[L,U]$ with total $V$, write $V-nL=a(U-L)+b$, $0\le b<U-L$. Their maximum square-sum is
+\begin{equation}
+ \operatorname{Ext}(n,V;L,U)=\begin{cases}
+ aU^2+(n-a)L^2,&b=0,\\
+ aU^2+(n-a-1)L^2+(L+b)^2,&b>0.
+ \end{cases} \tag{7}
+\end{equation}
+Use the obvious all-equal convention if $L=U$, and zero for $n=V=0$.
+\begin{theorem}[Necessary coupled moment feasibility]
+For every proposed $c$ and retained first-moment quotient $q_1$ satisfying (4)--(5), the actual $S_2$ obeys
+\begin{align}
+ S_{2,-}&=\operatorname{Bal}(c,T_-)+\operatorname{Bal}(\ell,S-T_-),\tag{8}\\
+ S_{2,+}&=\operatorname{Ext}(c,T_+;B,p-1)
+ +\operatorname{Ext}(\ell,S-T_+;1,B-1).\tag{9}
+\end{align}
+Consequently, a necessary condition for $c$ is the existence of integers $q_1,q_2$ satisfying (4)--(5) and
+\begin{equation}
+ \boxed{\left\lceil\frac{S_{2,-}-s_2}{p}\right\rceil
+ \le q_2\le
+ \left\lfloor\frac{S_{2,+}-s_2}{p}\right\rfloor.}\tag{10}
+\end{equation}
+\end{theorem}
+\begin{proof}
+For fixed sum in one band, transferring a unit from a larger entry to a smaller entry minimizes squares, yielding (6); the reverse transfer maximizes squares, yielding (7). With two strictly ordered bands, transferring a unit of sum from an upper-band coordinate to a lower-band coordinate decreases squared sum, whenever permitted. Therefore the global minimum occurs at $T_-$; reversing the transfer proves the maximum at $T_+$. Equation (10) exactly imposes the retained second field remainder. These are necessary bounds; the existence of an integer $q_2$ within them is not a proof that there exists a root multiset with both moments.
+\end{proof}
+The determinant inequality (2) is already included in these stronger bounds. This test allows candidate integer roots anywhere in their bands; it does not silently assume that arbitrary candidate values belong to the given geometric factor.
+
+\section{Independent numerical controls}
+Inputs were the unchanged v6.40 public phase packet and its original $p=2^{256}-2^{32}-977$, $d=\texttt{q\_generator}$. For the original 128-coordinate-root block, the test takes aligned dyadic subfactors of the \emph{folded} polynomial of sizes $a=1,2,4,8,16,32,64$, for a total of $64+32+16+8+4+2+1=127$ subfactors. The audit used planted roots to construct the control remainders $s_1,s_2$ and independently check the true lifts, determinant, and crossing count. The feasibility test itself received only $(p,B,r,s_1,s_2)$. The same remainders are obtainable from the unresolved factor coefficients without splitting the roots.
+
+\begin{center}\small
+\begin{tabular}{rrrrr}\toprule
+Coordinate roots $r$&Aligned factors&Counts before&Counts after&Tests narrowed\\\midrule
+2&64&3&3&0\\
+4&32&5&5&0\\
+8&16&9&9&0\\
+16&8&17&17&0\\
+32&4&33&33&0\\
+64&2&65&65&0\\
+128&1&129&129&0\\\bottomrule
+\end{tabular}
+\end{center}
+The boundary is $B=2^{255}$. Here every possible integer crossing count survives (10) for each original-field aligned factor. A further 86 original-field shifted and randomized interval-factor checks also excluded zero counts. On aligned factors over the smaller fields, the $p=2027$ control narrowed five of 127 factors, the $p=607$ control narrowed two of 63, and the $p=101$ control narrowed four of 31, all at the smallest dyadic factor sizes.
+
+To assess the value of an \emph{independently available} moment quotient, an oracle ablation substituted the true $q_1$ or true $q_2$ from each planted factor before testing (10). The following means are over 30 deterministic sampled factors of each size on the original 256-bit field:
+\begin{center}\small
+\begin{tabular}{rrrrr}\toprule
+$r$&Neither known&$q_1$ known&$q_2$ known&Both known\\\midrule
+2&3.0&1.9&1.0&1.0\\
+4&5.0&3.6&2.2&2.2\\
+8&9.0&7.4&5.5&5.5\\
+16&17.0&14.8&12.9&10.9\\
+32&33.0&30.9&27.2&21.4\\
+64&65.0&61.3&55.6&44.4\\
+128&129.0&128.0&114.0&88.0\\\bottomrule
+\end{tabular}
+\end{center}
+An independently known $q_2$ would classify all 30 two-coordinate-root factors in this test, but such an independent producer has not been constructed. Even revealing both moments leaves an average 88 possible crossing counts at $r=128$ under this inequality-based relaxation.
+
+\section{Cross-cancellation against the folded integer pair lifts}
+For each complementary pair, retain the complete paired integer lifts
+\begin{equation}
+ u_i+v_i=S_i+\epsilon_i p,\quad \epsilon_i\in\{0,1\},\qquad
+ u_iv_i=C+\kappa_i p,\quad 0\le\kappa_i\le p-2. \tag{11}
+\end{equation}
+For any $a$ selected paired traces let $E=\sum_i\epsilon_i$, $K=\sum_i\kappa_i$, and write the two \emph{canonical trace aggregate QRs}
+\begin{equation}
+ \sum_iS_i=pQ_T+s_1,\qquad
+ \sum_i(S_i^2-2C)=pQ_B+s_2.\tag{12}
+\end{equation}
+The second sum is signed; ordinary Euclidean quotient/remainder normalization is retained. Summing $(u_i+v_i)^2-2u_iv_i$ yields the exact cross-cancellation
+\begin{equation}
+ \boxed{q_1=Q_T+E,\qquad
+ q_2=Q_B+2\sum_i\epsilon_i S_i+pE-2K.}\tag{13}
+\end{equation}
+Both reduced moment remainders agree exactly with (12). Equations (3) and (13) were verified in 800 additional geometric-pair factor tests: 300 original-field, 200 at $p=607$, 200 at $p=2027$, and 100 at $p=101$. Zero failures occurred. Their usefulness for inversion depends on computing the aggregate lift $K$ or a contracted bound on it \emph{without} first recovering the individual paired roots.
+
+\section{A secp256k1-specific narrow-midpoint correction}
+Define $B=2^{255}$ and $\Delta=2B-p=2^{32}+977$. For the true integer half-boundary
+\begin{equation}
+ M=\frac{p+1}{2}=B-2{,}147{,}484{,}136,\tag{14}
+\end{equation}
+any pair with both roots below $M$ necessarily has $\epsilon_i=0$, while a pair with both roots at or above $M$ necessarily has $\epsilon_i=1$. Thus if $c_M$ of the $2a$ roots are at or above $M$,
+\begin{equation}
+ \boxed{E\le c_M\le a+E.}\tag{15}
+\end{equation}
+Writing $n_{\mathrm{strip}}$ for the number in $[M,B)$, the high-bit count is exactly $c_B=c_M-n_{\mathrm{strip}}$. This separates the pseudo-Mersenne midpoint correction from the broader carry uncertainty. A direct verification of the known 65,536-position source orbit found $n_{\mathrm{strip}}=0$, but that is \emph{not} a source-blind proof of an empty strip for an unknown orbit.
+
+\section{Conclusion and next constraint}
+The exact coupled two-moment QR determinant and the sharp high/low band variance bounds do not contract any of the tested 127 original-field aligned dyadic factors when the quotient lifts are unknown. The new pair-lift identity (13) isolates an independent obstruction: the correlated aggregate product quotient $K=\sum\kappa_i$ and weighted carry sum $\sum\epsilon_i S_i$. Future work should cross-cancel these aggregates against the existing dual-rail/four-corner producers, or obtain an independent interval certificate for the narrow midpoint strip, before attempting a third or fourth moment. No end-to-end improvement over square-root search is demonstrated.
+\end{document}

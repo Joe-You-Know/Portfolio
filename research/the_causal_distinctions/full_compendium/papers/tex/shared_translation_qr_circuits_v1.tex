@@ -1,0 +1,101 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=0.82in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,mathtools,mathrsfs,microtype,hyperref,enumitem}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=blue}
+\setlist[itemize]{nosep,leftmargin=1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{remark}{Remark}
+\newcommand{\Fp}{\mathbb F_p}
+\title{Shared-Translation Quotient--Remainder Circuits\\\large Amortized Evaluation of v44 Source Blocks and Cross-Order Bridges}
+\author{Causal Mathematics --- reproducible constructive circuit audit}
+\date{October 23, 2026}
+\begin{document}
+\maketitle
+\vspace{-2.7em}
+\begin{abstract}
+The v44 factorized complementary-norm evaluator is source-atom-free in preprocessing but its recursive numerical evaluation visits two translated children at each level. We implement a query-shared directed acyclic graph (DAG) that memoizes a source-polynomial report by \emph{state identity and abscissa}, reuses signed point translations and shares conditional cross-order bridge outputs. For inputs $P+[2j]G$ the distinct translation offsets have an exact counting law, reducing the number of recursive source evaluations from $\Theta(Lm)$ for $L$ independent queries of degree-$m$ source blocks to $O((L+m)\log m)$ for the structured batch. For $m=256,L=128$ on the 17-bit control, retained field-QR cuts decreased from 553,984 to 46,489; for a batch of 288 signed bridge queries at width 128, from 952,506 to 29,306. Checks on both orientation sheets and exceptional points agree with independent coefficient oracles, including secp256k1 and a distinct-order target. This is an amortized batch improvement, \emph{not} sublinear evaluation of a single general public point or scalar recovery.
+\end{abstract}
+\section{Typed source convention and exact recurrence}
+On a curve $E_b:y^2=x^3+b$ over $\Fp$, all field producers retain $Z=qp+r$ with $0\le r<p$; inversions require a certified nonzero field remainder $a$ with $a\widehat a=1+qp$. Let $G$ be an odd-prime-order source generator and define the source-labelled polynomial
+\[
+F_m(X)=\prod_{j=1}^{m}(X-x_{[j]G}),\quad U_m=[m]G=(u_m,v_m),\quad K_m=-4v_m^2\bigl(F_m'(u_m)\bigr)^2\neq0.
+\]
+For $x_P\ne u_m$, the v44 complementary-norm quotient identity evaluates
+\begin{equation}
+F_{2m}(x_P)=K_m^{-1}(x_P-u_m)^{2m+1}
+F_m(x_{P+U_m})F_m(x_{P-U_m}).\label{eq:v44}
+\end{equation}
+At $x_P=u_m$, the source-certified result is zero and no singular secant denominator is used. The homogeneous norm halves $H_m(P)$ and $H_m(-P)$ are retained on regular charts by
+\begin{equation}
+H_m(P)=t_m(P)^mF_m(x_{P+U_m}),\quad
+H_m(-P)=t_m(P)^mF_m(x_{P-U_m}),\quad t_m(P)=(x_P-u_m)^2.
+\label{eq:halves}
+\end{equation}
+At $x_P=u_m$, replace \eqref{eq:halves} with the polynomial-chart values $(2v_m(v_m-y_P))^m$ and $(2v_m(v_m+y_P))^m$. Their product certifies the norm at the exceptional chart. All source-hit and neutral events remain typed, following v44.
+
+\section{A shared translation graph}
+For a fixed source construction, a memoized node is
+\[
+\mathscr V(s,x)=F_{m_s}(x),\qquad m_s=2^s.
+\]
+Use the key $(\text{source-state identity},x)$, not the signed point: $F_{m_s}$ is a polynomial in abscissa, so $P$ and $-P$ legitimately share its numeric report. Store the underlying signed translations $(P,\pm U_{m_s})\mapsto P\pm U_{m_s}$ independently, since the norm halves are orientation-sensitive. A recursion step requests the two children in \eqref{eq:v44}, looking them up before reevaluation. For a batch, cache its previously computed lower-level source reports and signed bridge results. The group translation is part of the public arithmetic; no unknown source scalar is supplied to the evaluator.
+
+\begin{theorem}[Exact translated-node count for a structured batch]
+Fix $m=2^h$ and $L$ inputs $P_j=P+[2j]G$, $0\le j<L$. Assume the source-bound chart conditions of v44 and consider the \emph{formal translated offsets}, before possible additional coincidences of elliptic abscissae. At recursion level $r$, with remaining block width $w=m/2^r$, the required offsets relative to $P$ are exactly
+\begin{equation}
+\mathcal T_r=\left\{2j+\bigl(2\ell-(2^r-1)\bigr)w:\quad 0\le j<L,\ 0\le\ell<2^r\right\}.\label{eq:offset}
+\end{equation}
+The number of distinct formal offsets is
+\begin{equation}
+\boxed{N_r=\min\left(2^rL,\;L+m-\frac{m}{2^r}\right).}\label{eq:count}
+\end{equation}
+The shared evaluator therefore visits at most $\sum_{r=0}^{h}N_r=O((L+m)\log m)$ source-report nodes, versus $L(2m-1)$ nodes without sharing (outside exceptional shortcuts).
+\end{theorem}
+\begin{proof}
+The $r=0$ case is $\{2j\}$. Every next substitution translates each existing offset by $\pm w/2$. Induction generates the arithmetic progression indexed by $\ell$ in \eqref{eq:offset}. For a fixed $\ell$, its $L$ offset positions have step two; successive $\ell$-families are translated by $2w$, or by $w$ positions in this two-spaced grid. If $L\le w$, the families have no repeated entries and give $2^rL$ distinct offsets. If $L\ge w$, the families overlap into one contiguous run of $L+(2^r-1)w=L+m-w$ positions. These two cases agree at equality, proving \eqref{eq:count}. Identical abscissae may merge further, never increasing the node count. Summing the $h+1$ levels gives the bound. \end{proof}
+
+\begin{remark}
+For a single input $L=1$, \eqref{eq:count} gives $N_r=2^r$ and the sum is $2m-1$: there is \emph{no} generic single-query sublinear improvement. If $L$ grows comparably to $m$, the number of shared nodes is $O(m\log m)$ instead of $\Theta(m^2)$. A node performs nonconstant arithmetic (point additions, a nonzero inversion certificate, and power QR); the node count is not a bit-complexity bound.
+\end{remark}
+
+\section{Independent reproducible audit}
+The reference implementation is \texttt{shared\_translated\_v44\_eval.py}. It runs the earlier lazy source circuit independently at every query, then reruns with a shared memo table, comparing \emph{every returned field remainder}. No dense interpolation is used in the optimized evaluator. A separate oracle script evaluates dense coefficients and both conjugate norm halves at 198 signed query instances across three curves, including six exceptional-chart evaluations; all checks agree. Distinct formal offsets also matched \eqref{eq:count} for every measured step-two case. The actual test cohort starts from $P=[1911]G$ and uses $P+[2j]G$; that particular scalar is used to produce the test inputs, not by either evaluator.
+
+\begin{center}\small
+\begin{tabular}{rrrrrr}
+\toprule
+Curve & Width $m$ & Queries $L$ & Independent QR & Shared QR & Ratio \\
+\midrule
+17-bit $b=7$ & 32 & 128 & 66,944 & 12,633 & 0.1887\\
+17-bit $b=7$ & 64 & 128 & 136,448 & 17,945 & 0.1315\\
+17-bit $b=7$ & 128 & 128 & 275,584 & 27,417 & 0.0995\\
+17-bit $b=7$ & 256 & 128 & 553,984 & 46,489 & 0.0839\\
+secp256k1 & 128 & 128 & 275,584 & 27,417 & 0.0995\\
+\bottomrule
+\end{tabular}
+\end{center}
+The secp256k1 and 17-bit circuits have the same QR-cut count because the executed operation graph is identical; their integer widths and elapsed times differ. The QR-cut counter records p-division cuts, while the underlying extended-Euclidean work in point inversions is accounted for separately by inversion counts, not as full bit operations. Source-state construction and test-input generation are excluded equally from the two query-path measurements.
+
+The shared halves \eqref{eq:halves} reuse the children already computed for $F_{2m}$. For the 17-bit $m=128,L=128$ cohort, evaluating $F_{2m}$ \emph{and both} $H_m$ halves at all queries required 552,448 independent QR cuts versus 28,825 shared QR cuts, with identical results and certified norm products.
+
+\section{Conditional cross-order bridge}
+On a source block $\{\pm[j]G_A:1\le j\le128\}$, the signed source-preserving evaluator recursively tests whether $F_{64}^A(x_P)$ vanishes, and otherwise tests its complementary translates $P\pm[64]G_A$, recursing only on an accepted half and translating the output in the target group. Here both curves can have different coefficients, generators, and orders; a target anchor $[64]G_B$ is publicly constructed. Memoize the source polynomial reports and also the oriented map results by $(m,P)$. This is a conditional finite-block map, not an additive homomorphism between different-order groups.
+
+\begin{center}\small
+\begin{tabular}{lrrrr}
+\toprule
+Source $\to$ target & Queries & Independent QR & Shared QR & QR reduction\\
+\midrule
+17-bit $b=7\to b=6$ & 288 & 952,506 & 29,306 & 96.92\%\\
+17-bit $b=7\to$ secp256k1 & 288 & 952,506 & 29,306 & 96.92\%\\
+secp256k1 $\to$ 17-bit $b=7$ & 288 & 952,506 & 29,306 & 96.92\%\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each bridge cohort contains 256 signed in-block inputs and 32 signed outside-block inputs. Both implementations return all 256 expected target points and reject all 32 outside-block inputs. Field inversion calls decrease from 113,772 to 3,646 in each cohort. Numeric QR counts coincide across these source curves because their source-graph branch pattern is the same; bit costs are not the same for 256-bit arithmetic. Independent dense polynomial auditors verify the underlying source and norm identities, including both sign sheets and the $x=u$ exceptional chart.
+
+\section{Limitations and next operator}
+This is a \emph{genuine batch/amortized} removal of repeated translated subcircuit visits. It is not a compact fixed-width general scalar-map, a reduction of group order, a bridge that works after source-order wraparound without extra information, or a sublinear algorithm on one unknown secp256k1 public point. The memo table may require $\Theta((L+m)\log m)$ stored numeric reports for a structured batch, and the different-order bridge is defined only on the declared source interval. Separately, building each lazy normalizer still entails evaluating an old source circuit. The next test is to combine this translated DAG with the v44 baby/giant vertical-product evaluator and to audit the combined \emph{total} operations, exceptional repairs, and memory.
+
+\paragraph{Reproducibility.} The source code, independent dense auditor, CSV comparison ledger and JSON certificates accompany the note.
+\end{document}

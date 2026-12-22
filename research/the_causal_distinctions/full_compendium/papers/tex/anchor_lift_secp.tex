@@ -1,0 +1,108 @@
+\documentclass[11pt]{article}
+
+% Packages
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+\usepackage{geometry}
+\usepackage{listings}
+\usepackage{color}
+
+\geometry{margin=1in}
+
+% Theorem environments
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{definition}[theorem]{Definition}
+
+% Code listing style
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+
+\lstdefinestyle{mystyle}{
+    backgroundcolor=\color{backcolour},
+    commentstyle=\color{codegray},
+    keywordstyle=\color{blue},
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codepurple},
+    basicstyle=\ttfamily\footnotesize,
+    breaklines=true,
+    numbers=left,
+    numbersep=5pt,
+    showstringspaces=false,
+    tabsize=4
+}
+\lstset{style=mystyle}
+
+% Title
+\title{Deterministic Anchor-and-Lift for secp Curves:\\
+A Structured 2-adic Inspection Framework}
+\author{Joseph Fredrickson}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+We present a deterministic, auditable method for recovering scalars on secp-style elliptic curves by exposing structured behavior across nearby moduli. By recomputing group-law formulas under carefully chosen moduli, and by leveraging 2-adic inverse series and square-gap parities, we obtain a reproducible ``anchor-and-lift'' procedure that maps scalars to points without brute-force search.
+\end{abstract}
+
+\section{Introduction}
+% Motivation, overview of secp, why nearby moduli matter.
+
+\section{Definitions}
+\begin{definition}[Curve]
+Let $E/\mathbb{F}_p$ be the short Weierstrass curve $y^2 = x^3 + 7$ with base point $G$ of order $n$.
+\end{definition}
+
+\begin{definition}[Featured Moduli]
+Define $\mathcal{M} = \{p, p+1, p+3, p+4, p+5, p+2^k : k \in K\}$ with $K$ a finite set of exponents.
+\end{definition}
+
+\section{Feature Extraction}
+% Denominators, invertibility, Bézout carry, 2-adic inverse series, lambda^2 gaps.
+
+\section{Anchors and Classification}
+% Mixed anchors, buckets, scoring rules, confidence thresholds.
+
+\section{Lifting Procedure}
+% Stage expansion, reconstruction of d, verification.
+
+\section{Lemmas and Theorem}
+
+\begin{lemma}[2-adic Unit Determinism]
+In $\mathbb{Z}/2^k$, odd integers are units and even are not. At modulus $8$, all odd $a$ satisfy $a^2 \equiv 1$, hence $a \equiv a^{-1}$.
+\end{lemma}
+
+\begin{lemma}[Bézout Carry Stability]
+For fixed $D$, the Bézout quotient $r_{2^k}(D)$ stabilizes modulo $2^\ell$ as $k$ grows.
+\end{lemma}
+
+\begin{lemma}[Square-gap Structure]
+$\Delta(\lambda^2) = (\lambda_{\text{cur}}-\lambda_{\text{prev}})(\lambda_{\text{cur}}+\lambda_{\text{prev}})$, so distinct $\lambda$ sequences yield distinct gap parities at some $2^k$.
+\end{lemma}
+
+\begin{theorem}[A2 Injectivity]
+For any finite anchor window $W=\{(2^i+\delta)G : \delta\in\{-1,0,+1,+2\}\}$ and bounded step horizon $t$, there exists a finite set of 2-adic moduli $K$ such that the feature map
+
+
+\[
+\Phi_{K,t}: W \to \prod_{m\in\mathcal{M}} (\text{Inv flags} \times r_m \times \Delta(\lambda^2) \times \text{branch/inf})
+\]
+
+
+is injective.
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+Finite set $W$; as $k$ increases, 2-adic valuations of denominators and $\lambda$ differences separate. Bézout quotients stabilize and diverge across anchors. Square-gap parities eventually differ. Thus for sufficiently large $K$, no two anchors share identical feature vectors.
+\end{proof}
+
+\section{Complexity and Auditability}
+% Group ops vs brute force, audit ledger.
+
+\appendix
+\section{Prototype Code}
+
+\end{document}

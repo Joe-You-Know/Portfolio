@@ -1,0 +1,126 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.68in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue}
+\setlength{\parindent}{0pt}\setlength{\parskip}{0.32em}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newcommand{\QR}{\mathrm{QR}}
+\newcommand{\OO}{\mathcal O}
+\begin{document}
+\begin{center}
+{\Large\bfseries Cross-Cancellation of the Two Candidate Midpoint Transcripts}\\[3pt]
+{\small Exact dyadic displacement, three-anchor squared secants, native enlarged-boundary QR, and source orientation\\24 October 2026}
+\end{center}
+\begin{abstract}
+We cross-cancel the \emph{two} candidate dyadic-half transcripts directly, using their known displacement $H=[W/2]G$, not a $+G$ source walk. Both candidate pairs reduce to one public centered point $T$. Their difference and sum produce an exact reflection-even carrier $E_B$ and a reflection-odd carrier $O_B$, respectively, with two binary quotient--remainder carries. In a regular prime-field affine chart, the even carrier is a rational expression in $x(T)$ alone, and the odd carrier is $y(T)$ multiplied by a rational expression in $x(T)$. We audit the complete producers, generator and quarter anchors, native composite-boundary projective doublings, horizontal/vertical determinants, and four bivectors on 1,838 public points, without source indices entering packet construction. The identities hold, but their observed sign alone cannot choose the canonical source half; no atlas-free scalar-order comparison is proved.
+\end{abstract}
+\section{A single public center generates both candidates}
+Let $A$ be the current known lower bound, $W=2h$ the width, $P=[d]G$ the public point, and $A\le d<A+W$. Compute only public group-point differences:
+\[
+R=P-[A]G,\quad S=[A+W]G-P,\quad H=[h]G,\quad R+S=[2]H.
+\tag{1}
+\]
+The two \emph{hypothetical} next states use the known midpoint jump:
+\[
+(X_0,Y_0)=(R,S-H),\qquad (X_1,Y_1)=(R-H,S).
+\tag{2}
+\]
+Set $T=R-H$. Then $S-H=-T$, so the two states are
+\[
+\boxed{(X_0,Y_0)=(T+H,-T),\qquad (X_1,Y_1)=(T,H-T).}\tag{3}
+\]
+Each pair sums to $H$, and $X_0-X_1=Y_1-Y_0=H$ exactly. These identities require no unknown quotient, candidate source scalar, or source-point enumeration. In the canonical initial interval $A=L=2^i$, $W=L$, the unknown next bit is the quotient in $d-L=bh+r$ with $b\in\{0,1\}$ and $0\le r<h$; the value of $b$ is \emph{not} presumed in (1)--(3).
+
+\section{Native squared-slope producers and the two cross-cancellations}
+At an actual arithmetic boundary $B=mp$, use the public source-compatible projective lift and a fixed canonical representative for each group point. For $Q=(X,Y,Z)$ and anchor $H_j=(u_j,v_j,w_j)$, retain the full integer squared secant
+\[
+F_B(Q,H_j)=(Yw_j^3-v_jZ^3)^2-(Xw_j^2+u_jZ^2)(Xw_j^2-u_jZ^2)^2.
+\tag{4}
+\]
+All quotient--remainder decompositions are \emph{integer} equations $F_B=q_jB+r_j$, $0\le r_j<B$. Apply each of the two retained triples $\mathcal H=(H_L,H_M,H_U)$ and $\mathcal A=(G,A_q,-A_q)$, without discarding the individual $F_B$ records:
+\[
+C_B(Q)=F_B(Q,H_0)-2F_B(Q,H_1)+F_B(Q,H_2).
+\tag{5}
+\]
+The earlier three-anchor expansion cancels the common $Y^2-X^3$ term before division. The corresponding determinant records and bivectors are also retained.
+
+Define the two candidate oriented transcripts and cross-cancel them:
+\[
+\begin{split}
+D_0(T)&=C_B(T+H)-C_B(-T),\\
+D_1(T)&=C_B(T)-C_B(H-T),\\
+\boxed{E_B(T)}&=D_0-D_1=C_B(T+H)+C_B(H-T)-C_B(T)-C_B(-T),\\
+\boxed{O_B(T)}&=D_0+D_1=C_B(T+H)-C_B(H-T)+C_B(T)-C_B(-T).
+\end{split}\tag{6}
+\]
+\begin{proposition}[Exact reflection decomposition]
+For any fixed deterministic representative rule at $B$,
+\[
+\boxed{D_0(-T)=-D_1(T),\qquad E_B(-T)=E_B(T),\qquad O_B(-T)=-O_B(T).}\tag{7}
+\]
+\end{proposition}
+\textit{Proof.} Replace $T$ by $-T$ in the two definitions of $D_0,D_1$. The first becomes $C_B(H-T)-C_B(T)=-D_1(T)$, and similarly $D_1(-T)=-D_0(T)$. Adding and subtracting proves (7) as exact integer identities. $\square$
+
+Retain $D_a=q_aB+r_a$, $0\le r_a<B$. Their \emph{complete} QR consequences are
+\[
+\begin{array}{ll}
+E_B=(q_0-q_1+c_E)B+\rho_E,&r_0-r_1=c_EB+\rho_E,\quad c_E\in\{-1,0\},\\
+O_B=(q_0+q_1+c_O)B+\rho_O,&r_0+r_1=c_OB+\rho_O,\quad c_O\in\{0,1\}.
+\end{array}\tag{8}
+\]
+The two binary carries are public and exactly determined by retained candidate remainders. Reflection additionally forces, when $O_B(T)=qB+r$ and $0\le r<B$,
+\[
+\QR_B(O_B(-T))=
+\begin{cases}(-q,0),&r=0,\\(-q-1,B-r),&r>0.\end{cases}\tag{9}
+\]
+It would be incorrect to identify these \emph{producer carries} with the unknown scalar quotient bit $b$ merely because both have two possibilities.
+
+\section{The affine elimination exposes even/odd coordinate content}
+Over the prime field in a regular chart with $T=(x,y)$, $H=(u,v)$, and $z=x-u\ne0$, the three-anchor remainder is represented by
+\[
+C_p(T)\ \text{has the same $p$-remainder as}\quad a x^2+b x+c y,
+\tag{10}
+\]
+where $a=u_L-2u_M+u_U$, $b=u_L^2-2u_M^2+u_U^2$, $c=-2(v_L-2v_M+v_U)$. Preserve the original integer anchor-curve quotient witnesses; (10) describes the $p$-remainder, not equality of the full integer carrier. Put $V=y^2=x^3+7$ and $J=v^2=u^3+7$ and define the following rational field expressions:
+\[
+\begin{aligned}
+s_x&=\frac{2(V+J)}{z^2}-2(x+u),&d_x&=-\frac{4yv}{z^2},\\
+s_y&=2v\left(\frac{J+3V}{z^3}-\frac{2x+u}{z}\right),&
+ d_y&=2y\left(\frac{2x+u}{z}-\frac{V+3J}{z^3}-1\right).
+\end{aligned}\tag{11}
+\]
+These are, respectively, the sums and differences of the abscissae and ordinates of $H+T$ and $H-T$. The exact prime-boundary \emph{remainder relations} are
+\[
+\boxed{\begin{aligned}
+E_p(T)&:\ a\left(\frac{s_x^2+d_x^2}{2}-2x^2\right)+b(s_x-2x)+cs_y,\\[2pt]
+O_p(T)&:\ a d_xs_x+b d_x+c(d_y+2y)\\
+&\hspace{12mm} =y\left[-\frac{4v}{z^2}(a s_x+b)+2c\left(\frac{2x+u}{z}-\frac{V+3J}{z^3}\right)\right].
+\end{aligned}}\tag{12}
+\]
+Thus the remainder of $E$ is an expression of $x$ alone, while the remainder of $O$ is $y$ times an expression of $x$. Rational terms are interpreted through their exact invertible-denominator witnesses; exceptional charts are handled by the original denominator-free (4)--(7).
+
+\section{Test design and findings}
+Using curve fixtures and the published canonical dyadic test harness, the caller generates $P=[d]G$ for scoring only. The public evaluator accepts $P,G,p,L,h$ and the known generator/quarter anchors, but \emph{not} $d$ or its bit. It creates both midpoint transcripts from (3), uses actual arithmetic at $p,Lp,(L+h)p,(L+2h)p$ (plus $(L+2^{255})p$ for secp256k1), audits the native projective doubling, retains the separate horizontal/vertical determinant QR pairs and nonlinear determinant bivectors, and checks (6)--(12). Selected cases also follow two additional doubling levels with doubled point and anchor pairs.
+\begin{center}
+\begin{tabular}{lrrrr}\toprule
+Curve & Public sources & Native $B$ doublings & Paired QR identities & Exact reflections\\\midrule
+17-bit &255&4,304&2,152&2,040\\
+18-bit &511&8,400&4,200&4,088\\
+20-bit &1,023&16,592&8,296&8,184\\
+secp256k1 &49&1,340&670&70\\\midrule
+Total &\textbf{1,838}&\textbf{30,636}&\textbf{15,318}&\textbf{14,382}\\\bottomrule
+\end{tabular}
+\end{center}
+The experiment also passed 673,992 counted individual producer-QR, determinant, and bivector checks, and 3,668 regular-chart affine even/odd identities. Every recorded source reflection passed as an \emph{exact integer identity}, even with even composite multipliers.
+
+\textbf{Exact mirrored QR witness.} On the 17-bit curve at $L=256$, take $d=257$ and its reflected partner $d'=511$. At the enlarged boundary $B=Lp=16{,}805{,}632$, the $(L,M,U)$ even carrier has the same quotient and remainder $r_E=4{,}784{,}640$ for both points. The odd remainders are $r_O=13{,}965{,}312$ and $r'_O=2{,}840{,}320$, which satisfy $r_O+r'_O=B$ exactly. The full odd quotients simultaneously obey $q'_O=-q_O-1$ as required by (9).
+
+\textbf{Orientation is not an order predicate.} At $L=256$ and $B=Lp$, the $O_B$ value for the $(L,M,U)$ carrier is positive at 62 and negative at 65 of the 127 strictly lower-half offsets; the counts reverse in the strictly upper half. At secp256k1 $L=4096$ (49 sampled sources), the same carrier is positive and negative on \emph{both} sides. Accordingly, neither the sign of $O_B$ nor its basic quotient carry is a proven atlas-free selector. These data do not preclude a more structured multi-rung condition; they do rule out equating the mere antisymmetry with monotone source order.
+
+\section{Conclusion: what remains to force the next bit}
+The reduction has eliminated two independent candidate coordinates and isolated the maximal simple symmetry: an even public carrier and an odd public carrier relative to the \emph{known} dyadic midpoint. To decide $b$, a further efficient statement must relate the odd carrier's \emph{bounded reachable range or admissible quotient history} to $0\le r<h$ under the specific source half. All identities derived here are valid for every public centered point $T$, so they cannot alone exclude a hypothetical half. A source-bounded phase constraint is still missing. Native boundary changes must not be confused with scalar motion; the public source-compatible lift supplies a fixed representation but no scalar-order oracle.
+
+\section*{Reproduction}
+Run \texttt{python audit\_midpoint\_pair\_cross\_cancel\_20261024.py}; output includes the complete summary JSON, frame-by-frame orientation CSV, and selected full QR witnesses. Auxiliary dependencies and curve fixtures are included with the archive. Testing uses integer quotient/remainder pairs throughout; no source-labelled lookup table participates in the evaluator.
+\end{document}

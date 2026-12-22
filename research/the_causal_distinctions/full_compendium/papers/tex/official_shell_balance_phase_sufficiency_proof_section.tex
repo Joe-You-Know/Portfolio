@@ -1,0 +1,381 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{enumitem}
+\newtheorem{theorem}{Theorem}
+\newtheorem{definition}{Definition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{conjecture}{Conjecture}
+\begin{document}
+
+\section{Official Mathematical Proof Framework}
+\label{sec:official-math-proof}
+
+The empirical sections establish that lifted prime-power channels behave as
+disjoint branch partitions over the tested domains. We now state the
+mathematical mechanism in proof form. The key distinction is between
+\emph{causal determinism} and \emph{projected ambiguity}. Branch propagation is
+always determined by the shell-balance identity. Ambiguity appears only when
+the observer projects that shell phase too shallowly.
+
+\subsection{Domains and Projections}
+
+Let \(\mathcal{N}\subset\mathbb{Z}_{>0}\) be a finite analysis domain. In the
+experiments, \(\mathcal{N}\) was a prefix of the prime sequence, but the
+definitions below do not require primality unless explicitly stated.
+
+For fixed exponent layer \(x\), prime carrier \(p\), and depth \(j\geq 1\),
+define the lifted phase projection
+\[
+    \Phi_{x,p,j}(N,d)
+    =
+    x^2N \bmod p^j.
+\]
+By the shell-balance identity,
+\[
+    \Phi_{x,p,j}(N,d)
+    \equiv
+    y_x(N,d)^x-d^x+E_x(N,d)
+    \pmod{p^j}.
+\]
+
+Thus, the lifted phase is simultaneously an \(N\)-side projection and a
+shell-balance projection.
+
+\begin{definition}[Projected Branch Ambiguity]
+Let \(B_2(N)\) denote the square-layer branch residual under the fixed
+displacement convention. A projected phase bucket \(\phi\in\mathbb{Z}/p^j\mathbb{Z}\)
+is called branch-ambiguous over \(\mathcal{N}\) if there exist
+\(N_1,N_2\in\mathcal{N}\) such that
+\[
+    \Phi_{x,p,j}(N_1,d_1)=\Phi_{x,p,j}(N_2,d_2)=\phi
+\]
+but
+\[
+    B_2(N_1)\neq B_2(N_2).
+\]
+\end{definition}
+
+\begin{definition}[Phase Collision Set]
+The phase collision set at depth \(j\) is
+\[
+    \mathcal{C}_{x,p,j}(\mathcal{N})
+    =
+    \left\{
+        \phi\in\mathbb{Z}/p^j\mathbb{Z}
+        :
+        \phi \text{ is branch-ambiguous over } \mathcal{N}
+    \right\}.
+\]
+\end{definition}
+
+\begin{definition}[Phase-Sufficient Depth]
+The projection \(\Phi_{x,p,j}\) is phase-sufficient for \(B_2\) over
+\(\mathcal{N}\) if
+\[
+    \mathcal{C}_{x,p,j}(\mathcal{N})=\varnothing.
+\]
+The minimal phase-sufficient depth is
+\[
+    k_{\min}(x,p;\mathcal{N})
+    =
+    \min
+    \left\{
+        j\geq 1:
+        \mathcal{C}_{x,p,j}(\mathcal{N})=\varnothing
+    \right\},
+\]
+when such a \(j\) exists.
+\end{definition}
+
+\subsection{Nested Refinement Lemma}
+
+\begin{lemma}[Prime-Power Projection Refinement]
+\label{lem:projection-refinement}
+For fixed \(x,p\), the projections
+\[
+    \Phi_{x,p,1},\Phi_{x,p,2},\ldots,\Phi_{x,p,j},\ldots
+\]
+form a nested refinement sequence. Specifically, equality modulo \(p^{j+1}\)
+implies equality modulo \(p^j\):
+\[
+    \Phi_{x,p,j+1}(N_1,d_1)=\Phi_{x,p,j+1}(N_2,d_2)
+    \quad\Longrightarrow\quad
+    \Phi_{x,p,j}(N_1,d_1)=\Phi_{x,p,j}(N_2,d_2).
+\]
+Equivalently, each bucket modulo \(p^j\) decomposes into at most \(p\) finer
+buckets modulo \(p^{j+1}\).
+\end{lemma}
+
+\begin{proof}
+The canonical projection
+\[
+    \mathbb{Z}/p^{j+1}\mathbb{Z}
+    \longrightarrow
+    \mathbb{Z}/p^j\mathbb{Z}
+\]
+is reduction modulo \(p^j\). Therefore, if two integers are congruent modulo
+\(p^{j+1}\), they are also congruent modulo \(p^j\). Applying this to
+\(x^2N_1\) and \(x^2N_2\) proves the claim.
+\end{proof}
+
+\begin{lemma}[Collision Monotonicity Under Lifting]
+\label{lem:collision-monotonicity}
+Lifting depth cannot create a new branch collision between phase values that
+were already separated at a shallower depth. Increasing \(j\) can only split
+ambiguous buckets or leave them ambiguous.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:projection-refinement}, the depth \(j+1\) partition refines
+the depth \(j\) partition. A refinement subdivides existing buckets. It cannot
+merge two distinct depth \(j\) buckets into one depth \(j+1\) bucket. Therefore,
+if two rows are separated at depth \(j\), they remain separated at every higher
+depth. Ambiguity can only persist inside a refined subbucket or be removed by
+splitting.
+\end{proof}
+
+\subsection{Tail Sets and Lifted Closure}
+
+\begin{definition}[Unresolved Tail at Depth \(j\)]
+Let \(T_{x,p,j}(\mathcal{N})\) be the subset of rows in \(\mathcal{N}\) whose
+branch state is not uniquely resolved by \(\Phi_{x,p,j}\). Equivalently,
+\(N\in T_{x,p,j}(\mathcal{N})\) if its projected phase lies in an ambiguous
+bucket:
+\[
+    \Phi_{x,p,j}(N,d)\in \mathcal{C}_{x,p,j}(\mathcal{N}).
+\]
+\end{definition}
+
+\begin{proposition}[Tail Closure by Lifted Refinement]
+\label{prop:tail-closure}
+For fixed \(x,p\), the unresolved tail is non-increasing under lifted
+refinement:
+\[
+    T_{x,p,1}(\mathcal{N})
+    \supseteq
+    T_{x,p,2}(\mathcal{N})
+    \supseteq
+    \cdots
+    \supseteq
+    T_{x,p,j}(\mathcal{N})
+    \supseteq
+    T_{x,p,j+1}(\mathcal{N})
+    \supseteq
+    \cdots.
+\]
+If \(j=k_{\min}(x,p;\mathcal{N})\), then
+\[
+    T_{x,p,j}(\mathcal{N})=\varnothing.
+\]
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{lem:collision-monotonicity}, increasing lifted depth refines
+phase buckets. A row that lies in a pure bucket at depth \(j\) cannot become
+ambiguous at depth \(j+1\), because its bucket is only subdivided, not merged
+with another bucket. Therefore the unresolved set cannot increase with \(j\).
+If \(j\) is phase-sufficient, then no ambiguous buckets remain, so the tail is
+empty.
+\end{proof}
+
+\subsection{Branch Fibers as Function Fibers}
+
+When a channel is phase-sufficient, branch basins are no longer empirical
+collections. They are fibers of a deterministic map.
+
+\begin{definition}[Branch Map]
+Assume \(\Phi_{x,p,k}\) is phase-sufficient over \(\mathcal{N}\). Define
+\[
+    \beta_{x,p,k}:
+    \Phi_{x,p,k}(\mathcal{N})
+    \longrightarrow
+    \operatorname{Image}(B_2)
+\]
+by
+\[
+    \beta_{x,p,k}\!\left(\Phi_{x,p,k}(N,d)\right)=B_2(N).
+\]
+Phase sufficiency guarantees that this is well-defined.
+\end{definition}
+
+\begin{definition}[Branch Fiber]
+For residual class \(r\), define the branch fiber
+\[
+    S_{x,p,k,r}
+    =
+    \beta_{x,p,k}^{-1}(r).
+\]
+Equivalently,
+\[
+    S_{x,p,k,r}
+    =
+    \left\{
+        \Phi_{x,p,k}(N,d)
+        :
+        N\in\mathcal{N},\;B_2(N)=r
+    \right\}.
+\]
+\end{definition}
+
+\begin{theorem}[Disjointness of Deterministic Branch Fibers]
+\label{thm:fiber-disjointness}
+If \(\Phi_{x,p,k}\) is phase-sufficient over \(\mathcal{N}\), then the branch
+fibers \(S_{x,p,k,r}\) are pairwise disjoint. That is, for \(r_1\neq r_2\),
+\[
+    S_{x,p,k,r_1}\cap S_{x,p,k,r_2}=\varnothing.
+\]
+\end{theorem}
+
+\begin{proof}
+The sets \(S_{x,p,k,r}\) are fibers of the function \(\beta_{x,p,k}\). Distinct
+fibers of a function are disjoint. Explicitly, suppose
+\[
+    \phi\in S_{x,p,k,r_1}\cap S_{x,p,k,r_2}.
+\]
+Then
+\[
+    \beta_{x,p,k}(\phi)=r_1
+    \quad\text{and}\quad
+    \beta_{x,p,k}(\phi)=r_2.
+\]
+Since \(\beta_{x,p,k}\) is a function, \(r_1=r_2\), contradicting
+\(r_1\neq r_2\). Therefore the fibers are disjoint.
+\end{proof}
+
+\subsection{Deterministic Branch Propagation}
+
+\begin{theorem}[Deterministic Branch Propagation]
+\label{thm:deterministic-branch-propagation}
+Let \(\mathcal{N}\) be a domain and assume that \((x,p,k)\) is
+phase-sufficient for \(B_2\) over \(\mathcal{N}\). Then for every
+\(N\in\mathcal{N}\),
+\[
+    B_2(N)=r
+    \quad\Longleftrightarrow\quad
+    \Phi_{x,p,k}(N,d)\in S_{x,p,k,r}.
+\]
+Equivalently,
+\[
+    B_2(N)=r
+    \quad\Longleftrightarrow\quad
+    x^2N\bmod p^k\in S_{x,p,k,r}.
+\]
+By exact shell balance,
+\[
+    B_2(N)=r
+    \quad\Longleftrightarrow\quad
+    y_x(N,d)^x-d^x+E_x(N,d)\bmod p^k
+    \in S_{x,p,k,r}.
+\]
+\end{theorem}
+
+\begin{proof}
+If \(B_2(N)=r\), then by definition
+\[
+    \Phi_{x,p,k}(N,d)\in S_{x,p,k,r}.
+\]
+
+Conversely, suppose
+\[
+    \Phi_{x,p,k}(N,d)\in S_{x,p,k,r}.
+\]
+Then there exists \(N'\in\mathcal{N}\) such that
+\[
+    B_2(N')=r
+\]
+and
+\[
+    \Phi_{x,p,k}(N,d)=\Phi_{x,p,k}(N',d').
+\]
+Since the channel is phase-sufficient, equality of lifted phase implies
+\[
+    B_2(N)=B_2(N').
+\]
+Therefore
+\[
+    B_2(N)=r.
+\]
+The equivalent statements follow from the definition of \(\Phi_{x,p,k}\) and
+from the exact shell-balance identity.
+\end{proof}
+
+\subsection{Scaling of Phase Sufficiency}
+
+The empirical data indicate that the minimal sufficient depth is
+scale-dependent. If
+\[
+    \mathcal{N}_M\subset \mathcal{N}_{M'}
+    \quad\text{with}\quad
+    M<M',
+\]
+then additional rows may enter a previously pure phase bucket. If the new rows
+carry a different \(B_2\) residual, the old depth becomes insufficient and must
+be lifted or supplemented by another carrier.
+
+This motivates the following characterization.
+
+\begin{conjecture}[Phase-Sufficiency Scaling Law]
+Let \(\mathcal{N}_M\) be an increasing sequence of prime-prefix domains. For a
+fixed exponent layer \(x\) and carrier prime \(p\), the minimal
+phase-sufficient depth
+\[
+    k_{\min}(x,p;\mathcal{N}_M)
+\]
+is non-decreasing in practice as \(M\) increases, unless an additional
+exponent layer or carrier channel removes the same ambiguity. Thus, as domain
+scale grows, unresolved branch mass is closed by one of three mechanisms:
+\[
+    \text{greater lifted depth }k,\qquad
+    \text{additional carrier primes }p,\qquad
+    \text{later exponent layers }x.
+\]
+\end{conjecture}
+
+\begin{conjecture}[Prime-Exponent Tail Propagation]
+Let \(R_x(M)\) denote the unresolved branch mass after applying exponent
+layers up to \(x\) over prefix scale \(M\). Then the unresolved sets form a
+nested cascade
+\[
+    R_2(M)\supseteq R_3(M)\supseteq R_5(M)\supseteq R_7(M)\supseteq R_{11}(M)
+    \supseteq \cdots,
+\]
+where each later prime-exponent layer introduces additional shell-balance
+phases that separate branch states collapsed by earlier projections.
+\end{conjecture}
+
+The empirical \(50k\) cascade supports this model:
+\[
+\begin{array}{rcl}
+x=2 &\to& 20.716\%,\\
+x=3 &\to& 81.696\%,\\
+x=5 &\to& 96.494\%,\\
+x=7 &\to& 99.524\%,\\
+x=11&\to& 100\%.
+\end{array}
+\]
+
+\subsection{Interpretive Summary}
+
+The mathematical structure is now:
+
+\[
+    \boxed{\text{Exact shell identity}}
+    \quad\Longrightarrow\quad
+    \boxed{\text{lifted shell phase}}
+    \quad\Longrightarrow\quad
+    \boxed{\text{nested phase refinements}}
+\]
+\[
+    \Longrightarrow
+    \boxed{\text{branch collision removal}}
+    \quad\Longrightarrow\quad
+    \boxed{\text{tail closure}}.
+\]
+
+Thus, branching is always causally determined by the exact shell-balance phase.
+Ambiguity is not intrinsic to the branch; it is a consequence of observing the
+phase through an insufficiently lifted projection.
+
+\end{document}

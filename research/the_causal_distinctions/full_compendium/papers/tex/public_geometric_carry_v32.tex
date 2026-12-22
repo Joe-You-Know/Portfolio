@@ -1,0 +1,164 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=0.68in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,microtype,hyperref}
+\hypersetup{hidelinks}
+\setlength{\parskip}{2.2pt}
+\AtBeginDocument{\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}}
+\setlength{\parindent}{0pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Independent Public Half-Orbit Obligations for Three-Scale\
+Literal-Displacement QR Carries (v32)}
+\author{Causal Mathematics: reproducible constructive audit}
+\date{21 October 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We couple the previous three-scale carry family to an independently
+constructed geometric membership report, rather than to another identity
+among the hidden scalar quotients. Three publicly constructible, same-ordinate
+endomorphism points are tested against the generator-rooted first-half source
+family. The resulting count of negative literal scalar displacements fixes
+the terminal quotient carry and restricts every preceding carry by exact
+quotient--remainder (QR) interval bounds. Complete 17-, 18-, and 19-bit
+known-scalar orbits serve strictly as correctness oracles; selected public
+input points are also verified using explicit nonresidue-norm product QR
+certificates. No efficient discrete-logarithm inversion is claimed.
+\end{abstract}
+
+\section{Distinct sources and a new independent public obligation}
+For the curve $E:y^2=x^3+7$ over a prime field of size $p$, let $G$ have
+odd prime order $n$, and let $\phi(x,y)=(\beta x,y)$ have order three.
+The three distinct public constructions
+$P_i=\phi^i(Q)$, $i=0,1,2$, share the integer ordinate $y$ and its literal
+ordinate difference $\Delta_y=p-2y$. Their scalar descriptions $P_i=[d_i]G$
+are \emph{not} inputs to the public construction. They are used to express
+and independently audit the original literal-displacement operator:
+\[
+S_i=n-2d_i\mathrel{=\!@\!=}\Delta_y,\qquad
+S_0+S_1+S_2=\varepsilon n,\quad\varepsilon\in\{-1,1\}.
+\]
+The operator $=\!@\!=$ is a relation between retained source reports,
+not ordinary integer equality.
+
+Let $H=(n-1)/2$ and construct the \emph{known} source family
+$\mathcal L=\{[j]G:1\le j\le H\}$. Choose a quadratic nonresidue
+$\nu$ in the prime field, with the corresponding nonresidue witness.
+For a public affine point $P=(x,y)$ and a labelled anchor $A=(u,v)$, retain
+\[
+(x-u)^2-\nu(y-v)^2=q_{P,A}p+r_{P,A},\quad 0\le r_{P,A}<p.
+\]
+The quadratic nonresidue law proves $r_{P,A}=0$ if and only if the two
+points are equal. Multiplication and canonical QR of the labelled factors
+therefore produce a public membership report
+\[
+M(P)=\operatorname{Rem}_p\prod_{A\in\mathcal L}
+\big((x-u_A)^2-\nu(y-v_A)^2\big),\qquad
+M(P)=0\ \Longleftrightarrow\ P\in\mathcal L.
+\]
+For a nonzero product, the inverse witness $M(P)v=1+ap$ certifies exclusion.
+For a zero product, its retained source index witnesses a genuine geometric
+meeting; the tested implementation emits only the membership projection.
+
+\begin{theorem}[Public sign and terminal-carry obligation]
+Let $m=\sum_{i=0}^2\mathbf 1[M(P_i)\ne0]$.
+Then $m$ is the number of negative $S_i$, so
+\[
+\varepsilon=\begin{cases}+1,&m\le1,\\-1,&m\ge2.\end{cases}
+\]
+For $a=|\Delta_y|>0$ and $b_j=3^j a$, define the exact QR producers
+\[
+S_i=q_{i,j}b_j+r_{i,j},\quad 0\le r_{i,j}<b_j,\qquad
+\varepsilon n=U_jb_j+R_j,\quad 0\le R_j<b_j,
+\]
+and $C_j=U_j-\sum_iq_{i,j}\in\{0,1,2\}$.
+At the first $J$ with $b_J>n$, the terminal carry is \emph{exactly}
+\[
+\boxed{C_J=U_J+m=\begin{cases}m,&m\le1,\\m-1,&m\ge2.\end{cases}}
+\]
+All earlier carries satisfy the independent interval and capacity bounds
+\[
+\boxed{
+ m\left\lfloor\frac{-n+2}{b_j}\right\rfloor
+ \le U_j-C_j\le
+ (3-m)\left\lfloor\frac{n-2}{b_j}\right\rfloor-m,
+ \qquad C_jb_j+R_j\le3(b_j-1).}
+\]
+They also satisfy the v31 exact transition
+\[
+\boxed{0\le h_j+3C_{j+1}-C_j\le6,\quad h_j=U_j-3U_{j+1}.}
+\]
+Backward intersection from $C_J$, using these three conditions, gives a
+lawful finite subset of $\{0,1,2\}$ for the initial $C_0$ without
+constructing a scalar displacement or individual scalar quotient.
+\end{theorem}
+\begin{proof}
+Since $n$ is odd, $S_i=n-2d_i>0$ precisely for $1\le d_i\le H$;
+the remaining nonneutral points have $S_i<0$. A nonzero geometric product
+therefore reports a negative displacement. The three displacements sum
+to $\pm n$, and each satisfies $-n<S_i<n$; the majority sign determines
+the sum sign. If $b_J>n$, the QR quotient of a positive $S_i$ is $0$, and
+of a negative $S_i$ is $-1$, proving $C_J=U_J+m$.
+For every $b_j$, the positive displacements are in $[1,n-2]$ and the
+negative displacements in $[-n+2,-1]$, giving the stated summed quotient
+bounds. Three nonnegative remainders bounded by $b_j-1$ prove capacity.
+Finally $q_{i,j}=3q_{i,j+1}+t_{i,j}$ with $0\le t_{i,j}<3$;
+summing yields the stated transition. Each step retains its QR quotient,
+remainder and source labels.
+\end{proof}
+
+\section{Exhaustive numerical audit and independent public certificates}
+The complete known-scalar orbit is used only as a \emph{truth oracle} for
+checking retained carry values. The candidate-set producer uses only
+$p,n,a,m$ and the preceding public geometric certificate.
+\begin{center}
+\begin{tabular}{lrrrrrr}
+\toprule
+Curve & Classes & Prior narrowed & New narrowed & Singleton $C_0$ & Extra eliminations & Errors\\
+\midrule
+17-bit & 21,724 & 164 & 2,900 & 158 & 2,894 & 0\\
+18-bit & 43,526 & 238 & 5,742 & 229 & 5,731 & 0\\
+19-bit & 87,522 & 9 & 10,902 & 0 & 10,893 & 0\\
+\midrule
+Total & 152,772 & 411 & 19,544 & 387 & 19,518 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+The `extra eliminations' column counts possible initial-carry values
+removed relative to the previous sign-known terminal bounds; it is not a
+count of scalar candidates. On the 17-bit curve, the new initial carry
+sets have sizes one, two and three in $158$, $2,742$ and $18,824$
+classes respectively. The singleton cases in the tested curves have
+$a\ge n$; no singleton was found at $a<n$.
+
+The actual public-source computation was independently replayed on
+$11$, $9$ and $4$ selected ordinate classes from the three curves:
+$24$ classes, $72$ public point reports, and $4,413,537$ anchor-factor
+QR evaluations. Every report agreed with the independent scalar-oracle
+sign, and every actual carry survived. Nonresidues $\nu=3,2,5$ were
+verified for the 17-, 18-, and 19-bit fields, respectively.
+
+\paragraph{Concrete certificates.}
+For $p=65647,n=65173$, an ordinate $y=117$ gives $a=65413$.
+The three public half-family QR products had remainders
+\[
+(M(P_0),M(P_1),M(P_2))=(0,48803,0).
+\]
+Thus $m=1$, and already $a>n$ forces $C_0=1$; the independent
+known-scalar oracle agrees. For $y=11705$, one obtains $a=42237$ and
+three zero membership remainders, so $m=0$; backward transport excludes
+$C_0=2$ and leaves $\{0,1\}$, containing the actual $0$.
+
+\section{Scope and cost boundary}
+The norm-product obligation is independent of the \emph{scalar-side}
+QR carries, but the half-orbit anchor family contains $(n-1)/2$ known
+points. Compiling or evaluating those certificates incurs substantial
+work. The full-orbit classification audit uses known scalars for validation;
+only the 24 selected classes were tested end to end by public QR products.
+Thus this is an exact public-to-carry restriction and a reduction of
+lawful carry histories, \emph{not} an efficient large-group discrete-logarithm
+algorithm. A further result would need to generate a comparable
+three-point sign or other independent restriction from compact secant
+producer QR without traversing a half-orbit or storing a large
+membership polynomial.
+\end{document}

@@ -1,0 +1,262 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{microtype}
+
+\title{Fixed-Event Boundary Ledgers in Hashing and RFC6979:\\
+Padding, Endian Scale, and Public Transport Constraints}
+\author{Joseph Fredrickson}
+\date{\today}
+
+\newtheorem{definition}{Definition}
+\newtheorem{principle}{Principle}
+\newtheorem{law}{Law}
+\newtheorem{claim}{Claim}
+\newtheorem{remark}{Remark}
+
+\newcommand{\Lam}{\Lambda}
+\newcommand{\Event}{\mathcal{E}}
+\newcommand{\Path}{\mathcal{P}}
+\newcommand{\Proj}{\pi}
+\newcommand{\bits}{\{0,1\}}
+\newcommand{\Z}{\mathbb{Z}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This note records a constructive interpretation of hash and RFC6979/HMAC/SHA256 computations.  The ordinary report of a digest, nonce, or bit string is treated as a projection of a public fixed-event construction ledger rather than as a primitive object.  In particular, SHA-style padding does not merely append inert zeros.  It creates a boundary-closure ledger consisting of message events, a stop event, zero-fill closure events, and a length witness.  For messages in the same padded length shell, the public event count remains fixed while the transported values change.  In RFC6979, the scalar and message digest are encoded as fixed-width endian-ordered octet reports before HMAC/SHA256 begins, so symbolic scale is assigned at the encoding boundary rather than midway through the transform.  This gives a fixed public corridor through which candidate scalar and digest perturbations can be compared event-by-event.  The resulting inversion viewpoint is not blind preimage search, but fixed-count path closure: determine which symbolic transport path remains admissible under the public construction skeleton, bounded carry/quotient lanes, and the ECDSA bridge equation.
+\end{abstract}
+
+\section{Purpose}
+
+The purpose of this note is to formalize the observation that cryptographic bit outputs are usually flattened too early.  A final digest, nonce, or signature component is commonly represented as a row of bits or a modular integer.  Constructively, however, that row is only a projection of a sequence of public construction events.
+
+For a reported output $y$, the ordinary view says
+\[
+    y = F(x).
+\]
+The constructive ledger view says
+\[
+    \Lam_{\mathrm{out}} = \Event_N \circ \cdots \circ \Event_1(\Lam_{\mathrm{in}}),
+    \qquad
+    y = \Proj(\Lam_{\mathrm{out}}),
+\]
+where $\Event_1,\ldots,\Event_N$ are public construction events and $\Proj$ is the final reporting projection.
+
+The main point is not that the projected output is invalid.  The point is that projected equality is not constructive equality:
+\[
+    \Proj(A)=\Proj(B) \centernot\Rightarrow A=B.
+\]
+Two routes may report the same ordinary value while differing in event order, endian scale, position, carry lanes, boundary role, source ancestry, or closure history.
+
+\section{Padded Hash Blocks as Boundary Ledgers}
+
+SHA-style hashing does not consume a raw variable-length message directly.  It first converts the message into a padded boundary object.  In SHA-256 the projected padding rule is
+\[
+    M' = M \;||\; 1 \;||\; 0^k \;||\; L_{64},
+\]
+where $L_{64}$ is the 64-bit big-endian encoding of the original message length and $k$ is chosen so that the padded message length is a multiple of $512$ bits.
+
+\begin{definition}[Physically padded block]
+A physically padded SHA-256 block is a $512$-bit boundary-closure ledger
+\[
+    \Lam_{\mathrm{PB}}
+    = \left[(p_i,b_i,\rho_i,\sigma_i,A_i)\right]_{i=0}^{511},
+\]
+where $p_i$ is absolute bit position, $b_i\in\bits$ is the projected bit, $\rho_i$ is the constructive role, $\sigma_i$ is the source object, and $A_i$ is the ancestry token set.
+\end{definition}
+
+The role field is essential.  For a padded stream, each bit has one of the roles
+\[
+    \rho_i \in \{\mathrm{MSG},\mathrm{STOP},\mathrm{FILL},\mathrm{LEN}\}.
+\]
+Thus a message zero, a padding zero, and a length-field zero are not constructively identical:
+\[
+    0_{\mathrm{MSG}} \neq 0_{\mathrm{FILL}} \neq 0_{\mathrm{LEN}},
+\]
+although they share the same projected bit value:
+\[
+    \Proj_{\mathrm{bit}}(0_{\mathrm{MSG}})
+    =\Proj_{\mathrm{bit}}(0_{\mathrm{FILL}})
+    =\Proj_{\mathrm{bit}}(0_{\mathrm{LEN}})
+    =0.
+\]
+Likewise, the SHA stop bit is not merely a message bit whose value happens to be $1$:
+\[
+    1_{\mathrm{MSG}} \neq 1_{\mathrm{STOP}}.
+\]
+
+\begin{law}[Padding closure law]
+Hash padding is a boundary-closure operation.  It appends not only values, but roles: content, stop, fill, and length witness.
+\end{law}
+
+The final digest is therefore not the output of raw bits.  It is the output of a padded construction ledger:
+\[
+    H(M)=\Proj_{\mathrm{digest}}\!\left(\Lam_{\mathrm{hash}}(\Lam_{\mathrm{pad}}(M))\right).
+\]
+
+\section{Event-Count Shells in Hashing}
+
+For SHA-256, the number of compression blocks in the padded message is
+\[
+    B(M)=\left\lceil\frac{|M|+1+64}{512}\right\rceil.
+\]
+In the word-level gatewide model used here, one SHA-256 compression block has $728$ public operation events, counting schedule construction, $\Sigma/\sigma$ operations, choice, majority, modular additions, state transport, and feed-forward.
+
+Thus, at this operation level,
+\[
+    E_{\mathrm{SHA256}}(M)=E_{\mathrm{pad/pack}}(M)+728\,B(M).
+\]
+This produces event-count plateaus.  For example,
+\[
+    |M|\in[0,447] \Rightarrow B(M)=1,
+\]
+while
+\[
+    |M|\in[448,959] \Rightarrow B(M)=2.
+\]
+Inside the same padded length shell, message perturbations generally change transported values but not the public event-count skeleton.  Across a padding boundary, the event count jumps.
+
+\begin{law}[Hash event-shell law]
+A hash digest belongs to an event-count shell determined by the padded block count.  Inside a shell, perturbations move through the same public event skeleton; across shell boundaries, the event skeleton changes.
+\end{law}
+
+\section{Endian Assignment and Symbolic Scale}
+
+For RFC6979 over secp256k1, the private scalar and message digest report enter HMAC/SHA256 through fixed-width octet encodings:
+\[
+    x = \operatorname{int2octets}(d),
+    \qquad
+    h = \operatorname{bits2octets}(z).
+\]
+These are not unstructured byte strings.  They assign symbolic scale and position before SHA/HMAC transport begins.
+
+A scalar bit is therefore not merely a Boolean value.  It is an event object of the form
+\[
+    \Lam_i=(b_i,2^i,\mathrm{byte}(i),\mathrm{word}(i),\mathrm{endian},A_i,\ldots).
+\]
+The endian boundary fixes how the symbolic weight $2^i$ is reported into bytes and words.  SHA/HMAC then consumes that ordered report.  Scaling is therefore introduced at the encoding boundary, not halfway through the transformation.
+
+\begin{law}[Endian scale law]
+Endian encoding assigns symbolic scale and position before cryptographic transport.  Rearranging equal projected bits does not preserve the constructive event route unless the endian-position ledger is also preserved.
+\end{law}
+
+This is why value-equal arithmetic routes need not be constructively equal.  For instance,
+\[
+    3\cdot4 = 4\cdot3
+\]
+is valid as a projected arithmetic report, but the constructive routes may differ:
+\[
+    \Lam(3\rightarrow\times4)\neq \Lam(4\rightarrow\times3).
+\]
+The same issue appears for bit strings.  The projected row may be equal while the endian-position and transport ledger differs.
+
+\section{RFC6979 as a Public Fixed-Event Corridor}
+
+RFC6979 deterministic nonce generation is public.  HMAC/SHA256 is public.  The ECDSA signature relation is public.  Thus the private scalar is not transported through an unknown law.  It is transported through a public event corridor with unreported internal lane choices and states.
+
+For a signature $(r,s)$ and digest $z$ over group order $n$,
+\[
+    s \equiv k^{-1}(z+rd) \pmod n,
+\]
+so
+\[
+    k \equiv s^{-1}(z+rd) \pmod n.
+\]
+If $d=D_0+x$, then
+\[
+    k \equiv \alpha x + \beta \pmod n,
+\]
+where
+\[
+    \alpha = s^{-1}r \pmod n,
+    \qquad
+    \beta = s^{-1}(z+rD_0) \pmod n.
+\]
+RFC6979 imposes the simultaneous condition
+\[
+    \operatorname{RFC6979}(D_0+x,z)\equiv \alpha x+\beta \pmod n.
+\]
+
+\begin{law}[Public transport law]
+In RFC6979/ECDSA, the transformation law is public.  The unreported object is not the law, but the selected internal transport ledger: HMAC states, SHA states, carry/quotient lanes, boundary roles, and source-position ancestry.
+\end{law}
+
+\section{Delta-$z$ Perturbations}
+
+A perturbation $z\mapsto z+\Delta z$ usually preserves the RFC6979/HMAC/SHA256 event count for secp256k1 because $\operatorname{bits2octets}(z)$ remains a fixed-width 32-byte report and the HMAC messages keep the same block structure.  In that common case,
+\[
+    \Delta E=0,
+\]
+but the transported values change:
+\[
+    \Delta K_t,\Delta V_t,\Delta W_t,\Delta q_t,\Delta k \neq 0
+\]
+in general.
+
+The precise condition is
+\[
+    E(z+\Delta z)-E(z)=0
+\]
+provided the fixed-width message shape and the RFC6979 candidate-loop count are unchanged.
+
+\begin{remark}
+This is not a claim about every physical implementation.  Variable-time shortcuts, early exits, or implementation-specific branches can create a different implementation ledger.  The present claim concerns the minimum public construction ledger: the adopted RFC6979/HMAC/SHA256 operation sequence.
+\end{remark}
+
+\section{Fixed-Count Path Closure}
+
+The fixed event count changes the inversion viewpoint.  The ordinary formulation asks for an input given an output:
+\[
+    y\mapsto x.
+\]
+The constructive formulation asks for an admissible fixed-count path:
+\[
+    y \Rightarrow \Path_N,
+\]
+where
+\[
+    \Path_N=(e_0,e_1,\ldots,e_{N-1})
+\]
+follows the public event skeleton and closes to the reported output.
+
+For RFC6979/ECDSA with $d=D_0+x$, define the path family
+\[
+    \Path(x)=\left\{\Lam:
+    \Lam \text{ follows the public fixed-count skeleton and }
+    \Proj_k(\Lam)=\alpha x+\beta\pmod n
+    \right\}.
+\]
+The correct scalar must lie on a real execution path in this family.  A false scalar must fail either the final projection or at least one internal ledger condition: endian position, message role, schedule relation, carry/quotient lane, HMAC state, candidate extraction, or ECDSA bridge closure.
+
+\begin{law}[Fixed-count path-closure law]
+A fixed-count public construction turns inversion into path closure rather than blind preimage search.  The output must be produced by an admissible sequence of public events whose internal lanes and final projection close simultaneously.
+\end{law}
+
+\section{Next Computational Test}
+
+The next experiment is to determine whether public ledger constraints eliminate false $x$-paths before full RFC6979 completion.
+
+For candidate $x$, define the event-indexed residual
+\[
+    R_i(x)
+\]
+as the remaining closure pressure after event $i$, with final residual
+\[
+    R_N(x)=\operatorname{RFC6979}(D_0+x,z)-(\\alpha x+\beta)\pmod n.
+\]
+The desired audit records, for every event index,
+\[
+    (e_i,\mathrm{type}_i,\mathrm{state}_i,q_i,A_i,R_i(x)).
+\]
+The central question is whether false candidates develop detectable residual pressure in public intermediate lanes before the final nonce report.
+
+\section{Conclusion}
+
+Hash outputs, HMAC outputs, RFC6979 nonces, and ECDSA signature relations are not merely rows of projected bits.  They are terminal reports of public fixed-event construction ledgers.  SHA-style padding introduces a boundary-closure object with content, stop, fill, and length-witness roles.  Endian encoding assigns symbolic scale and position before transport.  For fixed-width RFC6979 inputs inside the same candidate-loop shape, perturbations such as $\Delta z$ often preserve event count while changing the transported values.  Therefore the proper constructive question is not whether a projected output appears random, but which public fixed-count path can close to that output while preserving all required roles, lanes, and endpoint equations.
+
+\end{document}

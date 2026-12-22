@@ -1,0 +1,934 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,shapes.geometric}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage{fancyhdr}
+\usepackage{float}
+
+\newtheorem{definition}{Definition}[section]
+\newtheorem{theorem}[definition]{Theorem}
+\newtheorem{proposition}[definition]{Proposition}
+\newtheorem{corollary}[definition]{Corollary}
+\newtheorem{lemma}[definition]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[definition]{Remark}
+\newtheorem{principle}[definition]{Principle}
+
+\newcommand{\Sig}{\Sigma}
+\newcommand{\PiF}{\Pi}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\Om}{\Omega}
+\newcommand{\Gam}{\Gamma}
+\newcommand{\Tcell}{\mathcal T}
+\newcommand{\Fcal}{\mathfrak F}
+\newcommand{\boxedzero}[1]{\boxed{#1=0}}
+
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{Simplex-Native Geometric Semiprime Transport}
+\rhead{Draft v0.2}
+\cfoot{\thepage}
+
+\title{\textbf{Simplex-Native Geometric Semiprime Transport}\\
+\large Platonic Incidence, Dual Shells, Exact Non-Hashed Boundary Collapse, and the Arity-Ancestry Frontier}
+\author{Joseph Fredrickson\\Independent Researcher}
+\date{August 26, 2026\\Draft v0.2}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This paper develops a simplex-native geometric transport framework for the semiprime companion problem $N=pq$, $R=p+q$. The starting fold is the elementary symmetric cell $(a,b)\mapsto(a+b,ab)$, but the central observation is geometric: the motivating values $(3,4)$, $(4,6)$, and $(5,12)$ are the face-arity/face-count pairs of the tetrahedron, cube, and dodecahedron. Completing the dual family adds the octahedron and icosahedron and reveals that the product face $pF=2E$ is dual-invariant while the sum face $p+F$ retains geometric orientation.
+
+For a regular shell $\{p,q\}$, the dual-invariant carrier $(A,B)=(V+F,2E)$ satisfies $A/B=(p+q)/(pq)$ and $(2A-B):B=\chi:E$. For odd semiprimes, the minimal orientable lift is $(A,B)=(4R,4N)$, with $E=2N$ and genus $g=N-2R+1$. A direct/dual trivalent incidence join cancels the common $3{:}12$ interface and constructs the canonical exterior shell $(p,q;F=4q,V=4p)$ algebraically.
+
+The paper then derives an exact base-$12$ non-hashed boundary carrier for the typed $(5,7)$ lane. Writing $M=12^K$, $s=1+U+V$, $d=U-V$, and $C_0=(N-35)/12$, the current boundary is
+\[
+\boxed{C_0=\Gam(s,d)+MC},\qquad
+\Gam(s,d)=3(s^2-d^2)+d-3.
+\]
+The next oriented difference digit is forced algebraically; whole future blocks compose without traversing intermediate digits. Translated product faces $\Om_r=(U-r)(V-r)$ satisfy the constant second-face law $\Om_r-2\Om_{r+1}+\Om_{r+2}=2$. A terminal adjacent-face solver recovers a planted 32-bit example in one exact face scan. An audit then shows that the terminal adjacent-face zero is equivalent to the typed Fermat relation $x^2-y^2=N$. Thus the arithmetic boundary collapse is exact but does not, by itself, provide an independent inversion law. The remaining open problem is to construct a tetrahedral arity-ancestry carrier whose external report is computable from $4N$ without first reconstructing $R$.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+\section{Purpose, terminology, and proof status}
+
+The construction is intentionally simplex-native. A relation is represented by mutually constrained faces and oriented edges; internal faces are removed only when an exact closure identity cancels them. Computational hashing, memoized future labels, rectangular transition arrays, and post hoc state-merging are not part of the final construction developed here.
+
+The paper separates four levels of claim.
+\begin{enumerate}[label=\textbf{L\arabic*.},leftmargin=2.8em]
+\item \textbf{Exact algebraic identities.} These are proved symbolically.
+\item \textbf{Incidence-packet constructions.} These satisfy local regularity and Euler-count identities; unless a face-identification construction is supplied, they are not automatically asserted to be flag-regular maps.
+\item \textbf{Exact computational checks.} These verify the derived identities on finite planted semiprimes without using the planted factors inside the carrier under test.
+\item \textbf{Open complexity questions.} No polynomial-time factorization theorem is claimed. In particular, the final terminal adjacent-face coordinate is shown to be Fermat-equivalent and therefore cannot be counted as an independent inversion condition.
+\end{enumerate}
+
+Throughout,
+\[
+N=pq,\qquad R=p+q
+\]
+denote the semiprime product and companion sum when the factor pair is under discussion. The same letters $p,q$ also appear as Schlaefli arities in a regular shell $\{p,q\}$; this coincidence is deliberate when the geometry is used as a factor carrier.
+
+\section{The motivating pyramid and the sum-product fold}
+
+The original construction is reproduced in Figure~\ref{fig:pyramid}. Each local pair reports both a sum and a product:
+\[
+\boxed{\Phi(a,b)=(\Sig,\PiF)=(a+b,ab).}
+\]
+Examples in the drawing include
+\[
+(3,4)\mapsto(7,12),\qquad
+(4,6)\mapsto(10,24),\qquad
+(5,12)\mapsto(17,60),
+\]
+and the cross-face joins
+\[
+(7,24)\mapsto(31,168),\qquad
+(12,17)\mapsto(29,204),\qquad
+(60,10)\mapsto(70,600).
+\]
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.72\linewidth]{motivating_pyramid.png}
+\caption{Original folded sum-product pyramid. The local arithmetic fold is the report; the deeper law comes from the geometric incidence carried by the seed pairs.}
+\label{fig:pyramid}
+\end{figure}
+
+\begin{theorem}[Factor-completeness of one fold]
+The unordered source pair $\{a,b\}$ is determined by $(\Sig,\PiF)$ through
+\[
+\boxed{X^2-\Sig X+\PiF=(X-a)(X-b).}
+\]
+Only the left/right orientation is quotiented.
+\end{theorem}
+
+The later development will repeatedly use this principle at different geometric layers: a sum face and a product face are not independent coordinates, but adjacent reports of one source relation.
+
+\section{Regular incidence geometry beneath the seed pairs}
+
+Let a closed regular incidence shell have Schlaefli type $\{p,q\}$, with $p$ edges per face and $q$ faces meeting at each vertex. Let $F,V,E$ denote faces, vertices, and edges. Incidence gives
+\[
+\boxed{pF=2E,\qquad qV=2E.}
+\]
+Euler closure is
+\[
+V-E+F=\chi.
+\]
+Eliminating $F$ and $V$ yields
+\[
+\boxed{E\,(2p+2q-pq)=\chi pq.}
+\]
+Define the Schlaefli closure defect
+\[
+\boxed{\delta(p,q)=2p+2q-pq.}
+\]
+Then
+\[
+\boxed{E\delta=\chi pq.}
+\]
+The sign of $\delta$ distinguishes the spherical, Euclidean, and hyperbolic regimes when interpreted geometrically.
+
+\subsection{The trivalent branch}
+
+For $q=3$ and an orientable shell of genus $g$, $\chi=2-2g$. Since $3V=2E=pF$,
+\[
+\boxed{F(6-p)=12(1-g).}
+\]
+For the spherical branch $g=0$, the positive integral solutions with $p=3,4,5$ are
+\[
+\boxed{(p,F)=(3,4),(4,6),(5,12).}
+\]
+These are exactly the tetrahedron, cube, and dodecahedron seed pairs in the original pyramid.
+
+Thus the original sum-product cells are geometric incidence reports:
+\[
+(p,F)\mapsto(p+F,pF)=(p+F,2E).
+\]
+
+\section{Dual completion: tetrahedron, octahedron, and icosahedron}
+
+Duality exchanges $F\leftrightarrow V$ and $p\leftrightarrow q$ while preserving $E$. Consequently the product report $pF=2E$ is dual-invariant, whereas the sum report $p+F$ changes orientation.
+
+The five Platonic solids give the following complete table.
+
+\begin{center}
+\begin{tabular}{lccccc}
+\toprule
+solid & $\{p,q\}$ & $F$ & $p+F$ & $pF=2E$ & dual shell \\
+\midrule
+tetrahedron & $\{3,3\}$ & 4 & 7 & 12 & self-dual \\
+cube & $\{4,3\}$ & 6 & 10 & 24 & octahedron \\
+octahedron & $\{3,4\}$ & 8 & 11 & 24 & cube \\
+dodecahedron & $\{5,3\}$ & 12 & 17 & 60 & icosahedron \\
+icosahedron & $\{3,5\}$ & 20 & 23 & 60 & dodecahedron \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Therefore the invariant product shells are
+\[
+\boxed{12,24,60},
+\]
+while their oriented companion sums are
+\[
+12:\{7\},\qquad 24:\{10,11\},\qquad 60:\{17,23\}.
+\]
+The icosahedron is essential because it exposes the second orientation of the product shell $60$:
+\[
+(5,12)\mapsto(17,60),\qquad (3,20)\mapsto(23,60).
+\]
+
+\section{The curvature tetrahedron and the flat face}
+
+For the trivalent family define
+\[
+x=p+3,\qquad d_c=6-p.
+\]
+Then
+\[
+\boxed{x+d_c=9.}
+\]
+The spherical values $p=3,4,5$ give
+\[
+(x,d_c)=(6,3),(7,2),(8,1).
+\]
+The Euclidean boundary $p=6$ completes the fourth face:
+\[
+\boxed{(x,d_c)=(9,0).}
+\]
+Applying the sum-product fold to $(x,d_c)$ produces a common sum face $9$ and product faces
+\[
+\boxed{18,14,8,0}.
+\]
+Equivalently,
+\[
+\boxed{\Pi_{d_c}=d_c(9-d_c),\qquad d_c=3,2,1,0.}
+\]
+The second difference is constant:
+\[
+18-2(14)+8=-2,\qquad 14-2(8)+0=-2.
+\]
+Thus the flat face is not an appended exception; it closes the four-face quadratic curvature law.
+
+A finite toroidal incidence packet consistent with the flat $\{6,3\}$ local arity is
+\[
+(V,E,F)=(14,21,7),
+\]
+which obeys $V-E+F=0$. Its oriented fold reports are
+\[
+(6,7)\mapsto(13,42),\qquad (3,14)\mapsto(17,42).
+\]
+These counts are used as incidence packets; no stronger regular-map realization claim is needed for the algebra that follows.
+
+\section{The dual-invariant shell carrier $(A,B)$}
+
+Define the shell report
+\[
+\boxed{A:=V+F,\qquad B:=2E.}
+\]
+Euler closure becomes
+\[
+\chi=A-\frac{B}{2},
+\]
+so
+\[
+\boxed{\chi:E=(2A-B):B.}
+\]
+For a regular $\{p,q\}$ shell,
+\[
+V=\frac{B}{q},\qquad F=\frac{B}{p},
+\]
+whence
+\[
+\frac{A}{B}=\frac1p+\frac1q=\frac{p+q}{pq}.
+\]
+Therefore, if
+\[
+N=pq,\qquad R=p+q,
+\]
+then
+\[
+\boxed{A:B=R:N.}
+\]
+The geometric edge/closure ratio and the semiprime companion ratio are the same shell report:
+\[
+\boxed{\frac{\chi}{E}=\frac{2A-B}{B}=\frac{2R-N}{N}.}
+\]
+
+\subsection{Minimal orientable lift for an odd semiprime}
+
+Since $R:N$ is primitive for distinct primes, any integer shell realizing the ratio has
+\[
+A=kR,\qquad B=kN.
+\]
+For odd $N$, $B=2E$ forces $k$ even. For an orientable shell $\chi=A-B/2$ must be even. Because $2R-N$ is odd for odd $N$, the smallest such $k$ is $4$. Hence the canonical orientable lift is
+\[
+\boxed{(A,B)=(4R,4N)},
+\]
+with
+\[
+\boxed{E=2N,\qquad \chi=4R-2N.}
+\]
+For $\chi=2-2g$,
+\[
+\boxed{g=N-2R+1,\qquad R=\frac{N+1-g}{2}.}
+\]
+The unknown sum has therefore become one topological closure coordinate. This is an exact reparameterization, not yet an inversion algorithm.
+
+\section{Dual trivalent lane join and the canonical factor shell}
+
+For an arity $r$, consider the trivalent incidence packet
+\[
+\boxed{\mathcal L(r)=\{r,3;F=12,V=4r\}.}
+\]
+It obeys
+\[
+r(12)=3(4r)=12r.
+\]
+Its dual orientation is
+\[
+\boxed{\mathcal L^\vee(r)=\{3,r;F=4r,V=12\}.}
+\]
+The two packets share the $3{:}12$ interface in opposite orientation.
+
+Take two arities $p$ and $q$. Cancelling the common internal interface between $\mathcal L(p)$ and $\mathcal L^\vee(q)$ leaves
+\[
+\boxed{p,q,4q,4p.}
+\]
+The opposite incidence products are
+\[
+p(4q)=q(4p)=4pq.
+\]
+Thus the exterior shell is
+\[
+\boxed{\mathcal T(p,q)=\{p,q;F=4q,V=4p\}},
+\]
+with
+\[
+\boxed{B=4pq=4N,\qquad A=4p+4q=4R.}
+\]
+The product join can be written directly in terms of the incoming incidence wholes:
+\[
+\boxed{B=\frac{(12p)(12q)}{3\cdot12}=4pq.}
+\]
+The factors $3$ and $12$ are the cancelled internal faces, not arbitrary normalization constants.
+
+\begin{remark}[Incidence-packet status]
+For general $p$ or $q$, $\mathcal L(r)$ is used as a closed incidence packet satisfying the displayed count identities. A separate combinatorial construction would be required to assert a flag-regular map for every generated arity.
+\end{remark}
+
+\section{Tetrahedral arity language and residue completion}
+
+The original spherical seed reports supply the arities
+\[
+7,10,17,
+\]
+and dual completion adds
+\[
+11,23.
+\]
+The flat face adds
+\[
+13.
+\]
+Once the second coordinate of a generated trivalent packet is divisible by $12$, the next sum arity obeys
+\[
+p'\equiv p\pmod{12}.
+\]
+Hence the spherical and dual branches supply the odd-prime residue classes
+\[
+5,7,11\pmod{12},
+\]
+while the flat $\Sig=13$ face supplies
+\[
+1\pmod{12}.
+\]
+Together these are exactly the four possible residue classes of a prime greater than $3$:
+\[
+\boxed{1,5,7,11\pmod{12}.}
+\]
+
+If the primitive product face $12$ is reused, a lane may be advanced by
+\[
+(r,12)\longrightarrow(r+12,12),
+\]
+so each residue lane generates the arithmetic progression
+\[
+r,r+12,r+24,\ldots.
+\]
+This proves coverage of every arity coprime to $6$ at the language level, but the naive depth is linear in the numerical arity and therefore does not prove efficient inversion.
+
+\section{Earlier relative-anchor transport and its geometric replacement}
+
+Before the incidence law was recognized, the target was transported relative to neighboring factored anchors. For completeness, the exact result is recorded because it motivated the later face-cancellation principle.
+
+Let
+\[
+N_-=ab<N<N_+=cd,
+\]
+with known sums $R_-=a+b$ and $R_+=c+d$. Set
+\[
+G=N_+-N_-,\quad g=N-N_-,\quad H=R_+-R_-,\quad h=R-R_-.
+\]
+Subtracting the three Vieta carriers gives
+\[
+\boxed{F-F_-=g-hX},\qquad
+\boxed{F_+-F=(G-g)-(H-h)X}.
+\]
+Their sum is the public linear bridge $G-HX$.
+
+Under dyadic scaling, canonical lower, upper, and bridge carries obey the tetrahedral closure
+\[
+\boxed{\kappa_j^-+\kappa_j^+=\kappa_j^H+2c_j-c_{j+1}.}
+\]
+Weighted composition of two adjacent cells cancels the shared $c_{j+1}$ face. At arbitrary depth $k$,
+\[
+\boxed{K^-_{j:j+k}+K^+_{j:j+k}=K^H_{j:j+k}+2^kc_j-c_{j+k}.}
+\]
+The only hidden exterior orientation is
+\[
+\Delta_{j:j+k}=K^-_{j:j+k}-K^+_{j:j+k}.
+\]
+This exact result remains valid, but it is no longer the preferred primary route because the geometric incidence framework supplies stronger source structure.
+
+\subsection{Nearest odd squares and the universal bridge}
+
+For odd nonsquare $N$, let consecutive odd squares satisfy
+\[
+s^2<N<(s+2)^2.
+\]
+Their companion sums are $2s$ and $2s+4$, so
+\[
+\boxed{H=4}
+\]
+for every target size. The product bridge is
+\[
+G=(s+2)^2-s^2=4s+4.
+\]
+With $g=N-s^2$ and $h=R-2s$,
+\[
+\boxed{F-F_-=g-hX},
+\]
+\[
+\boxed{F_+-F=(G-g)-(4-h)X}.
+\]
+This removes the need to search for favorable factored semiprime anchors.
+
+\subsection{Analytic Mersenne future quotient}
+
+For $M_m=2^m-1$ and the square bridge $H=4$, a phase shift reduces the public bridge to $1$. Let $x_j=2^jx\bmod M_m$ and compare it with $2^j$. For $0\le j<m$,
+\[
+\boxed{x_j<2^j\iff 2^{m-j}\mid x.}
+\]
+Thus an interior even residue with $v_2(x)=t$ has future orientation word $1^{m-t}0^t$, every nonterminal odd residue has the all-one word, and the two typed terminal residues are $0$ and $1$. Therefore the exact analytic quotient has
+\[
+\boxed{|\Fcal_m|=m+2.}
+\]
+This is a mathematical quotient by future behavior; the later computational experiments showed that implementing future equivalence through hash-consed descendant graphs was unnecessary and conceptually inferior to direct face cancellation.
+
+For coprime Mersenne boundaries, preserving both local future types gives a direct product of class sets rather than an additional simplex collapse. This negative result was one reason to return from arithmetic boundary joins to the original geometric incidence law.
+
+\section{Collapse of two base-12 lane depths to one edge}
+
+Let the typed factor residues be
+\[
+p=a+12u,\qquad q=b+12v,
+\]
+with $a,b\in\{1,5,7,11\}$ and $ab\equiv N\pmod{12}$. Define
+\[
+\boxed{C_0:=\frac{N-ab}{12}=bu+av+12uv.}
+\]
+At block depth $K$, put $M=12^K$ and
+\[
+u=U+M\widehat u,\qquad v=V+M\widehat v,
+\]
+where $0\le U,V<M$. Define
+\[
+\boxed{\Gamma_K(U,V)=bU+aV+12UV.}
+\]
+Then
+\[
+\boxed{C_0=\Gamma_K(U,V)+MC_K.}
+\]
+The unresolved whole is
+\[
+C_K=(b+12V)\widehat u+(a+12U)\widehat v+12M\widehat u\widehat v.
+\]
+
+Modulo $M$,
+\[
+C_0-bU\equiv(a+12U)V\pmod M.
+\]
+Because $a+12U$ is a unit relative to $12^K$, each $U$ has exactly one compatible $V$. Therefore the apparent $M^2$ rectangle collapses exactly to one $M$-point edge before any future traversal:
+\[
+\boxed{M^2\longrightarrow M.}
+\]
+This is an algebraic boundary collapse, not a computational equivalence merge.
+
+\section{The exact non-hashed $(5,7)$ simplex carrier}
+
+The experiments in this paper use the typed lane
+\[
+a=5,\qquad b=7.
+\]
+At a $K$-boundary, let $M=12^K$ and write
+\[
+A=5+12U,\qquad B=7+12V.
+\]
+Define the simplex coordinates
+\[
+\boxed{s=1+U+V,\qquad d=U-V.}
+\]
+Then
+\[
+A=6s+6d-1,\qquad B=6s-6d+1.
+\]
+Their product is
+\[
+AB=36s^2-(6d-1)^2.
+\]
+Equivalently,
+\[
+\boxed{AB=35+12\Gam(s,d)},
+\]
+where
+\[
+\boxed{\Gam(s,d)=3(s^2-d^2)+d-3.}
+\]
+Since $C_0=(N-35)/12$, the current boundary is the exact zero
+\[
+\boxed{C_0=\Gam(s,d)+MC.}
+\]
+No hash table, future label, or descendant list appears in this carrier.
+
+The simplex domain is triangular:
+\[
+\boxed{1+|d|\le s\le2M-1-|d|},
+\]
+with parity constraint
+\[
+\boxed{d\equiv s-1\pmod2.}
+\]
+
+\subsection{One-level face transport}
+
+Let the next base-$12$ digit pair be $u_1,v_1\in\{0,\ldots,11\}$ and fold it immediately into
+\[
+\alpha=u_1+v_1,\qquad \beta=u_1-v_1.
+\]
+Then
+\[
+s'=s+M\alpha,\qquad d'=d+M\beta.
+\]
+Direct expansion gives
+\[
+\boxed{
+\Gam'=
+\Gam+M\left[6(s\alpha-d\beta)+\beta\right]
++3M^2(\alpha^2-\beta^2).
+}
+\]
+Since the next scale is $12M$,
+\[
+\boxed{
+C'=\frac{C-6(s\alpha-d\beta)-\beta-3M(\alpha^2-\beta^2)}{12}.
+}
+\]
+
+The parity relations $d\equiv s-1\pmod2$ and $\alpha\equiv\beta\pmod2$ imply
+\[
+s\alpha-d\beta\equiv\beta\pmod2.
+\]
+Hence the next difference residue is forced by
+\[
+\boxed{C\equiv\beta+6(\beta\bmod2)\pmod{12}.}
+\]
+The map
+\[
+f(x)=x+6(x\bmod2)\pmod{12}
+\]
+is an involution, so
+\[
+\boxed{\beta\equiv f(C\bmod12)\pmod{12}.}
+\]
+Thus the difference face is algebraically routed; only the compatible simplex sum edge remains.
+
+\section{Whole-block composition without intermediate digits}
+
+Let an entire future block have length $L$ and scale
+\[
+T=12^L.
+\]
+Write its block coordinates as
+\[
+S=U+V,\qquad D=U-V,
+\]
+where $0\le U,V<T$. The far boundary is
+\[
+s'=s+MS,\qquad d'=d+MD,\qquad M'=MT.
+\]
+Expanding the geometric face in one step gives
+\[
+\boxed{
+C=6(sS-dD)+D+3M(S^2-D^2)+TC'.
+}
+\]
+This is the exact divide-and-compose law for the unresolved block.
+
+If $L\le K$, then $T\mid M$. Modulo $T$ the quadratic block term and $TC'$ disappear:
+\[
+\boxed{C\equiv6sS+(1-6d)D\pmod T.}
+\]
+Since $1-6d$ is always coprime to $12$, it is a unit relative to $T$, and the complete block difference is forced from the block sum:
+\[
+\boxed{D\equiv(C-6sS)(1-6d)^{-1}\pmod T.}
+\]
+Thus arbitrary many difference digits can be removed in one face join. The unresolved coordinate is one simplex sum edge.
+
+\section{Translated product faces and the geometric center}
+
+For the unresolved future block define
+\[
+\boxed{\Om_r=(U-r)(V-r).}
+\]
+Since $S=U+V$ and $\Pi_F=UV$,
+\[
+\boxed{\Om_r=\Pi_F-rS+r^2.}
+\]
+The translated product faces satisfy the constant second-face law
+\[
+\boxed{\Om_r-2\Om_{r+1}+\Om_{r+2}=2.}
+\]
+Adjacent faces recover the future sum:
+\[
+\Om_r-\Om_{r+1}=S-(2r+1).
+\]
+At the geometric center $r=2$, define
+\[
+X:=\Om_2=(U-2)(V-2),
+\]
+\[
+Y:=\Om_3=(U-3)(V-3),
+\]
+and
+\[
+\boxed{Z:=X-Y=S-5.}
+\]
+Then
+\[
+\boxed{S=Z+5},
+\]
+\[
+\boxed{\Pi_F=3X-2Y+6=X+2Z+6},
+\]
+and
+\[
+\boxed{D^2=(Z+1)^2-4X.}
+\]
+This is the translated-product geometry of the remaining future edge.
+
+The same shift has a direct regular-geometry interpretation. For Schlaefli arities $p,q$,
+\[
+\boxed{(p-2)(q-2)=4-\delta(p,q).}
+\]
+The spherical Platonic pairs satisfy $(p-2)(q-2)<4$, the Euclidean tilings satisfy equality, and the hyperbolic regime satisfies $>4$. The translated product is therefore a natural curvature-centered face, not an arbitrary algebraic substitution.
+
+\section{The adjacent-face terminal zero}
+
+For terminal attachment set $C'=0$ in the block law. Substitute $S=Z+5$ and $\Pi_F=X+2Z+6$. Define the current public coefficients
+\[
+\boxed{B_c=6s+24M,\qquad E_c=1-6d,}
+\]
+\[
+\boxed{H=C-30s-72M.}
+\]
+Then the complete future block obeys
+\[
+\boxed{H=12MX+B_cZ+E_cD.}
+\]
+Using $D^2=(Z+1)^2-4X$ eliminates $X$ and gives the adjacent-face zero
+\[
+\boxed{
+3MD^2-E_cD=3M(Z+1)^2+B_cZ-H.
+}
+\]
+The same linear face gives the QR orientation condition
+\[
+\boxed{E_cD\equiv H-B_cZ\pmod{12M}.}
+\]
+For any proposed $Z$, the quadratic has at most two oriented integer roots $D$; if one obeys the triangular future-block bounds, the complete block is recovered without traversing its internal base-$12$ digits.
+
+\section{Terminal audit: exact equivalence to a typed Fermat coordinate}
+
+The adjacent-face solver is exact, but its terminal information content must be audited before any complexity claim is made.
+
+Define at a general current boundary
+\[
+\boxed{x=6\bigl(s+M(Z+5)\bigr)},
+\]
+\[
+\boxed{y=6(d+MD)-1.}
+\]
+The terminal typed endpoints are
+\[
+p=x+y,\qquad q=x-y.
+\]
+A direct substitution into the adjacent-face zero gives
+\[
+\boxed{x^2-y^2=N.}
+\]
+Thus the terminal translated-face relation is exactly the factor-difference identity in typed boundary coordinates. At the primitive root $M=1,s=1,d=0$,
+\[
+x=6(Z+6),\qquad y=6D-1.
+\]
+Consequently the terminal $Z$-edge is a reparameterization of the missing companion sum, not an independent second geometric constraint.
+
+\begin{principle}[Independence test]
+Any proposed terminal face obtained only from $pq$, $p+q$, translated products, or algebraic eliminations thereof must be symbolically reduced before being counted as new information. If it reduces to $x^2-y^2=N$ or equivalently to the usual sum/product discriminant relation, it is a coordinate change, not an independent inversion law.
+\end{principle}
+
+This audit is the present boundary of the method. The arithmetic/simplex transport is exact, but a scalable inversion would require an additional face arising from construction ancestry rather than from the terminal sum/product pair alone.
+
+\section{Exact computational results}
+
+All experiments in this section were run with the typed $(5,7)$ lane. The planted factors were hidden from the carrier; they were used only to generate or verify targets. The scripts used exact integer arithmetic.
+
+\subsection{Public QR carrier verification}
+
+An earlier non-hashed public carrier used
+\[
+P=N-tC,
+\]
+with $t=12^{K+1}$, together with
+\[
+\Sig^2-\Delta^2=4P.
+\]
+Writing $C=Q_Ct+\rho$ and $N=Q_Nt^2+n$ gave
+\[
+Q_C=Q_N-\kappa,\qquad \kappa\in\{0,1\},
+\]
+\[
+P=n+\kappa t^2-t\rho.
+\]
+The exact carrier identities were verified for every enumerated boundary point through $2{,}985{,}984$ raw edges at 64 and 96 bits. The experiment also showed that $(\rho,\kappa)$ is an over-resolved coordinate: it does not reduce the cardinality of the preterminal edge and was therefore replaced by the direct geometric carrier $C_0=\Gam+MC$.
+
+\subsection{Exact simplex-boundary recursion}
+
+Table~\ref{tab:simplex-runs} records the verified non-hashed simplex runs. ``Constructible'' means exact faces surviving the $C\ge0$ product boundary. Before terminal scale, every raw path remains constructible; this proves that the forced-difference law is a coordinate collapse, not an early cardinality collapse.
+
+\begin{table}[H]
+\centering
+\caption{Exact non-hashed simplex-boundary runs.}
+\label{tab:simplex-runs}
+\begin{tabular}{rrrrrr}
+\toprule
+bits & $K$ & $12^K$ raw & constructible & $C=0$ & elapsed (s) \\
+\midrule
+32 & 1 & 12 & 12 & 0 & 0.000 \\
+32 & 2 & 144 & 144 & 0 & 0.000 \\
+32 & 3 & 1,728 & 1,728 & 0 & 0.004 \\
+32 & 4 & 20,736 & 4,045 & 1 & 0.018 \\
+\midrule
+64 & 2 & 144 & 144 & 0 & 0.000 \\
+64 & 4 & 20,736 & 20,736 & 0 & 0.054 \\
+64 & 6 & 2,985,984 & 2,985,984 & 0 & 6.714 \\
+\midrule
+96 & 3 & 1,728 & 1,728 & 0 & 0.004 \\
+96 & 6 & 2,985,984 & 2,985,984 & 0 & 6.751 \\
+\midrule
+128 & 4 & 20,736 & 20,736 & 0 & 0.046 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For the 32-bit target
+\[
+N=3{,}009{,}192{,}323,
+\]
+the first product-boundary contraction occurs at $K=4$:
+\[
+\boxed{20{,}736\longrightarrow4{,}045},
+\]
+with exactly one terminal $C=0$ face.
+
+For larger targets, the equal fractional depths remained fully constructible through the enumerated preterminal boundaries, including
+\[
+12^6=2{,}985{,}984
+\]
+faces at both 64 and 96 bits. This falsifies any claim that the one-digit forced-$\beta$ law alone creates an early exponential cardinality collapse.
+
+\subsection{Direct adjacent-face terminal solver}
+
+For the same 32-bit target, a root-level future block of length $L=4$ has
+\[
+T=12^4=20{,}736.
+\]
+The direct adjacent-face solver scanned only the single $Z$ edge
+\[
+-5\le Z\le 2T-7,
+\]
+containing $41{,}471$ candidate faces. Exactly one integer $D$ root satisfied the triangle and terminal closure:
+\[
+\boxed{Z=9151,\qquad D=512.}
+\]
+This gives
+\[
+S=9156,
+\]
+\[
+X=20{,}874{,}240,\qquad Y=20{,}865{,}089,
+\]
+\[
+\Pi_F=20{,}892{,}548,
+\]
+\[
+U=4834,\qquad V=4322.
+\]
+The terminal typed endpoints are
+\[
+\boxed{58{,}013\cdot51{,}871=3{,}009{,}192{,}323.}
+\]
+The scan completed in approximately $0.018$ seconds in the reported run.
+
+However, the terminal audit gives
+\[
+\frac{p+q}{2}=54{,}942,\qquad \frac{p-q}{2}=3{,}071,
+\]
+and
+\[
+54{,}942^2-3{,}071^2=N.
+\]
+Thus this successful recovery is an exact implementation test of the adjacent-face parameterization, not evidence of a complexity advantage over a residue-aware Fermat search.
+
+\section{What has been eliminated and what remains}
+
+The progression of exact reductions is now clear.
+\begin{enumerate}
+\item The original two factor coordinates are replaced by a sum/product simplex cell.
+\item Geometric incidence explains the primitive seed pairs and supplies dual orientations.
+\item The shell carrier $(A,B)$ converts the semiprime ratio $R:N$ into an edge/closure ratio $\chi:E$.
+\item The canonical orientable lift fixes $B=4N$ and leaves one closure coordinate.
+\item Dual trivalent lanes cancel the common $3{:}12$ interface and construct the exact exterior shell $(4R,4N)$.
+\item At base-$12$ depth $K$, the two lane residues $(U,V)$ collapse to one edge because $V$ is forced by $U$.
+\item In the $(5,7)$ lane, the simplex coordinates $(s,d)$ give the exact non-hashed boundary $C_0=\Gam+MC$.
+\item The next difference face $\beta$ is forced algebraically.
+\item Whole blocks force the block difference $D$ from the remaining block sum $S$ modulo the block scale.
+\item Translated product faces rewrite the last sum edge as an adjacent geometry edge $Z=\Om_2-\Om_3$.
+\item Terminalization of that edge is Fermat-equivalent and therefore supplies no new independent information.
+\end{enumerate}
+
+The remaining problem is therefore not another remainder coordinate, another translated product, or another computational quotient. It is an ancestry problem.
+
+\section{The arity-ancestry frontier}
+
+A complete inversion requires a source-derived face that survives symbolic elimination independently of $R$ and $N$. The desired object is an ancestry carrier
+\[
+\boxed{\Theta(r)}
+\]
+for a generated arity $r$ in the completed spherical/dual/flat grammar, with a face-join law of the form
+\[
+\boxed{\Theta(p)\Join\Theta(q)\longrightarrow\Theta_N,}
+\]
+where $\Theta_N$ is computable from the external whole $4N$ without first recovering $R$.
+
+The criterion for success is strict:
+\begin{enumerate}[label=\textbf{A\arabic*.},leftmargin=2.8em]
+\item $\Theta$ must arise from constructive arity ancestry, not from a restatement of $pq$ and $p+q$.
+\item The join must cancel genuine shared faces, as the $3{:}12$ dual-lane interface does.
+\item After eliminating internal variables, the resulting external zero must not reduce to $R^2-4N$, $x^2-y^2=N$, or an algebraically equivalent terminal identity.
+\item Any claimed complexity reduction must be measured before terminal product-boundary pruning and without post hoc hashing of descendant structures.
+\end{enumerate}
+
+This is the present research frontier. The geometry has identified the correct place to search: the construction history of the arity language itself.
+
+\section{Summary of exact results and open claims}
+
+\subsection*{Proved or algebraically exact}
+\begin{enumerate}
+\item Sum-product factor completeness: $X^2-\Sig X+\PiF$.
+\item Regular-shell incidence: $pF=qV=2E$ and $E(2p+2q-pq)=\chi pq$.
+\item Trivalent genus law: $F(6-p)=12(1-g)$.
+\item Platonic dual completion and dual invariance of $pF=2E$.
+\item Curvature tetrahedron $(x,d_c)=(6,3),(7,2),(8,1),(9,0)$ with common sum $9$.
+\item Shell ratio: $A:B=R:N$ and $\chi:E=(2A-B):B$.
+\item Minimal orientable odd-semiprime lift $(A,B)=(4R,4N)$.
+\item Dual trivalent incidence join producing $(p,q;4q,4p)$ and $B=4N$.
+\item Exact collapse of a base-$12$ two-depth rectangle to one edge.
+\item Exact $(5,7)$ simplex boundary $C_0=\Gam(s,d)+MC$.
+\item Forced one-level difference face $\beta$ and exact whole-block composition.
+\item Translated-product second-face law $\Om_r-2\Om_{r+1}+\Om_{r+2}=2$.
+\item Exact adjacent-face terminal zero.
+\item Symbolic audit showing terminal adjacent-face closure is typed Fermat-equivalent.
+\end{enumerate}
+
+\subsection*{Not proved}
+\begin{enumerate}
+\item A polynomial-time factorization algorithm.
+\item A bounded or sublinear method for locating the terminal $Z$ edge from the adjacent-face zero alone.
+\item Realizability of every generated incidence packet as a flag-regular combinatorial map.
+\item An independent arity-ancestry carrier $\Theta$ computable from $4N$ without first obtaining $R$.
+\end{enumerate}
+
+\section{Conclusion}
+
+The original pyramid was not merely an arithmetic puzzle. Its seed pairs encode the incidence geometry of the trivalent Platonic branch, and its cross-face sum/product routing anticipates the later shell joins. Adding the octahedron and icosahedron reveals dual product invariance; adding the flat face completes the curvature tetrahedron. The shell report
+\[
+(A,B)=(V+F,2E)
+\]
+then identifies the semiprime companion ratio with a geometric edge/closure ratio. The canonical odd-semiprime shell is
+\[
+\boxed{(A,B)=(4R,4N)},
+\]
+and a direct/dual trivalent incidence join constructs this shell by cancelling a genuine common $3{:}12$ interface.
+
+At the arithmetic transport layer, the final framework is explicitly non-hashed. In the typed $(5,7)$ lane, the exact simplex carrier
+\[
+\boxed{C_0=3(s^2-d^2)+d-3+12^K C}
+\]
+removes the need to represent two lane coordinates independently. Difference faces can be forced locally or in whole blocks, and translated-product faces provide a deterministic geometric description of the remaining sum edge. The direct adjacent-face solver validates this structure all the way to exact factor recovery on a planted 32-bit target.
+
+The terminal audit is equally important: once all future ancestry is collapsed into the adjacent translated-product edge, the terminal zero is exactly a typed form of
+\[
+x^2-y^2=N.
+\]
+Accordingly, the current construction is an exact geometric transport and representation theory, not yet an independent fast inversion law. The unresolved information has been localized to one place: the ancestry by which the factor arities are generated in the completed tetrahedral language. A genuine next advance must extract an independent external face from that ancestry rather than introduce another coordinate derived from the terminal sum/product pair.
+
+\begin{thebibliography}{9}
+
+\bibitem{PCA}
+J. Fredrickson,
+\emph{Primitive Constructive Algebra: A Pre-Coordinate Algebra of Closure, Projection, Boundary, and Causal Trace},
+Draft v0.4, June 19, 2026.
+
+\bibitem{Shell9}
+J. Fredrickson,
+\emph{Constructive Shell Factorization, Volume 9 Update: Signed Transport Cusps, Local Route Locators, and the Mobius Hyperbola Divisibility Surface},
+June 15, 2026.
+
+\bibitem{Midpoint}
+J. Fredrickson,
+\emph{Constructive Midpoint Scaling I: Recursive Mersenne Carrier Transport on secp256k1},
+August 13, 2026.
+
+\bibitem{PMT}
+J. Fredrickson,
+\emph{The Primitive Measure Theorem: Constructive Measure and Minimal Simplex Closure},
+Revised June 11, 2026.
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,101 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.82in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,hyperref,microtype}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue}
+\newtheorem{proposition}{Proposition}
+\title{Fast Normalizers and Shared Sliding-Window Leaf Carriers\\
+\large An October 23, 2026 Integration Audit of v44--v47 Complementary Norms}
+\author{Causal Mathematics --- computational integration note}
+\date{October 23, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+We integrate the uploaded October 23 fast-normalizer addendum with the factorized v44 source-polynomial circuit, the v47 cross-scale correction, and the two-progression base-leaf collapse. We independently reproduce 43 fast-normalizer equalities. A regular-chart full-query prototype reproduces 15 accelerated preparation stages, 78 oriented complementary norm-half evaluations, and 39 complete source-polynomial evaluations across the 17-bit control and secp256k1. For translated batches $P_j=P_0+[2j]G$, we derive an exact sliding QR identity for both length-$L$ base-leaf progressions. Seven measured batch cases, each of 128 queries, agree with independent baby/giant evaluations and yield prototype wall-clock reductions from $15.1$-fold to $68.8$-fold in the isolated leaf component. These are not measurements of the full v47 corrected query at production scale; singular-chart continuations and optimized multipoint arithmetic remain separate integration requirements.
+\end{abstract}
+\section{Typed source states and fast normalizers}
+Let $E_b:y^2=x^3+b$ over a prime field $\mathbf F_p$, and let $G$ have odd prime order $n$. Every integer producer is interpreted through its exact division $Z=qp+r$, $0\le r<p$, with source indices retained separately. Put
+\[
+ F_m(X)=\prod_{j=1}^m(X-x_{[j]G}),\qquad U_m=[m]G=(u_m,v_m),\qquad K_m=-4v_m^2F'_m(u_m)^2.
+\]
+The source-separation bounds of the v44--v47 constructions are assumed. The October 23 addendum replaces the predecessor's recursive evaluation of $F_m(u_{3m})$ by
+\begin{equation}\label{eq:fastK}
+ \boxed{K_{2m}=-4v_{2m}^2\,V_{2m-1}(G,G;u_{2m})^2},\qquad
+ V_N(P,Q;a)=\prod_{i=0}^{N-1}(x_{P+[i]Q}-a).
+\end{equation}
+The v47 baby/giant evaluator uses $N=qh+r$ with $0\le r<q$, balancing $q,h$ near $\sqrt N$. Under quasi-linear polynomial arithmetic, fast multipoint evaluation and bounded exceptional repairs, the quoted costs are $\widetilde O(\sqrt N)$ field-coefficient operations and $O(\sqrt N)$ group operations; the supplied audit is a correctness and point-visit check, not an independent benchmark of fast polynomial arithmetic.
+
+The unchanged lazy doubling identity is
+\[
+ \operatorname{Norm}\left(t^mF_m(W/t)\right)
+ =K_m(X-u_m)^{2m-1}F_{2m}(X),\quad
+ t=(X-u_m)^2,\quad W=u_mX(X+u_m)+2b-2v_mY,\;Y^2=X^3+b.
+\]
+No dense coefficient expansion is needed for the symbolic successor. The normalizer in \eqref{eq:fastK} is supplied independently of its old circuit's evaluation cost.
+
+\section{Factorized correction and complete query}
+For dyadic $L=2^d$, the source's base-$1$ leaf collapse is
+\begin{equation}\label{eq:leaf}
+ \boxed{H_L(P)=R_{L,1}(P)\,V_L(P,[2]G;u_1)^2\,V_L(P+G,[2]G;u_1)}.
+\end{equation}
+For $M_\ell=2^\ell$, $N_\ell=L/2^{\ell+1}$, $e_0=1$, and $e_\ell=2M_\ell+1$ for $\ell\ge1$, the v47 factorized correction is
+\begin{equation}\label{eq:corr}
+ R_{L,1}(P)=
+ \frac{(x_P-u_L)^{2L}\displaystyle\prod_{\ell=0}^{d-1}V_{N_\ell}(P+[2M_\ell]G,[4M_\ell]G;u_{M_\ell})^{e_\ell}}
+ {V_{L/2}(P,[4]G;u_1)^2\displaystyle\prod_{\ell=0}^{d-1}K_{M_\ell}^{N_\ell}}.
+\end{equation}
+On regular charts, the complete source value is
+\begin{equation}\label{eq:full}
+ \boxed{F_{2L}(x_P)=\frac{H_L(P)H_L(-P)}{K_L(x_P-u_L)^{2L-1}}}.
+\end{equation}
+At a zero or pole these rational displays are \emph{not} executable inversions; the certified polynomial identity and signed Laurent--QR source ledger control the continuation.
+
+\section{New: sliding transport across translated query batches}
+Choose $Q=[2]G$, a public anchor $a=u_1$, and queries $P_j=P_0+[j]Q$. Put
+\[
+ A_j=V_L(P_j,Q;a),\qquad B_j=V_L(P_j+G,Q;a),
+\]
+with factors $f_j=x_{P_0+[j]Q}-a$ and $g_j=x_{P_0+G+[j]Q}-a$.
+\begin{proposition}[Exact QR sliding cross-cancellation]
+For all $j$, as polynomial/rational-function source products,
+\begin{equation}\label{eq:slide}
+ \boxed{A_{j+1}f_j=A_jf_{j+L},\qquad B_{j+1}g_j=B_jg_{j+L}.}
+\end{equation}
+On charts with $f_j,g_j\ne0$, each next pair requires two outgoing certified inverses and two incoming factors, not two new length-$L$ progression evaluations.
+\end{proposition}
+\begin{proof}
+The numerator and denominator product families for two consecutive windows share the source occurrences indexed $j+1,\ldots,j+L-1$. Formally cross-cancelling those \emph{identically labelled factors} yields \eqref{eq:slide}. For a nonzero outgoing factor, its field inverse has a separate QR certificate $f_jf_j^{-1}=1+qp$. If an outgoing factor vanishes, one must transport the local signed order, nonzero leading unit, and cancelled-index occurrence rather than divide its numerical value.
+\end{proof}
+Thus two initial baby/giant products need conditional $\widetilde O(\sqrt L)$ preparation, followed by $O(M)$ regular-chart steps for $M$ translated queries: $\widetilde O(\sqrt L+M)$ total for the \emph{two leaf carriers}. The full correction \eqref{eq:corr} still needs its own shared multiquery compilation.
+
+For a future zero-safe implementation, write each factor as $(\nu,U,\mathcal I)$, with $U\ne0$ and $\mathcal I$ the source-index event list. The update corresponding to \eqref{eq:slide} is
+\[
+ \nu_{j+1}=\nu_j-\nu(f_j)+\nu(f_{j+L}),\quad
+ U_{j+1}=U_j U(f_{j+L})U(f_j)^{-1},
+\]
+where the inverse applies only to the certified nonzero \emph{leading unit}, not to a zero field remainder; $\mathcal I$ retains outgoing and incoming occurrence identities. This is an algebraic rule, not yet a tested singular-case fast executable.
+
+\section{Independent reproducibility and measured scope}
+The supplied October 23 script independently reproduced 43 fast-normalizer transitions, across 17--19-bit controls and secp256k1. Our integration prototype built normalizers without recursive $F_m(u_{3m})$ evaluation and verified \eqref{eq:leaf}--\eqref{eq:full} on regular charts: 15 normalization stages, 78 oriented $H_L$ checks, and 39 source values, all exact. The lazy v44 output and a direct correction/leaf walk were separate oracles.
+
+A batch benchmark started from $P_0=[1911]G$ and evaluated 128 consecutive $[2]G$-spaced query points. Each rolling pair matched both independently recomputed baby/giant products at all 128 positions; 16 windows per test were also checked by a literal product walk.
+\begin{center}\small
+\begin{tabular}{lrrrr}
+\toprule
+Curve & Leaf length $L$ & Independent BSGS (s) & Sliding (s) & Ratio \\
+\midrule
+17-bit & 32 & 0.1000 & 0.0045 & 22.2 \\
+17-bit & 64 & 0.1440 & 0.0030 & 48.8 \\
+17-bit & 128 & 0.2418 & 0.0046 & 52.7 \\
+17-bit & 256 & 0.3504 & 0.0051 & 68.8 \\
+secp256k1 & 32 & 0.3247 & 0.0215 & 15.1 \\
+secp256k1 & 64 & 0.4778 & 0.0209 & 22.9 \\
+secp256k1 & 128 & 0.8471 & 0.0231 & 36.7 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Times are exploratory wall-clock values for the tested implementation and machine, not asymptotic measurements. The current baby/giant module performs naive inner polynomial arithmetic and does not record all internal QR cuts in the shared counter. This benchmark measures only two leaf carriers, not the full $R_{L,1}$ correction. In fact, the first regular-chart \emph{full single-query prototype} was slower than the pre-existing shared v44 evaluator at widths through 128 on the 17-bit curve and through 64 on secp256k1, reflecting setup and elementary polynomial overhead. The expected faster asymptotic method remains conditional on the optimized multipoint engine.
+
+\section{Next validation gate}
+The algebraic connection is now established: \emph{fast public normalizers + factorized correction + two collapsed leaf carriers + exact sliding updates}. The remaining executable requirements are (i) share odd/even correction progressions among related queries, (ii) implement Laurent--QR transitions through every zero/pole and the neutral point, (iii) integrate a genuine fast polynomial multipoint evaluator with fully priced QR and bit operations, and (iv) measure total state preparation plus whole-query costs. None of these identities supplies the unknown scalar label for an unrestricted public point, or a constant-width representation of every source event.
+
+\paragraph{Artifacts.} Reproducible integration, sliding-window, and single-query benchmark scripts accompany this note, together with CSV and JSON measurements. Inputs include the October 23 source ZIP, the fast-normalizer audit, the v47 manuscript, and the existing v44 lazy/shared circuits.
+\end{document}

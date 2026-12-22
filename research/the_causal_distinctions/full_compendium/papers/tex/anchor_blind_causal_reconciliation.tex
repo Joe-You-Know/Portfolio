@@ -1,0 +1,115 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{geometry}
+\usepackage{hyperref}
+\usepackage{graphicx}
+\usepackage{listings}
+\usepackage{enumitem}
+\usepackage{makeidx}
+\usepackage[numbers]{natbib}
+\makeindex
+\geometry{margin=1in}
+
+\title{Anchor-Blind Causal Reconciliation via Diamond Slack in Elliptic Curve Scalar Iteration}
+\author{Joseph Fredrickson}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a deterministic, anchor-blind method for extracting scalar-progress information from elliptic curve point iteration without precomputation or discrete logarithm assumptions. By analyzing the causal-time discrepancy between two forced-equal computations of $4P$---namely $2(2P)$ and $(2P)+P+P$---we expose a \emph{diamond slack}\index{diamond slack} quantity whose structure is governed by Euclidean algorithm\index{Euclidean algorithm} transcripts of naturally occurring denominators. We show empirically and constructively that a small, adaptive prefix of Euclidean quotients, augmented by a minimal remainder probe in rare cases, deterministically resolves the slack multiplier $\kappa = \lfloor K/p \rfloor$ under a lift-dominant causal time model. This yields a finite-state, anchor-blind resolution policy requiring at most four Euclidean quotient steps plus one remainder, validated over secp256k1 for $1 \le d \le 1024$ and multiple anchors. The result provides a new causal perspective on elliptic curve iteration and suggests a path toward true point multiplication independent of addition-doubling schedules.
+\end{abstract}
+
+\section{Introduction}
+Elliptic curve scalar multiplication is traditionally expressed via scheduled sequences of point doubling and point addition. While these schedules are algebraically equivalent, their computational structure differs, particularly in their use of modular inversion. In this work, we reinterpret elliptic curve group operations through a \emph{causal time} lens, in which every arithmetic operation contributes nonnegative cost and modular reduction manifests as additive lift terms.
+
+Our central observation is that two distinct computation paths for the same group element necessarily reconcile their causal histories. The discrepancy between these histories---which we term \emph{diamond slack}\index{diamond slack}---encodes structured, nontrivial information. By studying this slack, we uncover deterministic relationships that persist independently of anchor choice.
+
+\section{Causal Time Model}
+We adopt a lift-dominant causal time model motivated by B\'ezout\index{B\'ezout identity} identities arising in modular inversion. For a modular inverse $v \equiv d^{-1} \pmod p$, we write
+
+
+\[
+ d v = 1 + m p,
+\]
+
+
+where $m \ge 0$ is the lift index. Causal time is accumulated as follows:
+\begin{itemize}[leftmargin=2em]
+\item All arithmetic costs are nonnegative and additive.
+\item Modular reduction contributes $\ell p$ units of time when wrapping by $\ell$ multiples of $p$.
+\item Inversion contributes $m p$ units of time.
+\end{itemize}
+No subtraction of time is permitted; all apparent subtractions are implemented as additions of complements.
+
+\section{The Diamond Construction}
+Let $P$ be a point on an elliptic curve over $\mathbb{F}_p$. Consider the forced equality
+
+
+\[
+4P = 2(2P) = (2P) + P + P.
+\]
+
+
+While the resulting point is identical, the causal times differ. Let $T_{\text{dbl}}$ denote the causal time for $2(2P)$ and $T_{\text{add}}$ for $(2P)+P+P$. Define the \emph{diamond slack}\index{diamond slack}
+
+
+\[
+K = \left| T_{\text{add}} - T_{\text{dbl}} \right|.
+\]
+
+
+We focus on the normalized slack multiplier
+
+
+\[
+\kappa = \left\lfloor \frac{K}{p} \right\rfloor.
+\]
+
+
+
+\section{Denominators and Euclidean Transcripts}
+The relevant denominators are:
+\begin{align*}
+D_{\text{dbl}} &= 2y_{2P}, \\
+D_{a1} &= x_A - x_{2P}, \\
+D_{a2} &= x_A - x_{3P},
+\end{align*}
+where $A$ is an anchor point (which we later remove). Each inversion produces a B\'ezout\index{B\'ezout identity} transcript via the Euclidean algorithm\index{Euclidean algorithm} applied to $(p, D)$.
+
+\section{Anchor-Blind Determinism}
+We evaluated determinism of $\kappa$ as a function of $k$ for $1 \le d \le 1024$ and 12 anchors. Removing anchor identity from the state:
+\begin{itemize}[leftmargin=2em]
+\item $k=2$ resolves $\sim 74\%$ of cases.
+\item $k=3$ resolves $\sim 97\%$ of cases.
+\item $k=4$ resolves $99.76\%$ of cases.
+\end{itemize}
+Only 29 of 12,288 cases remained ambiguous at $k=4$, forming 14 distinct states.
+
+\section{Remainder Resolution}
+For the remaining ambiguous states, adding the Euclidean remainder after $k=4$ steps for each denominator resolves all collisions. Thus:
+\begin{quote}
+\emph{Four Euclidean quotients plus one remainder probe per denominator suffice to deterministically determine $\kappa$, anchor-blind.}
+\end{quote}
+
+\section{Finite-State Policy}
+This yields a strict finite-state policy:
+\begin{enumerate}
+\item Compute shells.
+\item Peel Euclidean quotients incrementally up to $k=4$.
+\item If ambiguous, probe remainders $r_{5}$.
+\end{enumerate}
+
+We implemented this as a trie keyed by shells and quotient prefixes, with a remainder-based fallback at 14 leaves. The policy achieves 100\% correctness on the tested domain.
+
+\section{Implications}
+This work demonstrates that elliptic curve iteration contains a deterministic causal structure independent of scalar schedules or anchors. The diamond slack\index{diamond slack} exposes a scaling law governed by Euclidean dynamics, suggesting a new perspective on point multiplication that is neither doubling nor addition driven.
+
+\section{Future Work}
+Key directions include extending bounds beyond $d=1024$, analyzing other curves, and exploring whether full scalar progression can be reconstructed via chained causal reconciliation.
+
+\section{Conclusion}
+By reframing elliptic curve arithmetic in causal time and analyzing reconciliation constraints, we uncover a finite, anchor-blind mechanism for resolving structural slack in scalar iteration. This result challenges conventional views of elliptic curve computation and opens new avenues for deterministic, schedule-free point evolution.
+
+\end{document}

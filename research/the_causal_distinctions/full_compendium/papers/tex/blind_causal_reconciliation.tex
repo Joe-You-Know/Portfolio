@@ -1,0 +1,176 @@
+% !TEX program = pdflatex
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathtools}
+\usepackage{microtype}
+\usepackage{geometry}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\geometry{margin=1in}
+
+\title{Causal Reconciliation from a Blind Point: \texorpdfstring{$4P=2(2P)=2P+P+P$}{4P=2(2P)=2P+P+P} Without Scalar Knowledge}
+\author{Joseph Fredrickson}
+\date{January 7, 2026}
+
+% ---------- theorem environments ----------
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{lemma}{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\newtheorem{remark}{Remark}
+
+% ---------- convenience ----------
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\EEA}{\textup{EEA}}
+\newcommand{\len}{\ell}
+\newcommand{\vect}[1]{\boldsymbol{#1}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a fully deterministic \emph{causal mapping law} on short-Weierstrass curves over prime fields that reconciles the two forced-equivalent constructions of \(4P\): the double-after-double path and the double-then-add-then-add path. Crucially, the law is derived \textbf{from a blind point} \(P\) alone: it requires no discrete-log knowledge, no bit-script of a scalar, and no probabilistic device. The key observable is the \emph{denominator transcript}---the quotient string produced by the Extended Euclidean Algorithm (\EEA) when inverting the denominators that arise in the two paths. We prove point-uniqueness of the transcript, define causal time functionals (difference and ratio), and formalize the role of an anchor point \(G_0\) as a pure index offset. This realizes deterministic scalar propagation at the level of points without invoking the discrete logarithm problem (DLP) at any step.
+\end{abstract}
+
+\section{Setup and Notation}
+Let \(\F_p\) be a prime field with \(p>3\). Consider a short-Weierstrass curve
+\begin{equation*}
+E: y^2 \;=\; x^3 + ax + b \;\; (\bmod\ p),
+\end{equation*}
+with \(4a^3+27b^2 \not\equiv 0 \pmod p\). Let \(G\in E(\F_p)\) be a point of order \(n\). Fix an \textbf{anchor} \(G_0\in\langle G\rangle\). For an integer \(d\in\{0,\ldots,n-1\}\), define the orbit point \(P_d := G_0 + dG\).
+
+We write \(2P\) for the group-doubling of \(P\), \(3P=2P+P\), and so on. For any point \(Q=(x_Q,y_Q)\), the standard tangent-and-chord formulas use the modular inverse of a \emph{denominator}. Our construction singles out the four denominators associated to the two canonical factorizations of \(4P\).
+
+\subsection*{Denominator set for $4P$}
+For a given point \(P\), define (all congruences are taken modulo \(p\))
+\begin{align}
+D_1 &:= 2y_P, \\
+D_2 &:= 2y_{2P}, \\
+D_3 &:= x_P - x_{2P}, \\
+D_4 &:= x_P - x_{3P}.
+\end{align}
+Here \(D_1,D_2\) arise from the slopes in the double-after-double path \(P\to 2P\to 4P\), while \(D_3,D_4\) arise from the two additions in the path \(P\to 2P\to 3P\to 4P\).
+
+\section{Causal Profile via Denominator Transcripts}
+\paragraph{Words first.} The \textbf{denominator transcript} of a residue \(D\in\{1,\ldots,p-1\}\) is the sequence of quotients produced by the Extended Euclidean Algorithm when computing the inverse \(D^{-1}\bmod p\). This discrete sequence records the fine-grained causal steps required for that inversion.
+
+\begin{definition}[Denominator transcript and length]
+Let \(\mathbf{q}(D)=(q_1,\dots,q_m)\) denote the quotient string of \(\EEA\) applied to \((p,D)\). Its \emph{length} is \(\len(D):=m\).
+\end{definition}
+
+\begin{definition}[Causal profile for $4P$]
+The \emph{causal profile} of \(P\) at the $4P$ schema is
+\begin{equation}
+\mathsf{C}(P) \;:=\; \big(\mathbf{q}(D_1),\mathbf{q}(D_2),\mathbf{q}(D_3),\mathbf{q}(D_4)\big).
+\end{equation}
+\end{definition}
+
+\paragraph{Units (words then symbols).} The fine time of a step is the number of quotient updates (unit: integer steps). For a path \(\mathcal P\), the scalar \emph{causal time} is the sum of the lengths:
+\begin{equation}
+\mathcal T(\mathcal P)\;=\;\sum_{D\in\mathcal P}\len(D),\qquad [\text{steps}].
+\end{equation}
+
+\section{Determinism and Injectivity from a Blind Point}
+We operate \textbf{point-only}: inputs are \(P\) and public curve parameters, never a scalar or a bit-script.
+
+\begin{proposition}[Transcript injectivity for fixed $p$]\label{prop:eea-inj}
+For fixed prime \(p\), the map \(D\mapsto\mathbf{q}(D)\) is injective on \(\{1,\ldots,p-1\}\). Equivalently, the transcript uniquely determines \(D\bmod p\).
+\end{proposition}
+\begin{proof}[Proof sketch]
+The \EEA\ quotient string of \((p,D)\) is the continued-fraction quotient list of the rational \(p/D\). Continued-fraction representations over \(\mathbb{Z}\) are unique; therefore distinct residues yield distinct quotient strings.
+\end{proof}
+
+\begin{theorem}[Point-uniqueness of the $4P$ causal profile]\label{thm:point-unique}
+On the cyclic subgroup \(\langle G\rangle\), the composite map
+\begin{equation}
+P\ \longmapsto\ \big(D_1,D_2,D_3,D_4\big)\ \longmapsto\ \mathsf{C}(P)
+\end{equation}
+is injective. Consequently, the causal profile \(\mathsf{C}(P)\) is a point-unique identifier constructed without any scalar knowledge.
+\end{theorem}
+\begin{proof}[Proof sketch]
+By Proposition~\ref{prop:eea-inj}, \(\mathsf{C}(P)\) uniquely specifies \((D_1,\ldots,D_4)\). These denominators are algebraic functions of \((x_P,y_P)\) determined by the group law for \(2P\) and \(3P\). The equalities
+\(x_{2P}\equiv x_P-D_3\), \(x_{3P}\equiv x_P-D_4\), and \(2y_{2P}\equiv D_2\) resolve the curve-equation branches for \((x_P,y_P)\) inside \(\langle G\rangle\). Hence distinct points yield distinct quadruples and therefore distinct profiles.
+\end{proof}
+
+\section{Causal Accounting: Difference and Ratio}
+Define the fixed, forced-equivalence comparison between the two paths to \(4P\):
+\begin{align}
+\Delta\mathcal T_{4}(P) &:= \len(D_3)+\len(D_4)-\len(D_2), \\
+\rho_{4}(P) &:= \frac{\len(D_1)+\len(D_3)+\len(D_4)}{\len(D_1)+\len(D_2)}.
+\end{align}
+\paragraph{Words.} The difference isolates the extra fine-time of the add--add branch relative to the second doubling, while the ratio normalizes by the double-after-double time. Both are functions of \(P\) alone.
+
+\section{Deterministic Propagation and the Anchor $G_0$}
+Let \(P_d = G_0 + dG\). Define the evolution operator \(\Upsilon(P)=P+G\). Then
+\begin{equation}
+\mathsf{C}(P_{d+1})\;=\;\mathsf{C}(\Upsilon(P_d))\;=\;\mathsf{C}(P_d+G),
+\end{equation}
+that is, update the point by one public addition, recompute \((2P,3P)\), form \(D_i\), and run \EEA. Choosing a different anchor \(G_0' = G_0+\delta G\) phase-shifts the index without changing the law:
+\begin{equation}
+\mathsf{C}_{G_0'}(d)\;=\;\mathsf{C}_{G_0}(d+\delta)\quad (\bmod\ n).
+\end{equation}
+Thus the \textbf{function is universal}; the anchor fixes the origin only.
+
+\section{Certification Without Scalar Knowledge}
+Each \EEA\ run produces Bézout coefficients \(u_i,v_i\) satisfying
+\begin{equation}
+ u_i D_i + v_i p = 1,
+\end{equation}
+certifying \(u_i\equiv D_i^{-1}\pmod p\). The tuple \(\big(\mathbf{q}(D_i),u_i,v_i\big)_{i=1}^4\) is a local, verifiable proof that the denominators and transcripts belong to the claimed point \(P\). This \textbf{certificate is scalar-free} and uses nothing beyond public arithmetic.
+
+\section{Assumptions, Units, and Objects (CIM framing)}
+We work with real-valued step counts and avoid complex fields. The default objects are:
+\begin{itemize}[leftmargin=1.4em]
+\item Scalar impedance view: causal steps are counted in integer \emph{EEA updates}.
+\item The local acceleration proxy \(-\nabla I\) and wave operator \(\Box I\) are not invoked explicitly; our observable is the discrete fine-time induced by inversion.
+\item Latent speed component \(v_\alpha\) and TIP geometry underlie causal conservation but are not required for the algebraic proof.
+\end{itemize}
+
+\begin{table}[h]
+\centering
+\caption{Symbols and roles}
+\begin{tabular}{@{}ll@{}}\toprule
+Symbol & Meaning \\\midrule
+\(p\) & prime modulus \\
+\(E\) & short-Weierstrass curve over \(\F_p\) \\
+\(G\) & generator of order \(n\) \\
+\(G_0\) & anchor (offset) point \\
+\(P_d\) & orbit point \(G_0+dG\) \\
+\(D_1,\ldots,D_4\) & denominators for \(4P\) schema \\
+\(\mathbf{q}(D)\) & \EEA\ quotient string for \(D^{-1}\bmod p\) \\
+\(\len(D)\) & length of \(\mathbf{q}(D)\) (steps) \\
+\(\mathsf{C}(P)\) & causal profile \((\mathbf{q}(D_i))_{i=1}^4\) \\
+\(\Delta\mathcal T_4,\rho_4\) & causal difference and ratio \\\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Algorithm (BlindPointCausalStep)}
+\noindent\textbf{Input:} point \(P\in E(\F_p)\). \quad\textbf{Output:} \(\mathsf{C}(P)\) and \(P^+=P+G\).
+\begin{enumerate}[leftmargin=1.4em]
+\item Compute \(2P\) and \(3P\) via the group law.
+\item Form denominators: \(D_1=2y_P\), \(D_2=2y_{2P}\), \(D_3=x_P-x_{2P}\), \(D_4=x_P-x_{3P}\) (mod \(p\)).
+\item Run \EEA\ on each \(D_i\) to obtain \(\mathbf{q}(D_i)\) and Bézout \((u_i,v_i)\).
+\item Return \(\mathsf{C}(P)=(\mathbf{q}(D_i))_{i=1}^4\) and advance \(P^+=P+G\).
+\end{enumerate}
+
+\section{Consequences}
+\begin{itemize}[leftmargin=1.4em]
+\item \textbf{No DLP invoked.} The scalar \(d\) never appears; the process is point-only.
+\item \textbf{Deterministic reconciliation.} Because \(2(2P)=2P+P+P\) in the group, endpoint equality is forced; any timing difference is causal and captured by the transcripts.
+\item \textbf{Propagation law.} The map \(P\mapsto P+G\) induces a fixed update on the profile: a deterministic sequence indexed by \(d\), with origin set by \(G_0\).
+\end{itemize}
+
+\section{Proof-Grade Minimalism}
+For uniqueness claims, use \(\mathsf{C}(P)\) (the full transcript). For analytics and summaries, \(\Delta\mathcal T_4(P)\) and \(\rho_4(P)\) suffice. Both are causal observables derived from the same inversion process.
+
+\section*{Acknowledgments}
+This note was prepared to formalize causal reconciliation as a point-only law consistent with CIM principles: observation-first causality, real-valued accounting, and deterministic evolution.
+
+\end{document}

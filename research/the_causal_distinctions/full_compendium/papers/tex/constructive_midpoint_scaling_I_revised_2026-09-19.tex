@@ -1,0 +1,1048 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.82in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,longtable,array}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{lmodern}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{0.25em}
+\setcounter{tocdepth}{2}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{principle}[theorem]{Principle}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\QR}{\operatorname{QR}}
+\newcommand{\Q}{\operatorname{Q}}
+\newcommand{\R}{\operatorname{R}}
+\newcommand{\divmodop}{\operatorname{divmod}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Ya}{Y_{\!a}}
+\newcommand{\boxeq}[1]{\boxed{#1}}
+
+\title{\textbf{Constructive Midpoint Scaling I}\\[0.35em]
+\large Recursive Mersenne Carrier Transport, Bounded-Lift Attachment,\\
+Complement Recursion, and Global Quotient Compilation on secp256k1}
+\author{Joseph Fredrickson\\Independent Researcher\\Orem, Utah, USA}
+\date{Revised September 19, 2026}
+\hypersetup{pdftitle={Constructive Midpoint Scaling I - Revised September 19, 2026},pdfauthor={Joseph Fredrickson}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This paper develops an exact quotient--remainder (QR) transport for bounded scalar intervals on the secp256k1 elliptic curve and revises the attachment boundary of the earlier manuscript. The original forward construction begins with a Mersenne carrier
+\[
+ d=Q_m(2^m-1)+R_m
+\]
+and contracts it by the exact identity $2^m-1=512(2^{m-9}-1)+511$. On the curve side, the affine-cubic report $\Ya(P)=x(P)^3+7$ and a fixed-reference lift $\tau(P)=x(P)+v_0y(P)$ give bounded-degree dyadic transport and linear fixed-point translation. The explicit correction point can be eliminated by a quotient companion.
+
+The revision adds a second, interval-first layer. A public point $P=[d]G$ together with a certified scalar interval attaches a \emph{bounded family of complete QR lifts} under every public multiplier; no numerical value of $d$ is inserted to define that family. For the Bitcoin Puzzle-140 interval, a direct complement block yields
+\[
+ \bar Q_{234}=(2^{116}-1)2^{118}+H_2,
+ \qquad 0\le H_2<2^{117}
+\]
+on the main branch, while the top $5205$ scalars have the global quotient $\lfloor n/d\rfloor=2^{116}-1$ already fixed. Promoting $H_2$ to a new bounded carrier and pairing it with $n-H_2$ gives a self-similar recursion. Writing $\delta=2^{256}-n$, $A_m=2^{256-m}$, and
+\[
+ H_2=q_m2^m+r_m,
+\]
+one obtains the exact nested QRs
+\[
+ A_mH_2=q_mn+R_m,
+ \qquad
+ R_m=r_mA_m+q_m\delta,
+\]
+and the complementary relation
+\[
+ n-R_m=(2^m-r_m-1)A_m+\bigl(A_m-(q_m+1)\delta\bigr),
+\]
+for every $0\le m\le116$. Thus lower, midpoint, and upper interval anchors are not heuristic probes: they are exact QR frames with fixed quotient and remainder sums.
+
+Finally, retaining the complete complement block QR gives a short backward compiler from the block state to $H_2$, then to the intermediate scalar $V=n-2^{116}d$, the global quotient $u=\lfloor n/d\rfloor$, and the corresponding $d$-cell. The exact integer identities are proved algebraically; randomized audits are reported only as implementation checks. The revision distinguishes interval-generated bounded-lift attachment from the separate question of whether a conventional implementation materializes a unique numerical lift from the public field representation at a given cost.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+\section{Purpose and revised scope}
+
+Elliptic-curve scalar multiplication is normally reported as
+\[
+ P=[d]G,
+\]
+where $G$ is a fixed generator and $d$ is a scalar modulo the prime subgroup order $n$. This report suppresses the quotient, remainder, reduction, and lift information carried by a constructive representation of the scalar orbit. The present paper keeps selected complete QR data instead of projecting every step to the same reduced group element.
+
+The earlier version of this manuscript asked only a forward question: once a scalar QR carrier was attached, could it be transported and contracted without an expanding selector tree? The answer was yes. The present revision adds the interval-first question:
+
+\begin{quote}
+Given a public point $P=[d]G$ and a certified interval $L\le d\le U$, what QR information is already attached by the interval bounds, how does that bounded lift transport, and how can complement recursion compile global scalar quotients without inserting the unknown scalar as an oracle?
+\end{quote}
+
+The central distinction is between \emph{retaining a bounded family of lifts} and \emph{selecting a singleton numerical lift}. The former is generated directly from public multipliers and interval endpoints. The latter is an algorithmic selection problem and must be justified by the retained constraints, not assumed in notation.
+
+\subsection{Revised claim boundary}
+
+The revision uses the following boundaries.
+
+\begin{enumerate}[label=RC\arabic*.,leftmargin=3.2em]
+\item A public point together with a certified scalar interval is sufficient to initialize a bounded family of complete QR lifts under any public integer multiplier. No known value of the hidden scalar is required to define or transport this family.
+\item The exact identities proved below are integer equalities and Euclidean divisions. Finite experiments are implementation audits, not substitutes for proof.
+\item ``Bounded degree'' refers to the algebraic degree of the local retained lift transport. It does not alone establish an asymptotic inversion runtime.
+\item The ordinary moving elliptic-curve ordinate may be introduced as an elimination witness, but it is not retained as an independent operational state.
+\item The backward compiler in Sections~\ref{sec:globalu}--\ref{sec:backcompiler} is exact for a retained complete complement-block QR record. The interval bounds initialize the corresponding bounded lift family. Any claim that an implementation has selected a unique numerical member of that family from a projected field report must account for that selection step explicitly.
+\end{enumerate}
+
+\section{secp256k1 and notation}
+
+The secp256k1 curve is
+\[
+ E:\quad y^2=x^3+7\pmod p,
+\]
+with
+\begin{align*}
+ p&=115792089237316195423570985008687907853269984665640564039457584007908834671663,\\
+ n&=115792089237316195423570985008687907852837564279074904382605163141518161494337.
+\end{align*}
+The standard generator is denoted $G$ and $[n]G=\OO$. Define two defects that must not be confused:
+\[
+ \Delta_p:=p-n=432420386565659656852420866390673177326,
+\]
+\[
+ \delta:=2^{256}-n=432420386565659656852420866394968145599.
+\]
+
+For positive integers $X,B$, a complete QR means
+\[
+ X=QB+R,
+ \qquad 0\le R<B.
+\]
+We write $\QR_B(X)=(Q,R)$ when convenient.
+
+\begin{definition}[Mersenne carrier]
+For $m\ge1$, let $M_m=2^m-1$. A scalar carrier at scale $m$ is
+\[
+ d=Q_mM_m+R_m,
+ \qquad 0\le R_m<M_m.
+\]
+\end{definition}
+
+\begin{definition}[Scale exponent and defect]
+Set
+\[
+ k_m=256-m,
+ \qquad
+ E_m=n-2^{k_m}M_m.
+\]
+Thus $n=2^{k_m}M_m+E_m$.
+\end{definition}
+
+\begin{definition}[Scaled remainder carrier]
+For a scalar carrier $(Q_m,R_m)$ define
+\[
+ T_m=[2^{k_m}R_m]G.
+\]
+Then
+\[
+ [2^{k_m}]P+[Q_mE_m]G=T_m.
+\tag{1}
+\]
+Equation (1) is a transport identity, not by itself a selector for $Q_m$.
+\end{definition}
+
+\section{The Puzzle-140 entry interval and exact Mersenne attachment}
+
+The controlled interval used throughout the large-bit audits is
+\[
+ 2^{139}\le d\le2^{140}-1.
+\tag{2}
+\]
+The subgroup order admits the exact $m=127$ decomposition
+\[
+ n=2^{129}(2^{127}-1)+E_{127},
+\]
+where
+\[
+ E_{127}=\texttt{BAAEDCE6AF48A03BBFD25E8CD0364141}_{16}.
+\]
+Since
+\[
+ 2^{139}=4096M_{127}+4096,
+ \qquad
+ 2^{140}-1=8192M_{127}+8191,
+\]
+every scalar in (2) has
+\[
+ 4096\le Q_{127}\le8192,
+ \qquad
+ 0\le R_{127}<M_{127}.
+\]
+The corresponding public group relation is
+\[
+ [2^{129}]P+[Q_{127}E_{127}]G=[2^{129}R_{127}]G.
+\]
+The exact Mersenne choice is a natural entry point for the recursive transport below.
+
+\section{One-step Mersenne QR contraction}
+
+The central arithmetic identity is
+\[
+ M_m=512M_{m-9}+511.
+\tag{3}
+\]
+Let $m'=m-9$ and $M'=M_{m'}$.
+
+\begin{theorem}[Direct recursive reduction]
+Suppose
+\[
+ d=Q_mM_m+R_m,
+ \qquad 0\le R_m<M_m.
+\]
+Define
+\[
+ (h_m,R_{m'})=\divmodop(511Q_m+R_m,M')
+\tag{4}
+\]
+and
+\[
+ Q_{m'}=512Q_m+h_m.
+\tag{5}
+\]
+Then
+\[
+ d=Q_{m'}M'+R_{m'},
+ \qquad 0\le R_{m'}<M'.
+\]
+\end{theorem}
+
+\begin{proof}
+Using (3),
+\[
+ d=512Q_mM'+(511Q_m+R_m).
+\]
+Apply Euclidean division to the parenthesized term and substitute (4).
+\end{proof}
+
+\begin{corollary}[Split elimination]
+If one first writes $R_m=a_mM'+s_m$ and then divides $511Q_m+s_m$ by $M'$, the two auxiliary quotient pieces add to $h_m$. They are not independent state variables.
+\end{corollary}
+
+\section{Affine-cubic carrier}
+
+For a finite affine point $P$ define
+\[
+ \Ya(P)=x(P)^3+7\pmod p.
+\]
+Let $X=x(P)$ and $Y=\Ya(P)=X^3+7$. The secp256k1 $x$-doubling law gives
+\[
+ X_2=X\frac{Y-63}{4Y}.
+\tag{6}
+\]
+Define
+\[
+ K(Y)=Y^2+126Y-1323.
+\tag{7}
+\]
+Then
+\[
+ Y_2=\frac{K(Y)^2}{64Y^3}.
+\tag{8}
+\]
+Thus doubling is first-order in the affine-cubic report.
+
+\section{A fixed-reference lift}
+
+Choose once a public nonzero field element $v_0$ and set $C_0=v_0^2$. For $P=(X,H)$ define
+\[
+ Y=X^3+7,
+ \qquad
+ \tau=X+v_0H.
+\]
+Put $J=v_0H=\tau-X$. Then
+\[
+ J^2=C_0Y,
+ \qquad
+ X^3=Y-7.
+\]
+Eliminating $X$ gives the fixed degree-six anchor
+\begin{align}
+P_\tau(Y,\tau)={}&\tau^6-3C_0Y\tau^4-2(Y-7)\tau^3+3(C_0Y)^2\tau^2\nonumber\\
+&-6(Y-7)C_0Y\tau+(Y-7)^2-(C_0Y)^3=0.
+\tag{9}
+\end{align}
+A rational recovery chart is
+\[
+ X(Y,\tau)=\frac{Y-7+2\tau(\tau^2-C_0Y)}{3\tau^2+C_0Y}.
+\tag{10}
+\]
+The moving ordinate is therefore not an independent retained coordinate.
+
+\section{Direct dyadic transport of the lift}
+
+Define
+\[
+ \alpha(Y)=\frac{K(Y)}{8Y^2},
+ \qquad
+ \beta(Y)=\frac{Y-63}{4Y}.
+\]
+Then under $P\mapsto2P$,
+\[
+ X_2=\beta(Y)X,
+ \qquad
+ J_2=\alpha(Y)J.
+\tag{11}
+\]
+Let
+\[
+ Y_{i+1}=\frac{K(Y_i)^2}{64Y_i^3}
+\]
+and define
+\[
+ A_r=\prod_{i=0}^{r-1}\frac{K(Y_i)}{8Y_i^2},
+ \qquad
+ B_r=\prod_{i=0}^{r-1}\frac{Y_i-63}{4Y_i}.
+\]
+Then
+\[
+ X_{2^r}=B_rX,
+ \qquad
+ J_{2^r}=A_rJ,
+\]
+and
+\[
+ \tau_{2^r}
+ =\frac{(A_r+2B_r)\tau^3+(3A_r-2B_r)C_0Y\tau+(B_r-A_r)(Y-7)}{3\tau^2+C_0Y}.
+\tag{12}
+\]
+The numerator degree in $\tau$ remains three and the denominator degree remains two for arbitrary dyadic depth.
+
+\section{Linear translation in the retained lift}
+
+Let the fixed translation point $S=(U,V)$ be represented in the same grammar by
+\[
+ C=U^3+7,
+ \qquad
+ \sigma=U+v_0V,
+ \qquad
+ q=\sigma-U=v_0V.
+\]
+For the moving point, set $X=X(Y,\tau)$ and $J=\tau-X$. Define
+\begin{align*}
+ D&=U-X,\\
+ N&=U^2X+UX^2+14-2\frac{qJ}{C_0},\\
+ A&=C+21+3U^2X,\\
+ B&=Y+21+3UX^2.
+\end{align*}
+For $P'=P+S$,
+\[
+ X'=\frac{N}{D^2},
+ \qquad
+ Y'=7+\frac{N^3}{D^6},
+\tag{13}
+\]
+and
+\[
+ \tau'=\frac{DN+AJ-qB}{D^3}.
+\tag{14}
+\]
+Equivalently,
+\[
+ D^6(Y'-7)-N^3=0,
+ \qquad
+ D^3\tau'-DN-AJ+qB=0,
+\]
+which are linear in the outgoing retained coordinates. If $\tau$ is projected away, the same translation becomes a generic degree-six $Y$ correspondence. The sixfold degree is therefore a fixed projection fiber, not a recursive branch multiplier.
+
+\section{Scaled carrier correction and quotient companion}
+
+Let $m'=m-9$ and $k'=256-m'$. From (1),
+\[
+ T_{m'}=[512]T_m+[\Gamma_m]G,
+\tag{15}
+\]
+where
+\[
+ \Gamma_m\equiv Q_{m'}E_{m'}-512Q_mE_m\pmod n.
+\]
+The direct quotient law and defect relation give
+\[
+ \Gamma_m\equiv2^{k'}(R_{m'}-R_m)\pmod n,
+\tag{16}
+\]
+\[
+ \Gamma_m\equiv2^{k'}(511Q_m-h_mM_{m'})\pmod n.
+\tag{17}
+\]
+Define the quotient companion
+\[
+ Z_m=[Q_m]G,
+ \qquad
+ H_m=[h_m]G.
+\]
+Then
+\[
+ [\Gamma_m]G
+ =[2^{k'}]\bigl([511]Z_m-[M_{m'}]H_m\bigr),
+\tag{18}
+\]
+and
+\[
+ Z_{m'}=[512]Z_m+H_m.
+\tag{19}
+\]
+Substitution into (15) yields a fused carrier law with no separately constructed correction point. Thus the Mersenne QR step and the retained native point transport advance together.
+
+\section{Bounded-lift retention from a public interval}
+\label{sec:boundedlift}
+
+The earlier manuscript treated the initial QR carrier as externally attached. For bounded scalar problems this can be sharpened.
+
+\begin{theorem}[Bounded-lift retention principle]\label{thm:boundedlift}
+Let $P=[d]G$ with a certified interval
+\[
+ L\le d\le U<n,
+\]
+and let $A\ge1$ be public. Write the complete source QR
+\[
+ Ad=Q_An+R_A,
+ \qquad 0\le R_A<n.
+\tag{20}
+\]
+Then the public interval determines the quotient band
+\[
+ \left\lfloor\frac{AL}{n}\right\rfloor
+ \le Q_A\le
+ \left\lfloor\frac{AU}{n}\right\rfloor,
+\tag{21}
+\]
+while the public point determines the remainder point
+\[
+ [R_A]G=[A]P.
+\tag{22}
+\]
+Consequently $(P,[L,U],A)$ attaches a bounded family of complete QR lifts $(Q_A,R_A)$ without inserting the numerical value of $d$.
+\end{theorem}
+
+\begin{proof}
+Equation (21) follows from monotonicity of $Ad/n$. Equation (22) follows from
+\[
+ [Ad]G=[Q_An+R_A]G=[R_A]G.
+\]
+No evaluation of $d$ is used to state either relation.
+\end{proof}
+
+\begin{remark}
+Retention is not the same as projecting the family to a singleton. The constructive state keeps the quotient interval, the complete remainder constraints, complement relations, and any subsequent nested QR equations. Discarding these data is an optional projection, not a mathematical necessity.
+\end{remark}
+
+\section{Tandem $d/(n-d)$ quotient cancellation}
+\label{sec:tandem}
+
+Let $e=n-d$. For a retained positive integer $W$ write
+\[
+ W=ad+r,
+ \qquad 0\le r<d,
+\]
+\[
+ W=be+s,
+ \qquad 0\le s<e.
+\]
+Subtracting the two complete QR representations gives
+\[
+ (a+b)d=bn+(s-r).
+\tag{23}
+\]
+Thus remainder bounds alone imply
+\[
+ \left\lceil\frac{bn+1}{a+b+1}\right\rceil
+ \le d\le
+ \left\lfloor\frac{(b+1)n-1}{a+b+1}\right\rfloor.
+\tag{24}
+\]
+
+For the Puzzle-140 local $X$-producer stream used in the audits, the complement quotient $b_j$ is fixed by the interval and observed in $\{0,1,2,3\}$. Write the public $n$-QR
+\[
+ W_j=b_jn+t_j,
+ \qquad 0\le t_j<n.
+\tag{25}
+\]
+Now write
+\[
+ n=ud+v,
+ \qquad
+ t_j=k_jd+\rho_j.
+\tag{26}
+\]
+Then
+\[
+ W_j=(b_ju+k_j)d+(b_jv+\rho_j).
+\]
+Completing the final $d$-QR gives
+\[
+ a_j=b_ju+k_j+\epsilon_j,
+ \qquad
+ 0\le\epsilon_j\le b_j.
+\tag{27}
+\]
+The common $d$-QR streams cross-cancel further. Define
+\[
+ \Delta_j:=ut_j-k_jn=u\rho_j-k_jv.
+\]
+Because $u\rho_j<n$ and $k_jv<t_j<n$,
+\[
+ -n<\Delta_j<n.
+\tag{28}
+\]
+Hence if
+\[
+ ut_j=q_jn+R_j,
+\]
+then
+\[
+ k_j=q_j+\delta_j,
+ \qquad
+ \delta_j\in\{0,1\}.
+\tag{29}
+\]
+Define the quotient difference
+\[
+ \chi_j:=a_j-k_j.
+\]
+Then
+\[
+ \boxed{\chi_j=b_ju+\epsilon_j},
+ \qquad
+ 0\le\epsilon_j\le b_j.
+\tag{30}
+\]
+For two rungs $j,\ell$, the global quotient cancels:
+\[
+ \Omega_{j\ell}
+ :=b_\ell\chi_j-b_j\chi_\ell
+ =b_\ell\epsilon_j-b_j\epsilon_\ell,
+\tag{31}
+\]
+so
+\[
+ |\Omega_{j\ell}|<b_j+b_\ell.
+\tag{32}
+\]
+In the 12-by-236 audit, consecutive values were observed only in $\{-2,-1,0,1,2\}$.
+
+\section{Global quotient reduction by the complement block}
+\label{sec:globalu}
+
+The tandem identities suggest targeting the single global quotient
+\[
+ \boxed{n=ud+v,\qquad0\le v<d}
+\tag{33}
+\]
+instead of separately reconstructing every local quotient.
+
+Set
+\[
+ B:=2^{116}.
+\]
+For Puzzle-140, the initial quotient range is
+\[
+ 2^{116}-1\le u\le2^{117}-1.
+\tag{34}
+\]
+There are exactly $5205$ top-of-band scalars for which $Bd\ge n$; throughout that exceptional interval,
+\[
+ \boxed{u=B-1}.
+\tag{35}
+\]
+On the main branch $Bd<n$, define
+\[
+ D:=Bd,
+ \qquad
+ V:=n-D=n-Bd.
+\tag{36}
+\]
+The point $[V]G=-[B]P$ is public. Since $d\ge2^{139}$, one has $D>n/2$ and therefore $0<V<n/2$.
+
+Now set
+\[
+ M:=2^{118}.
+\]
+Take the complete $n$-QR
+\[
+ MV=H_2n+S,
+ \qquad 0\le S<n.
+\tag{37}
+\]
+Because $V<n/2$,
+\[
+ 0\le H_2<2^{117}.
+\tag{38}
+\]
+
+The same carrier appears directly in the $2^{234}$ complement block. Write
+\[
+ 2^{234}(n-d)=\bar Q_{234}n+\bar R_{234}.
+\tag{39}
+\]
+
+\begin{theorem}[Complement-block isolation of $H_2$]\label{thm:H2isolation}
+On the main branch,
+\[
+ \boxed{\bar Q_{234}=(B-1)M+H_2}
+\tag{40}
+\]
+and
+\[
+ \boxed{\bar R_{234}=S}.
+\tag{41}
+\]
+Equivalently,
+\[
+ \boxed{\QR_M(\bar Q_{234})=(B-1,H_2)}.
+\tag{42}
+\]
+\end{theorem}
+
+\begin{proof}
+Write
+\[
+ 2^{234}d=Q_{234}n+R_{234},
+ \qquad 0<R_{234}<n.
+\]
+Then
+\[
+ \bar Q_{234}=2^{234}-Q_{234}-1,
+ \qquad
+ \bar R_{234}=n-R_{234}.
+\]
+Also
+\[
+ MV=M(n-Bd)=Mn-2^{234}d,
+\]
+so
+\[
+ H_2=M-Q_{234}-1,
+ \qquad
+ S=n-R_{234}.
+\]
+Since $2^{234}=BM$, substitution gives (40)--(42).
+\end{proof}
+
+Thus the Puzzle-140 bounds fix the high $M$-quotient of the retained complement-block quotient; the only low carrier is $H_2$.
+
+\section{Recursive $H_2/(n-H_2)$ complement law}
+\label{sec:h2recursion}
+
+Promote
+\[
+ h:=H_2,
+ \qquad
+ \bar h:=n-h.
+\]
+The range (38) is the new source interval. Its canonical first three anchors are
+\[
+ 0,
+ \qquad
+ 2^{116},
+ \qquad
+ 2^{117}-1.
+\]
+The midpoint is exactly the first quotient boundary.
+
+For any $0\le m\le116$, define
+\[
+ M_m:=2^m,
+ \qquad
+ A_m:=2^{256-m}.
+\]
+Write
+\[
+ h=q_mM_m+r_m,
+ \qquad
+ 0\le r_m<M_m.
+\tag{43}
+\]
+
+\begin{theorem}[Recursive complement QR theorem]\label{thm:h2rec}
+For every $0\le m\le116$,
+\[
+ \boxed{A_mh=q_mn+R_m}
+\tag{44}
+\]
+with
+\[
+ \boxed{R_m=r_mA_m+q_m\delta},
+\tag{45}
+\]
+and $0\le R_m<n$. Moreover,
+\[
+ \boxed{\QR_{A_m}(R_m)=(r_m,q_m\delta)}
+\tag{46}
+\]
+and
+\[
+ \boxed{
+ n-R_m=(M_m-r_m-1)A_m+\bigl(A_m-(q_m+1)\delta\bigr).
+ }
+\tag{47}
+\]
+The two nested QRs have fixed sums
+\[
+ \boxed{r_m+(M_m-r_m-1)=M_m-1}
+\tag{48}
+\]
+and
+\[
+ \boxed{q_m\delta+\bigl(A_m-(q_m+1)\delta\bigr)=A_m-\delta}.
+\tag{49}
+\]
+\end{theorem}
+
+\begin{proof}
+Since $2^{256}=n+\delta$,
+\[
+ A_mh=A_m(q_m2^m+r_m)=q_m2^{256}+A_mr_m
+ =q_mn+(q_m\delta+A_mr_m).
+\]
+Because $h<2^{117}$,
+\[
+ q_m<2^{117-m}.
+\]
+The secp256k1 defect satisfies $\delta<2^{139}$, so
+\[
+ q_m\delta<2^{117-m}2^{139}=A_m.
+\tag{50}
+\]
+Also, at the maximal allowed $q_m,r_m$,
+\[
+ q_m\delta+A_mr_m<n
+\]
+is equivalent to $2^{117-m}\delta<A_m$, again reduced to $\delta<2^{139}$. Thus (44)--(46) are complete QRs. Substituting $n=2^mA_m-\delta$ into $n-R_m$ gives (47), whose final remainder is nonnegative by (50). Equations (48)--(49) are immediate.
+\end{proof}
+
+At the first midpoint $m=116$,
+\[
+ h=q_{116}2^{116}+r_{116},
+ \qquad q_{116}\in\{0,1\}.
+\tag{51}
+\]
+The corresponding direct scale is $A_{116}=2^{140}$, and
+\[
+ R_{116}=2^{140}r_{116}+q_{116}\delta.
+\tag{52}
+\]
+Thus the lower and upper halves have the exact nested remainder classes $0$ and $\delta$ after the $2^{140}$-QR. The lower/middle/upper anchors are therefore exact QR reference frames, not numerical guesses.
+
+The recursion may be refined one bit at a time,
+\[
+ q_{m-1}=2q_m+\varepsilon_m,
+ \qquad
+ \varepsilon_m\in\{0,1\},
+\tag{53}
+\]
+or in $k$-bit blocks,
+\[
+ q_{m-k}=2^kq_m+c_m,
+ \qquad
+ 0\le c_m<2^k.
+\tag{54}
+\]
+The emitted symbol is simply the quotient in the next complete QR of the already retained remainder coordinate.
+
+\section{Backward compiler to $u$ and the $d$-range}
+\label{sec:backcompiler}
+
+The full recursive decomposition of $H_2$ is available, but it is not necessary to expand all 117 levels to recover the original global quotient from a retained complete complement block record.
+
+Assume the main branch and retain the complete block QR (39), i.e. both $\bar Q_{234}$ and $\bar R_{234}$ as integer QR objects in the retained ledger.
+
+\begin{theorem}[Short backward compiler]\label{thm:backcompiler}
+Let $B=2^{116}$ and $M=2^{118}$. The following complete QRs reconstruct the global quotient $u$ and its $d$-cell.
+
+\begin{enumerate}[label=\textup{QR\arabic*.},leftmargin=4.2em]
+\item Extract $H_2$:
+\[
+ \bar Q_{234}=(B-1)M+H_2.
+\tag{55}
+\]
+\item Optional explicit midpoint checkpoint:
+\[
+ H_2=q_{116}B+r_{116},
+ \qquad q_{116}\in\{0,1\}.
+\tag{56}
+\]
+\item Reconstruct $V$ from the retained block remainder:
+\[
+ H_2n+\bar R_{234}=VM+0.
+\tag{57}
+\]
+Set $D:=n-V=Bd$.
+\item Compile the global quotient without first dividing out $B$:
+\[
+ BV=zD+Bv,
+ \qquad z=u-B,
+ \qquad 0\le Bv<D.
+\tag{58}
+\]
+Hence
+\[
+ \boxed{u=B+\Q_D(BV)}.
+\tag{59}
+\]
+\item Compute the lower endpoint of the $u$-cell:
+\[
+ n=L(u+1)+R_L.
+\tag{60}
+\]
+\item Compute the upper endpoint:
+\[
+ n=Uu+R_U.
+\tag{61}
+\]
+Then
+\[
+ \boxed{L+1\le d\le U}.
+\tag{62}
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Equation (55) is Theorem~\ref{thm:H2isolation}'s complement-block QR. Equation (57) is (37) with $S=\bar R_{234}$. Since $D=Bd$ and $V=(u-B)d+v$,
+\[
+ BV=(u-B)Bd+Bv=(u-B)D+Bv,
+\]
+and $0\le Bv<Bd=D$, proving (58)--(59). Finally $u=\lfloor n/d\rfloor$ is equivalent to
+\[
+ \frac{n}{u+1}<d\le\frac{n}{u},
+\]
+which is exactly (60)--(62) after Euclidean division.
+\end{proof}
+
+The operation count is therefore:
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Compiler form & Primitive complete QRs \\
+\midrule
+Shortest exact $d,u$ route, omitting the midpoint checkpoint & 4 \\
+Exact route including $q_{116},r_{116}$ & 5 \\
+Route including $q_{116},r_{116}$ and explicit $u\to d$ cell & 6 \\
+Fully expanded 117-bit $H_2$ audit chain & 121 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For the shortest exact route, after (57) one may instead divide $D=Bd$ by $B$ exactly to obtain $d$, then perform $\QR_d(n)$ to obtain $(u,v)$. The longer six-QR route is useful because it displays the requested chain
+\[
+ \boxed{
+ \text{retained complement block}
+ \to H_2
+ \to(q_{116},r_{116})
+ \to V
+ \to u
+ \to d\text{-range}.
+ }
+\tag{63}
+\]
+
+\section{Computational validation}
+
+The exact identities were implemented independently in Python with secp256k1 integer and curve arithmetic. Table~\ref{tab:audits} separates older forward-transport audits from the new bounded-lift/complement audits.
+
+\begin{longtable}{@{}p{0.46\linewidth}rrp{0.24\linewidth}@{}}
+\caption{Computational consistency audits. ``Failures'' means disagreement between independently evaluated forms of the stated identity.}\label{tab:audits}\\
+\toprule
+Audit & Samples/checks & Failures & Purpose \\
+\midrule
+\endfirsthead
+\toprule
+Audit & Samples/checks & Failures & Purpose \\
+\midrule
+\endhead
+Direct recursive Mersenne integer law & 100,000 & 0 & Forward $127\to1$ QR chain \\
+Nine-doubling $Y,\tau$ transport & 672 & 0 & Native dyadic transport \\
+Linear-$\Theta$ translation & 3,500 & 0 & Fixed-reference lift translation \\
+Fused no-$\Gamma$ carrier shadow & 90,000 & 0 & Quotient-companion closure \\
+Global-$u$ block bound & 100,000 & 0 & Main branch and five-cell $u$ bound from a known $H_2$ block quotient \\
+Complement-block $H_2$ identity & 100,000 & 0 & $\bar Q_{234}=(B-1)M+H_2$ \\
+$H_2/(n-H_2)$ recursive QR & 10,005 scalars & 0 & All $m=0,\ldots,116$ \\
+Lower/middle/upper paired recursion & 1,170,351 QR checks & 0 & 10,003 scalars, 117 scales \\
+Common-$d$ stream pairwise cancellation & 2,832 rows & 0 & $\chi_j=b_ju+\epsilon_j$, bounded $\Omega$ \\
+\bottomrule
+\end{longtable}
+
+The new recursive theorem was also checked symbolically at the range endpoint: the no-extra-carry condition reduces to the global secp256k1 inequality
+\[
+ \delta<2^{139},
+\]
+so the theorem does not depend on the randomized samples.
+
+Several negative searches remain informative. Simple normalizations of aggregate $X/J$ field quotients did not reproduce $H_2$ or a useful small $H_2$ band in the tested samples. The revision therefore does not identify those projected field quotients with the source complement-block quotient. The retained bounded-lift ledger is the relevant arithmetic object.
+
+\section{Interpretation: retention, projection, and selection}
+
+The revised construction separates three operations that are easy to conflate.
+
+\paragraph{Retention.}
+From $P=[d]G$, a certified interval, and a public multiplier, Theorem~\ref{thm:boundedlift} attaches a bounded family of complete QR lifts. The quotient interval and the public remainder point are part of the constructive state. Nothing requires a known numerical $d$ to define this family.
+
+\paragraph{Transport and refinement.}
+Mersenne contraction, tandem complement cancellation, the $H_2/(n-H_2)$ recursion, and the backward compiler are exact integer transformations of retained complete QR objects. At no point is an unknown scalar inserted as an oracle merely to make an identity true.
+
+\paragraph{Singleton numerical selection.}
+A projected group point can represent many integer lifts. If a conventional implementation outputs one numerical scalar, it must show how the retained public constraints eliminate all other lifts, or otherwise account for the work of selecting one member. This is a complexity and materialization question, not a reason to discard the retained state generated by the interval.
+
+This distinction also clarifies the earlier field-quotient searches. Failure of a projected $X/J$ normalization to emit $H_2$ does not invalidate the source QR recursion; it shows only that the particular projection has discarded information carried by the retained quotient lane.
+
+\section{What has been closed}
+
+The revision closes the following algebraic components.
+
+\begin{enumerate}[leftmargin=2em]
+\item The nine-bit Mersenne contraction is one complete Euclidean event; split quotient and carry variables are eliminable.
+\item The affine-cubic plus fixed-reference lift gives bounded-degree dyadic transport and linear translation in the outgoing retained variables.
+\item The explicit quotient-correction point can be eliminated using the quotient companion.
+\item A public scalar interval attaches bounded complete QR lift families under public multipliers. Initial retention does not require a known hidden scalar.
+\item Tandem $d/(n-d)$ streams collapse local large quotient differences to one shared global quotient $u$ plus bounded corrections.
+\item On Puzzle-140, the direct complement block isolates $H_2$ as the low $2^{118}$ remainder of a quotient whose high quotient is fixed by the public range.
+\item Pairing $H_2$ with $n-H_2$ produces a self-similar complete-QR recursion with exact lower/midpoint/upper reference frames at every dyadic scale.
+\item A retained complete complement-block QR compiles backward to $H_2$, $V$, $u$, and the corresponding $d$-cell in six primitive QRs when the midpoint checkpoint is displayed explicitly.
+\end{enumerate}
+
+The remaining issue is not the existence of these QR relations. It is the implementation-level cost and uniqueness of materializing a singleton numerical lift from whatever projected public representation is chosen. That issue should be measured directly rather than encoded as an assumption that retained quotient lanes do not exist.
+
+\section{Conclusion}
+
+Constructive midpoint scaling on secp256k1 admits two compatible recursive descriptions. The first is the Mersenne contraction
+\[
+ 2^m-1=512(2^{m-9}-1)+511,
+\]
+which turns each nine-bit scale reduction into one complete Euclidean quotient--remainder event and supports an exact bounded-degree native curve transport. The second is an interval-first complement recursion generated by the near-power-of-two subgroup order
+\[
+ n=2^{256}-\delta.
+\]
+
+For Puzzle-140, the public interval creates a particularly clean complement block. On the main branch,
+\[
+ \bar Q_{234}=(2^{116}-1)2^{118}+H_2,
+ \qquad0\le H_2<2^{117}.
+\]
+Promoting $H_2$ to a new bounded carrier and pairing it with $n-H_2$ yields, for every $0\le m\le116$,
+\[
+ 2^{256-m}H_2=q_mn+R_m,
+ \qquad
+ R_m=r_m2^{256-m}+q_m\delta,
+\]
+with an exact complementary QR whose quotient and remainder sums are fixed. Lower, midpoint, and upper anchors are therefore canonical complete-QR frames of the retained interval.
+
+The global scalar quotient
+\[
+ u=\left\lfloor\frac nd\right\rfloor
+\]
+need not be reconstructed separately at every local producer. Once the complete complement block is retained, a short QR compiler returns $H_2$, then $V=n-2^{116}d$, then $u$ and its $d$-cell. The full bitwise recursion remains available as an audit or certification chain, but is not computationally required for this backward compilation.
+
+The conceptual revision is therefore simple: bounds do not merely annotate a hidden scalar. They generate a retained family of complete arithmetic lifts. Subsequent complete QR operations transport and refine that family. Projection may discard those lifts, but the constructive mathematics need not.
+
+\appendix
+
+\section{Derivation of the direct Mersenne quotient law}
+Starting from
+\[
+ d=Q_m(2^m-1)+R_m
+\]
+and using $m'=m-9$,
+\[
+ 2^m-1=512(2^{m'}-1)+511=512M_{m'}+511.
+\]
+Therefore
+\[
+ d=512Q_mM_{m'}+(511Q_m+R_m).
+\]
+Euclidean division of only the parenthesized term produces the complete next state. No reverse search is involved.
+
+\section{Derivation of the affine-cubic doubling law}
+From the $x$-only secp256k1 doubling formula,
+\[
+ X_2=\frac{X(X^3-56)}{4(X^3+7)}=X\frac{Y-63}{4Y}.
+\]
+Cubing and adding seven gives
+\[
+ Y_2=7+(Y-7)\frac{(Y-63)^3}{64Y^3}.
+\]
+The numerator identity
+\[
+ 448Y^3+(Y-7)(Y-63)^3=(Y^2+126Y-1323)^2
+\]
+yields (8).
+
+\section{Derivation of the lift recovery formula}
+With $J=\tau-X$ and $J^2=C_0Y$,
+\[
+ (\tau-X)^2=C_0Y.
+\]
+Hence
+\[
+ X^2=2\tau X-\tau^2+C_0Y.
+\]
+Multiplying by $X$ and replacing $X^3$ by $Y-7$ gives
+\[
+ (3\tau^2+C_0Y)X=Y-7+2\tau(\tau^2-C_0Y),
+\]
+which is (10).
+
+\section{Exceptional charts and branches}
+The rational formulas use ordinary affine charts.
+\begin{itemize}[leftmargin=1.5em]
+\item If $C_0=0$, choose a different fixed public reference.
+\item If $3\tau^2+C_0Y=0$, use the implicit degree-six relation rather than dividing by zero.
+\item If $D=U-X=0$ in the translation law, use the standard doubling/identity special case.
+\item Points at infinity use the usual projective completion.
+\item For Puzzle-140 scalars in the top exceptional interval
+\[
+ 2^{140}-5205\le d\le2^{140}-1,
+\]
+one has $2^{116}d\ge n$ and the global quotient is already fixed at $u=2^{116}-1$. The $V=n-2^{116}d$ main-branch definition is not used there.
+\end{itemize}
+
+\section{Reproducibility files}
+The original forward-transport audits and the new bounded-lift audits are represented in the project workspace by the following principal files:
+\begin{itemize}[leftmargin=1.5em]
+\item \texttt{p140\_cross\_cancel\_common\_d\_streams.py}
+\item \texttt{p140\_cross\_cancel\_common\_d\_streams\_pairwise.py}
+\item \texttt{p140\_compile\_chi\_direct\_audit.py}
+\item \texttt{p140\_global\_u\_block\_bound.py}
+\item \texttt{p140\_compile\_H2\_via\_complement\_block\_qr.py}
+\item \texttt{h2\_complement\_recursive\_qr\_test.py}
+\item \texttt{h2\_lower\_mid\_upper\_recursive\_compare.py}
+\item \texttt{compile\_H2\_forced\_route\_cross.py}
+\item \texttt{compile\_H2\_dyadic\_residue\_search.py}
+\end{itemize}
+The negative field-normalization searches are retained because they document which projected carriers did \emph{not} reproduce the source quotient lane in the tested families.
+
+\begin{thebibliography}{9}
+\bibitem{sec2}
+Standards for Efficient Cryptography Group,
+\emph{SEC 2: Recommended Elliptic Curve Domain Parameters}, Version 2.0, 2010.
+
+\bibitem{xd}
+J. Fredrickson,
+\emph{The $x,d$ Projection Law of Elliptic-Curve Scalar Orbits: Delayed Reduction, $y$-Elimination, and Phase Recovery in Generator-Seeded Recurrences}, working technical manuscript, 2026.
+
+\bibitem{pca}
+J. Fredrickson,
+\emph{Primitive Constructive Algebra: A Pre-Coordinate Algebra of Closure, Projection, Boundary, and Causal Trace}, Draft v0.4, 2026.
+
+\bibitem{security}
+J. Fredrickson,
+\emph{Constructive Elliptic-Curve Security Assumption v3: Transition-Shell Laws, Quotient-Fiber Transport, and Public Companion Verifiers before SAT}, Draft v3.0, 2026.
+\end{thebibliography}
+
+\end{document}

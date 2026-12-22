@@ -1,0 +1,191 @@
+{
+  "summary": {
+    "samples": 5280,
+    "xi_alphabet": [
+      -1,
+      0,
+      1
+    ],
+    "xi_counts": {
+      "-1": 690,
+      "0": 3895,
+      "1": 695
+    },
+    "bound_violations": 0,
+    "remainder_half_bound_violations": 0,
+    "future": {
+      "xi_h1": {
+        "states": 3,
+        "ambiguous": 3,
+        "max_signatures": 19
+      },
+      "xi_h2": {
+        "states": 3,
+        "ambiguous": 3,
+        "max_signatures": 170
+      },
+      "xi_h3": {
+        "states": 3,
+        "ambiguous": 3,
+        "max_signatures": 771
+      },
+      "xi_h4": {
+        "states": 3,
+        "ambiguous": 3,
+        "max_signatures": 1722
+      },
+      "eta_pair_xi_h1": {
+        "states": 27,
+        "ambiguous": 27,
+        "max_signatures": 19
+      },
+      "eta_pair_xi_h2": {
+        "states": 27,
+        "ambiguous": 27,
+        "max_signatures": 151
+      },
+      "eta_pair_xi_h3": {
+        "states": 27,
+        "ambiguous": 27,
+        "max_signatures": 591
+      },
+      "eta_pair_xi_h4": {
+        "states": 27,
+        "ambiguous": 27,
+        "max_signatures": 1165
+      },
+      "c_xi_h1": {
+        "states": 21,
+        "ambiguous": 21,
+        "max_signatures": 17
+      },
+      "c_xi_h2": {
+        "states": 21,
+        "ambiguous": 21,
+        "max_signatures": 124
+      },
+      "c_xi_h3": {
+        "states": 21,
+        "ambiguous": 21,
+        "max_signatures": 433
+      },
+      "c_xi_h4": {
+        "states": 21,
+        "ambiguous": 21,
+        "max_signatures": 796
+      }
+    },
+    "by_level_alphabets": {
+      "0": [
+        -1,
+        0,
+        1
+      ],
+      "1": [
+        -1,
+        0,
+        1
+      ],
+      "2": [
+        -1,
+        0,
+        1
+      ],
+      "3": [
+        -1,
+        0,
+        1
+      ],
+      "4": [
+        -1,
+        0,
+        1
+      ],
+      "5": [
+        -1,
+        0,
+        1
+      ],
+      "6": [
+        -1,
+        0,
+        1
+      ],
+      "7": [
+        -1,
+        0,
+        1
+      ],
+      "8": [
+        -1,
+        0,
+        1
+      ],
+      "9": [
+        -1,
+        0,
+        1
+      ],
+      "10": [
+        -1,
+        0,
+        1
+      ],
+      "11": [
+        -1,
+        0,
+        1
+      ],
+      "12": [
+        -1,
+        0,
+        1
+      ],
+      "13": [
+        -1,
+        0,
+        1
+      ],
+      "14": [
+        -1,
+        0,
+        1
+      ],
+      "15": [
+        -1,
+        0,
+        1
+      ],
+      "16": [
+        -1,
+        0,
+        1
+      ],
+      "17": [
+        -1,
+        0,
+        1
+      ],
+      "18": [
+        -1,
+        0,
+        1
+      ],
+      "19": [
+        -1,
+        0,
+        1
+      ],
+      "20": [
+        -1,
+        0,
+        1
+      ],
+      "21": [
+        -1,
+        0,
+        1
+      ]
+    }
+  }
+}

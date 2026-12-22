@@ -1,0 +1,407 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array,longtable,enumitem,mathtools}
+\usepackage[letterpaper,margin=1.04in,headheight=15pt]{geometry}
+\usepackage{graphicx,xcolor,fancyhdr,microtype}
+\definecolor{ink}{HTML}{162F43}
+\definecolor{accent}{HTML}{006D69}
+\usepackage[colorlinks=true,linkcolor=accent,urlcolor=accent,citecolor=accent,bookmarksnumbered=true]{hyperref}
+\setlength{\emergencystretch}{4em}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\setcounter{tocdepth}{1}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.13}
+\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{accent}CAUSAL MATHEMATICS\quad / \quad \vol}
+\fancyhead[R]{\sffamily\small\color{ink}\shortname}
+\fancyfoot[L]{\small\sffamily Joseph Fredrickson\quad / \quad Integrated edition}
+\fancyfoot[R]{\sffamily\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\opening}[2]{\hypersetup{pdftitle={#1},pdfauthor={Joseph Fredrickson, research compiled with Codex}}\thispagestyle{empty}
+\noindent{\color{accent}\large\sffamily\bfseries CAUSAL MATHEMATICS\hfill PAPER \vol}\par
+\vspace{9mm}\noindent{\color{ink}\sffamily\bfseries\huge #1\par}
+\vspace{3mm}\noindent{\large\color{accent}#2\par}
+\vspace{4mm}\noindent\textbf{Joseph Fredrickson}\quad Original research\par
+\noindent{\small Integrated with Codex \quad 21 December 2026 \quad Private research edition}\par
+\noindent{\color{ink}\rule{\linewidth}{0.7pt}}\par}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+
+\newtheorem{axiom}[theorem]{Axiom}\DeclareMathOperator{\NAND}{NAND}
+\def\vol{02}
+\def\shortname{Construction ledgers}
+\begin{document}
+\opening{Primitive Constructive Algebra}{Equality, composition and quotient--remainder arithmetic}
+\begin{abstract}
+A computation can determine a number and still leave its construction unresolved. We reconstruct the partial products of Primitive Constructive Algebra, give the condition under which a report suffices for a subsequent operation and derive arithmetic on whole quotient--remainder records. A worked operation table separates recovery of the count, the last carry and the schedule of joins. An addition-tree identity shows how much of that schedule survives in the final record.
+\end{abstract}
+\section{What does an operation return?}
+A direct extension and a joined pair of extensions may span the same distance. The joint matters to a later operation that bends the assembly. A truth table likewise reports a common low output for several inputs without specifying which transistor paths conducted. In each case the next experiment determines which distinctions matter.
+
+
+\begin{definition}[Primitive Constructive Algebra]
+A Primitive Constructive Algebra is a tuple
+\[
+\mathfrak A_{\rm PCA}=(\mathcal C,\Pi,\partial,\mu,\Omega,\tau,\star,\oplus,\mathcal E),
+\]
+where:
+\begin{itemize}
+\item $\mathcal C$ is a domain of constructive objects;
+\item $\Pi$ is a family of projections, including coordinate, quotient--remainder, point, and Boolean projections;
+\item $\partial$ assigns boundaries;
+\item $\mu$ assigns constructive measure or contribution status;
+\item $\Omega$ assigns orientation, bivector, or route state;
+\item $\tau$ assigns causal transition trace;
+\item $\star$ is a closure-compatible product;
+\item $\oplus$ is constructive aggregation;
+\item $\mathcal E$ is a declared family of equivalence relations, including projection, boundary, constructive, and causal equality.
+\end{itemize}
+\end{definition}
+
+\begin{axiom}[Positive-measure closure]
+If $C\in\mathcal C$ is claimed to construct positive $n$-dimensional measure, then
+\[
+\mu_n(C)>0
+\]
+and $C$ must contain or be reducible to an $n$-dimensional closure primitive.
+\end{axiom}
+
+Following the June draft, write the ledger of an object as
+\[
+ \Lambda(C)=(\pi(C),\partial C,\mu(C),\Omega(C),\tau(C),R(C),\gamma(C)).
+\]
+The fields represent a visible report, boundary state, measure contribution, orientation or route, transition trace, residual structure and construction history. Each field requires a comparison rule. Comparing boundaries by exposed edge count forgets their order. A marked boundary word preserves it. A trace may record transitions of one component while its construction history also names the parents that supplied it.
+
+
+\begin{definition}[Constructive operation]
+A constructive operation is a partial map
+\[
+\Phi_{\mathcal C}:\mathcal C^k\to \mathcal C\cup\partial R\cup\{\bot\},
+\]
+where
+\[
+\Phi_{\mathcal C}(C_1,\ldots,C_k)=
+\begin{cases}
+C', & \text{closed constructive product},\\
+\partial R, & \text{boundary residue},\\
+\bot, & \text{no admissible construction}.
+\end{cases}
+\]
+\end{definition}
+
+
+
+\begin{definition}[Projection-compatible operation]
+A constructive operation $\Phi_{\mathcal C}$ is projection-compatible with an ordinary operation $\phi_X:X^k\to X$ when
+\begin{equation}
+\pi\!\left(\Phi_{\mathcal C}(C_1,\ldots,C_k)\right)=
+\phi_X\!\left(\pi(C_1),\ldots,\pi(C_k)\right)
+\label{eq:projection-compatible-operation}
+\end{equation}
+whenever $\Phi_{\mathcal C}$ closes and the projection is defined.
+\end{definition}
+
+In a join, these cases require separate tags even if a display maps each unfinished state to zero. A join lacking one edge can accept that edge later. A forbidden overlap may have no such continuation. Each operation-table cell must therefore say which outcome occurred and supply its evidence.
+
+\section{Equality relative to future use}
+Let \(D\) be the admissible records and \(p\) a report. Write \(a\sim_p b\) when \(p(a)=p(b)\). Equality of all ledger fields implies equality of the first field. The converse requires an argument about the admissible domain. It holds, for example, on a restricted domain with one representative per report.
+
+
+\subsection{Comparison rules}
+Write \(=_{\Lambda}\) for agreement on the declared fields. A comparison of
+\(\partial C\) alone gives boundary equality, while a comparison of ordered
+event traces gives causal equality. Neither implies agreement on other
+coordinates without a constraint on admissible records. If full histories
+determine every field, equality of histories is sufficient. A comparison of
+edge counts need not recover even the boundary word. For example,
+\(ABAB\) and \(AABB\) have the same letter counts but only the latter
+has consecutive equal letters.
+\begin{definition}[Ledger-preserving map]
+Let $S$ be a chosen set of ledger coordinates, for example
+\[
+S\subseteq\{\pi,\partial,\mu,\Omega,\tau,R,\gamma\}.
+\]
+A map $F:\mathcal C\to\mathcal C'$ is \emph{$S$-ledger-preserving} if agreement of objects on the ledger coordinates in $S$ implies agreement of their images on the corresponding coordinates:
+\[
+\Lambda_S(A)=\Lambda_S(B)\Rightarrow \Lambda_S(F(A))=\Lambda_S(F(B)).
+\]
+\end{definition}
+
+\begin{definition}[Ledger-collapsing map]
+A map $F:\mathcal C\to X$ is \emph{ledger-collapsing} with respect to a ledger coordinate $s$ if there exist $A,B\in\mathcal C$ such that
+\[
+F(A)=F(B)
+\]
+but
+\[
+\Lambda_s(A)\neq \Lambda_s(B).
+\]
+\end{definition}
+
+\subsection{Projection Fibers, Constructive Kernels, and Recoverable Information}
+
+A projection does not merely lose information in the abstract. It partitions the constructive domain into fibers: all objects that report the same visible value.
+
+\begin{definition}[Projection fiber]
+Let $\pi:\mathcal C\to X$ be a reporting projection. For $x\in X$, the projection fiber over $x$ is
+\[
+\mathcal F_{\pi}(x)=\{C\in\mathcal C:\pi(C)=x\}.
+\]
+If $\mathcal F_{\pi}(x)$ contains more than one relevant constructive equivalence class, then the report $x$ is constructively ambiguous.
+\end{definition}
+
+\begin{definition}[Constructive ambiguity]
+Let $=_{\mathcal E}$ be the declared constructive equivalence relation for the system. The constructive ambiguity of a report $x$ is
+\[
+\alpha_{\pi,\mathcal E}(x)=\left|\mathcal F_{\pi}(x)/{=_{\mathcal E}}\right|.
+\]
+When $\alpha_{\pi,\mathcal E}(x)=1$, the projection is sufficient for the declared question. When $\alpha_{\pi,\mathcal E}(x)>1$, extra ledger coordinates are required to identify the constructive object.
+\end{definition}
+
+\begin{definition}[Constructive kernel pair]
+For a map $F:\mathcal C\to X$, define its constructive kernel relation by
+\[
+A\sim_{\ker F} B
+\quad\Longleftrightarrow\quad
+F(A)=F(B).
+\]
+A kernel pair is nontrivial when $A\sim_{\ker F}B$ but $A\not=_{\Lambda}B$.
+\end{definition}
+
+\begin{theorem}[Projection fibers are the location of collapsed structure]
+Let $\pi:\mathcal C\to X$ be a reporting projection. If $A$ and $B$ are constructively distinct but report the same value, then they belong to the same projection fiber:
+\[
+A\not=_{\Lambda}B,
+\qquad
+\pi(A)=\pi(B)
+\quad\Rightarrow\quad
+A,B\in\mathcal F_{\pi}(\pi(A)).
+\]
+Thus the missing constructive information is not outside the reported value; it is inside the fiber of that value.
+\end{theorem}
+
+\begin{proof}
+The statement follows immediately from the definition of a fiber. Since $\pi(A)=\pi(B)$, both objects lie in the inverse image of the same reported value. Since $A\not=_{\Lambda}B$, that fiber contains more than one ledger state.
+\end{proof}
+
+
+\begin{proposition}
+A determined answer \(f(a)\) can be recovered from the report alone precisely when \(f\) takes one value on each nonempty fiber of \(p\).
+\end{proposition}
+\begin{proof}
+A rule reading the same input must give the same answer. Conversely, assign each realized report the common answer on its fiber. For a finite table one can build this assignment by scanning the rows and rejecting any second incompatible answer. For an infinite domain this existence argument leaves the construction and cost of a usable rule open.
+\end{proof}
+
+For a product, include the outcome tag and the desired output fields in the answer. On a Cartesian domain, if replacing either operand by an equivalent representative preserves the answer, two successive replacements prove sufficiency for the pair. A restricted domain requires care. On just the pairs \((0,0),(1,1)\), a constant input report passes every one-coordinate replacement check vacuously. The answer given by the first coordinate still differs between the two rows. Comparing joint fibers detects the error. This distinction matters for joins that share a parent.
+
+
+
+\subsection{From a value table to a construction table}
+\begin{definition}[Constructive operation table]
+For a binary constructive operation $\star$, a constructive operation table is a table whose entry at $(A,B)$ is
+\[
+T_{A,B}=\Lambda(A\star B)
+\]
+when $A\star B$ closes, and is otherwise the boundary residue $\partial R$ or failed state $\bot$.
+\end{definition}
+
+
+
+To project a whole table, preserve the failure and residual tags and apply
+the value map to closed cells. Consider the two rules that extend a line by
+two units in a single action or by one unit twice. Their visible lengths
+agree for every input. Their traces have different lengths. Thus even
+pointwise agreement of projected operations fails to imply ledger equality.
+\section{Whole arithmetic records}
+Choose an integer boundary \(n>0\). For a nonnegative whole count \(a\) perform division once and retain
+\[
+ D_n(a)=\langle q_a,r_a\rangle_n,\qquad
+ a=nq_a+r_a,\quad 0\le r_a<n.
+\]
+The intervals from \(nq\) through \(nq+n-1\) are disjoint and cover the nonnegative integers. Reconstruction and decomposition are inverse operations. The boundary belongs to the type. Reading a pair under a different boundary can change its reconstructed value.
+
+For \(A=D_n(a)\) and \(B=D_n(b)\) construct two further pairs,
+\[
+ r_a+r_b=nk_++s_+,\qquad r_ar_b=nk_\times+s_\times,
+ \quad 0\le s_+,s_\times<n.
+\]
+Collect the whole groups in the sum and product to obtain
+\begin{align*}
+ A\boxplus B&=\langle q_a+q_b+k_+,s_+\rangle_n,\\
+ A\boxtimes B&=\langle nq_aq_b+q_ar_b+q_br_a+k_\times,s_\times\rangle_n .
+\end{align*}
+The reconstructed product expands to \(n^2q_aq_b+n(q_ar_b+q_br_a)+r_ar_b\). Decoding therefore carries these operations to ordinary addition and multiplication. Uniqueness transfers associativity, commutativity and distributivity to the final pairs. This proof leaves the associativity of a partial geometric join and equality of execution traces open.
+
+\begin{center}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Inputs at boundary 7 & Operation & Local division & Output pair & Count\\
+\midrule
+\(3,5\)&sum&\(8=7(1)+1\)&\(\langle1,1\rangle\)&8\\
+\(3,5\)&product&\(15=7(2)+1\)&\(\langle2,1\rangle\)&15\\
+\(10,5\)&product&\(15=7(2)+1\)&\(\langle7,1\rangle\)&50\\
+\(14,1\)&sum&\(1=7(0)+1\)&\(\langle2,1\rangle\)&15\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The second and third rows have the same local product and carry. The whole quotient in the third also receives \(1\cdot5\) from the cross term. The second and fourth recover the same count and pair while their last operations differ. Even with the operation fixed, \(1+14\) and \(6+9\) produce 15 with local carries zero and one. Recovering a particular carry requires the event or sufficient operands.
+
+
+
+\subsection{Recovering the missing groups}
+For a fixed remainder \(r\) the admissible nonnegative values through \(M\)
+are \(nq+r\) with \(0\le q\le\lfloor(M-r)/n\rfloor\). There are no
+values if \(M<r\). Otherwise the number of possibilities is one plus
+this upper bound by the division identity. This is the ambiguity of
+the remainder for exact integer recovery. For signed values choose
+the unique integer quotient that keeps the remainder in \([0,n)\).
+In particular \(-1=7(-1)+6\). The same group collection formulas
+still hold. Intermediate negative quotients must be representable.
+
+At boundary seven the table cell for \(5+6\) returns \((1,4)\), while
+\(2+2\) returns \((0,4)\). Retaining the completed groups distinguishes
+the cells even under a later query that forgets both operands. A query
+about the visible remainder alone intentionally identifies them.
+
+\subsection{Normalization and a complete operation-table check}
+A temporary pair \((q,u)\) can have a negative or oversized second
+coordinate. Write \(u=nk+s\) with \(0\le s<n\) and set
+\(N_n(q,u)=(q+k,s)\). The identity
+\(n(q+k)+s=nq+u\) proves preservation. A second pass gives
+\(k=0\) and the same pair. Conversely two unnormalized pairs
+with the same decoded value have identical normalized pairs by
+uniqueness of division. At boundary seven,
+\(N_7(2,-3)=(1,4)=N_7(0,11)\). The normal form recovers eleven
+but cannot recover which of the two signed transfers occurred.
+
+The general arithmetic formulas can also be checked without
+assuming nonnegative inputs. For each \(n=1,\ldots,12\), form
+every ordered pair from \(-24,\ldots,24\). Decode the operands,
+apply the two local carry rules, and compare both output fields
+with direct division of the ordinary sum and product. All
+\(12\cdot49^2=28{,}812\) ordered cases passed both comparisons.
+Boundary one tests an everywhere-zero remainder. Negative inputs
+test the distinction between division with a nonnegative remainder
+and truncation toward zero. These finite controls check the formulas
+on signed examples while the reconstruction argument supplies
+the general proof.
+
+\section{Composition, depth and cost}
+Take three inputs \(6,1,1\) at boundary seven. Combining the first two constructs \(\langle1,0\rangle\), followed by \(\langle1,1\rangle\). Combining the last two first constructs \(\langle0,2\rangle\), followed by the same final pair. The carry changes position.
+\begin{proposition}
+For any binary addition tree the sum of the local carries equals the root quotient less the sum of the leaf quotients.
+\end{proposition}
+\begin{proof}
+Sum the quotient equation over internal nodes. Every nonroot internal quotient occurs once as an output and once as an input and cancels. Only root, leaves and local carries remain.
+\end{proof}
+This invariant audits aggregate carries while leaving their order unresolved. For a shared subexpression, count each use with its multiplicity when expanding the tree. Counting each stored node once can give a different answer.
+
+A repeated product has a similar distinction between exponent and schedule. Four compatible copies admit a chain of depth three or a balanced tree of depth two. Reusing one computed square introduces a shared dependency. In geometry a face may already occupy the edge required by another join. Interpreting powers as closure depth therefore requires a rule for availability and reuse before it can predict physical work.
+
+\section{Ledger View of Boolean Gates}
+
+Boolean logic records final truth values. A constructive gate ledger records the impulse route that produced the truth value.
+
+
+A constructive gate has a richer output type than its truth table.
+For input impulse objects \(\mathcal I_i,\mathcal I_j\), write
+\[
+ G(\mathcal I_i,\mathcal I_j)
+   =(\mathcal I_k,\Delta T,\partial R,\Omega).
+\]
+The destination impulse, transition cost, unresolved boundary and
+route are compared separately. The NAND report applies the bit
+projection to the first component, giving
+\(\neg(\pi_{\rm bit}(\mathcal I_i)\land\pi_{\rm bit}(\mathcal I_j))\).
+Input provenance still matters when the gate is queried about its
+causes, as the following expanded event record illustrates.
+
+\begin{definition}[Boolean impulse ledger]
+Let $1_i=2^i$ denote a positional impulse. A two-input gate event has ledger
+\[
+\Lambda(G(1_i,1_j))=\big(b_{\rm out},i,j,\tau_G,\partial R_G,\Omega_G,\gamma_G\big),
+\]
+where $b_{\rm out}\in\{0,1\}$ is the projected Boolean output, $i,j$ are impulse positions, $\tau_G$ is transition trace, $\partial R_G$ is gate residue or unresolved boundary pressure, $\Omega_G$ is route or orientation state, and $\gamma_G$ is the construction path through the circuit.
+\end{definition}
+
+\begin{example}[NAND projection collapse]
+At the truth-table level,
+\[
+\NAND(1,1)=0.
+\]
+At the impulse-ledger level,
+\[
+\NAND(1_2,1_5)
+\]
+and
+\[
+\NAND(1_3,1_4)
+\]
+may both project to $0$ while carrying different positional input weights, wire routes, and transition traces. Thus
+\[
+\pi_{\rm bit}(G_1)=\pi_{\rm bit}(G_2)
+\]
+does not imply
+\[
+\Lambda(G_1)=\Lambda(G_2).
+\]
+\end{example}
+
+\section{Constructive Runtime and Primitive Change}
+
+The construction-ledger view also explains why some runtime improvements are not merely optimizations but primitive changes. If the active constructive object changes from ``the whole buffer'' to ``the changed boundary,'' the amount of required work changes before ordinary algorithmic complexity is even discussed.
+
+\begin{definition}[Active boundary]
+For a stored or computed object $C$, the active boundary at update time $t$ is
+\[
+\partial_{\rm act}(C,t)=\{\text{ledger components changed since the declared stable state}\}.
+\]
+A constructive runtime acts on $\partial_{\rm act}$ when the stable mass of $C$ is certified reusable.
+\end{definition}
+
+
+
+A practical comparison charges decomposition, field storage, intermediate reads and replay after discarding a trace. For values through \(M\), the quotient can reach \(\lfloor M/n\rfloor\). Recording it costs space. A consumer asking only for the final remainder of sums and products can propagate the remainder field using the divisions above. A consumer asking for the total number of completed groups needs more evidence. A consumer asking which event first crossed the boundary needs chronology. These distinctions connect operation tables to selective readback in Constructive Runtime.
+
+
+\subsection{An operational criterion for safe reuse}
+Take a finite acyclic graph of deterministic operations. A source
+change marks its outgoing dependents. Visit marked nodes in dependency
+order. At each node compare the fields on which its operation actually
+depends. If they agree with a retained record for the same operation,
+reuse its output. Otherwise compute the node and mark its
+dependents whenever the relevant output changes.
+
+\begin{proposition}
+Suppose every comparison suffices for the full output consumed
+downstream, including availability and failure tags, and that the graph
+lists all dependencies. The resulting observations agree with a complete
+recomputation.
+\end{proposition}
+\begin{proof}
+Source values agree with the revised inputs by construction. For a
+node whose predecessors agree, a fresh evaluation agrees by determinism.
+A reused output agrees by the sufficient comparison. An unmarked node
+has no changed predecessor record visible to it. Induction along a
+topological ordering proves the claim at every output.
+\end{proof}
+Let a selector choose between two coefficients and expose only the
+chosen value. Changing the unused coefficient has no immediate effect.
+After the selector switches, the new branch must be read. A cache that
+never records the selector can confuse these two requests. The witness
+must therefore retain the circumstances of the comparison as well as
+its answer.
+
+\section{Source and scope}
+Joseph Fredrickson, \emph{Primitive Constructive Algebra}, v0.4, June 19, 2026, especially the graded equalities, construction ledger, operation tables, arithmetic and powers. The boundary operations here keep both division outputs. The joint-domain counterexample, paired arithmetic comparisons and addition-tree audit above make the hypotheses explicit. The arithmetic identities hold within the stated count model. Physical interpretations require an independent observation rule.
+
+
+\end{document}

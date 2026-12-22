@@ -1,0 +1,896 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{microtype}
+\usepackage{array}
+\usepackage{longtable}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue
+}
+
+\newtheorem{definition}{Definition}[section]
+\newtheorem{axiom}{Axiom}[section]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{corollary}{Corollary}[section]
+\newtheorem{principle}{Principle}[section]
+\newtheorem{remark}{Remark}[section]
+\newtheorem{example}{Example}[section]
+\newtheorem{assumption}{Assumption}[section]
+
+\DeclareMathOperator{\Cost}{Cost}
+\DeclareMathOperator{\Eff}{Eff}
+\DeclareMathOperator{\QR}{QR}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\fib}{fib}
+
+\title{Observable-Indexed Elliptic-Curve Security under Constructive Algebra:\\
+Scalar-Orbit Phase Recovery, Delayed Branch Completion, and Projection-Metric Rupture}
+\author{Joseph Fredrickson\\Independent Researcher\\Orem, Utah, USA\\\texttt{josephfredrickson@live.com}}
+\date{Draft v0.2 --- \today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Elliptic-curve security is usually stated as the hardness of recovering a scalar $d$ from a public point $Q=dG$. This paper reformulates that statement under Primitive Constructive Algebra (PCA). In PCA, the completed coordinate point $(x,y)$ is not treated as the primitive object. It is a reporting completion of a generator-indexed constructive orbit. On a short-Weierstrass curve $E:y^2=x^3+ax+b$, the $y$-coordinate is a delayed branch witness satisfying $y=\pm\sqrt{x^3+ax+b}$; it is not an independent constructive coordinate. The scalar orbit can therefore be studied through the folded $x$-projection $d\mapsto x_d$ and through a second-order generator-seeded recurrence. Doubling becomes a first-order $x$-law, generator addition becomes a second-order $x$-law, and the scalar becomes the phase of a closed recurrence cycle. This yields an observable-indexed security assumption: for a declared observable $O$ of the constructive orbit state $s_d$, recovering the phase $d$ from $O(s_d)$ is computationally infeasible. Classical ECDLP is recovered as the special case where $O$ is the completed point projection or an opaque group-label projection. The purpose of this manuscript is not to claim a practical scalar-recovery algorithm, but to define the constructive security assumption that must be evaluated when recurrence, branch, denominator, quotient-lane, timing, or other ledger information is preserved rather than collapsed. Draft v0.2 adds the transition non-equivalence law: the projected operator $+G$ may be the same at every scalar step, but its constructive transition ledger is generally different at every phase. This yields a ratio-ledger layer for classifying denominator/inverse lifts, numerator-inverse products, slope quotient lanes, coordinate-reduction lanes, and small-$x$ boundary behavior.
+\end{abstract}
+
+\tableofcontents
+
+\section{Introduction}
+
+Elliptic-curve cryptography is commonly introduced through the map
+\[
+Q=dG,
+\]
+where $G$ is a public generator, $d$ is a private scalar, and $Q$ is a public point. The standard security assumption is that recovering $d$ from $G$ and $Q$ is computationally infeasible.
+
+This statement is correct inside its usual projection grammar, but it hides a foundational choice: the coordinate point $Q=(x_Q,y_Q)$ is treated as the object of security. Primitive Constructive Algebra asks a prior question: what constructive process produced the reported point?
+
+The constructive object is not an isolated coordinate pair. It is the generator-indexed orbit
+\[
+G,\;2G,\;3G,\ldots,\;dG,\ldots,
+\]
+together with whatever branch, boundary, denominator, quotient-lane, timing, or recurrence information is preserved by the system under study. The point is a report of this process.
+
+The central claim of this paper is therefore not that elliptic-curve cryptography is broken. The claim is that the security assumption must be stated relative to the observable being allowed. A generic opaque group label, a completed point, an $x$-only projection, a denominator transcript, and an implementation timing trace are different observables. They may support different hardness statements.
+
+We call this the observable-indexed constructive ECC security assumption.
+
+\section{Scope and Non-Claims}
+
+The following limitations are essential.
+
+\begin{enumerate}[label=NC\arabic*.]
+\item This paper does not claim a practical attack on elliptic-curve cryptography.
+\item This paper does not claim that standard elliptic-curve group law calculations are invalid.
+\item This paper does not claim that classical ECDLP, Pollard-rho analysis, or generic group reasoning is false within its declared model.
+\item This paper does not claim that every implementation exposes denominator, timing, quotient-lane, or recurrence ledgers.
+\item This paper claims only that ECC hardness is not a projection-free statement. It depends on the observable through which the constructive orbit is accessed.
+\end{enumerate}
+
+The goal is to define the security assumption under constructive algebra before discussing algorithms that might exploit or fail to exploit it.
+
+\section{Classical Projected ECC Security}
+
+Let $E/\mathbb F_p$ be an elliptic curve and let $G\in E(\mathbb F_p)$ have order $n$. The classical discrete logarithm problem is:
+\[
+\text{given }G\text{ and }Q=dG,\text{ recover }d\pmod n.
+\]
+
+In this formulation, the public point is the primitive datum. Depending on the representation, the point may be given as:
+\[
+Q=(x_Q,y_Q),
+\]
+or as a compressed point consisting of $x_Q$ plus one branch bit.
+
+\begin{assumption}[Classical ECDLP]
+Given $G$ and $Q=dG$, recovering $d\in\mathbb Z/n\mathbb Z$ is computationally infeasible for the chosen curve, representation, and adversarial model.
+\end{assumption}
+
+Generic group reasoning strengthens the abstraction by replacing the visible coordinate point with an opaque group label. In that setting, the attacker can use group operations and equality tests but cannot inspect coordinate structure.
+
+\begin{assumption}[Opaque-label generic group form]
+The observable associated with $dG$ is an opaque label whose only usable structure is group equality and the allowed group operations.
+\end{assumption}
+
+This paper treats these as valid model assumptions, not as primitive facts. PCA asks what changes when the observable is not opaque and when the coordinate point is understood as a projection of a constructive orbit.
+
+\section{Constructive ECC Primitive}
+
+Let
+\[
+E:\;y^2=f(x)=x^3+ax+b
+\]
+be a short-Weierstrass curve over $\mathbb F_p$, with $p>3$ and nonsingular discriminant. Let $G$ have order $n$, and define
+\[
+P_d=dG=(x_d,y_d).
+\]
+
+\begin{definition}[Generator orbit]
+The generator orbit is the cyclic sequence
+\[
+\mathcal O_G=\{P_d=dG:d\in\mathbb Z/n\mathbb Z\}.
+\]
+The scalar $d$ is the phase index of $P_d$ on this orbit.
+\end{definition}
+
+\begin{definition}[Completed point report]
+The affine coordinate pair
+\[
+P_d=(x_d,y_d)
+\]
+is the completed point report of the orbit state at phase $d$.
+\end{definition}
+
+\begin{principle}[Point as report]
+In a constructive treatment, the point $P_d=(x_d,y_d)$ is not automatically the primitive object. It is a report of the generator-indexed construction that produced it.
+\end{principle}
+
+This distinction matters because the scalar orbit has an adjacency structure that the coordinate report may visually destroy.
+
+\section{Delayed Branch Completion}
+
+On a short-Weierstrass curve,
+\[
+y^2=f(x)=x^3+ax+b.
+\]
+Thus a valid $x$-coordinate does not require an independent $y$-coordinate. It requires the value $f(x)$ to be a quadratic residue, together with a branch choice.
+
+\begin{definition}[Branch witness]
+Let $x\in\mathbb F_p$. If $f(x)$ is a quadratic residue, a branch witness for $x$ is a choice
+\[
+\sigma\in\{+,-\}
+\]
+such that
+\[
+y=\sigma\sqrt{f(x)}.
+\]
+The completed point is
+\[
+P_x^\sigma=(x,\sigma\sqrt{f(x)}).
+\]
+\end{definition}
+
+\begin{principle}[Delayed branch completion]
+The $y$-coordinate is a branch witness of $x$-admissibility. It may be reconstructed when full point completion is required, rather than treated as an independent constructive coordinate at every step.
+\end{principle}
+
+The constructive dependency is
+\[
+d\longmapsto dG\longmapsto x_d\longmapsto y_d=\pm\sqrt{f(x_d)}.
+\]
+
+\begin{remark}
+The phrase ``$y$ is the quadratic residue of $x$'' is understood precisely as follows: $f(x)$ must be a quadratic residue modulo $p$, and $y$ is one of its two square-root witnesses. The residue property belongs to $f(x)$; the branch witness is $y$.
+\end{remark}
+
+\section{Reflection Fold}
+
+Every non-neutral affine point satisfies
+\[
+-P=(x,-y).
+\]
+Therefore
+\[
+x(P)=x(-P).
+\]
+For the scalar orbit,
+\[
+P_{n-d}=-P_d,
+\]
+so
+\[
+x_{n-d}=x_d.
+\]
+
+\begin{principle}[Reflection fold]
+The $x$-projection folds the scalar orbit by the equivalence
+\[
+d\sim n-d.
+\]
+Thus the $x$-projection is generally two-to-one on non-neutral phases.
+\end{principle}
+
+This fold is not an error or a loss of algebraic validity. It identifies the role of the branch bit: branch completion distinguishes the two sides of the fold.
+
+\section{Projection-Metric Rupture}
+
+Elliptic-curve scalar multiplication has two very different notions of proximity.
+
+\begin{definition}[Orbit distance]
+For phases $a,b\in\mathbb Z/n\mathbb Z$, define the constructive orbit distance
+\[
+\delta_C(P_a,P_b)=\min(|a-b|,n-|a-b|).
+\]
+\end{definition}
+
+A one-step generator transition satisfies
+\[
+\delta_C(P_d,P_{d+1})=1.
+\]
+In particular,
+\[
+\delta_C(G,2G)=1.
+\]
+
+But the coordinate projection may send adjacent orbit states to field residues that appear far apart under any chosen integer lift. Thus
+\[
+\delta_C(P_a,P_b)\ll n
+\]
+does not imply coordinate closeness of
+\[
+(x_a,y_a)\quad\text{and}\quad(x_b,y_b).
+\]
+
+\begin{principle}[Projection-metric rupture]
+Small constructive orbit distance does not imply small coordinate displacement after projection. Coordinate scattering is therefore not evidence that the constructive orbit lacks adjacency or recurrence structure.
+\end{principle}
+
+This is the basic reason that the sequence
+\[
+G,2G,3G,\ldots
+\]
+can appear random in coordinates while remaining a deterministic one-step recurrence in construction.
+
+\section{Constructive Point Laws}
+
+This section derives point laws in the $x$-projection with delayed branch completion.
+
+\subsection{Constructive doubling law}
+
+Let $P=(x,y)$ be a non-boundary point on
+\[
+E:y^2=f(x)=x^3+ax+b.
+\]
+The usual doubling slope is
+\[
+\lambda=\frac{3x^2+a}{2y}.
+\]
+The doubled $x$-coordinate is
+\[
+x_{2P}=\lambda^2-2x.
+\]
+Because only $\lambda^2$ is required, substitute $y^2=f(x)$:
+\[
+\lambda^2=\frac{(3x^2+a)^2}{4y^2}=\frac{(3x^2+a)^2}{4f(x)}.
+\]
+Therefore
+\begin{equation}
+\boxed{
+ x_{2P}=\frac{(3x^2+a)^2}{4(x^3+ax+b)}-2x.
+}
+\label{eq:x-doubling-raw}
+\end{equation}
+Equivalently,
+\begin{equation}
+\boxed{
+ x_{2P}=\frac{x^4-2ax^2-8bx+a^2}{4(x^3+ax+b)}.
+}
+\label{eq:x-doubling-combined}
+\end{equation}
+For secp256k1-form curves, $a=0$ and $b=7$, giving
+\begin{equation}
+\boxed{
+ x_{2P}=\frac{x^4-56x}{4(x^3+7)}.
+}
+\label{eq:x-doubling-secp-form}
+\end{equation}
+
+\begin{theorem}[Doubling is an $x$-law]
+Away from the boundary $f(x)=0$, the $x$-coordinate of $2P$ is determined by $x(P)$ alone. The branch witness $y$ is not needed for the $x$-projection of doubling.
+\end{theorem}
+
+\begin{proof}
+The derivation above expresses $x_{2P}$ entirely as a rational function of $x$, $a$, and $b$ after substituting $y^2=f(x)$. Thus changing $y$ to $-y$ does not change $x_{2P}$.
+\end{proof}
+
+\subsection{Constructive addition pair law}
+
+Let $P=(x_P,y_P)$ and $Q=(x_Q,y_Q)$ with $x_P\ne x_Q$. The usual addition formula gives
+\[
+x_{P+Q}=\left(\frac{y_Q-y_P}{x_Q-x_P}\right)^2-x_P-x_Q.
+\]
+Similarly,
+\[
+x_{P-Q}=\left(\frac{y_Q+y_P}{x_Q-x_P}\right)^2-x_P-x_Q.
+\]
+Adding these two equations yields
+\[
+x_{P+Q}+x_{P-Q}
+=
+\frac{(y_Q-y_P)^2+(y_Q+y_P)^2}{(x_Q-x_P)^2}
+-2x_P-2x_Q.
+\]
+The numerator simplifies to
+\[
+(y_Q-y_P)^2+(y_Q+y_P)^2=2y_P^2+2y_Q^2.
+\]
+Substitute $y_P^2=f(x_P)$ and $y_Q^2=f(x_Q)$:
+\begin{equation}
+\boxed{
+ x_{P+Q}+x_{P-Q}
+=
+\frac{2(f(x_P)+f(x_Q))}{(x_Q-x_P)^2}
+-2(x_P+x_Q).
+}
+\label{eq:addition-pair}
+\end{equation}
+Thus
+\begin{equation}
+\boxed{
+ x_{P+Q}
+=
+\frac{2(f(x_P)+f(x_Q))}{(x_Q-x_P)^2}
+-2(x_P+x_Q)-x_{P-Q}.
+}
+\label{eq:addition-pair-solved}
+\end{equation}
+
+\begin{theorem}[Addition is a second-order $x$-law]
+Away from the boundary $x_P=x_Q$, the pair of neighboring $x$-states $x_{P-Q}$ and $x_P$, together with the fixed $x_Q$, determines $x_{P+Q}$ without treating $y_P$ or $y_Q$ as independent coordinates.
+\end{theorem}
+
+\begin{proof}
+Equation \eqref{eq:addition-pair-solved} expresses $x_{P+Q}$ using only $x_P$, $x_Q$, $x_{P-Q}$, and the curve polynomial $f$.
+\end{proof}
+
+\subsection{Generator-orbit recurrence law}
+
+Set
+\[
+P=P_d=dG,
+\qquad
+Q=G.
+\]
+Then
+\[
+P+Q=P_{d+1},
+\qquad
+P-Q=P_{d-1}.
+\]
+Equation \eqref{eq:addition-pair-solved} becomes
+\begin{equation}
+\boxed{
+ x_{d+1}
+=
+\frac{2(f(x_d)+f(x_G))}{(x_G-x_d)^2}
+-2(x_d+x_G)-x_{d-1}
+\pmod p.
+}
+\label{eq:generator-recurrence}
+\end{equation}
+
+For secp256k1-form curves, $f(x)=x^3+7$, so
+\begin{equation}
+\boxed{
+ x_{d+1}
+=
+\frac{2(x_d^3+x_G^3+14)}{(x_G-x_d)^2}
+-2(x_d+x_G)-x_{d-1}
+\pmod p.
+}
+\label{eq:generator-recurrence-secp}
+\end{equation}
+
+\begin{definition}[Second-order orbit state]
+For non-boundary phases, define the second-order $x$-state
+\[
+s_d=(x_{d-1},x_d).
+\]
+\end{definition}
+
+\begin{definition}[Generator recurrence transition]
+The generator recurrence transition $T_G$ is
+\[
+T_G(s_d)=s_{d+1}=(x_d,x_{d+1}),
+\]
+where $x_{d+1}$ is given by \eqref{eq:generator-recurrence}.
+\end{definition}
+
+\begin{theorem}[Scalar multiplication as closed recurrence]
+Away from exceptional boundary events, the affine $x$-projection of the generator orbit is generated by the second-order recurrence \eqref{eq:generator-recurrence}. Since $G$ has finite order $n$, the recurrence is closed with period dividing $n$ after boundary completion is included.
+\end{theorem}
+
+\begin{proof}
+The recurrence is obtained by specializing the addition pair law to $Q=G$. Since $P_{d+n}=P_d$ for all $d$, the completed point orbit is periodic with period $n$. The $x$-projection inherits this periodicity, with the reflection fold $x_d=x_{n-d}$.
+\end{proof}
+
+\section{Boundary Events}
+
+The constructive point laws are rational laws and therefore carry explicit boundary conditions.
+
+For doubling, the denominator is
+\[
+4f(x).
+\]
+If $f(x)=0$, then $y=0$ and $2P$ is the neutral element.
+
+For addition, the denominator is
+\[
+(x_Q-x_P)^2.
+\]
+If $x_P=x_Q$, then either $Q=P$ or $Q=-P$, and the operation moves to a doubling or neutral-boundary case.
+
+\begin{principle}[Boundary events are construction events]
+Exceptional denominator cases are not merely algebraic inconveniences. They mark changes in the constructive closure class of the point operation.
+\end{principle}
+
+A complete constructive model should therefore include boundary symbols, such as $\infty$ for the neutral element, and should specify how recurrence states pass through or around these boundary events.
+
+
+\section{Transition Non-Equivalence and Ratio Ledgers}
+
+The generator recurrence may be written symbolically as
+\[
+P_d\longmapsto P_{d+1}=P_d+G.
+\]
+At the scalar-index level this is a uniform increment:
+\[
+d\longmapsto d+1.
+\]
+However, the constructive transition event is generally not uniform. Each step has its own denominator, numerator, inverse lift, quotient transcript, slope lift, and coordinate-reduction lane.
+
+\begin{definition}[Generator transition event]
+For a non-boundary addition step $P_d\ne \pm G$, define the generator transition event
+\[
+T_d^{+G}:P_d\longrightarrow P_{d+1}=P_d+G.
+\]
+Let
+\[
+D_d=x_G-x_d \pmod p,
+\qquad
+U_d=y_G-y_d \pmod p,
+\]
+using representatives in $\{0,1,\ldots,p-1\}$. Let
+\[
+V_d\equiv D_d^{-1}\pmod p
+\]
+be the modular inverse of the addition denominator. The inverse lift is the integer $m_d$ satisfying
+\begin{equation}
+D_dV_d=1+m_dp.
+\label{eq:inverse-lift}
+\end{equation}
+The slope product has a second quotient lane:
+\begin{equation}
+U_dV_d=\lambda_d+\ell_dp,
+\qquad 0\le \lambda_d<p.
+\label{eq:slope-lift}
+\end{equation}
+The $x$-coordinate update has a third quotient lane:
+\begin{equation}
+\lambda_d^2-x_d-x_G=x_{d+1}+L_dp,
+\qquad 0\le x_{d+1}<p.
+\label{eq:x-reduction-lift}
+\end{equation}
+The constructive transition ledger is
+\[
+\Lambda(T_d^{+G})=(D_d,U_d,V_d,m_d,q_{\rm EEA}(D_d),\lambda_d,\ell_d,L_d,x_{d+1},\ldots),
+\]
+where $q_{\rm EEA}(D_d)$ denotes the quotient transcript of the inversion method when the Extended Euclidean Algorithm is used.
+\end{definition}
+
+For doubling, the same form applies with
+\[
+D_d^{\rm dbl}=2y_d,
+\qquad
+U_d^{\rm dbl}=3x_d^2+a,
+\]
+and with
+\[
+\lambda_d^2-2x_d=x_{2d}+L_d^{\rm dbl}p.
+\]
+
+\begin{principle}[Transition non-equivalence]
+Equal projected operators do not imply equal constructive transition events. In particular,
+\[
+T_d^{+G}=_{\pi}T_e^{+G}
+\]
+because both project to the operation ``add $G$,'' but generally
+\[
+T_d^{+G}\ne_{\Lambda}T_e^{+G}.
+\]
+The scalar update $d\mapsto d+1$ is a uniform index update, not a uniform constructive event.
+\end{principle}
+
+\subsection{Constructive ratios as normalized reports}
+
+In PCA, a ratio is not treated as a primitive fractional object below one. A ratio is a normalized report over completed integer quantities. Thus a transition ratio such as
+\[
+D_d:p
+\]
+records the integer relation between the denominator size and the field boundary. It may later be reported as $D_d/p$, but the constructive object is the pair of integer contributions.
+
+The transition ledger supports several exact ratio reports:
+\begin{align*}
+\rho_D(T_d)&=D_d:p,\\
+\rho_U(T_d)&=U_d:p,\\
+\rho_{UD}(T_d)&=U_d:D_d,\\
+\rho_{\rm inv}(T_d)&=m_d:V_d,\\
+\rho_{\lambda}(T_d)&=\lambda_d:\ell_dp,\\
+\rho_X(T_d)&=x_{d+1}:L_dp.
+\end{align*}
+The signs of $L_d$ and of the unreduced total in \eqref{eq:x-reduction-lift} are part of the ledger. When $L_d<0$, the coordinate residue is produced by lifting a negative raw total into the field boundary.
+
+\begin{definition}[Factor-overlap signature]
+For a generator-addition transition, define
+\[
+A_d=m_dp+1=D_dV_d,
+\qquad
+B_d=U_dV_d=\lambda_d+\ell_dp.
+\]
+The factor-overlap signature is
+\begin{equation}
+\omega_d=\gcd(A_d,B_d).
+\label{eq:factor-overlap}
+\end{equation}
+Equivalently, using integer representatives,
+\[
+\omega_d=V_d\gcd(D_d,U_d).
+\]
+Thus $\omega_d$ measures how much multiplicative structure is shared between the inverse-lift product $m_dp+1$ and the numerator-inverse product $U_dV_d$.
+\end{definition}
+
+This is the precise location where categories of behavior can appear. Two transitions may both project to $+G$, and may even produce small reported coordinates, while belonging to different inverse-lift, slope-lift, factor-overlap, or reduction-lane classes.
+
+\subsection{Small-coordinate behavior is not one behavior}
+
+A reported coordinate satisfying
+\[
+x_{d+1}\ll p
+\]
+is not a single constructive event type. It is the residue part of
+\[
+\lambda_d^2-x_d-x_G=x_{d+1}+L_dp.
+\]
+Therefore a small $x_{d+1}$ may arise from a small raw total, from a large positive raw total with many field-boundary crossings, or from a negative raw total lifted into the residue interval.
+
+\begin{definition}[Small-$x$ transition category]
+Fix a threshold $0<\varepsilon<1$. A generator transition $T_d^{+G}$ is an $\varepsilon$-small $x$ report if
+\[
+x_{d+1}<\varepsilon p.
+\]
+Its constructive category is the tuple
+\[
+\mathcal K_{\varepsilon}(T_d^{+G})=
+\left(
+\mathbf 1_{x_{d+1}<\varepsilon p},
+\rho_{UD},
+\rho_{\rm inv},
+\rho_{\lambda},
+\rho_X,
+\omega_d,
+\operatorname{sgn}(L_d)
+\right).
+\]
+Thus smallness of the projected coordinate is only one coordinate of the transition category.
+\end{definition}
+
+\begin{principle}[Small report, multiple constructions]
+The condition $x\ll p$ is a projected report. Constructively, it must be refined by the lane identity
+\[
+x_{\rm raw}=x+Lp,
+\]
+by the inverse-lift identity
+\[
+D V=1+mp,
+\]
+by the slope-lift identity
+\[
+UV=\lambda+\ell p,
+\]
+and by the factor-overlap relation between $mp+1$ and $UV$.
+\end{principle}
+
+\subsection{Toy transition ledgers over $E/\mathbb F_{97}:y^2=x^3+7$}
+
+On the toy curve used in this paper, let
+\[
+G=(96,54),\qquad p=97.
+\]
+The first transitions already show non-equivalence. The first row is the doubling transition $G\to 2G$; the remaining rows are generator-addition transitions.
+
+\begin{center}
+\small
+\begin{tabular}{c c c c c c c c c c c}
+\toprule
+$d$ & op & $D$ & $U$ & $V$ & $m$ & $\lambda$ & $\ell$ & $x_{\rm next}$ & $L$ & $\omega$\\
+\midrule
+1 & dbl & 11 & 3 & 53 & 6 & 62 & 1 & 63 & 37 & 53\\
+2 & $+G$ & 33 & 2 & 50 & 17 & 3 & 1 & 44 & $-2$ & 50\\
+3 & $+G$ & 52 & 49 & 28 & 15 & 14 & 14 & 56 & 0 & 28\\
+4 & $+G$ & 40 & 33 & 17 & 7 & 76 & 5 & 95 & 57 & 17\\
+5 & $+G$ & 1 & 32 & 1 & 0 & 32 & 0 & 57 & 8 & 1\\
+6 & $+G$ & 39 & 24 & 5 & 2 & 23 & 1 & 85 & 3 & 15\\
+7 & $+G$ & 11 & 49 & 53 & 6 & 75 & 26 & 12 & 56 & 53\\
+8 & $+G$ & 84 & 16 & 82 & 71 & 51 & 13 & 68 & 25 & 328\\
+9 & $+G$ & 28 & 38 & 52 & 15 & 36 & 20 & 65 & 11 & 104\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Although rows $2$ through $9$ all project to the same schema $P_d\mapsto P_d+G$, their ledgers differ sharply. For example, the transition $2G\to3G$ has $L=-2$, so the reported coordinate $x_3=44$ is obtained from a negative raw total,
+\[
+\lambda^2-x_2-x_G=-150=44-2\cdot97.
+\]
+By contrast, the transition $3G\to4G$ has $L=0$, so the coordinate is produced without a field-boundary crossing:
+\[
+\lambda^2-x_3-x_G=56.
+\]
+Both are ordinary additions by $G$, but they are not the same constructive event.
+
+The table also shows that the same denominator can appear in different projected contexts. The doubling transition at $d=1$ and the addition transition at $d=7$ both have $D=11$ and $V=53$, hence the same inverse lift $m=6$, but their numerators, slopes, slope-lift lanes, and coordinate-reduction lanes differ. Thus denominator class alone is not the full transition category.
+
+\begin{theorem}[Ratio-ledger refinement]
+Let $T_d^{+G}$ and $T_e^{+G}$ be two non-boundary generator-addition transitions. Equality of projected operation schemas,
+\[
+T_d^{+G}=_{\pi}T_e^{+G},
+\]
+does not imply equality of transition ratio ledgers,
+\[
+(\rho_{UD},\rho_{\rm inv},\rho_{\lambda},\rho_X,\omega,\operatorname{sgn}L)_d
+=
+(\rho_{UD},\rho_{\rm inv},\rho_{\lambda},\rho_X,\omega,\operatorname{sgn}L)_e.
+\]
+Consequently, the orbit transition sequence admits constructive categories that are invisible to the projected group-law notation.
+\end{theorem}
+
+\begin{proof}
+The projected schema records only that both transitions apply $+G$. The ratio ledger is determined by the phase-dependent values $x_d,y_d$ through $D_d=x_G-x_d$ and $U_d=y_G-y_d$, and then by the integer lift identities \eqref{eq:inverse-lift}--\eqref{eq:x-reduction-lift}. Since $x_d,y_d$ vary with phase, the induced integer ratios and lanes vary in general. The toy table gives explicit transitions with the same projected schema and different ratio ledgers.
+\end{proof}
+
+\subsection{Security meaning}
+
+Transition non-equivalence strengthens the observable-indexed security assumption. The completed point $P_d$ is not only a projection of the orbit phase. It is also the endpoint of a sequence of non-equivalent transition ledgers:
+\[
+\Lambda(T_0),\Lambda(T_1),\ldots,\Lambda(T_{d-1}).
+\]
+A constructive security claim must therefore specify whether these transition categories are collapsed, observable, bounded, or reconstructable. If they are fully collapsed, the model moves back toward classical ECDLP or the generic group abstraction. If some of them are preserved or inferable, the hardness object is phase recovery under a richer observable.
+
+\section{Observable-Indexed Hardness}
+
+Let $\mathcal S_G$ be the constructive state space of the generator recurrence. In the simplest $x$-recurrence model,
+\[
+\mathcal S_G=\{s_d=(x_{d-1},x_d):d\in\mathbb Z/n\mathbb Z\},
+\]
+augmented by boundary states as needed.
+
+\begin{definition}[Phase map]
+The phase map is
+\[
+\Phi:\mathcal S_G\to\mathbb Z/n\mathbb Z,
+\qquad
+\Phi(s_d)=d.
+\]
+\end{definition}
+
+\begin{definition}[Observable]
+An observable is a map
+\[
+O:\mathcal S_G\to Z
+\]
+that specifies what information about the constructive orbit state is available.
+\end{definition}
+
+Examples include:
+\[
+O_{\mathrm{point}}(s_d)=P_d,
+\]
+\[
+O_x(s_d)=x_d,
+\]
+\[
+O_{\mathrm{comp}}(s_d)=(x_d,\sigma_d),
+\]
+\[
+O_{\mathrm{generic}}(s_d)=\text{opaque label of }P_d,
+\]
+and richer ledgers such as
+\[
+O_\Lambda(s_d)=(x_d,\sigma_d,\partial_d,\tau_d,R_d,\Omega_d,\ldots).
+\]
+
+\begin{definition}[Observable-indexed ECC hardness]
+For a curve-generator pair $(E,G)$ and an observable $O$, define the constructive ECC hardness as
+\[
+H_{\mathrm{CECC}}(E,G,O)=\Cost\bigl(O(s_d)\mapsto d\bigr),
+\]
+where $d$ is the phase of the unknown generator-orbit state.
+\end{definition}
+
+\begin{assumption}[Constructive ECC security assumption]
+For the declared observable $O$, recovering $d$ from $G$ and $O(s_d)$ is computationally infeasible at the claimed security level.
+\end{assumption}
+
+Thus ECC security is not a projection-free property. It is indexed by what the observer receives or can reconstruct.
+
+\section{Effective Phase Support}
+
+For an observable $O:\mathcal S_G\to Z$, define the observable fiber
+\[
+F_z=O^{-1}(z)=\{s_d\in\mathcal S_G:O(s_d)=z\}.
+\]
+If phases are sampled uniformly from $\mathbb Z/n\mathbb Z$, the projected collision mass is
+\[
+\beta_O=\sum_{z\in Z}\left(\frac{|F_z|}{n}\right)^2.
+\]
+The effective observable support is
+\begin{equation}
+\boxed{
+N_{\mathrm{eff}}(O)=\frac{1}{\beta_O}=\frac{n^2}{\sum_z |F_z|^2}.
+}
+\label{eq:neff-observable}
+\end{equation}
+
+\begin{theorem}[Observable support law]
+The effective projected phase support of the scalar orbit under observable $O$ is given by \eqref{eq:neff-observable}. It equals $n$ only when $O$ is injective on phases, up to negligible boundary exceptions.
+\end{theorem}
+
+\begin{proof}
+The formula is the reciprocal collision mass of the projected observable distribution. If $O$ is injective, every fiber has size $1$, so $\sum_z |F_z|^2=n$, hence $N_{\mathrm{eff}}=n$. If any fiber has size greater than $1$, the sum of squares increases and $N_{\mathrm{eff}}$ decreases.
+\end{proof}
+
+For the $x$-only observable, the reflection fold gives approximately two phases per non-boundary $x$ value:
+\[
+x_d=x_{n-d}.
+\]
+For odd prime-order subgroups, this gives roughly
+\[
+N_{\mathrm{eff}}(O_x)\approx \frac n2.
+\]
+For the completed point observable, the branch witness separates the two sides of the fold, so
+\[
+N_{\mathrm{eff}}(O_{\mathrm{point}})\approx n.
+\]
+
+\begin{remark}
+Effective support is not the same as computational hardness. A projection may have support close to $n$ while still admitting a structural phase-recovery method, or it may have smaller support without yielding an efficient method. The support law identifies the size of the projected ambiguity, not a complete algorithmic lower bound.
+\end{remark}
+
+\section{Classical ECDLP as a Special Case}
+
+The classical ECDLP can now be restated as a special case of observable-indexed hardness.
+
+\begin{theorem}[Classical ECDLP as completed-point phase recovery]
+Let
+\[
+O_{\mathrm{point}}(s_d)=P_d=(x_d,y_d).
+\]
+Then recovering the scalar $d$ from $G$ and $P_d$ is equivalent to recovering the phase of the generator recurrence from the completed point observable.
+\end{theorem}
+
+\begin{proof}
+The equality $P_d=dG$ identifies the point at phase $d$ of the generator orbit. Since $G$ has order $n$, recovering $d$ is exactly recovering the orbit phase. The completed point observable is the usual public data of ECDLP.
+\end{proof}
+
+\begin{theorem}[Generic group model as ledger collapse]
+If the observable is an opaque group label preserving only equality and permitted group operations, then recurrence, denominator, branch-construction, quotient-lane, coordinate, and timing ledgers are collapsed. The resulting hardness statement is the generic group form of the discrete logarithm assumption.
+\end{theorem}
+
+\begin{proof}
+By definition, an opaque label hides all structure except the group interface. Therefore any proof or attack in that model cannot use coordinate or constructive ledger information. This is exactly the ledger-collapsed model in PCA terms.
+\end{proof}
+
+Thus the usual $\sqrt n$ generic search scale is not a primitive constructive law. It is a consequence of the opaque-label observable and the algorithmic model operating on that observable.
+
+\section{Constructive Security Assumption}
+
+The central assumption of this paper can now be stated cleanly.
+
+\begin{assumption}[Observable-indexed constructive ECDLP]
+Let $E/\mathbb F_p$ be a short-Weierstrass curve, let $G$ have order $n$, and let $s_d$ be the generator-orbit constructive state at phase $d$. For a declared observable
+\[
+O:\mathcal S_G\to Z,
+\]
+the observable-indexed constructive discrete logarithm problem is to recover $d$ from $G$ and $O(s_d)$. The system is secure at level $\lambda$ only if
+\[
+\Cost\bigl(O(s_d)\mapsto d\bigr)\ge 2^\lambda
+\]
+under the declared computational model.
+\end{assumption}
+
+This formulation makes explicit what the classical statement leaves implicit: hardness depends on the available observable.
+
+\begin{principle}[No unindexed ECC hardness]
+There is no fully specified constructive ECC hardness claim without specifying the observable $O$ and the ledger coordinates it preserves or discards.
+\end{principle}
+
+\section{Candidate Ledger Coordinates}
+
+A constructive analysis may consider observables richer than the completed point. Possible ledger coordinates include:
+
+\begin{enumerate}
+\item $x$-recurrence states $(x_{d-1},x_d)$;
+\item branch witnesses $\sigma_d$;
+\item denominator values used in doubling and addition;
+\item quotient transcripts of modular inversions;
+\item quotient-lane decompositions of modular reductions;
+\item recurrence residuals under delayed reduction;
+\item timing traces or inversion step counts;
+\item boundary events and exceptional denominator classes;
+\item implementation-specific cache, memory, or branch behavior.
+\end{enumerate}
+
+\begin{principle}[Operational ledger requirement]
+A ledger coordinate has security relevance only if it is observable, bounded, reconstructable, or required by the declared construction law. Otherwise it remains an interpretive coordinate rather than an operational constraint.
+\end{principle}
+
+This guardrail prevents the constructive framework from becoming a universal hidden-structure slogan. A constructive security analysis must specify which ledger coordinates are actually available and why they reduce phase-recovery cost.
+
+\section{Relation to Existing PCA and $x,d$ Projection Work}
+
+This manuscript depends on two earlier conceptual shifts.
+
+First, Primitive Constructive Algebra reclassifies ordinary values, residues, bits, and points as reports of constructive objects when a richer ledger exists. Equality after projection does not imply constructive identity. Modular residues may hide quotient lanes; Boolean outputs may hide impulse routes; coordinate points may hide orbit construction.
+
+Second, the $x,d$ projection law of elliptic-curve scalar orbits shows that the scalar orbit can be studied through the $x$-projection, that $y$ is branch information rather than an independent coordinate, and that generator-seeded recurrence and delayed-reduction residuals are natural objects of analysis.
+
+The present paper isolates the security-assumption consequence:
+\[
+\text{ECC hardness} = \text{phase-recovery hardness under a declared observable}.
+\]
+
+It does not assert that the available observable in standard systems is automatically rich enough to recover the scalar efficiently. It defines the assumption that must be tested.
+
+\section{Research Program}
+
+The observable-indexed formulation suggests a concrete program.
+
+\begin{enumerate}
+\item \textbf{Finite toy-curve exhaustion.} For small curves, enumerate the generator orbit, $x$-recurrence states, branch witnesses, denominators, quotient transcripts, and timing profiles.
+\item \textbf{Fiber tables.} Compute $|O^{-1}(z)|$ for multiple observables $O$ and compare $N_{\mathrm{eff}}(O)$ against the claimed group order $n$.
+\item \textbf{Phase-local invariants.} Search for ledger coordinates whose changes correlate with scalar phase more strongly than projected point coordinates do.
+\item \textbf{Delayed-reduction residuals.} Study rational pre-reduction formulas and identify whether residual structure survives modular projection at useful scale.
+\item \textbf{Denominator transcript audits.} Test whether generator-anchored denominator or inversion transcripts contain reconstructable phase information.
+\item \textbf{Observable realism.} Separate mathematical ledgers from implementation-observable ledgers. A coordinate is security-relevant only if the adversary can observe, bound, or reconstruct it.
+\item \textbf{Classical model comparison.} Show explicitly when the constructive model collapses back to classical ECDLP or the generic group model.
+\end{enumerate}
+
+\section{Conclusion}
+
+Elliptic-curve scalar multiplication is usually presented as a map from a private scalar to a public coordinate point. Under constructive algebra, the point is a completed report of a generator-seeded orbit. The $y$-coordinate is a delayed branch witness of $x$-admissibility, not an independent constructive coordinate. Doubling admits a first-order $x$-law, and generator addition admits a second-order $x$-recurrence. The scalar is therefore the phase of a closed recurrence cycle.
+
+The resulting security statement is observable-indexed. Given an observable $O(s_d)$ of the constructive orbit state, recovering $d$ is phase recovery under that observable. Classical ECDLP is the completed-point special case. The generic group model is the opaque-label, ledger-collapsed special case. Constructive analysis asks whether any preserved or reconstructable ledger coordinate changes the cost of phase recovery. Draft v0.2 adds that even the uniform-looking step $d\mapsto d+1$ is not a uniform constructive transition: each addition by $G$ has its own denominator, inverse lift, quotient transcript, slope lift, coordinate-reduction lane, and ratio ledger.
+
+This paper does not claim a practical scalar-recovery algorithm. It defines the constructive ECC security assumption: security is the infeasibility of orbit-phase recovery under the declared projection and ledger. That is the mathematical object to be tested.
+
+\begin{thebibliography}{9}
+
+\bibitem{fredrickson2026pca}
+Joseph Fredrickson.
+\newblock \emph{Primitive Constructive Algebra: A Pre-Coordinate Algebra of Closure, Projection, Boundary, and Causal Trace}.
+\newblock Draft v0.4, 2026.
+
+\bibitem{fredrickson2026xprojection}
+Joseph Fredrickson.
+\newblock \emph{The x,d Projection Law of Elliptic-Curve Scalar Orbits: Delayed Reduction, y-Elimination, and Phase Recovery in Generator-Seeded Recurrences}.
+\newblock Working technical manuscript, 2026.
+
+\bibitem{fredrickson2025causalinversion}
+Joseph Fredrickson and Harutz.
+\newblock \emph{Causal Inversion in secp256k1: A Deterministic Generator-Anchored Reconstruction of the Scalar}.
+\newblock Working manuscript, December 19, 2025.
+
+\bibitem{fredrickson2026blindpoint}
+Joseph Fredrickson.
+\newblock \emph{Causal Reconciliation from a Blind Point: $4P=2(2P)=2P+P+P$ Without Scalar Knowledge}.
+\newblock Working manuscript, January 7, 2026.
+
+\bibitem{fredrickson2026primitive}
+Joseph Fredrickson.
+\newblock \emph{The Primitive Measure Theorem: Constructive Measure and Minimal Simplex Closure}.
+\newblock Revised June 11, 2026.
+
+\end{thebibliography}
+
+\end{document}

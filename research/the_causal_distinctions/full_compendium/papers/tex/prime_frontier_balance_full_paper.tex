@@ -1,0 +1,893 @@
+\documentclass[11pt]{article}
+
+\usepackage{amsmath,amssymb,amsthm,booktabs,longtable,array}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+\usepackage{enumitem}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{conjecture}{Conjecture}
+\newtheorem{proposition}{Proposition}
+\newtheorem{definition}{Definition}
+\newtheorem{remark}{Remark}
+
+\title{Prime Frontier Balance and Mirror-Phase Cancellation:\\
+A Discrete Primitive-Measure Framework for Prime Residue Structure}
+\author{Joseph Fredrickson}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+We develop a discrete primitive-measure framework for prime residue structure using lower power shells, frontier residues, and congruence-phase decomposition. For each integer \(N>1\) and exponent \(e\ge2\), let
+\[
+c_e(N)=\lfloor N^{1/e}\rfloor.
+\]
+Then \(N\) admits the exact finite decomposition
+\[
+N=c_e^e+\kappa_e c_e+\rho_e,\qquad 0\le \rho_e<c_e,
+\]
+where \(\rho_e=N\bmod c_e\) is a root-bounded frontier residue. This decomposition requires no integral, derivative, analytic continuation, or limiting primitive.
+
+For primes \(p\), we study the normalized frontier residue
+\[
+r_e(p)=\frac{\rho_e(p)}{c_e(p)}
+\]
+and the centered imbalance
+\[
+I_e(p)=\rho_e(p)-\frac12 c_e(p).
+\]
+Empirical data through \(x=10^9\) show that the cumulative prime frontier imbalance
+\[
+S_e(x)=\sum_{p\le x} I_e(p)
+\]
+remains small relative to the natural scale
+\[
+\sqrt{V_e(x)}=\sqrt{\sum_{p\le x}c_e(p)^2}.
+\]
+Odd composites, by contrast, show strong negative drift as shell power increases, suggesting that primes preserve frontier balance while composites leak into closure-bias.
+
+Separating primes by reduced residue classes reveals a stronger structure: individual classes may carry large primitive phase charges, but mirror pairs \(a\leftrightarrow -a\pmod q\) cancel almost exactly. For \(q=30\), \(e=10\), and \(x=10^9\), the residue-class signal is overwhelmingly anti-symmetric under \(a\mapsto -a\). A further root-shell decomposition shows that this large phase charge is almost entirely explained by a finite CRT/root-shell main term. After subtracting that term, the remaining prime-specific residual is small on the expected square-root scale.
+
+We formulate a hierarchy of conjectures: Prime Frontier Balance, Mirror-Phase Balance, CRT/Root-Shell Main-Term Decomposition, and Residual Square-Root Cancellation. The final open problem is to determine whether these primitive frontier residual laws are consequences of, equivalent to, or independent from classical RH/GRH-type prime error estimates.
+\end{abstract}
+
+\tableofcontents
+
+\section{Introduction}
+
+Classical analytic number theory studies primes through functions such as \(\zeta(s)\), \(L(s,\chi)\), \(\pi(x)\), and \(\psi(x)\). These are powerful coordinate and analytic objects, but they are not primitive in the constructive-measure sense. Integrals, derivatives, analytic continuation, and limiting arguments accumulate or transform already-defined quantities. They do not, by themselves, explain which finite primitive object is being measured.
+
+This paper studies primes through a finite discrete primitive: the residue left after an integer fills a completed lower power shell. Instead of beginning with an infinite series, an integral representation, or a complex variable, we begin with the exact root-bounded decomposition
+\[
+N=c_e^e+\kappa_e c_e+\rho_e,\qquad 0\le \rho_e<c_e.
+\]
+For primes, the frontier residue \(\rho_e\) appears to remain balanced around the midpoint of the active root channel. For composites, hidden multiplicative closure biases the residue field downward.
+
+The key observation is not merely that
+\[
+\frac{\rho_e(p)}{c_e(p)}\approx \frac12
+\]
+on average. The stronger observation is that, when primes are separated into congruence classes, large structured imbalances appear, but mirror classes \(a\) and \(-a\pmod q\) cancel almost exactly. Decomposing further by the active root \(c=\lfloor p^{1/e}\rfloor\) shows that the large phase charge is mostly a finite CRT/root-shell effect. The remaining residual is the part that should be compared to RH/GRH-style error terms.
+
+The conceptual chain is:
+\[
+\text{coordinate shell}
+\longrightarrow
+\text{frontier residue}
+\longrightarrow
+\text{mirror-phase structure}
+\longrightarrow
+\text{CRT/root-shell main term}
+\longrightarrow
+\text{prime-specific residual}.
+\]
+
+\section{Primitive Motivation}
+
+The Primitive Measure viewpoint distinguishes coordinate representation from constructive primitive measure. Coordinate geometry may use rectangles, squares, cubes, and orthogonal scaffolds. Constructive geometry asks what primitive actually consumes measure.
+
+In two dimensions, the coordinate rectangle has area
+\[
+A_{\square}=bh,
+\]
+whereas the minimal constructive area primitive, the triangle, has area
+\[
+A_{\triangle}=\frac12 bh.
+\]
+The constructive-coordinate gap is therefore
+\[
+bh-\frac12 bh=\frac12 bh.
+\]
+This half-gap is not used here as a proof of a prime-distribution theorem. It motivates a finite discrete measurement principle: when a coordinate shell is completed, the frontier residue should be studied directly, rather than replaced by an analytic-limit object.
+
+For primes, the frontier residue empirically centers at the same half-channel:
+\[
+r_e(p)=\frac{\rho_e(p)}{c_e(p)}\approx \frac12.
+\]
+The purpose of this paper is to formalize this observation, test it at scale, and refine it by residue class and root shell.
+
+\section{Power-Shell Primitive Decomposition}
+
+\begin{definition}[Power root and completed shell]
+Let \(N>1\) and \(e\ge2\). Define the accessible lower power root
+\[
+c_e(N)=\lfloor N^{1/e}\rfloor.
+\]
+The completed lower \(e\)-power shell is
+\[
+P_e(N)=c_e(N)^e.
+\]
+\end{definition}
+
+\begin{definition}[Shell surplus]
+The shell surplus is
+\[
+\Delta_e(N)=N-c_e(N)^e.
+\]
+Since \(c_e^e\le N<(c_e+1)^e\), this surplus satisfies
+\[
+0\le \Delta_e(N)<(c_e+1)^e-c_e^e.
+\]
+\end{definition}
+
+\begin{definition}[Strip carry and frontier residue]
+Decompose the surplus by Euclidean division against the root \(c_e\):
+\[
+\Delta_e(N)=\kappa_e(N)c_e(N)+\rho_e(N),
+\qquad 0\le \rho_e(N)<c_e(N).
+\]
+The integer \(\kappa_e(N)\) is the strip carry. The integer \(\rho_e(N)\) is the frontier residue.
+\end{definition}
+
+\begin{theorem}[Power-Shell Carry Law]
+For every \(N>1\) and \(e\ge2\), there exist unique integers \(\kappa_e(N)\) and \(\rho_e(N)\) such that
+\[
+N=c_e^e+\kappa_e c_e+\rho_e,
+\qquad
+0\le \rho_e<c_e.
+\]
+Moreover,
+\[
+\rho_e(N)=N\bmod c_e(N).
+\]
+\end{theorem}
+
+\begin{proof}
+By definition,
+\[
+c_e^e\le N<(c_e+1)^e.
+\]
+Set
+\[
+\Delta_e=N-c_e^e.
+\]
+Euclidean division of \(\Delta_e\) by \(c_e\) gives unique integers \(\kappa_e\) and \(\rho_e\) satisfying
+\[
+\Delta_e=\kappa_e c_e+\rho_e,\qquad 0\le \rho_e<c_e.
+\]
+Therefore
+\[
+N=c_e^e+\kappa_e c_e+\rho_e.
+\]
+Since
+\[
+c_e^e\equiv0\pmod{c_e},
+\]
+we have
+\[
+N\equiv \rho_e\pmod{c_e}.
+\]
+The range \(0\le \rho_e<c_e\) makes \(\rho_e\) exactly \(N\bmod c_e\).
+\end{proof}
+
+\section{Prime Frontier Residue}
+
+\begin{definition}[Prime shell state]
+For a prime \(p\), define its \(e\)-shell primitive state by
+\[
+\mathcal P_e(p)=(c_e(p),\kappa_e(p),\rho_e(p)).
+\]
+\end{definition}
+
+\begin{definition}[Normalized frontier residue]
+Define
+\[
+r_e(p)=\frac{\rho_e(p)}{c_e(p)}.
+\]
+\end{definition}
+
+\begin{definition}[Centered primitive imbalance]
+Define
+\[
+I_e(p)=\rho_e(p)-\frac12c_e(p).
+\]
+\end{definition}
+
+\begin{definition}[Cumulative prime frontier imbalance]
+Define
+\[
+S_e(x)=\sum_{p\le x} I_e(p)
+=
+\sum_{p\le x}
+\left(\rho_e(p)-\frac12c_e(p)\right).
+\]
+\end{definition}
+
+\begin{definition}[Natural variance scale and drift]
+Define
+\[
+V_e(x)=\sum_{p\le x} c_e(p)^2
+\]
+and
+\[
+D_e(x)=\frac{S_e(x)}{\sqrt{V_e(x)}}.
+\]
+\end{definition}
+
+The quantity \(S_e(x)\) is the basic prime frontier error term. The conjectural square-root statement is that \(D_e(x)\) remains bounded as \(x\) grows.
+
+\section{Global Empirical Balance}
+
+This section records prime frontier balance data for powers
+\[
+e\in\{2,3,4,5,6,8,10\}.
+\]
+
+\subsection*{Test up to \(x=200{,}000\)}
+
+Prime count: \(17{,}984\).
+
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+\(e\) & mean \(r_e\) & \(S_e(x)\) & \(\sqrt{V_e(x)}\) & \(D_e(x)\)\\
+\midrule
+2 & 0.501653 & 5540.0 & 41284.86 & 0.134\\
+3 & 0.501751 & 1597.5 & 5886.93 & 0.271\\
+4 & 0.501505 & 402.5 & 2209.98 & 0.182\\
+5 & 0.500077 & 27.0 & 1219.79 & 0.022\\
+6 & 0.500170 & 57.5 & 814.17 & 0.071\\
+8 & 0.498647 & -18.5 & 487.39 & -0.038\\
+10 & 0.495033 & -96.0 & 362.63 & -0.265\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{Test up to \(x=1{,}000{,}000\)}
+
+Prime count: \(78{,}498\).
+
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+\(e\) & mean \(r_e\) & \(S_e(x)\) & \(\sqrt{V_e(x)}\) & \(D_e(x)\)\\
+\midrule
+2 & 0.500422 & 4426.5 & 193648.22 & 0.023\\
+3 & 0.500580 & 2349.0 & 21181.15 & 0.111\\
+4 & 0.500699 & 1165.5 & 6990.72 & 0.167\\
+5 & 0.500450 & 480.0 & 3565.47 & 0.135\\
+6 & 0.500034 & 55.5 & 2246.80 & 0.025\\
+8 & 0.499710 & -16.5 & 1270.51 & -0.013\\
+10 & 0.498921 & -82.0 & 822.27 & -0.100\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{Test up to \(x=2{,}000{,}000\)}
+
+Prime count: \(148{,}933\).
+
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+\(e\) & mean \(r_e\) & \(S_e(x)\) & \(\sqrt{V_e(x)}\) & \(D_e(x)\)\\
+\midrule
+2 & 0.500990 & 144559.0 & 377858.87 & 0.383\\
+3 & 0.500488 & 5665.0 & 36851.17 & 0.154\\
+4 & 0.500117 & -167.0 & 11497.46 & -0.015\\
+5 & 0.500401 & 942.5 & 5677.70 & 0.166\\
+6 & 0.500148 & 246.5 & 3524.84 & 0.070\\
+8 & 0.499933 & 60.5 & 1902.46 & 0.032\\
+10 & 0.499419 & -92.5 & 1333.57 & -0.069\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{Test up to \(x=5{,}000{,}000\)}
+
+Prime count: \(348{,}513\).
+
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+\(e\) & mean \(r_e\) & \(S_e(x)\) & \(\sqrt{V_e(x)}\) & \(D_e(x)\)\\
+\midrule
+2 & 0.500870 & 411826.0 & 915472.67 & 0.450\\
+3 & 0.500733 & 32617.0 & 76705.77 & 0.425\\
+4 & 0.500159 & 1340.5 & 22211.06 & 0.060\\
+5 & 0.499876 & -1009.5 & 10495.09 & -0.096\\
+6 & 0.500063 & 245.0 & 6317.25 & 0.039\\
+8 & 0.499994 & 108.5 & 3286.98 & 0.033\\
+10 & 0.499770 & -66.5 & 2229.73 & -0.030\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{Test up to \(x=100{,}000{,}000\)}
+
+Prime count: \(5{,}761{,}455\).
+
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+\(e\) & mean \(r_e\) & \(S_e(x)\) & \(\sqrt{V_e(x)}\) & \(D_e(x)\)\\
+\midrule
+2 & 0.500203 & 5760502.5 & 16708450 & 0.345\\
+3 & 0.499942 & -172508.0 & 851006 & -0.203\\
+4 & 0.500068 & 19140.5 & 192737 & 0.099\\
+5 & 0.499971 & -6079.5 & 78846 & -0.077\\
+6 & 0.499958 & -4747.5 & 43276 & -0.110\\
+8 & 0.500028 & 1498.0 & 19982 & 0.075\\
+10 & 0.500000 & 309.0 & 12708 & 0.024\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{Test up to \(x=1{,}000{,}000{,}000\)}
+
+Prime count: \(50{,}847{,}534\).
+
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+\(e\) & mean \(r_e\) & \(S_e(x)\) & \(\sqrt{V_e(x)}\) & \(D_e(x)\)\\
+\midrule
+2 & 0.500027 & 3960042.0 & 157284600 & 0.025\\
+3 & 0.499982 & -269031.5 & 5459519 & -0.049\\
+4 & 0.500007 & 31311.5 & 1022353 & 0.031\\
+5 & 0.499991 & -19593.0 & 373711 & -0.052\\
+6 & 0.500022 & 29666.5 & 190462 & 0.156\\
+8 & 0.500008 & 4699.0 & 81207 & 0.058\\
+10 & 0.500007 & 2412.5 & 47392 & 0.051\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+At \(10^9\), the normalized drift remains small for every tested shell power.
+
+\section{Composite Closure Bias}
+
+The prime data should be compared against odd composites and all odds. Empirical tests through \(10^8\) show that odd composites do not remain centered. They drift below the midpoint, and the negative drift strengthens as shell power increases.
+
+For \(x=100{,}000{,}000\), the odd-composite means and normalized drifts were:
+
+\begin{center}
+\begin{tabular}{rrr}
+\toprule
+\(e\) & odd-composite mean \(r_e\) & composite drift\\
+\midrule
+2 & 0.499860 & -0.653\\
+3 & 0.499088 & -5.180\\
+4 & 0.496138 & -23.626\\
+5 & 0.490695 & -58.855\\
+6 & 0.483569 & -105.330\\
+8 & 0.453775 & -310.741\\
+10 & 0.440827 & -364.329\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+This motivates the interpretation:
+\[
+\text{prime}=\text{frontier balance},
+\qquad
+\text{composite}=\text{closure bias}.
+\]
+The word ``bias'' here is empirical and descriptive. It indicates that composites have internal multiplicative channels that can pull the frontier residue away from the balanced midpoint.
+
+\section{Prime Frontier Balance Conjecture}
+
+\begin{conjecture}[Prime Frontier Balance]
+For fixed \(e\ge2\),
+\[
+S_e(x)
+=
+\sum_{p\le x}
+\left(\rho_e(p)-\frac12c_e(p)\right)
+=
+O\!\left(
+\sqrt{\sum_{p\le x}c_e(p)^2}
+\right).
+\]
+Equivalently,
+\[
+D_e(x)=
+\frac{S_e(x)}{\sqrt{V_e(x)}}=O(1).
+\]
+\end{conjecture}
+
+This conjecture says that prime frontier imbalance exhibits square-root cancellation relative to its primitive measurement scale.
+
+\section{Residue-Class Frontier Sums}
+
+To refine the global balance, separate primes by reduced residue class.
+
+\begin{definition}[Residue-class frontier sum]
+For modulus \(q\) and reduced residue class \(a\pmod q\), define
+\[
+S_e(x;q,a)
+=
+\sum_{\substack{p\le x\\p\equiv a\!\!\!\pmod q}}
+\left(
+\rho_e(p)-\frac12c_e(p)
+\right).
+\]
+\end{definition}
+
+\begin{definition}[Residue-class variance scale]
+Define
+\[
+V_e(x;q,a)
+=
+\sum_{\substack{p\le x\\p\equiv a\!\!\!\pmod q}}
+c_e(p)^2.
+\]
+\end{definition}
+
+The global sum is recovered by adding over reduced residue classes, up to the finitely many primes dividing \(q\):
+\[
+S_e(x)\approx \sum_{a\in(\mathbb Z/q\mathbb Z)^\times} S_e(x;q,a).
+\]
+
+\section{Mirror-Phase Cancellation}
+
+The global balance of primes is not merely random pooled centering. Individual residue classes can carry large structured drift, but mirror pairs cancel.
+
+\begin{definition}[Mirror-balance residual]
+For a reduced residue class \(a\pmod q\), define
+\[
+M_e(x;q,a)
+=
+S_e(x;q,a)+S_e(x;q,-a).
+\]
+\end{definition}
+
+\begin{definition}[Primitive phase charge]
+Define
+\[
+\Phi_e(x;q,a)
+=
+S_e(x;q,a)-S_e(x;q,-a).
+\]
+\end{definition}
+
+The mirror residual \(M_e\) measures how well the pair cancels back to frontier balance. The phase charge \(\Phi_e\) measures the anti-symmetric component.
+
+For \(q=30\), \(e=10\), and \(x=10^9\), the mirror pairs give:
+
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+Pair \((a,-a)\) & mean \(a\) & mean \(-a\) & drift \(a\) & drift \(-a\) & pair drift\\
+\midrule
+\((1,29)\) & 0.405325 & 0.594709 & -208.596 & 208.705 & 0.089\\
+\((7,23)\) & 0.416865 & 0.583152 & -186.738 & 186.788 & 0.034\\
+\((11,19)\) & 0.560074 & 0.439927 & 143.031 & -143.011 & 0.024\\
+\((13,17)\) & 0.428368 & 0.571607 & -164.948 & 164.887 & -0.045\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The individual classes carry large drift, but mirror pairs cancel almost exactly.
+
+\begin{conjecture}[Mirror-Phase Balance]
+For fixed \(e\ge2\), modulus \(q\), and reduced residue class \(a\pmod q\),
+\[
+M_e(x;q,a)
+=
+O\!\left(
+\sqrt{V_e(x;q,a)+V_e(x;q,-a)}
+\right).
+\]
+\end{conjecture}
+
+The data indicate that \(M_e\) is small even when \(\Phi_e\) is large.
+
+\section{Even/Odd Decomposition under \(a\mapsto -a\)}
+
+For a fixed modulus \(q\), the residue-class frontier signal can be decomposed into its even and odd parts under the involution
+\[
+a\mapsto -a\pmod q.
+\]
+
+The even component is represented by
+\[
+M_e(x;q,a)=S_e(x;q,a)+S_e(x;q,-a),
+\]
+while the odd component is represented by
+\[
+\Phi_e(x;q,a)=S_e(x;q,a)-S_e(x;q,-a).
+\]
+
+For \(q=30\), \(e=10\), and \(x=10^9\), the measured energy split was:
+
+\[
+\text{even energy fraction}=0.00000005,
+\]
+\[
+\text{odd energy fraction}=0.99999995.
+\]
+
+Equivalently, the odd/even energy ratio was approximately
+\[
+21{,}423{,}452.82.
+\]
+
+Thus the residue-class signal is almost entirely anti-symmetric under \(a\mapsto -a\). This motivates studying \(\Phi_e\) as a structured primitive phase charge rather than as random noise.
+
+\section{Root-Shell Refinement}
+
+The phase charge becomes clearer when decomposed by the actual active shell root
+\[
+c=\lfloor p^{1/e}\rfloor.
+\]
+
+\begin{definition}[Root-refined residue-class frontier sum]
+Define
+\[
+S_e(x;q,a,c)
+=
+\sum_{\substack{p\le x\\p\equiv a\!\!\!\pmod q\\ \lfloor p^{1/e}\rfloor=c}}
+\left(
+\rho_e(p)-\frac12c
+\right).
+\]
+\end{definition}
+
+\begin{definition}[Root-refined prime count]
+Define
+\[
+N_e(x;q,a,c)
+=
+\#\left\{
+p\le x:
+p\equiv a\pmod q,\,
+\lfloor p^{1/e}\rfloor=c
+\right\}.
+\]
+\end{definition}
+
+Then
+\[
+S_e(x;q,a)=\sum_c S_e(x;q,a,c).
+\]
+
+For high powers such as \(e=10\), the active roots are small even when \(x\) is large. For example, at \(x=10^9\),
+\[
+\lfloor (10^9)^{1/10}\rfloor=7.
+\]
+Thus for \(e=10\), all primes up to \(10^9\) lie in only the root shells
+\[
+c=1,2,3,4,5,6,7.
+\]
+
+\section{CRT/Root-Shell Main Term}
+
+The large phase charge is mostly forced by finite congruence geometry. For fixed \(q,a,c\), consider residues modulo
+\[
+L=\operatorname{lcm}(q,c).
+\]
+Among residues \(r\bmod L\) satisfying
+\[
+r\equiv a\pmod q,
+\qquad
+\gcd(r,L)=1,
+\]
+compute the average centered frontier residue
+\[
+\mu(q,a,c)
+=
+\operatorname{Avg}
+\left(
+r\bmod c-\frac12c
+\right).
+\]
+
+\begin{definition}[CRT/root-shell main term]
+Define the finite CRT/root-shell main term by
+\[
+\mu(q,a,c)N_e(x;q,a,c).
+\]
+\end{definition}
+
+\begin{definition}[Prime-specific root-shell residual]
+Define
+\[
+E_e(x;q,a,c)
+=
+S_e(x;q,a,c)-\mu(q,a,c)N_e(x;q,a,c).
+\]
+\end{definition}
+
+Thus
+\[
+S_e(x;q,a,c)
+=
+\mu(q,a,c)N_e(x;q,a,c)+E_e(x;q,a,c).
+\]
+
+The first term is finite boundary geometry. The second term is the prime-specific residual.
+
+\section{Empirical CRT Main-Term Decomposition}
+
+For \(q=30\), \(e=10\), \(x=10^9\), the observed mirror phase charges are almost completely explained by the CRT/root-shell main term.
+
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+Pair & observed \(\Phi\) & CRT-predicted \(\Phi\) & residual & residual/observed\\
+\midrule
+\((1,29)\) & \(-6992063.0\) & \(-6993380.5\) & \(1317.5\) & \(0.0188\%\)\\
+\((7,23)\) & \(-6258921.0\) & \(-6259220.5\) & \(299.5\) & \(0.0048\%\)\\
+\((11,19)\) & \(4792706.5\) & \(4790722.5\) & \(1984.0\) & \(0.0414\%\)\\
+\((13,17)\) & \(-5526565.5\) & \(-5525846.0\) & \(-719.5\) & \(0.0130\%\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The large structured phase charge is therefore not unexplained noise. It is almost entirely a local finite boundary charge.
+
+\section{Root-Shell Source of the Phase Charge}
+
+At \(e=10\) and \(x=10^9\), the active roots are
+\[
+c=1,2,3,4,5,6,7.
+\]
+For \(q=30\), the dominant phase charge comes from the roots that interact strongly with \(30\), especially
+\[
+c=3,\qquad c=5,\qquad c=6.
+\]
+
+Summing across all \(q=30\) mirror pairs at \(x=10^9\) gives:
+
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+\(c\) & observed odd charge & CRT-predicted odd charge & residual\\
+\midrule
+1 & \(-0.5\) & \(-0.5\) & \(0.0\)\\
+2 & \(0.0\) & \(0.0\) & \(0.0\)\\
+3 & \(-19017.5\) & \(-19017.5\) & \(0.0\)\\
+4 & \(86.0\) & \(0.0\) & \(86.0\)\\
+5 & \(-2203504.5\) & \(-2203504.5\) & \(0.0\)\\
+6 & \(-11765202.0\) & \(-11765202.0\) & \(0.0\)\\
+7 & \(2795.5\) & \(0.0\) & \(2795.5\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The main charge at \(c=3,5,6\) is exactly explained by CRT/root-shell geometry. Since \(7\) is coprime to \(30\), the CRT center predicts no phase charge at \(c=7\); the remaining \(c=7\) signal is therefore a prime-distribution residual rather than a forced wheel artifact. Even there, the residual remains small on the natural variance scale.
+
+\section{Residual Square-Root Cancellation}
+
+The refined object of study is no longer the raw phase charge. The raw charge contains a deterministic finite main term. The prime-distribution object is the residual after subtracting that term.
+
+\begin{conjecture}[Root-Shell Residual Square-Root Cancellation]
+For fixed \(e,q,a,c\),
+\[
+E_e(x;q,a,c)
+=
+O\!\left(c\sqrt{N_e(x;q,a,c)}\right).
+\]
+\end{conjecture}
+
+Equivalently, after summing over active root shells,
+\[
+\sum_c E_e(x;q,a,c)
+=
+O\!\left(
+\sqrt{
+\sum_c N_e(x;q,a,c)c^2
+}
+\right).
+\]
+
+This is the most precise RH/GRH-facing conjecture in the paper. It states that, once the finite CRT/root-shell main term is removed, the remaining prime-specific frontier error is square-root small.
+
+\section{Relation to Fermat}
+
+Fermat factorization writes
+\[
+N=A^2-B^2=(A-B)(A+B).
+\]
+This places factoring inside a square-centered coordinate frame near
+\[
+\sqrt N.
+\]
+In primitive-shell language, this is the shell
+\[
+c_2(N)=\lfloor\sqrt N\rfloor.
+\]
+The associated frontier residue is
+\[
+\rho_2(N)=N\bmod \lfloor\sqrt N\rfloor.
+\]
+
+Fermat identifies the first coordinate boundary. Primitive measurement studies the frontier residue left after that boundary is completed, then generalizes to higher power shells. Thus Fermat's method is not discarded; it is reinterpreted as the first coordinate-shell case of a broader primitive frontier framework.
+
+\section{RH/GRH-Facing Bridge}
+
+The classical Riemann Hypothesis is equivalent to square-root-scale control of prime-counting error terms. Generalized RH similarly controls prime distribution in arithmetic progressions and character sums.
+
+Prime Frontier Balance proposes a discrete primitive error term:
+\[
+S_e(x)=
+\sum_{p\le x}
+\left(
+\rho_e(p)-\frac12c_e(p)
+\right).
+\]
+The mirror-phase refinement separates this by residue class:
+\[
+S_e(x;q,a)
+=
+\sum_{\substack{p\le x\\p\equiv a\!\!\!\pmod q}}
+\left(
+\rho_e(p)-\frac12c_e(p)
+\right).
+\]
+The root-shell refinement subtracts the finite CRT/root-shell main term:
+\[
+E_e(x;q,a,c)
+=
+S_e(x;q,a,c)-\mu(q,a,c)N_e(x;q,a,c).
+\]
+
+The central bridge problem is:
+
+\[
+\boxed{
+\text{Determine whether RH/GRH implies, is implied by, or is independent from}
+}
+\]
+\[
+\boxed{
+\text{square-root cancellation of the residual }E_e(x;q,a,c).
+}
+\]
+
+The most plausible connection is through weighted prime sums in arithmetic progressions. The frontier residue function is a bounded arithmetic weight on each root shell, and after subtracting its local CRT mean, the remaining residual resembles a centered prime-distribution error term.
+
+\section{Conjecture Hierarchy}
+
+The framework yields the following hierarchy.
+
+\begin{enumerate}[label=\textbf{C\arabic*.}]
+\item \textbf{Prime Frontier Balance.}
+\[
+S_e(x)
+=
+O\!\left(
+\sqrt{\sum_{p\le x}c_e(p)^2}
+\right).
+\]
+
+\item \textbf{Mirror-Phase Balance.}
+\[
+M_e(x;q,a)
+=
+O\!\left(
+\sqrt{V_e(x;q,a)+V_e(x;q,-a)}
+\right).
+\]
+
+\item \textbf{CRT/Root-Shell Main-Term Decomposition.}
+\[
+S_e(x;q,a,c)
+=
+\mu(q,a,c)N_e(x;q,a,c)+E_e(x;q,a,c).
+\]
+
+\item \textbf{Residual Square-Root Cancellation.}
+\[
+E_e(x;q,a,c)
+=
+O\!\left(c\sqrt{N_e(x;q,a,c)}\right).
+\]
+
+\item \textbf{RH/GRH Bridge.}
+Determine whether residual square-root cancellation is a consequence of, equivalent to, or independent from RH/GRH-type prime error estimates.
+\end{enumerate}
+
+\section{Future Work}
+
+The next research steps are:
+
+\begin{enumerate}
+\item Extend computations beyond \(10^9\).
+\item Test additional shell powers \(e\).
+\item Test larger wheel moduli such as \(60\), \(210\), and \(2310\).
+\item Compare primes, odd composites, all odds, and random odd samples at larger scales.
+\item Track
+\[
+D_e(x)=\frac{S_e(x)}{\sqrt{V_e(x)}}
+\]
+over logarithmic cutoffs.
+\item Track mirror-pair drift
+\[
+\frac{M_e(x;q,a)}
+{\sqrt{V_e(x;q,a)+V_e(x;q,-a)}}.
+\]
+\item Track primitive phase charge
+\[
+\Phi_e(x;q,a).
+\]
+\item Track residuals
+\[
+E_e(x;q,a,c)
+\]
+after subtracting the CRT/root-shell main term.
+\item Express the residual as a weighted prime sum and compare it with known RH/GRH-equivalent error estimates.
+\end{enumerate}
+
+\section{Conclusion}
+
+The frontier residue
+\[
+\rho_e(p)=p\bmod \lfloor p^{1/e}\rfloor
+\]
+provides a discrete primitive measurement of prime position relative to completed lower power shells.
+
+Empirically, primes remain globally centered near
+\[
+\frac12
+\]
+inside the root-bounded frontier channel, while odd composites drift downward into closure-bias. Separating primes into reduced residue classes reveals large mirror-opposed phase charges. Decomposing those charges by active root shell shows that the large structured component is almost entirely a finite CRT/root-shell main term.
+
+Thus the refined structure is:
+\[
+\boxed{
+\text{global half-balance}
+=
+\text{mirror-phase cancellation}
++
+\text{CRT/root-shell main terms}
++
+\text{small prime residual}.
+}
+\]
+
+The proposed RH/GRH-facing object is not the raw frontier imbalance but the residual
+\[
+E_e(x;q,a,c)
+=
+S_e(x;q,a,c)-\mu(q,a,c)N_e(x;q,a,c).
+\]
+The central open theorem is whether this residual satisfies square-root cancellation for reasons equivalent or related to RH/GRH.
+
+In short:
+\[
+\boxed{
+\text{coordinate shell}
+\rightarrow
+\text{frontier residue}
+\rightarrow
+\text{mirror phase}
+\rightarrow
+\text{finite main term}
+\rightarrow
+\text{prime residual}.
+}
+\]
+
+\end{document}

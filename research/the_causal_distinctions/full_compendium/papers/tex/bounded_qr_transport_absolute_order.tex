@@ -1,0 +1,920 @@
+\documentclass[11pt]{article}
+
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{longtable}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6em}
+\setlist[itemize]{leftmargin=1.5em,itemsep=0.25em,topsep=0.25em}
+\setlist[enumerate]{leftmargin=1.7em,itemsep=0.25em,topsep=0.25em}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{Bounded QR Transport of Absolute Order}
+\rhead{Joseph Fredrickson}
+\cfoot{\thepage}
+\setlength{\headheight}{14pt}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{status}[theorem]{Status}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\cQR}{\operatorname{cQR}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\ord}{\operatorname{ord}}
+
+\title{\textbf{Bounded Quotient--Remainder Transport of Absolute Order in $x$-Only Elliptic-Curve Doubling}\\
+\large Source/Public Determinant Closure, Sixth-Carrier Attachment, and a Finite Relative-Order State}
+\author{Joseph Fredrickson}
+\date{September 28, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We develop a quotient--remainder (QR) transport for a three-way absolute ordering state arising from integer lifts of elliptic-curve doubling.  Every reduction is retained as a full quotient--remainder decomposition; a zero remainder does not erase its quotient lane.
+
+The construction begins with a ternary source determinant carrier
+\[
+\Sigma_d=\sigma_dp^2+\tau_d,
+\qquad \sigma_d\in\{-1,0,1\},
+\]
+and the second public determinant level
+\[
+D_d^{(2)}=q_d^{(2)}p^2+R_d^{(2)}.
+\]
+A further $p$-QR decomposition exposes three $2\times2$ minors with bounded normalization carries.  In the sector
+\[
+|q_d^{(2)}|=|\kappa_d|=1,
+\]
+we prove the exact selector
+\[
+\sigma_d=q_d^{(2)}\kappa_d,
+\]
+and simultaneously show that the next normalization carry vanishes.  The same hypothesis produces two positive three-cell partitions of $p$.  Their relative displacement yields a six-state ordering carrier
+\[
+\mathcal O_d\in S_3.
+\]
+
+An independent attachment is supplied by the maximal sixth-power square/cube carrier
+\[
+C_d=c_d^6
+\]
+from the exact integer lift of the curve equation.  Its lifted doubling law gives
+\[
+R=CU-hV,
+\]
+with coupled QR closure
+\[
+hr_V+r_R=TC,
+\qquad
+Q_R+hQ_V+T=U.
+\]
+Cross-cancellation first reduces the useful sixth-carrier information to a bounded $16\times16$ pair and then to a relative-order state
+\[
+\mathfrak R_d=(\mathcal O_d,k_d,\epsilon_d),
+\qquad
+k_d\in[-15,15],\quad \epsilon_d\in\{-1,0,1\}.
+\]
+The numeric coordinates $(k,\epsilon)$ admit exact bounded one-doubling transport.  Restoring labelled rather than sorted edge differences yields an exact six-state ordering resolver once a bounded labelled QR packet is available.  On the supplied 17--22 bit cofactor-one controls this packet recovers the target absolute ordering on all $596/596$ strict one-doubling transitions.
+
+The remaining open problem is no longer the ordering algebra itself.  Attaching the labelled edge carries to the public doubling producer leaves a rank-two deformation whose total QR carry is ternary.  The next target is to eliminate this rank-two deformation using an independent public producer, naturally the coupled sixth-carrier relation $R=CU-hV$.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+\section{Purpose, scope, and proof status}
+
+This note consolidates a sequence of exact QR identities and exhaustive toy-curve experiments.  Three proof levels are kept separate throughout.
+
+\begin{enumerate}
+    \item \textbf{Exact algebraic statements.} These follow from integer equalities, determinant identities, centered QR bounds, and the lifted sixth-carrier equations.
+    \item \textbf{Exhaustive finite-control statements.} These are complete enumerations on the supplied 17--22 bit cofactor-one curves.
+    \item \textbf{Open public-attachment statements.} These concern whether the bounded labelled QR packet can be generated from the public doubling ledger without reconstructing hidden source edge data.
+\end{enumerate}
+
+No large-curve inversion claim is made here.  The result is a bounded transport and ordering-resolution framework together with a precise remaining attachment problem.
+
+\section{Constructive QR convention}
+
+Every reduction is represented by the full integer equality
+\[
+Z=QB+R.
+\]
+The quotient $Q$ and remainder $R$ are both retained state.  In particular, a zero remainder does not terminate the constructive state; its quotient lane remains part of the ledger.
+
+Centered QR with odd positive divisor $B$ is written
+\[
+Z=QB+R,
+\qquad
+-\frac B2<R\le \frac B2.
+\]
+Congruence may be used as a projected consequence, but it is not the operative state in the derivations below.
+
+The principal 17-bit control curve is
+\[
+p=65647,\qquad n=65173,\qquad G=(12976,52834),
+\]
+with $n-1=65{,}172$ nonidentity scalar positions.  Scaling controls use the supplied cofactor-one curves of bit lengths $17$ through $22$.
+
+\section{Source and public determinant packets}
+
+Set
+\[
+B=p^2.
+\]
+Let the source QR-remainder vector be
+\[
+S_d=(R_{1,d},R_{2,d}),
+\]
+and define its adjacent determinant
+\begin{equation}
+\boxed{
+\Sigma_d
+=
+R_{1,d}R_{2,d+1}
+-
+R_{2,d}R_{1,d+1}
+=
+\sigma_dB+\tau_d.
+}
+\label{eq:sigma}
+\end{equation}
+Because each source remainder lies in $[0,p)$,
+\[
+|\Sigma_d|<p^2,
+\]
+so centered $B$-QR gives
+\[
+\boxed{\sigma_d\in\{-1,0,1\}.}
+\]
+
+The public determinant hierarchy begins with
+\[
+D_d^{(1)}=q_d^{(1)}B+R_d^{(1)}
+\]
+and
+\begin{equation}
+D_d^{(2)}
+=
+q_d^{(1)}R_{d+1}^{(1)}
+-
+R_d^{(1)}q_{d+1}^{(1)}
+=
+q_d^{(2)}B+R_d^{(2)}.
+\label{eq:D2}
+\end{equation}
+
+Cross-cancel the common $B$-column:
+\begin{align}
+\Xi_d
+&:=\sigma_dD_d^{(2)}-q_d^{(2)}\Sigma_d\notag\\
+&=\sigma_dR_d^{(2)}-q_d^{(2)}\tau_d.
+\label{eq:Xi}
+\end{align}
+The entire $p^2$ producer has disappeared.
+
+\section{One boundary lower: the three minors}
+
+Write full centered $p$-QR decompositions
+\[
+\tau_d=a_dp+t_d,
+\qquad
+-\frac p2<t_d\le\frac p2,
+\]
+\[
+R_d^{(2)}=h_dp+s_d,
+\qquad
+-\frac p2<s_d\le\frac p2.
+\]
+For compactness write $q_d=q_d^{(2)}$ and define
+\begin{equation}
+A_d:=\sigma_dh_d-q_da_d,
+\label{eq:Aminor}
+\end{equation}
+\begin{equation}
+C_d:=\sigma_ds_d-q_dt_d,
+\label{eq:Cminor}
+\end{equation}
+\begin{equation}
+\Omega_d:=a_ds_d-h_dt_d.
+\label{eq:Ominor}
+\end{equation}
+Then
+\[
+\Xi_d=pA_d+C_d.
+\]
+Retain centered $p$-QR:
+\begin{equation}
+A_d=\kappa_dp+\alpha_d,
+\label{eq:Aqr}
+\end{equation}
+\begin{equation}
+C_d=c_dp+\epsilon_d,
+\label{eq:Cqr}
+\end{equation}
+\begin{equation}
+\Omega_d=\omega_dp+\varpi_d.
+\label{eq:Oqr}
+\end{equation}
+On the complete 17-bit control,
+\[
+\kappa_d,c_d\in\{-1,0,1\}.
+\]
+
+The three minors satisfy the exact Pl\"ucker identities
+\begin{equation}
+\boxed{
+\sigma_d\Omega_d-a_dC_d+t_dA_d=0,
+}
+\label{eq:plucker1}
+\end{equation}
+\begin{equation}
+\boxed{
+q_d\Omega_d-h_dC_d+s_dA_d=0.
+}
+\label{eq:plucker2}
+\end{equation}
+
+Retaining the intermediate zero-remainder QR quotients and eliminating the wide $\omega_d$ gives
+\begin{equation}
+\boxed{
+\sigma_d\lambda_{q,d}-q_d\lambda_{\sigma,d}
+=
+\kappa_d\epsilon_d-c_d\alpha_d.
+}
+\label{eq:lambda-elim}
+\end{equation}
+Define
+\[
+\Delta_d:=\kappa_d\epsilon_d-c_d\alpha_d.
+\]
+Since $\kappa_d,c_d\in\{-1,0,1\}$ and $\alpha_d,\epsilon_d$ are centered,
+\[
+|\Delta_d|\le p-1.
+\]
+Thus
+\begin{equation}
+\Delta_d=\delta_dp+\rho_d,
+\qquad
+\boxed{\delta_d\in\{-1,0,1\}}.
+\label{eq:delta}
+\end{equation}
+
+\section{Exact source-sector selector}
+
+\begin{theorem}[Ternary source selector]
+Assume
+\[
+|q_d|=|\kappa_d|=1.
+\]
+Then
+\begin{equation}
+\boxed{\sigma_d=q_d\kappa_d.}
+\label{eq:sigma-selector}
+\end{equation}
+Moreover,
+\begin{equation}
+\boxed{\delta_d=0.}
+\label{eq:delta-zero}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Suppress the index $d$.  From
+\[
+\sigma h-qa=\kappa p+\alpha
+\]
+and the centered bounds, $\sigma=0$ is impossible because the left side would have magnitude at most $(p-1)/2$ while the right side, with $|\kappa|=1$, has magnitude at least $(p+1)/2$.
+
+Thus $\sigma\in\{-1,1\}$.  Since $|\Sigma|<p^2$ and $\Sigma=\sigma p^2+\tau$ is centered, one has $\sigma\tau<0$.  From $\tau=ap+t$ with centered $t$, this implies
+\[
+\sigma a\le0.
+\]
+Assume for contradiction that $\sigma=-q\kappa$.  Multiplying
+\[
+\sigma h-qa=\kappa p+\alpha
+\]
+by $\kappa$ gives
+\[
+-qh-q\kappa a=p+\kappa\alpha.
+\]
+The sign condition gives $-q\kappa a\le0$, so the left side is at most $(p-1)/2$, while the right side is at least $(p+1)/2$.  Contradiction.  Therefore $\sigma=q\kappa$.
+
+The same sign resolution yields the positive partition in Section~\ref{sec:partitions}.  Substituting those signs into $\Delta=\kappa\epsilon-c\alpha$ shows that $\Delta$ remains in the centered $p$-interval, hence $\delta=0$.
+\end{proof}
+
+The scaling audit over bits $17$--$22$ found zero violations among $10{,}642$ qualifying events.  That audit is empirical; equation~\eqref{eq:sigma-selector} itself is proved above.
+
+\section{Positive $p$-partitions and the six-state ordering carrier}
+\label{sec:partitions}
+
+Under $|q|=|\kappa|=1$ and $\sigma=q\kappa$, equation~\eqref{eq:Aqr} can be rewritten
+\begin{equation}
+\boxed{
+-\sigma a+qh-\kappa\alpha=p.
+}
+\label{eq:partition1signed}
+\end{equation}
+All three terms are positive, so
+\begin{equation}
+\boxed{|a|+|h|+|\alpha|=p.}
+\label{eq:partition1}
+\end{equation}
+Whenever $|c|=1$, the lower QR layer similarly gives
+\begin{equation}
+\boxed{|t|+|s|+|\epsilon|=p.}
+\label{eq:partition2}
+\end{equation}
+
+Define
+\[
+(x,z,u):=(|a|,|h|,|\alpha|),
+\qquad
+(r,v,e):=(|t|,|s|,|\epsilon|).
+\]
+Then
+\[
+x+z+u=p,
+\qquad
+r+v+e=p.
+\]
+The relative displacement
+\begin{equation}
+D_1=r-x,
+\qquad
+D_2=v-z,
+\qquad
+D_3=e-u
+\label{eq:displacement}
+\end{equation}
+satisfies
+\begin{equation}
+\boxed{D_1+D_2+D_3=0.}
+\label{eq:zerosum}
+\end{equation}
+
+Define
+\[
+A:=\sigma\lambda_\sigma,
+\qquad
+W:=\omega,
+\qquad
+Q:=q\lambda_q.
+\]
+Then the determinant triangle gives
+\begin{equation}
+\boxed{W-A=cD_1,}
+\label{eq:WA}
+\end{equation}
+\begin{equation}
+\boxed{Q-W=cD_2,}
+\label{eq:QW}
+\end{equation}
+\begin{equation}
+\boxed{A-Q=cD_3.}
+\label{eq:AQ}
+\end{equation}
+Thus the strict signs of these three differences determine one of six absolute orderings
+\begin{equation}
+\boxed{\mathcal O_d\in S_3.}
+\label{eq:Ostate}
+\end{equation}
+All six states occur on the tested controls.
+
+\section{Independent sixth-power carrier}
+
+The independent attachment comes from the square/cube decomposition of the lifted curve point.  Write
+\[
+x_d=a_d^2s_d,
+\qquad
+|\widetilde y_d|=b_d^3t_d,
+\]
+with maximal square and cube roots and
+\[
+c_d=\gcd(a_d,b_d),
+\qquad
+C_d=c_d^6.
+\]
+The exact sixth-carrier normalization is
+\begin{equation}
+\boxed{C_d\Delta_d-pq_d=7.}
+\label{eq:sixthnorm}
+\end{equation}
+Combining it with the exact lifted $x$-only doubling law removes the universal curve constant and gives
+\begin{equation}
+\boxed{R=CU-hV.}
+\label{eq:RCUhV}
+\end{equation}
+If
+\[
+R=Q_RC+r_R,
+\qquad
+V=Q_VC+r_V,
+\]
+then the target QR closes through
+\begin{equation}
+\boxed{hr_V+r_R=TC,}
+\label{eq:smallcarry}
+\end{equation}
+\begin{equation}
+\boxed{Q_R+hQ_V+T=U.}
+\label{eq:largecarry}
+\end{equation}
+These identities are exact and independent of the relative-order determinant construction.
+
+For true $C=64$ on the 17-bit control, the observed target remainder alphabet is
+\[
+r_V\in\{0,1,16,17,33,49\}.
+\]
+Later fixed-$64$ probes are not to be confused with that true-carrier alphabet.
+
+\section{From the sixth probe to a $16\times16$ carrier}
+
+QR each displacement coordinate by $64$:
+\begin{equation}
+D_i=64\mu_i+\nu_i,
+\qquad
+-32<\nu_i\le32.
+\label{eq:D64}
+\end{equation}
+When the total carry is zero,
+\[
+\mu_1+\mu_2+\mu_3=0,
+\qquad
+\nu_1+\nu_2+\nu_3=0.
+\]
+The three oriented area determinants coincide:
+\begin{equation}
+\boxed{
+J
+=
+\mu_1\nu_2-\nu_1\mu_2
+=
+\mu_2\nu_3-\nu_2\mu_3
+=
+\mu_3\nu_1-\nu_3\mu_1.
+}
+\label{eq:J}
+\end{equation}
+Cross-cancellation with a fixed sixth remainder $r_V$ gives
+\begin{equation}
+\boxed{
+\nu_2\Theta_1-\nu_1\Theta_2=-r_VJ.
+}
+\label{eq:rJ}
+\end{equation}
+Thus the sixth remainder multiplies a genuine oriented area carrier.
+
+One actual doubling gives the bounded pair closure
+\begin{equation}
+\boxed{
+r_{2d}+w_d=64b_d+\rho_d,
+\qquad
+b_d\in\{0,1\}.
+}
+\label{eq:64pair}
+\end{equation}
+The signed reduction
+\[
+\widehat r_{2d}=\rho_d-w_d=r_{2d}-64b_d
+\]
+by itself loses most of the observed six-state transport.  The useful information lies in the pair $(r_{2d},w_d)$.
+
+Write
+\[
+r_{2d}=4u+r_0,
+\qquad
+w_d=4v+w_0.
+\]
+Since the producer on the right side of the relevant transition contains an explicit factor $4$,
+\[
+r_0+w_0=4e,
+\qquad
+ e\in\{0,1\}.
+\]
+Writing $\rho_d=4\tau_d$ gives the exact $16$-cell closure
+\begin{equation}
+\boxed{u+v+e=16b+\tau.}
+\label{eq:16closure}
+\end{equation}
+On the repeated held-out cross-curve states, the pair $(u,v)$ retained substantially more absolute-order information than either cell or their sum separately.
+
+\section{Relative-order QR carrier}
+
+Let the current strict ordering be
+\[
+X_0<X_1<X_2,
+\qquad
+\{X_0,X_1,X_2\}=\{A,W,Q\}.
+\]
+Define
+\[
+g_1=X_1-X_0,
+\qquad
+ g_2=X_2-X_1,
+\]
+and
+\[
+L=g_1+g_2.
+\]
+From the bounded row $(u,v)$ form
+\begin{equation}
+\boxed{\mathcal K=ug_2-vg_1.}
+\label{eq:Krel}
+\end{equation}
+Retain centered $L$-QR:
+\begin{equation}
+\boxed{
+\mathcal K=kL+\rho,
+\qquad
+-\frac L2<\rho\le\frac L2.
+}
+\label{eq:Kqr}
+\end{equation}
+Since $0\le u,v\le15$,
+\begin{equation}
+\boxed{k\in\{-15,\ldots,15\}.}
+\label{eq:kbound}
+\end{equation}
+Define
+\[
+\epsilon:=\sgn(\rho)\in\{-1,0,1\}.
+\]
+The bounded relative-order carrier is
+\begin{equation}
+\boxed{\mathfrak R_d=(\mathcal O_d,k_d,\epsilon_d).}
+\label{eq:Rstate}
+\end{equation}
+
+\section{Exact transport of $k$ and $\epsilon$}
+
+At two consecutive doubling states write
+\[
+\mathcal K_d=k_dL_d+\rho_d,
+\]
+\[
+\mathcal K_{2d}=k_{2d}L_{2d}+\rho_{2d}.
+\]
+Cross-cancel:
+\begin{equation}
+\mathcal X_d
+:=
+\mathcal K_dL_{2d}
+-
+\mathcal K_{2d}L_d.
+\label{eq:Xcross}
+\end{equation}
+The remainder cross-term is
+\[
+T_d
+=
+\rho_dL_{2d}
+-
+\rho_{2d}L_d.
+\]
+Retain centered $L_dL_{2d}$-QR:
+\begin{equation}
+T_d=\gamma_dL_dL_{2d}+\upsilon_d.
+\label{eq:gamma}
+\end{equation}
+Because both normalized remainders lie in centered half-cells,
+\begin{equation}
+\boxed{\gamma_d\in\{-1,0,1\}.}
+\label{eq:gammabound}
+\end{equation}
+Write likewise
+\[
+\mathcal X_d=\zeta_dL_dL_{2d}+\upsilon_d.
+\]
+Then
+\begin{equation}
+\boxed{k_{2d}=k_d+\gamma_d-\zeta_d.}
+\label{eq:ktransport}
+\end{equation}
+Thus the numeric quotient coordinate has exact bounded transport.
+
+For the sign coordinate define
+\[
+\eta_d:=\sgn(\upsilon_d).
+\]
+Most cases are determined by $(\gamma_d,\epsilon_d,\eta_d)$ alone.  The only remaining sector is resolved by the ternary comparator
+\begin{equation}
+\beta_d
+:=
+\sgn\left(
+|\rho_d|L_{2d}-|\upsilon_d|
+\right).
+\label{eq:beta}
+\end{equation}
+Hence
+\begin{equation}
+\boxed{
+(k_d,\epsilon_d)
++
+(\zeta_d,\gamma_d,\eta_d,\beta_d)
+\longmapsto
+(k_{2d},\epsilon_{2d})
+}
+\label{eq:numerictransport}
+\end{equation}
+is exact.
+
+On the $596$ strict one-doubling control transitions, the complete piecewise sign update had zero failures.
+
+\section{Restoring labelled edges resolves the six-state ordering}
+
+The sorted-gap construction stores the ordering label $\mathcal O$ but discards the labels of the three differences.  Restore
+\begin{equation}
+E_1=W-A,
+\qquad
+E_2=Q-W,
+\qquad
+E_3=A-Q,
+\label{eq:labelledE}
+\end{equation}
+so
+\[
+E_1+E_2+E_3=0.
+\]
+For a nonzero bounded row $(u,v)$ define
+\begin{equation}
+K_1=uE_2-vE_1,
+\label{eq:K1}
+\end{equation}
+\begin{equation}
+K_2=uE_3-vE_2,
+\label{eq:K2}
+\end{equation}
+\begin{equation}
+K_3=uE_1-vE_3.
+\label{eq:K3}
+\end{equation}
+Then
+\[
+K_1+K_2+K_3=0.
+\]
+Let
+\[
+N=u^2+uv+v^2.
+\]
+The transform is invertible on the zero-sum plane:
+\begin{equation}
+\boxed{NE_1=-(u+v)K_1-uK_2,}
+\label{eq:E1inv}
+\end{equation}
+\begin{equation}
+\boxed{NE_2=uK_1-vK_2,}
+\label{eq:E2inv}
+\end{equation}
+\begin{equation}
+\boxed{NE_3=vK_1+(u+v)K_2.}
+\label{eq:E3inv}
+\end{equation}
+Therefore the sign triple $(\sgn E_1,\sgn E_2,\sgn E_3)$ determines the complete absolute ordering.
+
+QR each labelled determinant by the current span $L$:
+\begin{equation}
+K_i=\kappa_iL+\rho_i.
+\label{eq:labelledQR}
+\end{equation}
+Since $K_1+K_2+K_3=0$, the quotient sum satisfies
+\[
+\kappa_1+\kappa_2+\kappa_3\in\{-1,0,1\}.
+\]
+The quotient triangle alone gives an exact sufficient sign certificate on a large fraction of states.  Retaining only the signs
+\[
+\sgn\rho_i\in\{-1,0,1\}
+\]
+resolves all six feasibility sectors whenever the row is nonzero.
+
+If the first base-$64$ digit row is $(0,0)$, the quotient lane is retained and the next base-$64$ digit row is used.  In the exhaustive strict-transition control, no case required more than one descent.
+
+\begin{status}[Empirical ordering-resolution result]
+Across the supplied 17--22 bit controls, the first nonzero retained base-$64$ digit row together with the labelled quotient triangle and only the signs of its three remainders recovered the target absolute ordering on
+\[
+\boxed{596/596}
+\]
+strict one-doubling transitions.
+\end{status}
+
+This is an exhaustive finite-control result.  The algebraic resolver is exact once the labelled packet is supplied; public generation of that packet remains the unresolved attachment problem.
+
+\section{Attaching the labelled edge carries to the public doubling producer}
+
+Let the current public digit row be $(u,v)$ and the target row be $(u',v')$.  Define
+\begin{equation}
+N=u^2+uv+v^2,
+\label{eq:Nnorm}
+\end{equation}
+\begin{equation}
+a=uu'+(u+v)v',
+\qquad
+b=uv'-vu',
+\qquad
+c=u'(u+v)+vv'.
+\label{eq:abc}
+\end{equation}
+These satisfy the exact norm identity
+\begin{equation}
+\boxed{
+ac+b^2
+=
+N\left(u'^2+u'v'+v'^2\right).
+}
+\label{eq:normidentity}
+\end{equation}
+
+The row change alone acts on the labelled determinant pair through
+\[
+\begin{pmatrix}
+a&b\\
+-b&c
+\end{pmatrix}.
+\]
+The difference between this public row transport and the true target edge is the deformation
+\begin{equation}
+\boxed{
+\Delta_1
+=
+NK_1'L-(aK_1+bK_2)L',
+}
+\label{eq:Delta1}
+\end{equation}
+\begin{equation}
+\boxed{
+\Delta_2
+=
+NK_2'L-(-bK_1+cK_2)L',
+}
+\label{eq:Delta2}
+\end{equation}
+\begin{equation}
+\Delta_3=-\Delta_1-\Delta_2.
+\label{eq:Delta3}
+\end{equation}
+
+For the labelled edge cross-carry
+\[
+X_i=K_iL'-K_i'L
+=\zeta_iLL'+\upsilon_i,
+\]
+the deformation gives, for example,
+\begin{equation}
+\boxed{
+N X_1
+=
+\bigl[(N-a)K_1-bK_2\bigr]L'
+-\Delta_1,
+}
+\label{eq:attach1}
+\end{equation}
+\begin{equation}
+\boxed{
+N X_2
+=
+\bigl[bK_1+(N-c)K_2\bigr]L'
+-\Delta_2.
+}
+\label{eq:attach2}
+\end{equation}
+Thus the edge carries $(\zeta_i,\gamma_i)$ are explicitly split into a public doubling-row contribution and a deformation contribution.
+
+Retain full centered QR of the deformation:
+\begin{equation}
+\Delta_i
+=
+\phi_iNLL'+\psi_i,
+\qquad
+-\frac{NLL'}2<\psi_i\le\frac{NLL'}2.
+\label{eq:phiQR}
+\end{equation}
+The quotients are bounded independently of $p$.  Since
+\[
+\Delta_1+\Delta_2+\Delta_3=0,
+\]
+the total quotient carry satisfies
+\begin{equation}
+\boxed{
+\Phi:=\phi_1+\phi_2+\phi_3\in\{-1,0,1\},
+}
+\label{eq:Phi}
+\end{equation}
+with
+\begin{equation}
+\boxed{
+\psi_1+\psi_2+\psi_3=-\Phi NLL'.
+}
+\label{eq:PsiClosure}
+\end{equation}
+
+\begin{status}[Exhaustive deformation audit]
+On the same $596$ strict one-doubling transitions, equations~\eqref{eq:normidentity}--\eqref{eq:PsiClosure} had zero failures.  The total deformation quotient $\Phi$ was ternary, while the individual deformation vector remained nearly phase-sized: $582$ distinct vectors were observed among $596$ transitions.
+\end{status}
+
+Thus repeated QR of the same public row producer is unlikely to eliminate the remaining attachment.  The unresolved information is explicitly rank two.
+
+\section{Current result and remaining obstruction}
+
+The present construction separates the problem into three layers.
+
+\subsection*{Exact algebraic layer}
+The following are exact:
+\begin{itemize}
+    \item the source/public minor construction;
+    \item the selector $|q|=|\kappa|=1\Rightarrow\sigma=q\kappa$;
+    \item the vanishing carry $\delta=0$ in that selector sector;
+    \item the two positive $p$-partitions;
+    \item the determinant-triangle identities;
+    \item bounded transport of $k$ and $\epsilon$;
+    \item invertibility of the labelled determinant transform;
+    \item the public-row deformation equations and ternary total deformation carry.
+\end{itemize}
+
+\subsection*{Exhaustive toy-control layer}
+The following are computational observations on the supplied 17--22 bit controls:
+\begin{itemize}
+    \item zero selector failures among $10{,}642$ qualifying events;
+    \item exact $596/596$ target-order reconstruction once the labelled QR packet is supplied;
+    \item zero failures in the public-row deformation identities;
+    \item a ternary total deformation carry, with the individual rank-two deformation remaining nearly phase-sized.
+\end{itemize}
+
+\subsection*{Open public-attachment layer}
+What is not yet established is a public, scale-independent construction of the complete labelled QR packet from the point/doubling ledger alone.  The current public producer reduces the missing information to
+\[
+\boxed{(\Delta_1,\Delta_2)},
+\]
+with $\Delta_3$ fixed by zero-sum closure and the total QR carry fixed to a ternary alphabet.
+
+\section{Next target}
+
+The public doubling-row producer has now been reduced to an explicit rank-two deformation.  The next step should therefore use a genuinely independent producer rather than QR-reducing the same row again.
+
+The natural independent frame is already available from the sixth-carrier construction:
+\[
+\boxed{R=CU-hV}
+\]
+with the full coupled QR packet
+\[
+\boxed{hr_V+r_R=TC,}
+\qquad
+\boxed{Q_R+hQ_V+T=U.}
+\]
+
+The next precise question is
+\[
+\boxed{
+\textbf{Can the independent coupled $(R,V)$ QR producer cross-cancel the rank-two deformation $(\Delta_1,\Delta_2)$ into bounded labelled carries?}
+}
+\]
+If yes, the final gap between the exact finite ordering resolver and a fully public bounded transport machine closes.
+
+\section{Conclusion}
+
+The source/public determinant construction and the independent sixth-power carrier can be combined into a finite QR transport whose numeric coordinates are exactly bounded under doubling.  In the sector $|q|=|\kappa|=1$, the source ternary carrier is determined exactly by $\sigma=q\kappa$, and the same event produces a positive three-cell partition of the field boundary.  A second partition yields a zero-sum displacement triangle and hence a six-state absolute ordering carrier.
+
+The sixth-carrier doubling law supplies an independent QR attachment.  After a sequence of exact cross-cancellations, the useful transport can be reduced to a bounded relative-order state and then to a labelled determinant packet.  Once that labelled packet is available, the absolute six-state ordering is algebraically recoverable.  Exhaustive tests on the supplied 17--22 bit controls recover all $596/596$ strict target orderings.
+
+The remaining obstacle is now sharply isolated: the public doubling-row producer leaves a rank-two deformation.  Its total carry is ternary, but its individual coordinates remain phase-sized.  The next step is therefore not further QR of the same producer, but cross-cancellation against the independent coupled sixth-carrier producer $R=CU-hV$.
+
+\begin{thebibliography}{9}
+
+\bibitem{sixthcarrier}
+Joseph Fredrickson,
+\emph{Sixth-Carrier Quotient--Remainder Closure in $x$-Only Elliptic-Curve Doubling: Exact Integer Identities and an Exhaustive 17-Bit Control},
+September 26, 2026.
+
+\bibitem{pca}
+Joseph Fredrickson,
+\emph{Primitive Constructive Algebra: A Pre-Coordinate Algebra of Closure, Projection, Boundary, and Causal Trace},
+Draft v0.4, 2026.
+
+\bibitem{midpoint}
+Joseph Fredrickson,
+\emph{Constructive Midpoint Scaling I: Recursive Mersenne Carrier Transport on secp256k1},
+August 2026.
+
+\bibitem{curves}
+Project data file,
+\texttt{curves\_qday.json},
+17--22 bit cofactor-one control curves.
+
+\end{thebibliography}
+
+\end{document}

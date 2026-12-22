@@ -1,0 +1,276 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array,longtable,enumitem,mathtools}
+\usepackage[letterpaper,margin=1.04in,headheight=15pt]{geometry}
+\usepackage{graphicx,xcolor,fancyhdr,microtype}
+\definecolor{ink}{HTML}{162F43}
+\definecolor{accent}{HTML}{006D69}
+\usepackage[colorlinks=true,linkcolor=accent,urlcolor=accent,citecolor=accent,bookmarksnumbered=true]{hyperref}
+\setlength{\emergencystretch}{4em}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\setcounter{tocdepth}{1}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.13}
+\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{accent}CAUSAL MATHEMATICS\quad / \quad \vol}
+\fancyhead[R]{\sffamily\small\color{ink}\shortname}
+\fancyfoot[L]{\small\sffamily Joseph Fredrickson\quad / \quad Integrated edition}
+\fancyfoot[R]{\sffamily\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\opening}[2]{\hypersetup{pdftitle={#1},pdfauthor={Joseph Fredrickson, research compiled with Codex}}\thispagestyle{empty}
+\noindent{\color{accent}\large\sffamily\bfseries CAUSAL MATHEMATICS\hfill PAPER \vol}\par
+\vspace{9mm}\noindent{\color{ink}\sffamily\bfseries\huge #1\par}
+\vspace{3mm}\noindent{\large\color{accent}#2\par}
+\vspace{4mm}\noindent\textbf{Joseph Fredrickson}\quad Original research\par
+\noindent{\small Integrated with Codex \quad 21 December 2026 \quad Private research edition}\par
+\noindent{\color{ink}\rule{\linewidth}{0.7pt}}\par}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+
+
+\def\vol{05}
+\def\shortname{Dynamic contact}
+\begin{document}
+\opening{Contact and Residual Propagation}{From witnessed absence to simultaneous constraints}
+\begin{abstract}
+Four whole triangles meet under prescribed translations. Which responses follow from contact, and which require additional information? We derive the first simultaneous event, retain the alternatives on each support and prove a three-inequality criterion for the specified family of continuations. An independent rational sweep of all six pairs finds 20 admissible cases among 1,440 trials. We compare this geometric calculation with a second construction in which certified closure of a finite source inventory permits an inference of shortage. The common requirement is an explicit account of which sources could still change the answer.
+\end{abstract}
+
+\section{What an absence records}
+A contact report names two sources, the properties examined, an observation interval and a method. Distinguish a witnessed contact, a witnessed absence and a pair that has yet to be examined. Preserve incompatible observations at one time as a conflict. If a later event changes a support, keep the earlier record with its time. Replacing it by the latest answer would erase evidence that a transition occurred.
+
+The v2.6--2.8 sequence moves from edge and vertex contact records to the first event under motion, then to inference from several contacts activated together. An edge contact \(E\) and a vertex contact \(V\) constrain motion differently. In particular a vertex can separate along more than one support. Turning its alternatives into simultaneous requirements can reject legal motions. Treating the alternatives as unrelated across different pairs can accept impossible motions.
+
+An elementary control illustrates the second risk. Give three sources two possible colors each and require unequal colors on each of their three pairings. Each color has a supporting partner on every incident pair. Yet the first two inequalities force equality on the third pair. Any inference from independent local tests to joint feasibility needs a proof about how their shared variables compose.
+
+
+
+\subsection{Observation and change are different records}
+For a named source port \(p\), retain two sets \(P_t(p)\) and
+\(A_t(p)\) of positive and negative witnesses at the same version
+and time. Empty sets on both sides mean unexamined. Only the first
+nonempty gives presence, only the second gives observed absence,
+and both nonempty give conflict. Combining same-time evidence by
+set union preserves its origin and is idempotent. This prevents
+repeated delivery of a single observation from becoming multiple
+independent observations.
+
+A transition from observed absence to contact requires an earlier
+negative witness, a later positive witness and a transport identifying
+the same port across the intervening history. An initially unseen
+port followed by a positive reading proves only the later state.
+Even a verified transition does not by itself date the first meeting.
+For that, the trajectory must rule out any earlier encounter. The
+four cases above implement the distinction in the v0.8 correction
+to signed occupancy.
+
+\section{Computing the next change of contact}
+Fix a finite family of intact equilateral triangles and one interval of
+constant translational velocity. In the aligned tiling a face has three
+complete edge neighbors and nine additional vertex neighbors. Indeed,
+at each corner five other sectors meet the face. Across the three
+corners there are fifteen incidences, with each of three edge neighbors
+counted twice. A local list of twelve neighbors answers a question
+about an existing packing. A remote moving triangle can reach the face
+before the next query. It must be included in the swept search even
+though it was absent from the local list. During translation a partial
+edge contact can occur away from a canonical neighbor position.
+
+\subsection{A finite event construction}
+A conservative procedure starts with all unordered source pairs. A
+faster search may omit a pair only with evidence of separation over
+the proposed interval. With \(m\) sources the unfiltered search has
+\(m(m-1)/2\) pairs. For each, take the three normalized support
+directions defined below. On one direction the two projected unit
+intervals have left endpoints differing by \(a+vt\). Contact or
+overlap on that direction requires
+\[
+ -1\le a+vt\le 1.
+\]
+For nonzero \(v\) the ordered endpoints are the lesser and greater of
+\((-1-a)/v\) and \((1-a)/v\). For zero speed the constraint either
+keeps the entire interval or rejects the pair. Intersect the three
+closed intervals with the time horizon. For a previously separated
+pair the earliest surviving endpoint is its first touch. A singleton is a touch confined to one instant of the observed interval. A strict overlap at the initial time is
+an invalid initial state for the rigid model.
+
+Group all pairs attaining the minimum first time before changing
+any velocity. Recompute existing contacts there. Retain source
+identities, direction labels, signed inequalities and the observations
+supporting the supplied velocity components. A tie in comparison
+time gives no order among causes. For rational times, cross products
+after making both denominators positive decide a tie exactly.
+A geometric proof of separation can justify excluding a pair from a
+constraint set without claiming that an observer inspected the pair.
+
+
+\subsection{An interval of contact need not contain penetration}
+Consider a nondegenerate closed window on which all six signed support
+inequalities are satisfied. A nonnegative affine gap that vanishes at
+an interior point must be constant zero, since a nonzero slope would
+make it negative on one side. Thus either some support remains tight
+throughout the window or all gaps are strictly positive at its
+midpoint. The first case permits sliding. The second witnesses
+positive interior overlap. A singleton window requires its own
+classification. This corrects the earlier rule that used duration
+alone.
+
+Use axial coordinates and upward and downward unit triangles \(U,D\)
+as defined in the next section. Fix \(A=U(0,0)\). With \(B=U(3,0)\)
+moving by \((-4,0)\) on \([0,1]\), two support differences are
+\(3-4t\) and one is zero. The window is \([1/2,1]\). Both endpoints
+are lawful touches but every interior time penetrates. With
+\(B=D(-3,-1)\) moving by \((3,0)\), two differences are
+\(-3+3t\) and the other is \(-1\). The window is \([2/3,1]\).
+The fixed tight direction gives a vertex touch, then partial edge
+contact and finally a complete edge. An endpoint-only test fails
+in the first experiment. A duration-only test fails in the second.
+
+\subsection{Propagating the resulting constraints}
+For each touching pair store a disjunction of its tight separating
+directions. Combine distinct pairs by conjunction. A bound can remove
+a direction only if that bound contradicts it. When one direction
+survives it becomes compulsory. For a cycle of required differences
+\(x_{i+1}-x_i\ge a_i\), with the final variable identified with the
+first, summation gives \(0\ge\sum_i a_i\). A positive sum proves
+conflict. At zero sum each inequality is tight because the nonnegative
+slacks sum to zero. This rule applies to compulsory inequalities.
+Applying it to a set of alternatives selected without justification
+would prove a claim about only that selection.
+
+Every removal should name its forcing bounds. A stalled pass can leave
+several completions or even an undetected conflict. Test the resulting
+trajectory against every pair on the proposed segment, including
+previously inactive pairs. Stop at a newly earlier encounter and
+rebuild the packet. The following example admits a complete proof
+because three compulsory inequalities determine the feasible region
+and all other conditions can be checked on that region.
+
+\section{Recovering an event from whole sources}
+Use an auxiliary chart with lattice axes separated by sixty degrees. An upward face \(U(a,b)\) has corners \((a,b),(a+1,b),(a,b+1)\). The downward face \(D(a,b)\) has the other three corners of the unit parallelogram, omitting \((a,b)\). In the three support coordinates \(x,y,s=x+y\), the projected intervals all have width one. Their left endpoints are
+\[
+  L_U=(a,b,a+b),\qquad L_D=(a,b,a+b+1).
+\]
+These coordinates compare whole bodies. The construction introduces no fractional face. The three support directions account for all edge normals of the two orientations. By convex separation, the interiors meet precisely when every corresponding pair of open intervals overlaps. Thus a pair is in contact when all three absolute endpoint differences are at most one and at least one equals one.
+
+Start \(A,B,C,D\) at \(U(0,0),U(3,0),U(0,3),D(0,3)\). Keep \(A\) fixed, translate \(B\) with velocity \((-4,0)\) and translate \(C,D\) together with \((0,-4)\). Let \(h=3-4t\). Until the first new contact the four support triples are
+\[
+ (0,0,0),\quad(h,0,h),\quad(0,h,h),\quad(0,h,h+1).
+\]
+The old \(CD\) edge persists. For \(h>1\) each other pair has a strictly separating direction. At \(h=1\), or \(t=1/2\), the complete packet is
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Pair & Absolute differences & Observation\\
+\midrule
+\(AB\)&\(1,0,1\)&new vertex, \(x,s\) tight\\
+\(AC\)&\(0,1,1\)&new vertex, \(y,s\) tight\\
+\(BC\)&\(1,1,0\)&new vertex, \(x,y\) tight\\
+\(BD\)&\(1,1,1\)&new vertex, all tight\\
+\(CD\)&\(0,0,1\)&existing edge\\
+\(AD\)&\(0,1,2\)&separated along \(s\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+The \(AD\) row catches a detector that mistakes one tight axis for a contact. Under the old velocities the first \(AD\) meeting would occur at \(h=0\), or \(t=3/4\). Once the response changes that prediction must be recomputed. The four new contacts share the same prior state. Serializing them and updating the state between tests could invent an order of observations.
+
+\section{Inference on a frozen packet}
+Let \(x_P,y_P\) now denote the components of post-event velocity and \(s_P=x_P+y_P\). When the left endpoint of one interval coincides with the right endpoint of another, separation persists if the interval on the right moves at least as fast in that coordinate. A pair needs one such direction. If every tight direction instead moves inward, the previously slack overlaps persist for a short interval while all the tight intervals begin to overlap. Interior penetration follows. Conversely one preserved separation prevents penetration for that pair throughout the affine segment. A strictly separated inactive pair stays separated for some positive time by continuity. For finitely many pairs we can take the shortest such interval. This last step guarantees local safety only.
+
+Fix \(A=(0,0)\), \(B=(-4,b)\), \(C=(0,c)\), \(D=(0,d)\) as velocity reports. The externally supplied component \(d\) is a parameter. Propagating each original support gives
+\begin{align*}
+ AB&:\quad (0\le-4)\ \lor\ (0\le b-4),\\
+ AC&:\quad (0\le c)\ \lor\ (0\le c),\\
+ BC&:\quad (0\le-4)\ \lor\ (b\le c),\\
+ BD&:\quad (0\le-4)\ \lor\ (b\le d)\ \lor\ (b-4\le d),\\
+ CD&:\quad c\le d .
+\end{align*}
+The two equal-looking \(AC\) clauses have different support origins. The last two \(BD\) alternatives allow different sets. Requiring \(b\le d\) from that pair alone would discard a permissible separation along \(s\).
+
+\begin{theorem}
+For this family, nonpenetration throughout the forward affine continuation holds precisely when \(4\le b\le c\le d\).
+\end{theorem}
+\begin{proof}
+The \(AB,BC,CD\) rows force the chain. It satisfies both \(AC\) and \(BD\). Each active pair therefore keeps a separating support. For the remaining pair \(AD\), the difference on \(s\) at elapsed time \(u\ge0\) is \(2+du\ge2\). This closes the only gap between the local test and a full continuation here.
+\end{proof}
+At \(d=3\) the chain is inconsistent. At \(d=4\) it forces \(b=c=4\). At \(d=5\) both \((4,4)\) and \((5,5)\) work and so does \((4,5)\). Over real velocities the admissible region then has positive area. Without the stipulated velocity components all four could stop, or \(B\) alone could move outward along positive \(x\). Contact alone selects no unique impulse. With acceleration, zero first derivative can conceal later inward motion, so the affine proof must also be reconsidered.
+
+\section{An independent sweep and a count}
+The accompanying \texttt{check\_contact.py} recomputes the trajectories without using the reduced chain to select cases. On each axis with initial difference \(a\) and relative speed \(v\), solve
+\[
+ -1<a+vu<1 .
+\]
+For \(v=0\) the interval is either unrestricted or empty. Otherwise its open ends are the two ordered ratios \((-1-a)/v,(1-a)/v\). Intersect all three intervals with positive time using exact rational endpoints. A positive-length intersection witnesses penetration. Test all six pairs before comparing the result to the theorem.
+
+Taking integer \(d=-2,\ldots,7\) and \(b,c=-2,\ldots,9\) yields \(10\cdot12^2=1440\) cases. The new replay found 20 valid continuations and 1420 conflicts, with no disagreements. For \(d=4,\ldots,7\) the admissible counts are the sums of \(1\) through \(d-3\), hence \(1,3,6,10\). All lower rows are empty. This second count independently explains the total. 
+\subsection{Independent test of the first event}
+For the v2.7 experiment, place the first triangle at the origin,
+choose both orientations independently, and let each coordinate
+of the second anchor and of the velocity range from \(-3\) to \(3\).
+Exclude the zero velocity. This gives \(4\cdot49\cdot48=9408\)
+cases. Of these, 1,194 first meet strictly after the initial snapshot
+and by time one. The remaining 8,214 include initial contacts and
+motions without a later first meeting.
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Later first encounters & v2.7 & Independent replay\\\midrule
+Interior penetration &520&520\\
+Sustained boundary contact only&108&108\\
+Singleton within the horizon&566&566\\\bottomrule
+\end{tabular}
+\end{center}
+For an independent area check, clip the moving triangle against
+each directed edge of the stationary triangle. If the oriented
+edge tests at two consecutive vertices \(p,q\) are \(c,e\) of
+opposite sign, the affine crossing is
+\(p+c(q-p)/(c-e)\). Retain the inside portion after each clip.
+The absolute sum of consecutive vertex determinants divided by two
+gives area in chart units. Its positivity survives the change from
+axial to physical coordinates. The exact rational replay in
+\texttt{check\_first.py} found zero positive areas halfway to onset
+and at onset for the 1,194 cases. At the window midpoint the area
+test and the strict support test agreed in every case. This checks
+the classification at times supplied by the support solver. It
+does not independently solve for the earliest time by clipping.
+
+
+\subsection{Which singletons remain isolated?}
+A window ending at the observation horizon can hide the next phase
+of the same event. Of the 566 singletons, 84 are strictly inside
+the tested interval and 482 occur at \(t=1\). For every tight axis
+evaluate \(d=(a+v)v\), the derivative of
+\((a+vt)^2/2\) at the endpoint. A positive \(d\) opens a separating
+gap. If every tight derivative is negative, all tight intervals move
+into overlap and the other inequalities stay strict for some short
+interval. If no derivative is positive but one vanishes, the associated
+speed is zero since \(|a+v|=1\). That support remains tight. Under
+unchanged velocities the 482 cases therefore split into 204 immediate
+departures, 198 penetrations and 80 sliding contacts. The latter two
+groups would be misclassified by treating a singleton at the observation
+limit as evidence of permanent separation. The split is a conditional
+continuation calculation, with no assumption that real bodies would
+keep their incoming velocities.
+
+\section{A parallel problem in finite source authority}
+The separate v1.7 absence-propagation study asks when a missing source can be certified in a finite inventory. Distinguish a right to create a unit from a right to use an existing unit. With original quota \(Q\), issued count \(I\), retired unused rights \(R\) and outstanding rights \(O\), conservation requires \(Q=I+R+O\). In the demonstration \(5=3+2+0\). Closure fixes births under the stated authority. It does not consume the three issued units.
+
+For a family identified by property 7 and value 11, two of three units have already been used. Under exclusive compatible use, one remains. Demand for two has residual at least \(2-1=1\). The proof counts available units and never invents an absent object. If rights can be issued elsewhere, overlapping uses can be counted twice, or a compatible substitute lies outside the declared family, the argument needs a new domain.
+
+The archived C++20 audit reports 60 fresh setups, 180 seeded histories and 837 named checks with GCC and Clang. It records serialized SQLite transactions, verified event histories and refusal of conflicting preparations by a witness retaining its state. The negative control shows why local persistence alone is insufficient. When all witnesses can share duplicated initial states, two inconsistent histories can each appear locally valid. An independently maintained checkpoint rejected a second terminal history for the same scope and epoch. That conclusion depends on checkpoint independence, durable state and enforcement of the original authority. The audit did not establish those deployment properties or evaluate hardware witnesses.
+
+The common inference is now precise. The contact proof needs every actual pair, including the inactive pair with a future trajectory. The inventory proof needs every compatible unit and every remaining birth right. In either setting an unexamined possibility can invalidate closure. Certifying that possibility as excluded takes work, and the evidence must identify what change would reopen it.
+
+\section{Source record}
+Joseph Fredrickson, GitHub repository \texttt{Joe-You-Know/CIM}, 12 November 2026. The evidence correction is v0.8, file object \texttt{fa7a694afb1d}.
+The first-event study is v2.7, \emph{Exact first-contact activation},
+file object \texttt{d62db3d04389}. The four-source study is \emph{Source-complete simultaneous first-contact activation and joint residual propagation}, PCL v2.8, file object \texttt{b19de0221d96}, sections 1--5 and local sufficiency proof. The inventory source is the \emph{Native authenticated-transition audit}, absence propagation v1.7, results report \texttt{d169dc37989b}. These version sequences address separate constructions. The forward \(AD\) bound, integer counts and packaged sweep make the geometric argument independently checkable. The inventory numbers are historical test results.
+
+\end{document}

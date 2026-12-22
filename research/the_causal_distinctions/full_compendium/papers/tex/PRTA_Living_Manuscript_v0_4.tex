@@ -1,0 +1,1274 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.92in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,longtable,tabularx}
+\usepackage{tikz}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue!55!black,linkcolor=blue!50!black,pdftitle={Primitive Rotating Triangular Algebra: A Living Research Manuscript},pdfauthor={Joseph Fredrickson}}
+\definecolor{prtanavy}{RGB}{31,46,68}
+\definecolor{prtayellow}{RGB}{244,202,75}
+\definecolor{prtagreen}{RGB}{84,195,104}
+\definecolor{prtablue}{RGB}{68,120,232}
+\definecolor{prtared}{RGB}{223,70,63}
+\setlength{\parskip}{4.5pt}
+\setlength{\parindent}{0pt}
+\setlist[itemize]{topsep=3pt,itemsep=2pt}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textsc{PRTA / Living research manuscript}}
+\fancyhead[R]{\small v0.4 -- 14 November 2026}
+\fancyfoot[C]{\thepage}
+\newtheorem{definition}{Definition}[section]
+\newtheorem{proposition}[definition]{Proposition}
+\newtheorem{observation}[definition]{Verified observation}
+\newtheorem{question}[definition]{Open question}
+\newcommand{\Faces}{\mathsf{Faces}}
+\newcommand{\Vtx}{\mathsf{Vert}}
+\newcommand{\Nbr}{\mathsf{N}_{v}}
+\newcommand{\edgecontact}{\mathrel{\leftrightarrow_{e}}}
+\newcommand{\vertexcontact}{\mathrel{\leftrightarrow_{v}}}
+\newcommand{\Sh}{\mathsf{S}}
+\newcommand{\Fr}{\mathsf{F}}
+\newcommand{\Witness}{\mathsf{W}}
+\newcommand{\Support}{\mathsf{Supp}}
+\newcommand{\rot}{\mathcal{R}}
+\newcommand{\idx}{\mathsf{I}}
+\newcommand{\val}{\mathsf{Val}}
+\newcommand{\Eop}{\mathsf{E}}
+\newcommand{\Vop}{\mathsf{V}}
+\newcommand{\Sop}{\mathsf{S}}
+\newcommand{\QR}{\mathsf{QR}}
+\title{\vspace{-1em}\color{prtanavy}\textbf{Primitive Rotating Triangular Algebra}\\[5pt]
+\large Native Fully Packed Contact Construction, Typed Multiplication and Constructive Extraction\\[8pt]
+\normalsize Living research manuscript \textbf{v0.4}}
+\author{Joseph Fredrickson\\\small Causal Mathematics research}
+\date{14 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Primitive Rotating Triangular Algebra (PRTA) is developed as a native two-dimensional
+indexing and operation system whose irreducible occupied units are complete equilateral
+triangular faces. This manuscript fixes the first operational vocabulary: distinguishable
+face occurrences; full-edge and vertex-only contacts; three-family rotation; full
+vertex-neighborhood shell completion; typed vertex-propagation (V), edge-anchored
+propagation (E), shell-completion (S), and a separate contact-saturation composition.
+The operations are definitions within the proposed algebra, not projections of a
+matrix or a conventional one-dimensional index. A finite executable audit reconstructs
+the user's numbered configuration 1--37, completes additional packed regions through
+121 faces, and verifies contact-witness counts and order-sensitive two-step indexed
+propagation. An earlier orientation-shortcut implementation is explicitly corrected.
+Quotient--remainder extraction is specified as a typed constructive interface.
+An additional v0.4 audit establishes two independent full-edge roots for certain
+legal concave additions without introducing internal gaps. A unique general
+scalar multiplication or division has \emph{not} been asserted.
+\end{abstract}
+\noindent\textbf{Research status.} Definitions and design decisions are marked separately from
+finite observations, logical consequences, and open questions. All geometry in the
+computational audit is finite and constructed; an unbounded completed lattice is not
+assumed to exist as an object.
+\tableofcontents
+\newpage
+
+\section{Foundational constraints and scope}
+\begin{definition}[Primitive occurrence]
+A primitive occurrence is one fully occupied equilateral triangular face of fixed
+primitive measure, carrying its own occurrence identity, three edge identities,
+three vertex identities, and any subsequently established contact records. Its
+interior cannot be subdivided to make an algebraic operation convenient.
+\end{definition}
+\begin{definition}[Realized contact]
+Two distinct, nonoverlapping triangular face occurrences have a \emph{vertex-only}
+contact when they share exactly one vertex, and a \emph{full-edge} contact when
+they share the complete edge, including its two endpoints. Merely possible
+contacts are not realized contacts. Contact incidence can have multiple source
+witnesses without duplicating an occupied physical face.
+\end{definition}
+\begin{definition}[Completed packing]
+A \emph{completed region} is a finite face-connected collection of intact triangular
+occurrences whose occupied union is a topological disk with a single, simple
+boundary cycle. No missing triangular sector is permitted inside the declared
+boundary; each internal edge is incident to two occupied faces, and every interior
+vertex is incident to its six triangular sectors. An unfinished frontier may exist
+as an explicitly unfinished construction, but it must not be called a completed
+region.
+\end{definition}
+\noindent\textbf{No linear reduction.} The primitive face, its cyclic incidence, and
+its contact history are the native indexing objects. Auxiliary integer-pair
+coordinates used in software are external \emph{verification representations};
+they neither define the PRTA operations nor allow replacement of the contact
+structure by scalar labels. An encoding, if proposed later, must be proved to
+preserve all required distinctions.
+
+\begin{definition}[Construction record]
+A PRTA construction record $C$ contains (i) its distinct occupied face occurrences,
+(ii) edge and vertex incidence, (iii) a cyclic incidence arrangement at each
+vertex, (iv) rotational family relations, (v) retained placement and attachment
+witnesses, and (vi) declared completion status. Equality of occupied supports
+alone does not establish equality of complete construction records.
+\end{definition}
+\noindent In particular, a host-to-destination contact witness is a property of an
+\emph{operation event}. It does not mean that the destination has been physically
+occupied again. The face remains one primitive with its original measure.
+
+\section{The reference triangular indexing construction}
+\subsection{Observed source placements}
+The supplied construction has one central primitive numbered $1$, followed by
+three rotational families of face occurrences. The numbers are \emph{labels of
+placements}, not intrinsic scalar values and not a definition of addition or
+multiplication. In the observed placements through $37$, the triplets are
+\[
+(2,3,4),\ (5,6,7),\ (8,9,10),\ (11,12,13),\ldots,\ (35,36,37).
+\]
+Each triplet is a one-third-turn orbit around the central primitive. Four triplets
+complete the first constructive shell; eight more complete the second.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=0.98cm,y=0.98cm,scale=0.93]
+% The following coordinates are illustration-only, generated from verified triangular incidences.
+\filldraw[fill=prtared, draw=black!65, line width=0.33pt] (-0.5000,0.4330) -- (0.0000,-0.4330) -- (0.5000,0.4330) -- cycle;
+\node[font=\fontsize{6.0}{7.0}\selectfont,inner sep=0.2pt] at (0.0000,0.1443) {1};
+\filldraw[fill=prtayellow, draw=black!65, line width=0.33pt] (-1.0000,-0.4330) -- (-0.5000,0.4330) -- (0.0000,-0.4330) -- cycle;
+\node[font=\fontsize{6.0}{7.0}\selectfont,inner sep=0.2pt] at (-0.5000,-0.1443) {2};
+\filldraw[fill=prtagreen, draw=black!65, line width=0.33pt] (0.0000,-0.4330) -- (0.5000,0.4330) -- (1.0000,-0.4330) -- cycle;
+\node[font=\fontsize{6.0}{7.0}\selectfont,inner sep=0.2pt] at (0.5000,-0.1443) {3};
+\filldraw[fill=prtablue, draw=black!65, line width=0.33pt] (-0.5000,0.4330) -- (0.0000,1.2990) -- (0.5000,0.4330) -- cycle;
+\node[font=\fontsize{6.0}{7.0}\selectfont,inner sep=0.2pt] at (0.0000,0.7217) {4};
+\filldraw[fill=prtayellow, draw=black!65, line width=0.33pt] (-1.5000,0.4330) -- (-1.0000,-0.4330) -- (-0.5000,0.4330) -- cycle;
+\node[font=\fontsize{6.0}{7.0}\selectfont,inner sep=0.2pt] at (-1.0000,0.1443) {5};
+\filldraw[fill=prtagreen, draw=black!65, line width=0.33pt] (0.0000,-0.4330) -- (0.5000,-1.2990) -- (1.0000,-0.4330) -- cycle;
+\node[font=\fontsize{6.0}{7.0}\selectfont,inner sep=0.2pt] at (0.5000,-0.7217) {6};
+\filldraw[fill=prtablue, draw=black!65, line width=0.33pt] (0.0000,1.2990) -- (0.5000,0.4330) -- (1.0000,1.2990) -- cycle;
+\node[font=\fontsize{6.0}{7.0}\selectfont,inner sep=0.2pt] at (0.5000,1.0104) {7};
+\filldraw[fill=prtayellow, draw=black!65, line width=0.33pt] (-1.5000,0.4330) -- (-1.0000,1.2990) -- (-0.5000,0.4330) -- cycle;
+\node[font=\fontsize{6.0}{7.0}\selectfont,inner sep=0.2pt] at (-1.0000,0.7217) {8};
+\filldraw[fill=prtagreen, draw=black!65, line width=0.33pt] (-0.5000,-1.2990) -- (0.0000,-0.4330) -- (0.5000,-1.2990) -- cycle;
+\node[font=\fontsize{6.0}{7.0}\selectfont,inner sep=0.2pt] at (0.0000,-1.0104) {9};
+\filldraw[fill=prtablue, draw=black!65, line width=0.33pt] (0.5000,0.4330) -- (1.0000,1.2990) -- (1.5000,0.4330) -- cycle;
+\node[font=\fontsize{6.0}{7.0}\selectfont,inner sep=0.2pt] at (1.0000,0.7217) {10};
+\filldraw[fill=prtayellow, draw=black!65, line width=0.33pt] (-1.0000,1.2990) -- (-0.5000,0.4330) -- (0.0000,1.2990) -- cycle;
+\node[font=\fontsize{6.0}{7.0}\selectfont,inner sep=0.2pt] at (-0.5000,1.0104) {11};
+\filldraw[fill=prtagreen, draw=black!65, line width=0.33pt] (-1.0000,-0.4330) -- (-0.5000,-1.2990) -- (0.0000,-0.4330) -- cycle;
+\node[font=\fontsize{6.0}{7.0}\selectfont,inner sep=0.2pt] at (-0.5000,-0.7217) {12};
+\filldraw[fill=prtablue, draw=black!65, line width=0.33pt] (0.5000,0.4330) -- (1.0000,-0.4330) -- (1.5000,0.4330) -- cycle;
+\node[font=\fontsize{6.0}{7.0}\selectfont,inner sep=0.2pt] at (1.0000,0.1443) {13};
+\filldraw[fill=prtayellow, draw=black!65, line width=0.33pt] (-1.0000,1.2990) -- (-0.5000,2.1651) -- (0.0000,1.2990) -- cycle;
+\node[font=\fontsize{6.0}{7.0}\selectfont,inner sep=0.2pt] at (-0.5000,1.5877) {14};
+\filldraw[fill=prtagreen, draw=black!65, line width=0.33pt] (-1.5000,-1.2990) -- (-1.0000,-0.4330) -- (-0.5000,-1.2990) -- cycle;
+\node[font=\fontsize{6.0}{7.0}\selectfont,inner sep=0.2pt] at (-1.0000,-1.0104) {15};
+\filldraw[fill=prtablue, draw=black!65, line width=0.33pt] (1.0000,-0.4330) -- (1.5000,0.4330) -- (2.0000,-0.4330) -- cycle;
+\node[font=\fontsize{6.0}{7.0}\selectfont,inner sep=0.2pt] at (1.5000,-0.1443) {16};
+\filldraw[fill=prtayellow, draw=black!65, line width=0.33pt] (-0.5000,2.1651) -- (0.0000,1.2990) -- (0.5000,2.1651) -- cycle;
+\node[font=\fontsize{6.0}{7.0}\selectfont,inner sep=0.2pt] at (0.0000,1.8764) {17};
+\filldraw[fill=prtagreen, draw=black!65, line width=0.33pt] (-2.0000,-0.4330) -- (-1.5000,-1.2990) -- (-1.0000,-0.4330) -- cycle;
+\node[font=\fontsize{6.0}{7.0}\selectfont,inner sep=0.2pt] at (-1.5000,-0.7217) {18};
+\filldraw[fill=prtablue, draw=black!65, line width=0.33pt] (1.0000,-0.4330) -- (1.5000,-1.2990) -- (2.0000,-0.4330) -- cycle;
+\node[font=\fontsize{6.0}{7.0}\selectfont,inner sep=0.2pt] at (1.5000,-0.7217) {19};
+\filldraw[fill=prtayellow, draw=black!65, line width=0.33pt] (0.0000,1.2990) -- (0.5000,2.1651) -- (1.0000,1.2990) -- cycle;
+\node[font=\fontsize{6.0}{7.0}\selectfont,inner sep=0.2pt] at (0.5000,1.5877) {20};
+\filldraw[fill=prtagreen, draw=black!65, line width=0.33pt] (-2.0000,-0.4330) -- (-1.5000,0.4330) -- (-1.0000,-0.4330) -- cycle;
+\node[font=\fontsize{6.0}{7.0}\selectfont,inner sep=0.2pt] at (-1.5000,-0.1443) {21};
+\filldraw[fill=prtablue, draw=black!65, line width=0.33pt] (0.5000,-1.2990) -- (1.0000,-0.4330) -- (1.5000,-1.2990) -- cycle;
+\node[font=\fontsize{6.0}{7.0}\selectfont,inner sep=0.2pt] at (1.0000,-1.0104) {22};
+\filldraw[fill=prtayellow, draw=black!65, line width=0.33pt] (0.5000,2.1651) -- (1.0000,1.2990) -- (1.5000,2.1651) -- cycle;
+\node[font=\fontsize{6.0}{7.0}\selectfont,inner sep=0.2pt] at (1.0000,1.8764) {23};
+\filldraw[fill=prtagreen, draw=black!65, line width=0.33pt] (-2.5000,0.4330) -- (-2.0000,-0.4330) -- (-1.5000,0.4330) -- cycle;
+\node[font=\fontsize{6.0}{7.0}\selectfont,inner sep=0.2pt] at (-2.0000,0.1443) {24};
+\filldraw[fill=prtablue, draw=black!65, line width=0.33pt] (0.5000,-1.2990) -- (1.0000,-2.1651) -- (1.5000,-1.2990) -- cycle;
+\node[font=\fontsize{6.0}{7.0}\selectfont,inner sep=0.2pt] at (1.0000,-1.5877) {25};
+\filldraw[fill=prtayellow, draw=black!65, line width=0.33pt] (1.0000,1.2990) -- (1.5000,2.1651) -- (2.0000,1.2990) -- cycle;
+\node[font=\fontsize{6.0}{7.0}\selectfont,inner sep=0.2pt] at (1.5000,1.5877) {26};
+\filldraw[fill=prtagreen, draw=black!65, line width=0.33pt] (-2.5000,0.4330) -- (-2.0000,1.2990) -- (-1.5000,0.4330) -- cycle;
+\node[font=\fontsize{6.0}{7.0}\selectfont,inner sep=0.2pt] at (-2.0000,0.7217) {27};
+\filldraw[fill=prtablue, draw=black!65, line width=0.33pt] (0.0000,-2.1651) -- (0.5000,-1.2990) -- (1.0000,-2.1651) -- cycle;
+\node[font=\fontsize{6.0}{7.0}\selectfont,inner sep=0.2pt] at (0.5000,-1.8764) {28};
+\filldraw[fill=prtayellow, draw=black!65, line width=0.33pt] (1.0000,1.2990) -- (1.5000,0.4330) -- (2.0000,1.2990) -- cycle;
+\node[font=\fontsize{6.0}{7.0}\selectfont,inner sep=0.2pt] at (1.5000,1.0104) {29};
+\filldraw[fill=prtagreen, draw=black!65, line width=0.33pt] (-2.0000,1.2990) -- (-1.5000,0.4330) -- (-1.0000,1.2990) -- cycle;
+\node[font=\fontsize{6.0}{7.0}\selectfont,inner sep=0.2pt] at (-1.5000,1.0104) {30};
+\filldraw[fill=prtablue, draw=black!65, line width=0.33pt] (-0.5000,-1.2990) -- (0.0000,-2.1651) -- (0.5000,-1.2990) -- cycle;
+\node[font=\fontsize{6.0}{7.0}\selectfont,inner sep=0.2pt] at (0.0000,-1.5877) {31};
+\filldraw[fill=prtayellow, draw=black!65, line width=0.33pt] (1.5000,0.4330) -- (2.0000,1.2990) -- (2.5000,0.4330) -- cycle;
+\node[font=\fontsize{6.0}{7.0}\selectfont,inner sep=0.2pt] at (2.0000,0.7217) {32};
+\filldraw[fill=prtagreen, draw=black!65, line width=0.33pt] (-2.0000,1.2990) -- (-1.5000,2.1651) -- (-1.0000,1.2990) -- cycle;
+\node[font=\fontsize{6.0}{7.0}\selectfont,inner sep=0.2pt] at (-1.5000,1.5877) {33};
+\filldraw[fill=prtablue, draw=black!65, line width=0.33pt] (-1.0000,-2.1651) -- (-0.5000,-1.2990) -- (0.0000,-2.1651) -- cycle;
+\node[font=\fontsize{6.0}{7.0}\selectfont,inner sep=0.2pt] at (-0.5000,-1.8764) {34};
+\filldraw[fill=prtayellow, draw=black!65, line width=0.33pt] (1.5000,0.4330) -- (2.0000,-0.4330) -- (2.5000,0.4330) -- cycle;
+\node[font=\fontsize{6.0}{7.0}\selectfont,inner sep=0.2pt] at (2.0000,0.1443) {35};
+\filldraw[fill=prtagreen, draw=black!65, line width=0.33pt] (-1.5000,2.1651) -- (-1.0000,1.2990) -- (-0.5000,2.1651) -- cycle;
+\node[font=\fontsize{6.0}{7.0}\selectfont,inner sep=0.2pt] at (-1.0000,1.8764) {36};
+\filldraw[fill=prtablue, draw=black!65, line width=0.33pt] (-1.5000,-1.2990) -- (-1.0000,-2.1651) -- (-0.5000,-1.2990) -- cycle;
+\node[font=\fontsize{6.0}{7.0}\selectfont,inner sep=0.2pt] at (-1.0000,-1.5877) {37};
+\end{tikzpicture}
+\caption{The numbered reference placement, reconstructed from the supplied
+1--37 construction. Colors distinguish the three rotational families; red is
+the fixed primitive 1. The drawing uses coordinates solely for display, not as
+PRTA's native indexing rule.}
+\label{fig:37}
+\end{figure}
+
+\subsection{Native rotation}
+\begin{definition}[One-third-turn family operator]
+A \emph{rotation event} $\rot$ carries a realized incidence construction through
+one third of a full turn about primitive 1, transporting each face, edge, vertex,
+and contact witness together. The central face is fixed and $\rot^3$ is the
+identity on these finite placements. In the observed labeling, $\rot(2)=3$,
+$\rot(3)=4$, and $\rot(4)=2$; correspondingly for each later triplet.
+\end{definition}
+\noindent The rotation is a change of orientation of a two-dimensional contact
+construction, not a matrix product. \emph{Three-family equivalence} means a
+relationship is reproduced under these rotations; it does not identify the three
+physical occurrences as one occurrence.
+
+\section{Full shell closure, not fractal removal}
+\begin{definition}[Complete vertex neighborhood]
+For an occupied triangular face $t$, $\Nbr(t)$ consists of $t$ and every intact
+triangular face that shares at least one complete vertex with $t$. For an already
+constructed finite region $C$, $\Nbr(C)$ realizes \emph{all} such admissible face
+positions, identifying coincident destinations while retaining the distinct
+source-contact witnesses. Nothing inside the new closed boundary is deleted.
+\end{definition}
+\begin{definition}[Shell completion]
+Starting with the single central primitive $\Sh_0=\{1\}$, define a completed shell
+region by the full constructive event
+\[
+\Sh_{j+1}:=\Nbr(\Sh_j),\qquad
+\Fr_0:=\Sh_0,\quad \Fr_{j+1}:=\Sh_{j+1}\setminus\Sh_j.
+\]
+The symbol $\setminus$ in $\Fr_{j+1}$ denotes a \emph{report of newly established
+face occurrences}. It is not an instruction to remove earlier faces. Every stage
+keeps the whole packed region $\Sh_j$ intact.
+\end{definition}
+\begin{observation}[Finite completed-shell audit]
+The independently executed finite neighborhood generator produced:
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Completion stage $j$ & $0$ & $1$ & $2$ & $3$ \\
+\midrule
+Occupied triangular faces & 1 & 13 & 37 & 73 \\
+Newly established occurrences & 1 & 12 & 24 & 36 \\
+Boundary edges & 3 & 9 & 15 & 21 \\
+Interior saturated vertices & 0 & 3 & 12 & 27 \\
+\bottomrule
+\end{tabular}
+\end{center}
+A further stage $j=4$ produced 121 occupied faces, 48 new occurrences,
+27 boundary edges, and 48 saturated interior vertices. The bounded tests
+found no overlapping face positions or missing interior sectors.
+\end{observation}
+\begin{proposition}[Finite triangulation incidence identity]
+For any completed triangulated disk of $F$ filled triangular faces, $I$ interior
+vertices, and $B$ exposed boundary edges along a simple boundary cycle,
+\[
+F=2I+B-2.
+\]
+\end{proposition}
+\begin{proof}
+Every triangular face has three edges. An interior edge belongs to two faces;
+a boundary edge belongs to one. A simple boundary with $B$ edges has $B$
+boundary vertices. Apply the finite Euler incidence identity to the filled
+disk and eliminate its edge count. No subdivision or infinitary limit is used.
+\end{proof}
+\noindent In the observed regular shells, the finite pattern is
+\[
+|\Sh_j|=1+6j(j+1),\quad B_j=6j+3,\quad I_j=3j^2.
+\]
+These formulas match the enumerated stages through $j=4$. A standalone
+construction-first induction for arbitrary stage $j$ remains a formal proof
+obligation for this manuscript; the equations are not being used as native
+operations on the face occurrences.
+
+\section{Typed operations: several multiplications, not one}
+\begin{definition}[Operation classes]
+An operation is defined by its \emph{input type, constructive action, retained
+witnesses, output type, and inverse-extraction obligations}. Different classes
+of multiplication need not share their effects or usual algebraic identities.
+\end{definition}
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}p{0.23\linewidth}X p{0.23\linewidth}@{}}
+\toprule
+Class & Operative meaning & State of definition \\
+\midrule
+Vertex index propagation V & Reach next-shell occurrences through an actual shared vertex & Defined/tested \\
+Edge-anchored index propagation E & V contact plus full-edge attachment to prior completed region & Defined/tested \\
+Shell completion S & Realize all vertex-neighborhood faces and contacts, no holes & Defined/tested \\
+Typed scalar index action & Iterate a chosen finite word of V/E instructions with witnesses & Restricted class tested \\
+Value multiplication & Act on values carried by occurrences, not necessarily their positions & Independent operator slot; value laws open \\
+Contact-saturation product & Attach complete finite vertex neighborhoods to all host faces & Candidate defined/tested on shells \\
+Full construction-history product & Compose complete causal operation records without erasing distinctions & Specification in development \\
+\bottomrule
+\end{tabularx}
+\end{center}
+\noindent \textbf{Design policy.} The algebra does not require one multiplication
+to stand in for all these operations. The operation classes are native and
+purpose-specific. No test of V/E contact propagation establishes an ordinary
+scalar-index multiplication rule for all triangular indices.
+
+\subsection{Vertex-propagation V}
+Let $t$ be a currently indexed face in the new layer $\Fr_j$. Define
+\[
+\Vop_j(t):=\left\{(t,u;\,\Vtx(t)\cap\Vtx(u)):
+ u\in\Fr_{j+1},\ \Vtx(t)\cap\Vtx(u)\neq\varnothing\right\}.
+\]
+The output is a \emph{collection of witnessed contacts}, not a collection of
+independently inserted physical faces. A full-edge contact has two common
+vertices and is therefore included in V; a vertex-only contact has exactly one.
+
+\subsection{Edge-anchored propagation E}
+For a candidate destination $u$ define the set of prior-region full-edge anchors:
+\[
+\mathsf{Anchor}_j(u):=\{a\in\Sh_j:
+|\Vtx(a)\cap\Vtx(u)|=2\}.
+\]
+The typed operation is
+\[
+\Eop_j(t):=\{(t,u;\,\Vtx(t)\cap\Vtx(u),\,\mathsf{Anchor}_j(u)):
+(t,u;\cdot)\in\Vop_j(t),\ \mathsf{Anchor}_j(u)\neq\varnothing\}.
+\]
+An E anchor can belong to a face \emph{other than} the source $t$. Thus E is
+not the statement that source and destination themselves share an edge.
+This distinction is necessary for the observed 2-to-15 and 2-to-21 witnesses.
+
+\subsection{Full shell propagation S}
+The operation $\Sop(\Sh_j)=\Sh_{j+1}$ is the \emph{completed physical
+construction}. By contrast, V and E select relationships on a separately
+completed substrate; their sparse destination sets are never declared to be
+fully packed physical regions.
+
+\subsection{Finite scalar action by an operation word}
+Let $w=w_1\cdots w_k$ be a chosen finite word with each $w_i$ either V or E.
+Define the corresponding \emph{typed index scalar action} by concatenating
+actual witnessed contacts from successive completed shell layers and retaining
+all intermediate occurrences. The finite scalar $k$ counts the selected
+constructive propagation stages. In this class it \emph{does not} mean
+multiplying the printed label of the starting occurrence by $k$.
+A separate direct scalar-index multiplication can be defined later without
+replacing this iterated class.
+
+\section{Finite experiments on the three-family construction}
+\subsection{Single-step contact census}
+The reference implementation reconstructs all 37 originally numbered faces,
+then generates $\Sh_3$ and $\Sh_4$ without consulting future printed labels.
+The resulting contact census is:
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Transition & V contacts & V vertex-only & V full-edge-to-source & E contacts & E destinations \\
+\midrule
+$\Sh_0\rightarrow\Sh_1$ & 12 & 9 & 3 & 3 & 3 \\
+$\Sh_1\rightarrow\Sh_2$ & 66 & 57 & 9 & 33 & 9 \\
+$\Sh_2\rightarrow\Sh_3$ & 114 & 99 & 15 & 63 & 15 \\
+$\Sh_3\rightarrow\Sh_4$ & 162 & 141 & 21 & 93 & 21 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent These are \emph{pair witnesses}: one witness for each source-target
+contact. They are not additional physical primitives and do not count distinct
+vertex endpoints separately.
+
+\subsection{Witnesses for the first rotating triplet}
+Within $\Sh_1\rightarrow\Sh_2$:
+\begin{center}
+\begin{tabular}{@{}rll@{}}
+\toprule
+Source & All V destinations & E destinations \\
+\midrule
+2 & $\{15,18,21\}$ & $\{15,21\}$ \\
+3 & $\{16,19,22\}$ & $\{16,22\}$ \\
+4 & $\{14,17,20\}$ & $\{14,20\}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent This is a precise example of retained distinctions: the same source
+face supports several contact-propagation results, and the extra edge-anchor
+condition rejects some vertex-contact results without destroying the larger
+family of V witnesses.
+
+\subsection{Two-step order sensitivity}
+Taking the printed occurrence $2$ as a starting occurrence in $\Fr_1$,
+retain its intermediate $\Fr_2$ face and both subsequent witnesses into
+$\Fr_3$. Here the two-letter word is read in chronological order.
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Operation word & Distinguishable two-step paths & Distinct terminal faces \\
+\midrule
+VV & 11 & 5 \\
+VE & 7 & 3 \\
+EV & 6 & 5 \\
+EE & 4 & 3 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{observation}[Operational order survives terminal projection]
+For source $2$, the terminal faces reached by VE form a proper subset of the
+terminal faces reached by EV: the latter reaches two additional terminals.
+The same path and terminal counts occur for source $3$ and source $4$, with
+the complete destination sets rotated in three-family correspondence.
+\end{observation}
+\noindent In particular, VE and EV are different typed contact operations.
+This does not imply that every prospective PRTA multiplication is
+noncommutative, because value multiplication, shell completion, and other
+index-scaling classes have separate definitions.
+
+\section{Contact-saturation composition and witness multiplicity}
+\begin{definition}[Experimental whole-shell contact product]
+For completed shell regions $\Sh_a$ and $\Sh_b$, define a distinct
+\emph{contact-saturation} operation $\star_C$ by attaching to every host face
+$h\in\Sh_a$ its complete $b$-stage vertex neighborhood $\Nbr^{[b]}(\{h\})$.
+The result is a pair of records:
+\[
+\Sh_a\star_C\Sh_b
+:=\left(\bigcup_{h\in\Sh_a}\Nbr^{[b]}(\{h\}),\ \Witness_{a,b}\right),
+\quad
+\Witness_{a,b}:=\{(h,u):h\in\Sh_a,\ u\in\Nbr^{[b]}(\{h\})\}.
+\]
+Each $(h,u)$ is one distinct \emph{host-to-destination witness}. When $b>1$,
+this endpoint witness does not enumerate every possible intermediate route;
+a future more detailed history product may do so independently. No distinct
+occupied face is created twice.
+\end{definition}
+\begin{observation}[13-by-13 contact product]
+For $\Sh_1\star_C\Sh_1$, direct finite enumeration gives 169 host-destination
+witnesses, 37 occupied destination faces, and exactly 24 destination faces
+outside the original 13-face region. Under one-third rotation, there is
+one fixed witness and 56 three-member witness orbits; the 37 destination faces
+are the fixed central face and 12 three-member face orbits.
+\end{observation}
+\begin{center}
+\begin{tabular}{@{}rr@{}}
+\toprule
+Witnesses per occupied destination & Number of destinations \\
+\midrule
+2 & 12 \\
+3 & 6 \\
+4 & 6 \\
+6 & 3 \\
+7 & 6 \\
+10 & 3 \\
+13 & 1 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\[
+12(2)+6(3)+6(4)+3(6)+6(7)+3(10)+13=169.
+\]
+These multiplicities describe a contact-witness ledger, not 169 spatially
+separate triangles.
+\subsection{Unequal operands and the importance of source order}
+\begin{center}
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Host / attached neighborhood & Witnesses & Occupied faces \\
+\midrule
+$\Sh_1\star_C\Sh_2$ & 481 & 73 \\
+$\Sh_2\star_C\Sh_1$ & 481 & 73 \\
+$\Sh_2\star_C\Sh_2$ & 1369 & 121 \\
+$\Sh_1\star_C\Sh_3$ & 949 & 121 \\
+$\Sh_3\star_C\Sh_1$ & 949 & 121 \\
+\bottomrule
+\end{tabular}
+\end{center}
+The first two products occupy the same 73-face region, but the
+per-destination witness multiplicity differs at 18 faces (largest difference:
+two witnesses). Reversing the first and third shells likewise alters
+witness multiplicities while retaining the same occupied support.
+Therefore equality of completed packing does not establish equality of
+\emph{ordered} construction provenance.
+\noindent For this \emph{particular} neighborhood-composition definition,
+the finite tests are consistent with the occupied-support relation
+\[
+\Support(\Sh_a\star_C\Sh_b)=\Sh_{a+b}.
+\]
+This formula is a report about the tested shell operation; it is not
+conventional numeric multiplication, and it does not define every PRTA
+multiplication class.
+
+\section{Typed constructive division and retained remainders}
+\begin{definition}[Witnessed extraction]
+An inverse extraction request specifies: (i) a previously defined operation
+class, (ii) its proposed output occurrence or complete construction,
+(iii) its divisor or prior operand, and (iv) the available incidence and
+history witnesses. Its result is a quotient construction, a typed residual
+report, and a reconstruction certificate. A witness need not be unique if
+several lawful predecessors exist.
+\end{definition}
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}p{0.18\linewidth}XX@{}}
+\toprule
+Extraction type & Constructively recovered quotient & Remainder retained \\
+\midrule
+V-inverse & Source with its exact shared vertex witness, or the complete lawful predecessor family & Other vertex-contact ancestries \\
+E-inverse & Source, common vertex, and all relevant edge anchors & Unextracted vertex/edge contacts \\
+S-inverse & Previous completed shell, with witnesses identifying the removed outer layer & Outer-layer report and its interface to the retained region \\
+Value inverse & Quotient of the value algebra attached to the occurrence & Value remainder at the original occurrence \\
+Contact-product inverse & Host/template reconstruction consistent with witnessed neighborhood attachment & Unaccounted destinations and unresolved source routes \\
+\bottomrule
+\end{tabularx}
+\end{center}
+\noindent The word \emph{remainder} is typed. An outer-layer remainder from
+peeling $\Sh_2$ back to $\Sh_1$ consists of 24 known outer occurrences and
+their interface contacts. By contrast, the \emph{unaccounted-destination}
+remainder of a fully witnessed $\Sh_1\star_C\Sh_1$ product is empty because
+all 37 occupied destinations are accounted for. These two claims do not
+contradict one another: they answer different extraction questions.
+\begin{proposition}[Inverse of a retained witness]
+If a V or E multiplication event retains the exact source, destination,
+and all required contact witnesses, reversing that event recovers its source
+without deleting or repositioning any physical triangular occurrence.
+\end{proposition}
+\begin{proof}
+The source identity is part of the event record by definition. Reversing the
+record changes the role of source and destination in the extraction report,
+not the occupancy of the already completed construction. All unextracted
+contacts remain recorded.
+\end{proof}
+\noindent Without the witness, inverse extraction may be multivalued. For
+example, destination 15 has vertex contacts with sources 2, 5, 9, and 12
+from the first completed shell. A V-inverse request from destination 15 alone
+cannot legitimately pretend to select only source 2.
+
+\section{Verification method and reproducibility}
+The audit program works with finite triangular face incidence. Its integer-pair
+coordinates and rigid rotations are \emph{external computation aids}. The
+native algebraic definitions depend on contacts, cyclic arrangements, and
+explicit completion events.
+\begin{enumerate}
+\item Reconstruct the 1--37 labeled faces from 12 geometric seed triangles and
+      their two one-third-turn companions; verify that all labels represent
+      distinct triangular faces and match $\Sh_2$.
+\item Build $\Sh_0,\ldots,\Sh_4$ by completing all vertex neighborhoods;
+      verify 1, 13, 37, 73, and 121 occupied faces and their exposed edges.
+\item Enumerate V and E pairs layer-to-layer and check all source and destination
+      edge/vertex intersections without collapsing witness identities.
+\item Check that all rotated V/E contact pairs remain admissible and that
+      witness path words for sources 2, 3, and 4 rotate together.
+\item Construct $\star_C$ by \emph{complete vertex neighborhoods of each host},
+      not by a shortcut that chooses an unverified coordinate transform for
+      attachment. Count every host-destination pair once.
+\end{enumerate}
+\noindent Reproducibility entry points in the research repository:
+\begin{quote}
+\ttfamily\small
+py prta\_typed\_propagation\_compact.py\\
+py prta\_shell\_composition\_audit.py
+\end{quote}
+These scripts can be run with Python 3; neither imports a conventional
+algebraic multiplication as PRTA's native definition.
+
+\section{Corrections, limitations, and research agenda}
+\subsection{Documented implementation correction (13 November 2026)}
+An earlier GitHub working note claimed that a simple orientation-dependent
+coordinate replacement of a reference neighborhood at each host face
+reproduced the contact product. A fresh independent check of that shortcut
+failed: its proposed $\Sh_1$ by $\Sh_1$ product covered \textbf{45}
+distinct faces rather than the required 37, and it failed the tested
+rotation-equivariance condition. The same shortcut gave 85 rather than 73
+faces for unequal shell operands.
+\textbf{Correction:} build the actual complete vertex-contact neighborhood
+of each host occurrence and retain host-destination witnesses. Under this
+corrected native specification the 13-by-13 product yields 169 witnesses
+across 37 destinations, and the unequal shell cases match the completed
+packed regions. The failed shortcut remains in the chronological research
+record as a rejected implementation; it is not silently rewritten as a proof.
+
+\subsection{What has not been proved}
+\begin{enumerate}
+\item PRTA does not yet have a single canonical scalar multiplication rule;
+      it intentionally accommodates multiple typed index and value products.
+\item The tested contact-saturation operation is not claimed to be the
+      only lawful multiplication on arbitrary non-symmetric constructions.
+\item The 169 witnesses count host-destination pairs, not all distinct
+      intermediate routes or an exhaustive history algebra.
+\item General associativity, commutativity, distributivity, and universal
+      unique quotient extraction remain open and should be tested separately
+      for each typed operation.
+\item Extension from symmetric shells to irregular but fully packed native
+      constructions needs explicit admissibility and termination tests.
+\end{enumerate}
+\subsection{Immediate next experiments}
+\begin{enumerate}
+\item Define a direct scalar action on \emph{triangular index occurrences}
+      independently of the already tested step-count action.
+\item Define multiplication and division of occurrence-attached values
+      while preserving primitive identity and the contact ledger.
+\item Audit non-symmetric, fully packed regions for V/E/S and
+      contact-saturation closure, including rotation-transported copies.
+\item Specify reconstruction certificates and typed quotient/remainder
+      records for operands whose histories are unavailable.
+\item Record each new definition or corrected test as a dated addendum;
+      version this living manuscript rather than rewriting research history.
+\end{enumerate}
+
+
+\section{Value inheritance at actual 1--37 contacts (v0.2)}
+\subsection{Separation of occupancy, contact, and value ownership}
+A face is occupied by its geometric occurrence whether or not it carries an
+assigned value. The 24 face occurrences added by completed shell propagation
+$\Sh_1\to\Sh_2$ are therefore \emph{not} assigned numerical values by
+shell completion alone. A V or E event selects a previously realized contact
+on the completed substrate; it does not create another face and does not by
+itself copy or combine carried values.
+
+\begin{definition}[Typed value ownership]
+A finite value state $\mathcal U$ is a partial assignment from distinguished
+occupied face occurrences to values of an explicitly selected value type.
+Missing ownership is \emph{unassigned}, never silently identified with a
+numerical zero. Each operation retains a separate event record and any
+source--destination contact witness on which its effect depends.
+\end{definition}
+
+For the independent finite audit only, the chosen value type is the exact
+integer and the test value multiplication $M_2$ multiplies the value at a
+\emph{specified owning face} by two. This test does not define numerical
+multiplication of native triangular indices. The reference labels are used
+to report which numbered occurrences were involved, not to compute a
+geometric destination.
+
+\begin{definition}[Reference inheritance $\mathsf{Ref}$]
+For a V or E contact witness $w=(t,u;\ldots)$, the reference receipt
+$\mathsf{Ref}(w)$ retains the source occurrence $t$ and the complete contact
+witness but creates no new owned value at $u$. Resolving the reference at a
+later event reads the value \emph{then owned by} $t$. If $t$ ceases to own a
+value, the strict reference is unresolved until an explicit redirect or
+historical resolution policy is supplied.
+\end{definition}
+
+\begin{definition}[Echo inheritance $\mathsf{Echo}$]
+An echo receipt $\mathsf{Echo}(w;v)$ snapshots the value actually owned by
+$t$ at the event time. The snapshot is an immutable, independently retained
+\emph{report associated with the contact}, not an automatic new owner value
+at destination $u$. Later source updates or transfers do not retroactively
+alter the snapshot.
+\end{definition}
+
+\begin{definition}[Selected ownership transfer $\mathsf{Transfer}$]
+A transfer event requires (i) one explicitly selected lawful V/E witness
+$w=(t,u;\ldots)$, (ii) a value actually owned by $t$, and (iii) an
+unassigned destination $u$. The event removes value ownership from $t$ and
+establishes ownership at $u$, preserving the original contact and
+value-provenance record. Neither automatic multi-destination fan-out nor
+merging into an already assigned destination is defined by this operation.
+The native triangular faces are neither moved nor deleted.
+\end{definition}
+
+\begin{definition}[Explicit value join $\mathsf{Join}_{\phi}$]
+Given a \emph{chosen finite ordered family} of reference or echo receipts
+whose actual contacts all reach the same destination $u$, an explicitly
+selected value law $\phi$ constructs a joined value report. The source
+receipts, their selection, their chosen order, and the join law are all
+retained. Assigning the resulting value to $u$ requires a separate
+ownership decision and is refused if $u$ already owns a value unless a
+collision rule is provided. No join occurs merely because several
+triangular contacts exist.
+\end{definition}
+
+\subsection{Exhaustive finite audit across the two contact classes}
+The executed audit reconstructs the actual numbered $\Sh_2$ (faces 1--37)
+from the supplied rotating seed placements, and enumerates V and E contacts
+from first-shell occurrences 2--13 to second-shell occurrences 14--37.
+The completed substrate has 37 faces and 15 exposed boundary edges.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrl@{}}\toprule
+Class & V receipts & E receipts & Result when rotated with its input \\\midrule
+Reference &66&33&All 99 tests match \\
+Echo &66&33&All 99 tests match \\
+Selected Transfer &66&33&All 99 tests match \\
+\bottomrule\end{tabular}
+\end{center}
+
+Each test transports the \emph{source face, destination face, shared-vertex
+set, all edge anchors, owned values, and complete resulting event history}
+by the one-third rotation. A selected transfer is tested individually on
+a fresh copy of the original value state, not as a simultaneous attempt
+to transfer the same value along every lawful contact.
+
+For joins, all multi-incoming V and E destinations are checked separately:
+24 V destinations and 9 E destinations admit at least two incoming contact
+receipts. Each is tested with an explicit exact-integer sum rule and an
+order-preserving tuple rule: $2(24+9)=66$ rotationally matching join tests.
+In both cases the incoming receipt \emph{order is transported along with the
+construction}. These tests therefore do not establish a universal intrinsic
+cyclic starting edge for unordered arrivals.
+
+\begin{observation}[Finite value-family equivariance]
+All 99 individually selected Reference, Echo, and Transfer actions, and
+all 66 declared join actions, produced rotation-corresponding value reports,
+owned-value states where applicable, and operation histories for the
+original 1--37 contact data. This is evidence for equivariance of the
+\emph{specified} operations under transported choices; it is not a claim
+that every possible destination selector or value law is equivariant.
+\end{observation}
+
+\subsection{Value-order tests on genuine geometric contacts}
+Occurrence 2 has E destinations 15 and 21. Selecting its witnessed E
+contact to 15 and beginning with source-owned value 3 gives the following
+executed results under exact-integer $M_2$:
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}p{0.33\linewidth}X@{}}\toprule
+Chronological operations & Witnessed result \\\midrule
+$M_2$ then Echo & Snapshot emitted at contact $2\to15$ is 6 \\
+Echo then $M_2$ & Snapshot remains 3; the source's later value is 6 \\
+Reference then $M_2$ & Live reference resolves to 6; creation precedes update \\
+$M_2$ then Reference & Live reference resolves to 6; update precedes creation \\
+Transfer then $M_2$ at old source & Not lawful: the source no longer owns the value \\
+Transfer then $M_2$ at destination & Final destination-owned value 6 \\
+$M_2$ at source then Transfer & Final destination-owned value 6, distinct event history \\
+Reference then Transfer & Strict reference to former owner becomes unresolved \\
+Echo then Transfer & Frozen Echo remains valid; a fresh Echo from old owner is unavailable \\
+\bottomrule\end{tabularx}
+\end{center}
+The equal present values in the two Reference orderings do not equate
+their distinct event sequences. An undefined source-value operation after
+Transfer is a \emph{type/ownership failure}, not an empty geometric face.
+
+For actual vertex-contact destination 15, incoming source occurrences
+$2,5,9,12$ provide four independent contact receipts. Assign the carried
+values $3,5,7,11$ respectively. An explicitly requested integer-sum
+join produces $26$. A distinct ordered-tuple join produces
+$(3,5,7,11)$, whereas the reversed incoming order produces
+$(11,7,5,3)$. No value is assigned to destination 15 until the separate
+ownership assignment is made. Attempting to assign another value without
+a collision policy is rejected.
+
+A Join of two \emph{live} references from sources 2 and 5 (values 3 and 5)
+first reports 8. Multiplying the value of source 2 by two makes a subsequent
+re-evaluation report 11; the previously constructed report remains 8.
+Thus a live reference does not mean that past Join events change
+retroactively.
+
+\subsection{Constraints newly exposed by the test}
+\begin{enumerate}
+\item \textbf{Fan-out.} A transferable owned value cannot be sent to both
+      destinations 15 and 21 merely because both E contacts are lawful.
+      One destination must be selected, or a separate partition/copy rule
+      must be explicitly declared.
+\item \textbf{Collision.} Transfer to an occurrence that already owns a
+      value is undefined under the strict Transfer class. A join or
+      ownership-replacement operation must be separately specified.
+\item \textbf{References across transfer.} A live source reference becomes
+      unresolved if ownership departs. No implicit owner-following or
+      historical value lookup has been adopted.
+\item \textbf{Join order.} An ordered join needs the actually selected
+      contact incidence ordering and an explicit starting port or other
+      reference when the joining value law is order-sensitive. Labels and
+      auxiliary external directions are not native port definitions.
+\item \textbf{Selector equivariance.} A selected destination must be
+      transported with its contact under rotation. As a negative control,
+      a fixed auxiliary-coordinate choice selects destination 18 from
+      occurrence 2, but selects 22 from rotated source 3, rather than
+      the required rotated destination 19. Hence arbitrary external
+      frame-based choices can break three-family correspondence.
+\item \textbf{Value-type laws.} The exact-integer sum and multiplication
+      used for tests are chosen examples. They are not assumed to define
+      all future PRTA carried-value types, and their algebraic properties
+      are not imposed on PRTA's native triangular index operations.
+\end{enumerate}
+
+\subsection{Updated mixed-operation status table}
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}p{0.32\linewidth}X@{}}\toprule
+Typed composition & Tested / retained distinction \\\midrule
+$M_2$ then Echo; Echo then $M_2$ & Both lawful, different frozen reports \\
+$M_2$ then Reference; Reference then $M_2$ & Same resolved current value; distinct histories \\
+Transfer then source $M_2$ & Rejected without a new source owner value \\
+Transfer then destination $M_2$ & Lawful; same final value as multiply-before-transfer in sample \\
+Reference then Transfer & Strict reference becomes unresolved without redirect \\
+Echo then Transfer & Frozen snapshot remains; post-transfer source Echo invalid \\
+Reference then Join & Lawful when all sources own values at join time; output frozen \\
+Echo then Join & Lawful from retained snapshots; output frozen \\
+Join assignment then assignment & Rejected without collision resolution \\
+Shell completion then typed inheritance & Lawful on new completed substrate; newly placed faces start unassigned \\
+Rotation with each declared action & Tested equivariant when witnesses and any choices are transported \\
+\bottomrule\end{tabularx}
+\end{center}
+
+\noindent\textbf{Reproduction.} Run these scripts in sequence (Windows):
+\begin{quote}
+\small\ttfamily
+py prta\_typed\_propagation\_audit.py\\
+py prta\_value\_inheritance\_audit.py
+\end{quote}
+Both scripts use no external Python dependencies. The geometric
+verification pairs used by the code are a private calculation aid; native
+operations remain the contact, value-owner and history events.
+
+\section{Intrinsic circular contact ordering and rooted Join (v0.3)}
+\subsection{Design scope: an oriented contact cycle is not a linear index}
+The v0.2 ordered-value Join accepted a caller-supplied sequence of receipts. We now
+replace that external sequencing requirement with a \emph{native cyclic incidence
+construction}. The underlying triangular occurrences are unchanged: no subdivision,
+missing interior face, numerical-label ordering, or independent coordinate axis is
+introduced. There are two distinct output classes: an \emph{unrooted circular Join}
+that preserves only cyclic succession and a \emph{rooted Join} that additionally
+retains the actual contact from which traversal begins.
+
+One geometric convention must be stated explicitly: a global \emph{chirality}
+(handedness) is chosen for the oriented face embedding. Reversing chirality
+reverses circular traversal. A one-third rigid rotation preserves chirality,
+whereas a reflection does not. The choice of chirality is a PRTA operation
+parameter, not an inferred conventional algebraic direction.
+
+\begin{definition}[Distinct face-contact ports]
+Let $t$ be an intact triangular destination face and let $w=(s,t;K)$ be a
+realized contact witness from an existing source face $s$. If $K$ contains
+two vertices, $w$ occupies the corresponding \emph{shared-edge port}. If $K$
+contains one vertex, $w$ occupies the corresponding \emph{vertex-fan port}.
+Each source--destination witness has exactly one such port. In particular,
+a full-edge witness is not counted twice at its two endpoint vertices.
+\end{definition}
+
+\begin{definition}[Exterior vertex-fan succession]
+Choose one of the two coherent orientations of the triangular surface. Traverse
+the three boundary edges of $t$ in that oriented cyclic direction. At each
+visited vertex $v$, begin with the adjacent triangular sector across the
+incoming boundary edge. Continue through the exterior sectors around $v$ by
+successively sharing an edge incident to $v$, \emph{without returning through}
+$t$, until reaching the sector adjacent across the outgoing boundary edge.
+In complete equilateral triangular incidence there are five exterior sector
+positions. The first and last correspond to edge neighbors; the three between
+them distinguish vertex-only contacts. The sector positions are a boundary
+incidence report, not a claim that every possible exterior sector is already
+an occupied occurrence.
+\end{definition}
+
+\begin{definition}[Native circular Join]
+At each destination $t$, place the incoming full-edge witnesses at their edge
+ports and vertex-only witnesses in their exterior fan-port order. Walking the
+oriented boundary of $t$ induces one \emph{cyclic successor} relation
+$\operatorname{Next}_{t}(w)$ on the distinct incoming witnesses. The native
+unrooted Join is the cyclic contact-and-value report
+\[
+\mathsf{CJoin}(t;\mathcal W,\chi)
+:=\bigl(t,\mathcal W,\operatorname{Next}_{t},\chi,\text{receipts}\bigr),
+\]
+where $\chi$ is the declared handedness. It has \emph{no first member}.
+Choosing a list representation for software is allowed only as a serialization
+of this cycle, with the starting position carrying no algebraic meaning.
+\end{definition}
+
+\begin{definition}[Contact-rooted ordered Join]
+Given a distinct retained witness $r\in\mathcal W$, define
+\[
+\mathsf{RJoin}(t;\mathcal W,\chi,r)
+:=\bigl(r,\operatorname{Next}_{t}(r),
+\operatorname{Next}_{t}^{[2]}(r),\ldots\bigr),
+\]
+traversing the finite cycle until it returns to $r$. Each item retains its
+source, contact port, value receipt, and event history. A root may be selected
+by an explicitly triggered contact event. Alternatively, where exactly one
+incoming source shares a full edge with the destination, its witnessed edge
+contact provides an intrinsic \emph{edge-root} for this particular class.
+No arbitrary printed-occurrence label becomes the first element.
+\end{definition}
+
+\begin{proposition}[Uniqueness after handedness and incidence are fixed]
+For a finite destination triangle with a specified chirality and a specified
+finite family of actual source--destination vertex/edge contacts, the
+fan-incidence construction gives a unique \emph{oriented cyclic order} of the
+witnesses. It does not, by itself, designate a first witness.
+\end{proposition}
+\begin{proof}
+The destination has three distinct boundary edges and three vertices in a
+fixed cyclic adjacency. Across each boundary edge there is at most one other
+occupied triangular face. At each vertex of the equilateral triangular
+packing, the available six sector positions form one six-cycle under local
+full-edge incidence. Removing the destination sector leaves a uniquely
+traversable path of five exterior positions from the incoming to the outgoing
+edge. Vertex-only source witnesses occupy distinct intermediate positions;
+shared-edge witnesses are recorded only at their edge ports. Concatenating
+the three local reports around the boundary determines one cyclic successor
+relation. Traversal can be written starting at any port, but the contact
+geometry has not distinguished the serialization start.
+\end{proof}
+
+\begin{proposition}[One-third rotation transport]
+With the same chirality transported under the one-third rotation $\rot$, the
+circular contact successor satisfies
+\[
+\operatorname{Next}_{\rot t}(\rot w)
+=\rot\bigl(\operatorname{Next}_{t}(w)\bigr).
+\]
+A rooted Join has the analogous property when its root witness is also rotated.
+\end{proposition}
+\begin{proof}
+The rigid one-third rotation preserves edge identity, vertex identity,
+incidence adjacency and the chosen handedness. Thus it sends every exterior
+fan traversal into the corresponding exterior fan traversal and every port to
+its matching rotated port, preserving cyclic succession. An explicitly
+chosen root is carried as one more witnessed contact.
+\end{proof}
+
+\subsection{Exhaustive observed 1--37 audit}
+The independent executable audit \texttt{prta\_circular\_join\_audit.py}
+reconstructed the numbered occurrences, examined all contact witnesses from
+outer occurrences $2$--$13$ to new occurrences $14$--$37$, and checked the
+native fan walk against the actual shared-edge and shared-vertex incidences.
+No contact was duplicated or lost. The test enumerated:
+\begin{center}
+\footnotesize
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Contact class & \shortstack{Incoming\\witnesses} & Destinations & \shortstack{Rotational\\cycles passing} & \shortstack{Distinguished\\by reversal} \\
+\midrule
+V (all vertex incidences) &66&24&24/24&12/24\\
+E (edge-anchored subset) &33&9&9/9&9/9\\
+\bottomrule
+\end{tabular}
+\end{center}
+V destination fan-in counts are 12 with two witnesses, 6 with three, and
+6 with four. E destination fan-in counts are three with three witnesses and
+six with four. A two-member unrooted oriented cycle agrees with its reversal
+under cyclic re-rooting; that is why reversal distinguishes only 12 of the 24
+V cycles. These figures are finite tests, not an assertion about all PRTA
+constructions.
+
+\textbf{Unique edge-root cases.} Exactly nine new destinations have a unique
+full-edge \emph{incoming source witness} from the previous outer shell:
+\[
+\{14,15,16,20,21,22,29,30,31\}.
+\]
+These are precisely the nine E-anchored destinations in this observed
+transition. All nine rooted orders transported exactly under one-third
+rotation (9/9). The other fifteen V destinations have no such full-edge
+incoming source. They still have a circular order, but an edge-rooted ordered
+Join is not defined for them. Another root rule might be invented; its
+uniqueness is not presumed.
+
+\begin{observation}[Extended exact-incidence shell test]
+The same face-edge/vertex-fan algorithm was additionally tested on the next
+two \emph{completed} packed shells, with no predetermined new label order.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Completed-region transition & V circular cycles & E circular cycles & Unique E edge roots \\
+\midrule
+13 to 37 faces & 24/24 & 9/9 & 9 \\
+37 to 73 faces & 36/36 & 15/15 & 15 \\
+73 to 121 faces & 48/48 & 21/21 & 21 \\
+\midrule
+Total & 108/108 & 45/45 & 45 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Each listed cyclic successor relation was preserved by the one-third
+rotation, and each E destination had exactly one full-edge predecessor
+from the preceding outer layer. These are finite observations for the
+regular complete-shell family. An arbitrary concave but fully packed region
+can expose two boundary edges to a single new destination, so a unique
+edge-root for every E destination is \emph{not} asserted universally.
+\end{observation}
+
+\subsection{Worked exact-incidence examples}
+For destination $15$, the actual incoming V contacts are from $2,5,9,12$.
+Source $12$ shares a full edge with $15$; sources $2$ and $5$ touch one
+endpoint of that edge, while source $9$ touches the other. The chosen
+handedness and unique full-edge root give the following cyclic traversal:
+\[
+\boxed{12\ \to\ 2\ \to\ 5\ \to\ 9\ \to\ 12.}
+\]
+These numbers identify already-constructed triangle occurrences, not scalar
+coordinates or an imposed numerical sorting operation. Assign the independent
+illustrative source values $v_{12}=11$, $v_2=3$, $v_5=5$, and $v_9=7$.
+The rooted, order-preserving Echo Join constructs
+\[
+(11,3,5,7).
+\]
+Reversing chirality, while retaining the same edge root, yields
+$(11,7,5,3)$ instead. An exact-integer sum Join returns $26$ in both
+cases; that scalar-value report deliberately forgets the distinct circular
+value arrangements. No triangular occurrence or packed contact changes.
+
+Destination $17$ has the three incoming V sources $11,4,7$, all meeting
+through vertex-only contacts. Their actual oriented cycle is
+$\langle 11,4,7\rangle_{\mathrm{cyclic}}$, which has no full-edge root.
+An explicit initiating witness from occurrence $11$ can root that cycle,
+producing $(11,4,7)$ as an \emph{occurrence sequence}; transporting that
+initiating witness by rotation produces exactly the corresponding rooted
+sequence for destination $18$.
+
+\subsection{Additional state and limits}
+\begin{enumerate}
+\item The oriented cycle requires an explicit global chirality; two
+      opposite choices are both rotationally consistent. Rotation
+      equivariance alone does not choose one of them.
+\item An unrooted cyclic Join does not require a starting contact.
+      Extracting one ordinary ordered value tuple additionally requires
+      a retained root witness or an explicitly chosen, proved root rule.
+\item E is a selection of V contacts whose \emph{destination} has an edge
+      anchor to the completed earlier region. An arbitrary E contact
+      witness need not itself be an edge contact. The nine root cases
+      arise from a separately verified unique full-edge source per target.
+\item Snapshot Echo receipts, live Reference receipts, ownership-changing
+      Transfer, and value-combining Join remain separate typed operations;
+      the fan construction provides an \emph{order}, not an automatic
+      value propagation or ownership assignment.
+\item The exact cycle is tested on symmetric completed shells through
+      the original 37-face region. Arbitrary irregular but fully packed
+      regions still require testing, especially when contacts carry
+      multiple distinct event occurrences at one geometrical port.
+\end{enumerate}
+\noindent\textbf{Research status.} The circular ordering rule and its finite
+computational tests are established for the stated triangular incidence
+model. Selection of a global chirality, selection of a root when the full-edge
+root is absent, and semantics of order-dependent value Join are deliberate
+PRTA design choices, not forced theorems of conventional algebra.
+
+
+
+\section{Irregular completed packing and competing Join roots (v0.4)}
+
+\subsection{A complete region need not be convex}
+\begin{definition}[Irregular completed region]
+A finite region $C$ is an admissible completed packing when every occupied
+primitive is intact, the occupied faces are connected by complete edges,
+and their union is a topological disk with a single simple boundary and no
+missing internal triangular sectors. The boundary may be \emph{concave}:
+minimum packing does not demand that every exterior-facing notch already be
+filled. A notch open to the exterior is different from an internal hole.
+\end{definition}
+\begin{definition}[Lawful edge extension and its roots]
+For a completed region $C$, a face $t$ outside $C$ is an admissible edge
+extension if it shares at least one complete edge with $C$ and
+$C\cup\{t\}$ remains a completed packing. Define its actual full-edge
+contact roots by
+\[
+\mathsf{Roots}_{C}(t):=
+\{s\in C:\text{$s$ and $t$ share a complete edge}\}.
+\]
+The roots are actual preexisting triangular occurrences. Their distinguishing
+feature is contact incidence, not their numerical labels or position in a row.
+\end{definition}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[line join=round,font=\scriptsize]
+\begin{scope}[shift={(-3.5,0)}]
+\foreach \i/\lab in {1/2,2/12,3/9,4/6,5/3}{%
+  \pgfmathsetmacro{\aa}{60*\i}
+  \pgfmathsetmacro{\bb}{60*(\i+1)}
+  \pgfmathsetmacro{\mid}{60*\i+30}
+  \ifnum\i=1
+   \filldraw[fill=prtablue!40,draw=prtanavy,line width=.5pt]
+     (0,0)--(\aa:2)--(\bb:2)--cycle;
+  \else\ifnum\i=5
+   \filldraw[fill=prtablue!40,draw=prtanavy,line width=.5pt]
+     (0,0)--(\aa:2)--(\bb:2)--cycle;
+  \else
+   \filldraw[fill=prtayellow!45,draw=prtanavy,line width=.5pt]
+     (0,0)--(\aa:2)--(\bb:2)--cycle;
+  \fi\fi
+  \node at (\mid:1.2) {\lab};
+}
+\draw[dashed,draw=prtanavy,line width=.65pt] (0,0)--(0:2)--(60:2)--cycle;
+\node at (30:1.2) {1};
+\draw[draw=prtared,line width=2pt] (0,0)--(0:2);
+\draw[draw=prtared,line width=2pt] (0,0)--(60:2);
+\node[align=center] at (0,-2.52) {Five intact occupied faces\\concave notch open to exterior};
+\end{scope}
+\begin{scope}[shift={(3.5,0)}]
+\foreach \i/\lab in {0/1,1/2,2/12,3/9,4/6,5/3}{%
+  \pgfmathsetmacro{\aa}{60*\i}
+  \pgfmathsetmacro{\bb}{60*(\i+1)}
+  \pgfmathsetmacro{\mid}{60*\i+30}
+  \ifnum\i=0
+    \filldraw[fill=prtagreen!48,draw=prtanavy,line width=.5pt]
+      (0,0)--(\aa:2)--(\bb:2)--cycle;
+  \else
+    \filldraw[fill=prtayellow!45,draw=prtanavy,line width=.5pt]
+      (0,0)--(\aa:2)--(\bb:2)--cycle;
+  \fi
+  \node at (\mid:1.2) {\lab};
+}
+\draw[draw=prtared,line width=2pt] (0,0)--(0:2);
+\draw[draw=prtared,line width=2pt] (0,0)--(60:2);
+\node[align=center] at (0,-2.52) {Six intact occupied faces\\one saturated interior vertex};
+\end{scope}
+\end{tikzpicture}
+\caption{Independent irregular test construction using reference placement
+labels only to identify face positions. Left: five consecutive sectors are
+fully packed, with a concave opening to the exterior; the dashed face at
+reference location 1 is \emph{not} an internal hole. Right: placing this
+sixth face simultaneously joins the two red complete-edge contacts from
+sources 2 and 3. No previously occupied face is deleted or subdivided.}
+\label{fig:irregular-multiroot}
+\end{figure}
+
+\begin{observation}[A minimal multiple-root contact]
+Construct a separate five-face region at the reference locations
+$\{2,3,6,9,12\}$, all incident with one common vertex. It forms five
+consecutive triangular sectors of a six-sector fan. This region is
+face-connected, has seven boundary edges, no interior saturated vertex,
+and has a single boundary cycle. Its missing sixth sector is open to the
+exterior, so the region contains \emph{no} internal hole. Placing the face
+at reference location 1 completes that six-sector fan, leaving six occupied
+faces, six exposed boundary edges, and one saturated interior vertex.
+The new face establishes full-edge contacts with 2 and 3 and vertex-only
+contacts with 6, 9, and 12. It therefore has two simultaneous lawful edge
+roots. The labels refer to the positions in Figure~\ref{fig:37}; this
+experiment does not remove primitive 1 from the previously constructed
+$\Sh_1$.
+\end{observation}
+
+\begin{proposition}[A minimum of five supporting faces]
+In the regular equilateral triangular face tiling, if a missing face $t$
+shares two distinct edges with a face-connected occupied region $C$, then
+$C$ has at least five occupied faces.
+\end{proposition}
+\begin{proof}
+Pass to the \emph{finite face-contact graph}: its vertices represent
+triangular faces, and its edges represent actual complete-edge adjacency.
+The local geometry gives the hexagonal adjacency graph, in which no
+closed edge-contact walk of length smaller than six visits distinct faces.
+The two neighbors of $t$ along its two contacted edges must be joined
+by a path of occupied faces avoiding $t$. With the two contacts back to
+$t$, such a path makes a cycle. It therefore requires at least four
+contact steps through five distinct occupied faces. The five-sector
+construction above realizes this bound while preserving full closure.
+\end{proof}
+
+\subsection{Two rooted Joins, one unrooted circular Join}
+\begin{definition}[Multi-root circular Join]
+For an admissible edge extension $t$, let $\mathsf{CircJoin}_{C}(t)$
+retain the native cyclic successor relation of all genuine incoming
+V-contact witnesses, including those that contact by a complete edge.
+It has \emph{no distinguished first witness}. For every chosen
+$r\in\mathsf{Roots}_{C}(t)$, define
+$\mathsf{RootJoin}_{C}(t;r)$ by beginning traversal at the contact
+witness from $r$ and following the same declared handed cyclic succession.
+No geometric operation silently chooses an arbitrary root when several
+are present.
+\end{definition}
+\noindent Using the v0.3 handedness and the actual five-face construction,
+$\mathsf{CircJoin}_{C}(1)$ has the cyclic contact word
+\[
+\boxed{3\longrightarrow2\longrightarrow12\longrightarrow9
+       \longrightarrow6\longrightarrow3.}
+\]
+The two complete-edge sources yield distinct lawful rooted words:
+\[
+\begin{aligned}
+\mathsf{RootJoin}_{C}(1;3)&=(3,2,12,9,6),\\
+\mathsf{RootJoin}_{C}(1;2)&=(2,12,9,6,3).
+\end{aligned}
+\]
+These are the \emph{same circular incidence arrangement} but distinct
+pointed constructive reports. With deliberately assigned illustrative values
+$\operatorname{val}(3)=11$, $\operatorname{val}(2)=3$,
+$\operatorname{val}(12)=5$, $\operatorname{val}(9)=7$ and
+$\operatorname{val}(6)=13$, the order-retaining Join gives
+\[
+(11,3,5,7,13)\qquad\text{versus}\qquad(3,5,7,13,11).
+\]
+Both give the same exact integer sum 39, illustrating that value sum,
+cyclic contact equality, rooted order equality, and historical provenance
+are separate comparisons. The assigned values are not the face labels.
+
+\begin{proposition}[At most two edge roots for one disk-preserving extension]
+A lawful single-face edge extension of a completed triangular disk has at
+most two old full-edge neighbors.
+\end{proposition}
+\begin{proof}
+A triangular face has three edges. If all three edges of a missing face
+were incident to occupied neighbors, its entire boundary would form a
+closed boundary component of the old region enclosing the absent face.
+This is an interior hole, contradicting the requirement that the old
+region is a topological disk with one simple boundary. Therefore one or
+two edge-contact roots are possible, but three are not.
+\end{proof}
+
+\subsection{Exhaustive finite irregular-construction audit}
+Starting with one fixed reference seed face, the independent test constructs
+\emph{all} distinct anchored edge-connected disk-shaped regions of one
+through six faces by every admissible complete-edge addition. It retains
+absolute face identity in the finite audit, deduplicates only identical
+occupied regions, and does not identify rotations or translate primitive
+occurrences. For each lawful extension it checks old/new packing, the
+actual full-edge roots, the full incoming V-contact cycle, rotated cyclic
+succession and rotated pointed-rooted Join words. For two-root cases it
+also verifies that the two rooted value-word reports differ while the
+unrooted cyclic relation agrees.
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Old faces & Distinct disks & Lawful extensions & One root & Two roots\\
+\midrule
+1&1&3&3&0\\
+2&3&12&12&0\\
+3&9&45&45&0\\
+4&28&168&168&0\\
+5&90&615&600&15\\
+6&282&2160&2070&90\\
+\midrule
+Total&&3003&2898&105\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{observation}[Finite multi-root and rotation audit]
+Every one of the 3003 lawful additions preserved completed packing and
+rotation-consistent cyclic Join. Exactly 105 additions had two genuine
+full-edge roots, the first at old region size five. No tested addition
+had three roots. Every two-root event carried both distinct pointed
+ordered Joins, each rotation-equivariant with its own transported
+trigger, while representing the same unrooted cyclic successor relation.
+This exhaustive statement is restricted to the displayed anchored
+construction domain and maximum old region size six; it is \emph{not}
+a universal enumeration of arbitrary triangulated disks.
+\end{observation}
+
+\subsection{Revised multiplication and division interface}
+\noindent\textbf{Construction default:} an operation that requires a fully
+packed result retains every actual contact and does not reject a lawful
+single-face placement merely because it establishes two edge contacts.
+\textbf{Unrooted Join:} returns the intrinsic circular report without an
+arbitrary starting contact. \textbf{Pointed Join:} requires an explicitly
+witnessed root; if multiple roots are lawful, it returns their complete
+family of pointed reports unless the initiating event identifies one.
+\textbf{Inverse extraction:} must preserve the root witness, or return
+all compatible roots along with their typed contact remainders. Erasing
+a root is a different, explicitly declared projection of the result,
+not equality of the full constructive operations.
+
+\noindent\textbf{Reproduction:}
+\texttt{py prta\_irregular\_join\_audit.py} (same folder as the three
+prior audit scripts). The auxiliary triangular lattice verifies finite
+incidence; native PRTA Join is defined through the actual cyclic contact
+relationship, not coordinates, numerical-label order, or a matrix.
+
+\section*{Version record}
+\addcontentsline{toc}{section}{Version record}
+\textbf{v0.4 (14 November 2026):} Minimal concave five-face counterexample with two simultaneous full-edge roots; native multi-root circular and pointed Joins; exhaustive 3003 lawful additions on anchored disk constructions of sizes 1--6, including 105 two-root events, all rotation consistent.\par
+\textbf{v0.3 (14 November 2026):} Defined an intrinsic circular contact-order operation from three face-edge ports and exterior vertex-fan incidence. Verified rotation-equivariant contact cycles for all 24 V and 9 E destinations and unique full-edge roots for nine E destinations; explicitly distinguished cyclic Join, rooted Join, and chirality.\par
+\textbf{v0.2 (14 November 2026):} Implemented and tested four distinct value-inheritance classes against all original 1--37 V/E contacts, with transported three-family rotation, caller-supplied contact-join order (subsequently refined in v0.3), value ownership, and explicit lawful/undefined mixed-operation cases.\par
+\textbf{v0.1 (13 November 2026):} First dedicated PRTA LaTeX manuscript.
+Captures native primitive and completed-packing constraints, reference
+placements 1--37, typed V/E/S operations, scalar word propagation, first
+shell contact-composition experiments, typed extraction, executable finite
+results, and an explicit correction to the prior orientation shortcut.
+\medskip
+\noindent\textit{Source provenance.} Original numbered PRTA diagrams by
+Joseph Fredrickson; experimental and definitional development through the
+13 November 2026 Causal Mathematics project discussion. The continuing
+GitHub research branch is
+\path{research/prta-rotating-shell-contact-2026-11-13}.
+This is a working mathematical specification rather than a peer-reviewed
+or fully axiomatized algebraic theory.
+\end{document}

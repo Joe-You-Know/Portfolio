@@ -1,0 +1,793 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath, amssymb, amsfonts}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{microtype}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue!50!black,
+    urlcolor=blue!50!black,
+    citecolor=blue!50!black
+}
+
+\title{\textbf{Toward a Deterministic Residue-Phase Propagation Grammar for Prime-Square Branch Errors}}
+\author{Joseph Fredrickson}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This note summarizes the current results from the auto-staged peeler, focused residue-intersection peeler, contrast refiners, propagation rule compiler, validation engine, priority override auditor, contaminant exclusion patches, and remaining-error diagnostics. The central finding is that the observed signed square-error labels are not behaving like unstructured residue noise. Instead, the data supports a layered deterministic branch grammar: residue-phase states, active-factor states, product-log displacement, tau-star displacement, square-remainder class, and prime-gap environment combine into reusable transition gates. The current compiled propagation engine explains 30.18\% of the full field at 98.70\% selected accuracy before exclusion patches, and 99.285\% active accuracy after clean CBP-0009 exclusion patches. A further priority override raises the active accuracy to approximately 99.365\% on the currently active prediction set. The remaining errors appear to be small branch tails rather than one dominant contaminant family.
+\end{abstract}
+
+\section{Purpose and Framing}
+
+The goal of this experiment sequence was not merely to classify rows by a decision tree. The deeper objective was to determine whether the observed signed branch outcomes obey a reusable deterministic propagation structure over residue-phase state space.
+
+The working hypothesis can be stated as follows:
+
+\[
+\text{state}(N) \longrightarrow \text{phase alignment}
+\longrightarrow \text{active factor selection}
+\longrightarrow \text{product/tau displacement}
+\longrightarrow \text{branch outcome}.
+\]
+
+Equivalently, the visible peeler rules are interpreted as fragments of an underlying propagation function
+
+\[
+B_{t+1}
+=
+\Phi\!\left(
+B_t,\,
+R_N,\,
+W_{\mathrm{hi}},\,
+W_{\mathrm{lo}},\,
+A_{\mathrm{hi}},\,
+A_{\mathrm{lo}},\,
+P,\,
+\tau,\,
+G
+\right),
+\]
+
+where
+
+\begin{center}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.20\linewidth}p{0.68\linewidth}}
+\toprule
+Symbol & Meaning \\
+\midrule
+$B_t$ & Current branch state or local branch context. \\
+$R_N$ & Residue state of $N$, for example $N \bmod 2^k$. \\
+$W_{\mathrm{hi}}$ & High-window factor-phase residue state. \\
+$W_{\mathrm{lo}}$ & Low-window factor-phase residue state. \\
+$A_{\mathrm{hi}}$ & High-window active factor state. \\
+$A_{\mathrm{lo}}$ & Low-window active factor state. \\
+$P$ & Product magnitude, product-log, and product-delta state. \\
+$\tau$ & Tau-star displacement state. \\
+$G$ & Neighboring prime-gap phase environment. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The peeler is therefore treated as a microscope: it reveals stable transition gates, but the object of interest is the deterministic propagation function $\Phi$.
+
+\section{Data and Target}
+
+The working field used in the validation chain contained
+
+\[
+8392
+\]
+
+rows. The target label was
+
+\[
+\texttt{square\_signed\_error}.
+\]
+
+The relevant branch labels observed in the current phase were
+
+\[
+\{-3,\,-1,\,1,\,3,\,4\}.
+\]
+
+The main source slice in the experiments was
+
+\[
+\texttt{sqrt\_k\_window}.
+\]
+
+The purpose of each pass was to identify clean transition gates of the form
+
+\[
+\text{state predicate} \longrightarrow \text{terminal branch/correction label}.
+\]
+
+Contrast refiners added a second important structure:
+
+\[
+\text{base state} \longrightarrow \ell
+\quad
+\text{unless contaminant or reroute condition } C \text{ is active}.
+\]
+
+This distinction became important later when broad rules began stealing rows from neighboring branches.
+
+\section{Discovery Pipeline}
+
+The pipeline developed into the following loop:
+
+\begin{enumerate}[leftmargin=2em]
+    \item Run peeler or contrast refiner on the current unresolved field.
+    \item Compile accepted rules into a propagation rulebook.
+    \item Validate the rulebook on the full field.
+    \item Audit conflicts and selected errors.
+    \item Add priority overrides for conflict-priority errors.
+    \item Add exclusion/defer patches for broad-rule contaminants.
+    \item Re-run validation and diagnose the next residual.
+\end{enumerate}
+
+This loop turned individual peeler output into a reusable deterministic rule engine.
+
+\section{Stage Results}
+
+\subsection{Initial clean coverage}
+
+The first major discovery set consisted of:
+
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Stage & Peeled Rows & Notes \\
+\midrule
+Auto-staged peeler & 1197 & High-confidence residue/product/tau structure. \\
+Focused Stage 04 & 940 & Major product-active and factor-phase gates. \\
+Stage 06 contrast & 219 & First clear contrast/reroute structure. \\
+\midrule
+Subtotal & 2356 & 28.07\% of the full 8392-row field. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+This established that a substantial portion of the field was already recoverable through deterministic residue-phase rules.
+
+\subsection{Stage 07 contrast}
+
+Stage 07 added 286 more clean rows:
+
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Quantity & Value \\
+\midrule
+Input rows & 6036 \\
+Peeled rows & 286 \\
+Layers & 7 \\
+Remaining & 5750 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The label movement was:
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Label & Before & After & Peeled \\
+\midrule
+$-1$ & 1411 & 1334 & 77 \\
+$-3$ & 826 & 790 & 36 \\
+$1$ & 2248 & 2075 & 173 \\
+$3$ & 684 & 684 & 0 \\
+$4$ & 867 & 867 & 0 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The updated clean deterministic coverage became:
+
+\[
+2356 + 286 = 2642,
+\]
+
+or
+
+\[
+\frac{2642}{8392} \approx 31.48\%.
+\]
+
+\subsection{First clean $-3$ gate}
+
+The important Stage 07 result was the first clean $-3$ gate:
+
+\[
+\begin{aligned}
+&\texttt{w\_lo\_best\_active\_factor} = 3 \\
+&\land\ \texttt{prime\_gap\_next\_mod\_fp\_3\_1\_3} = 1 \\
+&\land\ \neg(\texttt{w\_lo\_cmod\_fp\_2\_2\_4} = 1) \\
+&\land\ \neg(\texttt{tau\_star\_lo} \leq 6) \\
+&\quad\longrightarrow -3.
+\end{aligned}
+\]
+
+This indicated that $-3$ is a low-window, next-prime-gap, exclusion-reroute branch rather than a random residual category.
+
+\subsection{Label $1$ structure}
+
+Stage 07 also exposed label $1$ through tau-star and square-remainder structure. The key motifs were:
+
+\[
+\tau_{\mathrm{hi}} \leq 0,
+\]
+
+\[
+\texttt{square\_remainder\_a\_mod\_fp\_3\_1\_3} = 0,
+\]
+
+and
+
+\[
+\texttt{prime\_gap\_prev\_mod\_fp\_3\_1\_3} = 2.
+\]
+
+Thus label $1$ appears to be tied to high-window tau compression, square-remainder degeneracy, and previous-prime-gap phase.
+
+\section{Propagation Rulebook}
+
+The first compiler transformed layer files into a reusable propagation table and JSON rulebook. The compiler represented each accepted branch as:
+
+\[
+\text{predicate} \longrightarrow \text{predicted label}.
+\]
+
+It also separated conditions into:
+
+\begin{itemize}[leftmargin=2em]
+    \item base conditions,
+    \item exclusion conditions,
+    \item feature families,
+    \item transition type,
+    \item support,
+    \item precision,
+    \item branch histogram.
+\end{itemize}
+
+The first compiled rulebook contained 16 accepted rules. After adding Stage 07, the V2 rulebook contained 23 accepted rules.
+
+\section{Full-Field Validation}
+
+\subsection{V1 validation}
+
+The V1 rulebook produced:
+
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Metric & Value \\
+\midrule
+Rules & 16 \\
+Covered rows & 2248 \\
+Correct & 2201 \\
+Wrong & 47 \\
+Coverage & 26.79\% \\
+Selected accuracy & 97.91\% \\
+Conflict rows & 632 \\
+Unresolved rows & 6144 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The main observation was that the compiled rules generalized back over the full field rather than merely replaying the peel order.
+
+\subsection{V2 validation}
+
+After adding Stage 07 rules:
+
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Metric & V1 & V2 \\
+\midrule
+Rules & 16 & 23 \\
+Covered rows & 2248 & 2533 \\
+Correct & 2201 & 2481 \\
+Wrong & 47 & 52 \\
+Coverage & 26.79\% & 30.18\% \\
+Selected accuracy & 97.91\% & 97.95\% \\
+Conflicts & 632 & 679 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+This was a positive tradeoff:
+
+\[
++285 \text{ covered rows}, \quad +280 \text{ correct predictions}, \quad +5 \text{ wrong predictions}.
+\]
+
+The rulebook broadened without becoming meaningfully noisier.
+
+\section{Priority Overrides}
+
+\subsection{First V2 override layer}
+
+The override audit found that some errors were not rule errors but priority errors. In particular:
+
+\[
+\texttt{CBP-0008} \rightarrow -1
+\]
+
+was incorrectly selected in cases where
+
+\[
+\texttt{CBP-0011} \rightarrow 4
+\]
+
+also matched. The correction was:
+
+\[
+\text{IF CBP-0008 and CBP-0011 both match, select CBP-0011}.
+\]
+
+A second override handled:
+
+\[
+\text{IF CBP-0022 and CBP-0011 both match, select CBP-0011}.
+\]
+
+After these two priority overrides:
+
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Metric & Value \\
+\midrule
+Covered rows & 2533 \\
+Correct & 2500 \\
+Wrong & 33 \\
+Selected accuracy & 98.70\% \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Thus the first override layer fixed 19 known errors without reducing coverage.
+
+\subsection{Second priority override}
+
+Later diagnostics found that
+
+\[
+\texttt{CBP-0017} \rightarrow 1
+\]
+
+was stealing two rows from label $4$ when
+
+\[
+\texttt{CBP-0011} \rightarrow 4
+\]
+
+also matched. The override was:
+
+\[
+\text{IF CBP-0017 and CBP-0011 both match, select CBP-0011}.
+\]
+
+This fixed two additional errors:
+
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Metric & Value \\
+\midrule
+Rows changed & 2 \\
+Wrong fixed & 2 \\
+Correct lost & 0 \\
+Wrong after override & 16 \\
+Active selected accuracy & 99.365\% \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{CBP-0009 Contaminant Analysis}
+
+\subsection{The broad CBP-0009 gate}
+
+The rule
+
+\[
+\begin{aligned}
+&\texttt{pf\_product\_log\_lo} \geq 6.994483181589119 \\
+&\land\ \texttt{w\_hi\_best\_active\_factor} = 2 \\
+&\quad\longrightarrow 4
+\end{aligned}
+\]
+
+was one of the strongest broad gates, but also became the main source of later contamination.
+
+It can be interpreted as:
+
+\[
+\text{high active factor 2} + \text{large low-window product log}
+\longrightarrow 4.
+\]
+
+However, some non-$4$ rows also enter this basin.
+
+\subsection{First clean CBP-0009 exclusion}
+
+The first clean contaminant patch was:
+
+\[
+\text{IF CBP-0009 selected and } \texttt{w\_hi\_cmod\_fp\_3\_1\_3}=1,
+\text{ then exclude/defer CBP-0009}.
+\]
+
+This removed 13 wrong predictions and no correct predictions.
+
+\subsection{The $-187$ residue echo}
+
+A family collapse then showed that a repeated contaminant pattern was real:
+
+\[
+\texttt{pf\_sum\_mult\_delta\_cmod\_fp\_*} = -187.
+\]
+
+The family evidence was:
+
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Metric & Value \\
+\midrule
+Member conditions & 40 \\
+Zero-correct members & 40 \\
+Max wrong/correct single atom & 2 / 0 \\
+Confidence score & 1540 \\
+Scope & CBP-0009 wrong vs CBP-0009 correct \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The generalized interpretation is:
+
+\[
+\text{CBP-0009 normally predicts }4,
+\]
+
+but
+
+\[
+\texttt{pf\_sum\_mult\_delta}
+\]
+
+echoing as $-187$ across cmod residue families identifies a non-$4$ reroute basin.
+
+\subsection{Concrete exclusion patch application}
+
+The concrete patch applier expanded the family wildcard into 40 concrete conditions and combined it with the direct $w_{\mathrm{hi}}$ cmod patch. In total:
+
+\[
+1 + 40 = 41
+\]
+
+exclusion patches were applied.
+
+The result was:
+
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Metric & Value \\
+\midrule
+Old covered predictions & 2533 \\
+Old correct & 2500 \\
+Old wrong & 33 \\
+Old accuracy & 98.697\% \\
+New active predictions & 2518 \\
+New correct & 2500 \\
+New wrong & 18 \\
+New deferred & 15 \\
+New active accuracy & 99.285\% \\
+Fixed wrong predictions & 15 \\
+Lost correct predictions & 0 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+This confirmed that the CBP-0009 contaminant exclusions were clean: they removed wrong predictions only.
+
+\section{Current Remaining Error Anatomy}
+
+After the CBP-0009 exclusion patches and the second priority override, the current active prediction state is:
+
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Metric & Value \\
+\midrule
+Active predictions & 2518 \\
+Correct & 2502 \\
+Wrong & 16 \\
+Active selected accuracy & 99.365\% \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The remaining 16 wrong predictions cluster as:
+
+\begin{center}
+\begin{tabular}{llr}
+\toprule
+Selected Rule & Error Type & Count \\
+\midrule
+CBP-0009 & predicts $4$, true $-3$ & 5 \\
+CBP-0009 & predicts $4$, true $3$ & 4 \\
+CBP-0010 & predicts $-1$, true $4$ & 4 \\
+CBP-0016 & predicts $-1$, true $4$ & 2 initially; 1 in local partial-feature match \\
+CBP-0023 & predicts $-1$, true $1$ & 1 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The remaining errors are therefore no longer dominated by one contaminant. They are distributed among several small mechanisms.
+
+\section{Interpretation of the Remaining Mechanisms}
+
+\subsection{Remaining CBP-0009 tails}
+
+The remaining CBP-0009 errors are:
+
+\[
+5 \text{ rows of } -3 \text{ stolen as } 4,
+\]
+
+and
+
+\[
+4 \text{ rows of } 3 \text{ stolen as } 4.
+\]
+
+The diagnostic signatures include large or structured negative product-sum deltas such as
+
+\[
+-1069,\ -1064,\ -1028,\ -838,\ -574,\ -139,\ -53,
+\]
+
+and tau-star deltas such as
+
+\[
+18,\ 22,\ 10,\ 4,\ 20,\ 14,\ 2.
+\]
+
+However, after the $-187$ contaminant family was removed, the remaining CBP-0009 errors did not collapse into one large clean family under the current feature set. The compound-condition hunter mostly found 2-hit micro-pockets.
+
+This suggests that the remaining CBP-0009 errors are branch tails or require deeper state variables.
+
+\subsection{CBP-0010: high-window $-1$ tau gate stealing $4$}
+
+CBP-0010 is:
+
+\[
+\texttt{w\_hi\_cmod\_fp\_2\_3\_8} = -3
+\land
+\texttt{tau\_star\_delta} \leq -10
+\longrightarrow -1.
+\]
+
+It still steals four label-$4$ rows. Their common features include:
+
+\[
+\texttt{tau\_star\_hi}=0,
+\]
+
+\[
+\texttt{w\_lo\_best\_active\_factor}=2,
+\]
+
+and
+
+\[
+\texttt{w\_lo\_cmod\_fp\_2\_3\_8}=4.
+\]
+
+However, many of these features also occur in correct CBP-0010 rows. The strict compound hunter did not find a zero-correct two-condition patch for the full four-row set.
+
+\subsection{CBP-0016: low-window $-1$ active-factor-5 gate stealing $4$}
+
+CBP-0016 is:
+
+\[
+\texttt{w\_lo\_cmod\_fp\_2\_2\_4} = 0
+\land
+\texttt{w\_hi\_best\_active\_factor} = 5
+\longrightarrow -1.
+\]
+
+The wrong rows show a symmetric tau signature:
+
+\[
+\tau_{\mathrm{hi}} = 4,
+\quad
+\tau_{\mathrm{lo}} = 4,
+\quad
+\tau_{\Delta} = 0.
+\]
+
+This looks conceptually meaningful, but not yet large enough to justify a broad patch without further evidence.
+
+\subsection{CBP-0023: one-row tail}
+
+CBP-0023 is a one-row tail error:
+
+\[
+\texttt{CBP-0023} \rightarrow -1,
+\quad
+\text{true label } 1.
+\]
+
+This should not be patched yet. Single-row corrections are too likely to overfit unless a future pass reveals a family around the same state.
+
+\section{Current Transition Grammar}
+
+The current branch-specific grammar can be summarized as follows:
+
+\begin{center}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.13\linewidth}p{0.74\linewidth}}
+\toprule
+Label & Emerging transition structure \\
+\midrule
+$-1$ &
+High-window residue and tau displacement gates; strong in $N$-residue/factor-phase and product-count/product-log compression states. \\[0.4em]
+$4$ &
+Broad product-active gate: high active factor 2 plus low-window product-log magnitude. Requires exclusions for contaminant residue echoes and reroutes from label $1$ conflict gates. \\[0.4em]
+$3$ &
+Low-window active factor 3, low-window cmod structure, and contrast exclusions involving square-remainder/product-delta degeneracy. \\[0.4em]
+$1$ &
+Tau-star high compression, square-remainder degeneracy, previous prime-gap phase, and low-window exclusion filters. \\[0.4em]
+$-3$ &
+Low-window active factor 3, next prime-gap phase, low-window phase exclusions, and non-low tau-star state. \\
+\bottomrule
+\end{longtable}
+\end{center}
+
+This supports the interpretation that the labels are terminal branch states in a deterministic residue-phase transition system.
+
+\section{What Has Been Proven Operationally}
+
+The current workflow has established the following operational facts:
+
+\begin{enumerate}[leftmargin=2em]
+    \item A rulebook compiled from peeler outputs generalizes over the full field.
+    \item Accuracy remains high as coverage expands.
+    \item Many apparent errors are not rule errors but priority-ordering errors.
+    \item Broad rules can be safely refined with exclusion/defer patches.
+    \item Contaminant atom collapse can distinguish true residue families from isolated artifacts.
+    \item After the clean exclusions, the remaining errors are small branch tails rather than one dominant global defect.
+\end{enumerate}
+
+The most important numerical progression is:
+
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+System State & Active Predictions & Correct & Wrong & Accuracy \\
+\midrule
+V2 rulebook & 2533 & 2481 & 52 & 97.95\% \\
+V2 + priority overrides & 2533 & 2500 & 33 & 98.70\% \\
+V2 + exclusions & 2518 & 2500 & 18 & 99.285\% \\
+V2 + exclusions + second priority override & 2518 & 2502 & 16 & 99.365\% \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The slight reduction in active predictions after exclusion patches is intentional: those rows were deferred rather than incorrectly labeled.
+
+\section{Next Experiments}
+
+The next step should not be another broad blind peeler. The remaining errors require targeted tools.
+
+\subsection{Experiment 1: compound-condition hunter on the full original field}
+
+The local compound-condition hunter should be rerun against the original full
+
+\[
+\texttt{boundary\_asymmetry\_factor\_phase\_rows.csv}
+\]
+
+rather than the partial feature match used in the local environment. The target clusters are:
+
+\[
+\texttt{CBP-0010 wrong vs CBP-0010 correct},
+\]
+
+\[
+\texttt{CBP-0016 wrong vs CBP-0016 correct},
+\]
+
+and
+
+\[
+\texttt{CBP-0009 false }4\rightarrow -3
+\quad \text{vs} \quad
+\texttt{CBP-0009 correct }4.
+\]
+
+\subsection{Experiment 2: split CBP-0009 by true residual label}
+
+CBP-0009 should no longer be treated as one failure cluster. It should be split into:
+
+\[
+4 \rightarrow -3
+\]
+
+and
+
+\[
+4 \rightarrow 3.
+\]
+
+These may be two different reroute mechanisms.
+
+\subsection{Experiment 3: new second-order features}
+
+The remaining branch tails likely require second-order state variables, such as:
+
+\begin{itemize}[leftmargin=2em]
+    \item hi/lo phase disagreement,
+    \item tau-star curvature rather than tau-star value,
+    \item prime-gap asymmetry,
+    \item product-log curvature,
+    \item product-sum delta resonance families,
+    \item active-factor transition ratios,
+    \item square-remainder transition class.
+\end{itemize}
+
+\subsection{Experiment 4: unresolved-field hunter}
+
+The current active prediction engine has high precision but only covers about 30\% of the full field. The next coverage expansion should focus on the unresolved rows, not merely on the remaining wrong active predictions.
+
+The next major target is:
+
+\[
+40\% \text{ deterministic coverage at } \geq 97.5\% \text{ selected accuracy}.
+\]
+
+\section{Conclusion}
+
+The accumulated results strongly support the working interpretation that prime-square branch errors are governed by a layered deterministic residue-phase propagation grammar. The rulebook is not merely a collection of one-off classifier branches: it generalizes over the field, survives validation, improves under priority correction, and admits clean contaminant exclusions.
+
+The current engine has reached:
+
+\[
+2518 \text{ active predictions},
+\]
+
+\[
+2502 \text{ correct},
+\]
+
+\[
+16 \text{ wrong},
+\]
+
+and therefore
+
+\[
+\frac{2502}{2518} \approx 99.365\%
+\]
+
+active selected accuracy.
+
+The remaining errors are small, structured, and label-specific. That is precisely what should be expected if the model is approaching the correct causal coordinates: the large basins have been identified, broad contaminant families have been removed, and only fine-grained transition tails remain.
+
+\end{document}

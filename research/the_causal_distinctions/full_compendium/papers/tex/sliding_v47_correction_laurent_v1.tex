@@ -1,0 +1,102 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.78in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,hyperref,microtype}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\title{Source-History-Preserving Sliding Quotient--Remainder Evaluation\\
+\large Cross-Scale Complementary-Norm Corrections $R_{L,1}$}
+\author{Causal Mathematics --- computational research note}
+\date{October 23, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We extend the exact $2G$-step leaf sliding recurrence to the full cross-scale correction $R_{L,1}$ of the v44--v47 complementary-norm construction. Every dyadic correction stage consists of three vertical-line progression carriers with translation stride $[4m]G$. Across public query points $P_j=P_0+[2j]G$, each carrier slides after $2m$ query positions. The resulting quotient--remainder updates retain the signed Laurent order, nonzero leading unit and original source-indexed zero/pole events, even when opposite events cancel in the final value. An independent full-history implementation reproduces 2,400 complete correction reports and 2,808 constituent-window provenance checks across a 17-bit prime-order control, a distinct-order cubic and secp256k1; all match exactly. It also gives 33 cases of nonempty original event history with zero net order. For the tested batches the full-history implementation reduces direct factor visits by 78.98\%. A separate composition with sliding base leaves reproduces 1,530 independent finite-point complementary-norm evaluations, including 60 roots. These are conditional batched savings, not sublinear arbitrary single-query inversion or a total bit-operation complexity theorem.
+\end{abstract}
+
+\section{Typed construction and source history}
+Consider $E_b:y^2=x^3+b$ over an odd prime field $\mathbf F_p$, with a known generator $G$ of odd prime order $n$. Every field producer $Z$ has its retained decomposition
+\[
+Z=qp+r,\qquad 0\le r<p.
+\]
+Let $U_m=[m]G=(u_m,v_m)$ and $K_m=-4v_m^2F'_m(u_m)^2\ne0$ under the v44 source bounds. Define the vertical-line progression, understood as a rational function with typed exceptional charts,
+\[
+V_N(P,Q;a)=\prod_{k=0}^{N-1}(x_{P+[k]Q}-a).
+\]
+At a query point, an individual factor $f(P)=x_{P+T}-u_m$ has signed local order $\nu_f$, nonzero leading unit $U_f$, and a retained occurrence record: at $P+T=U_m$ the pair is $(+1,2v_m)$; at $P+T=-U_m$ it is $(+1,-2v_m)$; at the neutral point $O$ it is $(-2,1)$; at all other finite points it is $(0,x_{P+T}-u_m)$. The leading coefficients refer to translation-invariant local parameters associated to $dx/(2y)$, and $t_O=-x/y$ at the neutral point. We retain every source occurrence separately even if its net order cancels. The complete signed Laurent--QR state is $(\nu,U,\mathcal I)$ with $U\ne0$; division uses only a certified inverse of $U$.
+
+\section{Three-carrier correction and sliding identity}
+Let $L=2^d$, $m=2^\ell$ for $0\le \ell<d$, and $N_m=L/(2m)$. The single-stage rational correction is the original v44 identity
+\begin{equation}\label{eq:stage}
+\prod_{k=0}^{N_m-1}C_m(P+[4mk]G)
+=\frac{V_{N_m}(P,[4m]G;u_{2m})^{4m}\,V_{N_m}(P+[2m]G,[4m]G;u_m)}{K_m^{N_m}V_{N_m}(P,[4m]G;u_m)^{2m}}.
+\end{equation}
+Multiply \eqref{eq:stage} over the dyadic stages to obtain $R_{L,1}(P)$. The displayed quotients are rational-function identities, not invitations to invert a zero field report.
+
+For translated public query points $P_j=P_0+[2j]G$, define for each stage
+\begin{align*}
+A_{m,j}&=V_{N_m}(P_j,[4m]G;u_{2m}),\\
+B_{m,j}&=V_{N_m}(P_j+[2m]G,[4m]G;u_m),\\
+D_{m,j}&=V_{N_m}(P_j,[4m]G;u_m).
+\end{align*}
+\begin{theorem}[Source-labelled stride-$2m$ QR transport]
+For any one of these three carriers, denote its starting source offset by $h\in\{0,2m\}$, its source anchor by $u_a$ ($a=m$ or $2m$), and the carrier by $V^{(h,a)}_{m,j}$. Put
+\[
+f_{j,h,a}=x_{P_j+[h]G}-u_a,\qquad g_{j,h,a}=x_{P_j+[h+2L]G}-u_a.
+\]
+Then the following undivided identity is exact:
+\begin{equation}\label{eq:undivided}
+\boxed{V^{(h,a)}_{m,j+2m}\,f_{j,h,a}=V^{(h,a)}_{m,j}\,g_{j,h,a}.}
+\end{equation}
+Its Laurent--QR update is
+\begin{equation}\label{eq:laurent}
+\boxed{\nu_{j+2m}=\nu_j+\nu_g-\nu_f,\qquad
+U_{j+2m}=U_j\,U_g\,U_f^{-1}.}
+\end{equation}
+The inverse in \eqref{eq:laurent} acts on the certified nonzero \emph{leading unit} $U_f$, never on the factor's possibly vanishing field value. The occurrence transcript for the new window is obtained by removing the \emph{indexed outgoing occurrence} and adding the indexed incoming occurrence; earlier query records remain retained.
+\end{theorem}
+\begin{proof}
+The original offsets of the factors at query $j$ are $2j+h+4mk$ for $0\le k<N_m$. Replacing $j$ by $j+2m$ gives $2j+h+4m(k+1)$: exactly the same indexed progression with the first factor omitted and the new terminal factor at offset $2j+h+4mN_m=2j+h+2L$ inserted. Identical labelled factors cross-cancel to give \eqref{eq:undivided}. At any query chart the equality is an equality of rational functions; taking local orders and leading coefficients proves \eqref{eq:laurent}. An outgoing/incoming source-index event is changed in the active window ledger, not discarded from the historical record.\end{proof}
+
+\section{Batched factor-visit bound}
+For $M$ related queries, the $2m$ residue classes require $\min(2m,M)$ seed vertical products per stage. With direct $N_m$-factor seed construction, the total factor-visit count for the three original correction carriers is exactly
+\begin{equation}\label{eq:count}
+\boxed{T_{\rm slide}(L,M)=3\sum_{s\in\{2,4,\ldots,L\}}
+\left[\min(s,M)\frac{L}{s}+2\max(0,M-s)\right],}
+\end{equation}
+where $s=2m$. Independent direct recomputation uses exactly $T_{\rm direct}=3M(L-1)$ factor visits. For batches with $M\asymp L$, \eqref{eq:count} is $O(L\log L)$ rather than $O(L^2)$. All known point translation work, nonzero-unit inversions, exponentiation, source-event memory, and big-integer field operations must be accounted for separately. Baby/giant initialization could lower the seed cost but is \emph{not} assumed in the measurements here.
+
+The v47 reduced expression may evaluate fewer factors by telescoping stage products:
+\begin{equation}\label{eq:reduced}
+R_{L,1}(P)=\frac{(x_P-u_L)^{2L}\prod_{\ell=0}^{d-1}V_{N_m}(P+[2m]G,[4m]G;u_m)^{e_m}}
+{V_{L/2}(P,[4]G;u_1)^2\prod_{\ell=0}^{d-1}K_m^{N_m}},\qquad e_1=1,\quad e_m=2m+1\ (m>1).
+\end{equation}
+This shorter numerical expression alone does not retain all the \emph{original stage-factor events}. We therefore audited both versions, treating the full three-carrier source transcript as the authoritative provenance ledger.
+
+\section{Independent numerical audits}
+All tests use exact Python integer arithmetic and certified finite-field quotient--remainder reductions. The public evaluator never receives the scalar of the query point; known source labels appear only in selecting audit cases and independent oracles. We compared whole Laurent states (signed order and nonzero leading unit), and the complete multiset of stage-factor event records $(\hbox{relative offset},\hbox{anchor},\hbox{event kind},\hbox{signed multiplicity})$. The direct v44 $C_m$ product is the independent oracle, not the same sliding recurrence.
+\begin{center}\small
+\begin{tabular}{lrr}\toprule
+Audit item & Count & Discrepancies\\\midrule
+Whole corrections, 27 batches & 2,400 & 0\\
+Independently reconstructed vertical windows & 2,808 & 0\\
+Retained exceptional source event records & 358 & 0\\
+Zero net order with \emph{nonempty} original source history & 33 & 0\\
+Complete $H_L$ finite-point comparisons against independent v44 circuit & 1,530 & 0\\
+Genuine zero outputs among complete $H_L$ checks & 60 & 0\\\bottomrule
+\end{tabular}
+\end{center}
+The curve families were $y^2=x^3+7$ at 17 bits and secp256k1, and $y^2=x^3+6$ at 17 bits with different prime group order. Batch lengths were 64 or 96; tested dyadic correction lengths were $L=16,32,64,128$ as relevant. Query cases included the neutral point, positive and negative source positions, in-block roots, and generic regular points.
+
+For one neutral-start test, at translated query index $j=1$ two original stage events have the same relative source and anchor, but multiplicities $+4$ and $-4$. Their net Laurent order is zero, while the signed source history retains both events. On the full $27$-batch comparison, direct recomputation visited 453,600 vertical factors and the full-history sliding implementation 95,364, a $78.98\%$ reduction. A separately audited reduced-expression sliding evaluator used 40,576 factor visits ($91.05\%$ reduction) and agreed on all 2,400 net Laurent values, but its reduced transcript does not by itself encode the 33 internally cancelled original histories.
+
+The integrated check takes the complete source-labelled correction and two independently sliding base-leaf products,
+\[
+H_L(P)=R_{L,1}(P)\,V_L(P,[2]G;u_1)^2\,V_L(P+G,[2]G;u_1),
+\]
+and compares its finite value, including legitimate zeros, against the independent factorized $H_L$ polynomial evaluator. There were 1,530 finite-query matches, including 60 exact roots, and no unexpected poles at finite affine points.
+
+\section{Scope and further optimization}
+This establishes a zero/pole-safe \emph{batched correction evaluator} with the complete original signed source provenance. It is not a sublinear arbitrary single-public-point algorithm, a full bit-complexity bound, or a scalar-inversion method. The benchmark initializes residue-class windows by direct products; a fully integrated fast implementation should replace their initialization by zero-safe v47 baby/giant evaluation, perform unit inversions in batches, and retain a compact public event-index discovery table. Across unrelated query batches, the sliding reuse may disappear. The original source histories cannot be reconstructed solely from a reduced field value, so any faster telescoped expression must carry a separate certificate if strict historical provenance is required.
+\paragraph{Reproducibility.} Python scripts \texttt{audit\_sliding\_v47\_correction\_laurent.py}, \texttt{audit\_sliding\_v47\_full\_history.py}, and \texttt{audit\_sliding\_v47\_integrated\_H.py}; the corresponding CSV and JSON audit records; the existing October 23 fast-normalizer integration and v44--v47 source identities.
+\end{document}

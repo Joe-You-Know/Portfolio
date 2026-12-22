@@ -1,0 +1,190 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.82in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,microtype,array}
+\usepackage[T1]{fontenc}\usepackage{lmodern}\usepackage[colorlinks=true,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}\newtheorem{proposition}{Proposition}
+\newcommand{\Fp}{\mathbf F_p}
+\newcommand{\QR}{\mathrm{QR}}
+\newcommand{\Rem}{\operatorname{Rem}}
+\title{Cross-Path Integer Determinants Before Projection\\\large A Source-Only Cubic Generator Producer from Complementary Translations, Parallelogram Secants, and an Oriented Line Block}
+\author{Causal Mathematics --- exact constructive technical record}
+\date{23 October 2026}
+\begin{document}\maketitle
+\begin{abstract}
+We retain complete integer quotient--remainder (QR) producers for four complementary coordinate rails, both parallelogram secants, both curve equations, and a generator-anchored oriented line block. Integer determinant cross-cancellation, performed \emph{before} quotient normalization, gives an exact source-only cubic polynomial computing the field remainder of the oriented block's translated difference without constructing either translated target point. The integer quotient correction is explicit, and its divisibility by a full squared displacement is proved. A 17-bit exhaustive prime-order audit passed all 65,170 regular points; five additional curve/generator configurations contributed 22,692 regular tests in the multi-curve audit, with all checked identities passing. A bounded six-head projection is not future-closed, and distinguishability of full quotients is not mistaken for recovery of the source index.
+\end{abstract}
+
+\section{Producers and chart obligations}
+Let $E_b/\Fp:y^2=x^3+b$ with odd prime $p>3$, fixed $G=(u,v)$ of prime order $n>5$, and a public $P=(x,y)$. Put
+\[
+ A=P+G=(a,\alpha),\quad B=P-G=(c,\chi),\quad C=2P=(d,\delta),\quad 2G=(e,\epsilon),\quad 3G=(w,z).
+\]
+On the regular chart $D=u-x\ne0$, $A,B,C$ finite and $a\ne c$, define
+\[
+ t=D^2,\quad s=ux(x+u)+2b,\quad h=u^2x^2-4b(u+x).
+\]
+Each named numerator $Z$ is retained with its unique exact integer producer $Z=pQ_Z+R_Z$, $0\le R_Z<p$. The ten producer numerators in Table~\ref{tab:rows} have \emph{zero} canonical remainders. Their (possibly negative) quotients are retained as signed integers, not reduced or replaced with anonymous field inverses.
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}ll@{}}\toprule
+Route & unreduced integer numerator $=p\times\text{labelled quotient}$ \\ \midrule
+complementary $x$ & $Z_+=ta-s+2vy=pq_+$,\quad $Z_-=tc-s-2vy=pq_-$\\
+complementary product & $Z_\times=tac-h=pq_\times$\\
+complementary $y$ & $Y_+=D(\alpha+y)-(v-y)(x-a)=pr_+$\\
+ & $Y_-=D(\chi+y)+(v+y)(x-c)=pr_-$\\
+parallelogram secants & $S_C=(c-a)^2(d+a+c)-(\chi-\alpha)^2=pq_C$\\
+ & $S_{2G}=(c-a)^2(e+a+c)-(\chi+\alpha)^2=pq_{2G}$\\
+source curve witnesses & $x^3+b-y^2=pq_P$,\quad $u^3+b-v^2=pq_G$\\
+doubling witness & $x^4-8bx-4(x^3+b)d=pq_{2P}$\\\bottomrule
+\end{tabular}\caption{All signed integer producers are constructed before cross-cancellation.}\label{tab:rows}
+\end{table}
+For example, the two complementary translations immediately give the \emph{integer} displacement
+\begin{equation}\label{eq:T}
+ t(c-a)=T:=4vy+pJ,\qquad J=q_--q_+,\qquad q_\Sigma=q_++q_-.
+\end{equation}
+The parallelogram routes independently give
+\begin{equation}\label{eq:secant}
+(c-a)^2(d-e)+4\alpha\chi=p(q_C-q_{2G}).
+\end{equation}
+The complementary product produces the previously established exact compatibility identity
+\begin{equation}\label{eq:product}
+ t q_\times=4(v^2q_P+y^2q_G+pq_Pq_G)+s(q_++q_-)+2vy(q_+-q_-)+pq_+q_-.
+\end{equation}
+Neither \eqref{eq:secant} nor \eqref{eq:product} assumes a scalar label for $P$.
+
+\section{Cross-cancelling the full ordinate producers}
+Define the integer sums
+\begin{align}
+H_-&=t(r_--r_+)+(v-y)q_++(v+y)q_-,\label{eq:Hminus}\\
+H_+&=t(r_-+r_+)-(v-y)q_++(v+y)q_-,\label{eq:Hplus}
+\end{align}
+and source quantities
+\[
+ B_-=2v(xt-s-2y^2),\qquad B_+=2y(ut-s-2v^2).
+\]
+Direct substitution of $ta=s-2vy+pq_+$ and $tc=s+2vy+pq_-$ into the two $y$ producers proves the exact identities
+\begin{equation}\label{eq:L}
+ L_-:=tD(\chi-\alpha)=pH_--B_-,\qquad
+ L_+:=tD(\chi+\alpha)=pH_+-B_+.
+\end{equation}
+These are no longer dependent on the individual translated \emph{abscissae}; they retain their ancestry in the four signed quotients.
+
+\section{Oriented block determinant and complete cancellation}
+Let $\lambda$ be the canonical slope of the \emph{fixed} chord from $G$ to $2G$, with its certified inverse and lift quotient retained. The oriented line-block rational producer $g_{G,2G}$ is represented as a \emph{pair}, not a prematurely divided field value:
+\[
+ N(Q)=y_Q-v-\lambda(x_Q-u),\qquad V(Q)=x_Q-w.
+\]
+At $A,B$ define the undivided cross-path wedge
+\begin{equation}\label{eq:wedge}
+ E=N(A)V(B)-N(B)V(A),\qquad E=pq_E+r_E,\quad 0\le r_E<p.
+\end{equation}
+It exists as an integer even if one $V$ vanishes. Let $k=\lambda(u-w)-v$. Expansion before any reduction gives
+\[
+2E=(c-a)(\chi+\alpha+2k)+(2w-a-c)(\chi-\alpha).
+\]
+\begin{theorem}[Four-rail integer determinant cancellation]\label{thm:main}
+With the complete quotient packet of Table~\ref{tab:rows},
+\begin{equation}\label{eq:main}
+\boxed{2t^2DE=T L_++2ktDT+(2wt-2s-pq_\Sigma)L_-.}
+\end{equation}
+In particular, after substituting \eqref{eq:T} and \eqref{eq:L}, no translated target coordinate occurs in the right-hand side; only the source $(x,y)$, public generator anchors, and the original labelled integer quotients remain.
+\end{theorem}
+\begin{proof}
+Multiply the displayed identity for $2E$ by $t^2D$, use $t(c-a)=T$, $t(a+c)=2s+pq_\Sigma$, and substitute \eqref{eq:L}. Every step is an equality in $\mathbf Z$.
+\end{proof}
+Writing the right side as $\mathcal E_0+p\mathcal Q$, the two integer producers are
+\begin{align}
+\mathcal E_0&=-4vyB_++8kvytD-(2wt-2s)B_-,\label{eq:E0}\\
+\mathcal Q&=4vyH_+-JB_++pJH_++2ktDJ\nonumber\\
+ &\quad +(2wt-2s)H_-+q_\Sigma B_--pq_\Sigma H_- .\label{eq:Q}
+\end{align}
+This is a complete unreduced quotient lift: $2D^5E=\mathcal E_0+p\mathcal Q$.
+
+\section{Two further integer cancellations: a squared displacement, then the fixed chord}
+Set
+\begin{align}
+\mathcal A&=-8v\bigl((u-w)D^2-2v^2\bigr),\\
+\mathcal B&=8\bigl(2v(x^3+b)-yD^3\bigr),\\
+\mathcal R&=4\Bigl[2yD\bigl(\lambda v(u-w)-u^3-b\bigr)\nonumber\\
+ &\hspace{2cm}+v\bigl(2b(u+2w+3x)+x^2(3uw-ux+wx)\bigr)\Bigr].\label{eq:Rfirst}
+\end{align}
+A direct polynomial identity in independent integer indeterminates (before imposing either curve equation) is
+\begin{equation}\label{eq:polyidentity}
+\mathcal E_0=D^2\mathcal R+\mathcal A(y^2-x^3-b)+\mathcal B(v^2-u^3-b).
+\end{equation}
+\begin{proposition}[Forced quotient divisibility]
+On the regular chart $0<|D|<p$ there exists a unique integer $Q_\star$ such that
+\begin{equation}\label{eq:forced}
+\boxed{\mathcal Q-\mathcal A q_P-\mathcal B q_G=D^2Q_\star,\qquad 2D^3E=\mathcal R+pQ_\star.}
+\end{equation}
+\end{proposition}
+\begin{proof}
+Insert $y^2-x^3-b=-pq_P$ and $v^2-u^3-b=-pq_G$ into \eqref{eq:polyidentity} and compare with \eqref{eq:Q}. The result is $D^2(2D^3E-\mathcal R)=p(\mathcal Q-\mathcal A q_P-\mathcal Bq_G)$. Since $p$ is prime and $0<|D|<p$, $p$ and $D^2$ are coprime. Exact integer group extraction therefore gives \eqref{eq:forced}, with zero remainder on division by $D^2$.
+\end{proof}
+Now use the independent fixed-anchor relation $G+2G=3G$: its chord equation supplies another exact integer quotient
+\begin{equation}\label{eq:fixedchord}
+ k=\lambda(u-w)-v=z+pq_k.
+\end{equation}
+Together with $u^3+b=v^2+pq_G$, this reduces \eqref{eq:Rfirst} to the much smaller \emph{source-only cubic}
+\begin{equation}\label{eq:Rsmall}
+\boxed{\mathcal R_G(x,y)=4v\Big[2yz(u-x)+2b(u+2w+3x)+x^2(3uw-ux+wx)\Big].}
+\end{equation}
+Indeed $\mathcal R=\mathcal R_G+8pyD(vq_k-q_G)$, so the final exact unprojected identity is
+\begin{equation}\label{eq:final}
+\boxed{2(u-x)^3E=\mathcal R_G(x,y)+pK_G(P),\qquad
+K_G(P)=Q_\star+8yD(vq_k-q_G).}
+\end{equation}
+The canonical remainder $r_E$ of $E$ is therefore calculated from \emph{only} $(P,G,3G,p,b)$: first QR the nonzero $2D^3$ by $p$, retain its Bézout inversion certificate, multiply the resulting inverse by \eqref{eq:Rsmall}, and take the unique canonical $p$-remainder. The quotient lane in \eqref{eq:final} remains preserved when the complete ancestry is needed.
+
+\section{Additional parallelogram and determinant compatibility}
+The four raw route pairs
+\[
+ (Z_+,Z_-),\quad (Y_+,Y_-),\quad(S_C,S_{2G}),\quad(x^3+b-y^2,u^3+b-v^2)
+\]
+form a $4\times2$ integer matrix with every entry divisible by $p$. Its six $2\times2$ minors are exactly divisible by $p^2$. If their quotients are $M_{ij}$ ($0\le i<j\le3$), direct determinant arithmetic supplies the cross-route consistency test
+\[
+ M_{01}M_{23}-M_{02}M_{13}+M_{03}M_{12}=0.
+\]
+This Pl\"ucker identity is an algebraic consistency certificate, \emph{not} additional private-scalar information. Independently, substituting \eqref{eq:L} into the two parallelogram secants and clearing denominators yields
+\begin{align}
+D^2T^2(td+2s+pq_\Sigma)-tL_-^2&=pt^3D^2q_C,\\
+D^2T^2(te+2s+pq_\Sigma)-tL_+^2&=pt^3D^2q_{2G}.
+\end{align}
+Thus the redundant routes reconcile in a common integer producer frame before any quotient-head selection.
+
+\section{Zero and pole charts; independent computational audit}
+A zero of the undivided wedge $E$ does \emph{not} always certify equality of two separately divided line functions. At the translated point $-3G$, the line and vertical denominator both vanish; the corresponding rational function requires local cancellation and a retained leading-unit jet. The regular wedge in \eqref{eq:wedge} is nonetheless defined. At $P=G$ and $P=-G$, one translated endpoint is neutral and the regular affine chart is deliberately excluded; $P=O$ has its own neutral input type.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}\toprule
+Curve and generator & Regular comparisons & Identity failures & Nonfunctional sampled heads\\\midrule
+17-bit, $G$ & 4,500 & 0 & 1,089\\
+18-bit, $G$ & 4,500 & 0 & 997\\
+19-bit, $G$ & 4,500 & 0 & 1,062\\
+17-bit, $2G$ & 4,500 & 0 & 951\\
+17-bit, $17G$ & 4,500 & 0 & 882\\
+secp256k1, $G$ & 192 & 0 & 17\\\midrule
+Total & 22,692 & 0 & ---\\\bottomrule
+\end{tabular}
+\end{center}
+Every regular comparison checked the integer relations \eqref{eq:product}--\eqref{eq:final}, the six $p^2$-divisible minors, both parallelogram secants, and reconstruction of the canonical wedge remainder. No scalar labels entered the producer.
+
+An \emph{exhaustive}, separately implemented source-only evaluation on all 65,170 regular points of the 17-bit prime-order subgroup ($p=65,647$, $n=65,173$) also passed with zero differences. It encountered four signed vertical-denominator zero occurrences, four signed line-numerator zero occurrences, and three zero wedge remainders, at source indices $(n+3)/2$, $n-4$, and $n-2$. The last two are precisely the removable line/vertical zero--zero charts; they must not be interpreted as ordinary rational-function equality. The first is a known public half-orbit-related anchor, not an unknown-index decoder.
+
+A separate local-quotient replay confirms the distinction between an undivided wedge zero and an equality of the corresponding rational values:
+\begin{center}\small
+\begin{tabular}{@{}rrrr@{}}\toprule
+Source index $d$ & reduced $g_{G,2G}(P+G)$ & reduced $g_{G,2G}(P-G)$ & Equal? \\\midrule
+$32,588=(n+3)/2$ & $26,792$ & $26,792$ & Yes\\
+$65,169=n-4$ & $59,678$ & $48,779$ & No\\
+$65,171=n-2$ & $765$ & $59,678$ & No\\\bottomrule
+\end{tabular}
+\end{center}
+The local values at $-3G$ use the exact tangent/vertical leading-unit quotient; no inversion of a zero denominator is attempted.
+
+The full signed quotient pair $(q_+,q_-)$ distinguished all 65,170 regular points on this control, but a tested six-head projection contained 6,188 states, of which 4,179 admitted multiple next translations, 4,179 admitted multiple doubled successors, and 3,925 contained both scalar half-band labels. Hence the new low-degree producer is genuine and public, while the \emph{tested} bounded QR packet is not future-closed.
+
+\section{Scope and next constructive question}
+The enlarged system is more determined as a system of interlocking \emph{construction witnesses}: none of the producer equalities needs an unknown scalar, and its many independent arithmetic routes can be verified before projection. It has not thereby acquired information unavailable from the public point. The next nontrivial test is whether adjoining the \emph{full} quotient $K_G(P)$, or a relative difference of its translates, to an independently retained signed-block jet can yield a smaller future-closed packet. Any proposed packet must be computed from $(P,G,p,b)$ without a hidden index table and checked for both next-state compatibility and half-band compatibility.
+
+\paragraph{Reproducibility.} Run \texttt{py audit\_crosspath\_integer.py} and \texttt{py audit\_full\_orbit.py} with the supplied \texttt{curves\_qday.json}. The former emits full raw producer numerators and exact division witnesses for a representative transition in each configuration; the latter independently evaluates the reduced cubic without translated target point operations. Both use standard-library Python.
+\end{document}

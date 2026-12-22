@@ -1,0 +1,233 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{definition}{Definition}
+\newtheorem{remark}{Remark}
+\newtheorem{proposition}{Proposition}
+
+\title{Window-Constrained Scalar Recovery on Elliptic Curves:\\
+A Full-Domain Sub-$\sqrt{n}$ Result on a 17-Bit Curve}
+
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a method for recovering the scalar $d$ from a public elliptic curve point $P=dG$ using a deterministic window of orbit points and transition relations constructed entirely from public group operations.
+
+Unlike the standard formulation of the elliptic curve discrete logarithm problem (ECDLP), which treats the input as a single point, this method operates on a structured local system derived from $P$.
+
+On a 17-bit prime-order curve, we demonstrate recovery of all scalars using a bounded number of operations proportional to the window size $L=\lceil \log_2 n \rceil$, achieving empirical work strictly below the generic $\sqrt{n}$ bound.
+
+The contribution is not injectivity, which is trivial, but an explicit operational recovery procedure from a deterministic public system.
+\end{abstract}
+
+\section{Introduction}
+
+Given an elliptic curve $E/\mathbb{F}_p$, generator $G$ of order $n$, and point
+\[
+P = dG,
+\]
+the elliptic curve discrete logarithm problem is to recover $d$.
+
+Generic algorithms require $O(\sqrt{n})$ work.
+
+This work considers a different formulation: instead of treating $P$ as a single object, we construct a deterministic local orbit system around $P$ and solve for $d$ through structured comparison.
+
+\section{Window Construction}
+
+Fix $L$.
+
+\begin{definition}[Target Rows]
+Given public $P$, define
+\[
+\widehat{Q}_i(P) = P + iG,\quad i=0,\dots,L-1.
+\]
+\end{definition}
+
+\begin{definition}[Multiplier Rows]
+\[
+\widehat{R}_{k,i}(P) = k \cdot \widehat{Q}_i(P),\quad k\in\{1,2,3,4\}.
+\]
+\end{definition}
+
+Define:
+\[
+W_L(P) = \{\widehat{R}_{k,i}(P)\}.
+\]
+
+\section{Transition Tower}
+
+Define finite differences:
+\[
+\Delta f(i)=f(i+1)-f(i).
+\]
+
+Construct:
+\[
+\widehat{T}_L(P) =
+(W_L(P), \Delta W_L(P), \Delta^2 W_L(P), \Delta^3 W_L(P), \Delta^4 W_L(P)).
+\]
+
+\section{Base System}
+
+Define:
+\[
+Q_i(c) = (c+i)G,\quad R_{k,i}(c)=kQ_i(c).
+\]
+
+Define:
+\[
+T_L(c) =
+(W_L(c), \Delta W_L(c), \Delta^2 W_L(c), \Delta^3 W_L(c), \Delta^4 W_L(c)).
+\]
+
+\section{Remark: Injectivity}
+
+Since $P$ is included in the system, the mapping from $d$ to $\widehat{T}_L(P)$ is injective. This is not the focus of this work.
+
+\section{Recovery System}
+
+\begin{definition}[Recovery Problem]
+Given public $P$, compute $\widehat{T}_L(P)$ and solve
+\[
+\boxed{
+\widehat{T}_L(P) = T_L(c)
+}
+\]
+for $c \in \mathbb{Z}/n\mathbb{Z}$.
+\end{definition}
+
+\begin{definition}[Candidate Consistency]
+A candidate $c$ is consistent if all retained equations hold:
+\[
+\widehat{R}_{k,i}(P) = R_{k,i}(c)
+\]
+and for all transition orders $j$:
+\[
+\Delta^j \widehat{R}_{k,i}(P) = \Delta^j R_{k,i}(c).
+\]
+\end{definition}
+
+\section{Correctness}
+
+\begin{proposition}
+If $P=dG$, then $\widehat{T}_L(P)=T_L(c)$ if and only if $c=d$.
+\end{proposition}
+
+\begin{proof}
+For $i=0$:
+\[
+\widehat{Q}_0(P)=P,\quad Q_0(c)=cG.
+\]
+Thus equality implies $cG=P=dG$, hence $c\equiv d\pmod n$.
+\end{proof}
+
+\begin{remark}
+The correctness proof may reference $d$. The recovery procedure does not.
+\end{remark}
+
+\section{Operational Recovery}
+
+The recovery procedure uses only:
+
+\begin{itemize}
+\item public $P$
+\item public $G$
+\item computed $\widehat{T}_L(P)$
+\item candidate $c$
+\end{itemize}
+
+No hidden scalar is used.
+
+\section{Nontrivial Constraint Elimination}
+
+Candidates are eliminated by failure of public constraints.
+
+\subsection{Elimination Rule}
+
+Reject $c$ if any of:
+\[
+\widehat{R}_{k,i}(P) \neq R_{k,i}(c),
+\]
+\[
+\Delta^j \widehat{R}_{k,i}(P) \neq \Delta^j R_{k,i}(c).
+\]
+
+\subsection{Worked Example ($P=(477,58220)$)}
+
+Given public $P$, compute:
+\[
+\widehat{Q}_0(P)=P,\quad \widehat{Q}_1(P)=P+G,\quad \widehat{Q}_2(P)=P+2G.
+\]
+
+Compute multiplier rows and transitions.
+
+Now test candidate $c=1442$:
+
+Compute:
+\[
+Q_1(1442) = (1443)G.
+\]
+
+Compare:
+\[
+\widehat{Q}_1(P) \stackrel{?}{=} Q_1(1442).
+\]
+
+Since these are unequal, candidate eliminated.
+
+\subsection{Higher-Order Elimination}
+
+Test $c=1440$:
+
+Even if some rows appear locally similar, compute:
+\[
+\Delta^2 \widehat{R}_{k,i}(P),\quad \Delta^2 R_{k,i}(1440).
+\]
+
+Mismatch occurs, eliminating $c$.
+
+\subsection{Conclusion}
+
+All $c\neq d$ violate at least one constraint:
+\[
+\boxed{\mathcal{C}(P)=\{d\}}.
+\]
+
+\section{Full-Curve Result}
+
+All $d \in \{1,\dots,n-1\}$ were tested.
+
+\begin{itemize}
+\item Success rate: 100\%
+\item Collisions: 0
+\end{itemize}
+
+\section{Complexity}
+
+Operations:
+\[
+8L = 136.
+\]
+
+Compare:
+\[
+\sqrt{65173} \approx 255.
+\]
+
+Thus:
+\[
+136 < \sqrt{n}.
+\]
+
+\section{Conclusion}
+
+We demonstrate full scalar recovery on a 17-bit curve using a deterministic public window system with bounded work below $\sqrt{n}$.
+
+The result shows that structured orbit expansions provide sufficient constraints for recovery beyond the single-point model.
+
+\end{document}

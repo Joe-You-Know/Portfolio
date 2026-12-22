@@ -1,0 +1,967 @@
+% !TEX program = pdflatex
+\documentclass[11pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage{geometry}
+\usepackage{booktabs,longtable,array,multirow}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{cleveref}
+\usepackage{fancyhdr}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{listings}
+\usepackage{graphicx}
+
+\geometry{margin=0.92in}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!45!black,
+  citecolor=blue!45!black,
+  urlcolor=blue!45!black,
+  pdftitle={Public Pointed-Cut Attachment and Structured Determinant Initialization on Elliptic-Curve Orbits},
+  pdfauthor={Joseph Fredrickson}
+}
+\setlist[itemize]{leftmargin=1.45em,itemsep=0.25em,topsep=0.35em}
+\setlist[enumerate]{leftmargin=1.55em,itemsep=0.25em,topsep=0.35em}
+\captionsetup{font=small,labelfont=bf}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{Public Pointed-Cut Attachment}
+\fancyhead[R]{Fredrickson}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{14pt}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{construction}[theorem]{Construction}
+\newtheorem{algorithmicstatement}[theorem]{Algorithm}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{boundary}[theorem]{Boundary}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Sep}{\operatorname{Sep}}
+\newcommand{\divisor}{\operatorname{div}}
+\newcommand{\val}{\operatorname{ord}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Null}{\operatorname{Null}}
+\newcommand{\Mcal}{\mathcal M}
+\newcommand{\Rcal}{\mathcal R}
+\newcommand{\Ecal}{\mathcal E}
+\newcommand{\Ccal}{\mathcal C}
+\newcommand{\Bcal}{\mathcal B}
+\newcommand{\Tcal}{\mathcal T}
+\newcommand{\Ph}{\Phi}
+\newcommand{\bracket}[1]{\left[#1\right]}
+\newcommand{\fieldcurve}{X^3+\alpha X+\beta}
+\newcommand{\bigO}{\mathcal O}
+\newcommand{\source}{\mathsf{Src}}
+\newcommand{\startocc}{\mathsf{START}}
+\newcommand{\stopocc}{\mathsf{END}}
+
+\title{\textbf{Public Pointed-Cut Attachment and Structured Determinant Initialization on Elliptic-Curve Orbits}\\[0.35em]
+\large From quotient--remainder sheets to quasi-linear consecutive-source closure}
+\author{Joseph Fredrickson}
+\date{July 21, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $E/\F_p$ be a short-Weierstrass elliptic curve, let $G$ generate a cyclic subgroup of odd order $n$, and let $Q=[d]G$ be public.  This paper develops an exact constructive pipeline for attaching $Q$ to a directed candidate interval and for initializing the rational-function occurrence carried by a consecutive source block.  The construction begins with a public pointed cut
+\[
+U=Q-P_a,\qquad V=P_b-Q,\qquad W=P_b-P_a,
+\]
+and a coupled quotient--remainder family whose terminal identity sheet exists exactly on the directed closed face from $P_a$ to $P_b$.  The literal terminal locator is initially linear in the face width.  We contract it through a sequence of source-preserving rational-function laws: interval separators, arbitrary-width transport, a signed boundary rhombus, a $1{:}2{:}1$ diagonal recurrence, a second-order Miller potential, a symmetric $1{:}1{:}1$ transposed balance, and an ordered Miller-prefix carrier.
+
+The remaining isolated-prefix initialization is converted into a genus-one source-evaluation simplex.  Its unique null direction is the closure function $H=A+yB$, and its coordinate determinant initializes the full ordered prefix simultaneously.  Exploiting the consecutive source structure replaces the generic dense $O(s^3)$ solve by a subproduct/remainder-tree interpolation followed by bounded Pad\'e reconstruction, with $O(M(s)\log s)$ field work and $O(\log s)$ composition depth, where $M(s)$ is polynomial-multiplication cost.  A memoized source-simplex tree then supports adjacent window updates with $O(\log s)$ node recompositions.
+
+All stated identities were checked by exact divisor arithmetic and public finite-field function evaluation on a supplied 17-bit subgroup and on controlled secp256k1 instances, with zero recorded failures in the reported audits.  The paper establishes a change from sequential source traversal to simultaneous algebraic closure for a specified source block.  It does not claim that the source-system dimension $s$ has already been reduced to the bit length of an arbitrary discrete-log interval, nor does it present a complete general discrete-log inversion algorithm.
+\end{abstract}
+
+\tableofcontents
+
+\section{Introduction}
+
+A public elliptic-curve point $Q=[d]G$ carries a projected group value but not, by itself, the source address $d$ relative to a chosen generator orbit.  A bounded inversion procedure therefore needs more than endpoint equality: it needs a source-preserving attachment law that determines which directed interval occurrence contains the point and retains the boundary orientation needed to distinguish a half-open block from its sibling.
+
+The development reported here starts from a public pointed cut and follows the first unresolved source at every stage.  The sequence is not a collection of unrelated optimizations.  Each new carrier is obtained by cancelling precisely those source, pole, or route occurrences that the preceding carrier showed to be redundant, while retaining the first occurrence that still distinguishes the children.
+
+The resulting progression is
+\begin{center}
+\fbox{public QR sheet}
+$\longrightarrow$
+\fbox{source separator}
+$\longrightarrow$
+\fbox{signed boundary}
+$\longrightarrow$
+\fbox{rhombus potentials}
+$\longrightarrow$
+\fbox{ordered Miller prefix}
+$\longrightarrow$
+\fbox{simplex determinant}
+$\longrightarrow$
+\fbox{structured source solve}.
+\end{center}
+
+The main contributions are as follows.
+
+\begin{enumerate}
+\item A public, certificate-free terminal-sheet criterion for directed closed-face membership, with explicit $\startocc/\stopocc$ resolution of half-open seams.
+\item A rational-function interval separator with constant-size joins, adjacent shifts, arbitrary shifts, and exact child-source recovery from one signed transport.
+\item A joint signed-boundary factorization whose residual source carrier satisfies exact $1{:}2{:}1$ and $1{:}1{:}1$ balances.
+\item A potential hierarchy that telescopes translated base rhombi and collapses the full diagonal carrier to a constant number of endpoint occurrences.
+\item An ordered Miller-prefix carrier with constant active transport state and an exact source-separator factorization.
+\item A simultaneous Riemann--Roch simplex solve that initializes the isolated prefix without multiplying its translated Miller sources one at a time.
+\item A consecutive-source contraction using subproduct trees, remainder trees, interpolation, and Pad\'e reconstruction, reducing the dense determinant solve to quasi-linear field work.
+\item A memoized source-simplex tree that updates an adjacent source window in logarithmic recomposition work after initialization.
+\end{enumerate}
+
+\paragraph{Interpretive scope.}
+The determinant and structured solver convert a source population into one simultaneous algebraic closure problem.  That is computationally different from a generic square-root orbit walk.  The relevant dimension, however, is the number $s$ of independent source constraints presented to the solver.  A full asymptotic inversion claim additionally requires a proof that the needed source system for an interval of width $N$ has $s\ll N$---ideally $s=\operatorname{polylog}N$---or a maintained carrier that avoids fresh initialization.  This paper proves the source-closure identities and their structured evaluation; it does not assume that missing rank-compression theorem.
+
+\section{Elliptic-function and constructive preliminaries}
+
+\subsection{Curve and orbit}
+Let
+\[
+E: y^2=x^3+\alpha x+\beta
+\]
+be a nonsingular short-Weierstrass curve over a prime field $\F_p$, with $p>3$.  Let $G\in E(\F_p)$ have odd order $n$, and write
+\[
+P_j=[j]G,\qquad j\in\mathbb Z/n\mathbb Z.
+\]
+We use $\OO$ for the identity point.  Candidate intervals are directed orbit blocks.  Unless a wrap is stated explicitly, a half-open block is
+\[
+[a,b)=\{P_a,P_{a+1},\ldots,P_{b-1}\},\qquad 0\le b-a<n.
+\]
+
+\subsection{Divisor conventions and Miller occurrences}
+For a point $P$, $[P]$ denotes its divisor occurrence.  Distinct source, route, boundary, and multiplicity occurrences are retained even when their projected values agree.
+
+Let $g_{P,Q}$ be a normalized Miller line occurrence with
+\begin{equation}\label{eq:g-div}
+\divisor(g_{P,Q})=[P]+[Q]-[P+Q]-[\OO].
+\end{equation}
+For an integer $m\ge1$, let $f_{m,P}$ be a Miller multiplication occurrence with
+\begin{equation}\label{eq:f-div}
+\divisor(f_{m,P})=m[P]-[[m]P]-(m-1)[\OO].
+\end{equation}
+The addition law is
+\begin{equation}\label{eq:miller-add}
+f_{r+s,P}=f_{r,P}f_{s,P}g_{[r]P,[s]P}
+\end{equation}
+up to a fixed target-independent normalization.  The audits use one consistent line normalization, so most displayed function ratios are exactly $1$ rather than merely constant in the target.
+
+\subsection{Occurrence equality versus projected equality}
+The construction distinguishes:
+\begin{itemize}
+\item a scalar or field projection equal to zero;
+\item the indexed source occurrence that produced the zero;
+\item the directed boundary type $\startocc$ or $\stopocc$;
+\item a subgroup-order wrap occurrence;
+\item a repeated source requiring a confluent condition.
+\end{itemize}
+This distinction is essential.  A parent separator value equal to zero proves that some source closed, but after the source occurrence is erased it need not identify the closing child.
+
+\subsection{Complexity conventions}
+The symbol $s$ denotes source-block width or source-system dimension.  The symbol $N$ denotes the width of an outer inversion interval when such an interval is discussed.  These quantities must not be identified without proof.  Polynomial multiplication of degree-$s$ objects costs $M(s)$ field operations.  With FFT-class multiplication, $M(s)$ is quasi-linear, so $O(M(s)\log s)$ is customarily summarized as $O(s\log^2s)$ up to logarithmic refinements.
+
+\section{Public pointed-cut quotient--remainder sheet}
+
+Let $Q=[d]G$ be public and let $[a,b)$ be a public candidate block of width
+\[
+w=b-a<n.
+\]
+Construct
+\begin{equation}\label{eq:pointed-cut}
+U=Q-P_a,\qquad V=P_b-Q,\qquad W=P_b-P_a=[w]G.
+\end{equation}
+If $Q$ lies on the directed closed face $[a,b]$, then the canonical scalar reports $u,v,w\in[0,n-1]$ satisfy
+\[
+U=[u]G,\qquad V=[v]G,\qquad W=[w]G,\qquad u+v=w.
+\]
+If the point lies on the complementary directed face, then the same canonical reports satisfy $u+v=w+n$.
+
+\subsection{The public QR family}
+At depth $j$, retain a low-prefix occurrence $x\in[0,2^j)$.  Define
+\begin{align}
+y_j(x)&=\bigl((w\bmod2^j)-x\bigr)\bmod2^j,\label{eq:yjx}\\
+c_j(x)&=\frac{x+y_j(x)-(w\bmod2^j)}{2^j}\in\{0,1\}.
+\end{align}
+The public quotient points are
+\begin{align}
+U_j(x)&=[2^{-j}]\bigl(U-[x]G\bigr),\label{eq:Ujx}\\
+V_j(x)&=[2^{-j}]\bigl(V-[y_j(x)]G\bigr),\label{eq:Vjx}\\
+W_j&=\left[\left\lfloor\frac{w}{2^j}\right\rfloor\right]G.
+\end{align}
+Here $[2^{-j}]$ denotes multiplication by the inverse of $2^j$ modulo the odd subgroup order $n$.
+
+\begin{proposition}[Coupled QR identity]\label{prop:qr-identity}
+Every retained family occurrence satisfies
+\begin{equation}\label{eq:qr-point-identity}
+U_j(x)+V_j(x)+[c_j(x)]G=W_j.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+By construction,
+\[
+x+y_j(x)=(w\bmod2^j)+2^jc_j(x).
+\]
+Subtract the corresponding generator multiples from $U+V=W$, then multiply by $2^{-j}$ in the subgroup.  The quotient term is exactly $W_j$, and the one-bit carry remains as $[c_j(x)]G$.
+\end{proof}
+
+\begin{theorem}[Public terminal sheet]\label{thm:terminal-sheet}
+Let $t=\lceil\log_2n\rceil$.  The directed closed face from $P_a$ to $P_b$ contains $Q$ if and only if there exists $x\in[0,w]$ such that
+\begin{equation}\label{eq:terminal-sheet}
+U_t(x)=\OO,\qquad V_t(x)=\OO,\qquad c_t(x)=0.
+\end{equation}
+For a half-open block, a terminal occurrence at $P_b$ is typed $\stopocc$ and excluded, while a terminal occurrence at $P_a$ is typed $\startocc$ and admitted.
+\end{theorem}
+
+\begin{proof}
+Because $u,v,w<n<2^t$, the equation $U_t(x)=\OO$ forces $x=u$.  With that value, $V_t(x)=\OO$ forces $y_t(x)=v$.  By \eqref{eq:yjx}, this happens exactly when $u+v=w$ as ordinary representatives below $2^t$.  The complementary directed face has $u+v=w+n$, and since $n\ne2^t$ in general, the same low-prefix relation does not terminate simultaneously in both identity points with zero carry.  The half-open statement is not a scalar inequality added afterward; it is the retained orientation of the boundary occurrence.
+\end{proof}
+
+\begin{boundary}[First unresolved locator]
+The family \eqref{eq:Ujx}--\eqref{eq:Vjx} is represented by the constant-size report $(U,V,G,w,j)$, but its $2^j$ indexed occurrences remain distinct.  The literal terminal search examines $w+1$ possible prefixes.  The next task is therefore to contract identity location, not to add another hidden certificate.
+\end{boundary}
+
+\section{Source separators and arbitrary transport}
+
+\subsection{Interval separator}
+For a source block
+\[
+\Bcal(a,m)=\{P_a,P_{a+1},\ldots,P_{a+m-1}\},
+\]
+let
+\[
+S(a,m)=\sum_{i=0}^{m-1}P_{a+i}.
+\]
+Choose a public auxiliary point $Z$ whose typed occurrence is kept separate from the interval sources.
+
+\begin{definition}[Source separator]\label{def:separator}
+The separator $\Sep(a,m;Z)$ is a rational-function occurrence with divisor
+\begin{equation}\label{eq:separator-div}
+\divisor\Sep(a,m;Z)
+=\sum_{i=0}^{m-1}[P_{a+i}]+[Z]-m[\OO]-[S(a,m)+Z].
+\end{equation}
+\end{definition}
+The divisor has degree zero and point sum $\OO$, hence is principal.  Away from the separately typed auxiliary zero and balancing pole, positive valuation identifies a source occurrence in the block.
+
+\begin{theorem}[Separator join]\label{thm:separator-join}
+For consecutive blocks $A=(a,m)$ and $B=(a+m,k)$ using the same auxiliary $Z$,
+\begin{equation}\label{eq:separator-join}
+\Sep(A\Join B;Z)
+=\Sep(A;Z)\Sep(B;Z)
+\frac{g_{S_A+Z,S_B}}{g_{Z,S_B}}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Add the two separator divisors.  Their source and identity terms already match the joined block.  The quotient of Miller lines contributes
+\[
+[S_A+Z]+[S_B]-[S_A+S_B+Z]-[Z]
+-[Z]-[S_B]+[Z+S_B]+[\OO],
+\]
+which replaces the two balancing poles and duplicate auxiliary occurrences by the single joined balancing pole, with the identity multiplicity adjusted exactly.  Collecting terms yields \eqref{eq:separator-div} for width $m+k$.
+\end{proof}
+
+\begin{corollary}[Adjacent transport]\label{cor:adjacent-transport}
+For fixed width $m$,
+\begin{equation}\label{eq:adjacent-transport}
+\Sep(a+1,m;Z)
+=\Sep(a,m;Z)
+\frac{g_{P_{a+m},S(a,m)+Z}}
+     {g_{P_a,S(a+1,m)+Z}}.
+\end{equation}
+\end{corollary}
+
+\subsection{Arbitrary-width transport}
+Let $k\ge1$, let $A=S(a,m)$ and $A'=S(a+k,m)$, and put $r=\min(m,k)$.  Retain only the noncancelled source boundaries:
+\[
+L=\begin{cases}\Bcal(a,k),&k\le m,\\ \Bcal(a,m),&k>m,\end{cases}
+\qquad
+E=\begin{cases}\Bcal(a+m,k),&k\le m,\\ \Bcal(a+k,m),&k>m.\end{cases}
+\]
+
+\begin{theorem}[Arbitrary separator transport]\label{thm:arbitrary-separator}
+The direct shift by $k$ is
+\begin{equation}\label{eq:arbitrary-separator}
+\Sep(a+k,m;Z)
+=\Sep(a,m;Z)
+\frac{\Sep(E;Z)}{\Sep(L;Z)}
+\frac{g_{A+Z,S_E+Z}}{g_{A'+Z,S_L+Z}}.
+\end{equation}
+It satisfies the cocycle law
+\begin{equation}\label{eq:transport-cocycle}
+\Rcal(a,m,k+\ell)=\Rcal(a,m,k)\Rcal(a+k,m,\ell).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+The source divisors common to the old and new width-$m$ blocks cancel.  The remaining source difference is precisely entering minus leaving.  The point-sum identity
+\[
+(A+Z)+(S_E+Z)=(A'+Z)+(S_L+Z)
+\]
+shows that the two Miller lines supply exactly the balancing-pole replacement.  The cocycle follows by applying the same divisor difference twice; the intermediate separator cancels as a separately addressed inverse occurrence.
+\end{proof}
+
+\begin{corollary}[Child valuations from one signed transport]\label{cor:child-recovery}
+For an equal split of a parent separator, let $v_P,v_L,v_R$ be the parent and child valuations, let $j$ be the known join-associator valuation, and let $\Delta=v_R-v_L$ be the left-to-right transport valuation.  Then
+\begin{equation}\label{eq:child-recovery}
+v_L=\frac{v_P-j-\Delta}{2},\qquad
+v_R=\frac{v_P-j+\Delta}{2}.
+\end{equation}
+\end{corollary}
+
+\begin{boundary}[Signed boundary remains]
+Equation \eqref{eq:arbitrary-separator} reduces a shift to two boundary separators and two lines.  Evaluating the two boundary separators independently still exposes $2\min(m,k)$ singleton source occurrences.  The next object is their signed difference as one carrier.
+\end{boundary}
+
+\section{Signed boundary rhombi and potential collapse}
+
+\subsection{Joint signed boundary}
+Let
+\[
+L=\Bcal(a,r),\qquad E=\Bcal(a+s,r)=L+T,
+\qquad T=[s]G.
+\]
+Define
+\[
+\Delta_{a,r,s;Z}=\Sep(E;Z)-\Sep(L;Z)
+\]
+at the divisor level.
+
+\begin{definition}[Source-rhombus carrier]\label{def:rhombus}
+Set
+\begin{equation}\label{eq:rhombus}
+\Rcal_{a,r}(T)=\prod_{i=0}^{r-1}g_{P_{a+i},T}.
+\end{equation}
+\end{definition}
+
+\begin{theorem}[Signed-boundary factorization]\label{thm:signed-boundary}
+Let $S_L=S(a,r)$.  Then
+\begin{equation}\label{eq:signed-factor}
+\Delta_{a,r,s;Z}
+=\divisor\left(
+\frac{f_{r,T}\,g_{S_L+Z,[r]T}}{\Rcal_{a,r}(T)}
+\right).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Summing \eqref{eq:g-div} over \eqref{eq:rhombus} gives
+\[
+\divisor\Rcal_{a,r}(T)
+=\sum_{i=0}^{r-1}[P_{a+i}]+r[T]
+-\sum_{i=0}^{r-1}[P_{a+i}+T]-r[\OO].
+\]
+The divisor of $f_{r,T}$ removes $r[T]$ and introduces $[[r]T]$.  The balancing line $g_{S_L+Z,[r]T}$ converts the old balancing pole into the new one.  After cancellation, the surviving source terms are exactly entering minus leaving, while the auxiliary and identity terms match the signed separator difference.
+\end{proof}
+
+\begin{proposition}[Rhombus composition]\label{prop:rhombus-compose}
+For $S=[s]G$ and $T=[t]G$,
+\begin{equation}\label{eq:rhombus-compose}
+\Rcal_{a,r}(S+T)
+=\frac{\Rcal_{a,r}(S)\Rcal_{a+s,r}(T)}{g_{S,T}^{\,r}}.
+\end{equation}
+\end{proposition}
+
+\begin{corollary}[$1{:}2{:}1$ diagonal law]\label{cor:121}
+Define
+\[
+D(a,r)=\Rcal_{a,r}([r]G).
+\]
+Then
+\begin{equation}\label{eq:121}
+D(a,2r)=
+\frac{D(a,r)D(a+r,r)^2D(a+2r,r)}{g_{[r]G,[r]G}^{\,2r}}.
+\end{equation}
+At the indexed-divisor level the coefficients are exactly $1{:}2{:}1$.
+\end{corollary}
+
+\subsection{Base rhombus as a coboundary}
+Set
+\begin{equation}\label{eq:Ma}
+M_a=f_{a,G},\qquad b_a=g_{P_a,G}.
+\end{equation}
+The Miller addition law gives
+\begin{equation}\label{eq:coboundary}
+M_{a+1}=M_ab_a,
+\qquad
+b_a=\frac{M_{a+1}}{M_a}.
+\end{equation}
+Hence any consecutive base block telescopes:
+\begin{equation}\label{eq:base-telescope}
+\prod_{i=0}^{r-1}b_{a+i}
+=\frac{M_{a+r}}{M_a}
+=f_{r,G}g_{P_a,[r]G}.
+\end{equation}
+
+Define the second-order potential
+\begin{equation}\label{eq:Phi}
+\Phi_a=\prod_{k=1}^{a-1}M_k,
+\qquad
+\Phi_{a+1}=\Phi_aM_a.
+\end{equation}
+
+\begin{theorem}[Diagonal potential formula]\label{thm:diagonal-potential}
+For every $a,W$ for which the displayed occurrences are defined,
+\begin{equation}\label{eq:D-potential}
+D(a,W)=
+\frac{\Phi_{a+2W}\Phi_a}{\Phi_{a+W}^{\,2}M_W^{\,W}}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+From \eqref{eq:miller-add},
+\[
+g_{P_{a+i},[W]G}
+=\frac{M_{a+i+W}}{M_{a+i}M_W}.
+\]
+Multiply over $i=0,\ldots,W-1$.  The numerator and denominator products become consecutive ratios of $\Phi$, yielding \eqref{eq:D-potential}.
+\end{proof}
+
+Thus the $2W-1$ translated base-rhombus leaves of the expanded $1{:}2{:}1$ grammar collapse to three translated $\Phi$ occurrences and one fixed $M_W$ occurrence.
+
+\subsection{Transposed rhombus and symmetric balance}
+Define
+\begin{equation}\label{eq:C-transposed}
+C(a,s)=\prod_{k=1}^{s-1}g_{P_a,[k]G}
+\end{equation}
+and normalize by
+\begin{equation}\label{eq:E-normalized}
+E(a,s)=M_a^sC(a,s).
+\end{equation}
+
+\begin{theorem}[Symmetric $1{:}1{:}1$ carrier]\label{thm:111}
+The normalized transposed carrier satisfies
+\begin{equation}\label{eq:E-potential}
+E(a,s)=\frac{\Phi_{a+s}}{\Phi_a\Phi_s}=E(s,a)
+\end{equation}
+and the associator
+\begin{equation}\label{eq:111-assoc}
+E(a,b)E(a+b,c)=E(b,c)E(a,b+c).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Use
+\[
+g_{P_a,[k]G}=\frac{M_{a+k}}{M_aM_k}
+\]
+in \eqref{eq:C-transposed}.  Multiplication and cancellation give \eqref{eq:E-potential}; symmetry and \eqref{eq:111-assoc} follow immediately from the symmetric quotient of $\Phi$ terms.
+\end{proof}
+
+For a complete subgroup cycle,
+\begin{equation}\label{eq:full-cycle-C}
+C(a,n)=f_{n,P_a}
+\end{equation}
+up to target-independent normalization.  The complete $n$-boundary supplies a closure unavailable to a proper prefix.
+
+\section{Ordered Miller-prefix carrier}
+
+The first source object not collapsed by the symmetric transposed grammar is the ordered block
+\[
+(M_a,M_{a+1},\ldots,M_{a+s-1}).
+\]
+Retain it as one occurrence.
+
+\begin{definition}[Ordered Miller prefix]\label{def:Mprefix}
+\begin{equation}\label{eq:Mprefix}
+\Mcal(a,s)=\prod_{j=0}^{s-1}M_{a+j}
+=\frac{\Phi_{a+s}}{\Phi_a}.
+\end{equation}
+\end{definition}
+
+\begin{proposition}[Prefix transport]\label{prop:prefix-transport}
+The prefix joins and shifts by
+\begin{align}
+\Mcal(a,s+t)&=\Mcal(a,s)\Mcal(a+s,t),\label{eq:prefix-join}\\
+\Mcal(a+1,s)&=\Mcal(a,s)\frac{M_{a+s}}{M_a},\label{eq:prefix-unit}\\
+\Mcal(a+k,s)&=\Mcal(a,s)\frac{E(a+s,k)}{E(a,k)}.\label{eq:prefix-arb}
+\end{align}
+Thus a maintained prefix has constant active state $(\Mcal(a,s),M_a,M_{a+s})$.
+\end{proposition}
+
+\subsection{Source-separator factorization}
+Let
+\begin{equation}\label{eq:K}
+K=sa+\frac{s(s-1)}2.
+\end{equation}
+Summing the divisors of $M_{a+j}$ gives
+\begin{equation}\label{eq:Mprefix-div}
+\divisor\Mcal(a,s)
+=K[G]-\sum_{j=0}^{s-1}[P_{a+j}]-(K-s)[\OO].
+\end{equation}
+
+Define the zero-auxiliary source separator by
+\begin{equation}\label{eq:sep0-div}
+\divisor\Sep_0(a,s)
+=\sum_{j=0}^{s-1}[P_{a+j}]-[P_K]-(s-1)[\OO].
+\end{equation}
+
+\begin{theorem}[Prefix factorization]\label{thm:prefix-factor}
+\begin{equation}\label{eq:prefix-factor}
+\Mcal(a,s)=\frac{f_{K,G}}{\Sep_0(a,s)}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Subtract \eqref{eq:sep0-div} from
+\[
+\divisor f_{K,G}=K[G]-[P_K]-(K-1)[\OO].
+\]
+The result is exactly \eqref{eq:Mprefix-div}.
+\end{proof}
+
+Once initialized, the prefix no longer exposes any interior $M_{a+j}$.  The remaining operation is therefore isolated initialization of $\Sep_0(a,s)$, equivalently $\Phi_{a+s}/\Phi_a$.
+
+\section{Simplex determinant initialization}
+
+\subsection{Vertical closure}
+Let
+\[
+v_{P_K}(Q)=x(Q)-x(P_K).
+\]
+Its divisor is
+\[
+[P_K]+[-P_K]-2[\OO].
+\]
+Set
+\begin{equation}\label{eq:H-def}
+H_{a,s}=\Sep_0(a,s)v_{P_K}.
+\end{equation}
+Then
+\begin{equation}\label{eq:H-div}
+\divisor(H_{a,s})
+=\sum_{j=0}^{s-1}[P_{a+j}]+[-P_K]-(s+1)[\OO].
+\end{equation}
+
+\subsection{Riemann--Roch source simplex}
+On a genus-one curve,
+\[
+\ell(m[\OO])=m\qquad(m\ge1).
+\]
+A pole-ordered basis of $L(m[\OO])$ is obtained from monomials $x^iy^j$ with $j\in\{0,1\}$ and $2i+3j\le m$, ordered as
+\[
+1,x,y,x^2,xy,x^3,x^2y,\ldots.
+\]
+Take $m=s+1$ and evaluate this basis at the $s+1$ typed source faces
+\begin{equation}\label{eq:sources}
+\mathcal S_{a,s}:=\{P_a,P_{a+1},\ldots,P_{a+s-1},-P_K\}.
+\end{equation}
+The matrix below is a coordinate realization of the source-evaluation simplex; the primitive object is the joined family of typed evaluation constraints.
+
+\begin{theorem}[Unique simplex closure]\label{thm:nullspace}
+In the generic case of distinct finite source reports, the source-evaluation map on $L((s+1)[\OO])$ has rank $s$ and one-dimensional nullspace.  Its nonzero null direction is the coefficient vector of $H_{a,s}$.
+\end{theorem}
+
+\begin{proof}
+Equation \eqref{eq:H-div} supplies a nonzero function in $L((s+1)[\OO])$ vanishing at all $s+1$ prescribed source occurrences, so the evaluation map has nontrivial kernel.  If the kernel had dimension at least two, a nontrivial linear combination could eliminate one additional leading coefficient while retaining all $s+1$ zeros, producing a nonzero function with pole degree at most $s$ and at least $s+1$ prescribed zeros.  Its divisor would then have more zero degree than pole degree, impossible for a nonzero rational function.  Thus the kernel is one-dimensional and the rank is $s$.
+\end{proof}
+
+\begin{theorem}[Augmented determinant]\label{thm:determinant}
+Let $V$ be a basis of $L((s+2)[\OO])$.  Then, up to a target-independent nonzero factor,
+\begin{equation}\label{eq:determinant}
+H_{a,s}(Q)=
+\det\begin{pmatrix}
+V(P_a)\\
+\vdots\\
+V(P_{a+s-1})\\
+V(-P_K)\\
+V(Q)
+\end{pmatrix}.
+\end{equation}
+Consequently,
+\begin{equation}\label{eq:prefix-init}
+\Mcal(a,s)(Q)
+=\frac{f_{K,G}(Q)v_{P_K}(Q)}{H_{a,s}(Q)}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+The determinant is alternating in the source rows and vanishes whenever $Q$ equals one of the prescribed source faces.  As a function of $Q$, it lies in $L((s+1)[\OO])$ after expansion along the target row.  By \cref{thm:nullspace}, every nonzero function with these prescribed zeros is a scalar multiple of $H_{a,s}$.  Equation \eqref{eq:prefix-init} follows from \eqref{eq:H-def} and \eqref{eq:prefix-factor}.
+\end{proof}
+
+\subsection{Characteristic polynomial and orientation}
+Write
+\begin{equation}\label{eq:HAB}
+H_{a,s}(x,y)=A(x)+yB(x).
+\end{equation}
+The pole bound $s+1$ gives
+\[
+\deg A\le\left\lfloor\frac{s+1}{2}\right\rfloor,
+\qquad
+\deg B\le\left\lfloor\frac{s-2}{2}\right\rfloor.
+\]
+Eliminating $y$ by the curve equation gives
+\begin{equation}\label{eq:chi}
+\chi_{a,s}(X)=A(X)^2-(X^3+\alpha X+\beta)B(X)^2.
+\end{equation}
+In the generic distinct-$x$ case, normalization yields
+\begin{equation}\label{eq:chi-product}
+\chi_{a,s}(X)=\prod_{Z_i\in\mathcal S_{a,s}}(X-x(Z_i)).
+\end{equation}
+The companion operator of $\chi_{a,s}$ has the source $x$-reports as eigenvalues.  The original equation $A(x)+yB(x)=0$ restores the oriented $y$-report.
+
+\begin{remark}[Confluent sources]
+If two typed source occurrences share an $x$-report with different $y$-orientation, or if a source is $\OO$, ordinary evaluation rows and ordinary interpolation are insufficient.  The multiplicity and local orientation must be represented by Hermite/confluent rows.  The generic audits record and exclude such cases rather than merging them.
+\end{remark}
+
+\section{Consecutive-source determinant contraction}
+
+The dense determinant is exact but ignores the source order.  The sources are consecutive orbit points plus one balancing face.  This structure allows a direct polynomial construction of the same $H=A+yB$.
+
+\subsection{Subproduct tree and oriented interpolation}
+Let the generic source faces be
+\[
+Z_i=(x_i,y_i),\qquad i=0,\ldots,s.
+\]
+Construct the elimination polynomial
+\begin{equation}\label{eq:chi-tree}
+\chi(X)=\prod_{i=0}^{s}(X-x_i)
+\end{equation}
+with a balanced subproduct tree.  A remainder tree evaluates $\chi'(x_i)$.  The Lagrange numerator tree then constructs the unique polynomial $Y$ of degree at most $s$ satisfying
+\begin{equation}\label{eq:Yinterp}
+Y(x_i)=y_i.
+\end{equation}
+Explicitly,
+\begin{equation}\label{eq:Ylagrange}
+Y(X)=\sum_{i=0}^{s}
+y_i\frac{\chi(X)}{(X-x_i)\chi'(x_i)}.
+\end{equation}
+The tree form computes the same expression without expanding every basis polynomial separately.
+
+\subsection{Bounded Pad\'e reconstruction}
+The closure condition $A(x_i)+y_iB(x_i)=0$ for every source is equivalent to
+\begin{equation}\label{eq:pade}
+A(X)+Y(X)B(X)\equiv0\pmod{\chi(X)}.
+\end{equation}
+The Riemann--Roch pole bounds select the unique normalized pair $(A,B)$ of the allowed degrees.  A polynomial extended Euclidean algorithm, or its half-GCD acceleration, recovers this bounded Pad\'e pair.
+
+\begin{theorem}[Structured source solve]\label{thm:structured-solve}
+For generic distinct-$x$ source faces, the subproduct tree, remainder tree, interpolation tree, and bounded Pad\'e reconstruction produce the same normalized closure $H=A+yB$ as the dense source-simplex nullspace.
+\end{theorem}
+
+\begin{proof}
+The interpolation polynomial $Y$ agrees with the oriented source reports.  Therefore \eqref{eq:pade} is exactly the source-zero condition for $A+yB$.  The allowed degree bounds place the result in $L((s+1)[\OO])$.  By the one-dimensionality established in \cref{thm:nullspace}, every nonzero bounded solution is proportional to $H_{a,s}$; normalization makes the solutions identical.
+\end{proof}
+
+\begin{corollary}[Fresh initialization complexity]\label{cor:structured-complexity}
+Let $M(s)$ be degree-$s$ polynomial-multiplication cost.  The generic fresh coefficient construction has
+\begin{equation}\label{eq:structured-complexity}
+O(M(s)\log s)
+\end{equation}
+field-operation work and $O(\log s)$ balanced composition depth.  With FFT-class multiplication this is quasi-linear, customarily written $O(s\log^2s)$ up to logarithmic refinements.
+\end{corollary}
+
+A fully materialized degree-$(s+1)$ polynomial has $\Theta(s)$ coefficients, so its total output work cannot be $O(\log s)$.  The logarithmic statement concerns composition depth, or total update work when a previously constructed carrier is maintained.
+
+\subsection{Memoized source-simplex tree}
+At a fixed public target $Q$, retain a balanced tree whose node is
+\[
+(S,F),
+\]
+where $S$ is the point sum of the node's typed source leaves and $F$ is their Miller closure value at $Q$.  Merge two nodes by
+\begin{equation}\label{eq:tree-join}
+(S_L,F_L)\Join(S_R,F_R)
+=\bigl(S_L+S_R,\,F_LF_Rg_{S_L,S_R}(Q)\bigr).
+\end{equation}
+For the complete source set \eqref{eq:sources}, the root point sum is $\OO$, and the root function agrees with $H_{a,s}(Q)$ up to the fixed normalization.
+
+Sliding the consecutive source window gives
+\[
+(P_a,\ldots,P_{a+s-1},-P_K)
+\longrightarrow
+(P_{a+1},\ldots,P_{a+s},-P_{K+s}).
+\]
+Only two leaves change: one leaving/entering orbit source and the balancing source.
+
+\begin{theorem}[Boundary-driven sliding update]\label{thm:sliding}
+After the initial tree is built, an adjacent source-window update requires at most
+\begin{equation}\label{eq:sliding-cost}
+2\left\lceil\log_2(s+1)\right\rceil
+\end{equation}
+internal-node recompositions.  The updated root equals a complete rebuild of the new source simplex.
+\end{theorem}
+
+\begin{proof}
+A leaf replacement changes exactly the nodes on its root path.  Two leaf replacements therefore touch at most two root paths.  Every untouched subtree retains exactly the same typed source leaves and can be reused.  Associativity of the Miller join at the divisor level makes the incrementally recomputed root equal to a fresh balanced join of all leaves.
+\end{proof}
+
+\section{Algorithms}
+
+\subsection{Fresh generic initialization}
+
+\begin{algorithmicstatement}[Structured consecutive-source initializer]\label{alg:fresh}
+\textbf{Input:} curve $E/\F_p$, generator $G$, source start $a$, width $s$, and public evaluation point $Q$.\\
+\textbf{Output:} the initialized prefix value $\Mcal(a,s)(Q)$ in the generic distinct-$x$ case.
+
+\begin{enumerate}
+\item Compute $K=sa+s(s-1)/2$ and the typed source list
+\[
+P_a,P_{a+1},\ldots,P_{a+s-1},-P_K.
+\]
+\item Build the balanced subproduct tree of $(X-x_i)$ to obtain $\chi$.
+\item Evaluate $\chi'$ at the source $x_i$ with the remainder tree.
+\item Build the interpolation numerator tree for $Y(x_i)=y_i$.
+\item Solve $A+YB\equiv0\pmod\chi$ with the Riemann--Roch degree bounds.
+\item Evaluate $H(Q)=A(x_Q)+y_QB(x_Q)$.
+\item Return
+\[
+\Mcal(a,s)(Q)=\frac{f_{K,G}(Q)(x_Q-x(P_K))}{H(Q)}.
+\]
+\end{enumerate}
+\end{algorithmicstatement}
+
+\subsection{Maintained adjacent update}
+
+\begin{algorithmicstatement}[Memoized source-window update]\label{alg:update}
+\textbf{Input:} a balanced source-simplex tree for start $a$, width $s$, and fixed target $Q$.\\
+\textbf{Output:} the tree and prefix closure for start $a+1$.
+
+\begin{enumerate}
+\item Replace the leaving leaf $P_a$ by the entering leaf $P_{a+s}$.
+\item Replace the balancing leaf $-P_K$ by $-P_{K+s}$.
+\item Recompute the two affected root paths using \eqref{eq:tree-join}.
+\item Read the new root value and apply the fixed vertical-closure/prefix normalization.
+\end{enumerate}
+\end{algorithmicstatement}
+
+\section{Complexity and computational interpretation}
+
+\subsection{Progressive contraction}
+\begin{table}[H]
+\centering
+\caption{First unresolved source after each contraction.}
+\label{tab:progression}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.17\textwidth}>{\raggedright\arraybackslash}p{0.34\textwidth}>{\raggedright\arraybackslash}p{0.37\textwidth}@{}}
+\toprule
+Stage & Exact carrier obtained & First remaining source \\
+\midrule
+Public QR sheet & Constant-size family $(U,V,G,w,j)$ & Terminal identity address among $w+1$ prefixes \\
+Source separator & Log-depth interval grammar; constant joins/shifts & Child source after parent zero is projected \\
+Arbitrary transport & Two boundary separators and two lines & Signed entering-minus-leaving boundary \\
+Signed rhombus & $f_{r,T}$, one balancing line, one rhombus carrier & Translated base rhombi \\
+Base potential & Endpoint $M$ and $\Phi$ potentials & Transposed rhombus $C(a,s)$ \\
+Symmetric balance & $1{:}1{:}1$ carrier $E(a,s)$ & Ordered Miller prefix \\
+Ordered prefix & Constant active transport state & Isolated prefix initialization \\
+Simplex determinant & One simultaneous source-closure solve & Dense generic elimination cost \\
+Structured determinant & $O(M(s)\log s)$ fresh solve; $O(\log s)$ slide & Confluent extension and outer rank compression \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Determinant work versus orbit search}
+A generic bounded discrete-log method over an interval of width $N$ uses approximately $O(\sqrt N)$ group operations.  The simplex construction replaces sequential source multiplication for a specified width-$s$ source block by one algebraic closure solve.  The naive coordinate solve is $O(s^3)$ field work; the consecutive-source solve is $O(M(s)\log s)$.
+
+These expressions are comparable only after the relation $s=s(N)$ is established.  If $s$ is the entire interval population, quasi-linear work in $s$ does not beat square-root work in $N$.  If previous or future carrier laws reduce the independent source dimension to $s=\operatorname{polylog}N$, the same structured solve becomes polylogarithmic in $N$.  Between those extremes, the crossover depends on the actual rank, field-operation constants, reuse, and the number of windows evaluated.
+
+The important established change is
+\[
+\boxed{\text{sequential source traversal}}
+\quad\longrightarrow\quad
+\boxed{\text{simultaneous algebraic source closure}}.
+\]
+The missing theorem for a full inversion claim is not the determinant identity; it is a proof that the source system needed to isolate a blind scalar has sufficiently small independent dimension or can be maintained from a public anchor without population-sized initialization.
+
+\subsection{No conflict with generic-group lower bounds}
+The construction uses explicit curve coordinates, rational functions, divisors, source order, and a prescribed consecutive orbit block.  It is therefore not a generic-group algorithm.  Nevertheless, the present results do not by themselves produce a complete non-generic discrete-log algorithm: they construct and evaluate exact source-block closures.  A blind end-to-end inversion procedure must still show how those closures isolate the unknown source address over the desired interval without importing that address through initialization.
+
+\section{Computational audit}
+
+\subsection{Test domains}
+The primary complete-orbit audit used the supplied 17-bit curve
+\[
+p=65647,\qquad n=65173,\qquad G=(12976,52834).
+\]
+Controlled public-function tests also used secp256k1.  The secp256k1 tests were bounded construction checks and did not target external wallet keys or unknown third-party scalars.
+
+The algorithms under test used public points, public interval boundaries, and the retained carrier states.  Small exhaustive scalar indices were used only as external audit oracles to check valuations, source ownership, and recovered addresses.
+
+\subsection{Recorded checks}
+\begin{longtable}{@{}p{0.10\textwidth}p{0.54\textwidth}r@{}}
+\caption{Principal computational audits.  Counts are reported as recorded by the phase packages and should not be summed as statistically independent trials.}\label{tab:audits}\\
+\toprule
+Phase & Principal checks & Failures \\
+\midrule
+\endfirsthead
+\toprule
+Phase & Principal checks & Failures \\
+\midrule
+\endhead
+151 & Complete 65,173-point root census; 240 public QR identities; 40 toy and 46 secp256k1 terminal scans & 0 \\
+152 & 120 joins; 120 adjacent shifts; 2,040 complete toy attachments; 95 larger samples; 128 nonmembers; 32 public point-operation checks & 0 \\
+153 & 900 arbitrary shifts; 391,038 complete-orbit divisor checks; 1,000 cocycles; 217 child recoveries; 36 public checks & 0 \\
+154 & 1,200 signed-boundary factorizations; 260,692 orbit checks; 1,000 rhombus compositions; 456,211 diagonal checks; 36 public functions & 0 \\
+155 & 1,600 base transports; 1,400 telescoping blocks; 521,384 diagonal valuations; 42 toy/secp function checks; 1,000 potential jumps & 0 \\
+156 & 1,600 symmetries; 3,600 associators; 521,384 full-cycle valuations; 1,400 dyadic balances; 32 public functions & 0 \\
+157 & 2,400 divisor identities; 1,800 joins; 1,800 arbitrary shifts; 1,400 dyadic balances; 521,784 full-cycle valuations; 42 public functions & 0 \\
+158 & 36 generic toy systems and 10 generic secp256k1 systems with rank, source-zero, determinant, prefix, and companion-root checks & 0 \\
+159 & 34 dense-versus-structured systems; 12 scaling systems; 7 sliding systems; 7 determinant/tree ratio systems & 0 \\
+\bottomrule
+\end{longtable}
+
+\subsection{Measured structured-solver timings}
+The reference implementation intentionally used schoolbook polynomial arithmetic, so the timings are implementation diagnostics rather than optimized asymptotic benchmarks.
+
+\begin{table}[H]
+\centering
+\caption{Mean dense and structured times from the Phase 159 Python audit.}
+\label{tab:timings}
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Curve & $s$ & Dense (s) & Structured (s) & Speedup \\
+\midrule
+17-bit toy & 8  & 0.000234 & 0.000151 & $1.54\times$ \\
+17-bit toy & 16 & 0.000723 & 0.000386 & $1.88\times$ \\
+17-bit toy & 32 & 0.003362 & 0.000971 & $3.46\times$ \\
+17-bit toy & 48 & 0.009415 & 0.001852 & $5.08\times$ \\
+17-bit toy & 64 & 0.020871 & 0.002992 & $6.98\times$ \\
+\midrule
+secp256k1 & 4  & 0.008591 & 0.000977 & $8.80\times$ \\
+secp256k1 & 8  & 0.015741 & 0.001904 & $8.27\times$ \\
+secp256k1 & 16 & 0.029675 & 0.003890 & $7.63\times$ \\
+secp256k1 & 24 & 0.046168 & 0.006173 & $7.48\times$ \\
+secp256k1 & 32 & 0.065372 & 0.008635 & $7.57\times$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The product-tree scaling audit reached $s=512$ on the toy curve and $s=128$ on secp256k1.  The sliding audit updated two leaves per window and observed exactly $2\lceil\log_2(s+1)\rceil$ recomputed internal nodes per slide in the tested power-of-two capacities.
+
+\section{Boundaries and next constructions}
+
+\subsection{Confluent/Hermite extension}
+The generic structured solver assumes distinct finite $x$-reports.  A complete implementation must support:
+\begin{itemize}
+\item opposite $y$-orientations sharing one $x$-report;
+\item repeated typed source occurrences;
+\item source occurrences at $\OO$;
+\item higher local multiplicity after boundary collision.
+\end{itemize}
+These require Hermite data such as local derivatives or uniformizer coefficients.  Translating a boundary source to a local origin may expose block structure, but the identity-matrix/Hermite deflation and its fast recurrence remain to be implemented and audited.
+
+\subsection{Independent-rank compression}
+The determinant dimension in Phase 158 was $s+1$, one typed row per source face.  The preceding potential and associator laws prove many recursive dependencies among block carriers, but they do not yet prove that the same isolated closure can always be specified by only $O(\log s)$ independent equations.  Establishing such a rank theorem would convert the quasi-linear coefficient solve into a genuinely logarithmic-dimensional solve.
+
+\subsection{Blind outer attachment}
+The public terminal-sheet theorem identifies the correct directed face by existence of a terminal identity occurrence.  The separator/determinant pipeline constructs the exact function attached to a specified source block.  A complete blind inversion engine must connect these facts without scanning a population of candidate blocks or initializing a population-sized source system.  The most direct next test is to use the maintained source-simplex tree as the child discriminator in a recursive pointed-cut descent and measure whether every level can be updated from parent boundary data alone.
+
+\subsection{Independent verification}
+The identities have strong internal consistency: divisor calculations, full-orbit valuations, direct finite-field functions, dense nullspaces, structured Pad\'e solutions, and memoized source trees agree.  Independent implementations and formal proofs of the confluent cases are still needed before any cryptographic-security conclusion is warranted.
+
+\section{Conclusion}
+
+A public pointed cut supplies more structure than an endpoint equality when its quotient, remainder, carry, source, route, and boundary occurrences are retained.  The terminal QR sheet gives an exact certificate-free directed-face criterion.  Rational-function separators then convert identity location into source attachment.  Arbitrary transport isolates a signed boundary; rhombus composition and potential telescoping collapse its translated leaves; the ordered Miller prefix reduces the remaining population to one source-indexed boundary occurrence.
+
+The isolated prefix is initialized by a genus-one source-evaluation simplex.  Its determinant is not merely a formal restatement of source multiplication: it solves all source-zero conditions simultaneously and exposes a characteristic polynomial whose roots are the source coordinate reports.  Consecutive source order then removes the generic dense solve.  A subproduct/remainder tree and bounded Pad\'e reconstruction compute the same closure in $O(M(s)\log s)$ field work, while a memoized source-simplex tree updates an adjacent window with logarithmic recomposition work.
+
+The exact achievement is therefore a constructive change of computational form:
+\[
+\boxed{
+\text{public interval source population}
+\longrightarrow
+\text{one structured algebraic closure carrier}.
+}
+\]
+The next decisive question is no longer whether the determinant can be constructed efficiently.  It is whether the independent source rank needed for blind interval inversion can be reduced or maintained without population-sized initialization.
+
+\appendix
+
+\section{Proof of the ordered-prefix divisor}
+From \eqref{eq:f-div},
+\[
+\divisor M_{a+j}
+=(a+j)[G]-[P_{a+j}]-(a+j-1)[\OO].
+\]
+Summing $j=0,\ldots,s-1$ gives coefficient
+\[
+\sum_{j=0}^{s-1}(a+j)=sa+\frac{s(s-1)}2=K
+\]
+at $[G]$, the source sum $-\sum_j[P_{a+j}]$, and identity multiplicity
+\[
+-\sum_{j=0}^{s-1}(a+j-1)=-(K-s).
+\]
+This proves \eqref{eq:Mprefix-div}.  Subtracting the separator divisor \eqref{eq:sep0-div} from $\divisor f_{K,G}$ proves \eqref{eq:prefix-factor}.
+
+\section{Degree bounds for $A+yB$}
+At $\OO$ on a short-Weierstrass model,
+\[
+\val_{\OO}(x)=-2,
+\qquad
+\val_{\OO}(y)=-3.
+\]
+If $H=A(x)+yB(x)\in L(m[\OO])$, then
+\[
+2\deg A\le m,
+\qquad
+3+2\deg B\le m.
+\]
+Thus
+\[
+\deg A\le\left\lfloor\frac m2\right\rfloor,
+\qquad
+\deg B\le\left\lfloor\frac{m-3}{2}\right\rfloor.
+\]
+For $m=s+1$, these are the Pad\'e bounds used in the structured solver.
+
+\section{Reproducibility materials}
+The computational development is organized into Phase 151--159 packages.  Each package contains an executable Python audit, machine-readable CSV outputs, and a mathematical report.  The paper source package includes the final PDF and this \LaTeX{} file; the phase packages remain the authoritative source for individual audit rows and random seeds.
+
+\begin{thebibliography}{99}
+
+\bibitem{silvermanAEC}
+J. H. Silverman,
+\emph{The Arithmetic of Elliptic Curves}, 2nd ed.,
+Graduate Texts in Mathematics 106, Springer, 2009.
+
+\bibitem{washington}
+L. C. Washington,
+\emph{Elliptic Curves: Number Theory and Cryptography}, 2nd ed.,
+Discrete Mathematics and Its Applications, Chapman \& Hall/CRC, 2008.
+
+\bibitem{miller}
+V. S. Miller,
+Short programs for functions on curves,
+unpublished manuscript, 1986; published in \emph{Cryptology ePrint Archive}, Report 2004/149.
+
+\bibitem{gathen}
+J. von zur Gathen and J. Gerhard,
+\emph{Modern Computer Algebra}, 3rd ed.,
+Cambridge University Press, 2013.
+
+\bibitem{borodinmoenck}
+A. Borodin and R. Moenck,
+Fast modular transforms,
+\emph{Journal of Computer and System Sciences} 8 (1974), 366--386.
+
+\bibitem{pollard}
+J. M. Pollard,
+Monte Carlo methods for index computation modulo a prime,
+\emph{Mathematics of Computation} 32 (1978), 918--924.
+
+\bibitem{shoup}
+V. Shoup,
+Lower bounds for discrete logarithms and related problems,
+In \emph{Advances in Cryptology---EUROCRYPT '97}, LNCS 1233, 256--266, Springer, 1997.
+
+\end{thebibliography}
+
+\end{document}

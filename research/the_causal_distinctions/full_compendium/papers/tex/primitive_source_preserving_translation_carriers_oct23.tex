@@ -1,0 +1,170 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.75in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,hyperref,mathtools,xcolor}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{definition}{Definition}
+\newcommand{\QR}{\operatorname{QR}}
+\newcommand{\Rem}{\operatorname{Rem}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\Det}{\operatorname{det}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\CC}{\mathcal C}
+\title{Primitive Source-Preserving Translation Carriers\\\large An ECC-Independent Construction, Future-Closure Constraints, and Exact Non-Curve Controls}
+\author{Causal Mathematics --- constructive derivation and reproducible audit}
+\date{October 23, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We extract the source-indexed block recurrence from its elliptic-curve implementation and define it independently through a rooted orbit, an oriented source kernel, a translated block, a typed correction cocycle, and complete integer quotient--remainder (QR) witnesses.  We prove the exact block-transport identity and characterize when a public finite packet has a deterministic future update.  Two non-elliptic instances distinguish the issues: additive and multiplicative progressions both admit source-atom-free translated blocks, but only the additive example immediately exposes an exact source-index band through one QR report.  Separately, a public $2\times2$ matrix orbit has a genuine constant-register, target-dependent doubling recurrence derived from the characteristic identity, with no hidden source index as an input.  Exact tests include 121,710 matrix transitions, 8,144 multiplicative-block certificates, 808 additive product certificates, and 9,171 blind-input additive band and QR transport checks.  Explicit finite-field collisions and a growing translation-rank theorem show why an exact shifted-block identity does not, by itself, provide a constant-width index decoder.  No elliptic-curve or general discrete-logarithm inversion claim is made.
+\end{abstract}
+
+\section{Primitive object: a rooted source progression}
+\begin{definition}[Source-preserving translation system]
+Specify the following, in dependency order.
+\begin{enumerate}
+\item A set of distinguishable public states $\mathcal X$, a public bijection $T:\mathcal X\to\mathcal X$, and a public root $U_0$.  Define the ordered occurrences $U_j=T^jU_0$.  The integer $j$ is the source label of the occurrence; it is not an input to blind evaluation at a public $P$.
+\item A source-sensitive producer $\psi(P,U_j)$ in a declared coefficient algebra.  Its full report distinguishes regular values, source zeros, poles where relevant, orientation, and cancellations.  A zero value need not imply source equality unless \emph{separation on the selected orbit} is separately proved.
+\item A positive boundary $b$ and a retained division operation $Z=bQ+R$, $0\le R<b$, on every chosen integer lift of a coefficient producer.  Ratios retain a numerator and denominator and are evaluated only after cancellation and a nonzero-unit certificate; zero and pole charts retain their orders and first nonzero coefficients.
+\end{enumerate}
+For $m\ge1$ define the prefix and new source block, without assuming any particular ambient geometry,
+\begin{equation}
+ \PP_m(P)=\prod_{j=1}^m\psi(P,U_j),\qquad
+ \BB_m(P)=\prod_{j=m+1}^{2m}\psi(P,U_j).                 \label{eq:prefix}
+\end{equation}
+\end{definition}
+A source polynomial is one possible kernel product.  A line-function divisor, matrix-entry determinant, combinatorial incidence count, or signed generating function is another.  Both source labels and the public construction path remain distinct from a projected coefficient value.
+
+\section{A correction object with its own admissibility rules}
+\begin{definition}[Translation certificate and correction]
+For each lawful $m$, require a publicly constructible family of typed identities
+\begin{equation}
+ \psi(T^{-m}P,U_j)=\eta_{m,j}(P)\psi(P,U_{m+j}),\quad 1\le j\le m.   \label{eq:kernel}
+\end{equation}
+The correction $\eta_{m,j}$ may be a unit, a retained numerator--denominator producer, or a local-chart occurrence.  Let
+\begin{equation}
+ \CC_m(P)=\prod_{j=1}^m\eta_{m,j}(P).\label{eq:corr}
+\end{equation}
+We call $\CC_m$ \emph{admissible} when it is constructible from the public system, its product composition is certified without consulting the new source atoms, and every attempted cancellation has either a nonzero-unit certificate or a typed zero/pole chart.
+\end{definition}
+\begin{theorem}[Block transport before field projection]\label{th:translation}
+Every admissible translation certificate yields the exact, source-labelled product identities
+\begin{equation}
+ \boxed{\PP_m(T^{-m}P)=\CC_m(P)\BB_m(P)},\qquad
+ \boxed{\PP_{2m}(P)=\PP_m(P)\BB_m(P)}.                     \label{eq:transport}
+\end{equation}
+On regular unit charts the latter may be written as $\PP_{2m}(P)=\PP_m(P)\PP_m(T^{-m}P)/\CC_m(P)$.  This divided display is \emph{not} used at exceptional charts.
+\end{theorem}
+\begin{proof}
+Multiply exactly the $m$ labelled identities in \eqref{eq:kernel}; every source $U_{j+m}$ appears once.  Concatenating the old and new source lists proves the second equation.  Multiplicities, orientation, and possible cancellations must be retained before a numerical quotient is taken.  No identification of distinct occurrence histories is required.\qed
+\end{proof}
+The construction alone does not assert cheap evaluation.  The translated parent $\PP_m(T^{-m}P)$ remains a separate public query.  The \emph{next} demand is to build a finite coefficient machine that produces this response from an already retained packet.
+
+\section{The precise finite-future criterion}
+\begin{definition}[Public future-compatible packet]
+Let $S_m(P)$ be a proposed QR/coefficient packet produced from public data, and $S_{2m}(P)$ its independently produced successor.  It has an exact deterministic next-width law if and only if
+\begin{equation}
+ \boxed{S_m(P)=S_m(P')\ \Longrightarrow\ S_{2m}(P)=S_{2m}(P')\quad\text{for all lawful }P,P'.} \label{eq:fiber}
+\end{equation}
+A source-index band predicate $b_m(P)$ is decoded by $S_m$ only if it, too, is constant on every fiber of $S_m$.  A machine is \emph{blind} only when its packet and transition are computed without the unknown occurrence label.  \emph{Finite register count}, \emph{finite alphabet independent of the field}, and \emph{sublinear evaluation cost} are three separate requirements.
+\end{definition}
+\begin{proposition}[Necessity and sufficiency]
+A deterministic function $\Phi_m$ satisfying $S_{2m}(P)=\Phi_m(S_m(P))$ exists on the reachable packet set exactly when \eqref{eq:fiber} holds.  The identical statement applies to a deterministic decoder for $b_m$.
+\end{proposition}
+\begin{proof}
+Necessity follows by applying the same $\Phi_m$ to equal packets.  For sufficiency, assign to each reachable packet the common observed successor; the implication ensures this assignment is well-defined.  It does not guarantee a small formula, cheap construction, or a bounded alphabet.\qed
+\end{proof}
+\paragraph{Design constraints.}
+A candidate for efficient exact prediction must therefore establish (i) public source-root and translation certificates; (ii) a boundedly describable correction, with zero-safe QR witnesses; (iii) future compatibility of its \emph{target-dependent} packet; (iv) band compatibility on the same packet fibers; and (v) an end-to-end arithmetic cost excluding hidden source enumeration and successor evaluation.  A known generator-only normalizer can calibrate (ii) but cannot supply missing target information for (iii).
+
+\section{Non-ECC construction I: additive source placements}
+Take $\mathcal X=\mathbb Z$, $U_0=0$, $T(X)=X+1$, and $\psi(X,U_j)=X-j$.  Direct integer construction gives
+\begin{equation}
+ \PP_m(X)=\prod_{j=1}^m(X-j),\quad
+ \BB_m(X)=\PP_m(X-m),\quad \CC_m(X)=1,\quad
+ \PP_{2m}(X)=\PP_m(X)\PP_m(X-m).                        \label{eq:add}
+\end{equation}
+On a declared canonical source interval $0\le X<p$ with $2m<p$, the new block vanishes precisely for $m<X\le2m$.  Without constructing $\BB_m$, divide $X=mq+r$, $0\le r<m$.  The exact band certificate is
+\begin{equation}
+ \boxed{m<X\le2m\ \Longleftrightarrow\ (q=1\ \wedge\ r>0)\ \vee\ (q=2\ \wedge\ r=0).} \label{eq:band}
+\end{equation}
+The parent-to-child QR transport itself requires a \emph{binary} carry: if $q=2q'+c$, $c\in\{0,1\}$, then
+\begin{equation}
+ \boxed{X=(2m)q'+(cm+r),\qquad 0\le cm+r<2m.}             \label{eq:addqr}
+\end{equation}
+This is a concrete non-ECC coefficient/band machine; its index attachment is the publicly accessible integer $X$.  A companion matrix version uses the public unipotent orbit $P=A^d$, $A=\left(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\right)$, whose upper-right entry is the canonical source occurrence $d$ for $0\le d<p$.  That feature is \emph{special to this construction}.
+
+\section{Non-ECC construction II: multiplicative source placements}
+Let $\mathcal X=\mathbb F_p^\times$, $T(X)=gX$, $U_0=1$, and $g$ have exact order $n$.  Choose canonical roots $a_j=\Rem_p(g^j)$ and $\psi(X,U_j)=X-a_j$ in the field with integer lifts retained.  Translation produces a nontrivial \emph{public unit}:
+\begin{equation}
+ \psi(g^{-m}X,U_j)=g^{-m}\psi(X,U_{m+j}),\qquad
+ \CC_m=g^{-m^2}.
+\end{equation}
+Hence, as a field identity with full integer QR certificate,
+\begin{equation}
+ \boxed{\BB_m(X)=g^{m^2}\PP_m(g^{-m}X),\qquad
+ \PP_{2m}(X)=\PP_m(X)g^{m^2}\PP_m(g^{-m}X).}       \label{eq:multi}
+\end{equation}
+When $2m<n$, the block remainder is zero for $X=g^d$ precisely when $m<d\le2m$ in the canonical source cycle.  The updater may construct the new block \emph{symbolically} from the old block, but evaluating the translated parent is still a separate operation.  No inexpensive general exponent-band certificate has been derived from these products.
+\paragraph{A concrete failure of a one-remainder future state.}
+With $p=1019$, $g=2$, $m=2$, the two distinct public inputs $X=1$ (source $d=0$) and $X=5$ (source $d=10$) have the same full parent remainder:
+\[
+ \PP_2(1)=3=\PP_2(5),\quad
+ \PP_4(1)=315,\quad \PP_4(5)=99.
+\]
+These values lie below the prime boundary and are therefore also their retained remainders.  Thus one complete parent polynomial remainder does not determine the next polynomial remainder.  The exhaustive 1019-element test found 507 such conflicting future states among 510 reachable $m=2$ parent remainder values.  This defeats the \emph{named state}, not the general translated-block construction.
+
+\section{Non-ECC construction III: a genuinely closed matrix coefficient carrier}
+Let $A\in\mathrm{GL}_2(\mathbb F_p)$ be fixed public data, $P$ any public matrix-orbit input, and $\ell$ a public field-linear coordinate reporter.  Let $M_m=A^m$ and retain
+\[
+ X_0=\ell(P),\quad X_m=\ell(PM_m),\quad t_m=\Tr(M_m),\quad \delta_m=\Det(M_m).
+\]
+\begin{theorem}[Four-register QR doubling machine]\label{th:matrix}
+The complete parent state $S_m(P)=(X_0,X_m,t_m,\delta_m)$ admits the exact blind forward update
+\begin{align}
+ \boxed{X_{2m}=\Rem_p(t_mX_m-\delta_mX_0)},\quad
+ \boxed{t_{2m}=\Rem_p(t_m^2-2\delta_m)},\quad
+ \boxed{\delta_{2m}=\Rem_p(\delta_m^2)}.                 \label{eq:matrix}
+\end{align}
+The three displayed remainders are computed by three \emph{complete} QR extractions.  Its reflection-odd companion is the division-free identity
+\begin{equation}
+ \boxed{\delta_mX_{-m}=t_mX_0-X_m\quad\text{in the field}}, \qquad X_{-m}=\ell(PM_m^{-1}).\label{eq:odd}
+\end{equation}
+Once $X_m$ is initialized with one public multiplication, every doubling costs a constant number of field products and QR extractions, without recomputing $PA^{2m}$ or inputting $d$.
+\end{theorem}
+\begin{proof}
+The characteristic equation $M_m^2-t_mM_m+\delta_mI=0$ gives $PM_m^2=t_mPM_m-\delta_mP$.  Apply the linear $\ell$ and retain the integer QR lifts.  Trace and determinant of $M_m^2$ give the other two recurrences.  Multiplying the characteristic identity by $M_m^{-1}$ gives $\delta_mM_m^{-1}=t_mI-M_m$, hence \eqref{eq:odd}.  No coordinate-specific or elliptic-curve identity is used.\qed
+\end{proof}
+\paragraph{Attachment is a separate requirement.}
+For $A=\left(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\right)$ and $\ell(P)=P_{11}+P_{12}$ (upper-left plus upper-right), $X_0=1+d$ and the source index has an immediate QR attachment.  For $A=\operatorname{diag}(2,2^{-1})$ and the same reporter, $X_0=2^d$; the coefficient recurrence remains closed but source-index recovery becomes a multiplicative discrete-logarithm question.  The same four-register recurrence proves neither the presence nor the absence of an inexpensive attachment.  Generator dependence is also genuine: replacing $g=2$ with $g^3$ in the order-1018 multiplicative orbit changes the canonical half-band label of 340 of the 1018 public orbit members.
+
+\section{Why finite linear translation rank is not automatic}
+\begin{proposition}[Exact growing-rank obstruction]
+Over $\mathbb Q[X]$, take $F_m(X)=\prod_{j=1}^m(X-j)$.  The shifted polynomials
+$F_m(X),F_m(X-m),\ldots,F_m(X-m^2)$ span a vector space of dimension \emph{exactly $m+1$}.  Consequently no translation-invariant linear space of dimension bounded independently of $m$ contains this full source polynomial for all $m$.
+\end{proposition}
+\begin{proof}
+The $k$th finite difference with step $-m$, applied to monic $F_m$, has degree $m-k$ and nonzero leading coefficient
+$(-m)^k m!/(m-k)!$, for $0\le k\le m$.  The $m+1$ differences therefore have different degrees and are linearly independent.  Each difference is a linear combination of the first $k+1$ translates, proving the claim.  This does not exclude nonlinear, recursive, quotient-based, or rational compressed representations.\qed
+\end{proof}
+
+\section{Reproducible tests and proof status}
+The standard-library Python executable \texttt{audit\_abstract\_translation.py} retains each explicit integer division as a checked $Z=bQ+R$ equality; field arithmetic uses those QR routines.  Blind routines see only public $P$ or $X$; the construction label $d$ is confined to fixture generation and oracle checking.  Independent direct products or matrix powers provide the oracle.
+\begin{center}\small
+\begin{tabular}{lrr}\toprule
+ Experiment & Checks & Mismatches \\ \midrule
+ Matrix double-coefficient updates (four matrix families, two prime fields) & 121,710 & 0\\
+ Additive block identities and full multiplication QR & 808 & 0\\
+ Multiplicative translated-block and source-band checks & 8,144 & 0\\
+ Unipotent public-input band certificates and binary QR transport & 9,171 & 0\\
+ Additive translation-rank instances, $1\le m\le16$ & 16 & 0\\ \bottomrule
+\end{tabular}
+\end{center}
+The matrix audits include zero-observable charts and determinants distinct from one.  On the multiplicative order-1018 control, the block tests cover $m=1,2,4,8,16,32,64,128$ with all 1018 public orbit points.  The parent-remainder collision counts were: for $m=2$, 510 distinct parent values, 507 with conflicting successors; for $m=4$, 637 parents, 295 conflicting; for $m=8$, 648 parents, 261 conflicting.  The derivative and source-correction mechanisms of the supplied October 23 oriented-generator-block paper are an elliptic-curve-specific instance of the more general certificate \eqref{eq:kernel}, not assumptions of this abstract theorem.
+
+\section{Conclusion and next construction test}
+The correct independent research object is a \emph{rooted translation carrier with source-sensitive kernels, an admissible correction cocycle, and a future-compatible public QR packet}.  We have an exact non-ECC block construction, an exact non-ECC band classifier under an explicitly accessible source coordinate, and a separate general $2\times2$ closed coefficient transition that needs no source index.  These must not be conflated: source-labelled block construction, bounded future response, and blind index attachment are distinct proof obligations.  For the original curve problem, the next justified experiment is to seek a finite-dimensional \emph{nonlinear} cocycle or a generator-dependent public source-index attachment, and to check it against the fiber implication \eqref{eq:fiber} before invoking a complexity claim.
+\end{document}

@@ -1,0 +1,796 @@
+\documentclass[11pt]{article}
+
+% -----------------------------------------------------------------------------
+% Packages
+% -----------------------------------------------------------------------------
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{siunitx}
+\usepackage{amsmath, amssymb, amsfonts}
+\usepackage{float}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{listings}
+
+\sisetup{
+    round-mode=places,
+    round-precision=4,
+    detect-all
+}
+
+% This .tex file is intended to live in:
+% C:\Users\josep\OneDrive\Documents\Causal Impedence Model
+%
+% Therefore, all images/data are linked relative to that folder.
+\graphicspath{{tip_double_slit_gap24_eta_transition_fine/}}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    citecolor=blue,
+    urlcolor=blue
+}
+
+\lstset{
+    basicstyle=\ttfamily\small,
+    breaklines=true,
+    frame=single,
+    columns=fullflexible
+}
+
+% -----------------------------------------------------------------------------
+% Title
+% -----------------------------------------------------------------------------
+\title{
+    Deterministic Decoherence and Fringe-Spacing Mode Selection\\
+    in a TIP-Native Double-Slit Simulation
+}
+
+\author{Joseph Fredrickson}
+
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+This paper presents a deterministic double-slit simulation built on a TIP-native causal lattice rather than on continuous complex wavefunctions or radian phase. Propagation occurs through face-to-face transitions among discrete native coordinates, while Cartesian and physical coordinates are used only at the final projection and detector-response layer. The model uses recurrence cycles rather than angular phase, with wavelength entering as a projected physical recurrence length. A calibrated run at slit-gap parameter $g=24$, detector height $401$ bins, width $241$, depth $2$, $801$ source packets, and $260$ causal steps produces fringe spacing near the standard projected expectation. At zero measurement impedance, the measured spacing is $20.0$ detector bins against an expected $20.852$ bins, a $4.09\%$ error. Across multiple nonzero measurement-impedance values, spacing frequently locks to $21.0$ bins, a $0.71\%$ error. A fine sweep over $\eta \in [0.035,0.060]$ reveals a stepped mode-selection band in which the dominant peak separation shifts from the expected $\approx 21$-bin mode into a wider $27$--$33$-bin mode before relocking toward the expected spacing. Event survival and global visibility decrease strongly with increasing measurement impedance, while local fringe contrast remains partially preserved. These results support a deterministic decoherence interpretation in which measurement suppresses and reorganizes causally admissible path families rather than replacing the pattern with random collapse.
+\end{abstract}
+
+\section{Introduction}
+
+The double-slit experiment is often treated as a central demonstration of probabilistic quantum behavior. In the standard formulation, the detector pattern is described through the interference of complex amplitudes, while measurement reduces or destroys interference depending on which-path information. The Causal Impedance Model (CIM) approaches this problem from a different direction: it asks whether interference and decoherence can be reconstructed using deterministic causal propagation through a discrete geometric substrate.
+
+The present simulation tests a TIP-native double-slit model. Here, ``TIP-native'' means that the internal simulation state is not advanced by Cartesian wave equations. Instead, propagation advances through discrete face transitions in a native causal lattice. Cartesian coordinates enter only when visualizing paths and when projecting arrivals onto a detector. The simulation therefore separates two layers:
+
+\begin{enumerate}
+    \item \textbf{Native causal propagation:} face-to-face transitions, local impedance, causal-bivector orientation, recurrence cycles, and measurement-induced impedance.
+    \item \textbf{Projected detector response:} physical recurrence from slit-to-detector path length, detector-bin accumulation, and fringe-spacing measurement.
+\end{enumerate}
+
+The central claim tested here is not that the present prototype is a complete physical replacement for quantum theory. The claim is narrower and falsifiable: under fixed deterministic rules, a TIP-native propagation model can produce stable double-slit fringes, reproduce calibrated fringe spacing within a small detector-bin error, and exhibit measurement-induced decoherence as loss and reorganization of surviving causal path families.
+
+\section{TIP-Native Propagation Framework}
+
+\subsection{Native lattice coordinates}
+
+Each cell in the simulation is indexed by a native coordinate
+\[
+    C = (u,v,w,\pi),
+\]
+where $u$, $v$, and $w$ are discrete lattice indices and $\pi$ is an orientation parity. These coordinates are used for adjacency and propagation; they are not asserted to be literal Cartesian space.
+
+The native graph contains four face channels,
+\[
+    f \in \{0,1,2,3\},
+\]
+with parity-dependent neighbor offsets. Each face is associated with a causal-bivector label drawn from
+\[
+    \mathcal{B}
+    =
+    \left\{
+        B(a), B(b), B(c), B(\alpha), B(\beta), B(\gamma)
+    \right\}.
+\]
+The bivector label advances through a six-step recurrence cycle:
+\[
+    B(a) \rightarrow B(\beta) \rightarrow B(b) \rightarrow B(\gamma)
+    \rightarrow B(c) \rightarrow B(\alpha) \rightarrow B(a).
+\]
+
+\subsection{Cycle recurrence rather than radian phase}
+
+The simulation intentionally avoids radian angular phase. Instead of
+\[
+    \phi = 2\pi \frac{r}{\lambda},
+\]
+the model uses a dimensionless recurrence cycle,
+\[
+    \chi = \frac{r}{\lambda}.
+\]
+One full recurrence is represented by $1.0$ cycle. The signed recurrence-alignment function is triangular:
+\[
+A(\chi)
+=
+\begin{cases}
+    1 - 4\{\chi\}, & 0 \leq \{\chi\} < \frac{1}{2},\\
+    -3 + 4\{\chi\}, & \frac{1}{2} \leq \{\chi\} < 1,
+\end{cases}
+\]
+where $\{\chi\}$ is the fractional part of the recurrence cycle.
+
+This gives
+\[
+    A(0)=+1,\qquad
+    A\left(\frac14\right)=0,\qquad
+    A\left(\frac12\right)=-1,\qquad
+    A\left(\frac34\right)=0,\qquad
+    A(1)=+1.
+\]
+Thus, the recurrence model preserves signed constructive and destructive alignment without invoking circular angular phase.
+
+\subsection{Native cycle increment}
+
+Each native face transition advances the recurrence coordinate by
+\[
+    \Delta \chi_{\mathrm{native}}
+    =
+    \frac{1}{6}
+    +
+    \frac{f-\frac32}{48}
+    +
+    \frac{\operatorname{idx}(B)}{72}
+    +
+    0.035\,\Delta I,
+\]
+where $f$ is the outgoing face index, $\operatorname{idx}(B)$ is the index of the current bivector label in the ordered six-bivector set, and $\Delta I$ is the local impedance difference between the current and next cell.
+
+\subsection{Propagation-level recurrence-face compatibility}
+
+The recovered working version of the simulation requires local recurrence-face compatibility during propagation. The transmission coefficient used in the successful runs is
+\[
+    R_i
+    =
+    \frac{0.85 + 0.10\,A\!\left(\chi + \frac{f}{6}\right)}
+    {1 + |I_{\mathrm{next}} - I_{\mathrm{current}}|},
+\]
+with additional measurement and wall factors applied when relevant:
+\[
+    R_i \leftarrow R_i \max(0.05, 1-0.60\eta)
+    \quad \text{for measurement cells,}
+\]
+and
+\[
+    R_i \leftarrow 0.10 R_i
+    \quad \text{for wall cells.}
+\]
+In the validation runs used here, walls are treated as opaque in the propagation loop; paths attempting to enter wall cells are rejected.
+
+This coefficient is important. Removing recurrence-face compatibility from propagation and applying recurrence only at the detector collapses the calibrated fringe behavior. The successful result therefore depends on a deterministic path-admissibility mechanism: branches survive preferentially when native recurrence and outgoing face orientation are compatible.
+
+\subsection{Coherence retention}
+
+For a transition from one cell to the next, define
+\[
+    \Delta I = I_1 - I_0,\qquad
+    \Delta \alpha = \alpha_1 - \alpha_0.
+\]
+The local entropy-like coherence term is
+\[
+    s_\alpha = (\Delta I\,\Delta\alpha)^2.
+\]
+Measurement cells add
+\[
+    s_\alpha \leftarrow s_\alpha + 0.75\eta^2.
+\]
+The retention factor is
+\[
+    \rho = e^{-2.25s_\alpha},
+\]
+with an additional measurement attenuation
+\[
+    \rho \leftarrow \rho \max(0,1-0.65\eta).
+\]
+The propagated amplitude and coherence are then updated by
+\[
+    a' = a R_i \rho,
+    \qquad
+    \kappa' = \kappa \rho.
+\]
+
+\section{Projected Detector Layer}
+
+\subsection{Physical calibration}
+
+The detector projection uses the standard small-angle double-slit spacing relation as a calibration target:
+\[
+    \Delta y = \frac{\lambda L}{d},
+\]
+where
+\[
+    \lambda = 6.5\times 10^{-7}\,\mathrm{m},\qquad
+    L = 1.0\,\mathrm{m},\qquad
+    d = 2.5\times 10^{-4}\,\mathrm{m}.
+\]
+Therefore
+\[
+    \Delta y = 0.0026\,\mathrm{m}.
+\]
+The detector height is
+\[
+    H = 0.05\,\mathrm{m},
+\]
+and the detector uses $401$ vertical bins, so the detector-bin size is
+\[
+    \Delta b_m = \frac{0.05}{401}
+    \approx 1.24688\times10^{-4}\,\mathrm{m}.
+\]
+The expected fringe spacing in detector bins is therefore
+\[
+    \Delta b_{\mathrm{expected}}
+    =
+    \frac{0.0026}{0.05/401}
+    =
+    20.852.
+\]
+
+\subsection{Detector recurrence}
+
+For an arrival event $e$, the projected slit-to-detector path length is
+\[
+    r_e =
+    \sqrt{L^2 + (y_{\mathrm{det}} - y_{\mathrm{slit}})^2}.
+\]
+The total recurrence cycle used at the detector is
+\[
+    \chi_e
+    =
+    \chi_{\mathrm{native},e}
+    +
+    w_{\mathrm{opt}}
+    \frac{r_e}{\lambda},
+\]
+with $w_{\mathrm{opt}}=1.0$ in the reported runs. Detector response is accumulated using the signed recurrence alignment $A(\chi_e)$, with a $Z(t)$-style impulse response used to accumulate arriving path families.
+
+\section{Simulation Configuration}
+
+All runs reported in the main decoherence study use the configuration in Table~\ref{tab:config}.
+
+\begin{table}[H]
+\centering
+\caption{Primary simulation configuration for the $g=24$ deterministic decoherence study.}
+\label{tab:config}
+\begin{tabular}{ll}
+\toprule
+Parameter & Value \\
+\midrule
+Width & $241$ \\
+Height & $401$ \\
+Depth & $2$ \\
+Causal steps & $260$ \\
+Source packets & $801$ \\
+Slit-gap parameter & $24$ \\
+Slit half-height & $4$ detector bins \\
+Maximum branch states & $256$ \\
+Branch amplitude cutoff & $10^{-80}$ \\
+Wavelength & $6.5\times10^{-7}\,\mathrm{m}$ \\
+Physical slit separation & $2.5\times10^{-4}\,\mathrm{m}$ \\
+Screen distance & $1.0\,\mathrm{m}$ \\
+Detector height & $0.05\,\mathrm{m}$ \\
+Expected fringe spacing & $20.852$ detector bins \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The fine measurement-impedance sweep uses
+\[
+\eta \in
+\{0.035,\ 0.0375,\ 0.040,\ 0.0425,\ 0.045,\ 0.0475,\ 0.050,\ 0.0525,\ 0.055,\ 0.0575,\ 0.060\}.
+\]
+
+\section{Results}
+
+\subsection{Geometry sweep across slit-gap configurations}
+
+Before the fine measurement-impedance transition sweep, the restored propagation-level recurrence-face compatibility coefficient was tested across multiple slit-gap values at \(\eta=0\). This sweep shows that deterministic fringe formation is robust across the tested geometries, while calibrated fringe-spacing agreement and detector visibility depend on the discrete aperture geometry.
+
+\begin{table}[H]
+\centering
+\caption{Slit-gap geometry sweep at \(\eta=0\) using restored recurrence-face compatibility during propagation.}
+\label{tab:gap-sweep}
+\small
+\begin{tabular}{r r r r r r r l}
+\toprule
+Gap & Events & \(V_g\) & Signal & Entropy & Spacing & Error & Peaks \\
+\midrule
+24 & 110336 & 0.6393 & 13.0328 & 0.00500064 & 20.0 &  4.09\% & [166, 186] \\
+28 & 109824 & 0.7226 & 14.6379 & 0.00500064 & 13.667 & 34.46\% & [157, 169, 188, 198] \\
+32 & 111104 & 0.7353 & 14.2674 & 0.00500064 & 15.667 & 24.87\% & [157, 169, 192, 204] \\
+36 & 104960 & 0.9164 &  8.8007 & 0.00500064 & 24.5 & 17.49\% & [157, 194, 206] \\
+40 & 110592 & 0.9769 &  8.1419 & 0.00500064 & 34.0 & 63.05\% & [157, 191] \\
+44 & 109312 & 0.9989 & 10.5332 & 0.00500064 & 43.0 & 106.22\% & [157, 200] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The \(g=24\) case is the best clean fringe-spacing validation case in the geometry sweep, with \(4.09\%\) spacing error and an unambiguous primary peak pair. The \(g=40\) case is better interpreted as a high-visibility resonance case rather than the best calibrated spacing case, since stricter primary-peak classification gives a \(34.0\)-bin spacing.
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.32\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{../tip_double_slit_gap24/detector_profile_support_eta_0.00.png}
+    \caption{\(g=24\)}
+\end{subfigure}
+\begin{subfigure}{0.32\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{../tip_double_slit_gap32/detector_profile_support_eta_0.00.png}
+    \caption{\(g=32\)}
+\end{subfigure}
+\begin{subfigure}{0.32\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{../tip_double_slit_gap40/detector_profile_support_eta_0.00.png}
+    \caption{\(g=40\)}
+\end{subfigure}
+\caption{Representative detector-support profiles from the slit-gap geometry sweep at \(\eta=0\).}
+\label{fig:gap-support-profiles}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.32\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{../tip_double_slit_gap24/detector_strip_eta_0.00.png}
+    \caption{\(g=24\)}
+\end{subfigure}
+\begin{subfigure}{0.32\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{../tip_double_slit_gap32/detector_strip_eta_0.00.png}
+    \caption{\(g=32\)}
+\end{subfigure}
+\begin{subfigure}{0.32\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{../tip_double_slit_gap40/detector_strip_eta_0.00.png}
+    \caption{\(g=40\)}
+\end{subfigure}
+\caption{Representative detector intensity strips from the slit-gap geometry sweep at \(\eta=0\).}
+\label{fig:gap-intensity-strips}
+\end{figure}
+
+\subsection{Broad measurement-impedance sweep at \(g=24\)}
+
+The \(g=24\) geometry was then tested across a broader measurement-impedance sweep:
+\[
+\eta \in \{0,\ 0.001,\ 0.005,\ 0.010,\ 0.020,\ 0.050,\ 0.100\}.
+\]
+This sweep establishes the main deterministic decoherence trend: global survival-weighted visibility and event survival decrease strongly as \(\eta\) increases, while local support-aware visibility remains partially preserved among surviving detector events.
+
+\begin{table}[H]
+\centering
+\caption{Broad measurement-impedance sweep for \(g=24\).}
+\label{tab:broad-eta-sweep}
+\small
+\begin{tabular}{r r r r r r r l}
+\toprule
+\(\eta\) & Events & \(V_g\) & \(V_l\) & Signal & Entropy & Spacing & Peaks \\
+\midrule
+0.000 & 110336 & 0.6393 & 0.6393 & 13.0328 & 0.00500064 & 20.0 & [166, 186] \\
+0.001 & 110336 & 0.6814 & 0.7024 & 12.6445 & 0.00500064 & 21.0 & [167, 188] \\
+0.005 & 102400 & 0.5920 & 0.6205 & 13.3989 & 0.00500068 & 21.0 & [167, 188] \\
+0.010 &  97792 & 0.5713 & 0.6605 & 12.7205 & 0.00500079 & 22.0 & [166, 188] \\
+0.020 &  63744 & 0.4104 & 0.6812 & 13.5908 & 0.00500115 & 21.0 & [169, 190] \\
+0.050 &  21760 & 0.1001 & 0.6703 &  9.8667 & 0.00500295 & 33.0 & [163, 196] \\
+0.100 &  14592 & 0.0364 & 0.5392 &  6.6593 & 0.00500912 & 21.0 & [163, 184] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The broad sweep shows that the expected-spacing mode is robust across several values, including \(\eta=0.001\), \(0.005\), \(0.020\), and \(0.100\), where the measured spacing locks to \(21.0\) bins. The \(\eta=0.050\) case is a mode-hop anomaly in the broad sweep and motivates the fine transition-band study.
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.32\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{../tip_double_slit_gap24_eta_sweep/fringe_visibility_vs_eta.png}
+    \caption{Global visibility}
+\end{subfigure}
+\begin{subfigure}{0.32\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{../tip_double_slit_gap24_eta_sweep/local_fringe_visibility_vs_eta.png}
+    \caption{Local visibility}
+\end{subfigure}
+\begin{subfigure}{0.32\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{../tip_double_slit_gap24_eta_sweep/coherence_entropy_vs_eta.png}
+    \caption{Entropy}
+\end{subfigure}
+\caption{Broad \(g=24\) measurement-impedance sweep. Global visibility collapses as event survival falls, while local visibility remains partially preserved among surviving detector events.}
+\label{fig:broad-eta-summary}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\textwidth]{../tip_double_slit_gap24_eta_sweep/fringe_spacing_vs_eta.png}
+\caption{Measured versus expected fringe spacing for the broad \(g=24\) measurement-impedance sweep.}
+\label{fig:broad-spacing}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.70\textwidth]{../tip_double_slit_gap24_eta_sweep/detector_heatmap_across_eta.png}
+\caption{Detector heatmap for the broad \(g=24\) measurement-impedance sweep.}
+\label{fig:broad-heatmap}
+\end{figure}
+
+
+
+\subsection{Baseline calibrated spacing at $g=24$}
+
+At zero measurement impedance, the $g=24$ configuration produces
+\[
+    \Delta b_{\mathrm{measured}} = 20.0
+\]
+against
+\[
+    \Delta b_{\mathrm{expected}} = 20.852,
+\]
+for a spacing error of
+\[
+    \varepsilon_{\mathrm{spacing}}
+    =
+    4.09\%.
+\]
+The detected primary peaks are
+\[
+    b = 166,\ 186.
+\]
+The corresponding run reports
+\[
+    N_{\mathrm{events}} = 110{,}336,\qquad
+    V_{\mathrm{global}} = 0.6393,\qquad
+    S = 13.0328,\qquad
+    H_c = 0.00500064.
+\]
+
+\subsection{Fine transition-band sweep}
+
+Table~\ref{tab:fine-sweep} gives the fine measurement-impedance sweep over the transition band.
+
+\begin{table}[H]
+\centering
+\caption{Fine sweep over the measurement-induced impedance transition band for $g=24$.}
+\label{tab:fine-sweep}
+\small
+\begin{tabular}{r r r r r r r l}
+\toprule
+$\eta$ & Events & $V_g$ & $V_l$ & Signal & Entropy & Spacing & Peaks \\
+\midrule
+0.0350 & 35584 & 0.6100 & 0.6100 & 11.5606 & 0.00500190 & 30.0 & [166, 196] \\
+0.0375 & 34560 & 0.5573 & 0.6153 & 10.7816 & 0.00500205 & 30.0 & [166, 196] \\
+0.0400 & 30464 & 0.4752 & 0.6526 &  9.8331 & 0.00500221 & 27.0 & [169, 196] \\
+0.0425 & 26112 & 0.4229 & 0.6589 & 10.1120 & 0.00500238 & 30.0 & [166, 196] \\
+0.0450 & 24576 & 0.5407 & 0.7382 & 12.2606 & 0.00500256 & 30.0 & [166, 196] \\
+0.0475 & 22272 & 0.3693 & 0.7061 &  9.6618 & 0.00500275 & 31.0 & [165, 196] \\
+0.0500 & 21760 & 0.3498 & 0.6703 &  9.8667 & 0.00500295 & 33.0 & [163, 196] \\
+0.0525 & 19200 & 0.2438 & 0.6814 &  7.6656 & 0.00500317 & 33.0 & [163, 196] \\
+0.0550 & 19200 & 0.2456 & 0.6792 &  7.7484 & 0.00500339 & 33.0 & [163, 196] \\
+0.0575 & 18432 & 0.2367 & 0.6875 &  7.6826 & 0.00500363 & 32.0 & [163, 195] \\
+0.0600 & 17664 & 0.2135 & 0.6912 &  7.1937 & 0.00500388 & 23.0 & [163, 186] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The expected spacing remains $20.852$ bins throughout the sweep. However, the measured spacing does not decay smoothly. Instead, the detector pattern enters a wider spacing mode from approximately $\eta=0.035$ to $\eta=0.0575$, with measured spacing values between $27$ and $33$ bins. By $\eta=0.060$, the dominant spacing drops back toward $23$ bins, closer to the expected value.
+
+\subsection{Coherence entropy}
+
+Figure~\ref{fig:entropy} shows that the coherence entropy rises smoothly across the transition band.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\textwidth]{coherence_entropy_vs_eta.png}
+\caption{Discrete coherence entropy as a function of measurement-induced impedance $\eta$ for the fine transition-band sweep. The entropy increases smoothly even while detector-mode selection changes in steps.}
+\label{fig:entropy}
+\end{figure}
+
+The key observation is that entropy varies smoothly while the measured fringe spacing changes discretely. This suggests that the mode shift is not merely numerical noise or random blur. It is better interpreted as a change in the dominant surviving causal path family.
+
+\subsection{Detector heatmap}
+
+Figure~\ref{fig:heatmap} shows the detector response heatmap over the fine transition-band sweep.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\textwidth]{detector_heatmap_across_eta.png}
+\caption{Detector response heatmap across measurement-induced impedance. The pattern remains localized in the detector band while the internal peak structure changes with $\eta$.}
+\label{fig:heatmap}
+\end{figure}
+
+The detector response remains concentrated in a finite detector band rather than dispersing into uniform noise. This is consistent with deterministic filtering of path families rather than stochastic collapse.
+
+\subsection{Measured versus expected fringe spacing}
+
+Figure~\ref{fig:spacing} plots measured fringe spacing against the expected spacing.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\textwidth]{fringe_spacing_vs_eta.png}
+\caption{Measured versus expected fringe spacing during the transition-band sweep. The expected spacing remains fixed at $20.852$ bins, while the measured spacing enters a wider $27$--$33$-bin mode before returning toward $23$ bins at $\eta=0.060$.}
+\label{fig:spacing}
+\end{figure}
+
+The spacing curve reveals discrete mode selection. The measured peak pair is not continuously pulled away from the expected spacing. Rather, the selected pair hops between detector modes.
+
+\subsection{Global and local visibility}
+
+Figures~\ref{fig:global-visibility} and \ref{fig:local-visibility} compare global survival-weighted visibility and local support-aware visibility.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\textwidth]{fringe_visibility_vs_eta.png}
+\caption{Global survival-weighted fringe visibility. The global metric falls as increasing measurement impedance suppresses event survival and total signal.}
+\label{fig:global-visibility}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\textwidth]{local_fringe_visibility_vs_eta.png}
+\caption{Local support-aware fringe visibility. Local contrast remains partially preserved even while global survival decreases, indicating that surviving paths retain structured detector contrast.}
+\label{fig:local-visibility}
+\end{figure}
+
+The distinction between global and local visibility is central. Local visibility remains relatively high because surviving events still form structured peaks. Global visibility falls because fewer coherent events survive to the detector.
+
+\subsection{Detector profiles and strips at representative eta values}
+
+Figures~\ref{fig:profiles} and \ref{fig:strips} show representative detector profiles and intensity strips at $\eta=0.04$, $\eta=0.05$, and $\eta=0.06$.
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.32\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{detector_profile_support_eta_0.04.png}
+    \caption{$\eta=0.04$}
+\end{subfigure}
+\begin{subfigure}{0.32\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{detector_profile_support_eta_0.05.png}
+    \caption{$\eta=0.05$}
+\end{subfigure}
+\begin{subfigure}{0.32\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{detector_profile_support_eta_0.06.png}
+    \caption{$\eta=0.06$}
+\end{subfigure}
+\caption{Detector response with active support for representative measurement impedances. The smoothed detector profile shows mode selection within a finite active detector band.}
+\label{fig:profiles}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.32\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{detector_strip_eta_0.04.png}
+    \caption{$\eta=0.04$}
+\end{subfigure}
+\begin{subfigure}{0.32\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{detector_strip_eta_0.05.png}
+    \caption{$\eta=0.05$}
+\end{subfigure}
+\begin{subfigure}{0.32\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{detector_strip_eta_0.06.png}
+    \caption{$\eta=0.06$}
+\end{subfigure}
+\caption{Detector intensity strips at representative $\eta$ values. Increasing measurement impedance does not erase the band into uniform noise; it changes which detector modes dominate.}
+\label{fig:strips}
+\end{figure}
+
+\subsection{Raw detector response examples}
+
+The raw detector response images in Figure~\ref{fig:raw-response} show the same transition without support smoothing.
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.32\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{detector_partial_measurement_eta_0.04.png}
+    \caption{$\eta=0.04$}
+\end{subfigure}
+\begin{subfigure}{0.32\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{detector_partial_measurement_eta_0.05.png}
+    \caption{$\eta=0.05$}
+\end{subfigure}
+\begin{subfigure}{0.32\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{detector_partial_measurement_eta_0.06.png}
+    \caption{$\eta=0.06$}
+\end{subfigure}
+\caption{Raw detector response curves for representative $\eta$ values.}
+\label{fig:raw-response}
+\end{figure}
+
+\subsection{Sample projected TIP-native paths}
+
+Figure~\ref{fig:paths} shows sample TIP-native paths after Cartesian projection. The paths are propagated natively; this figure is a visualization layer only.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.84\textwidth]{tip_path_sample_3d_projection.png}
+\caption{Sample TIP-native paths after Cartesian projection. The projection is used only for visualization; propagation itself occurs by native face/bivector transitions.}
+\label{fig:paths}
+\end{figure}
+
+\section{Interpretation}
+
+The simulation shows three separable effects.
+
+\subsection{Deterministic fringe formation}
+
+The model forms detector fringes without probabilistic collapse or radian phase. The core recurrence object is the cycle coordinate $\chi$, and both propagation selection and detector response use signed recurrence alignment. The $g=24$ baseline gives a measured spacing within $4.09\%$ of the standard projected fringe-spacing relation. Several nonzero-$\eta$ cases outside the fine transition band lock to $21.0$ bins, only $0.71\%$ from the expected $20.852$ bins.
+
+\subsection{Measurement-induced survival loss}
+
+As measurement impedance increases, event survival decreases strongly. In the broader $g=24$ sweep, event counts fall from $110{,}336$ at $\eta=0$ to $14{,}592$ at $\eta=0.10$. In the fine transition band, event counts fall from $35{,}584$ at $\eta=0.035$ to $17{,}664$ at $\eta=0.060$. Global visibility also falls because it is weighted by event survival and total signal.
+
+\subsection{Discrete mode selection}
+
+The most important result is the stepped transition-band behavior. Smoothly increasing measurement impedance produces smoothly increasing entropy but discontinuous or plateau-like changes in measured fringe spacing. The dominant detector peaks remain structured, but the peak pair selected by the survival-weighted detector profile shifts into a wider mode.
+
+This suggests that decoherence in the TIP-native model is not best described as the random destruction of interference. It is better described as deterministic filtering and reorganization of admissible causal paths. Measurement impedance changes which path families survive strongly enough to dominate the detector response.
+
+\section{Limitations}
+
+This paper reports a prototype deterministic simulation, not a final physical theory. Several limitations remain:
+
+\begin{enumerate}
+    \item \textbf{Peak classification:} Fringe spacing depends on primary-peak detection. Secondary shoulders can distort measured spacing if not separated from primary peaks.
+    \item \textbf{Calibration dependence:} The physical slit separation and detector-bin projection are imposed as a calibration layer. Future work should derive more of this calibration from native TIP geometry.
+    \item \textbf{Entropy metric:} The current entropy metric is sensitive to propagation coherence and measurement loading, but it does not alone classify detector-mode quality.
+    \item \textbf{Version locking:} The recovered result depends on propagation-level recurrence-face compatibility. Future simulation releases should include a script hash and full parameter summary in every output.
+    \item \textbf{Experimental comparison:} The present result should be compared against real double-slit data and against a standard wave-optics simulator using the same detector geometry.
+\end{enumerate}
+
+\section{Future Work}
+
+The immediate next steps are:
+
+\begin{enumerate}
+    \item Run a wider slit-gap sweep using the restored propagation coefficient and a fixed primary-peak classifier.
+    \item Add script hashing and effective slit-center reporting to the JSON summary.
+    \item Run null models:
+    \begin{enumerate}
+        \item single slit,
+        \item blocked slits,
+        \item no recurrence-face compatibility,
+        \item randomized face transitions,
+        \item randomized detector recurrence.
+    \end{enumerate}
+    \item Compare measured detector profiles against conventional scalar wave-optics predictions.
+    \item Refine entropy into separate metrics for propagation coherence, event survival, detector-mode purity, and spacing calibration.
+\end{enumerate}
+
+\section{Conclusion}
+
+The TIP-native double-slit simulation demonstrates deterministic fringe formation and measurement-induced decoherence behavior under finite discrete causal rules. In the calibrated $g=24$ baseline, the measured fringe spacing is $20.0$ bins against an expected $20.852$ bins. Across nonzero measurement impedance values, the model often locks to a $21.0$-bin spacing, within $0.71\%$ of expectation. A fine sweep through $\eta=0.035$ to $0.060$ reveals a stepped transition band in which the dominant detector mode shifts to a wider $27$--$33$-bin spacing before returning toward the expected value.
+
+These results support the hypothesis that double-slit interference and decoherence can be modeled through deterministic causal propagation, recurrence-face compatibility, and measurement-induced path-family selection. The model does not require probabilistic wavefunction collapse to generate fringe structure. Instead, measurement impedance reduces event survival and changes which coherent path families dominate the detector response.
+
+\appendix
+
+\section{File and Figure Paths}
+
+This paper assumes the following relative file structure:
+
+\begin{lstlisting}
+Causal Impedence Model/
+    deterministic_decoherence_tip_native_double_slit_expanded.tex
+    tip_double_slit_gap24/
+        detector_no_measurement.png
+        detector_profile_support_eta_0.00.png
+        detector_profiles.csv
+        detector_strip_eta_0.00.png
+        run_summary.json
+        tip_path_sample_3d_projection.png
+    tip_double_slit_gap28/
+        detector_no_measurement.png
+        detector_profile_support_eta_0.00.png
+        detector_profiles.csv
+        detector_strip_eta_0.00.png
+        run_summary.json
+        tip_path_sample_3d_projection.png
+    tip_double_slit_gap32/
+        detector_no_measurement.png
+        detector_profile_support_eta_0.00.png
+        detector_profiles.csv
+        detector_strip_eta_0.00.png
+        run_summary.json
+        tip_path_sample_3d_projection.png
+    tip_double_slit_gap36/
+        detector_no_measurement.png
+        detector_profile_support_eta_0.00.png
+        detector_profiles.csv
+        detector_strip_eta_0.00.png
+        run_summary.json
+        tip_path_sample_3d_projection.png
+    tip_double_slit_gap40/
+        detector_no_measurement.png
+        detector_profile_support_eta_0.00.png
+        detector_profiles.csv
+        detector_strip_eta_0.00.png
+        run_summary.json
+        tip_path_sample_3d_projection.png
+    tip_double_slit_gap44/
+        detector_no_measurement.png
+        detector_profile_support_eta_0.00.png
+        detector_profiles.csv
+        detector_strip_eta_0.00.png
+        run_summary.json
+        tip_path_sample_3d_projection.png
+    tip_double_slit_gap24_eta_sweep/
+        coherence_entropy_vs_eta.png
+        detector_heatmap_across_eta.png
+        detector_profiles.csv
+        fringe_spacing_vs_eta.png
+        fringe_visibility_vs_eta.png
+        local_fringe_visibility_vs_eta.png
+        run_summary.json
+    tip_double_slit_gap24_eta_transition_fine/
+        coherence_entropy_vs_eta.png
+        detector_heatmap_across_eta.png
+        detector_partial_measurement_eta_0.04.png
+        detector_partial_measurement_eta_0.05.png
+        detector_partial_measurement_eta_0.06.png
+        detector_profile_support_eta_0.04.png
+        detector_profile_support_eta_0.05.png
+        detector_profile_support_eta_0.06.png
+        detector_profiles.csv
+        detector_strip_eta_0.04.png
+        detector_strip_eta_0.05.png
+        detector_strip_eta_0.06.png
+        fringe_spacing_vs_eta.png
+        fringe_visibility_vs_eta.png
+        local_fringe_visibility_vs_eta.png
+        run_summary.json
+        tip_path_sample_3d_projection.png
+\end{lstlisting}
+
+\section{Absolute Windows Paths}
+
+The source images and data used by this paper are expected at:
+
+\begin{lstlisting}
+C:\Users\josep\OneDrive\Documents\Causal Impedence Model\tip_double_slit_gap24_eta_transition_fine\coherence_entropy_vs_eta.png
+C:\Users\josep\OneDrive\Documents\Causal Impedence Model\tip_double_slit_gap24_eta_transition_fine\detector_heatmap_across_eta.png
+C:\Users\josep\OneDrive\Documents\Causal Impedence Model\tip_double_slit_gap24_eta_transition_fine\detector_partial_measurement_eta_0.04.png
+C:\Users\josep\OneDrive\Documents\Causal Impedence Model\tip_double_slit_gap24_eta_transition_fine\detector_partial_measurement_eta_0.05.png
+C:\Users\josep\OneDrive\Documents\Causal Impedence Model\tip_double_slit_gap24_eta_transition_fine\detector_partial_measurement_eta_0.06.png
+C:\Users\josep\OneDrive\Documents\Causal Impedence Model\tip_double_slit_gap24_eta_transition_fine\detector_profile_support_eta_0.04.png
+C:\Users\josep\OneDrive\Documents\Causal Impedence Model\tip_double_slit_gap24_eta_transition_fine\detector_profile_support_eta_0.05.png
+C:\Users\josep\OneDrive\Documents\Causal Impedence Model\tip_double_slit_gap24_eta_transition_fine\detector_profile_support_eta_0.06.png
+C:\Users\josep\OneDrive\Documents\Causal Impedence Model\tip_double_slit_gap24_eta_transition_fine\detector_profiles.csv
+C:\Users\josep\OneDrive\Documents\Causal Impedence Model\tip_double_slit_gap24_eta_transition_fine\detector_strip_eta_0.04.png
+C:\Users\josep\OneDrive\Documents\Causal Impedence Model\tip_double_slit_gap24_eta_transition_fine\detector_strip_eta_0.05.png
+C:\Users\josep\OneDrive\Documents\Causal Impedence Model\tip_double_slit_gap24_eta_transition_fine\detector_strip_eta_0.06.png
+C:\Users\josep\OneDrive\Documents\Causal Impedence Model\tip_double_slit_gap24_eta_transition_fine\fringe_spacing_vs_eta.png
+C:\Users\josep\OneDrive\Documents\Causal Impedence Model\tip_double_slit_gap24_eta_transition_fine\fringe_visibility_vs_eta.png
+C:\Users\josep\OneDrive\Documents\Causal Impedence Model\tip_double_slit_gap24_eta_transition_fine\local_fringe_visibility_vs_eta.png
+C:\Users\josep\OneDrive\Documents\Causal Impedence Model\tip_double_slit_gap24_eta_transition_fine\run_summary.json
+C:\Users\josep\OneDrive\Documents\Causal Impedence Model\tip_double_slit_gap24_eta_transition_fine\tip_path_sample_3d_projection.png
+\end{lstlisting}
+
+\section{Reproduction Command}
+
+The fine transition-band sweep was generated with:
+
+\begin{lstlisting}
+py tip_native_double_slit_sim.py --height 401 --width 241 --steps 260 --packets 801 --slit-gap 24 --slit-half-height 4 --max-branch-states 256 --branch-amplitude-cutoff 1e-80 --etas 0.035,0.0375,0.04,0.0425,0.045,0.0475,0.05,0.0525,0.055,0.0575,0.06 --outdir tip_double_slit_gap24_eta_transition_fine
+\end{lstlisting}
+
+\end{document}

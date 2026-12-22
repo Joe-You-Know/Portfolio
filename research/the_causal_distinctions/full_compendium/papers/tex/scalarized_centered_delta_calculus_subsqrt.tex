@@ -1,0 +1,1207 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{longtable}
+\usepackage{bm}
+
+\newtheorem{definition}{Definition}[section]
+\newtheorem{theorem}[definition]{Theorem}
+\newtheorem{proposition}[definition]{Proposition}
+\newtheorem{lemma}[definition]{Lemma}
+\newtheorem{corollary}[definition]{Corollary}
+\newtheorem{remark}[definition]{Remark}
+
+\newcommand{\Fp}{\mathbf F_p}
+\newcommand{\Zn}{\mathbf Z_n}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\QR}{\operatorname{QR}}
+\newcommand{\remm}[2]{\left\langle #1\right\rangle_{#2}}
+\newcommand{\scal}{\operatorname{Scal}_{p\to n}}
+\newcommand{\Dop}{\mathcal D}
+\newcommand{\Dpkt}{\mathfrak D}
+\newcommand{\dd}{\mathrm d}
+
+\title{\textbf{Scalarized Point Calculus, Recursive Centered Deltas, and Affine Residual Recovery}\\
+\large A Quotient--Remainder Grammar with an Exhaustive Sub-Square-Root Depth Certificate on a Prime-Order Toy Curve}
+\author{Author}
+\date{September 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We develop an exact scalar-to-scalar calculus induced by elliptic-curve point arithmetic.  Let
+\(E/\Fp\) be the short Weierstrass curve \(y^2=x^3+7\), let \(G\) generate a prime-order subgroup of order \(n\), and write \(P_s=[s]G=(x_s,y_s)\).  The central observation is that canonical field-coordinate reports can themselves be projected by quotient--remainder division into the scalar carrier \(\Zn\), after which they are ordinary scalar indices and may be re-embedded as points on the same generator orbit.  Thus point arithmetic supplies nonlocal edges between literal scalar vertices without changing the scalar set.
+
+We derive a three-scale centered-difference packet using the fixed anchors \(G,2G,3G\).  For \(H_k=[k]G=(a_k,b_k)\), the symmetric neighbors \(P_{s+k}\) and \(P_{s-k}\) satisfy
+\[
+\delta_k^{(p)}(s)
+=\remm{x_{s+k}-x_{s-k}}{p}
+=\remm{-\frac{4b_k y_s}{(a_k-x_s)^2}}{p}.
+\]
+Scalarization \(\delta_k^{(p)}=\epsilon_k n+\Delta_k\) produces three literal scalars
+\(\Dpkt(s)=(\Delta_1,\Delta_2,\Delta_3)\).  The three field deltas share the same vertical factor \(y_s\), yielding exact denominator-free quotient--remainder eliminations and a triangular quotient closure.  Re-embedding \([\Delta_i]G\) and applying the same constructor produces an exact \(3\times3\) delta-of-delta matrix.  Each row again has rank-one field dependence and two independent pairwise eliminations, while the parent deltas form a closed scalar triangle.  The resulting recursion is therefore not a free ternary tree: every generation is born with algebraic and quotient--remainder constraints.
+
+For secp256k1, the construction admits a common-parent representation with \(2^{256}\), using
+\(p=2^{256}-(2^{32}+977)\) and \(n=2^{256}-\Delta_n\).  We also report a complete 17-bit prime-order validation.  For the supplied curve \(p=65647\), \(n=65173\), \(G=(12976,52834)\), and \(d=1441\), the first packet is
+\((39322,22419,39199)\) and the second packet is
+\[
+\begin{pmatrix}
+5924&11256&49298\\
+14981&43655&61213\\
+24833&14853&41150
+\end{pmatrix}.
+\]
+Across the complete nonidentity orbit, only the six expected first-level pole charts occur; at the second level only 33 individual cells meet a centered pole.  We then augment the scalarized calculus with affine residual states.  A state is carried as \(Q=[Ad+B]G\), where \(A,B\in\mathbf Z_n\) are known and the only unknown is the original scalar \(d\).  For \(k\in\{2,3,5\}\), the update
+\[
+Q'=[k]Q-[X([k]Q)]G
+\]
+preserves this affine form with \((A,B)\mapsto(kA,kB-X([k]Q))\).  Equality or reflection of two generated point states therefore gives a single linear congruence that isolates \(d\).
+
+An exhaustive scalar-blind certification over all \(n-1=65172\) nonidentity points of the 17-bit curve shows that the simultaneous \(2,3,5\) affine residual ladders always produce an informative equality or reflection by lockstep round \(226\).  Since \(\sqrt{65173}\approx255.29\), this yields a complete worst-case sub-\(\sqrt n\) \emph{ladder-depth} recovery certificate on the toy curve.  The median first-recovery depth is \(59\), the mean is \(64.69\), and the unique worst case is \(d=28552\).  The claim is deliberately scoped: three ladders give at most \(3\cdot226=678\) generated ladder states in the worst case, so the result is not a claim of sub-\(\sqrt n\) total serial work, nor an asymptotic theorem for larger curves.
+\end{abstract}
+
+\section{Introduction}
+
+The conventional scalar description of a cyclic elliptic-curve subgroup privileges a small collection of scalar transitions, for example
+\[
+s\mapsto s+1,\qquad s\mapsto 2s,\qquad s\mapsto ks,\qquad s\mapsto n-s,
+\]
+because these correspond directly to familiar point operations on \([s]G\).  The scalar set itself, however, is simply \(\Zn\).  Point coordinates are canonical finite integers, and any such integer can be divided by the scalar boundary \(n\) to obtain a quotient and a scalar remainder.  The remainder is then an ordinary scalar and therefore has an ordinary point on the same generator orbit.
+
+This elementary observation creates a larger transition grammar.  A point
+\[
+P_s=[s]G=(x_s,y_s)
+\]
+can emit scalar reports derived from \(x_s\), \(y_s\), symmetric neighboring coordinates, finite root constructions, or other point-derived expressions.  Once a report is reduced by quotient--remainder division against \(n\), it is not an ``auxiliary orbit'' element.  It is a literal member of \(\Zn\).  The point mathematics supplies the edge; it does not change the vertex set.
+
+The purpose of this paper is to formalize one particularly useful family of such edges: \emph{centered coordinate deltas}.  Starting from a target point \(P_s\), we compare the symmetric neighbors \(P_{s+k}\) and \(P_{s-k}\) for the three small anchor scales \(k=1,2,3\).  The resulting coordinate differences simplify to rational functions of the target point with a shared vertical factor.  Scalarizing those three field differences yields a nonlocal scalar triangle.  Re-embedding the triangle's vertices on the original generator orbit makes the same construction recursively available, producing a delta-of-delta matrix.
+
+The main results are:
+\begin{enumerate}[label=(\roman*)]
+\item an exact centered-delta identity for arbitrary fixed anchor \([k]G\);
+\item an exact \(p\to n\) quotient--remainder scalarization with one lift bit when \(p<2n\);
+\item denominator-free pairwise eliminations that remove the common target \(y\)-coordinate;
+\item a triangular closure among the retained quotient lanes;
+\item an exact \(3\times3\) recursive delta-of-delta grammar;
+\item scalar-triangle edge relations among the first-generation outputs;
+\item a common \(2^{256}\) parent form specialized to secp256k1;
+\item complete validation on the supplied 17-bit prime-order curve;
+\item an affine residual-state calculus \(Q=[Ad+B]G\) in which point equality or reflection becomes a linear equation for \(d\);
+\item a complete full-orbit certification that the simultaneous \(2,3,5\) affine residual ladders recover every nonidentity scalar on the 17-bit curve by lockstep depth at most \(226<\sqrt n\).
+\end{enumerate}
+
+The paper separates three claims.  First, the scalarized point and quotient--remainder identities are exact algebra.  Second, the 17-bit affine-residual experiment is an exhaustive finite theorem about this specific curve: every nonidentity target is recoverable in sub-\(\sqrt n\) lockstep depth.  Third, no asymptotic sub-\(\sqrt n\) serial-work theorem for arbitrary curve size is inferred from that finite certification.
+
+\section{Preliminaries and notation}
+
+\subsection{Curve and scalar orbit}
+Let
+\[
+E:\quad y^2=x^3+7
+\]
+be defined over the prime field \(\Fp\).  Let \(G\in E(\Fp)\) generate a prime-order subgroup of order \(n\), and write
+\[
+P_s=[s]G=(x_s,y_s),\qquad s\in\Zn.
+\]
+All field coordinates are represented by their least nonnegative representatives in \([0,p)\).
+
+For an integer \(A\) and positive modulus \(m\), write
+\[
+A=q_m(A)m+\remm{A}{m},\qquad 0\le \remm{A}{m}<m,
+\]
+for its quotient--remainder decomposition.
+
+\subsection{Scalarization of a field report}
+The central projection used below is not an identification of \(\Fp\) with \(\Zn\).  It is an explicit quotient--remainder map between their canonical integer representatives.
+
+\begin{definition}[Field-to-scalar projection]
+For \(r\in[0,p)\), define
+\[
+r=\epsilon(r)n+\Delta(r),\qquad 0\le \Delta(r)<n.
+\]
+The pair
+\[
+\scal(r):=(\epsilon(r),\Delta(r))
+\]
+is the complete \(p\to n\) scalarization report.
+\end{definition}
+
+When \(p<2n\), as in secp256k1 and the small prime-order curves studied here,
+\[
+\epsilon(r)\in\{0,1\}.
+\]
+The remainder \(\Delta(r)\) is a literal scalar in \(\Zn\), hence it has the ordinary point
+\[
+[\Delta(r)]G.
+\]
+The lift bit \(\epsilon(r)\) retains whether the canonical field representative crossed the scalar boundary.
+
+\subsection{Scalarized coordinate maps}
+For later context, define
+\[
+X(s):=\remm{x_s}{n},\qquad Y(s):=\remm{y_s}{n},
+\]
+with their corresponding lift quotients retained.  Thus a single point produces several ordinary scalar vertices
+\[
+s,\quad X(s),\quad Y(s),\ldots
+\]
+that may each be re-embedded on the same generator orbit.
+
+If arbitrary scalar integers are additionally used as horizontal inputs to a finite root construction, a retained root shell may be used rather than declaring non-square residuals undefined.  The centered-delta results below do not require that extension: they use only ordinary scalar multiplication by \(G\), which is defined for every scalar in \(\Zn\).
+
+\section{Centered differences from symmetric point neighbors}
+
+Fix a nonzero anchor scalar \(k\) and write
+\[
+H_k=[k]G=(a_k,b_k).
+\]
+For a target scalar \(s\), the symmetric neighboring points are
+\[
+P_{s+k}=P_s+H_k,\qquad
+P_{s-k}=P_s-H_k.
+\]
+Set
+\[
+D_k(s):=\remm{a_k-x_s}{p}.
+\]
+The ordinary affine formulas apply whenever \(D_k(s)\ne0\).
+
+\begin{theorem}[Centered \(x\)-delta identity]\label{thm:centered}
+Let \(P_s=(x_s,y_s)\) and \(H_k=(a_k,b_k)\).  On the chart \(a_k\ne x_s\pmod p\),
+\[
+\delta_k^{(p)}(s)
+:=\remm{x_{s+k}-x_{s-k}}{p}
+=\remm{-\frac{4b_k y_s}{(a_k-x_s)^2}}{p}.
+\]
+\end{theorem}
+
+\begin{proof}
+The two addition slopes are
+\[
+\lambda_+=\frac{b_k-y_s}{a_k-x_s},\qquad
+\lambda_-=\frac{-b_k-y_s}{a_k-x_s}.
+\]
+Hence
+\[
+x_{s+k}=\lambda_+^2-x_s-a_k,
+\qquad
+x_{s-k}=\lambda_-^2-x_s-a_k.
+\]
+Subtracting cancels the common \(-x_s-a_k\) term:
+\begin{align*}
+x_{s+k}-x_{s-k}
+&=\frac{(b_k-y_s)^2-(-b_k-y_s)^2}{(a_k-x_s)^2}\\
+&=\frac{(b_k-y_s)^2-(b_k+y_s)^2}{(a_k-x_s)^2}\\
+&=-\frac{4b_k y_s}{(a_k-x_s)^2}.
+\end{align*}
+Reduction modulo \(p\) gives the result.
+\end{proof}
+
+It is useful to denote the canonical doubling denominator
+\[
+B_s:=\remm{2y_s}{p}.
+\]
+Then Theorem~\ref{thm:centered} becomes
+\[
+\boxed{
+\delta_k^{(p)}(s)
+=\remm{-2b_k B_s D_k(s)^{-2}}{p}.
+}
+\]
+The denominator inverse may be represented by any exact modular-inversion grammar.  For elimination purposes it is even more useful to remove the inverse from the final identity entirely.
+
+\section{Denominator-free quotient--remainder form}
+
+Because
+\[
+D_k(s)^2\delta_k^{(p)}(s)+2b_kB_s\equiv0\pmod p,
+\]
+there is a unique integer \(\gamma_k(s)\) such that
+\begin{equation}\label{eq:gamma}
+\boxed{
+D_k(s)^2\delta_k^{(p)}(s)+2b_kB_s
+=\gamma_k(s)p.
+}
+\end{equation}
+This equation is exact over the integers once canonical representatives have been chosen.
+
+Now scalarize the field delta:
+\[
+\delta_k^{(p)}(s)=\epsilon_k(s)n+\Delta_k(s),
+\]
+where \(0\le\Delta_k(s)<n\).  Under \(p<2n\),
+\[
+\epsilon_k(s)\in\{0,1\}.
+\]
+Substitution into \eqref{eq:gamma} gives
+\begin{equation}\label{eq:scalar-cell}
+\boxed{
+D_k(s)^2\bigl(\Delta_k(s)+\epsilon_k(s)n\bigr)
++2b_kB_s
+=\gamma_k(s)p.
+}
+\end{equation}
+
+\begin{definition}[Centered scalar delta]
+The literal scalar produced at scale \(k\) is
+\[
+\boxed{
+\Dop_k(s):=\Delta_k(s).
+}
+\]
+Its complete local quotient--remainder certificate is
+\[
+\Lambda_{\Delta,k}(s)
+:=\bigl(D_k,B_s,\Delta_k,\epsilon_k,\gamma_k\bigr),
+\]
+optionally augmented by a retained inversion ledger for \(D_k^{-1}\).
+\end{definition}
+
+The output \(\Dop_k(s)\) is an ordinary member of \(\Zn\), and therefore
+\[
+[\Dop_k(s)]G
+\]
+is an ordinary point on the original subgroup.
+
+\section{The three-scale centered delta packet}
+
+We now specialize to the three fixed anchors
+\[
+H_1=G,\qquad H_2=2G,\qquad H_3=3G,
+\]
+with
+\[
+H_k=(a_k,b_k).
+\]
+
+\begin{definition}[Three-scale packet]
+For a scalar \(s\) away from the three centered pole charts, define
+\[
+\boxed{
+\Dpkt(s)
+:=\bigl(\Delta_1(s),\Delta_2(s),\Delta_3(s)\bigr).
+}
+\]
+\end{definition}
+
+The packet consists of three literal scalar vertices.  Its field precursors are
+\[
+\delta_k^{(p)}(s)
+=\remm{-\frac{4b_k y_s}{D_k(s)^2}}{p}.
+\]
+The three field deltas therefore share one common factor, namely \(y_s\).  This produces exact cross-scale eliminations.
+
+\subsection{Pairwise elimination of the common vertical coordinate}
+For scales \(i\) and \(j\), equations \eqref{eq:gamma} give
+\[
+D_i^2\delta_i^{(p)}+2b_iB_s=\gamma_i p,
+\]
+\[
+D_j^2\delta_j^{(p)}+2b_jB_s=\gamma_j p.
+\]
+Multiply the first equation by \(b_j\), the second by \(b_i\), and subtract.  The common \(B_s\) term cancels.
+
+\begin{proposition}[Pairwise centered-delta closure]\label{prop:pairwise}
+For every pair \(i,j\in\{1,2,3\}\),
+\begin{equation}\label{eq:pairwise-field}
+\boxed{
+b_jD_i^2\delta_i^{(p)}
+-b_iD_j^2\delta_j^{(p)}
+=K_{ij}p,
+}
+\end{equation}
+where
+\[
+K_{ij}:=b_j\gamma_i-b_i\gamma_j.
+\]
+After scalarization,
+\begin{equation}\label{eq:pairwise-scalar}
+\boxed{
+b_jD_i^2(\Delta_i+\epsilon_i n)
+-b_iD_j^2(\Delta_j+\epsilon_j n)
+=K_{ij}p.
+}
+\end{equation}
+\end{proposition}
+
+Thus two independent equations, for example \((i,j)=(1,2)\) and \((1,3)\), constrain the complete three-scalar packet without retaining \(y_s\) explicitly.
+
+\subsection{Triangular quotient closure}
+The three quotient combinations are
+\[
+K_{12}=b_2\gamma_1-b_1\gamma_2,
+\]
+\[
+K_{13}=b_3\gamma_1-b_1\gamma_3,
+\]
+\[
+K_{23}=b_3\gamma_2-b_2\gamma_3.
+\]
+They obey an identity independent of \(s\).
+
+\begin{proposition}[Quotient triangle]\label{prop:qtriangle}
+\[
+\boxed{
+b_3K_{12}-b_2K_{13}+b_1K_{23}=0.
+}
+\]
+\end{proposition}
+
+\begin{proof}
+Substitute the definitions of \(K_{ij}\) and collect the coefficients of \(\gamma_1,\gamma_2,\gamma_3\).  Every term cancels identically.
+\end{proof}
+
+Equivalently,
+\[
+\det
+\begin{pmatrix}
+D_1^2\delta_1^{(p)} & b_1 & \gamma_1\\
+D_2^2\delta_2^{(p)} & b_2 & \gamma_2\\
+D_3^2\delta_3^{(p)} & b_3 & \gamma_3
+\end{pmatrix}
+=0.
+\]
+The three-scale field packet is therefore a rank-one vertical family equipped with two independent elimination relations and one dependent triangular closure.
+
+\section{Re-embedding: the first scalar triangle}
+
+The first packet produces the literal scalar vertices
+\[
+\Delta_1,\quad\Delta_2,\quad\Delta_3\in\Zn.
+\]
+Re-embed them on the same generator orbit:
+\[
+\boxed{
+Q_i=[\Delta_i]G=(u_i,v_i),\qquad i=1,2,3.
+}
+\]
+These points need not be adjacent in the ordinary scalar ordering.
+
+Define the directed scalar edges
+\[
+e_{12}:=\remm{\Delta_2-\Delta_1}{n},
+\]
+\[
+e_{23}:=\remm{\Delta_3-\Delta_2}{n},
+\]
+\[
+e_{31}:=\remm{\Delta_1-\Delta_3}{n}.
+\]
+Then
+\begin{equation}\label{eq:edgeclosure}
+\boxed{
+e_{12}+e_{23}+e_{31}\equiv0\pmod n.
+}
+\end{equation}
+At the point level,
+\[
+[e_{12}]G=Q_2-Q_1,
+\]
+\[
+[e_{23}]G=Q_3-Q_2,
+\]
+\[
+[e_{31}]G=Q_1-Q_3,
+\]
+and consequently
+\[
+[e_{12}]G+[e_{23}]G+[e_{31}]G=\OO.
+\]
+Thus the first scalar packet is naturally a closed triangle in the original scalar group.
+
+\section{Delta-of-delta recursion}
+
+Because each \(\Delta_i\) is an ordinary scalar, the same centered constructor may be applied again without changing the scalar domain.
+
+For row \(i\), let
+\[
+Q_i=[\Delta_i]G=(u_i,v_i).
+\]
+For column \(j\in\{1,2,3\}\), define the centered denominator
+\[
+E_{ij}:=\remm{a_j-u_i}{p}.
+\]
+On the chart \(E_{ij}\ne0\), define the second-level field delta
+\[
+r_{ij}:=
+\remm{-\frac{4b_jv_i}{E_{ij}^2}}{p}.
+\]
+Scalarize it:
+\[
+r_{ij}=\epsilon_{ij}n+\Delta_{ij},
+\qquad 0\le\Delta_{ij}<n.
+\]
+
+\begin{definition}[Delta-of-delta matrix]
+\[
+\boxed{
+\Dpkt^{[2]}(s)
+:=
+\begin{pmatrix}
+\Delta_{11}&\Delta_{12}&\Delta_{13}\\
+\Delta_{21}&\Delta_{22}&\Delta_{23}\\
+\Delta_{31}&\Delta_{32}&\Delta_{33}
+\end{pmatrix},
+}
+\]
+where
+\[
+\Delta_{ij}=\Dop_j(\Delta_i).
+\]
+Equivalently,
+\[
+\Dpkt^{[2]}(s)
+=\bigl(\Dpkt(\Delta_1),\Dpkt(\Delta_2),\Dpkt(\Delta_3)\bigr).
+\]
+\end{definition}
+
+Every matrix entry is again a literal scalar in \(\Zn\), and hence defines the ordinary point \([\Delta_{ij}]G\).
+
+\subsection{Second-level integer cell equation}
+Exactly as at level one,
+\[
+E_{ij}^2r_{ij}+4b_jv_i=\Gamma_{ij}p
+\]
+for a unique retained quotient \(\Gamma_{ij}\).  After scalarization,
+\begin{equation}\label{eq:secondcell}
+\boxed{
+E_{ij}^2(\Delta_{ij}+\epsilon_{ij}n)
++4b_jv_i
+=\Gamma_{ij}p.
+}
+\end{equation}
+
+\subsection{Row elimination}
+For fixed row \(i\), all three cells share the same vertical coordinate \(v_i\).  Hence the same pairwise elimination repeats.
+
+\begin{theorem}[Recursive row closure]\label{thm:rowclosure}
+For fixed \(i\) and columns \(j,k\),
+\begin{equation}\label{eq:rowclosure}
+\boxed{
+b_kE_{ij}^2(\Delta_{ij}+\epsilon_{ij}n)
+-b_jE_{ik}^2(\Delta_{ik}+\epsilon_{ik}n)
+=K_{i;jk}p,
+}
+\end{equation}
+where
+\[
+K_{i;jk}=b_k\Gamma_{ij}-b_j\Gamma_{ik}.
+\]
+Moreover,
+\[
+\boxed{
+b_3K_{i;12}-b_2K_{i;13}+b_1K_{i;23}=0.
+}
+\]
+\end{theorem}
+
+Thus every row of every recursively generated packet carries the same structural grammar as the original packet.
+
+\section{Cross-row transport through scalar triangle edges}
+
+The rows of \(\Dpkt^{[2]}\) are also related because the parent vertices \(Q_1,Q_2,Q_3\) form the scalar triangle of Section~6.  For example, let
+\[
+T_{12}:=[e_{12}]G=(r_{12},s_{12}).
+\]
+Then
+\[
+Q_2=Q_1+T_{12}.
+\]
+On the ordinary addition chart,
+\[
+\mu_{12}=\frac{s_{12}-v_1}{r_{12}-u_1},
+\]
+\[
+u_2=\mu_{12}^2-u_1-r_{12},
+\]
+\[
+v_2=\mu_{12}(u_1-u_2)-v_1.
+\]
+Therefore the entire second row may be transported from the first row's parent point together with the known scalar edge \(e_{12}\).  The same holds for row three.
+
+This is an important distinction between a free nine-cell object and the actual recursive packet.  The second generation contains both
+\begin{enumerate}[label=(\alph*)]
+\item within-row rank-one closure through the shared \(v_i\), and
+\item cross-row transport through the closed scalar triangle \((e_{12},e_{23},e_{31})\).
+\end{enumerate}
+The matrix is consequently overdetermined by construction.
+
+\section{Second-order scalar edges}
+
+For each fixed column \(j\), define the differences between second-generation scalar vertices:
+\[
+\Omega_{12}^{(j)}:=\remm{\Delta_{2j}-\Delta_{1j}}{n},
+\]
+\[
+\Omega_{23}^{(j)}:=\remm{\Delta_{3j}-\Delta_{2j}}{n},
+\]
+\[
+\Omega_{31}^{(j)}:=\remm{\Delta_{1j}-\Delta_{3j}}{n}.
+\]
+Then
+\[
+\boxed{
+\Omega_{12}^{(j)}+\Omega_{23}^{(j)}+\Omega_{31}^{(j)}\equiv0\pmod n.
+}
+\]
+Each edge is again a literal scalar and therefore an ordinary point:
+\[
+[\Omega_{12}^{(j)}]G=[\Delta_{2j}]G-[\Delta_{1j}]G,
+\]
+and similarly for the remaining edges.
+
+Collecting the three column triangles gives
+\[
+\boxed{
+\Omega^{[2]}(s)
+=
+\begin{pmatrix}
+\Omega_{12}^{(1)}&\Omega_{12}^{(2)}&\Omega_{12}^{(3)}\\
+\Omega_{23}^{(1)}&\Omega_{23}^{(2)}&\Omega_{23}^{(3)}\\
+\Omega_{31}^{(1)}&\Omega_{31}^{(2)}&\Omega_{31}^{(3)}
+\end{pmatrix}.
+}
+\]
+Each column sums to zero modulo \(n\), so the nine displayed edge values contain at most six independent scalar reports before additional point relations are used.
+
+\section{The recursive ternary scalar grammar}
+
+The preceding construction extends to arbitrary depth.
+
+Let the root word \(\varnothing\) carry
+\[
+s_{\varnothing}=s.
+\]
+For a word \(w\in\{1,2,3\}^r\), define recursively
+\[
+\boxed{
+s_{wj}:=\Dop_j(s_w),\qquad j\in\{1,2,3\}.
+}
+\]
+Then
+\[
+P_w=[s_w]G=(x_w,y_w)
+\]
+and, on the corresponding centered chart,
+\[
+\boxed{
+s_{wj}
+=
+\scal\!\left(
+\remm{-\frac{4b_jy_w}{(a_j-x_w)^2}}{p}
+\right)_{\!\text{remainder}}.
+}
+\]
+Here ``remainder'' denotes the scalar component of the complete \(p\to n\) quotient--remainder report.
+
+This recursion superficially generates \(3^r\) scalar vertices at depth \(r\).  Algebraically, however, each three-child family is constrained by:
+\begin{enumerate}[label=(\roman*)]
+\item one common parent vertical coordinate;
+\item two independent pairwise quotient--remainder eliminations;
+\item one dependent triangular quotient closure;
+\item scalar-triangle relations among sibling or parent vertices;
+\item cross-row point transport through the triangle edges.
+\end{enumerate}
+Thus the appropriate object is a constrained recursive grammar, not an unconstrained ternary search tree.
+
+\section{Shared near-power boundary for secp256k1}
+
+For secp256k1 set
+\[
+M=2^{256}.
+\]
+The field prime is
+\[
+\boxed{
+p=M-\Delta_p,
+\qquad
+\Delta_p=2^{32}+977,
+}
+\]
+and the subgroup order is
+\[
+\boxed{
+n=M-\Delta_n,
+}
+\]
+where
+\[
+\Delta_n
+=
+432420386565659656852420866394968145599.
+\]
+
+Take any second-level scalar cell \eqref{eq:secondcell}:
+\[
+E_{ij}^2(\Delta_{ij}+\epsilon_{ij}n)+4b_jv_i=\Gamma_{ij}p.
+\]
+Substitute the two common-parent decompositions:
+\begin{align*}
+E_{ij}^2\Delta_{ij}
++E_{ij}^2\epsilon_{ij}(M-\Delta_n)
++4b_jv_i
+&=\Gamma_{ij}(M-\Delta_p).
+\end{align*}
+Therefore
+\begin{equation}\label{eq:parent}
+\boxed{
+E_{ij}^2\Delta_{ij}+4b_jv_i
+=\kappa_{ij}M
++E_{ij}^2\epsilon_{ij}\Delta_n
+-\Gamma_{ij}\Delta_p,
+}
+\end{equation}
+where
+\[
+\boxed{
+\kappa_{ij}=\Gamma_{ij}-E_{ij}^2\epsilon_{ij}.
+}
+\]
+The same expression holds at every recursive depth.  Thus recursive scalarization does not require a new boundary grammar: every cell decomposes into the shared \(2^{256}\) parent lane plus the two fixed boundary defects \(\Delta_p\) and \(\Delta_n\).
+
+Because
+\[
+\Delta_p=2^{32}+977,
+\]
+the public field defect itself admits the previously useful nested decomposition into the \(2^{32}\) and \(977\) carriers.  Equation \eqref{eq:parent} is therefore compatible with a retained multi-scale quotient--remainder implementation.
+
+\section{Complete 17-bit validation}
+
+We validated the construction on the supplied prime-order curve
+\[
+\boxed{
+p=65647,
+\qquad
+n=65173,
+\qquad
+G=(12976,52834),
+}
+\]
+with cofactor one.  The supplied test scalar is
+\[
+\boxed{d=1441,}
+\]
+and
+\[
+[d]G=(477,58220).
+\]
+The three fixed anchors are
+\[
+G=(12976,52834),
+\]
+\[
+2G=(25929,47678),
+\]
+\[
+3G=(59539,8080).
+\]
+
+\subsection{First packet}
+The three centered scalar deltas are
+\[
+\boxed{
+\Dpkt(1441)
+=(39322,22419,39199).
+}
+\]
+Re-embedding them gives
+\[
+[39322]G=(50045,50045),
+\]
+\[
+[22419]G=(16951,38043),
+\]
+\[
+[39199]G=(53904,44723).
+\]
+The signed scalar edge differences are
+\[
+22419-39322=-16903,
+\]
+\[
+39199-22419=16780,
+\]
+\[
+39322-39199=123,
+\]
+and therefore
+\[
+\boxed{-16903+16780+123=0.}
+\]
+Thus the three nonadjacent first-generation scalar points form a closed scalar triangle, one edge of which is the small literal scalar \(123\).
+
+\subsection{Second packet}
+Applying the same centered constructor to each first-generation scalar gives
+\[
+\boxed{
+\Dpkt^{[2]}(1441)
+=
+\begin{pmatrix}
+5924&11256&49298\\
+14981&43655&61213\\
+24833&14853&41150
+\end{pmatrix}.
+}
+\]
+For example,
+\[
+39322\xrightarrow{\Dpkt}(5924,11256,49298),
+\]
+and all nine outputs are again literal scalar elements of \(\Zn\).
+
+\subsection{Exhaustive chart counts}
+The nonidentity scalar orbit contains \(n-1=65172\) positions.  At the first level, the centered denominator for scale \(k\) vanishes exactly when the target point has the same \(x\)-coordinate as \([k]G\), i.e. at the two reflection positions \(s=\pm k\).  For \(k=1,2,3\), this gives exactly six first-level pole charts.  Consequently,
+\[
+\boxed{65166}
+\]
+nonidentity centers possess all three first-generation centered deltas.
+
+Across the complete second application to those full first-level packets, only
+\[
+\boxed{33}
+\]
+individual second-level cells meet a centered pole.  The remaining
+\[
+\boxed{586461}
+\]
+second-level cells evaluate on the ordinary affine chart.
+
+The first- and second-level scalar outputs both attain
+\[
+0\quad\text{and}\quad n-1=65172.
+\]
+Hence the recursive map does \emph{not} automatically contract scalar magnitude.  Its demonstrated compression is instead the repeated algebraic closure of three outputs through one shared field factor, two independent quotient--remainder relations, and scalar-triangle edge identities.
+
+\begin{table}[ht]
+\centering
+\caption{Selected 17-bit validation data.}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Quantity & Value\\
+\midrule
+\(p\) & \(65647\)\\
+\(n\) & \(65173\)\\
+\(G\) & \((12976,52834)\)\\
+Target \(d\) & \(1441\)\\
+\([d]G\) & \((477,58220)\)\\
+\(\Dpkt(d)\) & \((39322,22419,39199)\)\\
+Complete first-level centers & \(65166\)\\
+First-level pole cells & \(6\)\\
+Second-level ordinary cells & \(586461\)\\
+Second-level pole cells & \(33\)\\
+Observed second-level scalar range & \([0,65172]\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Affine residual linearization and sub-square-root recovery}
+\label{sec:affine-residual}
+
+The scalarized coordinate calculus can be coupled to an affine label for the original unknown scalar.  This produces a recovery mechanism that remains linear in \(d\), even though the point operation used to manufacture the known offsets is nonlinear.
+
+\begin{definition}[Affine point state]
+\label{def:affine-state}
+An affine point state relative to the original target \(P=[d]G\) is
+\[
+\boxed{\mathcal S=(Q;A,B),\qquad Q=[Ad+B]G,}
+\]
+with \(A,B\in\Zn\) known.  The root state is \(\mathcal S_0=(P;1,0)\).
+\end{definition}
+
+\begin{definition}[Coordinate residual update]
+\label{def:residual-update}
+Let \(k\in\Zn\) be known and nonzero, and let \(\mathcal S=(Q;A,B)\).  Compute
+\[
+\widetilde Q=[k]Q=(\widetilde x,\widetilde y)
+\]
+and divide the canonical \(x\)-coordinate by the scalar boundary,
+\[
+\widetilde x=q_xn+c,\qquad 0\le c<n.
+\]
+Define
+\[
+\boxed{T_k(\mathcal S)=\bigl(\widetilde Q-[c]G;\;kA,\;kB-c\bigr).}
+\]
+The quotient \(q_x\) is retained as part of the quotient--remainder certificate.
+\end{definition}
+
+\begin{proposition}[Affine invariance]
+\label{prop:affine-invariance}
+If \(\mathcal S=(Q;A,B)\) satisfies \(Q=[Ad+B]G\), then
+\[
+T_k(\mathcal S)=(Q';A',B')
+\]
+satisfies
+\[
+\boxed{Q'=[A'd+B']G,\qquad(A',B')=(kA,kB-c).}
+\]
+\end{proposition}
+
+\begin{proof}
+Since \(Q=[Ad+B]G\),
+\[
+[k]Q=[kAd+kB]G.
+\]
+The scalar \(c\) is known once \([k]Q\) has been computed, hence \([c]G\) is a known point.  Therefore
+\[
+[k]Q-[c]G=[kAd+kB-c]G.
+\]
+\end{proof}
+
+The coordinate map is nonlinear, but after the coordinate has been observed it enters only as a known constant.  The coefficient of the original unknown \(d\) remains explicit.
+
+\begin{proposition}[Equality/reflection recovery]
+\label{prop:collision-recovery}
+Let
+\[
+Q_i=[A_i d+B_i]G,\qquad Q_j=[A_j d+B_j]G.
+\]
+If \(Q_i=\sigma Q_j\) with \(\sigma\in\{+1,-1\}\), then
+\[
+\boxed{(A_i-\sigma A_j)d\equiv\sigma B_j-B_i\pmod n.}
+\]
+If \(A_i-\sigma A_j\not\equiv0\pmod n\), then
+\[
+\boxed{d\equiv(\sigma B_j-B_i)(A_i-\sigma A_j)^{-1}\pmod n.}
+\]
+\end{proposition}
+
+\begin{proof}
+Equality of points in a prime-order subgroup gives equality of their scalar labels modulo \(n\):
+\[
+A_id+B_i\equiv\sigma(A_jd+B_j)\pmod n.
+\]
+Rearrange and invert the nonzero coefficient.
+\end{proof}
+
+Thus an informative equality or reflection is a rank-one linear equation for the original scalar.  In matrix notation it is
+\[
+\begin{pmatrix}\alpha&\beta\end{pmatrix}
+\begin{pmatrix}d\\1\end{pmatrix}=0,
+\qquad
+\alpha=A_i-\sigma A_j,
+\quad
+\beta=B_i-\sigma B_j.
+\]
+Normalizing the nonzero first entry gives \(\begin{pmatrix}1&-d\end{pmatrix}\).
+
+\subsection{Simultaneous \(2,3,5\) residual ladders}
+For the complete toy certification, three independent ladders are rooted at
+\[
+\mathcal S_{k,0}=(P;1,0),\qquad k\in\{2,3,5\},
+\]
+and iterated by
+\[
+\boxed{\mathcal S_{k,r+1}=T_k(\mathcal S_{k,r}).}
+\]
+All earlier states are retained.  At lockstep round \(r\), equality and reflection are tested among the accumulated point states.  The first relation satisfying Proposition~\ref{prop:collision-recovery} isolates \(d\) by one modular inverse.
+
+The transition is scalar blind operationally: the unknown \(d\) is not used to compute the next point or the coordinate scalar \(c\).  In the exhaustive experiment, \(d\) is stored separately only as a validation label.
+
+\begin{theorem}[Complete 17-bit sub-square-root depth certificate]
+\label{thm:subsqrt17}
+For
+\[
+p=65647,\qquad n=65173,\qquad G=(12976,52834),
+\]
+every nonidentity target \(P=[d]G\), \(1\le d\le n-1\), is recovered by the simultaneous \(2,3,5\) affine residual ladders at a first informative lockstep round
+\[
+\boxed{R(d)\le226.}
+\]
+Consequently,
+\[
+\boxed{R_{\max}=226<\sqrt{65173}\approx255.290.}
+\]
+There are zero failures over the complete \(65172\)-point nonidentity orbit.
+\end{theorem}
+
+\begin{proof}[Exhaustive computational certification]
+All \(n-1=65172\) nonidentity targets were enumerated.  For each target, the three ladders were advanced in lockstep, all earlier states were retained, and every equality/reflection relation was checked for a nonzero recovery coefficient.  In every case the resulting congruence recovered the hidden validation scalar exactly.  The maximum first-recovery round was \(226\).
+
+To verify that the accelerated exhaustive traversal did not use hidden scalar labels to advance states, every possible single-step residual transition on the toy curve was recomputed by literal point arithmetic:
+\[
+P'=[k]P-[X([k]P)]G,
+\qquad
+P\ne\OO,
+\quad
+k\in\{2,3,5\}.
+\]
+This gives \(65172\cdot3=195516\) transitions.  All \(195516\) matched the transition table used in the full enumeration, with zero mismatches.
+\end{proof}
+
+The first-recovery depths have median \(59\), mean \(64.6927\), 95th percentile \(129\), 99th percentile \(158\), and 99.9th percentile \(189\).  Equality relations account for \(42053\) targets and reflection relations for \(23119\).  Cross-ladder first recoveries account for \(49460\) targets, while \(15712\) first recoveries are same-ladder or root relations.
+
+\begin{table}[ht]
+\centering
+\caption{Complete 17-bit recovery-depth profile for the simultaneous \(2,3,5\) affine residual ladders.}
+\label{tab:subsqrt-depth}
+\begin{tabular}{@{}rrr@{}}
+\toprule
+Lockstep round & Targets recovered & Fraction recovered\\
+\midrule
+32  & 11790 & 18.09\%\\
+64  & 36371 & 55.81\%\\
+96  & 53179 & 81.60\%\\
+128 & 61842 & 94.89\%\\
+158 & 64545 & 99.04\%\\
+189 & 65108 & 99.90\%\\
+224 & 65170 & 99.997\%\\
+226 & 65172 & 100\%\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Worst-case certificate}
+The unique worst-depth target is \(d=28552\).  At round \(226\), the \(k=2\) ladder contains
+\[
+Q_{2,226}=[45654d+44899]G,
+\]
+while the retained \(k=3\) state from depth \(154\) is
+\[
+Q_{3,154}=[54527d+30454]G.
+\]
+The points are equal, so
+\[
+45654d+44899\equiv54527d+30454\pmod{65173}.
+\]
+Equivalently,
+\[
+\boxed{56300d\equiv50728\pmod{65173}.}
+\]
+Since
+\[
+56300^{-1}\equiv60384\pmod{65173},
+\]
+we obtain
+\[
+\boxed{d\equiv50728\cdot60384\equiv28552\pmod{65173}.}
+\]
+This is an explicit certificate at the maximum observed depth.
+
+\subsection{Scope of the sub-square-root statement}
+Theorem~\ref{thm:subsqrt17} is a worst-case statement about \emph{lockstep ladder depth}.  Three ladders at round \(226\) generate at most
+\[
+\boxed{3\cdot226=678}
+\]
+new ladder states, aside from constant-size root bookkeeping and collision storage.  Therefore the complete toy result does not establish fewer than \(\sqrt n\) total serial point-state updates and does not, by itself, imply an asymptotic sub-\(\sqrt n\) algorithm for arbitrary prime-order curves.  What is certified is the finite statement
+\[
+\boxed{\forall d\in\{1,\ldots,n-1\},\qquad R(d)<\sqrt n}
+\]
+for this complete prime-order toy group.
+
+\section{Interpretation as a scalar transition graph}
+
+The construction is best viewed as an enlargement of the edge set on a fixed vertex set.
+Let
+\[
+V(\mathcal S)=\Zn.
+\]
+Traditional scalar transitions include \(s\mapsto s+1\), \(s\mapsto ks\), and reflection.  The centered-delta operators add the deterministic nonlocal edges
+\[
+\boxed{
+s\longmapsto \Dop_1(s),\quad
+s\longmapsto \Dop_2(s),\quad
+s\longmapsto \Dop_3(s).
+}
+\]
+Every endpoint is still a literal scalar and therefore has its standard point on the same subgroup.
+
+This distinction matters.  For example, the point identity
+\[
+P_{s+1}-P_{s-1}=[2]G
+\]
+is trivial at the level of group indices.  By contrast, the scalarized coordinate difference
+\[
+\Delta_1(s)=\scal\!\left(\remm{x_{s+1}-x_{s-1}}{p}\right)
+\]
+is generally far from \(s\) in scalar order, yet it is computed canonically from the same neighboring points.  Its re-embedded point \([\Delta_1(s)]G\) is therefore a nonlocal scalar point reached without traversing the intervening scalar indices.
+
+The recursive construction repeats this process at the newly reached scalar vertices.  Thus point arithmetic acts as a generator of canonical scalar-to-scalar transport laws.
+
+\section{Relationship to finite root transport}
+
+A complementary scalar-to-scalar map arises by treating a scalar integer as a horizontal input to the cubic expression and retaining a finite root shell.  For \(s\in\Zn\), write
+\[
+s^3+7=q_sn+Z_s,
+\qquad 0\le Z_s<n,
+\]
+and then
+\[
+Z_s=t_s^2+\rho_s,
+\qquad t_s=\lfloor\sqrt{Z_s}\rfloor.
+\]
+The output \(t_s\) is again a literal scalar in \(\Zn\), so it may be re-embedded as \([t_s]G\) and combined with the centered-delta maps.
+
+This gives a larger scalar grammar generated, for example, by
+\[
+\{\Dop_1,\Dop_2,\Dop_3,R\},
+\qquad R(s)=t_s.
+\]
+The present paper does not require the root map to prove the centered-delta identities, but the two constructions are compatible: every scalar reached by one grammar is a valid input to the other.  Consequently mixed compositions such as
+\[
+R(\Dop_2(s)),\qquad
+\Dop_3(R(s)),\qquad
+\Dop_1(\Dop_2(R(s)))
+\]
+remain literal scalar reports with explicit point or quotient--remainder certificates.
+
+\section{What has and has not been established}
+
+The derivations and exhaustive experiment establish the following facts.
+
+\begin{enumerate}[label=(\arabic*)]
+\item Canonical point-coordinate expressions can be converted by explicit quotient--remainder division into literal scalars in \(\Zn\).
+\item The centered neighbor difference at any fixed anchor scale has the exact rational form of Theorem~\ref{thm:centered}.
+\item For scales \(1,2,3\), the field deltas share one vertical factor and admit exact pairwise eliminations, with an exact triangular quotient closure.
+\item Re-embedding the first scalar packet yields an exact recursive delta-of-delta grammar and closed scalar-triangle edges.
+\item The construction is compatible with a common \(2^{256}\) carrier on secp256k1.
+\item Affine residual states preserve the exact form \(Q=[Ad+B]G\), with the coordinate scalar entering only as a known offset.
+\item Equality or reflection of two nondegenerate affine states isolates \(d\) by one linear congruence and one modular inverse.
+\item On the complete 17-bit curve, the simultaneous \(2,3,5\) affine residual ladders recover all \(65172\) nonidentity scalars with zero failures and worst lockstep depth \(226<\sqrt n\).
+\end{enumerate}
+
+The following stronger conclusions are not established here.
+
+\begin{enumerate}[label=(\arabic*)]
+\item Recursive delta scalars do not automatically become numerically small; on the 17-bit curve they span the full scalar interval.
+\item The sub-\(\sqrt n\) theorem is a finite worst-case \emph{parallel-depth} result.  It is not a proof of fewer than \(\sqrt n\) total serial point-state updates.
+\item No asymptotic sub-\(\sqrt n\) complexity theorem for arbitrary curve size follows from the 17-bit certification alone.
+\item Globally total implementations must retain an alternate chart when a chosen affine denominator vanishes.
+\end{enumerate}
+
+The next question is therefore not whether the toy curve can be recovered below \(\sqrt n\) in ladder depth; Theorem~\ref{thm:subsqrt17} settles that finite question.  The remaining problem is to compress the affine state family---for example by algebraic neighbor selection, factor/QR row selection, or bounded-dimensional nullspace reduction---and test whether the retained row dimension remains small as the curve size increases.
+
+\section{Research directions}
+
+Several concrete next steps follow directly from the present grammar.
+
+\subsection{Eliminate complete rows rather than individual cells}
+Each second-level row contains three scalar outputs but only one common vertical factor.  A natural goal is to compile the row into a bounded quotient--remainder summary
+\[
+(\Delta_{i1},\Delta_{i2},\Delta_{i3})
+\longmapsto
+\Sigma_i
+\]
+that preserves future delta behavior without retaining the three raw children.
+
+\subsection{Joint row-and-edge elimination}
+The row summaries are linked by the scalar triangle edges \(e_{12},e_{23},e_{31}\).  Rather than treating rows independently, one may eliminate the intermediate point coordinates \((u_i,v_i)\) from the combined system consisting of the row closures and the point-addition transport along the triangle edges.
+
+\subsection{Multi-anchor blocks}
+The scales \(1,2,3\) are convenient because the anchors are small and public.  Additional fixed scales \(k\) yield
+\[
+\delta_k^{(p)}(s)
+=\remm{-\frac{4y_{kG}y_s}{(x_{kG}-x_s)^2}}{p}.
+\]
+The useful question is not whether more scales can be generated, but whether a finite subset creates a quotient--remainder closure strong enough to collapse the recursive state.
+
+\subsection{Coupling to root-derived scalar edges}
+The finite-root scalar map \(R(s)\) and the centered-delta maps \(\Dop_k(s)\) generally do not commute.  Their commutators are again literal scalars.  These mixed relations may supply additional bounded lanes that do not appear in a pure delta recursion.
+
+\subsection{Future-equivalence quotient}
+Because every three-child family has the same transition grammar, one may seek a finite future-equivalence or bisimulation quotient of recursive delta states.  If two quotient--remainder summaries force identical future child summaries, the apparent \(3^r\) expansion can be replaced by a bounded carrier.
+
+\section{Conclusion}
+
+A point on a prime-order elliptic-curve orbit can be used to construct more than the traditional adjacent scalar transitions.  Canonical coordinate expressions are finite integers; quotient--remainder projection against the subgroup order turns them into literal scalar elements; and those scalars immediately re-enter the original generator orbit.  The resulting point mathematics therefore defines new nonlocal edges on the same scalar set.
+
+For symmetric neighbors about \(P_s\), the centered \(x\)-difference has the exact form
+\[
+\delta_k^{(p)}(s)
+=\remm{-\frac{4y_{kG}y_s}{(x_{kG}-x_s)^2}}{p}.
+\]
+At the three scales \(1,2,3\), scalarization yields
+\[
+\Dpkt(s)=(\Delta_1,\Delta_2,\Delta_3),
+\]
+three ordinary scalars whose field precursors share one vertical factor.  This produces two independent pairwise quotient--remainder eliminations and a triangular quotient closure.  Re-embedding those three scalars and repeating the construction gives a \(3\times3\) delta-of-delta matrix with the same row grammar, while the parent scalars themselves form a closed triangle.  The recursive object is therefore highly constrained from birth.
+
+The complete 17-bit experiment verifies the scalarized delta construction across the entire nonidentity orbit and shows that recursion does not by itself shrink scalar magnitudes.  More importantly, retaining each generated point as an affine state \(Q=[Ad+B]G\) converts equality or reflection into a one-row linear solve for the original scalar.  Exhaustively over all \(65172\) nonidentity targets, the simultaneous \(2,3,5\) affine residual ladders recover the target by lockstep depth at most \(226\), strictly below \(\sqrt{65173}\approx255.29\).  The unique worst case is certified explicitly by \(56300d\equiv50728\pmod{65173}\), yielding \(d=28552\).
+
+Accordingly, the paper establishes both a canonical scalar-to-scalar transport calculus with retained quotient--remainder certificates and a complete finite sub-\(\sqrt n\) depth recovery theorem on the toy curve.  The result is intentionally not presented as a sub-\(\sqrt n\) serial-work or asymptotic theorem.  The next mathematical problem is to compress the affine state family so that the number of retained/generated rows, not merely the parallel depth, remains small as \(n\) grows.
+
+\appendix
+
+\section{Explicit secp256k1 constants}
+For reference,
+\[
+p=
+115792089237316195423570985008687907853269984665640564039457584007908834671663,
+\]
+\[
+n=
+115792089237316195423570985008687907852837564279074904382605163141518161494337.
+\]
+With \(M=2^{256}\),
+\[
+p=M-(2^{32}+977),
+\]
+and
+\[
+\Delta_n=M-n
+=432420386565659656852420866394968145599.
+\]
+The condition \(p<2n\) holds, so every canonical field report \(r\in[0,p)\) has a one-bit scalar lift
+\[
+r=\epsilon n+\Delta,
+\qquad \epsilon\in\{0,1\}.
+\]
+
+\section{Implementation skeleton}
+The following pseudocode records the exact constructor while keeping the field and scalar boundaries distinct.
+
+\begin{verbatim}
+CENTERED_DELTA(s, k):
+    P = [s]G = (x, y)
+    H = [k]G = (a, b)
+    D = (a - x) mod p
+    if D == 0:
+        return POLE_CHART
+
+    r = (-4*b*y * D^(-2)) mod p       # 0 <= r < p
+    (epsilon, Delta) = divmod(r, n)    # epsilon in {0,1} if p < 2n
+
+    gamma = (D^2*r + 4*b*y) / p        # exact integer
+    return (Delta, epsilon, gamma, D)
+
+DELTA_PACKET(s):
+    return (
+        CENTERED_DELTA(s, 1),
+        CENTERED_DELTA(s, 2),
+        CENTERED_DELTA(s, 3)
+    )
+
+DELTA_OF_DELTA(s):
+    (Delta1, Delta2, Delta3) = scalar_parts(DELTA_PACKET(s))
+    return matrix(
+        scalar_parts(DELTA_PACKET(Delta1)),
+        scalar_parts(DELTA_PACKET(Delta2)),
+        scalar_parts(DELTA_PACKET(Delta3))
+    )
+\end{verbatim}
+
+\section{Project manuscripts motivating the retained-carrier notation}
+The present paper uses terminology and constructions developed in the associated project manuscripts, especially retained quotient--remainder carriers, complement-closure modular inversion, finite root shells, and bounded-degree point transport.  A future submission version can replace the provisional entries below with full bibliographic metadata.
+
+\begin{thebibliography}{9}
+\bibitem{inversion}
+\emph{A Constructive Factor-Carrier Transition Law for Modular Inversion}, project manuscript.
+
+\bibitem{pcl}
+\emph{Primitive Constructive Logic: Complete Proof}, project manuscript.
+
+\bibitem{midpoint}
+\emph{Constructive Midpoint Scaling I}, project manuscript.
+
+\bibitem{xprojection}
+\emph{The \(x,d\) Projection Law for Elliptic-Curve Point Transport}, project manuscript.
+\end{thebibliography}
+
+\end{document}

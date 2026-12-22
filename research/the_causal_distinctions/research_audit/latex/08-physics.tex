@@ -1,0 +1,367 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,graphicx,booktabs,float,microtype,xcolor}
+\usepackage[letterpaper,margin=1in]{geometry}
+\definecolor{teal}{HTML}{006D69}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,bookmarksnumbered=true]{hyperref}
+\setlength{\emergencystretch}{3em}
+\setlength{\parskip}{3pt}
+\raggedbottom
+\setcounter{tocdepth}{1}
+\title{\sffamily\color{teal}Physical predictions of the Causal Impedance Model}
+\author{Joseph Fredrickson}
+\date{Consolidated research edition}
+\begin{document}
+\maketitle
+\begin{abstract}
+A physical claim in the Causal Impedance Model (CIM) has two parts. A finite contact history produces a change, and a calibration assigns the change to an observable. That distinction explains why an earlier trajectory or lensing result can remain worth reproducing after its mechanism has been withdrawn. This study reconstructs a mechanical balance with an explicit remainder, examines a particle-scale closure conjecture and compares the original astronomical tables with the revised experimental record. A recalculation of six published deflection residuals and a check of the image normalization expose the difference between reproducing a pattern and predicting its absolute magnitude.
+\end{abstract}
+
+\tableofcontents\clearpage
+\section{What survived the revision}
+
+The June 2025 \emph{Causal Impedance Model}, Volume 1, used a continuous field picture, a fixed propagation scale and an additional component of motion called the Alpha Plane. In one rotational study the imposed budget had the form
+\[
+ |\mathbf v|^2+v_\alpha^2=c^2.
+\]
+A decrease of the latent component could then accompany an increase in spatial velocity. The author reported bounded motion under dynamic redistribution and drift and energy growth with a fixed latent component. The two experiments tested different update laws. Their difference establishes a numerical question about stability even if the latent component has no independent physical interpretation.
+
+The October 2026 revised foundation draft, especially the experimental ledger in Section 14 of the 89-page version, explicitly withdraws this budget as a foundation. Its replacement begins with whole contacts, local orientation changes, shared availability and the record of how a group moves. A coordinate velocity requires both a displacement report and a clock comparison. For this reason an unchanged numerical target can place a new burden on a revised model. The mechanism has to generate the observed value again.
+
+
+\subsection{From an impedance gradient to a force}
+The original volume (sections 3.1--3.5 and 3.8) assigns a scalar $I=I_{\rm TIP}$ to each position. It proposes
+\[
+ \mathbf a=-\nabla I,\qquad
+ \nabla^2 I-c^{-2}\partial_t^2 I=S_{\ell/m}.
+\]
+Local changes in resistance act as sources. The field equation alone requires boundary and initial conditions. In the homogeneous case the first relation predicts uniform velocity, even when the temporal value of $I$ changes uniformly across space. In the Alpha Plane picture the three spatial pairs and the three pairs involving the additional direction form a six-component orientation record. Differentiating the fixed budget yields $\mathbf v\cdot\mathbf a=-v_\alpha\dot v_\alpha$. This only constrains the tangential acceleration. A path still needs a rule for the perpendicular component.
+
+The proposed momentum is $\mathbf p=M\mathbf v$, where $M=E_{\rm TIP}I/c^2$. Differentiation gives
+\[
+ \mathbf F=M\mathbf a+\frac{I\dot E_{\rm TIP}+E_{\rm TIP}\dot I}{c^2}\mathbf v .
+\]
+Holding both factors constant recovers the ordinary constant-mass form. If spatial gradients vanish and $M$ varies, uniform velocity can coexist with changing momentum. A conservation test then has to include the exchange with the field. This is the continuous precursor of a question addressed by the finite balance below. Which increments are carried by a group and which remain outside its collective motion?
+
+
+\subsection{What the field action yields}
+Denote the antisymmetric field by \(F_{\mu\nu}=\partial_\mu A_\nu-
+\partial_\nu A_\mu\), reserving \(I\) for the scalar. The 2025 action
+density (equation 25) becomes
+\[
+ \mathcal L=\tfrac12\partial_\mu I\,\partial^\mu I-V(I)
+       +I(\gamma\rho+\delta\nabla\cdot\mathbf J)
+       +\tfrac14 F_{\mu\nu}F^{\mu\nu}.
+\]
+Treat the sources as prescribed. A compactly supported scalar variation
+\(I\mapsto I+\epsilon h\) changes the action to first order by
+\[
+ \int h\,[-\partial_\mu\partial^\mu I-V'(I)
+       +\gamma\rho+\delta\nabla\cdot\mathbf J]\,d^4x .
+\]
+Integration by parts transfers the derivative on \(h\).
+With \(\partial_\mu\partial^\mu=c^{-2}\partial_t^2-\nabla^2\)
+the static equation for negligible potential slope and no current is
+\(\nabla^2I=-\gamma\rho\). Matching the sign convention of equation
+28 sets \(\gamma=4\pi G_{\rm CIM}\). For positive point strength \(M\)
+and zero asymptotic value, integrating over a sphere gives
+\(4\pi r^2 I'(r)=-\gamma M\). Thus the stated negative gradient
+points outward for positive \(\gamma\). A consistent attraction law
+requires an explicit sign choice for source or force.
+
+Varying \(A_\nu\) with \(I,\rho,\mathbf J\) held fixed gives
+\(-\int(\partial_\mu F^{\mu\nu})\,\delta A_\nu\,d^4x\).
+The vanishing variation yields a source-free tensor equation. To
+obtain the proposed \(\partial_\mu F^{\mu\nu}=J^\nu\) with this
+kinetic sign, one would need an additional \(A_\nu J^\nu\) coupling
+or a demonstrated dependence of the sources on \(A\). Antisymmetry
+then requires \(\partial_\nu J^\nu=0\) for commuting derivatives.
+The extra coupling is absent from the displayed density.
+
+\section{A finite force balance}
+
+Follow one channel of a fixed group of \(N>0\) primitives. Write the net boundary magnitude at each report as \(B=Nq+r\), with \(0\le r<N\). The quotient counts completed collective steps. The remainder keeps the unmatched demand. Subtract two reports and divide by a positive clock count \(\Delta n\). In the notation of the revised master, Section 10.11,
+\[
+ \Phi_B=\frac{\Delta B}{\Delta n},\qquad
+ A_G=\frac{\Delta q}{\Delta n},\qquad
+ \Phi_r=\frac{\Delta r}{\Delta n},\qquad
+ \Phi_B=NA_G+\Phi_r.
+\]
+Choose a common mass unit \(m_*\), velocity increment \(u_*\) and clock interval \(\tau\). Then \(J_*=m_*u_*\) has units of impulse. Setting \(m_R=Nm_*\), \(a_R=u_*A_G/\tau\) and \(F_R=J_*\Phi_B/\tau\) yields
+\[
+ F_R=m_Ra_R+\frac{J_*}{\tau}\Phi_r.
+\]
+This algebra explains exactly when a measured interval supports the familiar remainder-free balance. The remainder can be nonzero at both ends as long as its change vanishes. Directional assignment, physical measurement of the contact flux, and constancy of the calibration remain separate assumptions.
+
+For example, take \(N=4\) and two successive intervals of one count each. The sequence of magnitudes \(3,5,11\) has states \((0,3),(1,1),(2,3)\). Both steps advance the group once. Their inputs differ, since \(2=4-2\) and \(6=4+2\). Combining the intervals gives \(8=4\cdot2+0\). A coarse report can therefore hide a signed exchange that a finer measurement resolves. If group membership changes, subtraction also introduces a term from the change in \(N\). Fitting that term as a new external force would confuse a changed group definition with a contact.
+
+\section{From a local rule to a persistent group}
+
+The revised experimental ledger reports a consequential intervention. A single-contact rule found a recurring dimer but no connected recurrence in its three- or four-unit search. Resolving all contacts incident on a primitive in the same layer together produced 288 period-two connected recurrences among the same 13,824 trimer initial states. The fraction \(1/48\) describes the enumerated states under that rule. A different weighting of initial arrangements could give a different frequency.
+
+A second enumeration counted 455 rooted connected five-unit complexes without overlap. Of these, 270 had degrees \(1,1,2,2,2\), 180 had \(1,1,1,2,3\) and five had \(1,1,1,1,4\). Each degree sum is eight, corresponding to four links. This checks the bookkeeping without establishing that any one of the complexes persists under updates. A geometry count, recurrence count and calibrated particle abundance answer three different questions.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.76\linewidth,height=.34\textheight,keepaspectratio]{figures08/08-1-1.png}
+\caption{The 2025 triangular face construction. A geometric label alone cannot determine a contact update.}\end{figure}
+
+\section{Testing the scale assignments}
+The 2025 proposal attached a duration $3\ell_{\rm geo}/c$ to one loop and used $m=I_{\rm TIP}t$. Its scale invariance principle assumes that $\ell_{\rm geo}^3/m$ remains constant across coherent structures. The printed relation in equations 35--37 reads
+\[
+ G_{\rm CIM}=\frac{9\ell_{\rm geo}^3}{4\pi m_e}.
+\]
+In length, mass and time units the right side carries $L^3/M$. A gravitational coupling in the orbital formula requires $L^3/(MT^2)$. An inverse squared time scale would close the dimensions. A velocity by itself also brings a length factor. The original loop hypothesis supplies a candidate clock, but its use would change the length scaling and must be derived explicitly. There is a further ambiguity in $I$. Its gradient law gives it dimensions $L^2/T^2$, the loop relation assigns $M/T$, and the momentum formula uses a dimensionless weighting if $E$ is energy. A reproducible implementation must distinguish these quantities or give the conversions.
+
+\subsection{Three proposed nongravitational couplings}
+For opposing faces the model takes charge proportional to an impedance difference times traversal time. The numerical substitution printed in equation 39 can be checked directly,
+\[
+ (4.8\times10^{-6})\frac{10^{-15}}{3.0\times10^8}
+ =1.6\times10^{-29}.
+\]
+The source prints $1.6\times10^{-19}$ C. A multiplier of $10^{10}$ and a unit conversion would have to be justified to obtain that report from these inputs. The proportional relation alone leaves the coefficient undetermined.
+
+The weak-interaction proposal postulates
+\[
+ V(I)=-\tfrac12\mu^2I^2+\tfrac14\lambda I^4,\qquad
+ g^2\sim\frac{\lambda I^2}{m^2}.
+\]
+For positive \(\mu^2,\lambda\), the stationary points solve
+\(I(\lambda I^2-\mu^2)=0\). The curvature is \(-\mu^2\) at the
+origin and \(2\mu^2\) at the two outer points. The origin is a
+maximum. A barrier height of \(\mu^4/(4\lambda)\) follows from
+the potential difference, but elapsed decay time requires dynamics.
+For the separate confinement proposal \(V_c=m^2I^2/2+\lambda I^4\),
+the restoring term is \(-m^2I-4\lambda I^3\). It opposes the field
+amplitude for positive coefficients. That sign alone establishes
+neither a binding energy nor its dependence on separation.
+
+The paper quotes $g\simeq0.65$ using a neutron lifetime near 885 seconds. The missing step is a decay law mapping the potential parameters to that lifetime. For the strong interaction the proposed face-locking expression is proportional to $1-\cos\theta+\lambda_{\rm lock}$. At the reported one-sixth turn and $\lambda_{\rm lock}=0.2$ the expression is $1-0.5+0.2=0.7$. This evaluates a chosen geometry and offset. An independent prediction requires both the normalization and an energy-scale dependence.
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.76\linewidth,height=.34\textheight,keepaspectratio]{figures08/08-1-18.png}
+\caption{Original scalar-field interpretations of four interactions. The couplings require separate dimensional calibrations.}\end{figure}
+
+\subsection{Particle assignments and stability conditions}
+The older classification associates a circulating unit with the electron and reverses the orientation for its antiparticle. The muon and tau proposals use frequencies near $14.38\,\omega_e$ and $59\,\omega_e$, respectively. The text assigns open propagation to a photon, temporary confinement to its interaction with a resisting region, incomplete paired closures to mesons and three linked units to baryons. The neutrino proposal invokes a transient gradient loop. The distinction between free propagation and energy exchange is essential. An energy transfer reported in mass units cannot on its own establish a free particle's rest mass. A usable classification must map each configuration to a measured decay or scattering observable.
+
+
+\subsection{Can a frequency label certify a closed orbit?}
+The earlier single-unit construction (2025, Sections 3.14.2--5)
+sets \(E_{\rm TIP}=I_0c^2/6\) and therefore \(m_e=I_0/6\) under
+the adopted mass conversion. Its charge convention
+\(q_e=9\Delta I_\alpha/c\) requires
+\(\Delta I_\alpha=-ce/9\) for charge \(-e\). Reversing that
+difference reverses the charge at the same mass. These equations
+fix parameters from measured quantities. They provide no independent
+charge estimate unless the face differences are specified first.
+
+The proposed excitation rule is \(m/m_e=(\omega/\omega_e)^2\).
+For a multiplier of \(14.38\) this gives \(206.7844\). For 59
+it gives \(3481\). The earlier text associates the former with
+successive \(50^\circ\) turns and infers nonclosure from the
+noninteger ratio \(720/50=14.4\). To test that inference, count
+steps \(n\) and completed two-turn cycles \(q\) by
+\(50n=720q+r,\ 0\le r<720\). Single-cycle closure fails, but
+\(50(72)=720(5)+0\). Since 5 and 72 have no common factor above
+one, this is the first positive exact return of that angular report.
+An indefinitely repeated angular mismatch therefore cannot follow
+from the nominal step alone. Similarly \(59(12.2)=719.8\) degrees.
+Exact single-cycle closure would require the unrounded step \(720/59\).
+A real lifetime prediction would need a rule for all other state
+components and a clock attached to the transitions.
+
+The older three-unit picture distinguishes the proton's aligned
+faces from the neutron's proposed reversed orientation and internal
+torque cancellation. The same classification describes neutral field
+pulses, asymmetric dissociation, resonance-locked aggregates, open
+reflecting structures and recursively nested resonators. These are
+candidate mechanisms. In particular a neutral pulse carrying an
+effective charge during dissociation needs a compensating charge
+record in its surroundings. No such inventory follows from its name.
+The subsequent eight-step construction changes the unit being counted.
+
+\section{The proton proposal and particle classification}
+
+Fredrickson's \emph{A Causal Tetrahedral Derivation of Proton Structure via Triadic Impedance Prisms} (24 April 2026, Sections 2--6) imposes conservation of energy and linear and angular momentum. It proposes a four-face report with a longer orientation history. For \(n=4q+r\), the remainder \(r\) gives the face and the quotient \(q\) counts completed face rounds. An operator satisfying \(P^4=-I\) and \(P^8=I\) gives a repeated face with reversed orientation after four steps and complete return after eight. The ratio \(4/8\) motivates the spin analogy. The operator relation is an assumption here. A measured spin law would additionally require a rule for detector outcomes.
+
+The paper expresses the mass ratio as \(N_p\Phi_p\). Dividing the quoted \(1836.152673\) by \(1.002266\) gives approximately \(1832.00136\), close to \(229\cdot8\). The reverse calculation gives \(1832(1.002266)=1836.151312\). Thus rounding the count leaves a residual of \(0.001361\) in the reported ratio. Without an independent derivation and uncertainty for \(\Phi_p\), this near-integer result remains a consistency check. The 2025 volume also used a three-unit motif for the proton. A map from those three constituents to 229 complete eight-step cycles is still needed before their counts can be identified.
+
+The archived TIP periodic-table drawings attempt a broader classification. Their embedded labels identify the following families. The page windows clip the original diagrams, so this transcription preserves the labels without inferring a unique adjacency from overlapping positions.
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Family & Symbols recovered from the drawings\\
+\midrule
+Leptons & \(e^-,\nu_e,\mu^-,\nu_\mu,\tau^-,\nu_\tau\)\\
+Mesons & \(\pi^+,\pi^-,K^+,K^-,D^0,B^+\)\\
+Baryons & \(p^+,n^0,\Lambda,\Sigma^+,\Xi^0,\Omega^-,\Delta^{++}\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+A classification test would assign a contact history to each label and predict at least one property withheld during assignment. Merely placing names into neighboring cells cannot distinguish two proposed geometries.
+
+
+\subsection{Conservation in the tetrahedral model}
+The April paper's six conservation entries can be written with a position $\mathbf x$, inertia tensor $J$ and angular velocity $\boldsymbol\omega$ as
+\[
+ \mathbf p=m\dot{\mathbf x},\qquad
+ \mathbf L=J\boldsymbol\omega+\mathbf x\times\mathbf p,\qquad
+ E=\tfrac12m|\dot{\mathbf x}|^2+\tfrac12\boldsymbol\omega^TJ\boldsymbol\omega+U(\mathbf x).
+\]
+For an isolated cluster it is the sums, with interaction energy counted once, that must be constant. For example the first component of angular momentum is $J_{xx}\omega_x+J_{xy}\omega_y+J_{xz}\omega_z+m(y\dot z-z\dot y)$. A permitted face change must preserve these quantities as well as update the orientation. Neither face numbering nor $P^8=I$ enforces the conservation equations.
+
+The proposed step speed $c=\ell_{\rm geo}/\Delta t$ enters $E_{\rm TIP}=\tfrac12 m_{\rm TIP}c^2$. The coefficient is an energy postulate. Eight-step recurrence by itself fixes no energy scale. The charge proposal divides 229 cycles into 228 neutral closures and one asymmetric closure supplying positive unit charge, with no net leakage. To see the remaining minimality question, replace 228 by an arbitrary count $k$. Every $8(k+1)$ satisfies the same divisibility test. Excluding smaller values requires a stability or adjacency condition that fails for every smaller admissible cluster. The observed mass ratio was used to select the count and cannot serve as an independent test of that exclusion.
+
+\clearpage
+\section{Pulse transport and numerical stability}
+The earlier field experiments (volume 1, sections 3.7 and 5) describe coherence using an impedance gradient, a pulse $Z$ and a modulation $\alpha$. In a radial report the proposed radius is
+\[
+ R_\alpha=\sup\{r:|\nabla I|<(\partial_t Z)/\alpha\}.
+\]
+For positive $\alpha$ a descending pulse may leave the set empty. A comparison must specify which part of the pulse the diagnostic samples. For a barrier of effective height $V(I_{\rm peak})$ the proposed transmission test is $Z_0^2>2V(I_{\rm peak})$. In a discrete amplitude sweep one can record the first accepted value. For continuous nonnegative amplitudes and a nonnegative barrier the strict inequality has an infimum and no attained minimum. Equality needs an explicit rule.
+
+A third quantity measures overlap between gradients,
+\[
+ S_\alpha(t)=\int_\Omega |\nabla Z\cdot\nabla\alpha|^2\,dV .
+\]
+It is nonnegative. Taking a fixed modulation and a pulse that decays in place makes the integral decrease, so monotonic accumulation requires an additional law. A cumulative sum over time would measure a different observable. These distinctions matter when comparing the continuous diagnostic with the discrete attenuation used in the later slit simulation.
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.47\linewidth,height=.34\textheight,keepaspectratio]{figures08/08-1-7.png}
+\includegraphics[width=0.47\linewidth,height=.34\textheight,keepaspectratio]{figures08/08-1-8.png}
+\caption{Trajectory under dynamic and fixed redistribution, followed by the localized coherence example.}\end{figure}
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.47\linewidth,height=.34\textheight,keepaspectratio]{figures08/08-1-9.png}
+\includegraphics[width=0.47\linewidth,height=.34\textheight,keepaspectratio]{figures08/08-1-10.png}
+\caption{Barrier and coherence diagnostics from the original scalar calculation.}\end{figure}
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.47\linewidth,height=.34\textheight,keepaspectratio]{figures08/08-1-11.png}
+\includegraphics[width=0.47\linewidth,height=.34\textheight,keepaspectratio]{figures08/08-1-12.png}
+\par\smallskip
+\includegraphics[width=0.47\linewidth,height=.34\textheight,keepaspectratio]{figures08/08-1-13.png}
+\caption{Pulse evolution, barrier traversal and progressive loss of coherence in the reported runs.}\end{figure}
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.47\linewidth,height=.34\textheight,keepaspectratio]{figures08/08-1-15.png}
+\includegraphics[width=0.47\linewidth,height=.34\textheight,keepaspectratio]{figures08/08-1-16.png}
+\caption{Velocity sweeps and energy partition. An independent replay would vary the time step while preserving initial conditions.}\end{figure}
+
+\clearpage
+\section{Orbital motion and precession}
+The 2025 calculation writes the magnitude of orbital binding energy as $E_b=G_{\rm CIM}M_\odot m/(2R_o)$ and proposes the following angular report in arcseconds per century,
+\[
+ \Delta\theta=
+ \frac{E_b G_{\rm CIM} M_\odot T_{\rm century}}{I_\odot I_p\Delta A_{\rm proj} v}
+ \frac{648000}{\pi}.
+\]
+In the source's projected-area prescription the two radial factors multiply to a difference of squares,
+\[
+ \Delta A_{\rm proj}=[A\cos(\omega R_o+\phi)+D]\ell_{\rm TIP}
+ [R_o^2-(R_\odot+r_p)^2].
+\]
+Dropping the second square changes the bracket by a fraction $(R_\odot+r_p)^2/R_o^2$ of its leading term. The prefactor in square brackets needs inverse-length units if the result is to be an area. A further neighboring-body correction proportional to $\sum_{j\ne i}I_j\cos\theta_{ij}\,T_{\rm damp}(t)/R_{ij}^2$ was proposed and omitted from the reported calculation. Its suggested dynamical model was $\ddot x+2\gamma\dot x+\omega^2x=F(t)$.
+
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Planet & Reported target & CIM & GR (Table 4) & GR minus target\\\midrule
+Mercury &43.11&43.11&42.98&$-0.13$\\
+Venus &8.62&8.62&8.62&0\\
+Earth &3.84&3.84&3.84&0\\
+Mars &1.35&1.35&1.35&0\\\bottomrule
+\end{tabular}
+\end{center}
+The Mercury entries in the original appendix sum to $38.41+1.36+1.97+0.56+0.81=43.11$. They describe the base solar term, oblateness, torsion, magnetic contribution and galactic motion, respectively. The same appendix prints 43.00 for GR. Agreement of the sum is an arithmetic check. A prediction under the revised contact law must explain why the removed torsion mechanism contributed 1.97 and how a revised comparison fixes its replacement before fitting the target.
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.47\linewidth,height=.34\textheight,keepaspectratio]{figures08/08-1-2.png}
+\includegraphics[width=0.47\linewidth,height=.34\textheight,keepaspectratio]{figures08/08-1-14.png}
+\caption{Three-revolution orbit visualization and the reported Mercury decomposition.}\end{figure}
+
+\subsection{The bending-angle substitution}
+With closest approach \(R_0\) and lens mass \(M\), the earlier model
+starts from the bending expression \(4GM/(c^2R_0)\) and inserts its
+geometric scale. The result is
+\[
+ \Delta\theta=\frac{4M}{c^2R_0}\,
+ \frac{9\ell_{\rm geo}^3}{4\pi m_e}
+ =\frac{9\ell_{\rm geo}^3 M}{\pi m_e c^2R_0}.
+\]
+This preserves the inverse dependence on closest approach by
+construction and inherits the missing time scale identified above.
+Deriving the same dependence by integrating a specified ray equation
+would be an independent test. The constant \(R_0\) denotes the
+minimum along the path. The instantaneous orbital radius varies.
+
+\section{Astronomical residuals}
+
+The 2025 volume's Tables 5 and 6, retained in the revised master, give the following arcsecond values. The last two columns subtract the reported observation from each prediction.
+\begin{center}
+\begin{tabular}{lrrrrr}
+\toprule
+Target & Observed & CIM & GR & CIM error & GR error\\
+\midrule
+Bullet A &7.12&7.13&7.08&0.01&$-0.04$\\
+Bullet B &6.60&6.57&6.61&$-0.03$&0.01\\
+Bullet C &5.92&5.89&5.91&$-0.03$&$-0.01$\\
+SDSS 1 &13.71&13.72&13.69&0.01&$-0.02$\\
+SDSS 2 &12.00&12.01&12.04&0.01&0.04\\
+SDSS 3 &10.50&10.48&10.52&$-0.02$&0.02\\
+\bottomrule
+\end{tabular}
+\end{center}
+The Bullet sum of squared errors is \(0.0019\) for CIM and \(0.0018\) for the GR column. SDSS J1004+4112 gives \(0.0006\) and \(0.0024\). The ordering reverses between systems. Rounding, observational covariance, target selection and fitted parameters limit any interpretation of this comparison.
+
+The archived \texttt{bullet\_cluster\_deflection\_pipeline.py} at CIM checkout \texttt{2be06c4} smooths the logarithm of image intensities after adding one, shifts the minimum and scales the maximum to about one. It multiplies each proxy pixel by a mass scale of \(10^{14}\) solar masses. If \(s_i\) are the proxy pixels, their assigned masses sum to \(10^{14}\sum_i s_i\) in solar units. A maximum of one does not enforce \(\sum_i s_i=1\). Independently, the final visualization rescales each deflection magnitude map by its own range. Ignoring the small numerical safeguard, the resulting image is invariant under \(x\mapsto ax+b\) for \(a>0\). A good image match can therefore coexist with an incorrect angular scale. The script alone does not establish the provenance of the six tabulated angles.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.47\linewidth,height=.34\textheight,keepaspectratio]{figures08/08-1-3.png}
+\includegraphics[width=0.47\linewidth,height=.34\textheight,keepaspectratio]{figures08/08-1-4.png}
+\caption{Bullet Cluster and SDSS J1004+4112 ray-tracing comparisons at the source display scales.}\end{figure}
+
+\subsection{Image scores and independent checks}
+The original appendix compares five diagnostics. Pixel errors measure absolute differences only if preprocessing preserves the calibration. For a common mask of size $M$, an audit can record $\left[\sum_i(\hat x_i-x_i)^2/M\right]^{1/2}$ alongside a gradient-weighted version with weights and normalization fixed across systems. Structural similarity measures local pattern agreement. A direction score should state how it handles a zero gradient. The original CausalFit and causal lensing score panels are retained as reported, without inferring their calibration from bar heights.
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.47\linewidth,height=.34\textheight,keepaspectratio]{figures08/08-1-19.png}
+\includegraphics[width=0.47\linewidth,height=.34\textheight,keepaspectratio]{figures08/08-1-20.png}
+\par\smallskip
+\includegraphics[width=0.47\linewidth,height=.34\textheight,keepaspectratio]{figures08/08-1-21.png}
+\caption{CausalFit, pixel error and weighted gradient error across the original lensing comparisons.}\end{figure}
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.47\linewidth,height=.34\textheight,keepaspectratio]{figures08/08-1-22.png}
+\includegraphics[width=0.47\linewidth,height=.34\textheight,keepaspectratio]{figures08/08-1-23.png}
+\caption{Structural similarity and causal lensing score in the same comparisons.}\end{figure}
+
+\clearpage
+\section{Two redshift prescriptions}
+For positive $I_0$ and $C$ the discrete layer model gives
+\[
+ I_N=I_0+C\sum_{i=1}^N i^{-2},\qquad
+ (1+z_N)^2=I_N/I_0,\qquad
+ \mu_N=5\log_{10}[(1+z_N)N\ell_{\rm geo,TIP}]+25 ,
+\]
+where the distance entering the last numerical expression is in megaparsecs. The volume uses a lookup table to select $N$ from observed redshift. This procedure has a testable domain. For $i\geq2$,
+\[
+ \frac1{i^2}<\frac1{i-1}-\frac1i,\qquad
+ \sum_{i=1}^N i^{-2}\leq 2-\frac1N.
+\]
+Therefore $(1+z_N)^2<1+2C/I_0$ at every finite stage. A requested redshift outside this ceiling admits no layer count. Even below the ceiling, discrete gaps require a declared nearest-entry or interpolation rule. The tail beyond $N$ contributes less than $C/N$ to the impedance, so one can bound the truncation uncertainty before choosing a search range.
+
+Section 5.3 of the source uses a second prescription,
+\[
+ \varepsilon(z)=\int_0^z\frac{\dot I_{\rm TIP,photon}}{(1+z')H(z')}\,dz',
+ \qquad I_0=h\nu_{\rm CMB}/c^2 .
+\]
+The photon rate was set to $10^{-20}$ photons per second. The appendix separately labels an optimal parameter $k=10^{-52}$. A translation between these inputs, a specification of $H(z)$ and the mapping from $\varepsilon$ to luminosity distance are needed to identify these fits with one another or with the discrete layer calculation. The relation $hf\propto1/\sqrt I$ explains the frequency scaling under a fixed proportionality constant. It does not fix those inputs.
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.47\linewidth,height=.34\textheight,keepaspectratio]{figures08/08-1-5.png}
+\includegraphics[width=0.47\linewidth,height=.34\textheight,keepaspectratio]{figures08/08-1-6.png}
+\caption{Union2.1 fit and residuals from the photon-flow prescription.}\end{figure}
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.76\linewidth,height=.34\textheight,keepaspectratio]{figures08/08-1-17.png}
+\caption{Separate redshift fit labeled with the parameter $k$ in the original appendix.}\end{figure}
+\section{Outstanding comparisons}
+
+The revised ledger preserves the Mercury target of \(43.11\) arcseconds per century, along with two earlier GR comparator values, \(42.98\) and \(43.00\). The discrepancy belongs in a fresh calculation. The legacy Union2.1 fit reports reduced \(\chi^2=0.61\) after fitting a photon-flux rate and using a background normalization. A refit needs the covariance, selected sample and parameter count. The earlier wave, tunneling and coherence examples likewise survive as simulation targets.
+
+A decisive comparison would lock the source data and calibration, reserve an entire astronomical system, and run the revised contact dynamics before inspecting its measured angles. Report the flux, collective response, unresolved remainder and projected observations together. This preserves the specific point at which a failed physical prediction can be distinguished from an incorrect conversion or an unstable numerical update.
+
+\section*{Source and verification note}
+The original experiments and graphics come from Joseph Fredrickson, \emph{The Causal Impedance Model}, volume 1, June 16, 2025, especially sections 3--5 and appendices A--D. The April 24, 2026 proton manuscript supplies the later eight-step hypothesis. The October 2026 revision supplies the contact balance and experimental status. The dimensional, arithmetic, threshold and summation checks in this edition are deductions from the printed formulas. No astronomical sample was refitted and no trajectory was rerun for this edition.
+\end{document}

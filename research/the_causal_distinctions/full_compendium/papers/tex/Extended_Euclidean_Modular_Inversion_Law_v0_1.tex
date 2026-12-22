@@ -1,0 +1,947 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{longtable}
+\usepackage{caption}
+\usepackage{float}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!45!black,
+  citecolor=blue!45!black,
+  urlcolor=blue!45!black,
+  pdftitle={Extended Euclidean Modular Inversion as a Primitive Constructive Law},
+  pdfauthor={Joseph Fredrickson}
+}
+
+\setlist[itemize]{leftmargin=2em}
+\setlist[enumerate]{leftmargin=2.2em}
+\allowdisplaybreaks
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{principle}[theorem]{Principle}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{nonclaim}[theorem]{Non-claim}
+
+\newcommand{\PCL}{\mathrm{PCL}}
+\newcommand{\PCA}{\mathrm{PCA}}
+\newcommand{\val}{\operatorname{val}}
+\newcommand{\Inv}{\operatorname{Inv}}
+\newcommand{\Div}{\operatorname{Div}}
+\newcommand{\Closure}{\operatorname{Cl}}
+\newcommand{\word}{\mathcal{Q}}
+\newcommand{\face}{\mathcal{F}}
+\newcommand{\ledger}{\Lambda}
+\newcommand{\typedzero}{0_{M:a,\gamma}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+
+\title{\textbf{Extended Euclidean Modular Inversion as a Primitive Constructive Law}\\
+\large Quotient--Remainder Transport, Source Preservation, and Boundary Closure}
+
+\author{Joseph Fredrickson\\
+Independent Researcher\\
+Orem, Utah, USA\\
+\texttt{josephfredrickson@live.com}}
+
+\date{Draft v0.1 --- July 23, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The Euclidean algorithm and the Extended Euclidean Algorithm are usually introduced as procedures: repeatedly divide, retain remainders, and then back-substitute to obtain B\'ezout coefficients and a modular inverse. This paper gives a different construction. Primitive Constructive Logic begins division with complete group extraction and a retained remainder, while Primitive Constructive Algebra treats modular reduction as boundary projection and modular inversion as unit-closure repair. From those foundations, the entire Euclidean and extended-Euclidean structure follows from one reversible local law.
+
+For an ordered source face whose active carriers are $L$ and $R$, maximal complete extraction gives $L=qR+N$ with $0\leq N<R$. If $L=u_LM+v_La$ and $R=u_RM+v_Ra$, the same event forces the source transport
+\[
+(u_N,v_N)=(u_L,v_L)-q(u_R,v_R),
+\]
+followed by the ordered exchange $(L,R)\mapsto(R,N)$. This quotient shear and exchange is exactly reversible, preserves the complete family of common exact-extraction templates, and flips a unit source orientation. Repeated canonical application terminates because the positive right carrier strictly decreases. The terminal positive carrier is the common closure report; the terminal source pair is a B\'ezout certificate; and the quotient word, together with the terminal closure, reconstructs the entire traversal. In the coprime case the terminal closure is the unit report, and modular inversion is the final normalization of the unit source coefficient against the chosen boundary.
+
+The paper therefore distinguishes the law from its traversal. The ``algorithm'' is only the finite canonical iteration schedule of the law. Back-substitution is the reverse direction of the same law, and the modular inverse is a boundary projection of its terminal unit closure. Several scale-transport consequences are proved, including affine inverse transport along fixed boundary-remainder lanes and the first contraction identity $as-kr=1$. A final section states the application to prime-order elliptic-curve groups with cofactor $1$, where field-boundary inversion modulo $p$ and scalar-boundary inversion modulo $n$ remain distinct constructive systems.
+\end{abstract}
+
+\tableofcontents
+
+\section{Purpose and central distinction}
+
+The purpose of this paper is not to propose a faster implementation of the Extended Euclidean Algorithm (EEA). It is to state the mathematical construction that EEA traverses and to prove modular inversion as a consequence of that construction.
+
+Primitive Constructive Logic (PCL) constructs division from complete group extraction with a retained remainder. Quotient and remainder are reports of an extraction event; a reciprocal is not assumed before division. Primitive Constructive Algebra (PCA) then treats a modular residue as a projection of a fuller boundary event and writes inversion as \cite{PCL,PCA}
+\begin{equation}
+ax=1+kM,
+\label{eq:closure-shell-intro}
+\end{equation}
+where $x$ is the reported inverse residue and $k$ is the retained boundary-lift lane. The residue equation $ax\equiv1\pmod M$ is therefore a secondary projection of \eqref{eq:closure-shell-intro}.
+
+The conventional presentation conflates three layers:
+\begin{enumerate}
+  \item the local quotient--remainder relation;
+  \item the repeated traversal of that relation;
+  \item the final projection of a terminal source coefficient into a modular inverse residue.
+\end{enumerate}
+This paper separates them.
+
+\begin{definition}[Law and traversal]
+A \emph{constructive law} is a locally complete relation that declares its input object, output object, preserved structure, and reverse reconstruction. A \emph{traversal} is a declared schedule that repeatedly applies that law until a stopping report is reached.
+\end{definition}
+
+Under this distinction, the Euclidean algorithm is not primitive. It is the canonical finite traversal of the Euclidean closure-transport law proved below.
+
+\section{PCL dependencies and scope}
+
+\subsection{Complete extraction and retained remainder}
+
+Let $L$ and $R$ be positive finite carriers with $L>R$. Complete extraction asks how many full copies of $R$ can be removed from $L$ while retaining the non-extracted remainder. The scalar report is
+\begin{equation}
+L=qR+N,
+\qquad 0\leq N<R.
+\label{eq:division}
+\end{equation}
+The bound $N<R$ is not decorative. It certifies that $q$ is the maximum number of complete $R$-copies admitted by $L$ under the declared grouping rule.
+
+PCL distinguishes the unique quotient and remainder counts from the potentially nonunique physical or source grouping by which those counts are realized. This paper therefore declares the following canonical rule.
+
+\begin{definition}[Maximal complete-extraction rule]
+For ordered positive carriers $L>R$, the canonical extraction event is the unique pair $(q,N)$ satisfying \eqref{eq:division}. Equivalently,
+\[
+q=\left\lfloor\frac{L}{R}\right\rfloor,
+\qquad N=L-qR.
+\]
+\end{definition}
+
+\subsection{Typed zero}
+
+PCL distinguishes literal absence from a reported zero occurrence. The terminal zero in this paper is a typed exact-remainder closure report
+\[
+\typedzero,
+\]
+which records that the active extraction route for the initial source pair $(M,a)$ has reached exact closure. Its scalar projection is $0$, but its constructive role is terminal remainder closure.
+
+\subsection{Signed source reports}
+
+The source coefficients transported below are integer reports. Their positive and negative orientations are retained rather than collapsed into unsigned counts. No coordinate geometry is required: the determinant used later is an algebraic orientation report of two integer source lanes.
+
+\subsection{Scope and non-claims}
+
+\begin{nonclaim}
+This paper does not claim that ordinary Euclidean arithmetic, continued fractions, modular arithmetic, or standard EEA implementations are incorrect.
+\end{nonclaim}
+
+\begin{nonclaim}
+This paper does not claim a new asymptotic complexity bound for modular inversion.
+\end{nonclaim}
+
+\begin{nonclaim}
+The law proved here applies to arbitrary positive integer pairs. Prime moduli and elliptic curves enter only in later corollaries and applications.
+\end{nonclaim}
+
+The claim is structural: the EEA transcript, B\'ezout coefficients, and modular inverse are all projections of one source-preserving quotient--remainder law.
+
+\section{The ordered source face}
+
+Fix positive integers
+\begin{equation}
+M>a>0.
+\label{eq:initial-pair}
+\end{equation}
+Every retained carrier in the construction is represented by an integer source pair
+\[
+\mathbf c=(u,v)\in\Z^2
+\]
+with value report
+\begin{equation}
+\val_{M,a}(\mathbf c)=uM+va.
+\label{eq:value-map}
+\end{equation}
+The initial source reports are
+\begin{equation}
+\mathbf c_M=(1,0),
+\qquad
+\mathbf c_a=(0,1).
+\label{eq:initial-source}
+\end{equation}
+Thus $M$ and $a$ are not introduced as detached scalars; each carries its declared source identity.
+
+\begin{definition}[Ordered source face]
+An active ordered source face is
+\begin{equation}
+\face_i=\bigl((L_i,\mathbf c_{L_i}),(R_i,\mathbf c_{R_i})\bigr),
+\qquad L_i>R_i\geq0,
+\label{eq:face}
+\end{equation}
+where
+\[
+L_i=\val_{M,a}(\mathbf c_{L_i}),
+\qquad
+R_i=\val_{M,a}(\mathbf c_{R_i}).
+\]
+\end{definition}
+
+\begin{definition}[Source orientation]
+For source vectors
+\[
+\mathbf c_L=(u_L,v_L),
+\qquad
+\mathbf c_R=(u_R,v_R),
+\]
+define
+\begin{equation}
+\Omega(\mathbf c_L,\mathbf c_R)
+=u_Lv_R-v_Lu_R.
+\label{eq:orientation}
+\end{equation}
+\end{definition}
+The initial orientation is
+\[
+\Omega_0=1.
+\]
+
+\section{The Euclidean closure-transport law}
+
+\begin{theorem}[Primitive Euclidean closure-transport law]
+\label{thm:master}
+Let
+\[
+\face=\bigl((L,\mathbf c_L),(R,\mathbf c_R)\bigr)
+\]
+be an ordered source face with $L>R>0$, and let maximal complete extraction give
+\begin{equation}
+L=qR+N,
+\qquad 0\leq N<R.
+\label{eq:local-extraction}
+\end{equation}
+Define the retained source vector
+\begin{equation}
+\mathbf c_N=\mathbf c_L-q\mathbf c_R.
+\label{eq:source-shear}
+\end{equation}
+Then the local transport
+\begin{equation}
+\boxed{
+\bigl((L,\mathbf c_L),(R,\mathbf c_R)\bigr)
+\longmapsto
+\bigl((R,\mathbf c_R),(N,\mathbf c_N)\bigr)
+}
+\label{eq:master-map}
+\end{equation}
+has all of the following properties.
+
+\begin{enumerate}[label=\textnormal{(\roman*)}]
+  \item \textbf{Source preservation:}
+  \[
+  N=\val_{M,a}(\mathbf c_N).
+  \]
+
+  \item \textbf{Exact reversibility:}
+  \[
+  L=qR+N,
+  \qquad
+  \mathbf c_L=q\mathbf c_R+\mathbf c_N.
+  \]
+  Hence the post-event face together with $q$ reconstructs the pre-event face exactly.
+
+  \item \textbf{Common-closure-family invariance:} for every positive integer $D$,
+  \[
+  D\mid L\ \land\ D\mid R
+  \quad\Longleftrightarrow\quad
+  D\mid R\ \land\ D\mid N.
+  \]
+
+  \item \textbf{Unit-orientation transport:}
+  \begin{equation}
+  \Omega(\mathbf c_R,\mathbf c_N)
+  =-\Omega(\mathbf c_L,\mathbf c_R).
+  \label{eq:orientation-flip}
+  \end{equation}
+  In particular, if $|\Omega|=1$ before transport, then $|\Omega|=1$ after transport.
+
+  \item \textbf{Strict remainder descent:} if $N>0$, then the new positive right carrier is strictly smaller than the old one.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Write
+\[
+\mathbf c_L=(u_L,v_L),
+\qquad
+\mathbf c_R=(u_R,v_R).
+\]
+By linearity of the declared source report,
+\begin{align*}
+\val_{M,a}(\mathbf c_N)
+&=\val_{M,a}(\mathbf c_L-q\mathbf c_R)\\
+&=\val_{M,a}(\mathbf c_L)-q\val_{M,a}(\mathbf c_R)\\
+&=L-qR\\
+&=N.
+\end{align*}
+This proves source preservation. Equation \eqref{eq:local-extraction} and the rearrangement of \eqref{eq:source-shear} prove exact reversibility.
+
+If $D$ divides both $L$ and $R$, then it divides $N=L-qR$. Conversely, if $D$ divides both $R$ and $N$, then it divides $L=qR+N$. Thus the entire family of common exact-extraction templates is preserved.
+
+For orientation,
+\begin{align*}
+\Omega(\mathbf c_R,\mathbf c_N)
+&=\det(\mathbf c_R,\mathbf c_L-q\mathbf c_R)\\
+&=\det(\mathbf c_R,\mathbf c_L)-q\det(\mathbf c_R,\mathbf c_R)\\
+&=-\det(\mathbf c_L,\mathbf c_R)\\
+&=-\Omega(\mathbf c_L,\mathbf c_R).
+\end{align*}
+Finally, maximal complete extraction gives $0\leq N<R$, and therefore $0<N<R$ whenever the retained remainder is nonzero.
+\end{proof}
+
+\begin{remark}[Shear and exchange]
+The local event is a quotient shear
+\[
+(\mathbf c_L,\mathbf c_R)
+\mapsto
+(\mathbf c_L-q\mathbf c_R,\mathbf c_R)
+\]
+combined with an ordered lane exchange. The shear preserves unit determinant, while the exchange reverses orientation. This is the structural content conventionally distributed across division, coefficient updates, and back-substitution.
+\end{remark}
+
+\begin{corollary}[No separate back-substitution law]
+Back-substitution is the reverse direction of Theorem~\ref{thm:master}. It is not an additional mathematical operation.
+\end{corollary}
+
+\begin{proof}
+The reverse identities are already contained in the local event:
+\[
+L=qR+N,
+\qquad
+\mathbf c_L=q\mathbf c_R+\mathbf c_N.
+\]
+\end{proof}
+
+\section{Canonical finite traversal}
+
+Starting from
+\[
+\face_0=\bigl((M,(1,0)),(a,(0,1))\bigr),
+\]
+repeatedly apply Theorem~\ref{thm:master} whenever the right carrier is positive. Denote the scalar carriers by
+\begin{equation}
+r_{-1}=M,
+\qquad
+r_0=a,
+\label{eq:r-start}
+\end{equation}
+and define
+\begin{equation}
+r_{i-1}=q_i r_i+r_{i+1},
+\qquad
+0\leq r_{i+1}<r_i.
+\label{eq:r-recursion}
+\end{equation}
+
+\begin{theorem}[Finite closure]
+\label{thm:termination}
+The canonical traversal reaches a finite terminal face
+\begin{equation}
+\bigl((g,\mathbf c_g),(\typedzero,\mathbf c_0)\bigr),
+\label{eq:terminal}
+\end{equation}
+where $g>0$.
+\end{theorem}
+
+\begin{proof}
+Whenever $r_{i+1}>0$, equation \eqref{eq:r-recursion} gives
+\[
+0<r_{i+1}<r_i.
+\]
+Thus the positive right carrier forms a strictly decreasing sequence of positive integers. Such a sequence is finite. The traversal therefore reaches a step with zero retained remainder. The zero is indexed by the initial pair and construction route because it reports exact terminal remainder closure, not literal absence.
+\end{proof}
+
+\begin{theorem}[Terminal common closure]
+\label{thm:gcd}
+The terminal positive carrier $g$ is the greatest positive integer that exactly divides both $M$ and $a$.
+\end{theorem}
+
+\begin{proof}
+Theorem~\ref{thm:master} preserves the complete family of common exact-extraction templates at every step. At the terminal face, a positive integer $D$ divides both active carriers exactly when $D\mid g$ and $D\mid0$, which is equivalent to $D\mid g$. Thus every common divisor of $(M,a)$ divides $g$, while $g$ itself divides both original carriers. Hence $g$ is the maximal common exact-extraction report.
+\end{proof}
+
+The conventional notation is $g=\gcd(M,a)$. The constructive order is the reverse: $g$ is first obtained as the terminal positive closure report; ``greatest common divisor'' is its scalar classification.
+
+\section{The quotient word as a construction certificate}
+
+\begin{definition}[Canonical quotient word]
+If the finite traversal uses quotients $q_0,q_1,\ldots,q_{t-1}$, define
+\begin{equation}
+\word(M,a)=(q_0,q_1,\ldots,q_{t-1}).
+\label{eq:word}
+\end{equation}
+\end{definition}
+
+\begin{theorem}[Quotient-word reconstruction]
+\label{thm:word-reconstruction}
+The pair $(\word(M,a),g)$ uniquely reconstructs the original ordered pair $(M,a)$ and every intermediate retained remainder.
+\end{theorem}
+
+\begin{proof}
+Begin with the terminal pair
+\[
+(r_{t-1},r_t)=(g,0).
+\]
+For $i=t-1,t-2,\ldots,0$, reverse the local law by
+\begin{equation}
+r_{i-1}=q_i r_i+r_{i+1}.
+\label{eq:reverse-word}
+\end{equation}
+Every step is unique because $q_i$, $r_i$, and $r_{i+1}$ are known. The recursion returns $r_{-1}=M$ and $r_0=a$, while reconstructing every intermediate carrier.
+\end{proof}
+
+\begin{corollary}[Scale-free ratio word]
+For every positive integer $c$,
+\[
+\word(cM,ca)=\word(M,a),
+\]
+and the terminal closure scales from $g$ to $cg$.
+\end{corollary}
+
+\begin{proof}
+Multiplying every carrier in \eqref{eq:r-recursion} by $c$ preserves each quotient and scales each remainder by $c$.
+\end{proof}
+
+\begin{corollary}[Coprime losslessness]
+If $\gcd(M,a)=1$, the quotient word alone reconstructs the ordered pair $(M,a)$.
+\end{corollary}
+
+\begin{remark}[Canonical terminal quotient]
+The last canonical quotient is at least $2$. Immediately before terminal closure, the left carrier is a positive multiple of the right carrier and is strictly larger than it. This removes the terminal-$1$ ambiguity that appears in noncanonical finite continued-fraction notation.
+\end{remark}
+
+\section{Extended coefficients are the retained source}
+
+Let the source vectors travel with the scalar remainder carriers:
+\[
+\mathbf c_{r_{-1}}=(1,0),
+\qquad
+\mathbf c_{r_0}=(0,1),
+\]
+\begin{equation}
+\mathbf c_{r_{i+1}}
+=\mathbf c_{r_{i-1}}-q_i\mathbf c_{r_i}.
+\label{eq:source-recursion}
+\end{equation}
+
+\begin{theorem}[Terminal source certificate]
+\label{thm:bezout}
+If the terminal positive carrier is $g$ and its source vector is $(u,v)$, then
+\begin{equation}
+uM+va=g.
+\label{eq:bezout}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Source preservation in Theorem~\ref{thm:master} holds at every local event. Therefore every active carrier remains equal to the value report of its transported source vector. Apply that identity to the terminal positive carrier.
+\end{proof}
+
+The word ``extended'' therefore names retained information, not an additional algorithm. Ordinary Euclidean traversal discards the source vectors; extended traversal keeps them.
+
+\subsection{Continuant projection}
+
+The same construction may be compressed into a secondary matrix report. Define
+\begin{equation}
+T(q)=
+\begin{pmatrix}
+q&1\\
+1&0
+\end{pmatrix}
+\label{eq:Tq}
+\end{equation}
+and
+\begin{equation}
+\begin{pmatrix}
+A&B\\
+C&D
+\end{pmatrix}
+=
+\prod_{i=0}^{t-1}T(q_i),
+\label{eq:continuant}
+\end{equation}
+with factors ordered from left to right by traversal order.
+
+\begin{proposition}[Continuant certificate]
+The matrix in \eqref{eq:continuant} satisfies
+\begin{equation}
+M=Ag,
+\qquad
+a=Cg,
+\qquad
+AD-BC=(-1)^t,
+\label{eq:continuant-properties}
+\end{equation}
+and hence
+\begin{equation}
+(-1)^tDM-(-1)^tBa=g.
+\label{eq:continuant-bezout}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Equation \eqref{eq:reverse-word} is equivalent to
+\[
+\begin{pmatrix}
+r_{i-1}\\r_i
+\end{pmatrix}
+=T(q_i)
+\begin{pmatrix}
+r_i\\r_{i+1}
+\end{pmatrix}.
+\]
+Multiplying the relations gives
+\[
+\begin{pmatrix}M\\a\end{pmatrix}
+=
+\begin{pmatrix}A&B\\C&D\end{pmatrix}
+\begin{pmatrix}g\\0\end{pmatrix},
+\]
+which proves the first two identities. Since $\det T(q_i)=-1$, the determinant of the product is $(-1)^t$. Therefore
+\[
+DM-Ba=(DA-BC)g=(-1)^tg,
+\]
+which rearranges to \eqref{eq:continuant-bezout}.
+\end{proof}
+
+\begin{remark}
+The matrix is not the primitive object of the proof. It is a four-integer compression of the quotient-word transport. The source-face law remains prior.
+\end{remark}
+
+\section{The modular-inversion closure law}
+
+\begin{definition}[Boundary-admissible denominator]
+Let $M>1$. A denominator $a$ with $1\leq a<M$ is boundary-admissible when the terminal common closure of $(M,a)$ is the unit report:
+\[
+\gcd(M,a)=1.
+\]
+\end{definition}
+
+\begin{definition}[Closure-restoring inverse report]
+A canonical closure-restoring inverse of $a$ against boundary $M$ is the unique integer $x$ with
+\begin{equation}
+1\leq x<M
+\label{eq:x-range}
+\end{equation}
+and a retained lift $k\in\Z_{\geq0}$ satisfying
+\begin{equation}
+ax=1+kM.
+\label{eq:inverse-shell}
+\end{equation}
+\end{definition}
+
+\begin{theorem}[Primitive constructive modular-inversion law]
+\label{thm:inverse}
+Let $M>1$ and $1\leq a<M$. The following are equivalent.
+\begin{enumerate}[label=\textnormal{(\roman*)}]
+  \item The canonical Euclidean closure traversal of $(M,a)$ terminates at unit closure.
+  \item There exist integers $u,v$ satisfying
+  \[
+  uM+va=1.
+  \]
+  \item There exists a unique canonical pair $(x,k)$ satisfying \eqref{eq:x-range} and \eqref{eq:inverse-shell}.
+\end{enumerate}
+When these conditions hold, if $(u,v)$ is the terminal source vector for the unit report, then
+\begin{equation}
+\boxed{x=v\bmod M}
+\label{eq:inverse-normalization}
+\end{equation}
+and
+\begin{equation}
+\boxed{k=\frac{ax-1}{M}}.
+\label{eq:lift-normalization}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+The equivalence of (i) and (ii) follows from Theorems~\ref{thm:gcd} and \ref{thm:bezout}.
+
+Assume (ii). Choose the unique $h\in\Z$ such that
+\[
+x=v+hM
+\]
+lies in the canonical range $1\leq x<M$. Then
+\begin{align*}
+ax
+&=a(v+hM)\\
+&=(1-uM)+haM\\
+&=1+(ha-u)M.
+\end{align*}
+Thus \eqref{eq:inverse-shell} holds with $k=ha-u$. Since $a$ and $x$ are positive, $k\geq0$.
+
+For uniqueness, suppose
+\[
+ax=1+kM,
+\qquad
+ax'=1+k'M
+\]
+with $1\leq x,x'<M$. Subtracting gives
+\[
+a(x-x')=(k-k')M.
+\]
+Unit closure implies $\gcd(a,M)=1$, so $M\mid(x-x')$. The canonical range forces $x=x'$, and then $k=k'$.
+
+Conversely, \eqref{eq:inverse-shell} gives
+\[
+(-k)M+xa=1,
+\]
+which is a unit source report, proving (ii).
+\end{proof}
+
+\begin{principle}[Law, traversal, and projection]
+The local Euclidean closure-transport law is the mathematical generator. Its repeated canonical traversal produces a unit source coefficient when the denominator is boundary-admissible. Modular inversion is the final boundary normalization of that coefficient. No reciprocal is assumed at the primitive stage.
+\end{principle}
+
+\begin{corollary}[Prime boundary]
+If $M$ is prime, every $a$ with $1\leq a<M$ is boundary-admissible and therefore has a unique closure-restoring inverse report.
+\end{corollary}
+
+\section{First contraction of the inverse shell}
+
+The modular-inversion law does not merely certify the final inverse. It recursively exposes the smaller closure shell carried by the first quotient--remainder event.
+
+\begin{theorem}[First inverse-shell contraction]
+\label{thm:first-contraction}
+Let $M>a>1$ with $\gcd(M,a)=1$. Write
+\begin{equation}
+M=qa+r,
+\qquad 1\leq r<a,
+\label{eq:first-div}
+\end{equation}
+and let
+\begin{equation}
+ax=1+kM
+\label{eq:first-inv}
+\end{equation}
+be the canonical inverse shell. Define
+\begin{equation}
+s=x-kq.
+\label{eq:s-def}
+\end{equation}
+Then
+\begin{equation}
+\boxed{as-kr=1}
+\label{eq:contracted-shell}
+\end{equation}
+and
+\begin{equation}
+\boxed{x=kq+s}.
+\label{eq:inverse-reconstruction}
+\end{equation}
+Moreover,
+\begin{equation}
+1\leq s\leq r,
+\label{eq:s-bound}
+\end{equation}
+with equality $s=r$ only when $r=1$. Thus for $r>1$,
+\[
+1\leq s<r,
+\qquad
+as\equiv1\pmod r,
+\qquad
+-kr\equiv1\pmod a.
+\]
+\end{theorem}
+
+\begin{proof}
+Substitute \eqref{eq:first-div} and \eqref{eq:s-def} into \eqref{eq:first-inv}:
+\begin{align*}
+a(kq+s)
+&=1+k(qa+r),
+\end{align*}
+so cancellation of $akq=kqa$ gives $as=1+kr$, proving \eqref{eq:contracted-shell}. Equation \eqref{eq:inverse-reconstruction} is the definition of $s$.
+
+Because $1\leq k<a$ for $a>1$, we have
+\[
+as=1+kr\leq1+(a-1)r=ar-(r-1)\leq ar.
+\]
+Hence $s\leq r$. Also $as=1+kr>0$, so $s\geq1$. Equality $s=r$ forces
+\[
+ar=1+kr,
+\qquad
+r(a-k)=1,
+\]
+which in positive integers implies $r=1$ and $a-k=1$. The congruence statements are projections of \eqref{eq:contracted-shell}.
+\end{proof}
+
+\begin{remark}[Correction to an overstrong wedge claim]
+The universal bound is $1\leq s\leq r$, not $1\leq s\leq r-1$. The endpoint $r=1$ forces $s=1$. In addition, the contraction theorem does not imply that $k$ or $s$ changes monotonically as $a$ moves inside a fixed quotient plateau. What contracts monotonically is the admissible remainder envelope $r=M-qa$; the inverse and lift lanes may jump within it.
+\end{remark}
+
+\section{Scale-transport consequences}
+
+The original motivation was to describe how modular inversion changes as the constructive boundary scales. The closure shell provides exact laws rather than a statistical description.
+
+\begin{proposition}[Normalized inverse--lift law]
+\label{prop:normalized}
+For every canonical inverse shell $ax=1+kM$,
+\begin{equation}
+\boxed{
+\frac{x}{M}=\frac{k}{a}+\frac{1}{aM}
+}
+\label{eq:normalized-law}
+\end{equation}
+and dually
+\begin{equation}
+\boxed{
+\frac{a}{M}=\frac{k}{x}+\frac{1}{xM}.
+}
+\label{eq:normalized-dual}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Divide $ax=1+kM$ by $aM$ and by $xM$, respectively.
+\end{proof}
+
+Thus the normalized inverse position is not structureless. It lies exactly $1/(aM)$ above the normalized lift position $k/a$.
+
+\begin{theorem}[Fixed-denominator affine boundary transport]
+\label{thm:affine-transport}
+Let $ax=1+kM$ be the canonical inverse shell with $1\leq a<M$, and let $t\in\Z_{\geq0}$. Define
+\begin{equation}
+M'=M+ta,
+\qquad
+x'=x+tk.
+\label{eq:affine-def}
+\end{equation}
+Then
+\begin{equation}
+\boxed{ax'=1+kM'}
+\label{eq:affine-shell}
+\end{equation}
+and $1\leq x'<M'$. Therefore the boundary-lift lane $k$ is unchanged while the inverse grows affinely with slope $k$.
+\end{theorem}
+
+\begin{proof}
+Directly,
+\[
+ax'=a(x+tk)=1+kM+atk=1+k(M+ta)=1+kM'.
+\]
+Since $x<M$ and $k<a$,
+\[
+x'=x+tk<M+ta=M'.
+\]
+Positivity is immediate.
+\end{proof}
+
+\begin{corollary}[Boundary-remainder lane]
+For fixed $a$, the lift $k$ is determined by
+\begin{equation}
+kM\equiv-1\pmod a.
+\label{eq:k-lane}
+\end{equation}
+Consequently, boundaries with the same remainder modulo $a$ occupy the same lift lane and are connected by Theorem~\ref{thm:affine-transport}.
+\end{corollary}
+
+\begin{proposition}[Inverse-pair reflection]
+\label{prop:reflection}
+If $ax=1+kM$ with $1\leq a,x<M$, then
+\[
+\Inv_M(a)=x,
+\qquad
+\Inv_M(x)=a,
+\]
+and both inverse requests share the same completed product shell and lift $k$.
+\end{proposition}
+
+\begin{remark}
+PCL does not collapse the two requests into one constructive object. Their input-source ledgers are reversed even though their projected product shell is identical.
+\end{remark}
+
+\section{Prime-order groups with cofactor one}
+
+Let $E/\mathbb F_p$ be an elliptic curve whose full group has prime order $n$ and cofactor $1$:
+\[
+\#E(\mathbb F_p)=n.
+\]
+There are two distinct modular-inversion boundaries.
+
+\subsection{Field boundary}
+
+Affine point formulas invert nonzero coordinate denominators modulo the field prime $p$ \cite{Blind,GeneralInv}. For example,
+\[
+D_{\mathrm{dbl}}(P)=2y_P,
+\qquad
+D_{\mathrm{add}}(P,Q)=x_Q-x_P,
+\]
+and each ordinary affine inverse is constructively represented by
+\[
+D V=1+mp.
+\]
+
+\subsection{Scalar boundary}
+
+Scalar expressions invert nonzero scalars modulo the prime group order $n$:
+\[
+dz=1+\ell n.
+\]
+
+\begin{principle}[Boundary separation]
+Cofactor $1$ connects the orbit structure of the curve, but it does not identify $p$ with $n$. Field-inversion ledgers and scalar-inversion ledgers must retain their boundary type.
+\end{principle}
+
+Because $n$ is an odd prime in the cryptographic setting, a nonidentity point cannot have order $2$. Therefore a nonidentity point cannot satisfy $y_P=0$, and its doubling denominator $2y_P$ is nonzero modulo $p$. For ordinary addition, $x_Q-x_P=0$ occurs only in the declared exceptional same-$x$ cases, which are routed to doubling or identity closure rather than treated as generic affine addition.
+
+Thus prime-order cofactor-$1$ groups provide a clean application domain for the modular-inversion law, but the law itself is integer and boundary-general.
+
+\section{Worked construction}
+
+\begin{example}[The pair $(101,37)$]
+Begin with
+\[
+(101,37).
+\]
+Canonical extraction gives
+\begin{align*}
+101&=2\cdot37+27,\\
+37&=1\cdot27+10,\\
+27&=2\cdot10+7,\\
+10&=1\cdot7+3,\\
+7&=2\cdot3+1,\\
+3&=3\cdot1+0.
+\end{align*}
+Hence
+\[
+\word(101,37)=(2,1,2,1,2,3).
+\]
+Transporting the source vectors from $(1,0)$ and $(0,1)$ gives a terminal unit report
+\[
+11\cdot101-30\cdot37=1.
+\]
+Normalize the coefficient of $37$ modulo $101$:
+\[
+x=-30\bmod101=71.
+\]
+The full inverse shell is
+\[
+37\cdot71=2627=1+26\cdot101.
+\]
+Thus
+\[
+\Inv_{101}(37)=71,
+\qquad k=26.
+\]
+The first contraction uses $101=2\cdot37+27$ and
+\[
+s=x-kq=71-26\cdot2=19,
+\]
+which gives
+\[
+37\cdot19-26\cdot27=1.
+\]
+The smaller closure shell is not obtained by a second algorithm; it is the first transported face of the same law.
+\end{example}
+
+\section{Computational validation as a secondary audit}
+
+The proof above is algebraic and does not depend on computation. An implementation audit was nevertheless performed to test transcription, indexing, terminal orientation, reconstruction, and compatibility with previously generated inversion ledgers.
+
+The audit covered:
+\begin{itemize}
+  \item $10{,}179$ complete inversion ledgers;
+  \item $83{,}342$ primitive quotient--remainder transport events;
+  \item field-boundary inversions modulo $p$ and scalar-boundary inversions modulo $n$;
+  \item consecutive denominator sweeps, targeted quotient plateaus, scalar-orbit indices, elliptic-curve doubling denominators, and generator-addition denominators.
+\end{itemize}
+
+A total of
+\[
+1{,}628{,}663
+\]
+exact identity checks passed, with zero recorded failures. These checks included source preservation, maximal extraction, remainder bounds, exact reversal, common-closure invariance, orientation flip, quotient-word reconstruction, terminal source certification, inverse normalization, and first-shell contraction.
+
+\begin{remark}
+The audit validates the implementation of proved identities across the tested dataset. It is not evidence for a stronger complexity claim, and it is not part of the logical proof of the law.
+\end{remark}
+
+\section{Conventional terminology as projection}
+
+\begin{table}[H]
+\centering
+\caption{Conventional terminology and its constructive interpretation.}
+\label{tab:terminology}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.31\textwidth} >{\raggedright\arraybackslash}p{0.60\textwidth}}
+\toprule
+\textbf{Conventional object} & \textbf{Primitive constructive interpretation}\\
+\midrule
+Euclidean algorithm & Repeated canonical traversal of the quotient--remainder closure-transport law\\
+Extended Euclidean algorithm & The same traversal with source coefficients retained\\
+Back-substitution & Reverse direction of the same local law\\
+Greatest common divisor & Terminal positive common-closure report\\
+B\'ezout coefficients & Terminal source vector\\
+Continued-fraction quotient list & Scale-free quotient-word projection\\
+Modular inverse & Boundary normalization of a terminal unit source coefficient\\
+EEA length & Canonical quotient-word depth\\
+EEA transcript & Lossless construction certificate under maximal extraction\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Conclusion}
+
+The Extended Euclidean Algorithm can be stated without making an algorithm primitive. The mathematical generator is one reversible source-preserving law:
+\[
+L=qR+N,
+\qquad
+\mathbf c_N=\mathbf c_L-q\mathbf c_R,
+\qquad
+(L,R)\mapsto(R,N).
+\]
+The law preserves the full family of common exact-extraction templates, flips a unit source orientation, and reconstructs backward exactly. Its canonical finite traversal reaches a typed remainder-zero closure. The terminal positive carrier is the common closure report, and the terminal source vector is the B\'ezout certificate. When that closure is the unit report, the modular inverse is the canonical boundary normalization of the denominator's terminal source coefficient, with the quotient lift retained through
+\[
+ax=1+kM.
+\]
+
+The primitive statement is therefore:
+
+\begin{quote}
+An ordered two-carrier division face evolves by a reversible quotient shear and orientation exchange while preserving its source report and its complete common-closure family. Euclidean traversal, extended coefficients, back-substitution, and modular inversion are projections of the finite canonical unfolding of this law.
+\end{quote}
+
+The next mathematical question is not whether the local law exists. It is how quotient words and contracted inverse shells transport between neighboring denominators and between related field or group boundaries without reconstructing each traversal independently.
+
+{\small
+\begin{thebibliography}{9}
+
+\bibitem{PCL}
+Joseph Fredrickson.
+\newblock \emph{Primitive Constructive Logic: Distinction, Report, Set, Index, Number, Operation, Constructive Zero, and the Foundations of Mathematical Meaning}.
+\newblock Complete proof v1.0, July 14, 2026.
+
+\bibitem{PCA}
+Joseph Fredrickson.
+\newblock \emph{Primitive Constructive Algebra: A Pre-Coordinate Algebra of Closure, Projection, Boundary, and Causal Trace}.
+\newblock Draft v0.4, June 19, 2026.
+
+\bibitem{Blind}
+Joseph Fredrickson.
+\newblock \emph{Causal Reconciliation from a Blind Point: $4P=2(2P)=2P+P+P$ Without Scalar Knowledge}.
+\newblock Working manuscript, January 7, 2026.
+
+\bibitem{GeneralInv}
+Joseph Fredrickson and Harutz.
+\newblock \emph{Causal Inversion in secp256k1: A Deterministic Generator-Anchored Reconstruction of the Scalar}.
+\newblock Working manuscript, December 19, 2025.
+
+\end{thebibliography}
+}
+
+\end{document}

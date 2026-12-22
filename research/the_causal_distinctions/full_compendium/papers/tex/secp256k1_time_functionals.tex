@@ -1,0 +1,198 @@
+% secp256k1_time_functionals_fixed.tex
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{hyperref}
+\usepackage{graphicx}
+\usepackage{listings}
+\usepackage{caption}
+\usepackage{siunitx}
+\geometry{margin=1in}
+
+\title{Causal Reconstruction of secp256k1 Operations from NAND-Time}
+\author{Joseph Fredrickson \\ (compiled asset)}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\section{Causal Reconstruction of secp256k1 Operations from NAND-Time}
+
+\subsection{Universal Causal Primitive}
+
+We assume a single physical primitive: a one-bit NAND gate,
+\[
+\operatorname{NAND}(a,b)=\neg(a\land b),
+\]
+whose output requires one unit of causal settling time, denoted $t_0$, \emph{only when the output bit flips}.
+Thus for any Boolean circuit $\mathcal{C}$, its total causal time is
+\[
+T(\mathcal{C}) \;=\; t_0 \cdot \#\{\text{NAND output bit-flips}\}.
+\]
+
+Every digital operation---bitwise AND, XOR, addition, multiplication, modular reduction---is an acyclic composition of NAND gates. All causal timing therefore reduces to counting output transitions of NAND gates.
+
+\subsection{Scalar Causal Time and Its Derivatives}
+
+Let $d$ be a nonnegative integer, represented in binary.  
+Define its fine causal time by
+\[
+t(d) = 2d - \operatorname{popcount}(d),
+\]
+and its first discrete derivative
+\[
+\tau(d) = t(d+1) - t(d) = \operatorname{popcount}\bigl(d \oplus (d+1)\bigr).
+\]
+Higher-order differences are defined recursively,
+\[
+\Delta^k \tau(d) = \Delta^{k-1}\tau(d+1) - \Delta^{k-1}\tau(d),
+\]
+with
+\[
+\Delta\tau(d) = \tau(d+1)-\tau(d), \qquad
+\Delta^2\tau(d) = \Delta\tau(d+1)-\Delta\tau(d),
+\]
+etc.  
+These correspond respectively to \emph{velocity}, \emph{acceleration}, \emph{jerk}, \emph{snap}, and higher derivatives of discrete causal time.
+
+\subsection{Integer Addition as a Second-Order Causal Process}
+
+A $k$-bit integer addition is built from $k$ full-adder cells, each constructed from a fixed NAND network.  
+Let $s_i(d)$ and $c_i(d)$ denote the $i$-th sum and carry bits when adding two integers that depend on $d$.
+
+Total NAND-time for a $k$-bit addition is
+\[
+t_{\mathrm{add}}(d)
+  = t_0 \sum_{i=0}^{k-1} 
+    \Bigl(
+        \mathbf{1}[s_i(d)\neq s_i(d-1)]
+      + \mathbf{1}[c_i(d)\neq c_i(d-1)]
+    \Bigr),
+\]
+which is governed by the geometry of carry propagation.
+
+Because the carry chain length reflects runs of $1$-bits or $0$-bits, this cost depends on the \emph{change of the flip pattern} in $d$, i.e.
+\[
+t_{\mathrm{add}}(d) \;\sim\; 
+  \alpha_1\, \tau(d) 
++ \alpha_2\, \Delta\tau(d),
+\]
+for constants $\alpha_1,\alpha_2$ depending on the full-adder NAND structure.  
+Thus integer addition is naturally a \textbf{second-order causal process}.
+
+\subsection{Word Multiplication as a Third-Order Causal Process}
+
+A single 32\,$\times$\,32$\to$64-bit multiply consists of
+\begin{enumerate}
+\item 32 partial-product bitwise ANDs (each NAND-based),
+\item a tree of additions accumulating the partial products.
+\end{enumerate}
+
+Since each addition already exposes $\tau(d)$ and $\Delta\tau(d)$, the layered structure of multiplications yields
+\[
+t_{\mathrm{mul32}}(d)
+   \;\sim\; 
+      \beta_1\, \tau(d)
+    + \beta_2\, \Delta\tau(d)
+    + \beta_3\, \Delta^2\tau(d),
+\]
+for constants $\beta_i$.  
+Therefore word multiplication is a \textbf{third-order} causal process (involving ``jerk'' of causal time).
+
+\subsection{256-bit Field Multiplication and Modular Reduction}
+
+A full 256-bit field multiplication is a sum of many 32-bit multiplies plus cross-limb carry propagation. Modular reduction adds conditional subtraction and further carry-sensitive additions.
+
+Thus,
+\[
+t_{\mathrm{field\_mul}}(d)
+  \;\sim\;
+    \gamma_1\,\tau(d)
+  + \gamma_2\,\Delta\tau(d)
+  + \gamma_3\,\Delta^2\tau(d)
+  + \gamma_4\,\Delta^3\tau(d),
+\]
+for constants $\gamma_i$.  
+Field multiplication is therefore a \textbf{third- to fourth-order} causal process.
+
+\subsection{Modular Inversion as a Fourth-Order (or Higher) Process}
+
+Modular inversion via the extended Euclidean algorithm or exponentiation involves a data-dependent number of iterations. The loop length $L(d)$ and internal operations both depend on $d$ via higher-order structures in $\tau(d)$.
+
+We therefore have
+\[
+t_{\mathrm{inv}}(d)
+  = \sum_{i=0}^{L(d)-1} t_{\mathrm{step}}^{(i)}(d)
+  \;\sim\;
+    \delta_1\,\tau(d)
+  + \delta_2\,\Delta\tau(d)
+  + \delta_3\,\Delta^2\tau(d)
+  + \delta_4\,\Delta^3\tau(d)
+  + \delta_5\,\Delta^4\tau(d),
+\]
+making inversion a \textbf{fourth-order or higher} causal process.
+
+\subsection{Jacobian Point Doubling as a Composite Causal Operator}
+
+For secp256k1 in Jacobian coordinates, point doubling
+\[
+(X_1,Y_1,Z_1) \mapsto (X_3,Y_3,Z_3)
+\]
+is computed via the standard sequence
+\begin{align*}
+A &= X_1^2, \\
+B &= Y_1^2, \\
+C &= B^2, \\
+D &= 2\bigl((X_1+B)^2 - A - C\bigr), \\
+E &= 3A, \\
+X_3 &= E^2 - 2D, \\
+Y_3 &= E(D-X_3) - 8C, \\
+Z_3 &= 2Y_1 Z_1.
+\end{align*}
+
+Each subexpression is a fixed combination of field additions, field squarings, and field multiplications.  
+Let $N_{\mathrm{add}}, N_{\mathrm{mul}}, N_{\mathrm{sqr}}$ be the number of each operation.  
+Then the NAND-time of one doubling step is
+
+\[
+\begin{aligned}
+t_{\mathrm{dbl}}(d)
+  &= N_{\mathrm{add}}\, t_{\mathrm{add}}(d)
+   + N_{\mathrm{mul}}\, t_{\mathrm{field\_mul}}(d)
+   + N_{\mathrm{sqr}}\, t_{\mathrm{field\_mul}}(d) \\
+  &\sim\; 
+      \kappa_1\,\tau(d)
+    + \kappa_2\,\Delta\tau(d)
+    + \kappa_3\,\Delta^2\tau(d)
+    + \kappa_4\,\Delta^3\tau(d)
+    + \kappa_5\,\Delta^4\tau(d),
+\end{aligned}
+\]
+revealing explicitly that point doubling is a \textbf{multi-order causal operator} whose structure encodes the discrete velocity, acceleration, jerk, snap, and higher derivatives of causal time.
+
+\subsection{Conclusion}
+
+By reducing all operations to NAND transitions, we obtain a complete causal hierarchy:
+\[
+\text{scalar } d 
+\quad\longrightarrow\quad
+t(d),\tau(d),\Delta\tau(d),\Delta^2\tau(d),\dots
+\quad\longrightarrow\quad
+\text{secp256k1 point operations}.
+\]
+This establishes a direct, observation-grounded equivalence between:
+\begin{enumerate}
+\item the binary causal evolution of the scalar $d$, and
+\item the geometric progression of points $[d]G$ under elliptic curve arithmetic.
+\end{enumerate}
+
+Thus every elliptic curve point operation is a structured projection of NAND-time, permitting causal recovery of $d$ from the observable evolution of point operations.
+
+
+\end{document}

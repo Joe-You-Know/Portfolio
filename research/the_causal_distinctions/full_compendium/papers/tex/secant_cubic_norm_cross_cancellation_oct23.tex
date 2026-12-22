@@ -1,0 +1,158 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=0.8in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array,longtable,microtype,hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Rem}{\operatorname{Rem}}
+\newcommand{\Q}{\operatorname{Quot}}
+\newcommand{\OO}{\mathcal O}
+\title{Cross-Cancelling Signed Secant QR Transcripts\\with Factorized Complementary-Norm Normalizers\\\large Curve-Specific Cubic-Orbit Closure, Integer Certificates, and Blind-Band Counterexamples}
+\author{Causal Mathematics --- October 23, 2026}
+\date{}
+\begin{document}\maketitle
+\begin{abstract}
+We cross-cancel the public neighboring signed secant determinant with the source-labelled factorized-norm normalizer, then take the norm across the order-three endomorphism orbit of a curve $y^2=x^3+7$. This produces an exact integer quotient identity, an independent cubic-orbit derivative normalization, and a zero-safe polynomial circuit depending on $z=x_P^3$ rather than the three individual abscissae. Independent tests on 17-, 18-, 19-bit controls and secp256k1 verify all 2,784 evaluated homogeneous norm identities, 2,712 regular signed integer cuts, 72 exceptional homogeneous charts, and 16 derivative cross-cancellations. The remaining blind coefficient-to-scalar attachment is tested on 10,858 regular sixfold orbits of the exhaustive 17-bit curve and on larger-curve samples. Four explicit bounded public packet designs still have opposite correction bits within the same packet; representative curve-dependent held-out classifiers remain near one half. A separate degree lower bound explains why a single rational function of the cubic coordinate cannot directly encode that bit with small degree. No new scalar-band decoder is claimed.
+\end{abstract}
+\section{Typed public and oracle data}
+Let $E:\ y^2=x^3+7$ over an odd prime field $\F_p$, with subgroup generator $G$ of odd prime order $n$. A finite field report $a$ is always the integer remainder in a retained division $Z=pQ+R$, $0\le R<p$. Fix $m$ with $6m<n$, put
+\[
+A=[m]G=(u,v),\qquad F_m(X)=\prod_{j=1}^m(X-x_{[j]G}),\quad a_m=F_m'(u),\quad \mathsf K_m=-4v^2a_m^2\ne0.
+\]
+The derivative is formal and $\mathsf K_m$ is the literal signed integer producer before field projection. Its canonical field remainder is $k_m=\Rem_p(\mathsf K_m)$. Set $\phi(x,y)=(\beta x,y)$, where $\beta$ has order three in $\F_p^\times$. The three canonical abscissae of a blind public point $P=(x,y)$ are
+\[
+x_i=\Rem_p(\beta^i x),\quad P_i=(x_i,y),\quad i=0,1,2,\qquad z=\Rem_p(x^3).
+\]
+No scalar index is supplied to public evaluation. To evaluate tests only, fixture scalars $d$ and the generator's order-three multiplier $\lambda$ produce
+\[
+ d_0=d,\quad d_1=\Rem_n(\lambda d),\quad d_2=\Rem_n(\lambda d_1),\qquad d_0+d_1+d_2=Q_d n,\ Q_d\in\{1,2\}.
+\]
+The canonical public tangent residues $t_i$ similarly satisfy $t_0+t_1+t_2=Q_t p$ with $Q_t\in\{1,2\}$. The uncomputed oracle-only correction is $\mu_G(P)=\mathbf 1[Q_d\ne Q_t]$. It is constant on all six $\{\phi^iP,-\phi^iP\}$ occurrences, but this definition does not evaluate $\mu_G$ from public data.
+
+\section{The exact integer secant--normalizer cross-cancellation}
+For regular source charts $x_i\ne u$, construct the public translated points $P_i\pm A$, and retain
+\[
+D_i=u-x_i,\qquad \Delta_i=x(P_i+A)-x(P_i-A).
+\]
+The v34 signed secant is the literal integer certificate
+\begin{equation}\label{eq:sec}
+ \boxed{\Delta_iD_i^2+4vy=q_i^{\rm sec}p.}
+\end{equation}
+It carries a complete signed integer quotient $q_i^{\rm sec}$; its two slopes also have separate Euclidean inversion and numerator QR witnesses. Multiply \eqref{eq:sec} by $va_m^2$ and substitute the \emph{unreduced} norm normalizer $\mathsf K_m=-4v^2a_m^2$:
+\begin{equation}\label{eq:cross}
+ \boxed{va_m^2\Delta_iD_i^2-y\mathsf K_m=(va_m^2q_i^{\rm sec})p.}
+\end{equation}
+Its integer remainder is exactly zero and its quotient is exactly $va_m^2q_i^{\rm sec}$. Summing the three labelled sources gives
+\begin{equation}\label{eq:triple}
+ \boxed{va_m^2\sum_{i=0}^{2}\Delta_iD_i^2-3y\mathsf K_m=va_m^2p\sum_{i=0}^{2}q_i^{\rm sec}.}
+\end{equation}
+This removes the repeated $4vy$ term without confusing the field-secant quotient with the oracle scalar quotient $Q_d$. Note that $D_i=u-x_i$ here, whereas the norm equation below uses $x_i-u$ to an \emph{odd} power. Those signs must not be identified.
+
+\section{Cubic-orbit polynomial norm and a second normalizer law}
+Define a generator-dependent source polynomial in a single sixfold-invariant argument,
+\[
+\mathcal T_m(Z):=\prod_{j=1}^m(Z-x_{[j]G}^{\,3}).
+\]
+For $x_0=x$, $x_1=\beta x$, $x_2=\beta^2x$ in the field, the three-root polynomial identity is
+\begin{equation}\label{eq:orbit}
+ \boxed{\prod_{i=0}^{2}F_m(x_i)=\mathcal T_m(z).}
+\end{equation}
+It holds as a polynomial identity followed by a canonical field QR projection, and is invariant under both $P\mapsto\phi P$ and $P\mapsto-P$. Differentiate \eqref{eq:orbit} at the \emph{known} anchor $x=u$. Since $F_m(u)=0$ is a simple labelled source occurrence,
+\begin{equation}\label{eq:derivative}
+ \boxed{3u^2\mathcal T'_m(u^3)=F'_m(u)F_m(\beta u)F_m(\beta^2u).}
+\end{equation}
+Therefore the old nonzero normalizer becomes the exact \emph{cubic-orbit} normalizer relation
+\begin{equation}\label{eq:knorm}
+ \boxed{\mathsf K_m F_m(\beta u)^2F_m(\beta^2u)^2=-4v^2[3u^2\mathcal T'_m(u^3)]^2}
+\end{equation}
+in $\F_p$ with a separate integer $p$-QR difference certificate. This is stronger than simply multiplying an unrelated norm by a known constant: it cross-cancels the source derivative against two independent endomorphism evaluations. The new cubic derivative can vanish when distinct source labels have the same endomorphism-orbit coordinate, even though $\mathsf K_m$ stays nonzero; its use as a divisor requires a separate nonzero certificate. All symbols on both sides are computable from the known generator, the factorized coefficient state, and $p$; none contains $d$.
+
+Let $H_m(X,Y)$ be the homogeneous v44--v47 producer
+\[
+ t=(X-u)^2,\quad W=uX(X+u)+14-2vY,\qquad H_m(X,Y)=\sum_{j=0}^m c_jW^jt^{m-j},\quad F_m(X)=\sum_{j=0}^m c_jX^j.
+\]
+The certified complementary norm is
+\begin{equation}\label{eq:norm}
+ N_m(X):=H_m(X,Y)H_m(X,-Y)=\mathsf K_m(X-u)^{2m-1}F_{2m}(X),\qquad Y^2=X^3+7.
+\end{equation}
+Take all three endomorphism sheets and apply \eqref{eq:orbit}:
+\begin{equation}\label{eq:master}
+ \boxed{\prod_{i=0}^{2}N_m(x_i)=k_m^3(z-u^3)^{2m-1}\mathcal T_{2m}(z)}\qquad\text{in }\F_p.
+\end{equation}
+Equation \eqref{eq:master} is the desired sixfold complementary-norm coefficient circuit. It uses one source polynomial, its exact normalizer, and the common cubic variable, with no unknown scalar and no three separate source-index atoms.
+
+\paragraph{Zero-safe source chart.} If $x_i=u$, equation \eqref{eq:sec} is not evaluated by inversion. The homogeneous circuit remains legal:
+\begin{equation}\label{eq:zero}
+ H_m(u,Y)=[2v(v-Y)]^m,\qquad H_m(u,-Y)=[2v(v+Y)]^m.
+\end{equation}
+At $Y=\pm v$ one factor has a typed zero and the other is a nonzero unit. The norm vanishes, and the polynomial $N_m(X)$ has order $2m$ at $X=u$ because $u$ is a simple root of $F_{2m}$. The scalar index of this exceptional known-source meeting is not silently treated as a regular quotient.
+
+\section{Independent validation and curve-dependent packet tests}
+\begin{center}\small
+\begin{tabular}{lrrrr}
+\toprule
+Curve & Derivative cuts & Homogeneous norm checks & Regular secant QR & Exceptional charts\\
+\midrule
+17-bit $p=65,647$ & 4 & 696 & 678 & 18\\
+18-bit $p=131,251$ & 4 & 696 & 678 & 18\\
+19-bit $p=262,153$ & 4 & 696 & 678 & 18\\
+secp256k1 & 4 & 696 & 678 & 18\\
+\midrule
+Total & 16 & 2,784 & 2,712 & 72\\
+\bottomrule
+\end{tabular}
+\end{center}
+The regular signed cuts reconstruct the complete integer quotients in \eqref{eq:sec} and \eqref{eq:cross}, not just field residues. The forced exception fixtures $P=\pm[m]G$ are checked by \eqref{eq:zero} before any inverse is attempted. The cubic-orbit and derivative equalities were also separately checked against source-root products. No identity failures were observed.
+
+For prediction, a bounded public packet was built for each $m\in\{1,2,4,8\}$. It records selected signed secant quotient heads, slope-quotient signs, the three-root norm coefficients $\mathcal T_m(z),\mathcal T_{2m}(z)$, quadratic-character bits, and eight-bin QR reports of $k_m\mathcal T_m(z)$ and its inverse-scaled counterpart. Full integer quotients are retained during production, then a declared finite packet is projected \emph{before} classification. To prevent hidden orientation choices, each sixfold orbit is evaluated at the canonical public sheet $x=\min\{x,\beta x,\beta^2x\}$ and $y=\min\{y,p-y\}$; the fixture scalar does not select the reported sheet.
+
+On the exhaustive 17-bit group there are 10,862 sixfold orbits. Four are exceptional for the selected regular anchors; the remaining 10,858 were tested. The original $G$ results were:
+\begin{center}\small
+\begin{tabular}{p{2.85in}rr}
+\toprule
+Bounded public QR packet & Distinct packet words & Conflicting correction words\\
+\midrule
+$m=1$: three normalized cubic coefficients &128&128\\
+$m=1$: secant heads + normalized cubic coefficients &768&762\\
+$m=1,2$: joined secant and norm QR heads &3,279&1,812\\
+$m=1,2,4$: coarse joined cubic norm QR &3,806&2,232\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example, with the first and second anchor sources at $G$, the public packet $(-2,1,6,-1,1,3)$ occurs for both canonical points $(7580,16744)$ and $(34103,936)$, while the private-index audit assigns their correction labels $0$ and $1$. Thus that packet is not a sufficient state, independently of any machine-learning classifier. Exhaustive tests with the alternative generators $2G$ and $17G$ also produce same-packet/opposite-label counterexamples for every displayed packet family.
+
+A 64/128-leaf decision tree trained separately on each curve did not demonstrate reliable held-out prediction. With 128 leaves, the observed accuracies were $49.71\%$ (exhaustive 17-bit orbit representatives), $48.90\%$ (18-bit sample), $51.63\%$ (19-bit sample), and $48.15\%$ (1,800 secp256k1 queries). Each sample is balanced close to one half. Larger high-entropy packets can distinguish all tested 17-bit representatives, but that is not a bounded transition or a rule that evaluates the unknown scalar carry; it is compatible with an expensive orbit-index lookup.
+
+\section{Direct failure of tested bounded coefficient-state transitions}
+Because the objective is a transition rather than merely a classifier, we separately checked whether the same bounded packet at width $m$ determines its packet at width $2m$ for a fixed public $P$. For the six-component joined signed-secant/cubic-norm QR packet, the exhaustive 17-bit result is:
+\begin{center}\small
+\begin{tabular}{lrrr}
+\toprule
+Generator & $1\to2$ nonfunctional states & $2\to4$ nonfunctional states & $4\to8$ nonfunctional states\\
+\midrule
+$G$ & $768/768$ & $768/769$ & $1,296/1,449$\\
+$2G$ & $768/768$ & $1,305/1,463$ & $769/771$\\
+$17G$ & $871/1,109$ & $1,491/1,534$ & $768/772$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The numerator counts parent words with at least two distinct actual successor words. In particular, for $G$ the same parent packet $(-1,1,0,1,7,4)$ occurs at public canonical points $(10670,7312)$ and $(4051,26460)$, but the outgoing width-two packets are respectively $(-1,1,0,1,7,2)$ and $(-1,0,0,1,3,2)$. The oracle fixture indices are $9$ and $22$, and neither is used by the state producer. This is an exact counterexample to a closed $m\mapsto 2m$ transition on \emph{that particular packet}, not a negative theorem about all future, richer QR states.
+
+\section{A limited exact obstruction and the next attachment}
+\begin{proposition}[Curve-specific rational-degree obstruction]
+On the complete 17-bit curve, the correction $\mu_G$ takes value $0$ on exactly $5,510$ cubic-coordinate orbits and $1$ on $5,352$. If $A(Z)/B(Z)$ is a single rational function, defined at every such cubic coordinate, and equals the correction on all $10,862$ points, then
+\[
+\boxed{\max\{\deg A,\deg B\}\ge 5,510.}
+\]
+\end{proposition}
+\begin{proof}
+$A$ vanishes at all $5,510$ distinct zero-labelled coordinates. Since the correction is not constantly zero, $A$ is a nonzero polynomial, so $\deg A\ge5,510$. Independently, $A-B$ vanishes at $5,352$ distinct one-labelled coordinates, and cannot be the zero polynomial because there are also zero labels and $B$ is nonzero at every tested coordinate. Both are ordinary finite-root bounds over $\F_p$.
+\end{proof}
+This does \emph{not} exclude a piecewise exact QR algorithm, multiple quotient cases, adaptive coefficient-state recursion, or preprocessing. It does explain why the present closed cubic polynomial norm does not automatically make the hidden bit a low-degree rational function.
+
+\paragraph{Status and next test.} We have closed the entire curve-specific, signed, sixfold norm/normalizer producer and have exact full quotients for the secant cross-cancellation. The remaining interface is a \emph{publicly generated bounded QR transition} that predicts the hidden scalar correction $\mu_G$, rather than retaining a unique high-entropy identifier for each orbit. The next test should compose adjacent normalizer-cancelled cubic packets at $m\mapsto2m$ and require deterministic finite future equivalence of their quotient heads. It must account for every exceptional chart, generator choice, and full QR carry rather than merging field and scalar quotient types.
+
+\paragraph{Reproducibility.} The two accompanying Python audits use the project curve fixtures and prior $v34$ and $v44$--$v47$ identities. Each separates public point input from private fixture labels. Machine-readable JSON records counterexamples, per-family results, and the complete 17-bit orbit count.
+\end{document}

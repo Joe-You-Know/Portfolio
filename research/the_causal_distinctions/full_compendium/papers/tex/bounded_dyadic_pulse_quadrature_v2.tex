@@ -1,0 +1,99 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.92in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,xcolor,hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue}
+\newtheorem{theorem}{Theorem}
+\newtheorem{remark}{Remark}
+\newcommand{\QR}{\operatorname{QR}}
+\title{A Fixed-Width Quadrature Lift of the Dyadic QR Pulse Response\\\large Exact Two-Level Haar Phase Transport with Source Provenance}
+\author{Causal Mathematics --- computational construction note}
+\date{23 October 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We extend the bounded dyadic net-pulse and first Haar transfer by one internal two-channel phase coordinate. Five dyadic quarter-boundary samples encode the signed QR pulse of each quarter-block exactly, and can be advanced to twice the source width using two newly evaluated orbit nodes and one public displacement doubling. Four quarter-block signed carries are recovered by an integral Haar synthesis. Four curve controls confirm the identity and constant per-update QR counts. The construction does not recover each interior one-step pulse or solve a discrete logarithm.
+\end{abstract}
+\section{The native QR phase}
+Let $G$ be the fixed elliptic generator, $P_j=[j]G$, and fix an integer base $B=2^kp$ selected independently of the source labels. The unreduced generator-neighbor producers $N_x(P),N_y(P)$ are as in the preceding bounded pulse note. Their \emph{full integer} QR pairs are
+\[
+ N_\ell(P)=B Q_\ell(P)+R_\ell(P),\qquad 0\leq R_\ell(P)<B,\quad \ell\in\{x,y\}.
+\]
+Keep both the signed relative quotient $D(P)=Q_x(P)-Q_y(P)$ and the signed fine residual $U(P)=R_x(P)-R_y(P)$, so that
+\[
+ N_x(P)-N_y(P)=B D(P)+U(P),\qquad -B<U(P)<B.
+\]
+This is an integer identity, not a field-only projection; its quotient witnesses are retained. A one-step relative pulse has parity equal to the remainder obtained by dividing $D(P_{j+1})-D(P_j)$ by $2$.
+
+\section{The five-node phase quadrature}
+Fix source $s$, width $h$ divisible by $4$, and let $H=[h]G$. Retain only the five quarter nodes
+\[
+ Z_i=P_{s+ih/4},\qquad D_i=D(Z_i),\qquad U_i=U(Z_i),\qquad i=0,1,2,3,4.
+\]
+The four quarter-block signed carries are $c_i=D_{i+1}-D_i$. Define the original total and first Haar response and the \emph{additional internal phase quadrature} by
+\begin{align*}
+ N&=D_4-D_0, & \mathcal H&=2D_2-D_0-D_4,\\
+ \Phi_L&=2D_1-D_0-D_2, & \Phi_R&=2D_3-D_2-D_4.
+\end{align*}
+The fine remainder sub-band quadrature is independently retained as
+\[
+ \Psi_L=2U_1-U_0-U_2,\qquad \Psi_R=2U_3-U_2-U_4.
+\]
+Thus $(\Phi_L,\Phi_R)$ is a two-component internal response: it measures the local contrast of the two quarter-block carries in each half. No equality between scalar-index differences and ordinate differences is asserted.
+
+\begin{theorem}[Integral synthesis of the four quarter-block pulses]
+The old aggregate $(N,\mathcal H)$ together with the new internal response $(\Phi_L,\Phi_R)$ uniquely determines the four signed quarter-block carries:
+\[
+\begin{split}
+ c_0&=\frac{N+\mathcal H+2\Phi_L}{4},\quad
+ c_1=\frac{N+\mathcal H-2\Phi_L}{4},\\
+ c_2&=\frac{N-\mathcal H+2\Phi_R}{4},\quad
+ c_3=\frac{N-\mathcal H-2\Phi_R}{4}.
+\end{split}
+\]
+All four divisions are exact integer QR with zero remainder. The four quarter-block pulse parities are the four remainders of $c_i$ on division by $2$.
+\end{theorem}
+\begin{proof}
+Write $c_0+c_1=D_2-D_0$ and $c_2+c_3=D_4-D_2$. Their sum is $N$, and their difference is $\mathcal H$. Within each half, $c_0-c_1=\Phi_L$ and $c_2-c_3=\Phi_R$. Solving these four \emph{integer difference} relationships gives the displayed formulas, with exact divisibility inherited from the source QR construction. The parity of a sum of consecutive one-step quotient jumps equals the parity of its telescoped signed carry.
+\end{proof}
+
+\section{Bounded dyadic transport}
+The phase state includes $(Z_0,Z_1,Z_2,Z_3,Z_4)$, their five $D,U$ packets, and the dyadic displacement $H=[h]G$. For the doubled interval $2h$, the updated quarter nodes are
+\[
+\boxed{\quad
+ (Z'_0,Z'_1,Z'_2,Z'_3,Z'_4)
+ =\bigl(Z_0,\,Z_2,\,Z_4,\,Z_2+H,\,Z_4+H\bigr),
+ \qquad H'=H+H.\quad}
+\]
+Exactly two node coordinates and their producer packets are new; the first three are reused. In particular the next left internal response is the old first Haar contrast:
+\[
+ \Phi'_L=2D_2-D_0-D_4=\mathcal H,\qquad
+ \Phi'_R=2D(Z_2+H)-D_4-D(Z_4+H).
+\]
+Computing $\Phi'_R$ requires just \emph{one additional interior node evaluation} beyond the original bounded endpoint operator. No intermediate interval sources are enumerated. Every dyadic update uses three elliptic group operations (two additions and one doubling), two pairs of raw producer evaluations, and eight explicit integer quotient/remainder extractions. The precise tracked finite-field reductions range from 19 to 20 in the test harness. Costs of variable-length integer arithmetic and internal extended-Euclidean iterations in field inversions are not included in these counts.
+
+\begin{remark}[Scope of ``prediction'']
+The phase quadrature recovers the signed \emph{aggregate} carry and pulse parity of each of four quarter-blocks from five boundary samples, in work independent of $h$. It does not determine how many flips or their timings occurred \emph{inside} a quarter-block. The extra node is calculated from public generator arithmetic, not inferred solely from the first eight observed parity symbols. It does not determine the unknown scalar position of an arbitrary public point.
+\end{remark}
+
+\section{Independent computational audit}
+The code \texttt{audit\_quadrature\_dyadic\_pulse\_QR.py} tests the exact synthesis, the generator-relative dyadic update, integer fine-residual quadrature, independent scalar-multiplication coordinates, and direct source walks over short intervals. Control curves: three supplied small prime-order curves (17, 18, and 19 bits) and secp256k1. Each used three fixed bases $8p,32p,128p$ and seven starting positions.
+
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Curve & Dyadic merges & Independent node checks & Field QR/update & Integer QR/update\\
+\midrule
+17-bit & 210 & 1050 & 19--20 & 8\\
+18-bit & 210 & 1050 & 19--20 & 8\\
+19-bit & 210 & 1050 & 19--20 & 8\\
+secp256k1 & 189 & 945 & 19--20 & 8\\
+\bottomrule
+\end{tabular}
+\end{center}
+No discrepancies were observed. For the user-specified target $32\leq d<64$ with fixed $B=32p$, the four successive eight-step quarter-block pulse parities were, respectively: 17-bit $(1,0,1,0)$, 18-bit $(1,0,1,1)$, 19-bit $(1,0,0,1)$, and secp256k1 $(1,0,0,1)$. These agree with independent source walks, whose actual flip counts were $(5,4,3,4)$, $(5,2,5,5)$, $(5,2,4,5)$ and $(5,6,2,3)$. Thus the operator determines the parity of those counts, not the counts themselves.\par\medskip
+As a nonuniqueness check of the \emph{old coarse binary information}, on the 17-bit curve at width $32$ and base $32p$, source starts $s=3$ and $s=5$ both have endpoint/midpoint relative quotient parities $(1,0,1)$, while their four quarter-block parity words are respectively $(1,0,0,1)$ and $(1,0,1,0)$. The internal quadrature separates these two concrete orbit blocks. This example is a collision of \emph{coarse binary} states, not of the full signed endpoint/Haar integer values.
+
+\section{Consequence}
+The four quarter-block responses are now available with $O(1)$ field operations \emph{per dyadic scale} and $O(\log h)$ aggregate work from a seeded four-source base state. The next unresolved challenge is an exact fixed-width source constraint linking these quarter responses to an unknown public point's source-half label, or a separately justified compact law for the interior pulses themselves. Neither follows merely from Haar synthesis.
+\end{document}

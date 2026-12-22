@@ -1,0 +1,704 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,xcolor}
+\usepackage[margin=1in]{geometry}
+\definecolor{sea}{HTML}{006D69}
+\usepackage[colorlinks,linkcolor=sea,urlcolor=sea]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\theoremstyle{definition}
+\newtheorem{principle}[theorem]{Principle}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\setlength{\emergencystretch}{4em}
+\setcounter{tocdepth}{1}
+\raggedbottom
+\title{\sffamily\color{sea}Constructive Zero, Reflection and the Critical Half}
+\author{Joseph Fredrickson\\\small Causal Mathematics $\cdot$ Integrated research edition}
+\date{\small December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+When can vanishing of a scalar certify closure of the construction that produced it? We examine two ways of retaining more information about a zeta calculation. A paired radial construction retains the two contributions exchanged by reflection. A division into three lanes retains the source positions of summands. The first construction gives an exact conditional route from balance to the critical half. The second identifies a specific quantity discarded by summation. We prove the criterion for recovering a decision from a report, exhibit an off-centre cancellation in a symmetric finite model and distinguish the reported numerical evidence from the analytic implication required for the classical Riemann hypothesis.
+\end{abstract}
+
+\tableofcontents
+
+\section{What has vanished?}
+
+A zero reading answers a question about a particular comparison. A matching can exhaust both collections while leaving a complete list of pairs. A division can end with no unassigned units while retaining every completed group. In the latter example the record
+\[
+    A=BQ+R,\qquad B>0,\quad 0\leq R<B
+\]
+allows reconstruction of the dividend. A report of $R=0$ alone allows infinitely many dividends for a fixed $B$. It certifies exact divisibility and leaves the number of completed groups undetermined. Primitive Constructive Logic (PCL) calls attention to the type of the zero and the evidence that licenses it [Z, Sections 3--4].
+
+
+\subsection{Identity, absence and typed closure}
+A construction starts from distinguishable occurrences, admissible joins and a comparison rule. Iterating a join produces a whole number of occurrences. A carrier specifies the admitted objects and the equality used when comparing them. A member, including a member denoted by zero, can be selected as an argument of the operations that accept that carrier. Even the empty set is a member of its singleton. Consequently a report of empty membership has a formal representative. No premise that every representative has positive measure enters this argument.
+
+In an additive carrier with a two-sided identity, any two proposed identities $e,f$ obey $e=e+f=f$. Distinct certificates of exact cancellation may therefore map to the same identity. The symbols $0_{\rm change},0_{\rm boundary},0_{\rm source}$ answer different questions. For instance an unchanged nonempty stock has zero net change and a positive inventory. In an operator grammar, applying a transformation followed by its declared inverse may restore the initial state. A coincidence between two displayed coordinates certifies such restoration only if those coordinates distinguish every state needed by the operator.
+
+\subsection{Recovering a ratio}
+For the integer division above, choose the largest whole $Q$ with $BQ\le A$. The set of candidates contains zero and has upper bound $A$ for integer $B\ge1$. Maximality gives $R=A-BQ<B$. If another valid quotient were larger, its whole blocks alone would exceed $A$, proving uniqueness. Preserve the quadruple $(A,B,Q,R)$. The divisions
+\[
+ 1=2(0)+1,\quad 1=3(0)+1,\quad 5=2(2)+1,\quad 6=2(3)+0
+\]
+show respectively that a common remainder misses the reference, a common reference misses the quotient, and a closed remainder still names its operation. A ratio compares whole counts by cross multiplication. A change from $(A,B)$ to $(kA,kB)$ for positive integer $k$ gives the same ratio, while retaining different source populations. The inverse problem of recovering the original counts from that ratio needs the scale.
+
+
+The choice of reference also matters. A triangle formed by cutting a reference square along a diagonal can be compared with its complementary triangle by an exact matching. One may retain the two pieces and the reference square before assigning either piece area $1/2$ in square units. This example from the geometric argument of [Z, Sections 5--6] separates equality of pieces from the convention used to report their sizes. Likewise, a positive contribution at each finite resolution can have zero limiting value. For example, $1/n>0$ for each positive integer $n$, yet for every $\epsilon>0$ all $n>1/\epsilon$ give $1/n<\epsilon$. To exclude vanishing in the limit by a lower bound one needs a bound that survives refinement.
+
+
+
+\subsection{Removing whole squares and retaining the diagonal}
+Revision 4 [M, Sections 7.2--7.4] gives a finite experiment in which
+a limiting equality can be separated from the equalities that
+already hold at each stage. Let \(G(a,b)\) be the ordered pairs
+of positions in two lists of lengths \(a,b\). For \(b>0\), write
+\(a=qb+r\), \(0\le r<b\). Cut the first list into \(q\) successive
+blocks of length \(b\) and a tail of length \(r\). Pairing each
+block with the second list yields
+\[
+ G(a,b)\cong\bigsqcup_{j=1}^q G_j(b,b)\ \sqcup\ G(r,b),
+ \qquad ab=qb^2+rb.
+\]
+The subscript keeps equal squares distinct. When \(r>0\), transpose
+the strip and repeat with divisor \(r\). Each positive divisor
+strictly decreases, so integer input terminates. For \(a=13,b=5\),
+the successive records are \(13=2(5)+3,\ 5=1(3)+2,\ 3=1(2)+1\)
+and \(2=2(1)+0\). The original 65 cells are accounted for by
+\(2(25)+9+4+2(1)\). A null divisor offers no square extraction.
+It leaves the original dividend available for the indexed
+non-invocation report, without assigning a ratio to it.
+
+On \(G(m,m)\), partition the cells according as the first index
+exceeds, equals or falls below the second. Transposition is an
+explicit bijection of the two strict regions and fixes the \(m\)
+diagonal cells. Thus each strict region has \(m(m-1)/2\) members.
+The normalized reports are \(1/2-1/(2m)\) on each side and
+\(1/m\) on the diagonal. More generally if an involution pairs
+the two sides outside a retained boundary of \(b_m\le K m\)
+cells, each paired share differs from one half by
+\(b_m/(2m^2)\le K/(2m)\). For requested error \(\epsilon>0\),
+choose an integer \(m>K/(2\epsilon)\). This supplies a finite
+refinement certificate. The boundary can grow in absolute size
+while its relative contribution approaches zero.
+
+The same representation separates multiplication from scalar
+reporting. For \(z=a+ib\) and \(w=c+id\) with integral coordinates,
+form four grids with side lengths given by the absolute values of
+the respective inputs. Attach signs by orientation. The real channel
+joins the \(ac\) packet and the reversed \(bd\) packet. The imaginary
+channel joins \(ad\) and \(bc\). Projection gives
+\((ac-bd)+i(ad+bc)\). For \(z=w=1+i\), two distinct unit
+packets cancel on the real channel while the imaginary channel
+reports two. Comparing just the real coordinate cannot certify
+closure of the whole calculation.
+
+\subsection{Fixed contributions and changing units}
+A closed region of positive planar area with a straight polygonal boundary needs three noncollinear vertices. Two span at most a line and three noncollinear vertices enclose a triangle of area half the absolute determinant of two edge vectors. A square cut along a diagonal supplies a congruent pair. Equilateral shape would be a further assumption. The two-to-one comparison uses congruence and closure without requiring an equilateral half-square.
+
+Let every positive completed $X$ contain $N_X\ge1$ copies of a primitive $P$ plus an admissible residual of nonnegative measure. If the report is additive with $\mu(P)=p>0$ fixed, then $\mu(X)\ge p$. Taking tolerance $p/2$ excludes convergence of positive completed objects to zero. The conclusion changes for a sequence of normalized reports $\mu(P)/B_j$ as the denominators grow. Indeed for any positive tolerance $\epsilon$ it suffices that $B_j>p/\epsilon$. This calculation locates the change in the reference and leaves the underlying occurrence intact.
+
+
+\section{A criterion for recovering a decision}
+
+Fix a domain $D$ of admissible constructions, a report $p:D\to Y$ and a question $C:D\to\{0,1\}$. The fiber over $y$ consists of all admissible constructions with report $y$. By [Z, Section 7], an exact decision rule $c:p(D)\to\{0,1\}$ with $C=c\circ p$ exists precisely when
+\[
+       p(d)=p(e)\ \Longrightarrow\ C(d)=C(e)
+       \qquad(d,e\in D).
+\]
+Indeed, applying $c$ to equal reports proves necessity. Conversely, assign to each attained report the unique answer shared by all its representatives. Existence follows from attainment and uniqueness follows from the displayed implication. This gives a function on the image. An effective implementation must additionally supply a way to compute that function.
+
+Two claims concerning zero have different tests. To refute the implication $p(d)=0\Rightarrow C(d)=1$, a single admissible $d$ with report zero and answer zero suffices. To refute the existence of \emph{any} decision rule one needs two admissible representatives of one report with different answers. A fiber on which every answer is negative defeats the proposed positive implication while admitting a constant negative rule. This distinction governs the interpretation of the three-lane example below.
+
+
+\subsection{The operator being tested}
+A complete ledger records the input domain, source indices, weights, transformations, paired inverse obligations, remainders, boundary terms, observation scale and output projection. A closure judgment tests the fields declared by the operator. For example, a pair of traces with one incoming and one outgoing unit each can both have vanishing net displacement. If the second unit belongs to a different source in only one trace, the test of return to the originating source distinguishes them. Declaring closure to mean zero displacement before testing whether displacement determines return would make the argument circular.
+
+We now construct two evaluators on their domains. In the following sections the attenuation $\mathcal A$ corresponds to $\sigma$ and the orientation rate $\Omega$ to $t$ in the usual coordinate $s=\sigma+it$. A compiler is a rule from the recorded operations to their conventional real or complex values. The finite logarithm $L_b(n;\rho)$ retains its base and requested precision. In conventional coordinates one uses $\log n$ and $e^{-s\log n}$. The notation $\sqcup$ denotes adjoining records with their labels intact.
+\section{Finite construction of the zeta source report}
+
+\begin{principle}[Zeta-domain status]
+The ordinary statement $s\in\mathbb C$, the glyph $n^{-s}$, and later real-part or complex-zero notation belong to the conventional coordinate compiler, not to the primitive PCL layer.  PCL first retains the finite source transformation and only then permits those scalar shadows conditionally.  No claim in this part establishes a completed complex domain as a primitive totality.
+\end{principle}
+
+\subsection{One transformed source term}
+
+Let $n$ be a positive finite source-count report and let
+\[
+\Sigma=(\mathcal A,\Omega)
+\]
+carry a finite attenuation instruction $\mathcal A$ and a finite orientation-rate instruction $\Omega$.  At requested resolution $\rho$, construct
+\[
+\mathcal T_n[\Sigma;\rho]
+=
+\bigl(n,\mathcal L_b(n;\rho),M_n,\Phi_n,\Gamma_n\bigr),
+\]
+where $M_n$ is the finite attenuation-magnitude report, $\Phi_n$ is the finite cyclic-orientation report, and $\Gamma_n$ retains source and construction lineage.
+
+The conventional expression $n^{-s}$ is admitted only after the complex coordinate compiler has been proved to preserve these fields for the property under study.
+
+\subsection{Finite source-preserving zeta aggregation}
+
+For a positive finite stage $N$, define the retained term ledger
+\[
+\mathfrak D_N[\Sigma;\rho]
+=
+[\mathcal T_1,\ldots,\mathcal T_N]
+\]
+and its primitive aggregation
+\[
+\mathfrak J_N[\Sigma;\rho]
+=
+\mathcal T_1\sqcup\cdots\sqcup\mathcal T_N.
+\]
+Joining occurs before cancellation or coordinate projection.  Equal projected term values at different source indices remain different occurrences.
+
+Let $\mathcal K$ be the declared finite orientation-closure grammar already constructed from opposing pairs, triangular closures, and lawful finite ring closures.  Define
+\[
+\mathfrak C_N
+=
+\operatorname{Norm}_{\mathcal K}(\mathfrak J_N),
+\]
+retaining every closure matching and every unmatched residual.
+
+When the complex coordinate compiler is applied, write
+\[
+\Pi_\rho(\mathfrak C_N)=(X_N,Y_N).
+\]
+Only then may the scalar shorthand
+\[
+\zeta_{N,\rho}(s)=X_N+\mathbf iY_N
+\]
+be used.
+
+\subsection{Resolution-certified Dirichlet convergence for attenuation greater than one}
+
+Suppose the attenuation instruction contains a finite positive gap certificate
+\[
+\mathcal A\ge 1+\Delta,
+\qquad
+\Delta>0.
+\]
+Partition the source indices into finite dyadic blocks
+\[
+B_j=[2^j,2^{j+1}-1].
+\]
+Every block contains $2^j$ whole source indices, and every term in $B_j$ has magnitude bounded by the finite power report
+\[
+(2^j)^{-(1+\Delta)}.
+\]
+Hence the positive magnitude of the whole block satisfies
+\[
+\operatorname{Mag}(B_j)
+\le
+2^j(2^j)^{-(1+\Delta)}
+=2^{-j\Delta}.
+\]
+Set $c=2^{-\Delta}$, so $0<c<1$.  Any finite later block sequence obeys the finite geometric bound
+\[
+c^J+c^{J+1}+\cdots+c^K
+=
+c^J\frac{1-c^{K-J+1}}{1-c}
+<\frac{c^J}{1-c}.
+\]
+Given a positive finite resolution $\rho$, the QR logarithm/power-shell compiler constructs a finite $J$ with
+\[
+\frac{c^J}{1-c}<\rho.
+\]
+Then
+\[
+N_\rho=2^J-1
+\]
+is a finite convergence witness for every later finite stage.  This proves resolution-certified convergence without performing an infinite addition.
+
+\subsection{Constructive divergence boundary}
+
+The individual-term test immediately excludes attenuation $\mathcal A\le0$, because the magnitude of the newly joined term does not become smaller than every positive resolution.
+
+For $0<\mathcal A\le1$, fix a sufficiently narrow finite orientation sector with positive projection floor $\lambda>0$.  Choose finite whole counts $u,v>0$ such that the multiplicative window ratio $1+u/v$ keeps the orientation change inside that sector.  For any sufficiently large finite $N$, divide
+\[
+u N=vQ_N+R_N,
+\qquad
+0\le R_N<v,
+\]
+and set $M_N=N+Q_N$.  The finite block $N+1,\ldots,M_N$ stays inside the selected orientation sector and contains at least a positive constant multiple of $N$ terms.  Its directed aggregate therefore has a finite lower bound
+\[
+D_N\ge C N^{1-\mathcal A}
+\]
+for a fixed positive report $C$ determined by the sector and window.
+
+If $0<\mathcal A<1$, this lower bound does not vanish and eventually grows; if $\mathcal A=1$, it remains at least $C>0$.  Thus there is a positive finite resolution $\rho<C$ for which no proposed finite tail witness succeeds.  The failure packet
+\[
+\mathcal D_{\rm fail}
+=(\mathcal A,\Omega,\rho,N,u,v,Q_N,R_N,D_N)
+\]
+is retained as part of the Dirichlet-source report.
+
+\begin{theorem}[Dirichlet source boundary]
+Under the declared magnitude and orientation compiler, the original Dirichlet source construction is resolution-certified convergent for attenuation strictly greater than one and has explicit finite nonconvergence witnesses at and below one.
+\end{theorem}
+
+\section{A distinct paired continuation route}
+
+\subsection{Finite eta-source pairing}
+
+Define the finite paired source packet by an explicit opposing-role instruction, whose later signed coordinate shadow is alternating subtraction:
+\[
+\Delta_k(\Sigma)
+=
+\operatorname{PairOpp}
+\bigl(\mathcal T_{2k-1}[\Sigma],\mathcal T_{2k}[\Sigma]\bigr)
+\]
+and finite paired stage
+\[
+\mathfrak E_K[\Sigma]
+=
+\Delta_1\sqcup\cdots\sqcup\Delta_K.
+\]
+For a fixed finite input instruction, the local finite logarithm/exponential compiler gives a finite response bound of the form
+\[
+\operatorname{Mag}(\Delta_k)
+\le
+C_\Sigma k^{-(\mathcal A+1)}.
+\]
+Therefore the paired source rule has a positive-tail convergence certificate whenever $\mathcal A>0$.
+
+
+For the analytic report the estimate follows by writing the difference as $s\int_{2k-1}^{2k}u^{-s-1}\,du$. Its magnitude is at most $|s|(2k-1)^{-\sigma-1}$ for $\sigma>0$. For the earlier divergence test one may take a window ratio $1+u/v$ with $|t|\log(1+u/v)<\pi/3$. Projection onto the direction at the beginning of the window has floor $1/2$. For $N\ge2v/u$ the quotient satisfies $Q_N\ge uN/(2v)$, giving the explicit constant $C=u(1+u/v)^{-\sigma}/(4v)$.
+
+
+\subsection{Exact finite overlap with the Dirichlet stages}
+
+Let $D_N(s)$ denote the scalar coordinate shadow of the finite Dirichlet stage when that projection is lawful.  The finite paired shadow satisfies the exact identity
+\[
+E_K(s)
+=
+D_{2K}(s)-2^{1-s}D_K(s).
+\]
+This is a finite source reindexing identity: separate the odd and even source indices and compile the even terms by their common finite factor.  No limiting argument is needed to establish the stage identity.
+
+On attenuation greater than one, both Dirichlet stages have resolution certificates.  Therefore the exact finite identity yields the overlap theorem
+\[
+\eta(s)=\bigl(1-2^{1-s}\bigr)\zeta_D(s)
+\]
+as equality of projected evaluators on that shared domain.
+
+For $0<\mathcal A<1$, the original Dirichlet report retains its nonconvergence certificate, while the paired report converges.  Since the magnitude of $2^{1-s}$ differs constructively from the unit magnitude in this strip, the denominator report $1-2^{1-s}$ is separated from zero and the continued evaluator
+\[
+\zeta_{\eta}(s)
+=
+\frac{\eta(s)}{1-2^{1-s}}
+\]
+is defined by a distinct source route.  It is not the value of the divergent Dirichlet termwise construction.
+
+\begin{principle}[No retroactive convergence]
+Agreement of the eta continuation with the Dirichlet evaluator on the overlap does not rewrite the divergent Dirichlet source report outside that overlap.  The two routes remain distinguishable construction ledgers even where their scalar coordinate shadows agree.
+\end{principle}
+
+\section{Finite reflection compiler before completed symmetry}
+
+\subsection{Finite Gaussian source packets}
+
+For a positive finite scale report $x$, whole cutoff $M$, and finite exponential evaluator, define
+\[
+g_x(n)=\operatorname{Exp}(-\pi x n^2)
+\]
+and the finite symmetric packet
+\[
+\Theta_M(x)
+=
+g_x(0)+\sum_{n=1}^{M}\bigl(g_x(n)+g_x(-n)\bigr).
+\]
+The displayed negative index is an orientation/source label for the finite symmetric source packet; it does not require a completed set of all integers.  Also define
+\[
+\Psi_M(x)=\sum_{n=1}^{M}e^{-\pi n^2x}
+\]
+as the later scalar shorthand of the positive-side packet.
+
+\subsection{Finite Fourier--Gaussian bridge certificate}
+
+This subsection deliberately enters a conventional real/orientation coordinate compiler.  Every negative coordinate and Fourier phase appearing below is a coordinate shadow of retained mirrored source roles and finite transition ledgers; it is not primitive signed or complex existence.
+
+Use a finite balanced two-boundary cell with a retained center role.  After entering the conventional signed ratio-coordinate compiler, this cell may be normalized and displayed as
+\[
+-\frac12\le u\le\frac12.
+\]
+The endpoint glyphs are coordinate shadows of the balanced whole-cell construction; no primitive half-occurrence or negative count is introduced.  In that compiler construct
+\[
+G_{M,x}(u)
+=
+\sum_{n=-M}^{M}e^{-\pi x(n+u)^2}.
+\]
+The source ledger actually retains a center occurrence and $M$ mirrored left/right source pairs; the signed labels are only the conventional coordinate names of those mirror roles.  Gaussian evenness gives the exact finite boundary closure
+\[
+G_{M,x}(-1/2)=G_{M,x}(1/2).
+\]
+
+For each whole frequency label $k$ in a finite range, form the finite coefficient
+\[
+C_{M,k}(x)
+=
+\int_{-1/2}^{1/2}G_{M,x}(u)\,\mathcal O_{-k}(u)\,du,
+\]
+where $\mathcal O_{-k}$ is a finite orientation compiler and the usual exponential phase is only its conventional coordinate shadow.  A finite change of variable in each of the $2M+1$ source cells joins the pieces exactly into
+\[
+C_{M,k}(x)
+=
+\int_{-L}^{L}e^{-\pi xt^2}\mathcal O_{-k}(t)\,dt,
+\qquad
+2L=2M+1.
+\]
+The whole relation $2L=2M+1$ is retained; the conventional coordinate compiler may abbreviate it by $L=M+1/2$.
+
+The finite Gaussian normalization and integration-by-parts ledger produce
+\[
+C_{M,k}(x)
+=
+x^{-1/2}e^{-\pi k^2/x}+\varepsilon_{M,k}(x),
+\]
+with an explicit finite endpoint bound.  For every finite frequency cap $K$, the residual can be bounded uniformly using the Gaussian endpoint factor $e^{-\pi xL^2}$ and the retained finite integration certificate.
+
+Reconstruct the center with the finite positive Fej\'er stage
+\[
+F_{K,M,x}(0)
+=
+\sum_{k=-K}^{K}
+\left(1-\frac{|k|}{K+1}\right)C_{M,k}(x)
+\]
+and retain the reconstruction residual $E_F$.  Releasing the finite Fej\'er weights on a smaller reflected cutoff $H<K$ and retaining both the weight defect and reflected Gaussian tail yields
+\[
+\boxed{
+\Theta_M(x)
+=
+x^{-1/2}\Theta_H(1/x)+E_P,
+\qquad
+|E_P|<\eta.
+}
+\]
+For every requested positive finite $\eta$, the cutoffs and finite partitions are chosen constructively until this inequality is certified.  The usual theta reciprocal-scale identity is therefore a later zero-residual projection of a finite bridge rule, not an actually completed infinite sum.
+
+
+\subsection{Controlling the Fourier residuals}
+Here is an explicit justification in the ordinary analytic coordinates. Write $g(t)=e^{-\pi xt^2}$. The full transform $F(y)=\int_{\mathbb R}g(t)e^{-2\pi iyt}\,dt$ has derivative $F'(y)=-2\pi y F(y)/x$, by integration by parts using $g'=-2\pi xtg$. The initial value $F(0)=x^{-1/2}$ follows by squaring the positive Gaussian integral and integrating in polar coordinates. Thus $F(y)=x^{-1/2}e^{-\pi y^2/x}$. Truncation at $L$ costs at most
+\[
+ 2\int_L^\infty e^{-\pi xt^2}dt\le
+ \frac{e^{-\pi xL^2}}{\pi xL}.
+\]
+This bounds the error uniformly in frequency. The infinite periodization converges uniformly on the central cell by the same tail comparison. Its Fourier coefficients are $F(k)$. The Gaussian coefficients are absolutely summable and the continuous periodization equals its Fourier series by FejÃ©r convergence. For any finite cap the loss relative to that sum at the center is bounded by
+\[
+ 2\sum_{k>K} F(k)+\frac{2}{K+1}\sum_{k=1}^K kF(k)
+ +(K+1)\frac{e^{-\pi xL^2}}{\pi xL}.
+\]
+The last multiplier is the sum of the triangular frequency weights. Choose $K$ before $M$. The first two terms tend to zero because even the first absolute moment converges. The Gaussian bound then controls the last. On a compact positive scale interval one may use its extreme scales to get uniform estimates. It follows that $\Theta(x)=x^{-1/2}\Theta(1/x)$ for the completed coordinate reports.
+
+
+\subsection{Finite reflected Mellin packets}
+
+Choose a finite scale endpoint $X>1$ and a finite partition
+\[
+1=x_0<x_1<\cdots<x_J=X.
+\]
+At each tagged cell construct the paired exponent-ratio lanes.  Primitive division of an exponent instruction by two is not used: if an exponent report has numerator instruction $E$ against denominator carrier $B_E$, its one-to-two scaled exponent is retained as the same numerator instruction against the doubled denominator carrier $D_2\times B_E$.  The later conventional coordinate compiler may display the two lanes as
+\[
+L_j(s)=t_j^{s/2},
+\qquad
+R_j(s)=t_j^{(1-s)/2}.
+\]
+Thus every written ``$/2$'' below is a coordinate abbreviation of denominator replication, not literal division of a primitive occurrence.  Define the finite symmetric accumulation
+\[
+I_{M,P,X}[s]
+=
+\sum_{j=1}^{J}
+\Psi_M(t_j)
+\bigl(L_j(s)+R_j(s)\bigr)
+\frac{\Delta x_j}{t_j}.
+\]
+At every finite stage the reflection instruction
+\[
+\mathcal R:s\longmapsto1-s
+\]
+exchanges $L_j$ and $R_j$.  Therefore
+\[
+\boxed{I_{M,P,X}[1-s]=I_{M,P,X}[s]}
+\]
+by literal lane permutation before any completion or scalar analytic theorem is invoked.
+
+\subsection{Finite boundary split and overlap theorem}
+
+Before naming any completed $\xi$ report, define the finite Mellin window
+\[
+\mathcal M_{M,X}[s]
+=
+\int_{1/X}^{X}\Psi_M(x)x^{s/2}\frac{dx}{x}
+\]
+as a finite partition evaluator with retained integration residual.  Because $\Psi_M$ is a finite source sum, source and partition joins may be exchanged by finite distributivity.  For each source $n$, the finite change of variable $t=\pi n^2x$ gives
+\[
+\int_{1/X}^{X}x^{s/2-1}e^{-\pi n^2x}\,dx
+=
+\pi^{-s/2}n^{-s}
+\int_{\pi n^2/X}^{\pi n^2X}t^{s/2-1}e^{-t}\,dt.
+\]
+Thus on the already valid Dirichlet side the finite Mellin packet overlaps the finite Dirichlet/Gamma compiler up to explicitly retained boundary residuals.
+
+Split the finite Mellin window at $1$.  In the lower finite interval use $x=1/u$ and insert the finite Poisson bridge.  The result is
+\[
+\mathcal M_{M,X}[s]
+=
+I_{M,X}[s]+B_X(s)+E^P_{M,X}(s),
+\]
+where the symmetric source packet is built from the paired lanes $u^{s/2}$ and $u^{(1-s)/2}$ and
+\[
+B_X(s)
+=
+\frac{X^{(1-s)/2}-1}{1-s}
++
+\frac{X^{-s/2}-1}{s}.
+\]
+Avoid any primitive half-normalization by doubling the conventional boundary identity.  The finite boundary packet satisfies
+\[
+s(s-1)B_X(s)
+=
+1+\widehat E^{\rm bd}_X(s),
+\]
+where, inside the declared coordinate compiler,
+\[
+\widehat E^{\rm bd}_X(s)
+=
+-sX^{(1-s)/2}
++
+(s-1)X^{-s/2}.
+\]
+The unit on the right is a whole carrier.  The traditional factor $1/2$ used in the conventional $\xi$ normalization is therefore unnecessary for reflection or zero analysis and is retained only as an optional one-to-two ratio-coordinate projection.
+
+Collect the Dirichlet, gamma-window, Gaussian, Poisson, partition, and boundary residuals into
+\[
+E_{\rm total}
+=
+E_{\rm Dir}+E_{\Gamma}+E_{\rm Gauss}+E_{\rm Poisson}+E_{\rm part}+E_{\rm bd}.
+\]
+On the overlap $\sigma>1$, for every requested positive finite $\rho$, choose finite cutoffs and partitions so that
+\[
+|E_{\rm total}|<\rho.
+\]
+This finite overlap certificate is what licenses the later scalar continuation identity.
+
+
+\subsection{Domain of the residual estimate}
+The boundary terms above decay together for $\sigma>1$. That restriction matters. For $0<\sigma<1$ the first term in $\widehat E^{\rm bd}_X$ generally grows. To justify continuation, first prove overlap for $\sigma>1$. For the finite Gamma integrals the omitted tails vanish separately at zero and infinity for each fixed finite source count. The source tail is bounded in absolute value by the convergent Dirichlet bound multiplied by $\pi^{-\sigma/2}\Gamma(\sigma/2)$. Equivalently, the completed integrand near zero is bounded using $\Theta(x)=x^{-1/2}\Theta(1/x)$, giving integrability there exactly on the stated overlap. On $[1,X]$ the uniform Gaussian estimate permits a finite source cutoff, followed by refinement of the tagged partition.
+
+For continuation use the symmetric integral $I(s)$ itself. On $u\ge1$ the bound $\Psi(u)\le e^{-\pi u}/(1-e^{-\pi u})$ follows from $n^2\ge n$. The powers and all their derivatives in $s$ on compact sets are dominated by a polynomial in $u$ times powers of $\log u$. The resulting integral is entire by locally uniform domination. The overlap identifies
+\[
+ 1+s(s-1)I(s)=s(s-1)\pi^{-s/2}\Gamma(s/2)\zeta(s)
+\]
+first for $\sigma>1$, then wherever both analytic reports continue. This step concerns the scalar functions. It cannot by itself identify their source histories.
+
+
+\section{Completed reflection notation as a projection theorem}
+
+\subsection{The symmetric evaluator before the name xi}
+
+Define the unhalved finite symmetric stage
+\[
+\widehat{\mathfrak R}_{M,P,X}[s]
+=
+1+s(s-1)I_{M,P,X}[s].
+\]
+This form uses only the whole unit carrier and avoids introducing the one-to-two normalization into the operative reflection ledger.  At each finite stage,
+\[
+\widehat{\mathfrak R}_{M,P,X}[1-s]
+=
+\widehat{\mathfrak R}_{M,P,X}[s]
+\]
+because the polynomial factor is invariant and the paired source lanes are exchanged.
+
+\begin{definition}[Resolution-certified reflection evaluator]
+The report $\widehat{\mathfrak R}[s;\rho]$ is the finite unhalved stage together with all source, Poisson, integration, boundary, and overlap certificates chosen so that the total unresolved effect is below the requested finite resolution $\rho$.
+\end{definition}
+
+Only after the overlap theorem has related this evaluator to the Dirichlet/Gamma construction on their common domain may a conventional normalization be introduced.  The traditional $\xi$ coordinate is a one-to-two ratio-coordinate projection of the unhalved evaluator; symbolically a conventional compiler may display
+\[
+\xi(s)=\frac{\pi_{\rm scalar}(\widehat{\mathfrak R}[s])}{2}.
+\]
+Primitive PCL retains instead the whole relation between the unhalved evaluator and the two-occurrence normalization carrier.  Reflection requires no division by two:
+\[
+\boxed{\pi_{\rm scalar}(\widehat{\mathfrak R}[s])
+=
+\pi_{\rm scalar}(\widehat{\mathfrak R}[1-s]).}
+\]
+This is the scalar coordinate shadow of the stagewise typed transport
+\[
+\boxed{\mathcal R:\widehat{\mathfrak R}[s]\longrightarrow\widehat{\mathfrak R}[1-s].}
+\]
+The transport retains source indices, finite partitions, reflection pairing, residual certificates, and genealogy.
+
+\subsection{Conjugation as a distinct orientation transport}
+
+Conjugation reverses the transverse orientation role while retaining the horizontal attenuation role.  It is a different finite transport from reflection.  Conventional fourfold scalar symmetry is admitted only after the two transports and their coordinate projections have been separately constructed.
+
+
+\section{The half as a consequence of a matching}
+
+Let $B$ be a positive reference count and let $A$ designate one part, with $0<A<B$. Reflection exchanges $A$ and its complement $B-A$. Their signed discrepancy is
+\[
+       H=A-(B-A)=2A-B.
+\]
+If a required matching exhausts the two parts together, then $H=0$. Conversely $H=0$ gives equal counts and hence a matching of the finite units. For odd $B$ exhaustion is impossible at this resolution. For even $B$ the unique solution is the quotient in $B=2Q+0$, namely $A=Q$. The normalized coordinate is then $A/B=1/2$ [Z, Section 8]. Passing from rational coordinates to all real $\sigma$ uses the real identity $\sigma=1-\sigma$ directly. Density of the rational coordinates alone would leave a gap.
+
+
+For $B=10$ the only closed horizontal comparison has $A=5$. The complementary roles can be compared first by matching two copies of the $A$ collection against $B$, retaining any unmatched units separately on the two sides. The signed value $H$ is the difference of those remaining counts. At a finite coordinate $s=(A+iT)/B$, put
+\[
+ U_x=x^{(s-1/2)/2},\quad
+ x^{s/2}+x^{(1-s)/2}=x^{1/4}(U_x+U_x^{-1}).
+\]
+Each packet retains the node $x$, its positive weight, the pair, the symmetric sum and the designated inverse relationship. The radial difference $|U_x|-|U_x^{-1}|=x^{H/(4B)}-x^{-H/(4B)}$ changes sign under reflection. The inverse in this formula is multiplicative. Cancellation of a radial difference is a separate additive comparison. The source rule permits reassignment only by a proved transport preserving the relevant obligations.
+
+
+For $x>1$ consider the positive radial sizes of a reflected pair at $s=\sigma+it$,
+\[
+   |x^{s/2}|=x^{\sigma/2},\qquad
+   |x^{(1-s)/2}|=x^{(1-\sigma)/2}.
+\]
+At $\sigma=A/B$ their difference has the sign of $H$ because exponentiation with base $x>1$ is strictly increasing. The same argument gives the sign of $2\sigma-1$ for arbitrary real $\sigma$. Thus a nonempty finite collection of such differences with positive weights vanishes exactly at the half. For a convergent integral the analogous conclusion holds for a positive measure giving positive mass to $x>1$ and supported on $[1,\infty)$. A strictly positive integrand on a set of positive measure has positive integral, as follows by covering that set with the countably many sets where the integrand is at least $1/n$. The negative case follows by reversing the sign.
+
+This proves the radial assertion of [Z, Sections 9.1, 9.4 and 9.6] under the indicated hypotheses. Requiring such balance as part of a stronger closure condition forces every construction satisfying that condition onto the critical line. The argument places no restriction on $t$. It cannot select the heights at which the complex scalar vanishes.
+
+
+
+\subsection{Varying the resolution of the matching}
+At each stage record \(B_n=2q_n+r_n\) with \(0\le r_n<2\).
+For \(r_n=1\) the nearest positions \(q_n,q_n+1\) exchange under
+complement. Their discrepancies are \(-1,+1\). In general,
+\[
+ \left|\frac{A_n}{B_n}-\frac12\right|
+ =\frac{|2A_n-B_n|}{2B_n}.
+\]
+Hence convergence of the ratio to the half is equivalent to
+vanishing normalized discrepancy [M, Section 5]. It does not imply
+eventual exact matching. For example \(B_n=2n+1,A_n=n\) misses
+by one unit at every stage. Even the unnormalized discrepancy may
+grow. For \(B_n=2n^2,A_n=n^2+n\) with \(n>1\), it is \(2n\),
+yet the normalized error in the ratio is \(1/(2n)\). A closure
+test on finite packets must therefore specify whether it requires
+exact discharge or permits a certified shrinking relative residual.
+
+\subsection{What equality of indexed zeros compares}
+The earlier PCL v1.0 argument (Theorem 75.1) compares the
+completed report with a zero indexed by the same operator and
+argument. In the notation of the present paper write its tested
+fields as
+\[
+   (\text{value},\text{boundary},\text{lineage obligations},
+     \text{radial balance}).
+\]
+Equality with the specified closed report forces each of these
+comparisons to close. In particular it forces radial balance,
+and the sign argument then applies. Forgetting the final three
+fields before the comparison yields a different hypothesis.
+The argument cannot be reversed by attaching a new all-zero
+tuple to every scalar zero, since that would supply no matching
+of the original obligations.
+
+To see explicitly how source-faithful cancellation constrains a
+proposed reordering, retain the source label on each contribution
+and on its inverse obligation. A relabeling applied to both sides
+of a matching preserves the incidence pairs. Exchanging only two
+inverse labels need not preserve them. Even when the two
+contributions have the same magnitude, the new pairs require a
+separate identification of their obligations. For unequal
+\(x,y>1\) and nonzero \(H\), equality of the opposing radial
+sizes would require \((xy)^{H/(4B)}=1\), impossible since
+\(xy>1\). This last observation concerns sizes before multiplying
+by weights or summing complex contributions.
+
+\section{Reflection, fixedness and cancellation}
+
+An invariant scalar can vanish on an entire reflected pair. Even the symmetry of a zero set under $s\mapsto1-\overline{s}$ only gives another zero at the reflected point. If an independent argument establishes that the individual point is fixed by this latter reflection, then comparing real parts gives $\sigma=1/2$. Fixedness under $s\mapsto1-s$ itself would additionally force $t=0$. The distinction is material to the fixedness hypothesis in [L, Principle 75.1 and Theorem 75.2].
+
+\subsection{An explicit finite test}
+
+The following calculation illustrates the obstruction discussed in [L, Remark 75.3]. Choose $0<a<1/2$, put $z=s-1/2$, and define
+\[
+  c=\frac{\cosh a}{\cosh(2a)}>0,\qquad
+  F(s)=\cosh z+c\cosh(2z).
+\]
+This is a positively weighted sum of reflected pairs. Indeed, for $x=e^{2k}$,
+\[
+ \frac{x^{-1/4}}{2}\left(x^{s/2}+x^{(1-s)/2}\right)=\cosh(kz).
+\]
+Use $k=1,2$ and multiply the second pair by $c$. At $z=a+i\pi$ the two terms sum to $-\cosh a+c\cosh(2a)=0$. Both radial differences remain strictly positive. Complex phases permit cancellation across the pairs even though every radial comparison has the same orientation. The example tests an inference based only on pairing and positivity. The specific Gaussian weights and the constant and prefactor in $R$ impose additional conditions, so this calculation supplies no zero of $\xi$.
+
+\section{Three lanes and the information lost in summation}
+
+
+Why use three lanes? The triangle is a first planar test case. Its minimal vertex count motivates a test with three distinguished positions. There is no mathematical necessity that a Dirichlet series use that grouping. With two lanes the even terms sum to $2^{-s}\zeta(s)$ and the odd terms to $(1-2^{-s})\zeta(s)$ by continuation, so a scalar zero forces both lane values to vanish. Three lanes permit an additional independent contrast. For an incomplete block $N=3Q+R$ with $0\le R<3$, preserve all $Q$ complete triples and one term $3Q+r$ for each $1\le r\le R$. This convention prevents a boundary term from disappearing.
+
+
+Part XVIII [T, Sections 79--81] uses consecutive blocks of three. Write $n-1=3q+r'$ with $0\le r'<3$ and retain $r=r'+1$. The third lane therefore records the end of a block. For $Q$ complete blocks define
+\[
+ Z_{3,r}^{(Q)}(s)=\sum_{q=0}^{Q-1}(3q+r)^{-s},\qquad
+ \sum_{r=1}^3 Z_{3,r}^{(Q)}(s)=\sum_{n=1}^{3Q}n^{-s}.
+\]
+Every position occurs exactly once, which proves the finite identity. For $\Re s>1$, factoring out $3^{-s}$ yields $Z_{3,r}(s)=3^{-s}\zeta(s,r/3)$ in terms of the Hurwitz zeta function. The sum identity extends by meromorphic continuation. Inside the critical strip these continued quantities require that justification because the individual uncorrected partial sums need not converge.
+
+Write $U,V,W$ for the three continued values. Then
+\[
+ U+V+W=\zeta(s),\qquad W=3^{-s}\zeta(s),\qquad
+ U-V=L(s,\chi_3),
+\]
+where $\chi_3$ takes the successive values $1,-1,0$ in each block. The last identity follows by subtracting the first two lanes in the absolutely convergent region and continuing. Solving the two linear equations for $U,V$ shows exactly what the scalar omits. At an ordinary zero $\rho$,
+\[
+   (U,V,W)(\rho)=(A,-A,0),\qquad A=\tfrac12 L(\rho,\chi_3).
+\]
+All three components vanish there if and only if $L(\rho,\chi_3)=0$. Even this componentwise test concerns the three reported values. Further requirements about the original summands would need additional evidence.
+
+\subsection{How far the numerical witness reaches}
+
+At $\rho_1\simeq 1/2+14.13472514173469\,i$, [T] reports
+\[
+ A\simeq1.24394497618850-0.74199965518695\,i,\qquad
+ |L(\rho_1,\chi_3)|\simeq2.89686906303 .
+\]
+
+In the Euclidean norm on the three coordinates the remaining length is $\sqrt{2}|A|=|L|/\sqrt{2}$, about $2.04840$. A repeatable numerical check evaluates the two Hurwitz values at $1/3,2/3$ at increasing precision, multiplies by the common factor $3^{-\rho_1}$ and compares their difference to the independently evaluated character series by analytic continuation. Checking the sum against $\zeta(\rho_1)$ is a separate consistency test. A rounded ordinate produces a small nonzero sum in general.
+
+
+These are source estimates. A rigorous witness would isolate a zeta zero in a certified region and bound the character sum away from zero throughout that region. Such a witness would disprove the claim that every scalar zeta zero makes all three lanes vanish.
+
+On the ambient space $\mathbb C^3$, the vectors $(1,-1,0)$ and $(0,0,0)$ prove immediately that summation cannot decide componentwise vanishing. Restricting the domain to realized triples $(U,V,W)(s)$ changes the proof obligation. The zero vector must itself be realized to supply the positive member of that particular pair. The reported value at $\rho_1$ supplies no such realization. In fact, if no simultaneous zero existed on the chosen domain, componentwise vanishing there would be constantly false. The ambient proof and the numerical test consequently answer different questions.
+
+
+
+\paragraph{Numerical replay of the first ordinate.}
+The accompanying check uses mpmath 1.3.0 at 30, 60 and 90 decimal
+digits. Each run reevaluates the first ordinate with
+\texttt{zetazero}, computes all three continued lanes with the
+Hurwitz evaluator, and uses \texttt{dirichlet} with coefficient
+list \((0,1,-1)\) for the contrast. For this list the first
+positive index takes coefficient one. The largest of
+\[
+ |U+V+W-\zeta(\rho_1)|,\quad |U-V-L(\rho_1,\chi_3)|,\quad |W|
+\]
+was respectively \(1.59\,10^{-30}\), \(9.84\,10^{-61}\) and
+\(1.98\,10^{-90}\). Every run gave \(2.89686906302799\) for
+the contrast magnitude to the displayed precision. Library routines
+can share underlying algorithms. This comparison tests precision
+stability and consistency of the three formulas without certifying
+a zero enclosure or independence of the continuation algorithms.
+
+\subsection{What the three-lane test can disprove}
+Suppose source closure requires every lane to vanish unless a declared inverse transport joins lanes. Then a realized $(A,-A,0)$ with $A\ne0$ and no such transport fails that closure test. It still sums to the unique scalar identity. This is the scope of the proposed disproof in [T, Sections 83--88]. Defining a different source operator that explicitly pairs the first two lanes changes the test. Neither operator can replace the other without proving equivalence. A proof that scalar vanishing implies horizontal balance would address a third predicate. Failure of the lane implication alone leaves that proof obligation open.
+
+
+\section{The remaining analytic implication}
+
+The classical Riemann hypothesis asks whether every nontrivial scalar zero has real part $1/2$. Its statement requires neither componentwise vanishing nor a particular constructive definition of closure. The conditional argument in [L, Section 76] would apply if every such zero could independently be shown to force the radial matching proved sufficient above. Requiring that matching by definition establishes a theorem for the resulting narrower class. Identifying the class with all classical zeros still requires proof. The three-lane calculation gives a separate diagnostic for what survives summation, with no established implication from its character sum to radial matching. The classical question remains open in this synthesis.
+
+\section*{Sources and scope}
+\begin{description}
+\item[{[M]}] Joseph Fredrickson, \emph{Quotient--Remainder Emergence of the Critical Half}, revision 4, Sections 5, 7 and 9. The finite matching examples distinguish pointwise closure from normalized convergence.
+\item[{[Z]}] Joseph Fredrickson, \emph{Constructive Zero and the Critical-Half Projection}, revision 5, 14 July 2026. Sections 3--9 develop the reference, balance and projection arguments.
+\item[{[L]}] Primitive Constructive Logic, constraint-rank revision 1.4, 11 October 2026. Sections 73--76 address paired constructions, fixedness and the conditional passage to the classical question.
+\item[{[T]}] Part XVIII, \emph{Quotient--Remainder Failure of Scalar-Zero Sufficiency in the Riemann Hypothesis}, Sections 76--88. The lane values above are transcribed to reduced precision. The distinction between ambient and realized fibers is a qualification of the inference drawn from those values.
+\end{description}
+\end{document}

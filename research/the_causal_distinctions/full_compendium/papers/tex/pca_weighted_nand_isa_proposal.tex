@@ -1,0 +1,465 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{array,longtable,booktabs}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{listings}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    citecolor=blue,
+    urlcolor=blue
+}
+
+\lstdefinestyle{isa}{
+    basicstyle=\ttfamily\small,
+    columns=fullflexible,
+    frame=single,
+    breaklines=true,
+    backgroundcolor=\color{gray!5}
+}
+
+\title{A PCA-Native Weighted-NAND Processor ISA for Unreduced Balance Ledgers and Simplex-Recurrence Routing}
+\author{Joseph Fredrickson}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This proposal outlines an instruction set architecture (ISA) for a Primitive Constructive Algebra (PCA)-native weighted-NAND processor. The proposed processor is designed to handle 512-bit and larger unreduced balance ledgers as first-class computational objects rather than as flattened projected integers. In this model, a bit is treated as the Boolean projection of a positional electromagnetic impulse whose constructive state may include weight, route, orientation, boundary residue, quotient transport, causal trace, and closure-defect pressure. The ISA therefore preserves the construction ledger through arithmetic and logic operations, delaying ordinary residue projection until an explicit commit or verification step.
+
+A second goal is to align the processor's routing grammar with a simplex-native geometry. The proposal avoids treating degrees or radians as native constructive primitives. Instead, it defines routing through face recurrence, edge closure, simplex packing, and structured closure residuals. The familiar planar ``60-degree'' or hexagonal picture is treated only as a coordinate report of a deeper six-phase triangular face-recurrence grammar. Similarly, tetrahedral non-closure is not represented natively as an angular gap, but as an edge-cycle closure residual. The resulting architecture aims to reduce projection-mismatch delay, preserve quotient-lane information, and make delayed-reduction arithmetic native for cryptographic, constructive runtime, and high-width balance-ledger workloads.
+\end{abstract}
+
+\section{Purpose}
+
+The purpose of this proposal is to specify the first formal design direction for a PCA-native weighted-NAND processor ISA. The processor should natively support:
+
+\begin{enumerate}[label=(\arabic*)]
+    \item 512-bit and higher unreduced balance ledgers;
+    \item quotient-lane and carry-lift preservation;
+    \item weighted NAND impulse transformations;
+    \item delayed projection and delayed modular reduction;
+    \item simplex-face recurrence routing rather than orthogonal wire-routing assumptions;
+    \item structured closure-defect accounting induced by tetrahedral non-closure;
+    \item verification-friendly construction certificates.
+\end{enumerate}
+
+The central architectural claim is that a PCA-native processor should not be integer-native with larger registers. It should be ledger-native. Ordinary integers, residues, Boolean outputs, and coordinate values are projection reports from richer constructive objects.
+
+\section{Background and Motivation}
+
+Primitive Constructive Algebra distinguishes a constructive object from its projected report. In ordinary computation, a value such as
+\[
+    r = a \bmod n
+\]
+is usually treated as the complete object. In a PCA reading, the full boundary event is instead
+\[
+    a = qn + r,
+\]
+where $r$ is the projected residue and $q$ is the quotient transport lane. Discarding $q$ may be appropriate for a declared projection grammar, but it is not constructively neutral. It destroys information about how the boundary was crossed.
+
+The same distinction applies to Boolean computation. A NAND gate is usually represented by
+\[
+    \operatorname{NAND}(a,b) = \neg(a \wedge b),
+\]
+but this truth table is a projection-level description. In a physical processor, the inputs are routed weighted impulses. Two gate events may project to the same Boolean output while differing in position, weight, route, transition cost, impedance, or closure residual.
+
+The proposed ISA therefore reclassifies a bit from a final primitive into a projected report:
+\[
+    \text{constructive impulse} \longrightarrow \text{ledger event} \longrightarrow \text{Boolean projection}.
+\]
+
+\section{Core Design Principle}
+
+The core design principle is:
+
+\begin{quote}
+A weighted-NAND PCA processor should preserve the construction ledger until projection is explicitly requested.
+\end{quote}
+
+Thus the usual computational sequence
+\[
+    \text{value} \rightarrow \text{operation} \rightarrow \text{collapsed value} \rightarrow \text{next operation}
+\]
+should be replaced by
+\[
+    \text{impulse ledger} \rightarrow \text{local NAND cone} \rightarrow \text{unreduced boundary ledger}
+    \rightarrow \text{quotient/balance filtering} \rightarrow \text{explicit projection}.
+\]
+
+This is especially important for 512-bit and higher arithmetic. A conventional architecture typically forces global carry propagation and modular reduction too early. A PCA-native architecture should preserve positive and negative impulse planes, carry-save planes, quotient lanes, and boundary residuals until closure is mathematically or operationally required.
+
+\section{Native Ledger Register Model}
+
+A native ledger register is not merely a 512-bit word. It is a structured construction record. For width $W$, define a ledger register
+\[
+    \Lambda_W = (P,N,C,Q,R,B,\Omega,\tau,G,\Gamma),
+\]
+where:
+
+\begin{longtable}{>{\ttfamily}p{0.12\textwidth}p{0.78\textwidth}}
+\toprule
+Field & Meaning \\
+\midrule
+P & positive impulse plane of width $W$ \\
+N & negative impulse plane of width $W$ \\
+C & unresolved carry or compression plane \\
+Q & quotient / carry-lift / transport lane \\
+R & projected residue shadow \\
+B & signed balance residual or boundary pressure \\
+$\Omega$ & orientation, face, or bivector route state \\
+$\tau$ & causal transition trace or delay class \\
+G & closure-defect or gap-pressure lane \\
+$\Gamma$ & construction history or certificate metadata \\
+\bottomrule
+\end{longtable}
+
+The visible integer or bit-vector is only one possible report:
+\[
+    \pi_R(\Lambda_W) = R.
+\]
+The processor may also expose other projections:
+\[
+    \pi_Q(\Lambda_W)=Q, \qquad \pi_B(\Lambda_W)=B, \qquad \pi_G(\Lambda_W)=G.
+\]
+
+\section{Weighted-NAND Impulse Model}
+
+A positional impulse is denoted
+\[
+    I_i = (b_i, 2^i, \Omega_i, \phi_i, \tau_i, G_i),
+\]
+where $b_i \in \{0,1\}$ is the Boolean projection, $2^i$ is its positional weight, $\Omega_i$ is its face/orientation state, $\phi_i$ is its recurrence phase index, $\tau_i$ is its causal transition trace, and $G_i$ is local closure-defect pressure.
+
+A weighted NAND operation is therefore not only
+\[
+    \neg(b_i \wedge b_j),
+\]
+but a constructive gate event
+\[
+    \operatorname{WNAND}(I_i,I_j) \mapsto \Lambda_k.
+\]
+The Boolean output is recovered by projection:
+\[
+    \pi_{\mathrm{bit}}(\Lambda_k) = \operatorname{NAND}(b_i,b_j).
+\]
+
+\section{Constructive Trigonometry and Routing}
+
+The ISA should not encode degrees, radians, or unit-circle angles as native constructive primitives. These are coordinate reports. Native constructive trigonometry is instead modeled through recurrence transitions and closure relations:
+\[
+    \text{closure state} \rightarrow \text{face recurrence} \rightarrow \text{boundary projection} \rightarrow \text{optional coordinate report}.
+\]
+
+Thus the familiar ``60-degree'' planar description should be treated as a projection of a six-phase triangular face-routing grammar. Native instructions should not be named around angles. They should be named around face movement, recurrence, edge closure, simplex packing, and closure residuals.
+
+Projection-contaminated names include:
+\begin{lstlisting}[style=isa]
+ROT60
+ANGLE.GAP
+DIHEDRAL.CMP
+\end{lstlisting}
+
+PCA-native names include:
+\begin{lstlisting}[style=isa]
+FACE.TURN
+FACE.PHASE
+EDGE.CLOSURE
+SIMPLEX.PACK
+GAP.DEFECT
+CLOSURE.RESID
+RECURRENCE.STEP
+\end{lstlisting}
+
+The architectural claim is not that physical wire delay disappears. Rather:
+
+\begin{quote}
+Simplex-native routing reduces projection-mismatch delay when the computation's dependency graph is naturally triangular, tetrahedral, or closure-ledger based.
+\end{quote}
+
+\section{Tetrahedral Closure Defect as a Native Lane}
+
+In a coordinate report, one may describe regular tetrahedral packing by angular quantities. In a PCA-native architecture, this is not the correct primitive. The native fact is a closure mismatch:
+
+\begin{quote}
+Five tetrahedral closure events around a shared edge underfill the edge cycle; six overfill it. Therefore the edge has a structured closure defect.
+\end{quote}
+
+This closure defect should be represented as a ledger lane rather than treated as layout noise. Define
+\[
+    G = \text{structured closure-defect pressure}.
+\]
+The ISA should allow this lane to be accumulated, bounded, routed, filled, and synchronized. The closure defect then becomes a controlled causal reservoir for route slack, skew balancing, local delay, and unresolved boundary pressure.
+
+\section{ISA Overview}
+
+The initial ISA is organized into seven instruction families:
+
+\begin{enumerate}[label=(\arabic*)]
+    \item configuration instructions;
+    \item ledger movement and projection instructions;
+    \item weighted-NAND and impulse-cone instructions;
+    \item unreduced arithmetic instructions;
+    \item quotient and boundary-lane instructions;
+    \item simplex recurrence routing instructions;
+    \item certification and verification instructions.
+\end{enumerate}
+
+\subsection{Configuration Instructions}
+
+\begin{lstlisting}[style=isa]
+SETW        512 | 1024 | 2048 | ...     ; set active ledger width
+SETMOD      m                           ; set active modulus/boundary
+SETGEOM     TRI_FACE | TETRA_FACE       ; set native routing grammar
+SETCLOSURE  policy                      ; set closure/defect policy
+\end{lstlisting}
+
+\subsection{Ledger Movement and Projection}
+
+\begin{lstlisting}[style=isa]
+LLOAD       Ld, [addr]          ; load full ledger
+LSTORE      [addr], Ls          ; store full ledger
+LZERO       Ld                  ; zero all ledger lanes
+LCOPY       Ld, Ls              ; copy full construction ledger
+LPROJ.R     Rd, Ls              ; project visible residue shadow
+LPROJ.Q     Rd, Ls              ; project quotient lane
+LPROJ.B     Rd, Ls              ; project balance residual
+LPROJ.G     Rd, Ls              ; project closure-defect pressure
+LPROJ.TAU   Rd, Ls              ; project causal trace class
+\end{lstlisting}
+
+\subsection{Weighted NAND and Impulse Cones}
+
+\begin{lstlisting}[style=isa]
+WNAND.L     Ld, La, Lb          ; weighted NAND ledger event
+WNOT.L      Ld, La              ; weighted NOT through NAND(a,a)
+WAND.L      Ld, La, Lb          ; weighted AND cone
+WXOR.L      Ld, La, Lb          ; weighted XOR cone
+WMAJ.L      Ld, La, Lb, Lc      ; majority cone for carry structures
+WCH.L       Ld, Le, Lf, Lg      ; choice cone for SHA-like logic
+\end{lstlisting}
+
+\subsection{Unreduced Arithmetic}
+
+\begin{lstlisting}[style=isa]
+LADD.U      Ld, La, Lb          ; unreduced ledger addition
+LSUB.BAL    Ld, La, Lb          ; signed balance-ledger subtraction
+LMUL.CONE   Ld, La, Lb          ; multiplication as weighted impulse cone
+LCARRY.S    Ld, La              ; local carry-save compression
+LCARRY.F    Ld, La              ; forced carry closure
+LBAL.NORM   Ld, La              ; normalize positive/negative planes
+\end{lstlisting}
+
+\subsection{Boundary and Quotient-Lane Instructions}
+
+\begin{lstlisting}[style=isa]
+QNORM       Ld, La              ; normalize q,r without discarding q
+QBOUND      Pd, La, qmin,qmax   ; test quotient-lane admissibility
+QMERGE      Ld, La, Lb          ; merge compatible quotient lanes
+BAND.INT    Ld, La, band        ; intersect with admissible boundary band
+QREPAIR     Ld, La              ; closure repair / inverse-style operation
+REDUCE.P    Rd, La              ; final projected residue only
+\end{lstlisting}
+
+\subsection{Simplex Recurrence Routing}
+
+\begin{lstlisting}[style=isa]
+FACE.TURN       Ld, La, dir       ; advance one native face transition
+FACE.PHASE      Ld, La, phase     ; update recurrence phase index
+EDGE.MOVE       Ld, La, edge      ; move along native edge channel
+EDGE.CLOSURE    Ld, La            ; test or enforce edge-cycle closure
+SIMPLEX.PACK    Ld, La, k         ; pack k simplex events around boundary
+GAP.ACC         Ld, La            ; accumulate closure-defect pressure
+GAP.FILL        Ld, La, policy    ; route through defect reservoir
+CLOSURE.RESID   Ld, La            ; compute structured closure residual
+ROUTE.MIN       Ld, La, target    ; choose minimal local causal route
+\end{lstlisting}
+
+\subsection{Certification and Verification}
+
+\begin{lstlisting}[style=isa]
+LCERT       Cd, La              ; emit construction certificate
+VERIFY      Pd, Cd              ; verify ledger certificate
+TRACE.CMP   Pd, La, Lb          ; compare causal traces
+BOUND.CMP   Pd, La, Lb          ; compare boundary events
+\end{lstlisting}
+
+\section{Example: Unreduced 512-bit Balance Addition}
+
+A conventional processor may perform:
+
+\begin{lstlisting}[style=isa]
+ADD512      R2, R0, R1
+MOD512      R2, M
+\end{lstlisting}
+
+This collapses the carry and quotient structure early. A PCA-native processor instead performs:
+
+\begin{lstlisting}[style=isa]
+SETW        512
+SETMOD      M
+LLOAD       L0, [a]
+LLOAD       L1, [b]
+
+LADD.U      L2, L0, L1       ; preserve unreduced impulse/carry/q structure
+LCARRY.S    L2, L2           ; local carry-save compression only
+QBOUND      P0, L2, qrange   ; test admissible quotient band
+BAND.INT    L2, L2, target   ; intersect with target residue/balance band
+
+; Only when a projected report is required:
+REDUCE.P    R2, L2
+\end{lstlisting}
+
+The projected residue is delayed. The construction ledger remains available for filtering, verification, branch rejection, causal trace comparison, and later closure repair.
+
+\section{Computational Efficiency Thesis}
+
+The expected efficiency comes from five linked effects.
+
+\subsection{Delayed Global Carry}
+
+Global carry propagation is expensive. The proposed ISA keeps carry pressure local through $C$, $Q$, and $B$ lanes until a closure instruction is explicitly invoked.
+
+\subsection{Delayed Modular Reduction}
+
+Modular reduction normally discards the quotient lane. In this ISA, quotient-lane information is preserved and may be used for reverse constraints, admissible-band testing, or branch rejection.
+
+\subsection{Ledger-Preserving Boolean Cones}
+
+Weighted NAND, XOR, majority, and choice cones can be represented as ledger events. This allows the machine to schedule constructive impulse cones rather than flattening every operation into projected Boolean truth values.
+
+\subsection{Simplex-Native Routing}
+
+A triangular/tetrahedral dependency graph should not be forced through an orthogonal routing grammar unless the implementation target requires it. Native simplex-face routing may reduce unnecessary turns, detours, buffering, and projection-mismatch delay.
+
+\subsection{Closure-Defect Reservoir}
+
+The tetrahedral closure defect is represented as a structured lane $G$. Instead of treating non-closure as parasitic, the hardware may use it for route slack, phase correction, local delay balancing, or unresolved boundary pressure.
+
+\section{Research Objectives}
+
+\subsection{Objective 1: Formal Ledger Semantics}
+
+Define the exact algebra of ledger registers:
+\[
+    \Lambda_W = (P,N,C,Q,R,B,\Omega,\tau,G,\Gamma).
+\]
+Specify which instructions preserve ledger identity, which collapse ledger identity, and which emit certified projections.
+
+\subsection{Objective 2: Weighted-NAND Gate Model}
+
+Develop a transistor-level or gate-level model for weighted NAND events that records position, route, transition cost, and closure residual. Determine whether common Boolean cones can be scheduled as single constructive events.
+
+\subsection{Objective 3: 512-bit Unreduced Arithmetic Prototype}
+
+Build a software simulator for 512-bit unreduced balance ledgers. Compare against standard 512-bit integer arithmetic for workloads involving repeated addition, modular reduction, SHA-like quotient-lift constraints, and elliptic-curve denominator ledgers.
+
+\subsection{Objective 4: Simplex Routing Simulator}
+
+Build a layout-level simulator comparing orthogonal routing with triangular/tetrahedral face-recurrence routing for dependency graphs arising from carry-save arithmetic, NAND cones, quotient-lane propagation, and closure-residual routing.
+
+\subsection{Objective 5: ISA-Level Benchmark Suite}
+
+Create benchmark kernels:
+
+\begin{enumerate}[label=(\alph*)]
+    \item 512-bit unreduced addition;
+    \item 512-bit modular multiplication with delayed reduction;
+    \item SHA-style quotient-lane reverse constraints;
+    \item elliptic-curve denominator transcript construction;
+    \item balance-residue factor route scanning;
+    \item constructive runtime cache-boundary recognition.
+\end{enumerate}
+
+\section{Evaluation Metrics}
+
+The proposal should be evaluated by the following metrics:
+
+\begin{longtable}{p{0.28\textwidth}p{0.62\textwidth}}
+\toprule
+Metric & Description \\
+\midrule
+Projection reduction count & Number of avoided forced residue/bit projections \\
+Carry-closure frequency & Number of global carry closures per workload \\
+Quotient-lane retention & Amount of boundary information preserved after operations \\
+Route length & Native route length versus orthogonal projected route length \\
+Closure-defect utilization & Whether $G$ functions as useful slack/pressure rather than noise \\
+Branch rejection rate & Number of invalid computational branches rejected before full projection \\
+Certificate size & Cost of emitting and verifying construction certificates \\
+Energy-delay product & Hardware-level efficiency estimate after physical modeling \\
+\bottomrule
+\end{longtable}
+
+\section{Risks and Limitations}
+
+This proposal does not claim that physical delay is eliminated. Wire resistance, capacitance, fanout, thermal limits, clock distribution, synchronization, fabrication constraints, and memory movement remain real. The claim is narrower: if the computation is naturally ledger-based and simplex-routed, then a ledger-native ISA and simplex-recursive layout may avoid delays introduced by premature projection and orthogonal route mismatch.
+
+A second limitation is that a full physical implementation may require approximating the ideal simplex routing grammar on a manufacturable substrate. Therefore, early work should focus on simulation, FPGA-style emulation, and place-and-route experiments before any claim about silicon-level superiority.
+
+A third limitation is that not every workload benefits from ledger preservation. Some tasks are genuinely projection-native. The ISA must therefore support explicit projection and ordinary residue reports when ledger detail is irrelevant.
+
+\section{Milestones}
+
+\begin{enumerate}[label=\textbf{M\arabic*.}]
+    \item Define the formal ledger semantics and instruction effects.
+    \item Implement a software simulator for $\Lambda_{512}$ ledgers.
+    \item Implement a weighted-NAND cone scheduler.
+    \item Implement delayed-reduction arithmetic kernels.
+    \item Implement simplex-face routing simulation.
+    \item Compare route and projection costs against conventional wide-word arithmetic.
+    \item Emit a formal ISA manual draft.
+    \item Prepare a hardware feasibility report.
+\end{enumerate}
+
+\section{Expected Contribution}
+
+The expected contribution is a new computational substrate for operations where ordinary projection discards useful structure. The proposed ISA treats large arithmetic, modular computation, Boolean logic, and route geometry as construction-ledger processes. It therefore makes unreduced balance, quotient transport, closure repair, and simplex recurrence native instead of simulated.
+
+In summary:
+
+\begin{quote}
+A weighted-NAND PCA processor should be ledger-native, quotient-preserving, simplex-routed, and closure-defect-aware. Its projected integers and Boolean bits are reports, not the full constructive objects.
+\end{quote}
+
+\section{Conclusion}
+
+This proposal defines the first architecture path for a PCA-native weighted-NAND processor. The machine is designed around 512-bit and higher unreduced balance ledgers, not flat integers. It treats weighted NAND as a causal impulse transformation, modular arithmetic as boundary projection with quotient transport, and hardware routing as simplex-face recurrence rather than coordinate-angle rotation. Degrees and radians are not native to the model; they are optional coordinate reports. The native objects are ledgers, faces, closures, quotient lanes, causal traces, and structured closure residuals.
+
+If successful, this architecture would provide a more natural substrate for delayed-reduction arithmetic, reverse remainder-band constraints, elliptic-curve denominator ledgers, constructive runtime boundary reuse, and other workloads where preserving the construction record is more efficient than repeatedly collapsing and reconstructing it.
+
+\begin{thebibliography}{9}
+
+\bibitem{pca}
+Joseph Fredrickson,
+\textit{Primitive Constructive Algebra: A Pre-Coordinate Algebra of Closure, Projection, Boundary, and Causal Trace},
+Draft v0.3, 2026.
+
+\bibitem{measure}
+Joseph Fredrickson,
+\textit{The Primitive Measure Theorem: Constructive Measure and Minimal Simplex Closure},
+2026.
+
+\bibitem{sha}
+Joseph Fredrickson,
+\textit{Reverse Remainder-Band Constraints in SHA-256},
+2026.
+
+\bibitem{runtime}
+Joseph Fredrickson,
+\textit{Constructive Runtime Speedup Report},
+2026.
+
+\bibitem{xdprojection}
+Joey Fredrickson,
+\textit{The x,d Projection Law of Elliptic-Curve Scalar Orbits},
+Working Technical Manuscript, 2026.
+
+\end{thebibliography}
+
+\end{document}

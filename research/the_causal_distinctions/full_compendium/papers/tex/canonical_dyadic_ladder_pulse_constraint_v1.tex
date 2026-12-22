@@ -1,0 +1,120 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.80in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array,microtype,hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue}
+\title{Canonical Dyadic-Ladder Admissibility for Ordered Quotient--Remainder Pulses}
+\author{Computational Research Note --- Causal Mathematics}
+\date{23 October 2026}
+\newtheorem{proposition}{Proposition}
+\newtheorem{remark}{Remark}
+\begin{document}
+\maketitle
+\begin{abstract}
+An enlarged arithmetic wave for an elliptic source orbit should not admit arbitrary pulse histories. We impose one common canonical $2^i$ source word on every coordinate producer and synchronized generator stream. For a fixed enlarged base $B_k=2^kp$, the consecutive-source pulse carries obey an exact cross-scale difference identity. We implement an inverse-free, constant-register forward transducer and test the resulting restrictions on three small prime-order curves and secp256k1. The restriction eliminates inconsistent phase amplitudes but does not independently identify the binary source word of an unknown public point. A 32-branch inverse test makes this distinction explicit.
+\end{abstract}
+\section{Source grammar is part of the defining equation}
+Let $E:y^2=x^3+7$ over a prime field of characteristic $p>3$, let $G=(u,v)$ have odd prime order $n$, and let $d$ satisfy $1\leq d<n$. We require the unique integer binary decomposition
+\[
+  d=\sum_{i=0}^{m-1}b_i2^i,\qquad b_i\in\{0,1\},\quad b_{m-1}=1.
+\]
+This is a \emph{source constraint}; it is not inferred from coordinate quotient parity. Equivalently, process the same word most significant digit first:
+\[
+  r_0=1,\quad r_{t+1}=2r_t+b_{m-2-t},\quad P_t=[r_t]G.
+\]
+Every source pulse is required to arise from such a path, beginning with the fixed generator $G$. No external free pulse symbols are admitted. For a target dyadic source interval $[2^k,2^{k+1})$, we hold the enlargement base \emph{fixed} throughout the source swath, namely $B_k=2^kp$; more general public positive multipliers $D$ may be substituted in $B=Dp$.
+
+Use the adjacent-abscissa state $(a_t,z_t)=(x_{[r_t]G},x_{[r_t+1]G})$. Write the usual two finite-field rational maps in their chart-correct integer numerator/denominator forms as
+\[
+ E(a)=\frac{a(a^3-56)}{4(a^3+7)},\qquad
+ M(a,z)=\frac{2az(a+z)+28}{(a-z)^2}-u.
+\]
+Each division denotes inversion only after the nonzero denominator has been certified by a retained ordinary integer quotient and remainder. Then the common-bit transition is
+\begin{equation}
+ \label{eq:pair}
+ (a_{t+1},z_{t+1})=
+ \begin{cases}
+   (E(a_t),M(a_t,z_t)),&b_{m-2-t}=0,\\
+   (M(a_t,z_t),E(z_t)),&b_{m-2-t}=1.
+ \end{cases}
+\end{equation}
+The signed ordinate is recoverable from the generator-anchored difference producer on the regular chart:
+\[
+  (u-a_t)^2z_t=ua_t^2+u^2a_t+14-2v y_t-Q_{y,t}p.
+\]
+Here $Q_{y,t}$ is an ordinary integer quotient witness. Exceptional source charts require their separate signed point witnesses, not numerical division by a field zero.
+
+\section{Force all frequency channels from one integer source}
+For $P_j=[j]G=(x_j,y_j)$ set $T_j=x_j-u$ and retain the integer lazy neighbor producers
+\begin{align*}
+ N_x(j)&=(y_j-v)^2-(x_j+u)T_j^2,\\
+ N_y(j)&=(y_j-v)\bigl(x_jT_j^2-N_x(j)\bigr)-y_j T_j^3.
+\end{align*}
+\emph{Both} producers must use the point produced by the same canonical source word, not independently fitted oscillator amplitudes. At the publicly selected base $B_k=2^kp$ require
+\begin{equation}\label{eq:frequency}
+ N_\ell(j)=B_kQ_{\ell,k,j}+R_{\ell,k,j},\qquad
+ 0\le R_{\ell,k,j}<B_k,\quad\ell\in\{x,y\}.
+\end{equation}
+The integer quotient differences $C_{\ell,k,j}=Q_{\ell,k,j+1}-Q_{\ell,k,j}$ generate the successive-source pulses. Their parity and their amplitudes are therefore consequences of the ladder state, not separately chosen inputs.
+
+\begin{proposition}[Exact dyadic frequency coupling]\label{prop:coupling}
+At the next arithmetic scale, $B_{k+1}=2B_k$, every producer quotient has a unique binary decomposition
+\[
+ Q_{\ell,k,j}=2Q_{\ell,k+1,j}+c_{\ell,k,j},\qquad
+ c_{\ell,k,j}\in\{0,1\}.
+\]
+Consequently its signed adjacent-source pulses satisfy
+\begin{equation}\label{eq:pulse}
+ \boxed{C_{\ell,k,j}=2C_{\ell,k+1,j}
+ +c_{\ell,k,j+1}-c_{\ell,k,j}.}
+\end{equation}
+In particular, the difference between the pulse at one scale and twice the pulse at the next scale is exactly one of $-1,0,1$, with its value fixed by the two endpoint quotient digits.
+\end{proposition}
+\begin{proof}
+Equation \eqref{eq:frequency} at $B_k$ and $2B_k$ gives the same integer $N_\ell(j)$. Unique integer quotient--remainder decomposition first supplies the displayed binary quotient identity. Subtract that identity at $j$ from its instance at $j+1$. This yields \eqref{eq:pulse} with no fit parameters, smoothness hypothesis, or assumed scalar-coordinate proportionality.
+\end{proof}
+
+Equation \eqref{eq:pulse} is a genuine multiresolution \emph{admissibility condition}. A fabricated pulse $C_{\ell,k,j}+2$ preserves its binary parity, but violates the condition when the next-scale pulse and endpoint quotient digits remain fixed. Unlike a parity-only wave model, the retained amplitudes detect that alteration.
+
+\section{Three-generator synchronization}
+Let $U$ be a public scalar and construct $G_+= [U]G$ and $G_-=-G_+$. Impose \emph{the same source digits} on the three ladders:
+\[
+ [d]G,\qquad[d]G_+=[U]([d]G),\qquad[d]G_-=-[U]([d]G).
+\]
+The two reference generators do not supply independent source information because they are signed reflections. The mixed secant determinant identities hold for arbitrary points and therefore cannot establish the common source word merely by returning zero remainders. The common-word condition must be enforced through the generator-anchored, public multiplication relation $W=[U]P$, in addition to the producer constraints.
+
+\section{Unknown-source interval certificate: its exact scope}
+For the target interval $[2^k,2^{k+1})$, write $d=2^k+j$ with $0\le j<2^k$. Let $h_2$ be the integer satisfying $2h_2=1+n$ and set $h_k$ to the ordinary $n$-remainder of $h_2^k$. The candidate reverse-branch point is
+\begin{equation}\label{eq:reverse}
+ V_j=[h_k](P-[j]G).
+\end{equation}
+It follows directly from the group law and source injectivity in $0\le d<n$ that
+\[
+ P=[2^k+j]G\quad\Longleftrightarrow\quad V_j=G.
+\]
+Thus the entire set of admissible binary words gives an exact interval-exclusion procedure. It is not, however, a bounded-work source selector unless the branch $j$ can be determined without testing all $2^k$ possibilities. Every regular $V_j$ is itself a valid curve point and supplies ordinary QR witnesses. Mixed determinant remainders likewise vanish on incorrect $j$. These generic equalities cannot independently reject those branches.
+
+\section{Independent numerical tests}
+Tests use exact integer quotient--remainder arithmetic and x-only forward ladder dynamics. Ordinary point arithmetic supplies independent verification oracles, not the generator of the forward wave. For each of the 17-, 18-, and 19-bit controls and secp256k1, $B_5=32p$ was held fixed.
+\begin{center}
+\begin{tabular}{@{}p{0.67\linewidth}r@{}}\toprule
+Assertion tested & Passed \\\midrule
+Canonical source-word forward reconstructions & $132/132$\\
+Canonical prefix QR packet checks & $1157/1157$\\
+Exact channel pulse changes along the forward words & $2314/2314$\\
+Adjacent-source cross-scale frequency constraints & $752/752$\\
+Same-parity, amplitude-$+2$ fabrications rejected & $752/752$\\
+Synchronized three-generator words & $28/28$\\
+Signed mixed-generator reflection equations & $28/28$\\
+Unsynchronized generators still satisfying universal mixed determinants & $16/16$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For each curve, seven public query tests exhaustively considered the $32$ candidate suffix words in $[32,64)$. Queries with source labels $32,37,48,63$ yielded precisely the suffixes $0,5,16,31$, respectively. Queries with source labels $31,64,67$ yielded no matching suffix. Nonetheless, $31$ or $32$ candidate branch states per query satisfied the ordinary local field-QR conditions (neutral-point charts excepted). The admissibility grammar alone does not prune the wrong path in bounded work.
+
+\section{Determination}
+The fixed dyadic ladder is now part of the \emph{definition} of the pulse-generating equation, not an optional representation. It forces a unique waveform for any \emph{specified} source word, gives exact coupling across the enlargement bases, and forbids independently chosen x/y pulse amplitudes. It also forces all three synchronized references to share one source history. These are nontrivial constraints on the larger arithmetic system.
+
+The still-missing assertion is a bounded, publicly computable elimination of at least one incorrect binary branch of an \emph{unknown} source. Enforcing the existence of a canonical word alone cannot supply that elimination: every subgroup point already has one. Future tests should derive a generator-relative QR quantity that excludes a candidate \emph{prefix} while preserving all valid suffixes, rather than merely checking universal secant identities.
+
+\medskip\noindent\textbf{Reproduction.} The implementation and numerical audit are stored as \path{audit_canonical_ladder_pulse_constraints_QR.py} and \path{canonical_ladder_pulse_constraints_verified.json}, respectively.
+\end{document}

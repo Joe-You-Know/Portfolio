@@ -1,0 +1,386 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=0.83in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,longtable,array,microtype,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=blue}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\title{An Inductive Six-Run Frontier Theorem for Canonical LRD Shells\\
+\large Whole-Primitive Corner Conservation and the Exposed-Interface Recurrence}
+\author{Joseph Fredrickson --- Causal Mathematics\\
+\small Source-native conditional theorem, local proof, and exact reproducibility audit}
+\date{14 November 2026}
+\begin{document}\maketitle
+\begin{abstract}
+We prove a conditional all-shell theorem for the explicitly specified
+source-native LRD shell update. A completed canonical shell is recorded by a
+\emph{positive six-run frontier certificate}: six runs of intact, intrinsically
+oriented $(1,1,1)$ primitives, the original three-source corner relationships
+between consecutive members of each run, and six original two-source corner
+relationships at the turns. The declared stage update preserves this full
+certificate. Every run of length $m$ gives a run of length $m+1$, and a finite
+orientation-aware transport table proves that its exposed original L/R/D name
+is unchanged. Consequently, for every integer shell level $h\geq1$, within
+this construction grammar,
+\[
+\boxed{P_h=L^{h+1}R^{h+1}D^{h+1}L^hD^hR^h,\qquad
+P_{h+1}=L^{h+2}R^{h+2}D^{h+2}L^{h+1}D^{h+1}R^{h+1}.}
+\]
+The theorem is not obtained merely by matching finitely many shells. Its
+induction depends on a verified local corner-incidence rewrite and the
+explicit candidate mirror $\tau(L)=R$, $\tau(R)=L$, $\tau(D)=D$; it is
+\emph{not} an unconditional theorem from the bare ontology of an indivisible
+positive primitive. The original 13-source base case and fully native
+certificate checks through shell 12 provide independent finite controls.
+\end{abstract}
+
+\section{Ontology, canonical scope, and actual relationships}
+An LRD primitive is one positive, indivisible, intentionally two-dimensional
+whole with three equal and inseparable original constraints $(1,1,1)$.
+The constraint names $L,R,D$ and the clockwise corner identities are
+\emph{relations of that whole}, not smaller primitives, independently
+addressable vertices, coordinates or fractional distances. Existence is
+\textsc{is}/\textsc{isn't}, not a zero-valued primitive. Every actually
+adjacent whole-source contact has distance exactly one, whether full-side or
+corner-only. The original author-assigned canonical source indices are never
+reassigned. Shell number is a native construction level, not a distance.
+
+The original author-attested first root fixture contains canonical source
+$1$, its three first complete-source continuations $2,3,4$, and the nine
+actual original-root corner contacts $5,\ldots,13$. The source event
+$2:L\to5$ supersedes a historical older sample $2:L\to3$. This paper uses
+the positive source-owned corner/port completion of that thirteen-whole
+fixture documented by the prior orientation audits; it does not attempt to
+infer the proposed mirror solely from the abstract $(1,1,1)$ premise.
+
+\paragraph{Explicit transition hypotheses.}
+(H1) A complete whole has three original L/R/D constraints with one possible
+whole-join partner per named interface; all witnessed joins preserve both
+original corner identities. (H2) A join reverses the whole's facing and
+transports source-to-receiver named interfaces via the \emph{candidate}
+$\tau(L)=R$, $\tau(R)=L$, $\tau(D)=D$; UP whole sources have clockwise order
+$L\to R\to D\to L$, DOWN have $L\to D\to R\to L$. (H3) The author's
+canonical shell stage order is one E continuation per actual exposed
+previous-shell V whole, then the UP V stage, then the DOWN V stage, each in
+the witnessed source-clockwise order. (H4) A joint-corner birth is admitted
+\emph{only} by BOTH distinct already-positive compatible whole-source
+producing relationships, never by a preferred parent. At a six-turn seam,
+the early UP V whole is admitted through its lawful single DOWN producer;
+the other original corner witness remains positive and is used at the
+subsequent DOWN V closure. (H5) No absent whole is materialized, no original
+corner identities of previously distinct positive sources are fused without
+an actual join, and a complete six-participant corner cannot be extended.
+
+These are declarations of the specific \emph{candidate shell algebra} being
+analyzed. In particular, (H2) is not smuggled in as a general result of
+ordinary mathematics. The proof tests whether these native laws force a
+unique next completed frontier, rather than treating the output word as an
+input or a coordinate-label convention.
+
+\section{The full native frontier certificate}
+Let $C_h$ be the count of actual complete whole occurrences in a finished
+shell $h$. The frontier is the list of whole occurrences in its V stage, in
+the fixed author-declared canonical order. A \emph{run} $(F,x,m)$ is $m$
+consecutive, distinct whole sources of facing $F$, each with precisely one
+available original whole-source relationship named $x$. We use UP and DOWN
+only as whole-source orientations, not as coordinate signs.
+
+\begin{definition}[Six-run frontier certificate $\mathcal K_h$]
+For a complete positive shell $h\geq1$, a certificate contains:
+\begin{enumerate}
+\item The six consecutive runs
+\[
+\begin{array}{lll}
+(\mathrm{UP},L,h+1),&(\mathrm{UP},R,h+1),&(\mathrm{UP},D,h+1),\\
+(\mathrm{DOWN},L,h),&(\mathrm{DOWN},D,h),&(\mathrm{DOWN},R,h).
+\end{array}\]
+Every earlier whole has all three original joining interfaces occupied;
+every frontier whole has exactly the one listed available interface.
+\item Every pair of consecutive frontier whole sources \emph{within the same
+run} shares exactly one positive three-participant original corner identity
+with its unique previously constructed E-stage source. These are
+$6h-3$ distinct corner classes. Every other original corner class not listed
+here or below is already saturated by six whole participants.
+\item Precisely six further actual original corner identities have two
+participants, one on each of the following turn pairs. Here $U_x^+$ and
+$U_x^-$ mean the first and last UP-run whole with exposed name $x$;
+$D_x^+$ and $D_x^-$ likewise denote complete DOWN-run whole occurrences:
+\[
+\begin{array}{lll}
+(U_D^-,D_L^+),&(U_L^+,D_L^-),&(U_L^-,D_D^+),\\
+(U_R^+,D_D^-),&(U_R^-,D_R^+),&(U_D^+,D_R^-).
+\end{array}\]
+No two turn classes are merged. This is \emph{source-owned corner incidence},
+not an external picture or six anticipated empty locations.
+\end{enumerate}
+\end{definition}
+
+The distinction from an isolated word is essential: the string of free
+L/R/D names alone does not say which complete original sources share a
+witnessed corner. The certificate $\mathcal K_h$ retains this information.
+Its first entry spells the source word
+$P_h=L^{h+1}R^{h+1}D^{h+1}L^hD^hR^h$ as a \emph{consequence of its
+positive frontier structure}, not a future update lookup table.
+
+\begin{lemma}[Attested base case]
+The established complete thirteen-source root-contact fixture satisfies
+$\mathcal K_1$.
+\end{lemma}
+\begin{proof}
+The original whole sources $5,\ldots,10$ are UP-facing with exposed
+word $\mathtt{LLRRDD}$; sources $11,12,13$ are DOWN-facing with exposed
+word $\mathtt{LDR}$. The complete canonical frontier word is therefore
+$\mathtt{LLRRDDLDR}$. The only
+three size-three original corner classes have complete-source participant
+sets $(2,5,6)$, $(3,7,8)$ and $(4,9,10)$. The six actual size-two turn
+classes have participant sets
+$(5,11)$, $(6,12)$, $(7,12)$, $(8,13)$, $(9,13)$, $(10,11)$.
+The remaining three original corner identities are saturated classes of
+six whole sources. None of these claims divides a source or assigns
+positions to nonexistent wholes. Their identities are verified in the
+thirteen-source original positive join ledger.
+\end{proof}
+
+\section{Native run-extension lemma}
+Write $s_F$ for the clockwise successor of the \emph{whole} facing $F$.
+If a previous frontier whole has available original named interface $x$,
+its next E child receives via $f=\tau(x)$ and faces oppositely. The E whole
+has its other two original interfaces in actual clockwise order
+\[
+\boxed{a=s_F(f),\qquad b=s_F(a).}
+\tag{1}
+\]
+The six possible native outcomes are a finite calculation using only the
+three original names and the two whole-source orientations:
+\begin{center}
+\begin{tabular}{@{}ccccccc@{}}\toprule
+E facing $F$ & old $x$ & incoming $f$ & first $a$ & second $b$ & occupied new V names & exposed V name\\\midrule
+DOWN & L & R & L & D & R,D & L\\
+DOWN & R & L & D & R & D,L & R\\
+DOWN & D & D & R & L & L,R & D\\
+UP & L & R & D & L & D,R & L\\
+UP & D & D & L & R & R,L & D\\
+UP & R & L & R & D & L,D & R\\\bottomrule
+\end{tabular}
+\end{center}
+For a jointly completed receiving V whole the two original arriving
+interfaces are $\tau(a)$ and $\tau(b)$, whether the parents are two
+adjacent E wholes, or one E whole together with an already actual V
+endpoint. The six turns in $\mathcal K_h$ fix which \emph{complete
+source-history} provides the second endpoint join. Since
+$\{f,a,b\}=\{L,R,D\}$ and $\tau$ is an involution, the one unoccupied
+original receiving interface is necessarily $\tau(f)=x$. This uses
+complete-source interface occupancy, not arithmetical subtraction of
+primitive components.
+
+\begin{lemma}[One-step six-run extension]
+Under (H1)--(H5), if a completed positive shell has certificate
+$\mathcal K_h$, then the next canonical E/UP-V/DOWN-V update creates exactly
+six new runs
+\[
+(\mathrm{UP},L,h+2),\ (\mathrm{UP},R,h+2),\ (\mathrm{UP},D,h+2),
+\quad (\mathrm{DOWN},L,h+1),\ (\mathrm{DOWN},D,h+1),\ (\mathrm{DOWN},R,h+1),
+\]
+and their full corner identity structure is $\mathcal K_{h+1}$.
+\end{lemma}
+\begin{proof}
+First attach one complete E whole to each of the $6h+3$ positive frontier
+sources, in canonical order. All three first runs produce DOWN-facing E
+wholes, with $h+1$ parents each. The last three produce UP-facing E wholes,
+with $h$ parents each. By simultaneous original corner transport, the
+$6h-3$ old three-participant corner classes each receive precisely two
+actual E whole participants and become size five. The six two-participant
+turn classes each receive their two actual E descendants and become size
+four. Each E whole also has one freshly distinguished singleton original
+outer corner, for $6h+3$ singletons. No previously saturated six-participant
+corner is altered.
+
+\emph{UP V stage.} In each of the three DOWN-facing E runs of length
+$m=h+1$, each pair of consecutive E whole sources participates in one
+original five-participant corner with TWO distinct available DOWN producing
+relationships. Exactly one complete UP V whole is jointly constructed at
+each such positive class. There are $m-1=h$ interior joint births. At each
+end, an existing four-participant turn class has one producing DOWN and one
+UP original source: the DOWN source lawfully creates one \emph{single-source}
+UP continuation; this is not a two-parent joint-corner birth. Thus there
+are exactly $m+1=h+2$ new UP wholes per run, six single and $3h$ joint
+UP births overall. Each of the six original turn classes is now size five.
+The new UP endpoints retain their other original positive relationships
+for the later DOWN stage; their identity is not revised when that happens.
+
+\emph{DOWN V stage.} Each UP-facing E run has length $m=h$. Its $m-1$
+internal original five-participant corners have TWO positive UP-producing
+whole sources; the two terminal five-participant turn corners each have
+one UP-facing E producer and one previously constructed UP V endpoint.
+Consequently, precisely $m+1=h+1$ DOWN wholes per short run are jointly
+admitted, each by BOTH sources. The six original turn classes and all
+formerly five-participant internal classes are now saturated with six
+participants, while every UP endpoint acquires its lawful second full
+join. None of the resulting DOWN wholes is a chosen replacement of an UP
+whole or a partial primitive.
+
+The six original turn connections specify a \emph{fixed finite} seam
+correspondence. The short $L$ run connects the last long $D$ endpoint to
+the first long $L$ endpoint; the short $D$ run connects last long $L$ to
+first long $R$; the short $R$ run connects last long $R$ to first long $D$.
+The first and last children of these short runs use exactly those actual
+original corner witnesses. This is the same six-source clockwise turn
+relation as in $\mathcal K_h$, not a choice from prospective locations.
+
+Every resulting V whole has two occupied \emph{whole-source} named
+interfaces and one available original interface. In each new run its two
+occupied receiving names are $\tau(a)$ and $\tau(b)$ (including endpoint
+seam joins), so the above six-case table proves the common available name
+is exactly the input run name $x$. There are three UP runs of length $h+2$
+and three DOWN runs of length $h+1$, in canonical clockwise stage order.
+
+Finally the $6h+3$ formerly singleton E outer corners each become positive
+three-whole corner classes with their two consecutive new V successors.
+At the six cyclic turns, one new UP endpoint and one new DOWN endpoint
+share a newly distinguished two-whole original corner. These are precisely
+the six turn pairings in the certificate, with the increased run lengths.
+All other corners are already full six-whole classes. Hence the entire
+new original corner certificate is $\mathcal K_{h+1}$, not merely a
+numerical or color-word coincidence.
+\end{proof}
+
+\section{General theorem, constructive counts and distinctions}
+\begin{theorem}[All-shell LRD exposed-interface law]
+Assume the attested thirteen-source $\mathcal K_1$ base and the explicit
+source-native original orientation/corner/shell-update hypotheses
+(H1)--(H5). For \emph{every} integer shell level $h\geq1$, the completed
+canonical shell exists under that update, its original positive frontier
+satisfies $\mathcal K_h$, and its one available interface per boundary
+whole has exactly the six-run word
+\[
+\boxed{P_h=L^{h+1}R^{h+1}D^{h+1}L^hD^hR^h.}
+\]
+No future parent table, proposed shell-output word, new index selection,
+coordinate embedding or less-than-whole construction is required to
+produce the next shell. The source-native update determines each new
+original join from the positive frontier and corner identities, and
+preserves both sources at every genuine joint corner.
+\end{theorem}
+\begin{proof}
+The base lemma establishes $\mathcal K_1$ from actual original source
+histories. The one-step lemma establishes $\mathcal K_h\Rightarrow
+\mathcal K_{h+1}$ by exact positive original corner updates, independently
+of $h$. Mathematical induction yields all certificates. Their first
+part yields the word. The other parts rule out extra available joins and
+retain the entire original contact ancestry at every step. The canonical
+stage-order axiom assigns only the author's fixed new positive indices
+in sequence, without identifying them by location or traversal.
+\end{proof}
+
+\begin{corollary}[Whole-source and original corner counts]
+Within this same conditional native shell algebra, the exact completed
+counts are
+\[
+\boxed{\begin{aligned}
+E_h&=6h-3,&V_h&=6h+3,&S_h&=12h,\\
+C_h&=1+6h(h+1),&B_h&=6h+3,&J_h&=9h^2+6h.
+\end{aligned}}
+\]
+Here $B_h$ counts exposed original whole-source interfaces and $J_h$ actual
+full-source joining relationships. The positive original corner class
+histogram is
+\[
+\boxed{6\text{-participant}:3h^2,\qquad
+3\text{-participant}:6h-3,\qquad 2\text{-participant}:6.}
+\]
+The total number of distinguishable original corner classes is
+$3(h+1)^2$, The number of \emph{corner-only whole-source contact pairs} is
+$27h^2+6h-3$ provided the native incidence convention also holds that
+sharing two distinct original corner identities is exactly a witnessed
+full-source join (as in all the verified canonical source ledgers).
+\end{corollary}
+\begin{proof}
+With a completed $\mathcal K_{h-1}$, the next E stage has $6h-3$
+source births. The UP V stage has six single plus $3(h-1)$ joint births;
+the DOWN V stage has $3h$ joint births. Their sum gives $12h$ whole births,
+whence $C_h$. The number of full joins added is
+$(6h-3)+(6+6(h-1))+6h=18h-3$. Starting with the positive root fixture
+$J_1=15$ yields $J_h=9h^2+6h$.
+
+The induction lemma fills every previously three-participant corner and
+all six previous turns, producing $3h^2$ saturated classes; its $6h-3$
+new E-source third corners become three-participant outer classes; the six
+new seam corners remain two-participant. Under the stated additional incidence condition, each full join
+contributes two corner-pair incidences, while a corner-only pair contributes
+one. Therefore
+\[
+15(3h^2)+3(6h-3)+6-2(9h^2+6h)=27h^2+6h-3.
+\]
+These are retrospective exact whole-source census identities, \emph{not}
+conventional algebraic multiplication or a division of a primitive.
+\end{proof}
+
+\section{Exact independent finite controls and a negative check}
+The accompanying Python standard-library script reads the \emph{actual}
+prior canonical 1--121 original source ledger and checks the full
+$\mathcal K_h$ certificate for historical $h=1,2,3,4$. It then runs
+only the native original whole-source stage grammar to construct
+shells $5,\ldots,12$, checking the \emph{postconstruction} frontier word,
+all original three-constraint identity distinctions and stage-specific
+corner-class histograms. No expected future word is used to select a
+source or an original producing join. The conditional stress-test results:
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}\toprule
+Shell $h$ & Whole sources $C_h$ & Exposed originals $B_h$ & Full joins $J_h$ & Corner classes\\\midrule
+1 &13&9&15&12\\
+2 &37&15&48&27\\
+3 &73&21&99&48\\
+4 &121&27&168&75\\
+5 &181&33&255&108\\
+6 &253&39&360&147\\
+7 &337&45&483&192\\
+8 &433&51&624&243\\
+9 &541&57&783&300\\
+10&661&63&960&363\\
+11&793&69&1155&432\\
+12&937&75&1368&507\\\bottomrule
+\end{tabular}
+\end{center}
+The certificate checks specifically confirm every one of the six current
+turns and every $6h-3$ three-participant within-run corner relationship.
+The script also deliberately fuses two distinct original turn corner
+classes in a test copy of shell 4; the frontier-certificate checker rejects
+the corrupted evidence. This control confirms that the proof cannot be
+reduced to port counts or a surface word with forgotten source histories.
+The independent auxiliary exact-incidence audit through shell 4 was
+reported in the earlier papers; for shells 5--12 the present stress test
+is native symbolic only. Finite testing is \emph{not} substituted for the
+local inductive proof.
+
+\section{Limits and next exact questions}
+This is a genuine induction \emph{inside the precisely specified native
+candidate shell-transition grammar}, with the author-fixed canonical
+stage-order, whole-source original-corner witness condition, and opposite
+facing D-anchored mirror $\tau$ as explicit hypotheses. It does not prove
+that those hypotheses follow from the bare positive two-dimensional
+$(1,1,1)$ ontology, nor that an isolated word $P_h$ suffices without
+its witnessed frontier-corner certificate. It does not establish a
+factor-discriminating multiplication or a complete native quotient--remainder
+division theorem. Those operations need independent whole-source laws and
+constructive inversion tests.
+
+For a future decisive check, independently test the theorem's full
+$\mathcal K_h$ contact/turn certificate against genuinely new author-declared
+source production histories, not only against the existing grammar's own
+outputs. The next mathematical target beyond the conditional theorem is to
+show that the candidate D-anchored mirror is necessary from the user's
+original orientation primitive and that every lawful shell transition
+satisfies the explicit boundary certificate, without adding a selector.
+
+\paragraph{Reproduction and provenance.}
+The bundle includes this compilable LaTeX document, a shell-1-through-12
+native frontier-certificate verifier, the complete 1--121 baseline
+scripts, a six-case local orientation control, deterministic results JSON,
+and a README. The original construction histories are not silently
+rewritten. The GitHub branch
+\texttt{research/pcl-lrd-upta-v0-3-oriented-shell-indexing} preserves
+the theorem, conditional assumptions, and prior corrections.
+\end{document}

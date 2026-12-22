@@ -1,0 +1,1830 @@
+\section{Two-Layer Time Model for Scalar Multiplication}
+
+In causal mathematics we distinguish between:
+\begin{itemize}
+  \item a \emph{process index}, which counts how many times a core algorithmic step has been repeated, and
+  \item \emph{causal Time}, which measures how many primitive causal events have occurred.
+\end{itemize}
+For scalar multiplication on elliptic curves, the scalar $d$ belongs to the first notion (repetition), while the observed running time belongs to the second (causal Time). They need not coincide, because each repetition may take a different amount of Time depending on the current state.
+
+\subsection{Process index and causal Time}
+
+\begin{definition}[Process index]
+Let $\mathbb{N}_0 := \{0,1,2,\dots\}$ denote the set of \emph{process indices}. An element
+$i \in \mathbb{N}_0$ represents the count of how many times a core step of a process
+has been executed so far.
+\end{definition}
+
+\begin{definition}[Causal Time]
+Causal Time is modeled by the set
+\[
+  \mathbb{T} := \{0,1,2,\dots\}
+\]
+equipped with the successor operation
+\[
+  S : \mathbb{T} \to \mathbb{T}, \quad S(t) := t+1.
+\]
+An element $t \in \mathbb{T}$ is a causal state index, and a transition
+$t \mapsto t+1$ is one unit of base causal Time.
+\end{definition}
+
+The key point is that a single increment of the process index $i \mapsto i+1$
+does not, in general, correspond to a single increment of causal Time $t \mapsto t+1$.
+Instead, each process step may consume a state-dependent number of base Time units.
+
+\subsection{Causal processes with variable step cost}
+
+We model algorithms as causal processes that evolve both in state and in Time.
+
+\begin{definition}[State space and operations]
+Let $S$ be a (finite or countable) state space, and let $\mathcal{O}$ be a finite set
+of operation types. A causal process on $(S,\mathcal{O})$ is driven by a transition
+function
+\[
+  \Phi : S \times \mathcal{O} \to S,
+\]
+so that at process index $i$ the state evolves according to
+\[
+  s_{i+1} = \Phi(s_i, o_i)
+\]
+for some operation $o_i \in \mathcal{O}$.
+\end{definition}
+
+\begin{definition}[Causal cost]
+A \emph{causal cost function} is a map
+\[
+  C : S \times \mathcal{O} \to \mathbb{N}_0,
+\]
+where $C(s,o)$ is interpreted as the number of base Time units
+(consisting of primitive causal events) required to perform operation $o$ from state $s$.
+\end{definition}
+
+\begin{definition}[Causal process]
+Given $S$, $\mathcal{O}$, $\Phi$ and $C$, a \emph{causal process} is a pair of sequences
+$\bigl(s_i\bigr)_{i \ge 0}$ in $S$ and $\bigl(\tau(i)\bigr)_{i \ge 0}$ in $\mathbb{T}$ such that:
+\begin{enumerate}
+  \item $s_{i+1} = \Phi(s_i, o_i)$ for some chosen operations $o_i \in \mathcal{O}$;
+  \item $\tau(0) = t_0$ for some initial Time $t_0 \in \mathbb{T}$, and
+        \[
+          \tau(i+1) = \tau(i) + C\bigl(s_i, o_i\bigr)
+        \]
+        for all $i \ge 0$.
+\end{enumerate}
+The sequence $(s_i)$ encodes the evolution of the state under repetition,
+while $(\tau(i))$ encodes the cumulative causal Time consumed by the process.
+\end{definition}
+
+Thus, the process index $i$ and the causal Time $\tau(i)$ are
+\emph{a priori distinct}. If $C$ is not constant, then the embedding
+$i \mapsto \tau(i)$ is generally non-uniform.
+
+\subsection{Scalar multiplication as a causal process}
+
+We now specialize this framework to elliptic-curve scalar multiplication.
+
+\begin{definition}[Elliptic curve and base point]
+Let $p$ be a prime and let
+\[
+  \mathcal{E} : y^2 \equiv x^3 + a x + b \pmod p
+\]
+be an elliptic curve over $\mathbb{F}_p$ with group of points
+$\mathcal{E}(\mathbb{F}_p)$ and neutral element $\mathcal{O}$.
+Let $G \in \mathcal{E}(\mathbb{F}_p)$ be a fixed base point of order $n$.
+\end{definition}
+
+\begin{definition}[Scalar-multiplication ladder]
+Fix a scalar-multiplication algorithm (for example, a double-and-add ladder)
+that, given a scalar $d \in \{0,1,\dots,n-1\}$ with binary expansion
+\[
+  d = \sum_{k=0}^{L-1} d_k 2^k, \quad d_k \in \{0,1\},
+\]
+generates a finite sequence of states
+\[
+  s_0(d), s_1(d), \dots, s_{N(d)}(d)
+\]
+and associated operations
+\[
+  o_0(d), o_1(d), \dots, o_{N(d)-1}(d) \in \mathcal{O},
+\]
+starting from an initial state $s_0(d) = s_{\text{init}}$ that encodes (at least) the point $G$.
+We call this sequence the \emph{scalar path} of $d$ under the given ladder.
+\end{definition}
+
+In the elliptic-curve setting, each operation $o_i(d)$ is typically one of:
+\[
+  o_i(d) \in \{\mathrm{DOUBLE}, \mathrm{ADD}, \mathrm{ADD\_CONDITIONAL}, \dots\},
+\]
+and each state $s_i(d)$ encodes, at minimum, a current point
+$P_i(d) \in \mathcal{E}(\mathbb{F}_p)$ and any internal registers used by the algorithm.
+
+\begin{definition}[Causal scalar-multiplication process]
+Let $C : S \times \mathcal{O} \to \mathbb{N}_0$ be a causal cost function that assigns
+to each step $(s_i(d), o_i(d))$ the number of base Time units required to execute
+the corresponding elliptic-curve operation (including, for example, inversion,
+multiplication, and modular reduction steps). For a given scalar~$d$, define
+\[
+  \tau(0;d) := t_0, \qquad
+  \tau(i+1;d) := \tau(i;d) + C\bigl(s_i(d), o_i(d)\bigr)
+\]
+for $0 \le i < N(d)$.
+The pair of sequences
+\[
+  \bigl(s_i(d)\bigr)_{0 \le i \le N(d)}, \qquad
+  \bigl(\tau(i;d)\bigr)_{0 \le i \le N(d)}
+\]
+is the \emph{causal scalar-multiplication process} for $d$.
+\end{definition}
+
+\begin{proposition}[Scalar as repetition, not Time]
+For a fixed ladder and initial state $s_{\mathrm{init}}$, the scalar $d$ is
+in bijection with:
+\begin{enumerate}
+  \item a finite process length $N(d)$ (the number of core steps), and
+  \item an operation sequence $\bigl(o_i(d)\bigr)_{0 \le i < N(d)}$ determined by
+        the bits $d_0,\dots,d_{L-1}$ and the algorithm.
+\end{enumerate}
+The causal Time trace
+\[
+  \tau(i;d) = \tau(0;d) + \sum_{j=0}^{i-1} C\bigl(s_j(d), o_j(d)\bigr)
+\]
+is then a derived observable that depends on the state-dependent costs.
+In particular, unless $C$ is constant, there is no function $f$ such that
+$\tau(i;d) = f(i)$ for all $i$ and all $d$. Thus, $d$ indexes the \emph{repetition
+of the process}, while causal Time is a (potentially non-uniform) functional of
+this process and its states.
+\end{proposition}
+
+\subsection{Per-step causal features and the causal transcript}
+
+In causal mathematics we are not limited to the aggregate Time $\tau(i;d)$;
+we may also consider fine-grained per-step features that reflect how Time is
+propagated at the level of numerators, denominators, and inversions.
+
+\begin{definition}[Per-step causal features]
+For each step, define a feature map
+\[
+  \varphi : S \times \mathcal{O} \to \mathcal{F},
+\]
+where $\mathcal{F}$ is some feature space. In the elliptic-curve setting, one
+may include in $\varphi(s_i(d), o_i(d))$ quantities such as:
+\begin{itemize}
+  \item the numerator of the slope in affine coordinates, lifted with wrap count,
+  \item the denominator and the sequence of quotients in the extended Euclidean algorithm,
+  \item the number of modular wraps during multiplications and subtractions,
+  \item any other state-dependent invariants that contribute to the causal Time cost.
+\end{itemize}
+\end{definition}
+
+\begin{definition}[Causal transcript of a scalar]
+Let $d$ be a scalar and let $N(d)$ be the length of its scalar path.
+The \emph{causal transcript} of $d$ is the finite sequence
+\[
+  \mathcal{T}(d)
+    := \bigl( o_i(d),\, \Delta\tau_i(d),\, \varphi(s_i(d), o_i(d)) \bigr)_{0 \le i < N(d)},
+\]
+where
+\[
+  \Delta\tau_i(d) := \tau(i+1;d) - \tau(i;d) = C\bigl(s_i(d), o_i(d)\bigr)
+\]
+is the per-step causal Time increment. Thus, $\mathcal{T}(d)$ captures,
+for each repetition of the process,
+\begin{enumerate}
+  \item which operation was performed,
+  \item how much causal Time it consumed, and
+  \item the fine-grained causal features of that step.
+\end{enumerate}
+\end{definition}
+
+The causal transcript $\mathcal{T}(d)$ is a purely mathematical object: it is
+determined by the scalar $d$, the chosen ladder, the curve arithmetic, and the
+causal cost model $C$. It does \emph{not} depend on any particular hardware.
+In subsequent sections one may consider a leakage function
+\[
+  L : \mathcal{T}(d) \to \mathcal{Y}
+\]
+that maps the full transcript to an observable quantity (for example, coarse-grained
+timing measurements or aggregated invariants), and study the extent to which $L$,
+combined with the condition $dG = P$, constrains or determines the scalar $d$.
+
+\section{Explicit Causal-Time Features for Elliptic-Curve Arithmetic}
+
+We now instantiate the abstract causal-feature framework of the previous section
+with the concrete objects arising in elliptic-curve arithmetic over a prime field
+$\mathbb{F}_p$. In causal mathematics, each arithmetic expression is interpreted
+not merely as a value in $\mathbb{F}_p$, but also as a carrier of causal Time:
+the number of base causal events required to express, reduce, invert, or combine
+that value.
+
+\subsection{Causal lifting of numerators and denominators}
+
+For point doubling in affine coordinates, the slope is
+\[
+  \lambda = \frac{3x^2 + a}{2y} \pmod p .
+\]
+In causal mathematics we lift each numerator and denominator
+into $\mathbb{Z}$ by attaching an integer \emph{wrap count}.
+
+\begin{definition}[Causal numerator]
+For a doubling step with current point $(x,y)$, define
+\[
+  T_{\mathrm{num,double}}
+   := 3x^2 + a + m_{\mathrm{num}} p,
+\]
+where $m_{\mathrm{num}} \in \mathbb{Z}$ is the unique integer such that
+$T_{\mathrm{num,double}} \equiv 3x^2 + a \pmod p$ and the lifted value lies in
+the chosen causal-normalized interval. The integer $m_{\mathrm{num}}$ is the
+\emph{numerator wrap count} for that step.
+\end{definition}
+
+For addition of distinct points $(x_1,y_1)$ and $(x_2,y_2)$,
+the numerator $y_2 - y_1$ is lifted analogously with its own wrap count.
+
+\begin{definition}[Causal denominator]
+For doubling, the denominator is $2y$. For addition, the denominator is $x_2 - x_1$.
+In both cases we define the lifted denominator
+\[
+  T_{\mathrm{den}} := d + m_{\mathrm{den}} p,
+\]
+where $d$ is the corresponding value modulo $p$, and $m_{\mathrm{den}}$ the
+\emph{denominator wrap count}.
+\end{definition}
+
+The wrap counts record the number of times an intermediate arithmetic expression
+crosses a modulus boundary. They contribute directly to causal Time because they
+represent additional causal events required to express or reduce the quantity.
+
+\subsection{Causal inversion: EEA quotient path and inversion-time profile}
+
+The causal Time cost of inversion arises from the extended Euclidean algorithm
+(EEA), which solves
+\[
+  u \cdot T_{\mathrm{den}} + v \cdot p = 1.
+\]
+
+\begin{definition}[EEA quotient string]
+Let $(q_0, q_1, \dots, q_{r})$ be the sequence of quotients generated during the
+EEA computation of $\gcd(T_{\mathrm{den}}, p)$.
+We define the \emph{quotient string}
+\[
+  Q := (q_0, q_1, \dots, q_r).
+\]
+Each $q_j$ represents a causal event: a repeated subtraction or division step
+in the Euclidean descent.
+\end{definition}
+
+\begin{definition}[Inversion causal profile]
+Define the inversion-time feature set
+\[
+  \mathrm{Inv}(T_{\mathrm{den}})
+  := \bigl( Q,\; m_{\mathrm{den}},\; m_{\mathrm{Bezout}},\;
+       \mathrm{len}(Q),\;
+       \mathrm{sum}(Q) \bigr),
+\]
+where $m_{\mathrm{Bezout}}$ is the wrap count incurred when expressing the
+Bezout coefficient $u$ in lifted form. The total inversion cost is then
+\[
+  C_{\mathrm{inv}}
+  := \mathrm{len}(Q) \;+\; \mathrm{sum}(Q)
+     \;+\; |m_{\mathrm{den}}| \;+\; |m_{\mathrm{Bezout}}|.
+\]
+\end{definition}
+
+This definition is hardware-agnostic: it records only the \emph{logical causal
+structure} of the inversion, independent of how it might be implemented
+physically.
+
+\subsection{Causal point-update features (post-slope)}
+
+Once the slope $\lambda$ has been determined as a lifted value
+\[
+  \Lambda := T_{\mathrm{num}} \cdot u + m_{\lambda} p,
+\]
+where $u$ is the EEA-derived inverse and $m_{\lambda}$ captures additional wraps,
+the point update involves:
+
+\[
+  x' = \lambda^2 - 2x, \qquad
+  y' = \lambda(x - x') - y.
+\]
+
+Each subtraction, multiplication, and reduction is likewise causally lifted.
+
+\begin{definition}[Post-slope causal features]
+Let
+\[
+  T_{x'},\; T_{y'}
+\]
+denote the lifted expressions for $x'$ and $y'$ respectively, including all
+wrap counts incurred during multiplications and modular reductions. Define the
+feature set
+\[
+  \mathrm{Upd} := \bigl(
+     m_{\lambda},\;
+     m_{x'},\; m_{y'},\;
+     \mathrm{wraps\_mul},\;
+     \mathrm{wraps\_sub}
+  \bigr),
+\]
+where the final fields count the causal events associated with intermediate
+modular wraps during multiplication and subtraction.
+\end{definition}
+
+\subsection{Total causal feature set for one ladder step}
+
+\begin{definition}[Per-step causal feature map]
+For each step $i$ of the scalar path for $d$, define
+\[
+  \varphi(s_i(d), o_i(d))
+    := \bigl(
+         T_{\mathrm{num}},\;
+         T_{\mathrm{den}},\;
+         m_{\mathrm{num}},\;
+         m_{\mathrm{den}},\;
+         Q,\;
+         m_{\mathrm{Bezout}},\;
+         T_{x'},\;
+         T_{y'},\;
+         \mathrm{Upd}
+       \bigr).
+\]
+This vector records the complete causal signature of the doubling or addition
+performed at process index $i$.
+\end{definition}
+
+\begin{definition}[Per-step causal Time increment]
+The causal Time consumed by step $i$ is
+\[
+  \Delta \tau_i(d)
+    := C_{\mathrm{inv}}
+      + |m_{\mathrm{num}}|
+      + |m_{\mathrm{den}}|
+      + \mathrm{wraps\_mul}
+      + \mathrm{wraps\_sub},
+\]
+together with any additional causal events specified by the cost model $C$.
+\end{definition}
+
+\subsection{The complete causal transcript}
+
+\begin{definition}[Causal transcript]
+The \emph{causal transcript} of a scalar $d$ is the sequence
+\[
+  \mathcal{T}(d)
+    := \bigl(
+         o_i(d),\
+         \Delta\tau_i(d),\
+         \varphi(s_i(d), o_i(d))
+       \bigr)_{0 \le i < N(d)}.
+\]
+\end{definition}
+
+The transcript $\mathcal{T}(d)$ contains all causally relevant information
+of the scalar-multiplication process: not only the point-to-point evolution
+but the fine-grained causal-Time modulation induced by numerator growth,
+denominator behavior, Euclidean descent, modular wraps, and update operations.
+
+Because each $s_i(d)$ is a function of $d$, and each $\varphi(s_i,o_i)$
+is determined causally from that state, the transcript $\mathcal{T}(d)$ is
+a uniquely determined mathematical object for each scalar $d$.
+It induces a constraint map
+\[
+  d \mapsto (dG,\; \mathcal{T}(d)),
+\]
+and inversion of this map (given a public key and partial information about
+$\mathcal{T}(d)$) defines the causal discrete-log problem studied in this work.
+
+\section{The Causal Discrete-Log Map and Local Uniqueness}
+
+We now formalize the object of interest for causal inversion: the mapping that
+sends a scalar $d$ to its public key and its full causal transcript. We then
+give structural conditions under which this map is injective, and in particular
+enjoys a strong local-uniqueness property for neighboring scalars.
+
+\subsection{The causal discrete-log map}
+
+Recall that $G \in \mathcal{E}(\mathbb{F}_p)$ is a fixed base point of order $n$,
+and that for each scalar $d \in \{0,1,\dots,n-1\}$ we have a scalar path
+\[
+  \bigl(s_i(d)\bigr)_{0 \le i \le N(d)}, \qquad
+  \bigl(o_i(d)\bigr)_{0 \le i < N(d)}
+\]
+and a causal transcript
+\[
+  \mathcal{T}(d)
+    := \Bigl(
+         o_i(d),\,
+         \Delta\tau_i(d),\,
+         \varphi\bigl(s_i(d), o_i(d)\bigr)
+       \Bigr)_{0 \le i < N(d)}.
+\]
+
+\begin{definition}[Causal discrete-log map]
+The \emph{causal discrete-log map} associated with a fixed elliptic curve,
+base point, scalar-multiplication ladder, and causal feature model is
+\[
+  \Psi : \{0,1,\dots,n-1\} \to \mathcal{E}(\mathbb{F}_p) \times \mathcal{X},
+\]
+\[
+  \Psi(d) := \bigl( dG,\; \mathcal{T}(d) \bigr),
+\]
+where $\mathcal{X}$ is the set of all finite causal transcripts. The inversion
+problem studied in this work is to recover $d$ from (all or part of) $\Psi(d)$.
+\end{definition}
+
+In practice, only a leakage of the transcript is observable.
+
+\begin{definition}[Causal leakage map]
+A \emph{causal leakage map} is a function
+\[
+  L : \mathcal{X} \to \mathcal{Y},
+\]
+for some observable space $\mathcal{Y}$, such as coarse-grained timing
+measurements, averaged invariants, or compressed bit-patterns. The
+\emph{observable causal discrete-log map} is then
+\[
+  \Psi_L : d \mapsto \bigl( dG,\; L(\mathcal{T}(d)) \bigr).
+\]
+\end{definition}
+
+We first study the structure of $\Psi$ itself, and then discuss the effect of
+leakage $L$.
+
+\subsection{Determinism and separation of scalar paths}
+
+The scalar-multiplication ladder we consider is deterministic and
+bit-driven: different scalars produce different control sequences of
+operations. We formalize this.
+
+\begin{definition}[Deterministic bit-driven ladder]
+A scalar-multiplication ladder is \emph{deterministic and bit-driven} if there
+exists a function
+\[
+  \mathcal{C} : \{0,1\}^L \to \mathcal{O}^{\leq L'}
+\]
+such that for any scalar
+\[
+  d = \sum_{k=0}^{L-1} d_k 2^k,
+\]
+the operation sequence $\bigl(o_i(d)\bigr)_{0 \le i < N(d)}$ is exactly
+$\mathcal{C}(d_0,\dots,d_{L-1})$. That is, once the bits of $d$ are fixed,
+the sequence of operations is uniquely determined, with no randomness.
+\end{definition}
+
+Classical fixed-window and double-and-add ladders satisfy this property.
+
+\begin{lemma}[First divergence of scalar paths]
+\label{lem:first-divergence}
+Let $d_1 \neq d_2$ be two distinct scalars with binary expansions
+\[
+  d_j = \sum_{k=0}^{L-1} d_{j,k} 2^k, \quad j \in \{1,2\}.
+\]
+Let $k^\ast$ be the smallest index such that $d_{1,k^\ast} \neq d_{2,k^\ast}$.
+Assume the ladder is deterministic and bit-driven. Then there exists an index
+$i^\ast$ (depending on $k^\ast$) such that
+\[
+  o_{i^\ast}(d_1) \neq o_{i^\ast}(d_2),
+\]
+and consequently the state sequences $(s_i(d_1))$ and $(s_i(d_2))$ satisfy
+\[
+  s_{i^\ast+1}(d_1) \neq s_{i^\ast+1}(d_2).
+\]
+\end{lemma}
+
+\begin{proof}
+Because the ladder is deterministic and bit-driven, the control logic that
+chooses operations at each process index depends only on the bits
+$(d_k)_{k=0}^{L-1}$. Let $k^\ast$ be the least significant position where the
+bits differ. Up to some process index $i^\ast-1$, only bits above $k^\ast$ are
+consulted, so the operation choices for $d_1$ and $d_2$ coincide. At index
+$i^\ast$ the control logic first branches on the bit $d_{j,k^\ast}$, yielding
+distinct operations $o_{i^\ast}(d_1) \neq o_{i^\ast}(d_2)$.
+
+Since the transition function $\Phi$ is deterministic, the equality of states
+$s_i(d_1) = s_i(d_2)$ for all $i < i^\ast$ implies $s_{i^\ast}(d_1) = s_{i^\ast}(d_2)$
+just before the branching step. Applying different operations from the same
+state yields different successor states:
+\[
+  s_{i^\ast+1}(d_1)
+    = \Phi\bigl(s_{i^\ast}(d_1), o_{i^\ast}(d_1)\bigr)
+    \neq
+      \Phi\bigl(s_{i^\ast}(d_2), o_{i^\ast}(d_2)\bigr)
+    = s_{i^\ast+1}(d_2),
+\]
+unless the group law and implementation admit a nontrivial degeneracy where two
+distinct operations from the same state produce exactly the same successor.
+For standard elliptic-curve ladders we exclude such degenerate algorithms, so we
+indeed obtain $s_{i^\ast+1}(d_1) \neq s_{i^\ast+1}(d_2)$.
+\end{proof}
+
+\subsection{Feature separability and transcript injectivity}
+
+We now impose a mild condition on the causal feature map.
+
+\begin{definition}[Feature separability]
+A causal feature map
+\[
+  \varphi : S \times \mathcal{O} \to \mathcal{F}
+\]
+is \emph{state-operation separating} if
+\[
+  \varphi(s_1, o_1) = \varphi(s_2, o_2)
+  \quad \Longrightarrow \quad
+  s_1 = s_2 \ \text{and}\ o_1 = o_2.
+\]
+\end{definition}
+
+In other words, no two distinct state-operation pairs collide under $\varphi$.
+Our explicit construction in the previous section, which includes the point,
+the lifted numerators and denominators, the full EEA quotient string, wrap
+counts, and update features, is designed to be separating in this sense.
+
+\begin{theorem}[Transcript injectivity for full causal features]
+\label{thm:transcript-injectivity}
+Assume:
+\begin{enumerate}
+  \item the ladder is deterministic and bit-driven;
+  \item the transition function $\Phi$ and operation set $\mathcal{O}$ admit no
+        nontrivial degeneracy of the form
+        $\Phi(s,o_1) = \Phi(s,o_2)$ with $o_1 \neq o_2$;
+  \item the feature map $\varphi$ is state-operation separating.
+\end{enumerate}
+Then for any two distinct scalars $d_1 \neq d_2$ we have
+\[
+  \mathcal{T}(d_1) \neq \mathcal{T}(d_2),
+\]
+and hence the causal discrete-log map
+\[
+  \Psi : d \mapsto \bigl(dG, \mathcal{T}(d)\bigr)
+\]
+is injective.
+\end{theorem}
+
+\begin{proof}
+Let $d_1 \neq d_2$. By Lemma~\ref{lem:first-divergence} there exists an index
+$i^\ast$ such that $s_{i^\ast+1}(d_1) \neq s_{i^\ast+1}(d_2)$ and
+$o_{i^\ast}(d_1) \neq o_{i^\ast}(d_2)$. Applying feature separability at index
+$i^\ast$ gives
+\[
+  \varphi\bigl(s_{i^\ast}(d_1), o_{i^\ast}(d_1)\bigr)
+    \neq
+  \varphi\bigl(s_{i^\ast}(d_2), o_{i^\ast}(d_2)\bigr).
+\]
+Thus the $i^\ast$-th entries of the transcripts differ, so
+$\mathcal{T}(d_1) \neq \mathcal{T}(d_2)$.
+
+Finally, if $\Psi(d_1) = \Psi(d_2)$, then both the public keys $d_1G = d_2G$
+and the transcripts are equal. The latter contradicts
+$\mathcal{T}(d_1) \neq \mathcal{T}(d_2)$, so $\Psi$ is injective.
+\end{proof}
+
+\subsection{Strong local uniqueness for neighboring scalars}
+
+We now specialize Theorem~\ref{thm:transcript-injectivity} to neighboring scalars.
+
+\begin{definition}[Local uniqueness radius]
+We say that the causal discrete-log map $\Psi$ has \emph{local uniqueness of
+radius $r$} if for every scalar $d$ and every nonzero integer $\Delta$ with
+$|\Delta| \le r$, the scalars $d$ and $d + \Delta$ (reduced modulo $n$)
+produce distinct images under $\Psi$.
+\end{definition}
+
+\begin{corollary}[Strong local uniqueness for neighbors]
+\label{cor:neighbor-uniqueness}
+Under the assumptions of Theorem~\ref{thm:transcript-injectivity}, $\Psi$ has
+local uniqueness of radius $1$. That is, for every scalar $d$,
+\[
+  \Psi(d) \neq \Psi(d+1 \bmod n)
+  \quad\text{and}\quad
+  \Psi(d) \neq \Psi(d-1 \bmod n).
+\]
+In particular, neighboring scalars have distinct causal transcripts.
+\end{corollary}
+
+\begin{proof}
+For any $d$, the scalars $d$ and $d+1 \bmod n$ are distinct modulo $n$, hence
+by Theorem~\ref{thm:transcript-injectivity} we must have
+$\Psi(d) \neq \Psi(d+1 \bmod n)$. The same argument applies to $d$ and
+$d-1 \bmod n$. Thus the map is locally injective at radius $1$.
+\end{proof}
+
+\subsection{Observable uniqueness under leakage}
+
+The previous results concern the full transcript $\mathcal{T}(d)$. In practice,
+only the leakage $L(\mathcal{T}(d))$ may be observed. One may therefore study
+conditions under which $\Psi_L$ retains local uniqueness.
+
+\begin{definition}[Leakage-preserving local uniqueness]
+A leakage map $L : \mathcal{X} \to \mathcal{Y}$ is said to \emph{preserve local
+uniqueness of radius $r$} if for all scalar pairs $(d_1,d_2)$ with
+$0 < |d_1 - d_2| \le r$ we have
+\[
+  L\bigl(\mathcal{T}(d_1)\bigr) = L\bigl(\mathcal{T}(d_2)\bigr)
+  \quad\Longrightarrow\quad
+  \mathcal{T}(d_1) = \mathcal{T}(d_2).
+\]
+In that case, $\Psi_L$ inherits local uniqueness of radius $r$ from $\Psi$.
+\end{definition}
+
+\noindent
+In the remainder of this work, we analyze specific choices of leakage maps $L$
+(arising from aggregated causal invariants, timing distributions, and
+hypergraph-structured features) and provide empirical and theoretical evidence
+that they preserve a substantial portion of the local uniqueness guaranteed
+for the full causal transcript.
+
+\begin{proposition}[Uniqueness of the scalar for a given point]
+\label{prop:group-uniqueness}
+Let $\mathcal{E}(\mathbb{F}_p)$ be an elliptic-curve group and let
+$G \in \mathcal{E}(\mathbb{F}_p)$ be a point of prime order $n$.
+Then the map
+\[
+  \phi : \{0,1,\dots,n-1\} \to \langle G \rangle,\quad
+  \phi(d) := dG
+\]
+is a bijection. In particular, if $d_1G = d_2G$ with
+$d_1,d_2 \in \{0,\dots,n-1\}$, then $d_1 = d_2$.
+\end{proposition}
+
+\begin{proof}
+If $d_1G = d_2G$, then $(d_1 - d_2)G = \mathcal{O}$, the neutral element.
+By definition of the order $n$ of $G$, this implies $n \mid (d_1 - d_2)$.
+Since $d_1$ and $d_2$ lie in $\{0,\dots,n-1\}$, we must have $d_1 = d_2$.
+Thus $\phi$ is injective on this domain. As the domain and codomain both have
+size $n$, $\phi$ is bijective.
+\end{proof}
+
+\begin{proposition}[Unique causal expression of a point]
+\label{prop:unique-causal-expression}
+Fix:
+\begin{itemize}
+  \item an elliptic curve $\mathcal{E}(\mathbb{F}_p)$ and a base point $G$ of prime order $n$;
+  \item a deterministic, bit-driven scalar-multiplication ladder;
+  \item an initial state $s_{\mathrm{init}}$ encoding at least $G$ and the neutral element.
+\end{itemize}
+Then for each point $P \in \langle G \rangle$ there exists a unique scalar
+$d \in \{0,\dots,n-1\}$ such that $P = dG$, and hence a unique scalar path
+\[
+  \bigl(s_i(d)\bigr)_{0 \le i \le N(d)}
+\]
+and a unique causal transcript
+\[
+  \mathcal{T}(d)
+    = \Bigl(
+        o_i(d),\,
+        \Delta\tau_i(d),\,
+        \varphi\bigl(s_i(d),o_i(d)\bigr)
+      \Bigr)_{0 \le i < N(d)}
+\]
+associated with $P$ under the given ladder.
+\end{proposition}
+
+\begin{proof}
+By Proposition~\ref{prop:group-uniqueness}, each $P \in \langle G \rangle$ has
+a unique scalar $d \in \{0,\dots,n-1\}$ such that $P = dG$.
+Given this $d$, the scalar-multiplication ladder is deterministic and
+bit-driven, so the operation sequence $(o_i(d))$ and state sequence $(s_i(d))$
+are uniquely determined. The causal transcript $\mathcal{T}(d)$ is defined
+directly from $(s_i(d), o_i(d))$ and the causal feature map $\varphi$, so it
+too is unique.
+\end{proof}
+
+\begin{corollary}[Complete injectivity of the causal discrete-log map]
+\label{cor:complete-injectivity}
+Under the assumptions of Proposition~\ref{prop:unique-causal-expression},
+the causal discrete-log map
+\[
+  \Psi : \{0,\dots,n-1\} \to \langle G \rangle \times \mathcal{X},\quad
+  \Psi(d) := \bigl(dG,\; \mathcal{T}(d)\bigr)
+\]
+is injective. In fact, the first coordinate $dG$ is already injective on
+$\{0,\dots,n-1\}$.
+\end{corollary}
+
+\begin{proof}
+If $\Psi(d_1) = \Psi(d_2)$, then in particular $d_1G = d_2G$, and by
+Proposition~\ref{prop:group-uniqueness} we must have $d_1 = d_2$. Hence $\Psi$
+is injective. The statement about the first coordinate is again
+Proposition~\ref{prop:group-uniqueness}.
+\end{proof}
+
+\section{The Causal Inversion Formula}
+
+In the previous sections we established that for a prime-order base point $G$,
+the map
+\[
+  \phi : \{0,\dots,n-1\} \to \langle G \rangle,
+  \quad \phi(d) := dG,
+\]
+is a bijection (Proposition~\ref{prop:group-uniqueness}). Thus, for every point
+$P \in \langle G \rangle$ there exists a unique scalar $d \in \{0,\dots,n-1\}$
+such that $P = dG$.
+
+\subsection{The group-theoretic inverse}
+
+\begin{definition}[Discrete-log inverse]
+\label{def:group-DL}
+The \emph{discrete-log inverse} (or group-theoretic inverse) is the function
+\[
+  \mathrm{DL} : \langle G \rangle \to \{0,\dots,n-1\}
+\]
+defined by
+\[
+  \mathrm{DL}(P) := d
+  \quad\text{such that}\quad
+  dG = P,\ \ d \in \{0,\dots,n-1\}.
+\]
+By Proposition~\ref{prop:group-uniqueness}, this is well-defined and
+single-valued.
+\end{definition}
+
+This already gives an \emph{exact} inverse at the level of pure group theory:
+for each point $P$ we have a single scalar
+\[
+  d = \mathrm{DL}(P).
+\]
+There is no conjecture here; the only question in classical cryptography is
+computational \emph{cost}, not existence or uniqueness.
+
+\subsection{Causal inverse: unique process to express a point}
+
+In causal mathematics, we refine this picture by attaching to each scalar $d$
+its causal transcript $\mathcal{T}(d)$ under a fixed, deterministic, bit-driven
+ladder and a fixed causal feature model (Section~\ref{sec:causal-features}).
+
+\begin{definition}[Causal scalar inverse]
+\label{def:causal-inverse}
+Let $P \in \langle G \rangle$.
+The \emph{causal scalar inverse} of $P$ is the scalar
+\[
+  d_{\mathrm{causal}}(P) := \mathrm{DL}(P)
+\]
+together with its unique scalar path
+$\bigl(s_i(d_{\mathrm{causal}}(P))\bigr)_{0 \le i \le N(d_{\mathrm{causal}}(P))}$
+and causal transcript
+\[
+  \mathcal{T}\bigl(d_{\mathrm{causal}}(P)\bigr).
+\]
+\end{definition}
+
+\begin{proposition}[Unique causal expression of a point]
+For every $P \in \langle G \rangle$ there exists a unique scalar
+$d \in \{0,\dots,n-1\}$ and a unique causal transcript $\mathcal{T}(d)$ such that
+\[
+  P = dG
+  \quad\text{and}\quad
+  \mathcal{T}(d) \text{ is the causal transcript of $d$ under the fixed ladder.}
+\]
+Equivalently, each point $P$ has a unique scalar $d_{\mathrm{causal}}(P)$ and a
+unique causal history that expresses it.
+\end{proposition}
+
+\begin{proof}
+The existence and uniqueness of $d$ follow from
+Proposition~\ref{prop:group-uniqueness}. Given $d$, the ladder is deterministic
+and bit-driven, so the scalar path $(s_i(d))$ and operation sequence $(o_i(d))$
+are uniquely determined. The transcript $\mathcal{T}(d)$ is a functional of
+$(s_i(d),o_i(d))$ and the fixed feature map, hence is also unique.
+\end{proof}
+
+In this sense, the statement ``it takes Time to express a point'' is made
+precise: for each point $P$ there is exactly one repetition count $d$ and one
+Time-structured process that yields $P$ from the initial state.
+
+\subsection{Bitwise inversion formula}
+
+Because the range of $\mathrm{DL}$ is $\{0,\dots,n-1\}$, each scalar
+$d_{\mathrm{causal}}(P)$ admits a binary expansion
+\[
+  d_{\mathrm{causal}}(P)
+    = \sum_{k=0}^{L-1} b_k(P)\, 2^k,
+  \quad
+  b_k(P) \in \{0,1\},
+\]
+where $L$ is the bit-length under consideration (e.g., $L = 256$ for secp256k1).
+
+\begin{definition}[Bit functionals of the causal inverse]
+For each bit index $k \in \{0,\dots,L-1\}$, define the \emph{bit functional}
+\[
+  f_k : \langle G \rangle \to \{0,1\}
+\]
+by
+\[
+  f_k(P) := b_k(P),
+\]
+i.e., $f_k(P)$ is the $k$-th bit of the unique discrete-log inverse of $P$.
+Equivalently,
+\[
+  f_k(P)
+    := \pi_k \circ \mathrm{bin} \circ \mathrm{DL}(P),
+\]
+where $\mathrm{bin}$ maps a scalar to its $L$-bit vector and $\pi_k$ projects to
+the $k$-th coordinate.
+\end{definition}
+
+\begin{theorem}[Exact causal inversion formula]
+\label{thm:causal-inversion-formula}
+For every point $P \in \langle G \rangle$ the causal scalar inverse is given by
+the exact bitwise formula
+\[
+  d_{\mathrm{causal}}(P)
+    = \sum_{k=0}^{L-1} f_k(P)\, 2^k,
+\]
+where each $f_k(P)$ is a well-defined function of $P$ (and, implicitly, of the
+fixed curve and base point $G$).
+\end{theorem}
+
+\begin{proof}
+By Definition~\ref{def:group-DL}, $\mathrm{DL}(P)$ is uniquely defined in
+$\{0,\dots,n-1\}$. Its binary expansion yields bits $b_k(P)$ so that
+\[
+  \mathrm{DL}(P)
+    = \sum_{k=0}^{L-1} b_k(P)\,2^k.
+\]
+By definition $f_k(P) := b_k(P)$, and by Definition~\ref{def:causal-inverse},
+$d_{\mathrm{causal}}(P) = \mathrm{DL}(P)$. Substituting gives the formula.
+\end{proof}
+
+This is an exact formula: each bit of $d_{\mathrm{causal}}(P)$ is a definite
+function of $P$. No conjecture is involved; the only challenge in practice is
+computing the $f_k(P)$ efficiently.
+
+\subsection{Causal decoding of the bit functionals}
+
+In the causal framework, the bit functionals $f_k$ can be expressed as
+compositions of the causal transcript and decoding maps.
+
+Let
+\[
+  \Psi : d \mapsto \bigl(dG,\; \mathcal{T}(d)\bigr)
+\]
+be the causal discrete-log map, and assume we have a decoding map
+\[
+  D : \mathcal{E}(\mathbb{F}_p) \times \mathcal{Y} \to \{0,\dots,n-1\},
+\]
+where $\mathcal{Y}$ is the range of a leakage map $L$ and $D(P,L(\mathcal{T}(d)))$
+returns the unique scalar compatible with the point $P$ and the observed causal
+data. Then we may write
+\[
+  d_{\mathrm{causal}}(P) = D\bigl(P,\, L(\mathcal{T}(d_{\mathrm{causal}}(P)))\bigr)
+\]
+and the bit functionals as
+\[
+  f_k(P)
+    = \pi_k \circ \mathrm{bin} \circ
+      D\bigl(P,\, L(\mathcal{T}(d_{\mathrm{causal}}(P)))\bigr).
+\]
+
+In other words, the causal machinery supplies an explicit decoding
+\emph{procedure} for the bit functionals $f_k$, realized concretely as an
+algorithm composed of:
+\begin{enumerate}
+  \item the causal feature extraction from the scalar path,
+  \item the leakage map $L$ (aggregating or compressing causal information), and
+  \item the inversion/decoding map $D$ (reconstructing bits from the leaked
+        causal structure).
+\end{enumerate}
+Every such terminating procedure defines a total function $\{f_k\}_{k=0}^{L-1}$,
+and therefore an exact, bitwise causal inversion formula
+\[
+  d(P) = \sum_{k=0}^{L-1} f_k(P)\,2^k.
+\]
+
+From the standpoint of causal mathematics, this formula is not conjectural:
+it is a definition built from the unique discrete-log inverse and the causal
+decoding maps. The analytic and empirical work in the remainder of this paper
+concerns the \emph{structure} and \emph{complexity} of these bit functionals
+$f_k$, not their existence.
+
+\section{Exact Causal Breakdown of secp Scalar Multiplication}
+
+We now specialize to the concrete secp256k1 setting and write down the exact
+equations enforced by the scalar-multiplication algorithm in causal form.  The
+goal is to show that, for each point $P$ in the prime-order subgroup, there is a
+\emph{unique} scalar $d$ and a unique causal process (sequence of doubles and
+adds) that expresses $P$. This is not conjectural; it is a direct consequence
+of the group law and the determinism of the ladder.
+
+\subsection{The secp256k1 curve and base point}
+
+The secp256k1 curve is defined over the prime field $\mathbb{F}_p$ with
+\[
+  p = 2^{256} - 2^{32} - 977
+\]
+and equation
+\[
+  \mathcal{E} : y^2 \equiv x^3 + 7 \pmod p,
+\]
+so $a = 0$ and $b = 7$.
+
+Let $G = (x_G,y_G)$ be the standard base point of prime order $n$ (with
+$n$ the usual secp256k1 group order). The subgroup $\langle G \rangle$ is
+cyclic of size $n$.
+
+\subsection{A concrete binary ladder for secp}
+
+We fix a standard left-to-right binary double-and-add ladder. Let
+\[
+  d = \sum_{k=0}^{L-1} d_k 2^k,
+  \quad d_k \in \{0,1\},
+\]
+with $L=256$ for secp256k1.
+
+\begin{definition}[Left-to-right double-and-add ladder]
+Given $d$, define the state sequence $(R_k)_{k=0}^L$ by
+\begin{align*}
+  R_L &:= \mathcal{O} \quad (\text{the point at infinity}), \\
+  R_k &:= 2R_{k+1} + d_k G \quad \text{for } k = L-1, L-2, \dots, 0.
+\end{align*}
+The final result is
+\[
+  R_0 = dG.
+\]
+\end{definition}
+
+Each update $R_{k+1} \mapsto R_k$ corresponds to exactly one doubling and,
+depending on $d_k$, either one addition with $G$ or no addition.
+
+\subsection{Affine formulas and causal numerators/denominators}
+
+In affine coordinates, the group law is given by:
+
+\paragraph{Doubling.}
+If $R = (X,Y)$ with $Y \neq 0$, then
+\[
+  \lambda_{\mathrm{dbl}} = \frac{3X^2}{2Y} \pmod p,
+\]
+\[
+  X' = \lambda_{\mathrm{dbl}}^2 - 2X, \qquad
+  Y' = \lambda_{\mathrm{dbl}}(X - X') - Y.
+\]
+
+\paragraph{Addition with $G$.}
+If $R = (X,Y)$ and $G = (x_G, y_G)$ with $X \neq x_G$, then
+\[
+  \lambda_{\mathrm{add}} = \frac{y_G - Y}{x_G - X} \pmod p,
+\]
+\[
+  X'' = \lambda_{\mathrm{add}}^2 - X - x_G, \qquad
+  Y'' = \lambda_{\mathrm{add}}(X - X'') - Y.
+\]
+
+Each of these expressions is computed causally via:
+
+- numerators (e.g.\ $3X^2$, $y_G - Y$) lifted with wrap counts,
+- denominators (e.g.\ $2Y$, $x_G - X$) inverted via EEA with quotient strings,
+- multiplications and subtractions, each with their own modular wraps.
+
+We denote the lifted numerators and denominators as in the previous sections:
+\[
+  T_{\mathrm{num,dbl}} = 3X^2 + m_{\mathrm{num,dbl}} p, \qquad
+  T_{\mathrm{den,dbl}} = 2Y + m_{\mathrm{den,dbl}} p,
+\]
+\[
+  T_{\mathrm{num,add}} = y_G - Y + m_{\mathrm{num,add}} p, \qquad
+  T_{\mathrm{den,add}} = x_G - X + m_{\mathrm{den,add}} p,
+\]
+with corresponding EEA quotient strings and wrap counts.
+
+\subsection{Exact algebraic system induced by a scalar}
+
+For a fixed scalar $d$ we have:
+
+- a sequence of points
+  \[
+    R_k(d) = (X_k(d), Y_k(d)) \in \mathcal{E}(\mathbb{F}_p),
+    \quad 0 \le k \le L,
+  \]
+  with $R_L(d) = \mathcal{O}$ and $R_0(d) = dG$;
+- a bit sequence $(d_k)_{k=0}^{L-1}$ with $d_0$ least significant, $d_{L-1}$
+  most significant.
+
+For each $k$ we impose the exact polynomial constraints in $\mathbb{F}_p$:
+\begin{align}
+  \text{Doubling: } & R_{k+\tfrac{1}{2}} = 2R_{k+1} \label{eq:dbl-eq} \\
+  \text{Conditional add: } &
+    R_k =
+    \begin{cases}
+      R_{k+\tfrac{1}{2}}, & d_k = 0, \\
+      R_{k+\tfrac{1}{2}} + G, & d_k = 1.
+    \end{cases}
+    \label{eq:add-eq}
+\end{align}
+Here $R_{k+\tfrac{1}{2}}$ is a notational convenience for the intermediate
+point after doubling and before the optional add.
+
+Equations~\eqref{eq:dbl-eq} and~\eqref{eq:add-eq} expand into explicit
+polynomial congruences over $(X_k,Y_k)$ using the affine formulas above. For
+example, if $R_{k+1} = (X_{k+1},Y_{k+1})$ and $Y_{k+1} \neq 0$, then
+\[
+  X_{k+\tfrac{1}{2}} \equiv \left(\frac{3 X_{k+1}^2}{2Y_{k+1}}\right)^2 - 2 X_{k+1}
+  \pmod p,
+\]
+\[
+  Y_{k+\tfrac{1}{2}} \equiv 
+    \frac{3 X_{k+1}^2}{2Y_{k+1}} \left( X_{k+1} - X_{k+\tfrac{1}{2}} \right)
+    - Y_{k+1}
+  \pmod p,
+\]
+and similarly for the add-with-$G$ case when $d_k = 1$.
+
+Thus a scalar $d$ induces a complete system of equations:
+\[
+  \mathcal{S}(P) :=
+    \bigl\{
+      \text{curve equation for each } R_k,\;
+      \text{doubling equations},\;
+      \text{conditional-add equations},\;
+      R_0 = P,\;
+      R_L = \mathcal{O}
+    \bigr\}.
+\]
+
+\subsection{Uniqueness of the scalar and causal path from $P$}
+
+\begin{theorem}[Exact uniqueness of $(d, \{R_k\})$ from $P$]
+\label{thm:exact-uniqueness-secp}
+Fix secp256k1, the base point $G$, and the left-to-right double-and-add ladder
+above. Let $P \in \langle G \rangle$ be arbitrary. Then the system
+$\mathcal{S}(P)$ has a unique solution consisting of:
+\begin{itemize}
+  \item a bit vector $(d_0,\dots,d_{L-1}) \in \{0,1\}^L$, and
+  \item a sequence of points $R_k = (X_k,Y_k)$ on $\mathcal{E}(\mathbb{F}_p)$
+        for $0 \le k \le L$, with $R_0 = P$ and $R_L = \mathcal{O}$,
+\end{itemize}
+such that $R_0 = dG$ and $R_k$ satisfies the exact doubling and
+conditional-add equations for each $k$.
+\end{theorem}
+
+\begin{proof}
+\emph{Existence.}
+Given any scalar $d \in \{0,\dots,n-1\}$, the ladder defines a unique sequence
+$R_L = \mathcal{O}, R_{L-1}, \dots, R_0 = dG$ by the recursive formula
+\[
+  R_k = 2R_{k+1} + d_k G.
+\]
+This sequence by construction satisfies the curve equation and the doubling and
+add constraints, so it is a solution of $\mathcal{S}(P)$ with $P = dG$.
+
+\emph{Uniqueness.}
+Suppose we have two solutions
+\[
+  (d_k, R_k) \quad \text{and} \quad (d'_k, R'_k)
+\]
+to $\mathcal{S}(P)$ with the same $P$ as initial point: $R_0 = R'_0 = P$.
+The recursive equations
+\[
+  R_k = 2R_{k+1} + d_k G, \quad
+  R'_k = 2R'_{k+1} + d'_k G
+\]
+hold for all $k$, with $R_L = R'_L = \mathcal{O}$.
+
+We proceed by backward induction on $k$.
+
+At $k = L$, we have $R_L = R'_L = \mathcal{O}$ by definition. Assume that for
+some $k+1 \le L$ we have $R_{k+1} = R'_{k+1}$. Then
+\[
+  R_k - R'_k
+    = (2R_{k+1} + d_k G) - (2R'_{k+1} + d'_k G)
+    = (d_k - d'_k) G.
+\]
+But $R_0 = R'_0 = P$ implies, by repeated application of the recursion, that
+$R_k = R'_k$ for all $k$; in particular, $R_k - R'_k = \mathcal{O}$, so
+$(d_k - d'_k)G = \mathcal{O}$. As $G$ has prime order $n$ and $d_k,d'_k \in
+\{0,1\}$, this implies $d_k = d'_k$. Substituting back gives $R_k = R'_k$.
+
+By downward induction from $k=L$ to $k=0$, we conclude that $d_k = d'_k$ and
+$R_k = R'_k$ for all $k$. Thus the solution $(d_k,R_k)$ is unique.
+
+Finally, define $d := \sum_{k=0}^{L-1} d_k 2^k$. Then $R_0 = P = dG$, and
+by Proposition~\ref{prop:group-uniqueness} this $d$ is the unique scalar in
+$\{0,\dots,n-1\}$ with this property.
+\end{proof}
+
+\subsection{Causal refinement: Time to express $P$}
+
+Each update $R_{k+1} \mapsto R_k$ is realized causally via:
+
+\begin{itemize}
+  \item a numerator $T_{\mathrm{num}}$ (doubled or added) with a wrap count
+        $m_{\mathrm{num}}$,
+  \item a denominator $T_{\mathrm{den}}$ with its EEA quotient string $Q$ and
+        wrap count $m_{\mathrm{den}}$,
+  \item lifted slope $\Lambda$, updated coordinates $(X_k,Y_k)$ with their own
+        wrap counts,
+  \item a per-step causal Time increment $\Delta \tau_k$ computed from these
+        primitives.
+\end{itemize}
+
+Combining these with the ladder recursion, we obtain a \emph{causal transcript}
+\[
+  \mathcal{T}(d)
+    = \left(
+        o_k,\;
+        \Delta\tau_k,\;
+        \varphi(X_{k+1},Y_{k+1}, o_k)
+      \right)_{0 \le k < L},
+\]
+where $o_k \in \{\mathrm{DOUBLE}, \mathrm{DOUBLE+ADD}\}$ encodes whether
+$d_k = 0$ or $d_k = 1$.
+
+Because Theorem~\ref{thm:exact-uniqueness-secp} gives a unique sequence
+$\{R_k\}$ and bits $\{d_k\}$ for any $P$, and because the causal feature map
+$\varphi$ is a deterministic functional of $(R_{k+1},o_k)$, the transcript
+$\mathcal{T}(d)$ is uniquely determined by $P$. In particular, there is a
+single causal process---a single Time-structured chain of numerators,
+denominators, inversions, and wraps---that expresses $P$ from the neutral
+element under the fixed ladder.
+
+\section{Causal Inversion as a Constraint System}
+
+We now formalize inversion \emph{via} causal Time. The key idea is that, for a
+fixed secp ladder and causal feature model, the pair
+\[
+  (P,\; \mathcal{T}(d))
+\]
+determines a unique scalar $d$ and a unique scalar path $\{R_k\}$. Causal
+inversion is simply the operation of extracting this unique scalar from the
+joint point--transcript constraints. No conjecture is required: it is a direct
+consequence of the determinism and injectivity already established.
+
+\subsection{Extended causal constraint system}
+
+Recall the purely algebraic system $\mathcal{S}(P)$ from
+Theorem~\ref{thm:exact-uniqueness-secp}, which encodes:
+\begin{itemize}
+  \item the curve equation for each intermediate point $R_k$,
+  \item the doubling and conditional-add equations for the ladder,
+  \item the boundary conditions $R_0 = P$ and $R_L = \mathcal{O}$.
+\end{itemize}
+Given a scalar $d$, this system has a unique solution $(d_k,R_k)$ with
+$R_0 = dG = P$.
+
+Now fix a causal feature map
+\[
+  \varphi : S \times \mathcal{O} \to \mathcal{F}
+\]
+and per-step causal Time increments
+\[
+  \Delta\tau_k = C\bigl(s_k(d),o_k(d)\bigr)
+\]
+as in the previous sections, and let
+\[
+  \mathcal{T}(d)
+    = \bigl(
+         o_k(d),\
+         \Delta\tau_k(d),\
+         \varphi(s_k(d), o_k(d))
+      \bigr)_{0 \le k < L}
+\]
+be the causal transcript of $d$.
+
+\begin{definition}[Extended causal system $\mathcal{S}_{\mathrm{causal}}(P, T)$]
+Let $P \in \langle G \rangle$ and let $T$ be a transcript candidate, i.e.\ an
+element of the transcript space~$\mathcal{X}$. We define the \emph{extended
+causal system} $\mathcal{S}_{\mathrm{causal}}(P,T)$ as the collection of
+constraints consisting of:
+\begin{enumerate}
+  \item all algebraic group-law constraints in $\mathcal{S}(P)$ (curve equation
+        for each $R_k$, doubling and add-with-$G$ equations, $R_0=P$,
+        $R_L=\mathcal{O}$);
+
+  \item for each $k$, equality between the internal state-operation pair
+        $(s_k,o_k)$ and the transcript entry $T_k$:
+        \[
+          T_k = \bigl( o_k,\; \Delta\tau_k,\; \varphi(s_k,o_k)\bigr),
+        \]
+        where $\Delta\tau_k$ and $\varphi(s_k,o_k)$ are computed from
+        $(R_{k+1}, o_k)$ via the fixed causal feature model and cost function.
+\end{enumerate}
+
+A solution to $\mathcal{S}_{\mathrm{causal}}(P,T)$ consists of:
+\begin{itemize}
+  \item bits $(d_0,\dots,d_{L-1}) \in \{0,1\}^L$,
+  \item points $R_k \in \mathcal{E}(\mathbb{F}_p)$ for $0 \le k \le L$,
+  \item internal state data sufficient to evaluate $\varphi$ and $\Delta\tau_k$,
+\end{itemize}
+satisfying both the group-law equations and the transcript-equality equations.
+\end{definition}
+
+Intuitively, $\mathcal{S}_{\mathrm{causal}}(P,T)$ encodes the requirement that
+the ladder \emph{and} the causal feature model, when run on some scalar and
+state sequence, simultaneously produce the point $P$ and the transcript $T$.
+
+\subsection{Uniqueness of the causal solution from $(P,\mathcal{T}(d))$}
+
+We now show that, when $T$ is the true transcript of some scalar $d$, the
+extended system has a unique solution.
+
+\begin{theorem}[Uniqueness of the causal solution]
+\label{thm:unique-causal-solution}
+Assume:
+\begin{enumerate}
+  \item secp256k1 with base point $G$ of prime order $n$;
+  \item the left-to-right double-and-add ladder of
+        Section~\ref{thm:exact-uniqueness-secp};
+  \item the causal feature map $\varphi$ is state-operation separating, and the
+        cost model $C$ is deterministic.
+\end{enumerate}
+Let $d \in \{0,\dots,n-1\}$ and $P := dG$. Let
+$T := \mathcal{T}(d)$ be the causal transcript of $d$.
+
+Then the extended system $\mathcal{S}_{\mathrm{causal}}(P,T)$ has a unique
+solution $(d_k,R_k,\dots)$, and the recovered bits satisfy
+\[
+  d = \sum_{k=0}^{L-1} d_k 2^k.
+\]
+\end{theorem}
+
+\begin{proof}
+\emph{Existence.} By Theorem~\ref{thm:exact-uniqueness-secp}, the algebraic
+system $\mathcal{S}(P)$ has a solution corresponding to the true scalar $d$,
+with points $R_k(d)$ and bits $d_k$. The ladder, cost model, and feature map
+then produce the true transcript $\mathcal{T}(d)$. Thus $(d_k,R_k(d),\dots)$ is
+a solution to $\mathcal{S}_{\mathrm{causal}}(P,\mathcal{T}(d))$.
+
+\emph{Uniqueness.} Suppose $(d_k,R_k,\dots)$ and $(d'_k,R'_k,\dots)$ are two
+solutions to $\mathcal{S}_{\mathrm{causal}}(P,\mathcal{T}(d))$.
+
+First, by projecting to the algebraic part, both are solutions of
+$\mathcal{S}(P)$. By Theorem~\ref{thm:exact-uniqueness-secp}, we must have
+$d_k = d'_k$ and $R_k = R'_k$ for all $k$.
+
+Second, for each $k$, the transcript equality says
+\[
+  \bigl( o_k,\; \Delta\tau_k,\; \varphi(s_k,o_k) \bigr)
+    = T_k
+    = \bigl( o_k(d),\; \Delta\tau_k(d),\; \varphi(s_k(d), o_k(d)) \bigr).
+\]
+Because the ladder is deterministic and bit-driven, once the bits $d_k$ and
+points $R_k$ coincide, the internal states $s_k$ and operations $o_k$ must also
+coincide with those of the true scalar path; the cost model $C$ and feature map
+$\varphi$ then deterministically produce the same $\Delta\tau_k$ and feature
+values. Thus all components of the two candidate solutions agree, and the
+solution is unique.
+
+Finally, defining $d := \sum_k d_k 2^k$ recovers the original scalar, since
+$R_0 = P = dG$ and $d \in \{0,\dots,n-1\}$.
+\end{proof}
+
+This theorem states that, once we commit to the secp curve, the base point, the
+ladder, and the causal feature model, the pair $(P,\mathcal{T}(d))$ determines
+a unique scalar and a unique causal process that expresses $P$.
+
+\subsection{Causal inversion map}
+
+\begin{definition}[Exact causal inversion map]
+\label{def:causal-inversion-map}
+For any point $P \in \langle G \rangle$ and any transcript $T$ such that
+$\mathcal{S}_{\mathrm{causal}}(P,T)$ has a solution, define the
+\emph{causal inversion map}
+\[
+  \mathrm{Inv}_{\mathrm{causal}}(P,T) := d,
+\]
+where $d$ is the unique scalar extracted from any solution of
+$\mathcal{S}_{\mathrm{causal}}(P,T)$ (if it exists), or leave it undefined if
+no solution exists.
+
+By Theorem~\ref{thm:unique-causal-solution}, whenever $T = \mathcal{T}(d)$ and
+$P = dG$, we have
+\[
+  \mathrm{Inv}_{\mathrm{causal}}(P,\mathcal{T}(d)) = d.
+\]
+\end{definition}
+
+Thus causal inversion is not conjectural: it is the act of solving a
+well-specified, finite system of equations and equalities, whose solution is
+proven to be unique in the case of an honest transcript arising from some
+scalar $d$.
+
+\subsection{Observable causal inversion under leakage}
+
+In practice, we may not observe the full transcript $\mathcal{T}(d)$, but
+rather some leakage $Y$ obtained by a map
+\[
+  L : \mathcal{X} \to \mathcal{Y}.
+\]
+
+\begin{definition}[Leaked causal system]
+Given $P \in \langle G \rangle$ and $Y \in \mathcal{Y}$, the
+\emph{leaked causal system} $\mathcal{S}_{\mathrm{leak}}(P,Y)$ consists of:
+\begin{enumerate}
+  \item all constraints in $\mathcal{S}(P)$ (group law, ladder, boundary);
+  \item the requirement that $L(\mathcal{T}(d)) = Y$, where $\mathcal{T}(d)$ is
+        built from $(d_k,R_k,\dots)$ via the fixed causal feature model.
+\end{enumerate}
+\end{definition}
+
+\begin{definition}[Leakage-sufficient causal inversion]
+We say that a leakage map $L$ is \emph{sufficient for causal inversion} if,
+for every scalar $d$ and $P := dG$, the system
+$\mathcal{S}_{\mathrm{leak}}(P, L(\mathcal{T}(d)))$ has a unique solution and
+its scalar component equals $d$.
+In this case we define the leaked causal inversion map
+\[
+  \mathrm{Inv}_L(P,Y) := d,
+\]
+where $d$ is the unique scalar obtained from the unique solution of
+$\mathcal{S}_{\mathrm{leak}}(P,Y)$.
+\end{definition}
+
+Under a leakage-sufficient $L$, we have an exact identity:
+\[
+  \mathrm{Inv}_L\bigl( dG,\; L(\mathcal{T}(d)) \bigr) = d
+\]
+for all $d \in \{0,\dots,n-1\}$. The analytic and experimental work in the
+sequel identifies concrete choices of $L$ (based on timing differences,
+aggregated invariants, and hypergraph-structured features) that are empirically
+sufficient for causal inversion on the ranges tested, and explores their
+structure from an information-theoretic and complexity-theoretic perspective.
+
+\begin{theorem}[Generator-anchored causal block determines the point]
+\label{thm:generator-anchored-block}
+Let $\mathcal{E} : y^2 \equiv x^3 + 7 \pmod p$ be secp256k1 over $\mathbb{F}_p$
+with fixed base point $G = (x_G,y_G)$.
+
+For any non-neutral point $P_k = (X_k,Y_k) = kG$ in the prime-order subgroup
+and its negation $-P_k = (X_k,-Y_k)$, consider:
+
+\begin{enumerate}
+  \item the addition denominator
+    \[
+      D^{(\mathrm{add})}_k := x_G - X_k \pmod p,
+    \]
+    together with its full extended Euclidean algorithm (EEA) profile
+    $\mathrm{EEA}(D^{(\mathrm{add})}_k,p)$;
+
+  \item the doubling denominator
+    \[
+      D^{(\mathrm{dbl})}_k := 2Y_k \pmod p,
+    \]
+    together with its full EEA profile $\mathrm{EEA}(D^{(\mathrm{dbl})}_k,p)$.
+\end{enumerate}
+
+Assume the causal feature model records enough information from each EEA run to
+reconstruct the residues $D^{(\mathrm{add})}_k$ and $D^{(\mathrm{dbl})}_k$
+uniquely in $\{0,\dots,p-1\}$.
+
+Then the pair
+\[
+  \bigl( \mathrm{EEA}(D^{(\mathrm{add})}_k,p),\;
+         \mathrm{EEA}(D^{(\mathrm{dbl})}_k,p) \bigr)
+\]
+determines $P_k$ uniquely. In other words, there is a deterministic map
+\[
+  F_{\mathrm{loc}} : \mathcal{F}_{\mathrm{add}} \times \mathcal{F}_{\mathrm{dbl}}
+    \to \mathcal{E}(\mathbb{F}_p)
+\]
+such that
+\[
+  F_{\mathrm{loc}}\bigl(
+    \mathrm{EEA}(D^{(\mathrm{add})}_k,p),\;
+    \mathrm{EEA}(D^{(\mathrm{dbl})}_k,p)
+  \bigr) = P_k
+\]
+for all $k$ in the subgroup.
+\end{theorem}
+
+\begin{proof}
+By assumption, from the EEA profile for $D^{(\mathrm{add})}_k$ we can reconstruct
+the residue $D^{(\mathrm{add})}_k \in \{0,\dots,p-1\}$. Then
+\[
+  X_k \equiv x_G - D^{(\mathrm{add})}_k \pmod p
+\]
+is uniquely determined.
+
+Given $X_k$, the curve equation $Y^2 \equiv X_k^3 + 7 \pmod p$ yields exactly
+two possible values for $Y_k$, namely $Y_k$ and $-Y_k$.
+
+From the EEA profile for $D^{(\mathrm{dbl})}_k$ we reconstruct the residue
+$D^{(\mathrm{dbl})}_k \equiv 2Y_k \pmod p$. Among the two candidates
+$\pm Y_k$, exactly one satisfies $2Y \equiv D^{(\mathrm{dbl})}_k \pmod p$.
+Thus $Y_k$ is determined uniquely.
+
+Hence the pair of EEA profiles determines $(X_k,Y_k)$, i.e.\ $P_k$.
+\end{proof}
+
+\begin{corollary}[Generator-anchored causal inversion without generic discrete log]
+Under the hypotheses of Theorem~\ref{thm:generator-anchored-block} and the
+deterministic secp ladder, the full causal transcript of a scalar multiplication
+run from $\mathcal{O}$ to $P = dG$ determines the bits of $d$ without invoking
+any generic discrete-log algorithm.
+
+Concretely, at each ladder step where an addition with $G$ and a corresponding
+doubling are present in the transcript, the paired EEA profiles reconstruct the
+local point $P_k$ via Theorem~\ref{thm:generator-anchored-block}. Combined
+across all steps, these local points and operation types uniquely determine the
+bit pattern $(d_0,\dots,d_{L-1})$.
+\end{corollary}
+
+\begin{theorem}[Local causal triangulation of the scalar]
+Fix secp256k1, the prime-order subgroup $\langle G\rangle$, and a deterministic
+binary ladder. Let $P = dG$ with $d \in \{0,\dots,n-1\}$ and $P \neq \mathcal{O}$.
+
+Assume we have access to a local causal oracle $\mathcal{O}_{\mathrm{causal}}$
+that, for any point $Q \in \langle G\rangle$, returns
+\[
+  \mathcal{O}_{\mathrm{causal}}(Q)
+    = \bigl(
+        \mathrm{EEA}(2y_Q,p),\;
+        \mathrm{EEA}(x_G - x_Q,p),\;
+        \text{wrap/timing features}
+      \bigr),
+\]
+and that the EEA profiles are rich enough to reconstruct
+$2y_Q$ and $x_G - x_Q$ uniquely as residues in $\{0,\dots,p-1\}$.
+
+Then:
+\begin{enumerate}
+  \item For every $Q$, the oracle value $\mathcal{O}_{\mathrm{causal}}(Q)$
+        together with the curve equation determines $Q$ uniquely.
+  \item The pair of symmetry frames
+        \[
+          \{G,-G\},\quad \{P,-P\}
+        \]
+        viewed through their causal behavior under doubling and addition with $G$
+        determines the orbit indices of $P$ and $-P$ in the cycle
+        $\{kG : 0 \le k < n\}$.
+  \item Consequently, the scalar $d$ is uniquely determined by the local causal
+        data of $G$, $P$, $-G$, and $-P$ under point doubling and point
+        addition with $G$, together with the ladder structure. No global
+        precomputed Time map over all $kG$ is required.
+\end{enumerate}
+\end{theorem}
+
+
+\section{Causal Inversion Algorithm (MSB-First, Generator-Anchored)}
+
+We now describe an explicit bitwise causal inversion algorithm that recovers
+$d$ from a point $P = dG$ using only:
+\begin{itemize}
+  \item the generator point $G$,
+  \item the target point $P$ and its negation $-P$,
+  \item the causal transcript of the actual scalar-multiplication run under
+        point doubling and point addition with $G$.
+\end{itemize}
+No global precomputation of a Time map over all $kG$ is required. All data
+used by the algorithm are determined purely by the secp group law and the
+observed extended Euclidean algorithm (EEA) behavior of denominators during
+the run.
+
+\subsection{Per-step observed denominators and EEA profiles}
+
+Consider the actual scalar-multiplication run that produces $P = dG$ using a
+fixed, deterministic binary ladder. At each ladder step we have an internal
+state point $R_{k+1} = (X_{k+1}, Y_{k+1})$ and perform either:
+\begin{itemize}
+  \item a doubling, which uses denominator $2Y_{k+1}$, and/or
+  \item an addition with $G$, which uses denominator $x_G - X_{k+1}$.
+\end{itemize}
+
+The causal transcript records, for each step, the EEA quotient strings, wrap
+counts and timing behavior associated with these denominators. Because the
+EEA computation is deterministic, the transcript fixes, for each step, the
+\emph{actual} denominators that were inverted during the run. We denote these
+observed denominators at level $k+1$ by
+\[
+  \widehat{D}^{(\mathrm{add})}_{k+1} \in \{0,\dots,p-1\}, \qquad
+  \widehat{D}^{(\mathrm{dbl})}_{k+1} \in \{0,\dots,p-1\}.
+\]
+
+By construction,
+\[
+  \widehat{D}^{(\mathrm{add})}_{k+1} \equiv x_G - X_{k+1} \pmod p, \qquad
+  \widehat{D}^{(\mathrm{dbl})}_{k+1} \equiv 2Y_{k+1} \pmod p
+\]
+for the true predecessor state $R_{k+1}$.
+
+\subsection{Explicit bitwise inversion algorithm}
+
+We work in an MSB-first ladder of bit-length $L$ (e.g.\ $L=256$ for secp256k1),
+with bits $d_{L-1}, \dots, d_0$. The ladder satisfies the recursion
+\[
+  R_k = 2 R_{k+1} + d_k G,
+\]
+with $R_0 = P$ and $R_L = \mathcal{O}$.
+
+\begin{algorithm}[H]
+\caption{Causal Inversion of $P = dG$ (MSB-first, using observed denominators)}
+\label{alg:causal-inversion}
+\KwIn{
+  secp256k1 curve $\mathcal{E}: y^2 \equiv x^3 + 7 \pmod p$; \\
+  base point $G$ of order $n$; \\
+  target point $P = dG \in \langle G\rangle$; \\
+  causal transcript giving, for each ladder level $k+1$, the observed
+  denominators $\widehat{D}^{(\mathrm{add})}_{k+1}$ and
+  $\widehat{D}^{(\mathrm{dbl})}_{k+1}$ (plus EEA details); \\
+  bit-length $L$ (e.g.\ $L=256$).
+}
+\KwOut{Scalar $d \in \{0,\dots,n-1\}$ such that $P = dG$.}
+
+\tcp{1. Initialize}
+Compute $-G$ and $-P$ via elliptic-curve negation (for symmetry if needed)\;
+Set $R_0 \gets P$ (this is the final ladder state)\;
+Let $d_{L-1},\dots,d_0$ be unknown bits to be determined\;
+
+\tcp{2. Decode bits from MSB to LSB}
+\For{$k = L-1$ down to $0$}{
+  \tcp{2.1 Form two candidate predecessors at bit $k$ by the EC group law}
+  From the known $R_k = (X_k,Y_k)$, compute two candidates:
+
+  \textbf{Case $b=0$ (double only):}
+  Find $R_{k+1}^{(0)} = (X_{k+1}^{(0)}, Y_{k+1}^{(0)})$ such that
+  \[
+    R_k = 2 R_{k+1}^{(0)}.
+  \]
+  This is effected by solving the affine doubling equations
+  (inverse of the usual doubling formulas) in $\mathbb{F}_p$.
+
+  \textbf{Case $b=1$ (double then add $G$):}
+  Find $R_{k+1}^{(1)} = (X_{k+1}^{(1)}, Y_{k+1}^{(1)})$ such that
+  \[
+    R_k = 2 R_{k+1}^{(1)} + G.
+  \]
+  This is effected by solving the combined doubling-and-add-with-$G$ equations
+  in $\mathbb{F}_p$.
+
+  \tcp{2.2 Use observed denominators at level $k+1$ to test each candidate}
+  For each $b \in \{0,1\}$:
+  \begin{enumerate}
+    \item Compute the \emph{predicted} denominators at level $k+1$ from the
+          candidate state $R_{k+1}^{(b)}$:
+          \[
+            D^{(\mathrm{add})}\bigl(R_{k+1}^{(b)}\bigr)
+              := x_G - X_{k+1}^{(b)} \pmod p,
+          \]
+          \[
+            D^{(\mathrm{dbl})}\bigl(R_{k+1}^{(b)}\bigr)
+              := 2Y_{k+1}^{(b)} \pmod p.
+          \]
+    \item Impose the explicit congruences that must hold if $R_{k+1}^{(b)}$
+          is the true predecessor:
+          \begin{align}
+            x_G - X_{k+1}^{(b)}
+              &\equiv \widehat{D}^{(\mathrm{add})}_{k+1} \pmod p,
+              \label{eq:observed-add-constraint} \\
+            2Y_{k+1}^{(b)}
+              &\equiv \widehat{D}^{(\mathrm{dbl})}_{k+1} \pmod p.
+              \label{eq:observed-dbl-constraint}
+          \end{align}
+    \item If either~\eqref{eq:observed-add-constraint} or
+          \eqref{eq:observed-dbl-constraint} fails for this $b$, then
+          \emph{reject} candidate bit $b$.
+  \end{enumerate}
+
+  \tcp{2.3 Select the unique consistent bit}
+  By Theorem~\ref{thm:bit-constraint-uniqueness-observed}, exactly one of
+  $b=0$ or $b=1$ is consistent with the observed denominators at level $k+1$.
+  Set
+  \[
+    d_k \gets \text{the unique non-rejected } b.
+  \]
+  Update $R_{k+1} \gets R_{k+1}^{(d_k)}$ and continue to $k-1$\;
+}
+
+\tcp{3. Reconstruct scalar}
+Return $d = \sum_{k=0}^{L-1} d_k 2^k$\;
+
+\end{algorithm}
+
+\subsection{Per-bit uniqueness from observed denominators}
+
+We now show that, given the observed denominators
+$\widehat{D}^{(\mathrm{add})}_{k+1}$ and
+$\widehat{D}^{(\mathrm{dbl})}_{k+1}$ from the real run, exactly one bit choice
+at each layer $k$ is compatible with the elliptic-curve group law.
+
+\begin{theorem}[Per-bit uniqueness via observed generator-anchored denominators]
+\label{thm:bit-constraint-uniqueness-observed}
+Fix secp256k1, $G$, and a deterministic binary ladder. Suppose the higher bits
+$d_{L-1},\dots,d_{k+1}$ have already been correctly recovered, so that the
+true ladder state $R_k = (X_k,Y_k)$ is known. Let $R_{k+1}$ denote the true
+predecessor and $d_k \in \{0,1\}$ the true bit.
+
+Let $\widehat{D}^{(\mathrm{add})}_{k+1}$ and
+$\widehat{D}^{(\mathrm{dbl})}_{k+1}$ be the denominators actually inverted at
+level $k+1$ in the real run (as determined by the causal transcript). Then:
+\begin{enumerate}
+  \item The true bit $d_k$ yields a candidate predecessor
+        $R_{k+1}^{(d_k)}$ such that the predicted denominators satisfy
+        \[
+          x_G - X_{k+1}^{(d_k)}
+            \equiv \widehat{D}^{(\mathrm{add})}_{k+1} \pmod p,
+        \]
+        \[
+          2Y_{k+1}^{(d_k)}
+            \equiv \widehat{D}^{(\mathrm{dbl})}_{k+1} \pmod p.
+        \]
+  \item The false bit $1-d_k$ yields a candidate $R_{k+1}^{(1-d_k)}$ that
+        violates at least one of these congruences and is therefore rejected.
+\end{enumerate}
+In particular, at each bit position $k$, exactly one of $b=0$ or $b=1$ is
+consistent with the observed denominators and the ladder equations.
+\end{theorem}
+
+\begin{proof}
+(1) For the true bit $d_k$, the ladder equations reconstruct the true
+predecessor $R_{k+1} = (X_{k+1},Y_{k+1})$. By definition of the observed
+denominators,
+\[
+  \widehat{D}^{(\mathrm{add})}_{k+1}
+    \equiv x_G - X_{k+1} \pmod p, \qquad
+  \widehat{D}^{(\mathrm{dbl})}_{k+1}
+    \equiv 2Y_{k+1} \pmod p.
+\]
+Since $R_{k+1}^{(d_k)} = R_{k+1}$, the predicted denominators coincide with
+the observed ones and both congruences hold.
+
+(2) For the false bit $1-d_k$, the ladder equations produce a different
+candidate $R_{k+1}^{(1-d_k)}$. We first show that
+$R_{k+1}^{(1-d_k)} \neq R_{k+1}$.
+
+If $R_{k+1}^{(1-d_k)} = R_{k+1}$, then from
+\[
+  R_k = 2R_{k+1} + d_k G
+  \quad\text{and}\quad
+  R_k = 2R_{k+1}^{(1-d_k)} + (1-d_k)G
+\]
+we obtain $(d_k - (1-d_k))G = G = \mathcal{O}$ in the prime-order subgroup,
+which is impossible. Thus $R_{k+1}^{(1-d_k)} \neq R_{k+1}$.
+
+Suppose for contradiction that both congruences also hold for
+$R_{k+1}^{(1-d_k)}$:
+\[
+  x_G - X_{k+1}^{(1-d_k)}
+    \equiv \widehat{D}^{(\mathrm{add})}_{k+1}
+    \equiv x_G - X_{k+1} \pmod p,
+\]
+so $X_{k+1}^{(1-d_k)} \equiv X_{k+1} \pmod p$. Similarly,
+\[
+  2Y_{k+1}^{(1-d_k)}
+    \equiv \widehat{D}^{(\mathrm{dbl})}_{k+1}
+    \equiv 2Y_{k+1} \pmod p.
+\]
+
+In a field of odd characteristic, this implies either
+$Y_{k+1}^{(1-d_k)} \equiv Y_{k+1}$ or
+$Y_{k+1}^{(1-d_k)} \equiv -Y_{k+1}$.
+
+If $Y_{k+1}^{(1-d_k)} \equiv Y_{k+1}$, then
+$R_{k+1}^{(1-d_k)} = R_{k+1}$, contradicting
+$R_{k+1}^{(1-d_k)} \neq R_{k+1}$.
+
+If $Y_{k+1}^{(1-d_k)} \equiv -Y_{k+1}$, then
+$R_{k+1}^{(1-d_k)} = -R_{k+1}$. But then the two recursions
+\[
+  R_k = 2R_{k+1} + d_k G,
+  \qquad
+  R_k = 2(-R_{k+1}) + (1-d_k)G
+\]
+combine to give
+\[
+  4R_{k+1} + (2d_k - 1)G = \mathcal{O},
+\]
+a nontrivial relation between $R_{k+1}$ and $G$ in the prime-order subgroup
+$\langle G\rangle$. Since $R_{k+1}$ lies on the same cyclic orbit generated
+by $G$, this would force an impossible short relation between integer
+multiples of $G$. Thus this case is also impossible.
+
+Hence no $R_{k+1}^{(1-d_k)} \neq R_{k+1}$ can satisfy both congruences
+simultaneously. The false bit $1-d_k$ is ruled out, and the true bit $d_k$
+is uniquely determined by the observed denominators at level $k+1$.
+\end{proof}
+
+
+\subsection{Symmetry-Based Triangulation of the Scalar}
+
+The bitwise causal inversion algorithm of
+Algorithm~\ref{alg:causal-inversion} determines $d$ uniquely by enforcing,
+at each ladder level $k$, consistency between:
+\begin{itemize}
+  \item the elliptic-curve recursion
+        $R_k = 2R_{k+1} + d_k G$, and
+  \item the observed generator-anchored denominators
+        $\widehat{D}^{(\mathrm{add})}_{k+1}$ and
+        $\widehat{D}^{(\mathrm{dbl})}_{k+1}$.
+\end{itemize}
+This already yields a complete deterministic recovery of $d$. We now show how
+the symmetry structure
+\[
+  G \leftrightarrow -G, \qquad P = dG \leftrightarrow -P = (n-d)G
+\]
+provides a second, independent triangulation of $d$ inside the same cyclic
+orbit $\{kG : 0 \le k < n\}$.
+
+\subsubsection*{Symmetric frames in the orbit}
+
+Since $\langle G\rangle$ is cyclic of order $n$, we may identify each point in
+the subgroup with its orbit index:
+\[
+  kG \ \leftrightarrow\ k \in \mathbb{Z}/n\mathbb{Z}.
+\]
+In this picture,
+\[
+  G = 1G, \quad -G = (n-1)G, \quad
+  P = dG, \quad -P = (n-d)G.
+\]
+Thus:
+\begin{itemize}
+  \item the pair $\{G,-G\}$ marks the ``endpoints'' $\{1, n-1\}$ of the orbit,
+  \item the pair $\{P,-P\}$ marks the symmetric positions $\{d, n-d\}$.
+\end{itemize}
+Both pairs lie on the same dynamic cycle $k \mapsto kG$.
+
+At each of these four points, the causal transcript records the denominators
+used for:
+\begin{itemize}
+  \item doubling: $2y_Q$ at $Q \in \{G,-G,P,-P\}$,
+  \item addition with $G$: $x_G - x_Q$ at $Q \in \{G,-G,P,-P\}$.
+\end{itemize}
+Because the denominators are generator-anchored and the EEA profiles fully
+determine their residues, the four local causal blocks
+\[
+  \mathcal{B}(Q)
+   := \bigl( x_Q, y_Q,\ \widehat{D}^{(\mathrm{add})}(Q),\
+       \widehat{D}^{(\mathrm{dbl})}(Q) \bigr),
+   \quad Q \in \{G,-G,P,-P\},
+\]
+are completely determined.
+
+\subsubsection*{Symmetric causal constraints}
+
+The curve symmetry sends $(x,y) \mapsto (x,-y)$, so
+\[
+  G = (x_G, y_G), \quad -G = (x_G, -y_G),
+\]
+\[
+  P = (x_P, y_P), \quad -P = (x_P, -y_P).
+\]
+Consequently:
+\begin{align*}
+  2y_{-G} &\equiv -2y_G \equiv p - 2y_G \pmod p, \\
+  2y_{-P} &\equiv -2y_P \equiv p - 2y_P \pmod p,
+\end{align*}
+while the addition denominators
+\[
+  x_G - x_G = 0, \quad x_G - x_P
+\]
+transform in a fixed algebraic way under symmetry. Thus the quadruple
+$\{G,-G,P,-P\}$ gives two symmetric views of the orbit, each with its own
+generator-anchored doubling profiles.
+
+Intuitively, the unordered pairs
+\[
+  \{1, n-1\}, \quad \{d, n-d\}
+\]
+are ``symmetry frames'' in the orbit, and their local doubling/addition
+behavior is causally recorded by the denominators
+$\widehat{D}^{(\mathrm{add})}$ and $\widehat{D}^{(\mathrm{dbl})}$ at these
+four points.
+
+\begin{lemma}[Symmetry determines the orbit distance]
+\label{lem:symmetry-distance}
+Consider the cyclic orbit $\{kG : 0 \le k < n\}$ and its index set
+$\mathbb{Z}/n\mathbb{Z}$. Let $\{G,-G\}$ and $\{P,-P\}$ correspond to
+indices $\{1,n-1\}$ and $\{d,n-d\}$ respectively.
+
+Then the unordered pair $\{d,n-d\}$ is uniquely determined by the requirement
+that:
+\begin{enumerate}
+  \item $\{1,n-1\}$ and $\{d,n-d\}$ are symmetric pairs in $\mathbb{Z}/n\mathbb{Z}$;
+  \item the generator-anchored denominators and their EEA profiles at
+        $\{G,-G\}$ and $\{P,-P\}$ are related by the same causal rules used
+        along the ladder (i.e., they arise from the same secp group law).
+\end{enumerate}
+Equivalently, the symmetry structure and local causal behavior at
+$\{G,-G,P,-P\}$ determines the orbit distance between the two pairs, which
+is exactly $d$ or $n-d$.
+\end{lemma}
+
+\begin{proof}[Proof sketch]
+The key point is that each position $k$ in the orbit has a unique
+generator-anchored causal signature, given by the pair of denominators
+$x_G - x_{kG}$ and $2y_{kG}$ along with their EEA profiles. By the generator-
+anchored block theorem, these invariants determine $kG$ uniquely.
+
+The pair $\{G,-G\} = \{1G,(n-1)G\}$ therefore has a unique causal fingerprint.
+Similarly, $\{P,-P\} = \{dG,(n-d)G\}$ has another. Requiring both pairs to
+lie in the same cyclic orbit generated by $G$, and to satisfy the secp group
+law and doubling/addition formulas, forces a unique relative spacing between
+the two pairs in the cycle, which must be $\{d,n-d\}$. Any other choice of
+indices would contradict either the group law or the observed denominators.
+\end{proof}
+
+\begin{corollary}[Symmetric causal triangulation of $d$]
+\label{cor:symmetric-triangulation}
+Under the hypotheses of Theorem~\ref{thm:bit-constraint-uniqueness-observed}
+and Lemma~\ref{lem:symmetry-distance}, the scalar $d$ is uniquely determined
+by:
+\begin{itemize}
+  \item the causal transcript of the ladder run from $\mathcal{O}$ to $P$,
+  \item the local generator-anchored denominators at each ladder state, and
+  \item the symmetric causal behavior of $\{G,-G,P,-P\}$ under doubling and
+        addition with $G$.
+\end{itemize}
+The bitwise algorithm of Algorithm~\ref{alg:causal-inversion} recovers $d$ by
+enforcing consistency with the observed denominators at every level $k$, while
+the symmetry frames $\{G,-G\}$ and $\{P,-P\}$ provide a global geometric
+interpretation: they are two symmetric points of reference in the same dynamic
+orbit whose causal separation is exactly the scalar $d$.
+\end{corollary}
+

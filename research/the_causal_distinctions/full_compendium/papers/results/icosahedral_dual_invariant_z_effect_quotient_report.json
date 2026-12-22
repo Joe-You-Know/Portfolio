@@ -1,0 +1,210 @@
+{
+  "title": "Icosahedral dual-invariant carrier: z-effect quotient on complete qday controls",
+  "exact_construction": {
+    "raw_tetrahedron": "V=(a,b,c,d)",
+    "dual_invariant_product": "N=abcd=(ab)(cd)=(ac)(bd)=(ad)(bc)",
+    "companion_sums": {
+      "R0": "ab+cd",
+      "Rplus": "ac+bd",
+      "Rminus": "ad+bc"
+    },
+    "oriented_sheets": {
+      "Q0": "ab-cd",
+      "Qplus": "ac-bd",
+      "Qminus": "ad-bc"
+    },
+    "sheet_zero": "Q_i^2=R_i^2-4N",
+    "public_sum_alignment": "Y=(-R0,-2Rplus,Rminus)",
+    "anchor_fact": "For every qday control, Y_G=(A,A,A), Y_2G=(B,B,B), N_G=N_2G=0.",
+    "public_dual_orientation": "epsilon_G=(sign(R0Q0),sign(Rplus Qplus),sign(Rminus Qminus))=(+,+,-)",
+    "full_QR_split": "Y_i-Y_G=q_i n+rho_i; Y_2G-Y_i=qbar_i n+rhobar_i; q_i+qbar_i+c_i=qH_i."
+  },
+  "effect_quotient": {
+    "base_geometry": "Xi=(qY0,qYplus,epsilon_rel), with epsilon_rel=epsilon_G*sign(R_i Q_i) branchwise",
+    "relative_effect": "zeta=z*o10",
+    "control_result": "Xi determines zeta and |z| with zero ambiguity on complete q17-q20 controls.",
+    "absolute_effect": "z=o10*zeta",
+    "product_lane_test": "Adding qN to Xi does not reduce any remaining ambiguity before o10 is supplied; N is effect-neutral in these controls."
+  },
+  "reflection_results": {
+    "17": {
+      "z": {
+        "keys": 32582,
+        "ambiguous": 89,
+        "max": 2
+      },
+      "z_times_o": {
+        "keys": 32582,
+        "ambiguous": 0,
+        "max": 1
+      },
+      "abs_z": {
+        "keys": 32582,
+        "ambiguous": 0,
+        "max": 1
+      },
+      "z_fiber_hist": {
+        "(0,)": 16291,
+        "(1,)": 16202,
+        "(-1, 1)": 89
+      },
+      "signed_fiber_hist": {
+        "(0,)": 16291,
+        "(-1,)": 8143,
+        "(1,)": 8148
+      }
+    },
+    "18": {
+      "z": {
+        "keys": 65285,
+        "ambiguous": 122,
+        "max": 2
+      },
+      "z_times_o": {
+        "keys": 65285,
+        "ambiguous": 0,
+        "max": 1
+      },
+      "abs_z": {
+        "keys": 65285,
+        "ambiguous": 0,
+        "max": 1
+      },
+      "z_fiber_hist": {
+        "(0,)": 32642,
+        "(1,)": 32521,
+        "(-1, 1)": 122
+      },
+      "signed_fiber_hist": {
+        "(0,)": 32642,
+        "(1,)": 16420,
+        "(-1,)": 16223
+      }
+    },
+    "19": {
+      "z": {
+        "keys": 131280,
+        "ambiguous": 65429,
+        "max": 2
+      },
+      "z_times_o": {
+        "keys": 131280,
+        "ambiguous": 0,
+        "max": 1
+      },
+      "abs_z": {
+        "keys": 131280,
+        "ambiguous": 0,
+        "max": 1
+      },
+      "z_fiber_hist": {
+        "(0,)": 65640,
+        "(1,)": 211,
+        "(-1, 1)": 65429
+      },
+      "signed_fiber_hist": {
+        "(0,)": 65640,
+        "(-1,)": 32944,
+        "(1,)": 32696
+      }
+    },
+    "20": {
+      "z": {
+        "keys": 262130,
+        "ambiguous": 3,
+        "max": 2
+      },
+      "z_times_o": {
+        "keys": 262130,
+        "ambiguous": 0,
+        "max": 1
+      },
+      "abs_z": {
+        "keys": 262130,
+        "ambiguous": 0,
+        "max": 1
+      },
+      "z_fiber_hist": {
+        "(0,)": 131065,
+        "(1,)": 131062,
+        "(-1, 1)": 3
+      },
+      "signed_fiber_hist": {
+        "(0,)": 131065,
+        "(-1,)": 65421,
+        "(1,)": 65644
+      }
+    }
+  },
+  "z_purity_with_orientation": {
+    "17": {
+      "keys": 32761,
+      "max_z": 1,
+      "ambiguous": 0
+    },
+    "18": {
+      "keys": 65529,
+      "max_z": 1,
+      "ambiguous": 0
+    },
+    "19": {
+      "keys": 262137,
+      "max_z": 1,
+      "ambiguous": 0
+    },
+    "20": {
+      "keys": 262137,
+      "max_z": 1,
+      "ambiguous": 0
+    }
+  },
+  "base_without_orientation": {
+    "17": {
+      "keys": 32582,
+      "max_z": 2,
+      "ambiguous": 89
+    },
+    "18": {
+      "keys": 65285,
+      "max_z": 2,
+      "ambiguous": 122
+    },
+    "19": {
+      "keys": 131280,
+      "max_z": 2,
+      "ambiguous": 65429
+    },
+    "20": {
+      "keys": 262130,
+      "max_z": 2,
+      "ambiguous": 3
+    }
+  },
+  "base_plus_product_invariant": {
+    "17": {
+      "keys": 32582,
+      "max_z": 2,
+      "ambiguous": 89
+    },
+    "18": {
+      "keys": 65285,
+      "max_z": 2,
+      "ambiguous": 122
+    },
+    "19": {
+      "keys": 131280,
+      "max_z": 2,
+      "ambiguous": 65429
+    },
+    "20": {
+      "keys": 262130,
+      "max_z": 2,
+      "ambiguous": 3
+    }
+  },
+  "status": {
+    "exact": "The second-stage fold, common N identity, sheet zeros, G/2G alignment, and full QR split closures are exact.",
+    "finite_control": "The Xi -> zeta quotient result is verified exhaustively only on qday17-qday20.",
+    "not_claimed": "No universal closed-form formula for zeta from Xi has yet been proved."
+  }
+}

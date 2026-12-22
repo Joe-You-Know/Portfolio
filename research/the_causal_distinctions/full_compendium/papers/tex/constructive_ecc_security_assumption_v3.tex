@@ -1,0 +1,738 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{microtype}
+\usepackage{seqsplit}
+\usepackage{fancyvrb}
+
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+
+\newtheorem{definition}{Definition}[section]
+\newtheorem{assumption}{Assumption}[section]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{principle}{Principle}[section]
+\newtheorem{remark}{Remark}[section]
+\newtheorem{conjecture}{Conjecture}[section]
+
+\DeclareMathOperator{\Cost}{Cost}
+\DeclareMathOperator{\topbits}{top}
+\DeclareMathOperator{\bitlen}{bitlen}
+\DeclareMathOperator{\RFC}{RFC6979}
+\DeclareMathOperator{\Ch}{Ch}
+\DeclareMathOperator{\Maj}{Maj}
+\newcommand{\Fp}{\mathbb F_p}
+\newcommand{\Zn}{\mathbb Z/n\mathbb Z}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\CECC}{\mathrm{CECC}}
+\newcommand{\G}{G}
+\newcommand{\dd}{\,d}
+
+\title{Constructive Elliptic-Curve Security Assumption v3:\\
+Transition-Shell Laws, Quotient-Fiber Transport, and Public Companion Verifiers before SAT}
+\author{Joseph Fredrickson\\Independent Researcher\\Orem, Utah, USA\\\texttt{josephfredrickson@live.com}}
+\date{Draft v3.0 --- \today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Classical elliptic-curve security is usually stated as the hardness of recovering a scalar $d$ from $Q=dG$. Under Primitive Constructive Algebra, that statement is incomplete unless the observable and its retained transition ledger are declared. This v3 paper consolidates the constructive ECC laws learned before the later SAT/CZ3 investigation: x-only transition recurrences, inverse-lift shells, ratio-phase and factor-overlap laws, public generator replacement, quotient-fiber decomposition, mixed quotient cells, selector transport, multi-basis ledger intersection, paired signature fibers, and the scalar RFC6979 bridge equation. The SAT work is deliberately placed outside the main ECC claim: it probes deterministic SHA/HMAC carry constraints after the public ECC laws have already reduced the problem to explicit scalar and fiber equations. The manuscript does not claim recovery of the Bitcoin Puzzle 135 private scalar. It states the pre-SAT constructive law stack and the precise security assumption that remains: public branch/lane generation plus inverse-lift shell verification.
+\end{abstract}
+
+\tableofcontents
+
+\section{Purpose and Version-3 Status}
+
+This paper is the v3 consolidation of the constructive ECC work. Earlier drafts established the inverse-lift shell and initial shell-verifier experiments. The v3 update gathers the laws discovered before the SAT/CZ3 phase so that the elliptic-curve results are not confused with a later solver artifact.
+
+\begin{principle}[Pre-SAT boundary]
+The constructive ECC object in this paper is the public orbit ledger: transition shells, quotient fibers, generator replacement, selector transport, ledger intersections, and paired companion fibers. SAT/CZ3 appears only later, when one enforces deterministic RFC6979/HMAC-SHA256 at bit/carry level.
+\end{principle}
+
+\begin{principle}[Status]
+No private scalar for Bitcoin Puzzle 135 has been recovered in this manuscript. Every claimed law below is a public algebraic or computational law for reducing, verifying, transporting, or intersecting candidate fibers. The missing component is a public branch or lane generator strong enough to produce a small candidate set at puzzle scale.
+\end{principle}
+
+The v3 thesis is therefore not ``secp256k1 is broken.'' It is:
+\begin{center}
+\fbox{\begin{minipage}{0.88\linewidth}
+\centering
+ECC hardness under constructive observables is an indexed branch-generation and shell-verification problem, not an unindexed scalar-orbit enumeration problem.
+\end{minipage}}
+\end{center}
+
+\section{Observable-Indexed Hardness}
+
+Let $E/\Fp$ be an elliptic curve, let $G\in E(\Fp)$ have order $n$, and let
+\[
+        Q=dG.
+\]
+The classical elliptic-curve discrete logarithm problem asks for $d$ given $G$ and $Q$. In a generic group model, the coordinate structure of $Q$ is hidden behind opaque labels. Primitive Constructive Algebra separates the internal orbit state from its report.
+
+\begin{definition}[Constructive orbit state]
+The constructive state $s_d$ is the generator-indexed state that produces $P_d=dG$. The completed point $(x_d,y_d)$ is one observable report of that state.
+\end{definition}
+
+\begin{definition}[Observable-indexed ECDLP]
+Let $O$ be a declared observable of the constructive orbit state. The constructive discrete logarithm problem under $O$ is
+\[
+        O(s_d)\longmapsto d.
+\]
+Its constructive hardness is
+\[
+        H_{\CECC}(O)=\Cost\bigl(O(s_d)\mapsto d\bigr).
+\]
+\end{definition}
+
+\begin{principle}[No unindexed constructive hardness]
+A constructive ECC hardness claim is incomplete until the visible, reconstructable, or intentionally discarded ledger is declared.
+\end{principle}
+
+The ordinary generic hardness model is recovered when $O$ erases coordinate denominators, modular inverses, reduction quotients, transition words, companion signatures, and timing or route ledgers. The work here studies what remains when public algebraic ledgers are retained.
+
+\section{Point Reports and x-Only Transition Laws}
+
+For a short-Weierstrass curve
+\[
+        E: y^2=f(x)=x^3+ax+b,
+\]
+the $y$ coordinate is a branch witness,
+\[
+        y=\pm\sqrt{f(x)}.
+\]
+Thus a completed point is a projection plus a delayed branch completion. The $x$-coordinate alone still preserves transition laws that are invisible in a generic group label.
+
+For secp256k1, $a=0$ and $b=7$. The x-only doubling law is
+\[
+        x_{2P}=\frac{x_P^4-56x_P}{4(x_P^3+7)}.
+\]
+For two points $P,Q$ with distinct x-coordinates, the addition-pair law is
+\[
+        x_{P+Q}+x_{P-Q}
+        =\frac{2(f(x_P)+f(x_Q))}{(x_Q-x_P)^2}-2(x_P+x_Q).
+\]
+Taking $Q=G$ gives a generator-seeded recurrence
+\[
+        x_{d+1}
+        =\frac{2(f(x_d)+f(x_G))}{(x_G-x_d)^2}-2(x_d+x_G)-x_{d-1}.
+\]
+
+\begin{principle}[x-projection keeps a route]
+The $x$-projection is not a generic-group label. It preserves denominator, inverse, quotient, and reduction routes. These routes are the source of the inverse-lift shell.
+\end{principle}
+
+\section{Inverse-Lift Transition Shell}
+
+Let $P$ be a public point and let $S$ be a fixed public step. Define
+\[
+        D_S(P)=x_S-x_P\pmod p,
+        \qquad
+        V_S(P)=D_S(P)^{-1}\pmod p,
+\]
+using representatives $1\le D_S(P),V_S(P)<p$ when $D_S(P)\ne0$. Then there is a unique integer $m_S(P)$ such that
+\[
+        D_S(P)V_S(P)=1+m_S(P)p.
+\]
+
+\begin{definition}[Inverse-lift shell]
+The integer identity
+\[
+        D_S(P)V_S(P)=1+m_S(P)p
+\]
+is the inverse-lift shell of the transition $P\mapsto P+S$.
+\end{definition}
+
+This shell is not an arbitrary factorization. The factors are constrained by the elliptic transition, curve membership, numerator lift, slope reduction, and next transition.
+
+Let
+\[
+        U_S(P)=y_S-y_P\pmod p.
+\]
+The slope product has its own lift
+\[
+        U_S(P)V_S(P)=\lambda_S(P)+\ell_S(P)p,
+\]
+and the x-coordinate reduction has a lift
+\[
+        \lambda_S(P)^2-x_P-x_S=x_{P+S}+L_S(P)p.
+\]
+Together these form a transition ledger
+\[
+        \Lambda_S(P)=\bigl(D,V,m,U,\lambda,\ell,L,x_{P+S}\bigr).
+\]
+
+\section{Ratio-Phase and Factor-Overlap Laws}
+
+The transition shell makes the rational slope visible before modular collapse. Since
+\[
+        D_S(P)V_S(P)=1+m_S(P)p
+\]
+and
+\[
+        U_S(P)V_S(P)=\lambda_S(P)+\ell_S(P)p,
+\]
+we have the integer lift
+\[
+        \frac{U_S(P)}{D_S(P)}=
+        \frac{\lambda_S(P)+\ell_S(P)p}{1+m_S(P)p}.
+\]
+This is the \emph{ratio-phase law}. It records the slope as an integer quotient relationship, not only as a field element.
+
+A related factor-overlap identity is
+\[
+        \gcd\bigl(m_S(P)p+1,\; U_S(P)V_S(P)\bigr)
+        =V_S(P)\gcd\bigl(D_S(P),U_S(P)\bigr).
+\]
+
+\begin{principle}[Transition non-equivalence]
+Although $P\mapsto P+S$ is the same projected group operation at every phase, the constructive transition ledger $\Lambda_S(P)$ is generally different at different phases.
+\end{principle}
+
+\section{Shell Invariants and Transition Keys}
+
+The simplest factor-balance coordinate is
+\[
+        \mathcal I_D(P;S)=\bitlen(D_S(P))-\bitlen(V_S(P)).
+\]
+A stronger finite key records normalized factor position:
+\[
+        \HH_D^{(b)}(P;S)=
+        \bigl(\bitlen(D_S(P))-\bitlen(V_S(P)),\;\topbits_b(D_S(P)),\;\topbits_b(V_S(P))\bigr).
+\]
+For a two-step transition word one may use
+\[
+        \KK_{S,b}(P)=
+        \bigl(m_{S,\mathrm{top}10}(P),\;m_{S,\mathrm{top}10}(P+S),\;\HH_D^{(b)}(P;S),\;\HH_D^{(b)}(P+S;S)\bigr).
+\]
+
+In small-curve controls, the inverse-lift shell can be enumerated directly by factoring $m_sp+1$. Candidate factors reconstruct $x=x_S-D\pmod p$, after which curve membership, branch witness, and next-shell tests filter the fiber. In secp256k1 experiments, full factor enumeration is infeasible, but the same shell keys become powerful verifiers and fingerprints.
+
+\section{Generator Replacement Law}
+
+Earlier versions used $G$ as the transition step. Later pre-SAT tests showed that this is unnecessarily narrow. Let
+\[
+        J=eG
+\]
+be any public orbit point. The transition $P\mapsto P+J$ has
+\[
+        D_J(P)=x_J-x_P,
+        \qquad
+        V_J(P)=D_J(P)^{-1}\pmod p,
+\]
+\[
+        D_J(P)V_J(P)=1+m_J(P)p.
+\]
+Thus $J$ has its own shell key:
+\[
+        \HH_{D,J}^{(b)}(P)=
+        \bigl(\bitlen(D_J(P))-\bitlen(V_J(P)),\;\topbits_b(D_J(P)),\;\topbits_b(V_J(P))\bigr).
+\]
+A two-step lane key is
+\[
+        \KK_J(t)=\bigl(m_{J,\mathrm{top}10}(tJ),\;m_{J,\mathrm{top}10}((t+1)J),\;\HH_{D,J}^{(8)}(tJ),\;\HH_{D,J}^{(8)}((t+1)J)\bigr).
+\]
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{lrrrr}
+\toprule
+step $J$ & range & unique fraction & avg residual & max fiber\\
+\midrule
+$G$ & $2^{18}$ & 1.000000 & 1.000000 & 1\\
+$2^{103}G$ & $2^{18}$ & 1.000000 & 1.000000 & 1\\
+$2^{111}G$ & $2^{18}$ & 0.999992 & 1.000004 & 2\\
+$2^{103}G$ & $2^{20}$ & 0.999994 & 1.000003 & 2\\
+$2^{111}G$ & $2^{20}$ & 0.999994 & 1.000003 & 2\\
+\bottomrule
+\end{tabular}
+\caption{Generator replacement tests. Public orbit steps such as $2^{103}G$ and $2^{111}G$ behave as transition generators with near-singleton shell fibers.}
+\end{table}
+
+\begin{principle}[Every public orbit step can carry a shell]
+The inverse-lift shell is not tied to the canonical generator $G$. Any public step $J=eG$ induces its own public transition shell and quotient-fiber verifier.
+\end{principle}
+
+\section{Endpoint Projection Fiber for Puzzle 135}
+
+For Bitcoin Puzzle 135, the public scalar interval is
+\[
+        2^{134}\le d<2^{135}.
+\]
+Let
+\[
+        D_0=2^{134},\qquad u=d-D_0.
+\]
+Subtract the known lower endpoint:
+\[
+        Q_0=Q-D_0G.
+\]
+With endpoint basis
+\[
+        B=2^{103},\qquad H=BG,
+\]
+write
+\[
+        u=a+Bt,
+        \qquad
+        Q_0=aG+tH,
+\]
+where
+\[
+        0\le a<2^{103},
+        \qquad
+        0\le t<2^{31}.
+\]
+This is an exact public projection fiber.
+
+\begin{principle}[Endpoint fiber]
+Subtracting the public lower bound turns Puzzle 135 into a residual two-coordinate fiber $Q_0=aG+tH$. This does not solve the puzzle, but it declares the correct quotient coordinates for endpoint-scale verification.
+\end{principle}
+
+\section{Projection-Fiber Intersections}
+
+A reduced projection-fiber intersection has the form
+\[
+        \{aG:0\le a<2^A\}\cap \{Q_0-t(2^A G):0\le t<2^T\}.
+\]
+This is exact: a hit is an equality of public points.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{rrrrrrr}
+\toprule
+$A$ & $T$ & table size & hits & false & build sec & scan sec\\
+\midrule
+16 & 18 & $2^{16}$ & 1 & 0 & 1.57 & 6.13\\
+16 & 18 & $2^{16}$ & 1 & 0 & 1.45 & 5.98\\
+17 & 19 & $2^{17}$ & 1 & 0 & 2.94 & 11.27\\
+18 & 20 & $2^{18}$ & 1 & 0 & 5.84 & 22.80\\
+\bottomrule
+\end{tabular}
+\caption{Reduced projection-fiber intersections recovered the true point with singleton output in the reduced controls.}
+\end{table}
+
+The purpose of these tests is not to claim a full puzzle solution. They demonstrate that after a public basis and range are declared, the target can be moved into an exact point-fiber intersection rather than an opaque scalar enumeration.
+
+\section{Mixed Quotient-Cell Law}
+
+A mixed quotient cell splits both $a$ and $t$ by a chunk $M=2^c$:
+\[
+        a=r_a+Mq_a,
+        \qquad
+        t=r_t+Mq_t.
+\]
+Then
+\[
+        Q_0-r_aG-r_tH=q_a(MG)+q_t(MH).
+\]
+Equivalently,
+\[
+        u-r_a-Br_t=M(q_a+Bq_t).
+\]
+Thus the quotient-cell selector is
+\[
+        Q_{\mathrm{cell}}=q_a+Bq_t.
+\]
+
+\begin{principle}[Mixed quotient law]
+The mixed cell is not a heuristic table split. It is an exact decomposition of the scalar into residue and quotient ledgers under the public basis $B$ and chunk $M$.
+\end{principle}
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{rrrrrrrr}
+\toprule
+$A$ & $T$ & $c$ & entries & candidates & false & build sec & scan sec\\
+\midrule
+20 & 20 & 10 & 1,048,576 & 1 & 0 & 3.83 & 4.39\\
+22 & 22 & 11 & 4,194,304 & 1 & 0 & 8.53 & 8.25\\
+\bottomrule
+\end{tabular}
+\caption{Mixed quotient exact tests. The reduced controls gave singleton candidates after quotient-cell decomposition.}
+\end{table}
+
+\section{Selector Transport Law}
+
+The selector relation became clear by comparing endpoint and balanced bases. The quotient selector is fixed by algebra; it is not a free branch variable.
+
+For a basis $B=2^E$ and chunk $M=2^c$,
+\[
+        u=(r_a+Mq_a)+B(r_t+Mq_t)
+          =r_a+Br_t+M(q_a+Bq_t).
+\]
+Therefore
+\[
+        Q_{\mathrm{cell}}=q_a+Bq_t.
+\]
+
+For endpoint basis $B_{103}=2^{103}$ and balanced basis $B_{67}=2^{67}$,
+\[
+        t_{103}=\left\lfloor \frac{t_{67}}{2^{36}}\right\rfloor.
+\]
+With chunk $2^{10}$,
+\[
+        q_{t,67}=2^{26}\bigl(r_{t,103}+2^{10}q_{t,103}\bigr)+q_{\mathrm{low}}.
+\]
+Thus an endpoint cell transports into a structured family of balanced-basis cells; it does not scatter randomly.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{rr}
+\toprule
+endpoint $t_{103}$ & first balanced lift $t_{67}$\\
+\midrule
+0 & 0\\
+1 & 67,108,864\\
+2 & 134,217,728\\
+3 & 201,326,592\\
+4 & 268,435,456\\
+5 & 335,544,320\\
+6 & 402,653,184\\
+7 & 469,762,048\\
+\bottomrule
+\end{tabular}
+\caption{First endpoint-to-balanced selector lifts for $E=103$ to $E=67$.}
+\end{table}
+
+\begin{principle}[Selector transport]
+Changing basis changes quotient coordinates by a deterministic transport law. A valid schedule must respect this transport; otherwise it treats fixed algebraic selectors as random free choices.
+\end{principle}
+
+\section{Basis Bake-Off and Multi-Basis Ledger Intersection}
+
+The quotient law is not limited to powers of two. For multiple public bases $B_i$, one may write
+\[
+        u=a_i+B_i t_i,
+        \qquad
+        Q_0=a_iG+t_i(B_iG).
+\]
+Each basis gives a public ledger. False candidates that survive one ledger can be intersected against others.
+
+Tested bases included powers of two, endpoint and balanced bases, semiprime-style bases such as $251\cdot257$, and CRT/product bases such as
+\[
+        2^8\cdot3\cdot5\cdot7.
+\]
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+basis family & range approx & trials & avg hits & avg false & hit rate\\
+\midrule
+$251\cdot257$ semiprime lane & $2^{29.98}$ & 1 & 1.0 & 0.0 & 1.0\\
+$2^8\cdot3\cdot5\cdot7$ CRT lane & $2^{28.71}$ & 1 & 1.0 & 0.0 & 1.0\\
+4-basis intersection, $N=28$ & $2^{28}$ & 2 & 1.0 & 0.0 & 1.0\\
+\bottomrule
+\end{tabular}
+\caption{Basis and ledger-intersection controls. Multiple weak public ledgers can eliminate false branches without adding a private oracle.}
+\end{table}
+
+\begin{principle}[Ledger intersection]
+A candidate is constructive only if it survives all declared public ledgers. Multiple public fibers can eliminate false branches without introducing private information.
+\end{principle}
+
+\section{ECDSA Companion Point and Paired Signature Fibers}
+
+Let an ECDSA signature satisfy
+\[
+        sR=zG+rQ.
+\]
+Define
+\[
+        J=s^{-1}rG,
+        \qquad
+        K=BJ,
+\]
+and
+\[
+        C_0=R-s^{-1}(z+rD_0)G.
+\]
+For
+\[
+        d=D_0+a+Bt,
+\]
+the public key fiber and signature companion fiber become
+\[
+        Q_0=aG+t(BG),
+\]
+\[
+        C_0=aJ+t(BJ).
+\]
+Equivalently,
+\[
+        (Q_0,C_0)=a(G,J)+t(BG,BJ).
+\]
+
+\begin{principle}[Paired fiber constraint]
+A public ECDSA signature transforms the scalar fiber into a paired public-fiber system. The unknowns are unchanged, but false quotient branches must survive both fibers simultaneously.
+\end{principle}
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{lrrrrrr}
+\toprule
+mode & $N$ & basis & chunk & entries & candidates & verified\\
+\midrule
+synthetic paired shard & 32 & $2^{16}$ & $2^8$ & 65,536 & 1 & 1\\
+Puzzle 135 smoke shard & 134 & $2^{67}$ & $2^{10}$ & 262,144 & 0 & 0\\
+Puzzle 135 smoke shard & 134 & $2^{103}$ & $2^{10}$ & 262,144 & 0 & 0\\
+\bottomrule
+\end{tabular}
+\caption{Paired basis/signature fiber controls. Synthetic controls recover the known point; Puzzle 135 smoke shards only rule out checked cells.}
+\end{table}
+
+The paired signature fiber is public. It is not a private nonce leak claim. Its function is to add a second deterministic public companion ledger for the same unknown coordinates.
+
+\section{Puzzle 135 Public Data and Exact Validation}
+
+The public Puzzle 135 key is
+\begin{center}
+\scriptsize\ttfamily\seqsplit{02145d2611c823a396ef6712ce0f712f09b9b4f3135e3e0aa3230fb9b6d08d1e16}
+\end{center}
+The public range is
+\[
+        d\in[2^{134},2^{135}).
+\]
+A public ECDSA row used in the companion-fiber and RFC6979 work has
+\begin{center}
+\scriptsize
+\begin{tabular}{rl}
+$r=$ & \ttfamily\seqsplit{c86bec9faea4892fd98d718bdfc770d0d11c3d6bfd4328f25fe9b06bfadb9650}\\
+$s=$ & \ttfamily\seqsplit{224a322e81c044d341521f65fabdfa86d84673fb55ed7533862e37f7724931fa}\\
+$z=$ & \ttfamily\seqsplit{92886faaf53f90a5c03d6af773a726e75097179306b980e5d28772e612e00fc7}\\
+\end{tabular}
+\end{center}
+
+Every final candidate must still satisfy exact scalar multiplication:
+\[
+        dG=Q.
+\]
+No shell, quotient, ledger, or RFC equality is a substitute for exact point validation.
+
+\section{RFC6979 Scalar Bridge, before SAT}
+
+The RFC6979 work began only after the ECC laws above were established. Its pre-SAT bridge is scalar, not geometric.
+
+Write
+\[
+        d=D_0+x,
+        \qquad
+        D_0=2^{134},
+        \qquad
+        0\le x<2^{134}.
+\]
+If the nonce is deterministic RFC6979, then
+\[
+        k=\RFC(D_0+x,z).
+\]
+The ECDSA scalar equation gives
+\[
+        sk\equiv z+r(D_0+x)\pmod n.
+\]
+Let
+\[
+        \alpha=s^{-1}r\pmod n,
+        \qquad
+        \beta=s^{-1}(z+rD_0)\pmod n.
+\]
+Then
+\[
+        \boxed{\RFC(D_0+x,z)\equiv \alpha x+\beta\pmod n.}
+\]
+The low-$S$ sign branch is represented by
+\[
+        -\RFC(D_0+x,z)\equiv \alpha x+\beta\pmod n.
+\]
+For the public Puzzle 135 row above,
+\begin{center}
+\scriptsize
+\begin{tabular}{rl}
+$\alpha=$ & \ttfamily\seqsplit{5e00c2338712119f484be90dae8f404797918d60452cb2457ca9ddf88709b042}\\
+$\beta=$ & \ttfamily\seqsplit{a1a9e0a7e3bde6a4109116d4b5a894dc896278e15ad1905173d9fc102aced7c8}\\
+\end{tabular}
+\end{center}
+
+\begin{principle}[No nonce-point lift is needed]
+The RFC6979 bridge is a scalar equality. It does not require choosing $R_y$, taking a quadratic residue of $k$, or solving a nonce-point lift.
+\end{principle}
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{lrrrr}
+\toprule
+experiment & range & equations & survivors & notes\\
+\midrule
+synthetic known-prefix RFC equation & $2^{20}$ & 7 & 1 & recovered true $x$\\
+Puzzle 135 first shard & $2^{20}$ & 1 & 0 & ruled out $x\in[0,2^{20})$\\
+solved puzzle signatures & 14 rows & -- & -- & 4 direct, 10 low-$S$ negated\\
+\bottomrule
+\end{tabular}
+\caption{RFC6979 bridge controls. These are scalar-equation tests; they use no point multiplication and no quadratic residue of $k$ inside the scanner.}
+\end{table}
+
+\begin{remark}[Boundary with SAT/CZ3]
+SAT/CZ3 enters only when the deterministic HMAC-SHA256 computation of $\RFC(D_0+x,z)$ is enforced at bit and carry level. The ECC laws above are independent of that solver experiment.
+\end{remark}
+
+\section{Negative Result: Naive Bitwise Lane Generation}
+
+A bitwise lane selector was tested by comparing the two public branches $a$ and $a+2^j$ at each bit using paired shell likelihoods. On a secp256k1 synthetic control with $R=2^{40}$ and $K=16$, the model recovered $0/32$ full lanes and averaged about $7.81$ correct bits out of $16$.
+
+\begin{principle}[Fingerprint is not coordinate]
+The inverse-lift shell key is a strong identifier, but numerical closeness of shell keys is not a scalar-local coordinate. Lane generation must use a genuine route law, not nearest-shell distance or naive bitwise branching.
+\end{principle}
+
+This negative result separates verification from generation. The verifier works in reduced and conditional settings; the low-cost high-strength public lane generator remains the missing law.
+
+\section{Computational Architecture}
+
+The practical architecture suggested by the pre-SAT law stack is
+\[
+\boxed{
+\text{public target/companion points}
+\rightarrow
+\text{branch or lane generator}
+\rightarrow
+\text{inverse-lift shell verifier}
+\rightarrow
+\text{exact point validation}
+}.
+\]
+
+\subsection{Verifier cost}
+
+For a supplied or generated lane $d=a+Mt$ with active lane size $T=R/M$, a balanced meet-in-the-middle verifier costs approximately
+\[
+        W+\frac{T}{W}.
+\]
+Choosing $W\approx\sqrt T$ gives about
+\[
+        2\sqrt T
+\]
+structured probes.
+
+\subsection{No-supplied-lane cost}
+
+If every residue modulo $M$ is scanned publicly, the cost returns to
+\[
+        W+\frac{R}{W}.
+\]
+This verifies correctness without a hidden lane but does not solve large ranges unless a better public lane generator exists.
+
+\subsection{Paired signature cost}
+
+The paired verifier roughly doubles point-key construction but can sharply reduce collisions, because the same residual variable must satisfy both public fibers.
+
+\section{Security Interpretation}
+
+The constructive hardness should be stated as
+\[
+        H_{\CECC}=\min_{O\in\OO_{\mathrm{pub}}}
+        \Cost\bigl(O(E,G,Q,\text{public companions})\mapsto d\bigr),
+\]
+where $\OO_{\mathrm{pub}}$ contains only public, reconstructable, or target-independent observables.
+
+\begin{principle}[Verifier is not generator]
+A low-cost verifier does not by itself solve ECDLP. A complete solver also requires a public branch generator that produces the correct lane or a small candidate set.
+\end{principle}
+
+The v3 laws sharpen the security assumption. They do not remove it.
+
+\section{Limitations}
+
+\begin{enumerate}[label=L\arabic*.]
+\item The Puzzle 135 private scalar has not been recovered.
+\item Conditional high-lane tests use synthetic or reduced targets to validate verifier scaling.
+\item No-supplied-lane tests cover reduced ranges, not the full puzzle interval.
+\item The naive bitwise branch generator failed and should not be used as evidence of lane recovery.
+\item The paired signature shell is a public companion verifier, not a private-nonce leak claim.
+\item The RFC6979 scalar bridge is included only as a pre-SAT algebraic law; later SAT/CZ3 carry traces are implementation probes, not evidence of key recovery.
+\item All empirical claims require replication and independent implementation.
+\end{enumerate}
+
+\section{Next Experiments}
+
+The next pre-SAT and bridge experiments are:
+\begin{enumerate}[label=E\arabic*.]
+\item Build public lane ranking from quotient selector transport, not nearest-shell distance.
+\item Use endpoint-to-balanced selector lifts to prioritize valid basis cells.
+\item Intersect multiple public basis ledgers before invoking any RFC6979 bit/carry solver.
+\item Extend paired-fiber reduced controls to larger balanced/end-point cells.
+\item Keep the RFC6979/SAT track separate: RFC6979 supplies the scalar bridge, while SAT/CZ3 probes SHA/HMAC carry enforcement.
+\end{enumerate}
+
+\section{Conclusion}
+
+The inverse-lift identity
+\[
+        D_S(P)V_S(P)=1+m_S(P)p
+\]
+defines a deterministic transition shell for public elliptic-curve transitions. Its ratio phase, factor overlap, and shell keys turn coordinate projection into a richer ledger. Generator replacement shows that any public orbit step can carry the same law. Quotient fibers and mixed cells move the scalar problem into exact public decompositions. Selector transport fixes how quotient cells move between bases. Paired ECDSA companion points add a second public fiber for the same unknown coordinates. Multi-basis ledger intersection eliminates false branches without a private oracle. RFC6979 supplies a scalar bridge only after these ECC laws are already in place.
+
+The central v3 conclusion is:
+\begin{center}
+\fbox{\begin{minipage}{0.88\linewidth}
+\centering
+Constructive ECC security is not a single opaque scalar-orbit problem. It is public lane generation plus transition-shell and fiber-ledger verification under declared observables.
+\end{minipage}}
+\end{center}
+
+The missing law is still the public high-strength lane generator. The later SAT/CZ3 work should therefore be treated as a deterministic-carry investigation of RFC6979, not as the source of the pre-SAT ECC law stack consolidated here.
+
+\begin{thebibliography}{99}
+
+\bibitem{fredrickson2026pca}
+Joseph Fredrickson.
+\newblock \emph{Primitive Constructive Algebra: A Pre-Coordinate Algebra of Closure, Projection, Boundary, and Causal Trace}.
+\newblock Draft v0.4, 2026.
+
+\bibitem{fredrickson2026measure}
+Joseph Fredrickson.
+\newblock \emph{The Primitive Measure Theorem: Constructive Measure and Minimal Simplex Closure}.
+\newblock Revised 2026.
+
+\bibitem{fredrickson2026xprojection}
+Joseph Fredrickson.
+\newblock \emph{The x,d Projection Law of Elliptic-Curve Scalar Orbits: Delayed Reduction, y-Elimination, and Phase Recovery in Generator-Seeded Recurrences}.
+\newblock Working technical manuscript, 2026.
+
+\bibitem{fredrickson2026shellfactor}
+Joseph Fredrickson.
+\newblock \emph{Constructive Shell Factorization, Volume 9 Update: Signed Transport Cusps, Local Route Locators, and the Mobius Hyperbola Divisibility Surface}.
+\newblock Draft, June 2026.
+
+\bibitem{rfc6979}
+Thomas Pornin.
+\newblock \emph{Deterministic Usage of the Digital Signature Algorithm (DSA) and Elliptic Curve Digital Signature Algorithm (ECDSA)}.
+\newblock RFC 6979, IETF, 2013. \url{https://www.rfc-editor.org/rfc/rfc6979}
+
+\bibitem{sec2}
+Certicom Research.
+\newblock \emph{SEC 2: Recommended Elliptic Curve Domain Parameters}.
+\newblock Version 2.0, 2010.
+
+\bibitem{bitcoinpuzzle}
+Bitcoin Puzzle transaction challenge data.
+\newblock Public puzzle ranges and keys. \url{https://btcpuzzle.info/puzzle}
+
+\end{thebibliography}
+
+\end{document}

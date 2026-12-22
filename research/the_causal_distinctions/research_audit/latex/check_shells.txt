@@ -1,0 +1,7 @@
+All shell histograms through h=20 passed.
+1 1 Counter({1: 3})
+2 3 Counter({1: 12})
+3 9 Counter({1: 45})
+4 28 Counter({1: 168})
+5 90 Counter({1: 600, 2: 15})
+6 282 Counter({1: 2070, 2: 90})

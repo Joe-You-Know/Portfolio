@@ -1,0 +1,181 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=.76in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref,mathtools}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\Rem}{\operatorname{Rem}}
+\newcommand{\Norm}{\operatorname{Norm}}
+\newcommand{\QR}{\operatorname{QR}}
+\title{A Semi-Closed Complementary-Norm Doubling Law\\for Source-Labelled Elliptic Root Blocks}
+\author{Causal Mathematics research note --- v43}
+\date{October 22, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We construct an exact doubling rule for the consecutive-generator root polynomial $F_B(x)$ by treating its evaluations at complementary translated points as algebraic conjugates. The product is a single quadratic norm. After an exact polynomial quotient operation, the norm creates the entire $2B$-root block using $B$ quadratic source factors, with explicit neutral, reflection and nonzero-normalization witnesses. A separate semi-closed recurrence transports the normalizer $K_B$ to $K_{2B}$ using one child evaluation at the known point $[3B]G$. Tests cover $391{,}032$ exhaustive control-curve point evaluations, $5{,}248$ sampled general block-norm identities, $1{,}616$ further cross-curve doubling tests including secp256k1, and independent polynomial-division checks, all without discrepancies. The construction reuses both complementary producers in one norm, but still processes $B$ labelled source factors; it does not supply logarithmic-time absolute membership or a discrete-logarithm algorithm.
+\end{abstract}
+
+\section{Typed source convention and target}
+Let $E:\,y^2=x^3+7$ over a prime field $\FF_p$, and let $G$ have odd prime order $n$. For any integer producer $Z$, retain its exact division
+\[
+ Z=qp+r,\qquad 0\le r<p.
+\]
+Field operations in the identities below refer to those uniquely retained remainders; an inverse has a distinct nonzero source certificate $uv=1+ap$. A point $[j]G$ retains the literal integer source label $j$ even though $[j]G$ and $-[j]G$ share their abscissa. Let
+\[
+ x_j=x_{[j]G},\qquad F_m(x)=\prod_{j=1}^{m}(x-x_j),\qquad F_0(x)=1.
+\]
+Assume throughout $1\le B\le m$ and $2(m+B)<n$; the stronger $6B<n$ is used for the doubling-normalization recurrence below. The preceding v42 bridge built rational $B$-jump quotients using Miller and boundary-chord folds, but rational cancellation did not retain the absolute zero of $F_m$. Here we seek a direct \emph{polynomial} identity whose factor ledger preserves its roots.
+
+\section{A complementary-translation norm}
+Fix the entirely known point $A=[B]G=(u,v)$, with $v\ne0$. Introduce a formal quadratic producer $Y$ with
+\[
+ Y^2=x^3+7.
+\]
+At the generic point $(x,Y)$, the ordinary signed secant formula gives
+\begin{equation}
+ \boxed{x_{(x,Y)\pm A}=\frac{xu(x+u)+14\mp2vY}{(x-u)^2}.}
+ \tag{1}
+\end{equation}
+This is a rational-coordinate formula with a separately retained exceptional chart at $x=u$. The two arguments in (1) are conjugate under $Y\mapsto-Y$; their values are not independent producers. Write
+\[
+ W_j(x)=xu(x+u)+14-x_j(x-u)^2.
+\]
+The conjugate factor pair has exact norm
+\begin{equation}
+ \boxed{W_j(x)^2-4v^2(x^3+7)=(x-u)^2Q_{B,j}(x).}
+ \tag{2}
+\end{equation}
+Here $Q_{B,j}$ is obtained by \emph{polynomial quotient with zero remainder}; no field inverse at $x=u$ is invoked.
+
+\begin{theorem}[Constant-work atom reduction]
+For every $1\le j\le m$, the polynomial quotient $Q_{B,j}$ in (2) has degree at most two and is constructed from $u,v,x_j$ by a bounded number of field QR operations. Put
+\[
+ a_j=u-x_j,\quad d_j=u^2+2ux_j,\quad e_j=14-u^2x_j.
+\]
+Then $Q_{B,j}(x)=\alpha_jx^2+\beta_jx+\gamma_j$ with
+\begin{equation}
+ \boxed{\begin{aligned}
+ \alpha_j&=a_j^2,\\
+ \beta_j&=2a_jd_j-4v^2+2u\alpha_j,\\
+ \gamma_j&=d_j^2+2a_je_j+2u\beta_j-u^2\alpha_j.
+ \end{aligned}}
+ \tag{3}
+\end{equation}
+The source factorization, as a statement about indexed generator points, is
+\begin{equation}
+ \boxed{Q_{B,j}(x)=\begin{cases}
+ (u-x_j)^2(x-x_{[B+j]G})(x-x_{[B-j]G}),&j\ne B,\\
+ -4v^2(x-x_{[2B]G}),&j=B.
+ \end{cases}}
+ \tag{4}
+\end{equation}
+The $j=B$ formula retains a typed neutral branch $[B-B]G=\OO$ rather than inventing its abscissa.
+\end{theorem}
+\begin{proof}
+Expanding $W_j=a_jx^2+d_jx+e_j$ and subtracting $4v^2(x^3+7)$ gives (3) by coefficient comparison with $(x-u)^2Q_{B,j}$; the two lower-coefficient equalities follow from $v^2=u^3+7$. For $j\ne B$, the zeros of the original paired signed-secant factors occur at $P=\pm([B+j]G)$ and $P=\pm([B-j]G)$, while the common denominator in (1) accounts for the two $x=u$ roots removed by exact polynomial division. The leading coefficient is $(u-x_j)^2$, proving the first factorization. For $j=B$, the leading coefficient vanishes; the remaining linear polynomial has leading coefficient $-4v^2$ and its one affine-abscissa root is $x_{[2B]G}$. The neutral source is retained separately.
+\end{proof}
+
+\section{General bilinear block law and exact doubling}
+Define the nonzero source normalizer
+\begin{equation}
+ \boxed{K_{m,B}=-4v^2\bigl(F_m'(u)\bigr)^2
+ =-4v^2\prod_{\substack{1\le j\le m\\j\ne B}}(u-x_j)^2.}
+ \tag{5}
+\end{equation}
+The derivative here is an ordinary finite polynomial derivative, equal to the displayed literal product at its simple root $u=x_B$. It is not a limit assumption.
+
+\begin{theorem}[Complementary-norm block identity]
+For the declared integer source bounds,
+\begin{equation}
+ \boxed{F_m(P+[B]G)F_m(P-[B]G)(x_P-u)^{2m+1}
+ =K_{m,B}F_{m+B}(P)F_{m-B}(P)}
+ \tag{6}
+\end{equation}
+identically as a rational function of the curve point $P$. The undivided identity covers zero-producing regular points and extends to the exceptional chart by its polynomial construction.
+\end{theorem}
+\begin{proof}
+Multiply (2) for $j=1,\ldots,m$. Equation (1) identifies the resulting quadratic norm, including the known denominator $(x-u)^{4m}$. The explicit factors (4) have, as a \emph{source-labelled multiset}, the full roots of $F_{m+B}F_{m-B}$ except one occurrence of the $x_B=u$ factor. The unused factor is supplied by a single $(x-u)$, while the product of the leading coefficients is exactly (5). Rearranging the resulting \emph{polynomial} identity yields (6) on regular charts, hence as an identity of rational functions. No cancellation authorizes evaluation of a zero denominator.
+\end{proof}
+
+In particular, set $m=B$ and write $K_B=K_{B,B}$. This gives the promised semi-closed doubling law
+\begin{equation}
+ \boxed{F_{2B}(P)=\frac{(x_P-u)^{2B+1}}{K_B}
+ F_B(P+[B]G)F_B(P-[B]G).}
+ \tag{7}
+\end{equation}
+More importantly, its \emph{polynomial-only}, zero-safe version is
+\begin{equation}
+ \boxed{F_{2B}(x)=\frac{x-u}{K_B}\prod_{j=1}^B Q_{B,j}(x),}
+ \tag{8}
+\end{equation}
+where every $Q_{B,j}$ is computed from child source data by (3). The only inverse is the nonzero source constant $K_B$. Equation (8) is evaluable at $x=u$ and, in particular, reports the legitimate root zero there.
+
+\section{One quadratic extension evaluation, not two unrelated children}
+Consider the finite quadratic algebra over rational $x$-functions,
+\[
+ \mathcal A=\FF_p(x)[Y]/(Y^2-x^3-7),\qquad
+ \Norm(a+bY)=a^2-(x^3+7)b^2.
+\]
+The entire complementary producer pair can be written as
+\begin{equation}
+ H_{m,B}(x,Y)=\prod_{j=1}^m\bigl(W_j(x)-2vY\bigr)=A_{m,B}(x)+B_{m,B}(x)Y.
+ \tag{9}
+\end{equation}
+Then
+\begin{equation}
+ \boxed{\Norm(H_{m,B})=A_{m,B}^2-(x^3+7)B_{m,B}^2
+ =K_{m,B}(x-u)^{2m-1}F_{m+B}(x)F_{m-B}(x).}
+ \tag{10}
+\end{equation}
+Thus a \emph{single ordered fold} in the quadratic algebra computes both conjugate children; the second child is obtained by the declared involution, not by a separate source enumeration. The $(x-u)^{2m-1}$ factor records the exact polynomial quotient and prevents interpreting a cancelled $0/0$ as a nonzero report. Multiplication of two pairs $(a,b)$ and $(c,d)$ is the bounded, explicit operation
+\[
+ (a,b)\odot(c,d)=(ac+(x^3+7)bd,ad+bc).
+\]
+This establishes a closed algebraic operator for the doubled polynomial. A pointwise evaluator still takes $O(B)$ field operations in the present $B$-atom representation; one norm is not automatically a constant-cost operation on a growing expression.
+
+\section{Semi-closed recursion for the normalizer}
+\begin{theorem}[Normalizer doubling]
+Assume $6B<n$ and write $u_k=x_{[k]G}$, $v_k=y_{[k]G}$. The nonzero constants obey
+\begin{equation}
+ \boxed{K_{2B}=
+ \frac{(u_{2B}-u_B)^{4B+2}\,F_B(u_{3B})^2}{K_B}.}
+ \tag{11}
+\end{equation}
+All inputs on the right are known generator-index producers, independent of the unknown query scalar.
+\end{theorem}
+\begin{proof}
+Differentiate (7) in $x_P$ at the known source point $P=[2B]G$. Here $F_B(P-[B]G)=F_B(u_B)=0$ and $F_B(P+[B]G)=F_B(u_{3B})$. Translation preserves the invariant differential $dx/(2y)$, giving $d x_{P-[B]G}/dx_P=v_B/v_{2B}$ on the regular chart. Consequently
+\[
+ F_{2B}'(u_{2B})=
+ \frac{(u_{2B}-u_B)^{2B+1}}{K_B}
+ F_B(u_{3B})F_B'(u_B)\frac{v_B}{v_{2B}}.
+\]
+Multiply its square by $-4v_{2B}^2$ and substitute $K_B=-4v_B^2F_B'(u_B)^2$. This gives (11). Distinct labelled anchors and odd prime order certify the nonzero denominators under the stated bounds.
+\end{proof}
+The recursion needs \emph{one} child evaluation at the known anchor $[3B]G$, not two translated query evaluations. Its current cost still depends on $B$. Treating this as a free unit would disguise the unresolved work.
+
+\section{Exhaustive and independent verification}
+Each candidate was evaluated with exact integer QR witnesses for field arithmetic; source indices were used to generate oracle points, never to evaluate the public norm witness. Four independent curve instances were used, including secp256k1.
+\begin{center}\small
+\begin{tabular}{lrrr}
+\toprule
+Audit & Instances & Violations & Purpose\\
+\midrule
+17-bit exhaustive, $B=1,2,4,8,16,32$ & 391,032 & 0 & absolute roots and values\\
+General $m,B$ norm, four curves & 5,248 & 0 & bilinear identity (6)\\
+Semi-closed doubling, four curves & 1,616 & 0 & (3), (8), (11)\\
+Normalizer recursion test classes & 32 & 0 & equation (11)\\
+\bottomrule
+\end{tabular}
+\end{center}
+The $1,616$ doubling checks comprise $404$ sampled query points on each of the 17-bit, 18-bit, 19-bit, and secp256k1 groups. The general $m,B$ audit covers $160$ width pairs across the four curves. The polynomial-division coefficient identities in (2)--(3) also passed every tested substitution. These tests are bounded correctness checks, not a speedup theorem.
+
+\section{What has closed, and what has not}
+The polynomial doubled block and its zero-producer source labels now satisfy an \emph{exact, one-child, quadratic-norm doubling operator}, with constant-work QR coefficients \emph{per child source}. No separate generation of $[B+j]G$ is needed to evaluate the factorized doubled polynomial once $[j]G$ for $j\le B$ and $[B]G$ are known. The neutral and reflection exceptions are explicit; the direct field-QR zero test is lawful at $x=u$, unlike (7).
+
+The remaining work is not hidden. Computing a new doubled block from $B$ explicit child anchors still requires $B$ labelled quadratic factors and a nonzero normalizer. Iterating the construction to the next stage may require splitting quadratic factors into newly indexed roots or supplying equivalent source information. The normalizer recurrence (11) reduces two-child calibration to \emph{one known-anchor child evaluation}, not to a universal constant-time update. Thus the achieved closure is algebraic and semi-closed in evaluation cost, not an $O(\log B)$ public interval-membership method. A truly compact next stage would need a source-preserving representation of the quadratic norm fold that can itself be updated without visiting its $B$ child factors.
+
+\end{document}

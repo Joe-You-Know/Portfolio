@@ -1,0 +1,104 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=.81in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,microtype,xcolor}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\QR}{\operatorname{QR}}
+\newcommand{\Rem}{\operatorname{Rem}}
+\newcommand{\Obj}{\mathcal O}
+\newcommand{\Fp}{\mathbb F_p}
+\title{Sparse Remainder-Wall Anchors for Reflected Literal-Displacement Carries\\\large Constructive public QR audit, version 33}
+\author{Causal Mathematics -- exact source-index and quotient--remainder audit}
+\date{21 October 2026}
+\begin{document}\maketitle
+\begin{abstract}
+We replace a large half-orbit membership product with a sparser public anchored QR report.  The new report detects whether any of the three endomorphism-related public points lies on a \emph{remainder wall} associated with its literal scalar-displacement divisor.  An exact signed-QR reflection identity then restricts the original and reflected three-valued carries.  All 76,386 reflected ordinate-class pairs across three control curves pass.  The restriction is real but sparse: 13 nontrivial wall-hit pairs, one additional divisor-equals-order pair, and a trivial one-unit-divisor case.  We distinguish finite numerical carrier restrictions from the stronger information obtained by descending a positive certificate to a known scalar anchor.
+\end{abstract}
+\section{Two different sources and the reflection obligation}
+Let $G$ generate a subgroup of known odd prime order $n$ on $E/\Fp:y^2=x^3+7$.  Let $Q=(x,y)$ be public and let $\phi(x,y)=(\beta x,y)$ be the known cubic endomorphism, $\beta^3=1$, $\beta\ne1$.  The three public geometric sources $P_i=\phi^i(Q)$ have unknown, separately rooted canonical scalar indices $d_i\in\{1,\ldots,n-1\}$.  The signed source construction is
+\[
+ S_i=n-2d_i\quad\mathrel{=\!@\!=}\quad \Delta_y=p-2y,
+ \qquad a=|\Delta_y|>0.
+\]
+The established threefold scalar law states $S_0+S_1+S_2=\varepsilon n$ with $\varepsilon\in\{-1,1\}$.  At any positive scale $b$ retain \emph{each} integer quotient and nonnegative remainder
+\[
+ S_i=q_i b+r_i,\quad 0\le r_i<b,\qquad
+ \varepsilon n=Q_\varepsilon b+R_\varepsilon,\quad0\le R_\varepsilon<b.
+\]
+The three-valued class carry is
+\[
+ C_b(y)=Q_\varepsilon-\sum_i q_i\in\{0,1,2\},\qquad
+ \sum_i r_i=C_b(y)b+R_\varepsilon.
+\]
+Reflection $P_i\mapsto-P_i$ is public and sends $y\mapsto p-y$ and the literal scalar displacements $S_i\mapsto-S_i$.  These are paired \emph{source histories}, not an identification of primitive occurrences.
+
+\begin{theorem}[Exact reflected carry identity]\label{thm:reflection}
+Put $z_b=\#\{i:r_i=0\}$ and $\theta_b=1$ if $n=kb$ for an integer $k$, otherwise $\theta_b=0$.  Then
+\[
+ \boxed{C_b(y)+C_b(p-y)=2+\theta_b-z_b.}
+ \tag{1}
+\]
+\end{theorem}
+\begin{proof}
+For each $S_i=q_i b+r_i$, the canonical QR of $-S_i$ has quotient $-q_i-1$ when $r_i>0$, or $-q_i$ when $r_i=0$.  Therefore the two class quotient sums add to $-3+z_b$.  Similarly the canonical QR quotients of $\varepsilon n$ and $-\varepsilon n$ add to $-1+\theta_b$.  Subtracting these two exact integer sums proves (1), without reconstructing any $S_i$ numerically from the public point.  The QR derivation retains each sign-reversal producer and its source occurrence witness.
+\end{proof}
+
+\section{A public, sparse remainder-wall detector}
+Define the known anchor index family directly from $n$ and the public $b$:
+\[
+ \boxed{\mathcal W_b=\left\{\frac{n-kb}{2}: k\in\mathbb Z,\quad n-kb\text{ even},\quad 1\le\frac{n-kb}{2}<n\right\}.}\tag{2}
+\]
+Since $S_i=n-2d_i$, the event $r_i=0$ is \emph{equivalent} to the public point $P_i$ meeting one of the \emph{known} anchors $[j]G$, $j\in\mathcal W_b$.  To certify it without extracting $d_i$, take a field quadratic nonresidue $\nu$ and retain the QR product
+\[
+ Z_{b,i}(P_i)=\Rem_p\prod_{j\in\mathcal W_b}
+ \left((x(P_i)-x([j]G))^2-\nu(y(P_i)-y([j]G))^2\right).
+ \tag{3}
+\]
+The factor's zero remainder forces equality of \emph{both} point coordinates: otherwise it would construct a square root of $\nu$.  A nonzero $Z$ admits an exact inverse witness $Zv=1+Ap$.  Hence
+\[
+ \boxed{z_b=\sum_{i=0}^2\mathbf 1[Z_{b,i}=0]} \tag{4}
+\]
+is a public QR report.  No hidden scalar or scalar-side quotient enters (2)--(4).  A zero product can, if desired, be descended to a literal source meeting, at which point a scalar anchor is genuinely learned; a nonzero product has no such source meeting.
+
+\begin{lemma}[Native anchor-step progression]
+For odd $n,b$, consecutive lawful $k$ values differ by $2$, so consecutive ordered wall indices differ in magnitude by $b$.  The entire anchor family is constructed using one starting $[j_0]G$, the single public step $[b]G$, and $|\mathcal W_b|-1$ adjacent point additions.  No complete generator-orbit table is required.
+\end{lemma}
+
+\begin{lemma}[Prime-order sparsity]
+When $n$ is prime and $1<b<n$, at most one of the three $S_i$ can have zero remainder against $b$.  Indeed, if two were divisible by $b$, the third and $S_0+S_1+S_2=\varepsilon n$ would imply $b$ divides $n$, impossible for $1<b<n$.  For $b>n-2$, no wall exists.  When $b=1$, all three remainders vanish by integer QR, so no anchors need be evaluated.
+\end{lemma}
+
+\section{Constraint intersection and example}
+Given the v31 public admissible carry sets $\mathcal C_b(y),\mathcal C_b(p-y)\subseteq\{0,1,2\}$, the new public witness retains only pairs satisfying (1):
+\[
+ \boxed{\mathcal K_b=\{(c,c'): c\in\mathcal C_b(y),\;c'\in\mathcal C_b(p-y),\;c+c'=2+\theta_b-z_b\}.}\tag{5}
+\]
+For the generic $z_b=0=\theta_b$, the relation is $c+c'=2$ and none of the three individual carry values is necessarily excluded.  If $z_b=1$ and $\theta_b=0$, both carry values must lie in $\{0,1\}$; if $b=n$, $z_b=0,\theta_b=1$, both lie in $\{1,2\}$.  The fixed-width output is a \emph{constraint}, not an asserted equality of the scalar and ordinate displacements.
+
+Concrete 17-bit source: $(p,n,G)=(65647,65173,(12976,52834))$, $y=41948$, $b=|p-2y|=18249$.  Equation (2) produces exactly four anchored indices
+\[
+ \mathcal W_b=\{5213,23462,41711,59960\}.
+\]
+One of the three public endomorphism points meets $[23462]G$; the other two have nonzero QR product witnesses.  Therefore $z_b=1$, $\theta_b=0$, and
+\[
+ \boxed{C_b(41948)+C_b(23699)=1,\quad C_b(41948),C_b(23699)\in\{0,1\}.}
+\]
+The known-scalar audit (not used by the public producer) confirms the pair $(0,1)$.  A descended literal meeting also supplies a known scalar index for that endomorphism point, which is a strictly stronger conclusion than the two-element carry restriction.
+
+\section{Exhaustive verification and actual costs}
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+Curve & Class pairs & QR factors & Positive pairs & Pairs narrowed & Wrong & Half anchors/query\\\midrule
+17-bit & 10,862 & 323,136 & 5 & 6 & 0 & 32,586\\
+18-bit & 21,763 & 1,112,928 & 4 & 3 & 0 & 65,289\\
+19-bit & 43,761 & 1,491,918 & 5 & 5 & 0 & 131,283\\\bottomrule
+\end{tabular}
+\end{center}
+Here ``positive pairs'' includes the 18-bit $b=1$ case, where all three remainder-wall meetings hold trivially; the extra narrowed 17-bit pair has $b=n$ and requires no wall factors.  All 76,386 reflected class pairs, corresponding to 152,772 signed-ordinate classes, satisfy (1).  The 17-bit combined three-scale intersection, testing $(b,3b,9b)$, eliminated no \emph{additional} initial-carry values beyond the first-scale restriction.
+
+The exhaustive audit reused known generator points to validate membership economically.  A separate public-only implementation recomputed just the first wall anchor and the step $[b]G$ by doubling and applied the step recurrence; it passed 23 selected source classes on all three curves.  On secp256k1, 11 known-scalar verification probes also passed, while the Puzzle 140 point produced a two-anchor public wall certificate with no meeting ($z_b=0$); its unknown scalar was not consulted.  The \emph{total} work includes these anchor constructions and the $|\mathcal W_b|$ product factors.  The report is much cheaper than a half-orbit product for typical large $b$ but not uniformly: $b=1$ has $n-1$ nominal anchors (and is instead resolved by the trivial QR law), and small nontrivial $b$ may still require many steps.
+
+\section{Scope}
+This constructs a smaller, independently licensed complementary-anchor QR obligation that restricts the \emph{reflected pair of carries}.  It does not generally produce $m$, the three individual scalar signs, or a unique $C_j$.  On most classes the reflected sum equals $2$ and all three values of the original carry remain possible.  A positive wall meeting can give more information by supplying an actual anchor identity, but such meetings are rare in the tested full orbits.  No sublinear general discrete-logarithm algorithm follows.  The logically distinct next target is a low-cost \emph{nonzero-remainder inequality} from signed neighboring secants that rules out a carry value even when no remainder-wall meeting occurs.
+\end{document}

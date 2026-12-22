@@ -1,0 +1,1136 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=.76in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref,mathtools,array,enumitem,mathrsfs}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{remark}{Remark}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\Rem}{\operatorname{Rem}}
+\newcommand{\Norm}{\operatorname{Norm}}
+\newcommand{\QR}{\operatorname{QR}}
+\title{Complementary-Norm Doubling and Sublinear QR Evaluation\\of Source-Labelled Elliptic Progressions}
+\author{Causal Mathematics research note --- v47}
+\date{October 22, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We retain the v43 source-labelled complementary-norm doubling theorem
+and the v44 zero-safe baby-step/giant-step quotient--remainder (QR)
+evaluator of the induced elliptic progression corrections. The v45
+factorization exploits an exact even/odd identity between consecutive
+stages: the preceding scale's vertical numerator has an even-index
+subproduct identical to the following scale's vertical denominator,
+with equal and opposite integer multiplicity. Cancelling these
+\emph{indexed factors before numeric evaluation}, while recording each
+paired zero/pole occurrence, converts three progression carriers per
+stage into a single odd-index carrier per stage, one initial even
+boundary carrier, and one terminal linear factor. A meet-in-the-middle
+point-equality test restores any cancelled source witness on demand.
+The v45 expression preserves the full local signed order and
+nonzero Laurent leading unit, including at zero-producing exceptional
+inputs. The earlier audit verifies 30 formal source-ledger identities,
+288 regular correction comparisons, 768 Laurent-state comparisons,
+and 720 paired source-witness cases without discrepancies. At $L=32768$
+with $B=1$, QR reductions drop from 622551 for the v44 batched
+construction to 377495 for the factorized construction, a 39.4\%
+reduction, or 62.1\% below the direct correction-walk baseline of
+995836. The new v46 contribution factors complementary half-step baby
+blocks into \emph{scalar} norm polynomials. If consecutive baby widths
+halve while generator steps double, their giant-center sets coincide,
+and the next numerator is exactly a known nonzero scalar times the
+preceding denominator root polynomial. This gives a second, polynomial-
+level source factorization before the shared remainder-tree evaluation.
+For $L=32768$ the complete QR count drops further from 377495 (v45)
+to 227821 (v46), a 39.6\% additional reduction; formal root-polynomial
+identities and independent regular evaluations have zero discrepancies.
+The v46 cross-scale polynomial chain is also evaluated on
+exceptional charts: zero coefficients are replaced by their exact
+polynomial derivative leading units in the invariant local parameter,
+with a separate identity-point pole chart. The direct v46 signed
+Laurent audit matches 1980 earlier zero-safe states, including 1056
+root-bearing and 564 identity-center polynomial events. The conditional
+$\widetilde O(\sqrt{BL})$ coefficient-work bound persists: the new
+improvement is in executable constants, not the asymptotic exponent or
+the separate $L$-leaf block construction. In v47, the shared giant
+centers are paired around one known endpoint-translation center.
+Their common baby rational function has signed degree zero, eliminating
+all translation-denominator powers. Its weighted source roots form
+dyadic layers that telescope to at most five ordinary source-labelled
+root-block evaluations, regardless of baby depth. This is an exact
+operator factorization, not a proof of faster single-query evaluation.
+Building the block polynomials once and batched-evaluating many query
+centers gives a separate amortized speedup: in the reported 19-bit
+$L=512$ suboperator test, 128 queries use 67512 QR cuts compared with
+272512 for repeating the v46 suboperator. Zero and pole valuations
+are certified by the indexed source layers and polynomial derivatives;
+the full correction still includes other stages, normalizers, and
+separate translated child-pair evaluations.
+\end{abstract}
+
+\section{Typed source convention and target}
+Let $E:\,y^2=x^3+7$ over a prime field $\FF_p$, and let $G$ have odd prime order $n$. For any integer producer $Z$, retain its exact division
+\[
+ Z=qp+r,\qquad 0\le r<p.
+\]
+Field operations in the identities below refer to those uniquely retained remainders; an inverse has a distinct nonzero source certificate $uv=1+ap$. A point $[j]G$ retains the literal integer source label $j$ even though $[j]G$ and $-[j]G$ share their abscissa. Let
+\[
+ x_j=x_{[j]G},\qquad F_m(x)=\prod_{j=1}^{m}(x-x_j),\qquad F_0(x)=1.
+\]
+Assume throughout $1\le B\le m$ and $2(m+B)<n$; the stronger $6B<n$ is used for the doubling-normalization recurrence below. The preceding v42 bridge built rational $B$-jump quotients using Miller and boundary-chord folds, but rational cancellation did not retain the absolute zero of $F_m$. Here we seek a direct \emph{polynomial} identity whose factor ledger preserves its roots.
+
+\section{A complementary-translation norm}
+Fix the entirely known point $A=[B]G=(u,v)$, with $v\ne0$. Introduce a formal quadratic producer $Y$ with
+\[
+ Y^2=x^3+7.
+\]
+At the generic point $(x,Y)$, the ordinary signed secant formula gives
+\begin{equation}
+ \boxed{x_{(x,Y)\pm A}=\frac{xu(x+u)+14\mp2vY}{(x-u)^2}.}
+\end{equation}
+This is a rational-coordinate formula with a separately retained exceptional chart at $x=u$. The two arguments in (1) are conjugate under $Y\mapsto-Y$; their values are not independent producers. Write
+\[
+ W_j(x)=xu(x+u)+14-x_j(x-u)^2.
+\]
+The conjugate factor pair has exact norm
+\begin{equation}
+ \boxed{W_j(x)^2-4v^2(x^3+7)=(x-u)^2Q_{B,j}(x).}
+\end{equation}
+Here $Q_{B,j}$ is obtained by \emph{polynomial quotient with zero remainder}; no field inverse at $x=u$ is invoked.
+
+\begin{theorem}[Constant-work atom reduction]
+For every $1\le j\le m$, the polynomial quotient $Q_{B,j}$ in (2) has degree at most two and is constructed from $u,v,x_j$ by a bounded number of field QR operations. Put
+\[
+ a_j=u-x_j,\quad d_j=u^2+2ux_j,\quad e_j=14-u^2x_j.
+\]
+Then $Q_{B,j}(x)=\alpha_jx^2+\beta_jx+\gamma_j$ with
+\begin{equation}
+ \boxed{\begin{aligned}
+ \alpha_j&=a_j^2,\\
+ \beta_j&=2a_jd_j-4v^2+2u\alpha_j,\\
+ \gamma_j&=d_j^2+2a_je_j+2u\beta_j-u^2\alpha_j.
+ \end{aligned}}
+\end{equation}
+The source factorization, as a statement about indexed generator points, is
+\begin{equation}
+ \boxed{Q_{B,j}(x)=\begin{cases}
+ (u-x_j)^2(x-x_{[B+j]G})(x-x_{[B-j]G}),&j\ne B,\\
+ -4v^2(x-x_{[2B]G}),&j=B.
+ \end{cases}}
+\end{equation}
+The $j=B$ formula retains a typed neutral branch $[B-B]G=\OO$ rather than inventing its abscissa.
+\end{theorem}
+\begin{proof}
+Expanding $W_j=a_jx^2+d_jx+e_j$ and subtracting $4v^2(x^3+7)$ gives (3) by coefficient comparison with $(x-u)^2Q_{B,j}$; the two lower-coefficient equalities follow from $v^2=u^3+7$. For $j\ne B$, the zeros of the original paired signed-secant factors occur at $P=\pm([B+j]G)$ and $P=\pm([B-j]G)$, while the common denominator in (1) accounts for the two $x=u$ roots removed by exact polynomial division. The leading coefficient is $(u-x_j)^2$, proving the first factorization. For $j=B$, the leading coefficient vanishes; the remaining linear polynomial has leading coefficient $-4v^2$ and its one affine-abscissa root is $x_{[2B]G}$. The neutral source is retained separately.
+\end{proof}
+
+\section{General bilinear block law and exact doubling}
+Define the nonzero source normalizer
+\begin{equation}
+ \boxed{K_{m,B}=-4v^2\bigl(F_m'(u)\bigr)^2
+ =-4v^2\prod_{\substack{1\le j\le m\\j\ne B}}(u-x_j)^2.}
+\end{equation}
+The derivative here is an ordinary finite polynomial derivative, equal to the displayed literal product at its simple root $u=x_B$. It is not a limit assumption.
+
+\begin{theorem}[Complementary-norm block identity]
+For the declared integer source bounds,
+\begin{equation}
+ \boxed{F_m(P+[B]G)F_m(P-[B]G)(x_P-u)^{2m+1}
+ =K_{m,B}F_{m+B}(P)F_{m-B}(P)}
+\end{equation}
+identically as a rational function of the curve point $P$. The undivided identity covers zero-producing regular points and extends to the exceptional chart by its polynomial construction.
+\end{theorem}
+\begin{proof}
+Multiply (2) for $j=1,\ldots,m$. Equation (1) identifies the resulting quadratic norm, including the known denominator $(x-u)^{4m}$. The explicit factors (4) have, as a \emph{source-labelled multiset}, the full roots of $F_{m+B}F_{m-B}$ except one occurrence of the $x_B=u$ factor. The unused factor is supplied by a single $(x-u)$, while the product of the leading coefficients is exactly (5). Rearranging the resulting \emph{polynomial} identity yields (6) on regular charts, hence as an identity of rational functions. No cancellation authorizes evaluation of a zero denominator.
+\end{proof}
+
+In particular, set $m=B$ and write $K_B=K_{B,B}$. This gives the promised semi-closed doubling law
+\begin{equation}
+ \boxed{F_{2B}(P)=\frac{(x_P-u)^{2B+1}}{K_B}
+ F_B(P+[B]G)F_B(P-[B]G).}
+\end{equation}
+More importantly, its \emph{polynomial-only}, zero-safe version is
+\begin{equation}
+ \boxed{F_{2B}(x)=\frac{x-u}{K_B}\prod_{j=1}^B Q_{B,j}(x),}
+\end{equation}
+where every $Q_{B,j}$ is computed from child source data by (3). The only inverse is the nonzero source constant $K_B$. Equation (8) is evaluable at $x=u$ and, in particular, reports the legitimate root zero there.
+
+\section{One quadratic extension evaluation, not two unrelated children}
+Consider the finite quadratic algebra over rational $x$-functions,
+\[
+ \mathcal A=\FF_p(x)[Y]/(Y^2-x^3-7),\qquad
+ \Norm(a+bY)=a^2-(x^3+7)b^2.
+\]
+The entire complementary producer pair can be written as
+\begin{equation}
+ H_{m,B}(x,Y)=\prod_{j=1}^m\bigl(W_j(x)-2vY\bigr)=A_{m,B}(x)+B_{m,B}(x)Y.
+\end{equation}
+Then
+\begin{equation}
+ \boxed{\Norm(H_{m,B})=A_{m,B}^2-(x^3+7)B_{m,B}^2
+ =K_{m,B}(x-u)^{2m-1}F_{m+B}(x)F_{m-B}(x).}
+\end{equation}
+Thus a \emph{single ordered fold} in the quadratic algebra computes both conjugate children; the second child is obtained by the declared involution, not by a separate source enumeration. The $(x-u)^{2m-1}$ factor records the exact polynomial quotient and prevents interpreting a cancelled $0/0$ as a nonzero report. Multiplication of two pairs $(a,b)$ and $(c,d)$ is the bounded, explicit operation
+\[
+ (a,b)\odot(c,d)=(ac+(x^3+7)bd,ad+bc).
+\]
+This establishes a closed algebraic operator for the doubled polynomial. A pointwise evaluator still takes $O(B)$ field operations in the present $B$-atom representation; one norm is not automatically a constant-cost operation on a growing expression.
+
+\section{Semi-closed recursion for the normalizer}
+\begin{theorem}[Normalizer doubling]
+Assume $6B<n$ and write $u_k=x_{[k]G}$, $v_k=y_{[k]G}$. The nonzero constants obey
+\begin{equation}
+ \boxed{K_{2B}=
+ \frac{(u_{2B}-u_B)^{4B+2}\,F_B(u_{3B})^2}{K_B}.}
+\end{equation}
+All inputs on the right are known generator-index producers, independent of the unknown query scalar.
+\end{theorem}
+\begin{proof}
+Differentiate (7) in $x_P$ at the known source point $P=[2B]G$. Here $F_B(P-[B]G)=F_B(u_B)=0$ and $F_B(P+[B]G)=F_B(u_{3B})$. Translation preserves the invariant differential $dx/(2y)$, giving $d x_{P-[B]G}/dx_P=v_B/v_{2B}$ on the regular chart. Consequently
+\[
+ F_{2B}'(u_{2B})=
+ \frac{(u_{2B}-u_B)^{2B+1}}{K_B}
+ F_B(u_{3B})F_B'(u_B)\frac{v_B}{v_{2B}}.
+\]
+Multiply its square by $-4v_{2B}^2$ and substitute $K_B=-4v_B^2F_B'(u_B)^2$. This gives (11). Distinct labelled anchors and odd prime order certify the nonzero denominators under the stated bounds.
+\end{proof}
+The recursion needs \emph{one} child evaluation at the known anchor $[3B]G$, not two translated query evaluations. Its current cost still depends on $B$. Treating this as a free unit would disguise the unresolved work.
+
+\section{Exhaustive and independent verification}
+Each candidate was evaluated with exact integer QR witnesses for field arithmetic; source indices were used to generate oracle points, never to evaluate the public norm witness. Four independent curve instances were used, including secp256k1.
+\begin{center}\small
+\begin{tabular}{lrrr}
+\toprule
+Audit & Instances & Violations & Purpose\\
+\midrule
+17-bit exhaustive, $B=1,2,4,8,16,32$ & 391,032 & 0 & absolute roots and values\\
+General $m,B$ norm, four curves & 5,248 & 0 & bilinear identity (6)\\
+Semi-closed doubling, four curves & 1,616 & 0 & (3), (8), (11)\\
+Normalizer recursion test classes & 32 & 0 & equation (11)\\
+\bottomrule
+\end{tabular}
+\end{center}
+The $1,616$ doubling checks comprise $404$ sampled query points on each of the 17-bit, 18-bit, 19-bit, and secp256k1 groups. The general $m,B$ audit covers $160$ width pairs across the four curves. The polynomial-division coefficient identities in (2)--(3) also passed every tested substitution. These tests are bounded correctness checks, not a speedup theorem.
+
+\section{v43 baseline: what had closed, and what had not}
+The polynomial doubled block and its zero-producer source labels now satisfy an \emph{exact, one-child, quadratic-norm doubling operator}, with constant-work QR coefficients \emph{per child source}. No separate generation of $[B+j]G$ is needed to evaluate the factorized doubled polynomial once $[j]G$ for $j\le B$ and $[B]G$ are known. The neutral and reflection exceptions are explicit; the direct field-QR zero test is lawful at $x=u$, unlike (7).
+
+The remaining work is not hidden. Computing a new doubled block from $B$ explicit child anchors still requires $B$ labelled quadratic factors and a nonzero normalizer. Iterating the construction to the next stage may require splitting quadratic factors into newly indexed roots or supplying equivalent source information. The normalizer recurrence (11) reduces two-child calibration to \emph{one known-anchor child evaluation}, not to a universal constant-time update. Thus the achieved closure is algebraic and semi-closed in evaluation cost, not an $O(\log B)$ public interval-membership method. A truly compact next stage would need a source-preserving representation of the quadratic norm fold that can itself be updated without visiting its $B$ child factors.
+
+
+
+\section{Quadratic-pair transport and the composed correction}
+We now distinguish the \emph{block size} $M$ from the \emph{composition length} $L$. Throughout the new sections let $L=2^d$, $d\ge1$, and assume $8BL<n$ where an unambiguous signed source divisor is required. Denote $u_j=x_{[j]G}$ and $v_j=y_{[j]G}$; $D_j$ denotes the formal signed occurrence $[[j]G]$, with $D_0=[\OO]$. These are not interchangeable with the unoriented abscissae $u_j=u_{-j}$.
+
+Put $H_M=H_{M,M}=A_M+B_MY$ from (9), $U=u_M$, $V=u_{2M}$, and let $P=(x,Y)$. The known translation $P\mapsto P+[2M]G$ has
+\begin{align*}
+ t&=x-V, &T&=t^2,\\
+ S&=xV(x+V)+14-2v_{2M}Y,&
+ J&=v_{2M}(x^3+3Vx^2+28)-(V^3+3V^2x+28)Y.
+\end{align*}
+On the regular chart, $x_{P+[2M]G}=S/T$ and $y_{P+[2M]G}=J/t^3$. The denominator-cleared, transported pair is
+\[
+ \mathscr H_{M,V}=t A_M^h(S,T)+J B_M^h(S,T)
+ =t^{4M-1}H_M(P+[2M]G),
+\]
+where $A_M^h,B_M^h$ are polynomial homogenizations of degrees $2M-1$ and $2M-2$. The previous exact, coefficient-wise quotient gives the \emph{regular-chart} block identity
+\begin{equation}
+ \boxed{H_{2M}(P)=C_M(P)H_M(P)H_M(P+[2M]G),}
+ \qquad
+ C_M(P)=\frac{(S-UT)t^{4M-2}}{K_M(x-U)^{2M}}.
+ \label{eq:CM}
+\end{equation}
+The identity is promoted through polynomial multiplication and an exact common quotient by $(x-U)^{2M}(x-V)$; it is \emph{not} permission to evaluate a singular displayed ratio. Rewriting $(S-UT)=t^2(x_{P+[2M]G}-U)$ on regular charts yields
+\begin{equation}
+ \boxed{C_M(P)=
+ \frac{(x_P-V)^{4M}(x_{P+[2M]G}-U)}{K_M(x_P-U)^{2M}}.}
+ \label{eq:Cvertical}
+\end{equation}
+
+\begin{proposition}[Composed block correction]
+For $L=2^d$, define the rational function $R_{L,B}$ by
+\begin{equation}
+ \boxed{H_{LB}(P)=R_{L,B}(P)
+ \prod_{k=0}^{L-1}H_B(P+[2kB]G).}
+ \label{eq:Rdef}
+\end{equation}
+For $0\le\ell<d$, let $M_\ell=2^\ell B$ and $N_\ell=L/2^{\ell+1}$. Then
+\begin{equation}
+ \boxed{R_{L,B}(P)=\prod_{\ell=0}^{d-1}
+ \prod_{j=0}^{N_\ell-1}C_{M_\ell}(P+[4jM_\ell]G).}
+ \label{eq:Rstages}
+\end{equation}
+\end{proposition}
+\begin{proof}
+Apply \eqref{eq:CM} recursively to the two child blocks. At scale $M_\ell$, translation offsets are $4jM_\ell$, yielding \eqref{eq:Rstages}. Associativity of group translation collapses nested coordinate maps without cancelling any of the remaining translated $H_B$ evaluations. The equality is initially rational and extends through the retained polynomial and divisor certificates.
+\end{proof}
+
+\begin{proposition}[Two arithmetic progressions with signed boundary corrections]
+The signed divisor of $R_{L,B}$ is the following literal source-occurrence ledger:
+\begin{equation}
+ \boxed{\begin{aligned}
+ \operatorname{div}R_{L,B}={}&2LB\,D_{LB}-2B\,D_B
+ -4B(L-1)D_0\\
+ &+(4B-1)\sum_{k=1}^{L-1}D_{-2kB}-D_{-LB}\\
+ &-(2B-1)\sum_{k=0}^{L-2}D_{-(2k+1)B}
+ +D_{-(2L-1)B}.
+ \end{aligned}}
+ \label{eq:divisor}
+\end{equation}
+Here the final $-D_{-LB}$ adjusts exactly one even-progression occurrence; the positive final term adjusts one odd boundary occurrence. The expressions are \emph{formal signed indexed divisors}, not independently evaluable scalar factors.
+\end{proposition}
+\begin{proof}
+The six-location divisor of a single $C_M$ is
+\[
+ \begin{aligned}
+ \operatorname{div}C_M={}&4M D_{2M}+(4M-2)D_{-2M}
+ +D_{-3M}\\
+ &+(1-2M)D_{-M}-2M D_M-4M D_0.
+ \end{aligned}
+\]
+For every stage in \eqref{eq:Rstages}, translate this ledger by $-[4jM_\ell]G$, sum it with multiplicity, and telescope neighboring even- and odd-indexed contributions across all $d$ scales. The remaining two progressions and their boundary terms are exactly \eqref{eq:divisor}. The extra occurrences at the distinguished neutral and end indices must not be absorbed into the progressions. The supplied independent signed-order audit checks the resulting integer coefficients at regular and exceptional source queries.
+\end{proof}
+
+\section{Direct QR evaluator for a vertical-line progression}
+Define the rational vertical-line product for a known finite anchor $A=(a,b)$,
+\begin{equation}
+ \boxed{\mathcal V_N(P,Q;a)=\prod_{j=0}^{N-1}
+ \bigl(x_{P+[j]Q}-a\bigr).}
+ \label{eq:vertical}
+\end{equation}
+The notation \eqref{eq:vertical} is a \emph{rational function}: a term with $P+[j]Q=\OO$ is a pole, not an invented finite abscissa. Regular input values are returned as canonical field remainders after exact integer division $Z=qp+r$, $0\le r<p$, recording the quotient $q$ as part of the computation transcript.
+
+Choose positive integers $m,h$ and a remainder $r$ such that
+\begin{equation}
+ \boxed{N=mh+r,\qquad 0\le r<m.}
+ \label{eq:rectangle}
+\end{equation}
+Typically $m\asymp h\asymp\sqrt N$; the implementation selects a nearby power-of-two baby width to simplify product trees. Each of the $mh$ full-rectangle indices has the unique representation $i+mk$ with $0\le i<m$ and $0\le k<h$. Let
+\[
+ P_i=P+[i]Q=(a_i,b_i),\qquad R_k=[mk]Q=(X_k,Y_k).
+\]
+If any $P_i=\OO$, that occurrence is moved into the exceptional ledger before constructing the polynomial pair. On nonsingular charts the elliptic addition identity gives
+\[
+ x_{P_i+(X,Y)}-a=\frac{L_i(X,Y)}{(X-a_i)^2},
+\]
+where
+\begin{equation}
+ \boxed{L_i(X,Y)=Xa_i(X+a_i)+14-2b_iY-a(X-a_i)^2.}
+ \label{eq:babyatom}
+\end{equation}
+Form the \emph{baby polynomial pair} and denominator polynomial:
+\begin{equation}
+ \boxed{\begin{aligned}
+ A_m(X)+B_m(X)Y&=\prod_{i=0}^{m-1}L_i(X,Y),\\
+ D_m(X)&=\prod_{i=0}^{m-1}(X-a_i)^2,\quad
+ Y^2=X^3+7.
+ \end{aligned}}
+ \label{eq:babypair}
+\end{equation}
+These are built by a balanced product tree using
+\[
+ (a,b)\odot(c,d)=\bigl(ac+(X^3+7)bd,\,ad+bc\bigr).
+\]
+For the $h$ complete blocks, the same pair is evaluated at the $h$ giant points $(X_k,Y_k)$. On regular charts the result is
+\begin{equation}
+ \boxed{\mathcal V_N(P,Q;a)=
+ \left[\prod_{k=0}^{h-1}
+ \frac{A_m(X_k)+B_m(X_k)Y_k}{D_m(X_k)}\right]
+ \left[\prod_{i=0}^{r-1}(x_{P+[mh+i]Q}-a)\right].}
+ \label{eq:verticalBSGS}
+\end{equation}
+The $k=0$ giant is $\OO$ and must be interpreted directly as the baby product, not substituted into $(X_k,Y_k)$. All other giant evaluations share a polynomial subproduct/remainder tree. The tail has fewer than $m$ terms. Equation \eqref{eq:verticalBSGS} is an identity of rational functions with an explicitly controlled exceptional chart, not an assertion that all its displayed inverses always exist.
+
+\begin{theorem}[Sublinear source-visit construction]
+Assume the progression $P+[j]Q$, $0\le j<N$, has no repeated points, and that field inverses are attempted only after exceptional-chart detection. The baby/giant construction uses $O(m+h+r)$ distinct progression-related point operations rather than an $N$-point traversal, with $m,h,r=O(\sqrt N)$ under a balanced choice. If polynomial multiplication of degree $s$ is available in $\mathsf M(s)=\widetilde O(s)$ coefficient operations and multipoint evaluation is implemented with balanced remainder trees, the regular evaluator has $\widetilde O(\sqrt N)$ field-coefficient work, subject to the cost of QR normalization and exceptional repairs.
+\end{theorem}
+\begin{proof}
+The index partition \eqref{eq:rectangle} is disjoint and exhaustive. Each factor is the corresponding signed secant fraction \eqref{eq:babyatom}; multiply within a block, then multiply the block products, treating the $O$-giant and the short tail separately. The baby product tree and batched giant evaluations have degrees and numbers of evaluation arguments $O(m)$ and $O(h)$, respectively. With $m,h=\Theta(\sqrt N)$, standard product and remainder trees provide the stated conditional coefficient-arithmetic bound. Exceptional recovery is treated in the next section; a naive full-sequence exceptional fallback would invalidate a universal sublinear claim.
+\end{proof}
+
+\section{Absolute-zero and pole preservation by indexed Laurent--QR}
+The scalar regular formula is insufficient for PCL-style absolute-zero preservation. Fix the translation-invariant local parameter at a finite point by the differential $dt=dx/(2y)$; at $\OO$ use $t_\OO=-x/y$, so $x=t_\OO^{-2}+\cdots$. The value of an individual vertical factor at the query $P$ has the following local order and nonzero leading unit, where $R=P+[j]Q$ and the anchor is $A=(a,b)$, $b\ne0$:
+\begin{center}\small
+\begin{tabular}{lrrl}
+\toprule
+Occurrence at $R$ & signed order & leading unit & retained source\\
+\midrule
+$R=A$ & $+1$ & $2b$ & positive anchor hit\\
+$R=-A$ & $+1$ & $-2b$ & negative anchor hit\\
+$R=\OO$ & $-2$ & $1$ & typed neutral/pole\\
+Other finite $R$ & $0$ & $x_R-a\ne0$ & nonexceptional remainder\\
+\bottomrule
+\end{tabular}
+\end{center}
+These are local expansions of the vertical function; $dx/dt=2y$ on finite regular sheets, and translations preserve the differential. A source zero or pole is therefore an indexed event even when its contribution later cancels in the total order.
+
+Define the evaluation state
+\begin{equation}
+ \boxed{\mathsf V_N(P,Q;A)=\bigl(\nu_N,U_N,\mathcal I_N\bigr),}
+ \label{eq:laurent}
+\end{equation}
+where $\nu_N\in\mathbb Z$ is a signed order, $U_N\in\FF_p^\times$ is a certified nonzero leading unit, and $\mathcal I_N$ is the set of labelled exceptional indices with $R=A,-A,$ or $\OO$. Multiplication and integer exponentiation are the fixed algebraic operations
+\begin{equation}
+ (\nu,U)\star(\mu,V)=(\nu+\mu,UV),\qquad
+ (\nu,U)^{[e]}=(e\nu,U^e),\quad e\in\mathbb Z.
+ \label{eq:laurentops}
+\end{equation}
+For $e<0$, the inverse of $U$ is lawful since $U\ne0$, and its QR certificate is retained. The indexed event lists compose as formal source occurrences; they are not discarded merely because the net order is zero.
+
+\begin{lemma}[Sublinear exceptional-index discovery]
+Assume $Q$ has order larger than $N$ and the finite anchor $A$ is not of order two. A baby/giant point-equality table finds every $j<N$ satisfying $P+[j]Q=A$, $P+[j]Q=-A$, or $P+[j]Q=\OO$ in $O(\sqrt N)$ group operations and table lookups, without knowledge of the unknown source label of $P$.
+\end{lemma}
+\begin{proof}
+Write $j=i+mk$ with $m=\lceil\sqrt N\rceil$ and $0\le i<m$. Store $(P+[i]Q,i)$. For each giant $[mk]Q$, check the table for the three targets $A-[mk]Q$, $-A-[mk]Q$, and $-[mk]Q$. Under the no-repeat assumption each target occurs at most once. An index hit is reported with its sign and its literal $i+mk$ witness. The three matching families require $O(m+\lceil N/m\rceil)$ group operations, apart from ordinary table costs.
+\end{proof}
+
+Remove the at most three exceptional indices from \eqref{eq:verticalBSGS} \emph{before} forming a numeric product. Use a punctured baby pair and rebuild only giant blocks intersecting these indices (or having exceptional denominators); in the distinct-step setting there are only boundedly many such blocks. The remaining product is nonzero, and multiplication by the local units above gives $U_N\ne0$. This is the zero-safe evaluator implemented in the accompanying audit. In particular, the output value is zero only when $\nu_N>0$, a pole when $\nu_N<0$, and the ordinary finite remainder $U_N$ when $\nu_N=0$. The full event ledger is retained independently of the net order.
+
+\section{Three progression carriers and an accelerated normalizer}
+For a stage with block width $M$, number $N$ of correction translates, and $Q_M=[4M]G$, the rational product \eqref{eq:Cvertical} becomes
+\begin{equation}
+ \boxed{\begin{aligned}
+ \mathcal C_{M,N}(P)
+ :={}&\prod_{j=0}^{N-1}C_M(P+[j]Q_M)\\
+ ={}&\frac{
+ \mathcal V_N(P,Q_M;u_{2M})^{4M}
+ \mathcal V_N(P+[2M]G,Q_M;u_M)
+ }{K_M^N\mathcal V_N(P,Q_M;u_M)^{2M}}.
+ \end{aligned}}
+ \label{eq:three}
+\end{equation}
+Each of the three vertical products is obtained by the same sublinear evaluator, at different public anchor data. On exceptional inputs the identity is compiled into Laurent--QR states *before* applying any inverse. If the three states are $(\nu_V,U_V)$, $(\nu_S,U_S)$, $(\nu_U,U_U)$, then the composed stage state is
+\begin{equation}
+ \boxed{\begin{aligned}
+ \nu_{M,N}&=4M\nu_V+\nu_S-2M\nu_U,\\
+ U_{M,N}&=\frac{U_V^{4M}U_S}{K_M^N U_U^{2M}}.
+ \end{aligned}}
+ \label{eq:threeLaurent}
+\end{equation}
+Every inverse on the second line is of a previously certified \emph{nonzero leading unit}. Compose stage states in \eqref{eq:Rstages} by adding signed orders and multiplying units, while retaining the union of the separately indexed events.
+
+The baseline normalizer (5) contains another source progression. It is not necessary to enumerate its $M-1$ factors:
+\begin{equation}
+ \boxed{K_M=-4v_M^2\mathcal V_{M-1}(G,G;u_M)^2.}
+ \label{eq:fastK}
+\end{equation}
+The right-hand vertical product is nonzero under the signed source bounds. The same baby/giant evaluator therefore computes $K_M$ using $\widetilde O(\sqrt M)$ conditional coefficient work, rather than a separate $M$-source scan. Equation (11) remains a valid alternative normalizer recurrence; neither method may be counted as free work.
+
+\begin{proposition}[Complete conditional operation bound]
+Let $L=2^d$ and use \eqref{eq:three} for each stage in \eqref{eq:Rstages}, with \eqref{eq:fastK} for its normalizer. If polynomial multiplication and multipoint evaluation operate within quasi-linear coefficient cost, and the distinct-source assumptions permit bounded exceptional repairs, the complete correction admits conditional coefficient-operation complexity
+\[
+ \boxed{\widetilde O\left(\sqrt L+\sqrt{BL}\right)
+ =\widetilde O\left(\sqrt{BL}\right),\qquad B\ge1.}
+\]
+This does not include the $L$ separate child values $H_B(P+[2kB]G)$ in \eqref{eq:Rdef}, nor claim fixed bit complexity for the growing integer convolutions.
+\end{proposition}
+\begin{proof}
+For stages $M_\ell=2^\ell B$, $N_\ell=L/2^{\ell+1}$, the three progression evaluations use $\widetilde O(\sqrt{N_\ell})$ coefficient work and normalizer construction uses $\widetilde O(\sqrt{M_\ell})$. Their square-root sums are bounded by geometric series of order $\sqrt L$ and $\sqrt{BL}$. Powering nonzero units and preparing public anchors add logarithmic scale factors. The field-size and big-integer costs of multiplying packed polynomials must be audited separately.
+\end{proof}
+
+
+\section{New: exact factorization across consecutive doubling scales}
+\label{sec:crossscale}
+Let $L=2^d\ge2$, $M_\ell=2^\ell B$ and
+$N_\ell=L/2^{\ell+1}$ for $0\le\ell<d$. Recall that the
+scale-$M$ correction consists of three vertical progression carriers:
+\begin{equation}
+ \boxed{
+ \mathcal C_{M,N}(P)=
+ \frac{\mathcal V_N(P,[4M]G;u_{2M})^{4M}
+ \mathcal V_N(P+[2M]G,[4M]G;u_M)}
+ {K_M^N\mathcal V_N(P,[4M]G;u_M)^{2M}}.}
+ \label{eq:crossstageC}
+\end{equation}
+Introduce the even and odd subprogressions for anchor $u_M$:
+\begin{align}
+ E_{M,N}(P)&=\mathcal V_N(P,[4M]G;u_M),\\
+ O_{M,N}(P)&=\mathcal V_N(P+[2M]G,[4M]G;u_M).
+ \label{eq:odddef}
+\end{align}
+These are \emph{source-indexed products}, not just evaluated field
+numbers. Euclidean division of $j$ by $2$ into quotient and remainder
+$0$ or $1$ partitions the $2N$ previous-scale indices exactly:
+\begin{equation}
+ \boxed{\mathcal V_{2N}(P,[2M]G;u_M)
+       =E_{M,N}(P)O_{M,N}(P).}
+ \label{eq:evenoddsplit}
+\end{equation}
+
+\begin{theorem}[Factorized complete correction; exact QR source pairing]
+\label{thm:crossscale}
+Assume the generator source bounds of the earlier composition law and
+all normalizers are nonzero. Define
+\begin{equation}
+ e_\ell=\begin{cases}1,&\ell=0,\\2M_\ell+1,&1\le\ell<d.
+ \end{cases}
+ \label{eq:odde}
+\end{equation}
+Then the complete correction $R_{L,B}$ satisfies the exact
+identity of rational functions
+\begin{equation}
+ \boxed{\displaystyle
+ R_{L,B}(P)=
+ \frac{(x_P-u_{LB})^{2LB}
+       \prod_{\ell=0}^{d-1}O_{M_\ell,N_\ell}(P)^{e_\ell}}
+ {E_{B,L/2}(P)^{2B}
+       \prod_{\ell=0}^{d-1}K_{M_\ell}^{N_\ell}}.}
+ \label{eq:factorizedR}
+\end{equation}
+Equation \eqref{eq:factorizedR} must be evaluated at exceptional
+points in the localized signed-order/leading-unit QR ledger, not by
+inverting a vanishing numerator or denominator. Each cancellation
+between scales $M/2$ and $M$ pairs the previous source index $2j$
+with the next source index $j$ and retains the opposite multiplicities
+$+2M$ and $-2M$ as an indexed cancellation event.
+\end{theorem}
+\begin{proof}
+For $M\ge 2B$, put $N=N_\ell$. The numerator of the immediately
+preceding scale $M/2$ contains
+\[
+ \mathcal V_{2N}(P,[2M]G;u_M)^{2M}
+ =E_{M,N}(P)^{2M}O_{M,N}(P)^{2M}
+\]
+by \eqref{eq:evenoddsplit}. Its $E_{M,N}^{2M}$ subproduct is the
+\emph{identical indexed factor family} appearing as
+$E_{M,N}^{2M}$ in the current stage's denominator. Cancel these
+formal factors, not their evaluated numerical remainders. The current
+shifted numerator supplies one additional $O_{M,N}$. The preceding
+factorization therefore leaves $O_{M,N}^{2M+1}$ for every $M\ge2B$.
+At the initial scale $B$ there is no preceding numerator, leaving
+$E_{B,L/2}^{-2B}$ and $O_{B,L/2}$; at the terminal scale
+$M=LB/2$, $N=1$, the final uncancelled numerator is
+$(x_P-u_{LB})^{4M}=(x_P-u_{LB})^{2LB}$. Normalizer factors remain
+$K_{M_\ell}^{-N_\ell}$ at every stage. This gives
+\eqref{eq:factorizedR}. Because the matching factors are literally
+the same translated vertical functions, their Laurent orders and
+nonzero leading units cancel as $\nu-\nu=0$ and $u/u=1$ even when
+$\nu\ne0$; their paired source-index witnesses remain in the ledger.
+\end{proof}
+
+\paragraph{On-demand cancelled-zero witness.}
+At a cancelled scale $M\ge2B$, retain the typed family descriptor
+\[
+ (P,\,[4M]G,\,[M]G,\,N,\,2M).
+\]
+It does not enumerate its $N$ indices. An exceptional occurrence
+is any $j<N$ satisfying
+\[
+ P+[4jM]G\in\bigl\{[M]G,\ -[M]G,\ \OO\bigr\}.
+\]
+The v44 baby/giant source-index search recovers the exact $j$ in
+$O(\sqrt N)$ group work: its paired preceding-stage label is $2j$.
+This restores the \emph{absolute zero or pole occurrence} that was
+cancelled in the aggregate scalar expression. Distinct-step bounds
+imply at most three hits per individual vertical carrier.
+
+\paragraph{QR evaluator and operation bound.}
+Compute the single initial $E_{B,L/2}$ carrier, the $d$ odd
+$O_{M_\ell,N_\ell}$ carriers, and the terminal $(x-u_{LB})$
+vertical factor. Compute every $K_M$ using \eqref{eq:fastK}.
+At generic points these are ordinary full integer QR evaluations.
+At singular charts combine $(\nu,u)$ states with
+\[
+ (\nu_1,u_1)(\nu_2,u_2)
+ =(\nu_1+\nu_2,\Rem_p(u_1u_2))
+\]
+and add the labelled cancelled-event packets. In particular,
+\[
+ \nu(R_{L,B})=2LB\nu(x-u_{LB})
+ +\sum_{\ell=0}^{d-1}e_\ell\nu(O_{M_\ell,N_\ell})
+ -2B\nu(E_{B,L/2}).
+\]
+The nonzero normalizers modify leading units but not signed orders.
+The progression lengths to be evaluated are $L/2$ and
+$N_0,\ldots,N_{d-1}$, totalling $3L/2-1$ \emph{formal occurrences}
+versus $3(L-1)$ in the three-carrier v44 construction. With the
+same balanced baby/giant implementation, the conditional coefficient
+bound remains $\widetilde O(\sqrt{BL})$, but the measured constants
+improve. The indexed cancellation packets are descriptions, not
+proofs of constant-cost evaluation.
+
+\section{New: measured factorization and witness audit}
+The reproducible script \path{audit_cross_scale_factorization_QR.py}
+uses the same quotient--remainder arithmetic, baby-pair polynomial
+products, normalizer subroutine, and exceptional Laurent evaluator as
+the v44 baseline. It compares complete correction values and
+$(\nu,u)$ pairs rather than relying solely on a formal algebraic
+simplification. The benchmark below uses $B=1$, query $P=[1911]G$,
+and the same normalizer policy on both paths.
+\begin{center}\small
+\begin{tabular}{rrrr}
+\toprule
+$L$ & v44 batched QR cuts & v45 factorized QR cuts & Reduction \\
+\midrule
+256 & 19,921 & 12,723 & 36.1\% \\
+1,024 & 58,473 & 36,289 & 37.9\% \\
+4,096 & 157,469 & 96,377 & 38.8\% \\
+8,192 & 251,573 & 153,483 & 39.0\% \\
+16,384 & 399,291 & 242,619 & 39.2\% \\
+32,768 & 622,551 & 377,495 & 39.4\% \\
+\bottomrule
+\end{tabular}
+\end{center}
+On the 19-bit curve at $L=32768$, five repeated runs gave median
+wall times $0.344$ s (v44) and $0.198$ s (v45). On the supplied
+255-bit-field control the corresponding medians were $1.270$ s and
+$0.712$ s. These numbers are environment-dependent, and the QR-cut
+metric does not price packed wide-integer multiplication uniformly.
+The independently reported older direct-walk baseline required
+995836 QR cuts, so the factorized evaluator uses 62.1\% fewer QR cuts
+than that particular baseline.
+\begin{center}\small
+\begin{tabular}{lrr}
+\toprule
+Audit & Tests & Discrepancies\\
+\midrule
+Formal source-exponent agreement & 30 & 0\\
+Regular corrections against v44 & 288 & 0\\
+Signed-order/leading-unit correction states & 768 & 0\\
+Cancelled-family index-witness oracle checks & 720 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+Of the 720 cancelled-family witness tests, 396 contained at least one
+exceptional hit. Each hit was independently verified by explicit point
+equality in the audit oracle; that enumeration is \emph{not} part of
+the fast evaluation path. The same tests covered all four supplied
+curve sizes (17, 18, 19, and 255 field bits) and source widths
+$B\in\{1,2,4,8\}$ for the regular and Laurent comparisons.
+One additional boundary check at $P=\OO$ confirmed agreement of the
+full Laurent states through length $16$ on the smallest and largest
+controls. Cancelled-event source identities are retrievable by
+baby/giant matching if the reporting layer requires them; retaining
+a compact family descriptor alone is not a computation of every
+exceptional index.
+
+\section{Reproduced numerical audit and complexity accounting}
+The accompanying implementation uses exact Python integers and a \emph{retained quotient--remainder cut} for every field-coefficient result. Multiplication of polynomial coefficient arrays is accelerated through Kronecker packing, balanced quadratic-pair product trees, Newton polynomial inverse series, and remainder-tree multipoint evaluation. The count of QR cuts is a reproducible implementation metric; a packed wide-integer multiplication is \emph{not} one unit-cost bit operation. Exponentiation, inverses, exceptional group repairs, temporary integer width and memory remain distinct accounting categories.
+
+\begin{center}\small
+\begin{tabular}{lrr}
+\toprule
+Audit category & Independent comparisons & Discrepancies\\
+\midrule
+Known-anchor normalizers via \eqref{eq:fastK} & 56 & 0\\
+Zero-safe progression states $(\nu,U)$ & 720 & 0\\
+Composed correction states $(\nu,U)$ & 600 & 0\\
+Independent signed source-divisor orders & 363 & 0\\
+Complete regular corrections, fast $K$ & 180 & 0\\
+Long-length scaling comparisons & 8 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+The source-divisor audit tested regular points and representatives of every boundary/exception class, rather than every group point. The zero-safe correction comparisons contained 356 cases with reported source-index events; 309 of the 363 independent divisor queries encountered exceptional events. Four supplied prime-order controls of nominal field sizes 17, 18, 19 and 255 bits were used for the main audit. In the scaling experiment the 19-bit control was used with $B=1$ and query $P=[1911]G$.
+
+\begin{center}\small
+\begin{tabular}{rrrr}
+\toprule
+$L$ & Direct QR cuts & Baby/giant QR cuts & BSGS / direct\\
+\midrule
+256 & 12,134 & 19,921 & 1.642\\
+512 & 22,634 & 34,711 & 1.534\\
+1,024 & 41,723 & 58,473 & 1.401\\
+2,048 & 78,374 & 96,777 & 1.235\\
+4,096 & 145,370 & 157,469 & 1.083\\
+8,192 & 275,696 & 251,573 & 0.913\\
+16,384 & 518,563 & 399,291 & 0.770\\
+32,768 & 995,836 & 622,551 & 0.625\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the same recorded run, the wall-clock time at $L=32768$ was $0.2842$ s for the accelerated correction and $0.3633$ s for the direct walk, on the reporting machine; times vary by machine and run. Both paths computed the $K_M$ values using the accelerated normalizer, avoiding an unfair hidden $O(M)$ baseline. At the largest tested length, the accelerated method used $37.5\%$ fewer QR cuts than the direct walk. The QR-cut crossover occurred at the tested length $L=8192$, whereas observed runtime crossed later. The results test identities and an implementation, not a universal bit-operation speedup theorem.
+
+\paragraph{Reproducibility.}
+The input and audit filenames are:
+\begin{itemize}[leftmargin=*,nosep]
+\item \path{curves_qday.json}
+\item \path{audit_progression_bsgs_QR.py}
+\item \path{progression_bsgs_verified.json}
+\item \path{audit_transport_operator_composition.py}
+\end{itemize}
+Run \texttt{python} on the progression audit script to recheck the QR
+and zero-state comparisons and regenerate the JSON output. The baseline
+v43 audit totals remain separately attributed.
+
+
+\section{New in v46: symmetric half-step factorization inside baby blocks}
+\label{sec:symhalf}
+Fix a known generator step $Q=[4M]G$ with known half-step
+$H=[2M]G$, and a target abscissa $a$. For any finite curve point
+$R=(X,Y)$ and a known point $Z=(u,v)$, the complementary secant
+identity of Section 2 supplies the exact rational identity
+\begin{equation}
+ \label{eq:v46symkernel}
+ \bigl(x(R+Z)-a\bigr)\bigl(x(R-Z)-a\bigr)
+ = \frac{\mathcal Q_u(X,a)}{(X-u)^2},
+\end{equation}
+where the numerator is the scalar quadratic
+\begin{equation}
+\label{eq:v46q}
+\mathcal Q_u(X,a)
+ =(u-a)^2X^2-\bigl(2au(a+u)+28\bigr)X
+ +a^2u^2-28(a+u).
+\end{equation}
+Equation \eqref{eq:v46symkernel} is asserted on regular charts;
+its polynomial cross-multiplication is valid independently of
+whether a displayed rational denominator vanishes.
+
+For any even baby width $m=2s$, the indices $0,\ldots,2s-1$ are
+symmetric around the \emph{known point} offset
+$(s-1)Q+H$. Thus the product of the $m$ vertical factors of one
+baby block is a quotient of two \emph{ordinary polynomials in $X$}:
+\begin{equation}
+ \label{eq:v46center}
+ \prod_{i=0}^{m-1}(x_{P+[i]Q}-a)
+ = \frac{N_{M,m,a}(X)}{A_{M,m}(X)^2},
+ \qquad X=x_{P+[(s-1)]Q+H},
+\end{equation}
+with
+\begin{equation}
+\label{eq:v46centerpoly}
+\begin{split}
+ N_{M,m,a}(X)
+ &=\prod_{i=0}^{s-1}\mathcal Q_{u_i}(X,a),\\
+ A_{M,m}(X)
+ &=\prod_{i=0}^{s-1}(X-u_i),\\
+ u_i&=x_{H+[i]Q}.
+\end{split}
+\end{equation}
+All factors on the right are scalar polynomials. In contrast to
+\eqref{eq:babypair}, no $Y$-coefficient polynomial is needed. The
+quadratic kernel factors further into two linear factors in $X$
+when $a=u_M$ is the abscissa of a known generator point. The signed
+source indices of both roots remain retained.
+
+\section{New in v46: cross-cancellation of consecutive baby polynomials}
+\label{sec:dyadicbaby}
+Consider the surviving odd-index progression $O_{M,N}$ of
+\eqref{eq:factorizedR}. Its step is $[4M]G$, start is
+$P+[2M]G$, and target is $u_M$. Choose dyadic widths
+$m_\ell=2s_\ell$ and scales $M_\ell=2^\ell B$ with
+$m_{\ell+1}=m_\ell/2$, as long as $m_\ell\ge2$.
+Then $M_\ell m_\ell$ is independent of $\ell$; moreover,
+the giant center of block $k$ is
+\begin{equation}
+ \label{eq:v46centers}
+ P+[\,4M_\ell(s_\ell+km_\ell)\,]G,
+\end{equation}
+which is the \emph{same point} at all scales in this chain.
+Also $N_\ell/m_\ell$ is constant, so a single remainder tree serves
+all the polynomial evaluations in the chain.
+
+\begin{theorem}[Exact dyadic baby-polynomial factor cancellation]
+\label{thm:v46baby}
+Assume all displayed source labels are distinct up to signed
+abscissa identification, e.g. the established $8BL<n$ bounds.
+Let $A_\ell(X)$ be the denominator-root polynomial
+\begin{equation}
+ \label{eq:v46Al}
+ A_\ell(X)=\prod_{i=0}^{s_\ell-1}
+ \left(X-x_{[2M_\ell(2i+1)]G}\right)
+\end{equation}
+and put
+\begin{equation}
+ \label{eq:v46Cl}
+ C_\ell=\prod_{i=0}^{s_\ell-1}
+ \left(x_{[2M_\ell(2i+1)]G}-u_{M_\ell}\right)^2.
+\end{equation}
+Then $C_\ell\ne0$, the scalar baby numerator is
+\begin{equation}
+ \label{eq:v46Nl}
+ N_\ell(X)=C_\ell
+ \prod_{j=0}^{m_\ell-1}
+ \left(X-x_{[(2j+1)M_\ell]G}\right),
+\end{equation}
+and consecutive scales satisfy the \emph{exact polynomial identity}
+\begin{equation}
+ \boxed{N_{\ell+1}(X)=C_{\ell+1}A_\ell(X).}
+ \label{eq:v46babycancel}
+\end{equation}
+\end{theorem}
+\begin{proof}
+By \eqref{eq:v46q} or the factorization in Section 2, each
+quadratic in $N_\ell$ has the two retained source roots
+$[(4i+1)M_\ell]G$ and $[(4i+3)M_\ell]G$, and leading
+coefficient $(x_{[2M_\ell(2i+1)]G}-u_{M_\ell})^2$.
+Their product yields \eqref{eq:v46Nl}. For the next stage,
+$M_{\ell+1}=2M_\ell$ and
+$m_{\ell+1}=m_\ell/2=s_\ell$. Its odd-index roots are
+$[(2j+1)2M_\ell]G$, $0\le j<s_\ell$, exactly the
+roots of $A_\ell$, with equal multiplicities. Their leading
+coefficients multiply to $C_{\ell+1}$. Hence the identity holds
+coefficientwise with zero polynomial quotient remainder.
+\end{proof}
+
+Write $e_0=1$ and $e_\ell=2M_\ell+1$ for $\ell\ge1$ as in
+\eqref{eq:factorizedR}. At any common giant-center variable $X$,
+Theorem \ref{thm:v46baby} gives the full consecutive-chain identity
+\begin{equation}
+\label{eq:v46joint}
+\boxed{\begin{aligned}
+\prod_{\ell=0}^{r}
+ \left(\frac{N_\ell(X)}{A_\ell(X)^2}\right)^{e_\ell}
+={}&N_0(X)^{e_0}
+\prod_{\ell=1}^{r}C_\ell^{e_\ell}\\
+&\times\prod_{\ell=0}^{r-1}
+ A_\ell(X)^{e_{\ell+1}-2e_\ell}
+\; A_r(X)^{-2e_r}.
+\end{aligned}}
+\end{equation}
+For $r\ge1$, the exponent of $A_0$ is $4B-1$, and
+all intervening exponents $e_{\ell+1}-2e_\ell$ for $\ell\ge1$
+are $-1$. Only $N_0$ and the $A_\ell$ polynomials need to be
+constructed; $N_{\ell>0}$ are replaced by the proven identities
+\eqref{eq:v46babycancel}. Common giant-center evaluations share
+one polynomial remainder tree. The coefficient data have not been
+replaced by arbitrary labels: every $A_\ell$ has explicit source
+roots in \eqref{eq:v46Al}.
+
+\paragraph{Typed exceptional correction by polynomial derivatives.}
+Equation \eqref{eq:v46joint} is cross-multiplied first, as an
+identity of rational functions with an indexed polynomial witness.
+At a common giant center $R=(X,Y)$ where one retained scalar factor
+$P(X)$ vanishes, ordinary field division is forbidden. Take the
+invariant local parameter $dt=dX/(2Y)$. When $Y\ne0$ and $P$ has
+a simple root at $X$, the local signed order and nonzero leading unit
+are, exactly,
+\begin{equation}
+\label{eq:v46derivative}
+ \boxed{\nu_R(P)=1,\qquad U_R(P)=2Y P'(X).}
+\end{equation}
+When $P(X)\ne0$ the state is $(0,P(X))$. At $R=\OO$, in the
+standard invariant parameter $-X/Y$, a degree-$d$ polynomial has
+state $(-2d,\operatorname{lc}(P))$. These states compose with integer
+powers by adding signed valuations and QR-multiplying the nonzero
+leading units; they never invert a zero remainder. The source index
+of every root belongs to the explicit ranges in
+\eqref{eq:v46Al} and \eqref{eq:v46Nl}, so the matched indexed
+occurrence remains available even after scalar-polynomial factor
+cancellation. Only the finitely many zero or identity charts require
+local repairs. The generic evaluations of all retained scalar
+polynomials use a \emph{single shared remainder tree}; derivative
+coefficients are evaluated only when the initial exact QR remainder
+is zero. Short tail scales retain the previous zero-safe progression
+evaluator. This is a direct zero-safe implementation of the v46
+factorization, not a fallback to all v45 odd-index carrier evaluations.
+
+\section{New in v46: QR and circuit audits}
+\label{sec:v46results}
+The executable v46 audits are supplied in the companion Python
+scripts (\texttt{audit\_symmetric\_factorization\_QR.py} and
+\texttt{audit\_dyadic\_baby\_cancellation\_QR.py}). The latter verifies the
+exact coefficient identity \eqref{eq:v46babycancel} independently
+of the complete correction, compares against the v45 evaluator,
+and tracks polynomial-operation counts and timings. The test counts
+were 48 exact dyadic polynomial-identity checks and 396 successful
+regular correction comparisons on the four supplied field sizes.
+A separate direct signed Laurent audit performed 1980 comparisons
+against the previous zero-safe evaluator: 1056 root events and 564
+identity-center pole events were found among the shared scalar
+polynomials. Every signed order and nonzero leading unit agreed.
+A further 288 Laurent comparisons validated the intermediate
+symmetric method. No discrepancies were observed.
+
+The following table uses $B=1$ and the same query and normalizer
+policy as the previous benchmark. The v46 QR column reports the
+best tested dyadic baby width (chosen among $16,32,64,128,256$)
+for the 19-bit curve; the selected width may differ by length.
+\begin{center}\small
+\begin{tabular}{rrrr}
+\toprule
+$L$ & v44 batched & v45 factorized & v46 dyadic baby\\
+\midrule
+1,024 & 58,473 & 36,289 & 22,288 \\
+4,096 & 157,469 & 96,377 & 57,812 \\
+8,192 & 251,573 & 153,483 & 92,651 \\
+16,384 & 399,291 & 242,619 & 142,684 \\
+32,768 & 622,551 & 377,495 & 227,821 \\
+\bottomrule
+\end{tabular}
+\end{center}
+At $L=32768$ the new path uses 39.6\% fewer QR cuts than v45,
+and 63.4\% fewer than v44. It performs 5337 packed polynomial
+multiplications versus 9308 in the v45 evaluator in the supplied
+19-bit audit. Wall-time comparisons are implementation- and
+machine-dependent: fewer QR cuts do not imply fewer bit operations
+for every operand size. The same scaling experiment on the 255-bit
+field found 227821 QR cuts; the best wall-clock baby width need not
+be the one minimizing cuts. A single timing run is not a robust
+runtime benchmark.
+
+\paragraph{Complexity scope.}
+A dyadic chain of shared baby widths has total source polynomial
+degree $O(m_0)$ and a common list of $h=O(L/m_0)$ giant centers.
+Fast product and remainder trees thus retain a conditional bound
+$\widetilde O(m_0+L/m_0)$ per dominant chain, minimized at a
+balanced square-root split. The residual short-width scales and the
+normalizers remain included in the measured counts. The new
+factorization reduces repeated polynomial construction and evaluation;
+it does not supply an $o(\\sqrt L)$ evaluator in this architecture,
+nor does it eliminate the separate $L$ translated base-pair leaves.
+
+\section{Further factorization opportunities after cross-scale cancellation}
+With cross-scale even/odd cancellation now established, the remaining bottleneck is multiplication and repeated evaluation of the surviving baby polynomial pairs \eqref{eq:babypair}, together with normalization across the $d$ scales. We can exploit integer factorization of progression lengths, polynomial factorization, and \emph{proven} common factors without ever discarding an indexed zero:
+\begin{enumerate}[leftmargin=*,itemsep=3pt]
+\item \textbf{Factor the progression length into rectangular blocks.} Given $N=ab+r$ with $0\le r<a$, choose the factors $a,b$ using measured polynomial degree, field-word width, and number of giant queries, not merely $\lceil\sqrt N\rceil$. Test non-square rectangles and multi-level decomposition.
+\item \textbf{Share factored baby polynomials across the three carriers.} Their steps agree at a fixed scale, while query starts and target abscissae may differ. Reuse any genuinely identical subproduct tree, denominator $D_m$, known point table or remainder tree. Do \emph{not} assume the distinct target numerators have the same factors.
+\item \textbf{Cross-cancel proven polynomial gcd factors before wide convolution.} For any numerator/denominator pair, use exact polynomial quotient and retain each zero's signed source event and multiplicity. A common abscissa alone does not authorize cancellation of opposite elliptic sheets.
+\item \textbf{Test reusable factorizations across doubling scales.} The two arithmetic progressions in \eqref{eq:divisor} have step $2B$ and shifted endpoints. A possible acceleration is a factorized product-tree or resultant transport that reuses their subblocks, but no bounded-work evaluator for these full correction families is established here.
+\item \textbf{Audit total costs.} Record field QR cuts, packed multiplication operand sizes, actual bit operations or wall time, memory, singular repairs, and the $L$ leaf evaluations excluded by the correction-only bound. Compare against direct traversal with the same normalizer policy.
+\end{enumerate}
+The factorization target is a *shorter executable QR circuit*, not merely a shorter product notation. A rigorous improvement requires a new recurrence or a measurable operation reduction for identical outputs, with zero/pole provenance still certified.
+
+
+\section{New in v47: factorization of the shared giant-center operator}
+\label{sec:v47giant}
+Fix an even giant-center count $h$, a dyadic baby width $m=2^a$,
+$a\ge3$, and the total length $L=2mh$. Keep the v46 fixed base step
+$B$ and the disjoint-source condition $8BL<n$. Let
+\[
+ C_k=P+[4B(m/2+km)]G,\qquad 0\le k<h.
+\]
+The common giant center of the v46 dyadic baby chain is the point
+$P+[BL]G$, not an independently varying point at each scale.
+Write
+\[
+ C_*=P+[BL]G,\qquad E_i=[(2i+1)2Bm]G,
+ \quad 0\le i<h/2.
+\]
+The two source labels $k=h/2-1-i$ and $k=h/2+i$ give exactly
+$C_*-E_i$ and $C_*+E_i$. The full $h$-point evaluation therefore
+has a complementary paired realization around one center.
+
+\paragraph{One signed rational baby function.}
+In the complete shared v46 chain, let $e_0=1$ and
+$e_\ell=2^{\ell+1}B+1$ for $1\le\ell<a$. After the exact
+source-polynomial cancellation \eqref{eq:v46babycancel}, write
+\begin{equation}
+ \label{eq:v47baby}
+ \mathcal R_{B,m}(X)=
+  C_{B,m}\prod_{j=1}^{2m-1}(X-x_{[jB]G})^{w_j},
+\end{equation}
+where $C_{B,m}=\prod_{\ell=0}^{a-1}C_\ell^{e_\ell}$
+and the $C_\ell$ are the nonzero leading coefficients from
+\eqref{eq:v46Cl}. The integer $w_j$ is attached to the literal
+source index $j$; negative exponents are signed pole occurrences,
+not permissions to invert a zero.
+The exponent packet is determined by the dyadic source layer:
+\begin{equation}
+ \label{eq:v47weights}
+ w_j=\begin{cases}
+ 1,&j\text{ odd},\\
+ 4B-1,&j\text{ has exactly one factor }2,\\
+ -1,&j\text{ has }r\text{ factors }2,
+              \ 2\le r<a,\\
+ -2mB-2,&j=m.
+ \end{cases}
+\end{equation}
+For all these cases the assignment is single-valued, and every
+$1\le j<2m$ belongs to exactly one case. Each v46 scalar baby
+ratio has equal numerator and denominator degrees, hence
+\begin{equation}
+ \boxed{\sum_{j=1}^{2m-1}w_j=0.}
+ \label{eq:v47zerodegree}
+\end{equation}
+
+\begin{theorem}[Single-center complementary norm and denominator cancellation]
+\label{thm:v47center}
+Let $X=x(C_*)$ on the finite chart. Set $u_i=x(E_i)$ and
+$z_j=x_{[jB]G}$, and retain the v46 symmetric quadratic kernel
+$\mathcal Q_u(X,z)$. Then the entire shared giant-center product is
+\begin{equation}
+ \label{eq:v47norm}
+ \boxed{\begin{aligned}
+ \prod_{k=0}^{h-1}\mathcal R_{B,m}(x(C_k))
+  = C_{B,m}^{h}
+ \prod_{i=0}^{h/2-1}\prod_{j=1}^{2m-1}
+ \mathcal Q_{u_i}(X,z_j)^{w_j}.
+ \end{aligned}}
+\end{equation}
+This is an identity of rational functions, cross-multiplied before
+singular-chart evaluation. No translation-denominator factor remains.
+\end{theorem}
+\begin{proof}
+Pair the centers as $C_*\pm E_i$. By the scalar
+complementary-norm identity, for each source root $z_j$,
+\[
+ (x(C_*+E_i)-z_j)(x(C_*-E_i)-z_j)
+ =\frac{\mathcal Q_{u_i}(X,z_j)}{(X-u_i)^2}.
+\]
+The denominator for one paired evaluation of
+\eqref{eq:v47baby} has signed exponent
+$2\sum_jw_j=0$ by \eqref{eq:v47zerodegree}; the scalar
+$C_{B,m}$ occurs twice. Multiply over $i$ and use exact
+polynomial cross-multiplication. Nothing is evaluated through an
+inverse at $X=u_i$.
+\end{proof}
+
+\paragraph{The giant norm's source partition.}
+Each quadratic has the two source roots
+$x_{[e_i+jB]G}$ and $x_{[e_i-jB]G}$, where
+$e_i=(2i+1)2Bm$. The intervals
+\[
+ [(4i)m+1,(4i+4)m-1]
+\]
+contain these source indices after dividing out the literal factor
+$B$, except for the omitted center $(4i+2)m$. For distinct $i$
+the root intervals do not overlap. Together they cover exactly the
+integer indices $1\le k<L$ for which the quotient--remainder
+extraction $k=q(2m)+r$ has $1\le r<2m$.
+The signed root multiplicity is $w_r$; because $2m$ is a power
+of two, $k$ and this nonzero remainder $r$ have the same number
+of factors of two. The kernel leading coefficient contributes the
+nonzero constant
+\begin{equation}
+ \label{eq:v47Gamma}
+ \boxed{
+ \Gamma_{B,m,h}=C_{B,m}^{h}
+ \prod_{i=0}^{h/2-1}\prod_{j=1}^{2m-1}(u_i-z_j)^{2w_j}.
+ }
+\end{equation}
+The displayed divisions by factors with negative integer exponent
+are legal in this scalar normalization because every $u_i-z_j$
+has a separately proven nonzero source under $8BL<n$.
+
+\begin{theorem}[Five surviving dyadic root-block carriers]
+\label{thm:v47five}
+For $0\le r\le a+1$, introduce the monic source-block polynomial
+\begin{equation}
+ \label{eq:v47Dr}
+ D_r(X)=\prod_{k=1}^{L/2^r-1}
+ \left(X-x_{[2^rkB]G}\right).
+\end{equation}
+Every $D_r/D_{r+1}$ is an exact polynomial quotient, with zero
+polynomial division remainder. If $a\ge3$, then
+\begin{equation}
+\label{eq:v47five}
+\boxed{\begin{aligned}
+ \prod_{k=0}^{h-1}\mathcal R_{B,m}(x(C_k))
+ ={}&\Gamma_{B,m,h}\,
+ D_0(X)D_1(X)^{4B-2}D_2(X)^{-4B}\\
+ &\times D_a(X)^{-2mB-1}
+          D_{a+1}(X)^{2mB+2}.
+\end{aligned}}
+\end{equation}
+Thus only five root-block carrier types remain for any $a\ge3$.
+Negative powers in this display are retained as numerator and
+denominator polynomial factors plus signed source valuations.
+\end{theorem}
+\begin{proof}
+The exact quotient $D_r/D_{r+1}$ has one factor for every
+$1\le k<L$ whose largest dyadic source factor is $2^r$.
+The previous source partition retains precisely the layers
+$0\le r\le a$ with coefficients
+\[
+ w_0=1,\qquad w_1=4B-1,\qquad
+ w_r=-1\ (2\le r<a),\qquad w_a=-2mB-2.
+\]
+Therefore its unnormalized polynomial part is
+$\prod_{r=0}^{a}(D_r/D_{r+1})^{w_r}$.
+Cross-cancelling exact polynomial factors changes the exponents
+to $w_0$, $w_r-w_{r-1}$ for $1\le r\le a$, and
+$-w_a$ for $r=a+1$. All intermediate differences
+$w_r-w_{r-1}$ for $3\le r<a$ vanish exactly. Substituting
+the remaining coefficients yields \eqref{eq:v47five}.
+The source index of every cancelled occurrence is retained in its
+corresponding dyadic layer; no scalar zero is discarded.
+\end{proof}
+
+\paragraph{Exceptional charts.}
+For $X=x(C_*)$ equal to a retained root of some $D_r$, do not
+invert the displayed powers. For a simple root $z$ at the known
+point $C_*=(X,Y)$, its signed local occurrence has valuation one
+and nonzero leading unit $2Y D_r'(X)$. Retain the sum of signed
+orders and multiply the nonzero units. At $C_*=\OO$, the monic
+polynomial $D_r$ has invariant-local order
+$-2\deg D_r$ with leading unit one. Since the total signed degree
+in \eqref{eq:v47five} is zero, the full giant-center operator
+has order zero and value $\Gamma_{B,m,h}$ at this chart.
+At the formerly singular charts $X=u_i$, equation
+\eqref{eq:v47norm} is polynomially regular: all the translation
+powers have cancelled before evaluation. The remaining quadratic
+factors are nonzero there under the distinct-source condition.
+The source event ledger remains separate from the net signed order.
+
+\section{New in v47: multiquery compilation and cost scope}
+\label{sec:v47batch}
+The five source blocks \eqref{eq:v47Dr} depend on $B,m,h,G$ but
+not on the incoming query point $P$. Consequently, they can be
+compiled once by balanced root-product trees and evaluated at many
+values $X=x(P+[BL]G)$ through a shared remainder tree. With fast
+polynomial multiplication, $T$ finite query points admit conditional
+coefficient-work bound
+\[
+ \widetilde O(L+T)
+\]
+for the five-block giant-center suboperator, including its $O(L)$
+source-normalization precomputation, under nondegenerate charts
+and the stated QR cost convention. Exceptional points use the
+independently certified derivative/valuation path; it is not
+legitimate to count undefined inverses as successful evaluations.
+The memory to retain the source-block coefficient arrays is
+$O(L)$, not bounded; the one-query v46 evaluator still has the
+better $\widetilde O(\sqrt L)$ bound when preprocessing cannot
+be amortized. The rest of the full correction, normalizers and
+separate translated $H_B$ leaves are not included in this
+five-block suboperator complexity claim.
+
+\paragraph{Reproducible audits.}
+The companion scripts are:
+\begin{itemize}[leftmargin=*,itemsep=0pt,topsep=2pt]
+\item \path{audit_giant_center_norm_factorization.py}
+\item \path{audit_giant_joint_norm_QR.py}
+\item \path{audit_giant_dyadic_block_collapse_QR.py}
+\item \path{audit_giant_dyadic_batch_QR.py}
+\end{itemize}
+They report 432 one-center pair-norm comparisons, 64 small
+coefficient-degree checks, 240 complete signed baby-norm comparisons,
+180 independent local Laurent comparisons with 96 true source events,
+and 840 five-block comparisons (480 regular and 360 exceptional)
+across the four supplied curves, with zero discrepancies.
+A further 1014 batched point comparisons covered the 17-bit and
+19-bit control curves. The largest reported 19-bit controlled batch
+was $B=1,m=16,h=16,L=512$:
+\begin{center}\small
+\begin{tabular}{rrr}
+\toprule
+Number of queries $T$ & v46 suboperator cuts & v47 batched cuts\\
+\midrule
+1 & 2129 & 22133\\
+8 & 17032 & 29383\\
+32 & 68128 & 35097\\
+128 & 272512 & 67512\\
+\bottomrule
+\end{tabular}
+\end{center}
+At $T=128$ the precomputed batch path uses 75.2\% fewer
+field-boundary QR reductions for this \emph{shared giant-center
+suboperator}. At $T=1$ it is substantially slower. These counts
+include root-block construction and scalar normalization in the
+batched method, but exclude the preparation of the incoming $T$
+query points in both methods. They do not establish a new
+single-query asymptotic exponent or an improved full-correction
+runtime for a lone target.
+
+\paragraph{Remaining structural obstruction.}
+The kernel roots in \eqref{eq:v47norm} cover distinct source
+indices, and the signed numerator and denominator root sets are
+disjoint under the declared bounds. Thus no further ordinary
+polynomial gcd cancellation of those roots is possible after the
+five-block dyadic reduction. A different, genuinely compositional
+short circuit could still exist; the distinct-root statement is
+not a general arithmetic-circuit lower bound. Moreover, because
+$G$ has prime order, the truncated giant-center prefix is not
+an orbit under a proper subgroup permitting an immediate smaller
+isogeny norm. The remaining research target is an evaluator for
+one or more of the large $D_r$ values from bounded source
+boundary data, not another pointwise cancellation of identical
+root factors.
+
+\section{Updated conclusion}
+The complementary norm remains a zero-safe polynomial doubling mechanism. Its iterated multiplicative correction now has an exact direct evaluator whose three vertical-line progressions per scale cross-cancel between consecutive stages, leaving one odd progression per stage and one initial even boundary; the previously hidden normalizer scan admits the same construction. The separate local Laurent ledger records signed orders, nonzero leading units, and indexed source hits even when numerator and denominator orders cross-cancel. Under fast polynomial arithmetic the complete correction can be evaluated with quasi-linear square-root coefficient complexity, and the implementation exhibits a reproducible reduction in QR-cut counts on long 19-bit control progressions. The correction's growing signed source support admits a compact two-progression description but cannot be turned into a scalar function without the boundary normalization. The present methods do not replace the $L$ independent translated $H_B$ leaf evaluations, and they do not establish constant-work ECC inversion. The v46 scalar half-step and polynomial cancellation identities are further compiled in v47 into a one-center giant norm and five exact dyadic source blocks. This removes the independent giant-center list from the symbolic representation, and enables a genuinely faster amortized batch evaluator after one-time source-block preprocessing. It does not reduce the single-query square-root exponent, and the $L$ independent translated child-pair evaluations have not been eliminated.
+
+\end{document}

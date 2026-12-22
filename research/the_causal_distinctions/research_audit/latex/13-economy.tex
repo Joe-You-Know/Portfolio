@@ -1,0 +1,283 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array,longtable,enumitem,mathtools}
+\usepackage[letterpaper,margin=1.04in,headheight=15pt]{geometry}
+\usepackage{graphicx,xcolor,fancyhdr,microtype}
+\definecolor{ink}{HTML}{162F43}
+\definecolor{accent}{HTML}{006D69}
+\usepackage[colorlinks=true,linkcolor=accent,urlcolor=accent,citecolor=accent,bookmarksnumbered=true]{hyperref}
+\setlength{\emergencystretch}{4em}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\setcounter{tocdepth}{1}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.13}
+\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{accent}CAUSAL MATHEMATICS\quad / \quad \vol}
+\fancyhead[R]{\sffamily\small\color{ink}\shortname}
+\fancyfoot[L]{\small\sffamily Joseph Fredrickson\quad / \quad Integrated edition}
+\fancyfoot[R]{\sffamily\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\opening}[2]{\hypersetup{pdftitle={#1},pdfauthor={Joseph Fredrickson, research compiled with Codex}}\thispagestyle{empty}
+\noindent{\color{accent}\large\sffamily\bfseries CAUSAL MATHEMATICS\hfill PAPER \vol}\par
+\vspace{9mm}\noindent{\color{ink}\sffamily\bfseries\huge #1\par}
+\vspace{3mm}\noindent{\large\color{accent}#2\par}
+\vspace{4mm}\noindent\textbf{Joseph Fredrickson}\quad Original research\par
+\noindent{\small Integrated with Codex \quad 21 December 2026 \quad Private research edition}\par
+\noindent{\color{ink}\rule{\linewidth}{0.7pt}}\par}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+
+
+\def\vol{13}
+\def\shortname{Economic agency}
+\begin{document}
+\opening{The Good Economy Agent}{Choice, evidence and economic action under a finite budget}
+\begin{abstract}
+Can an agent with no cash, customers or inherited audience convert a finite allowance of computation into useful work that someone freely pays for? Good Economy Agent v0 separates this question into opportunity selection, permission to act, artifact production and recognition of earned income. We reconstruct its quantitative rules and identify what an auditor can infer from each recorded event. A candidate can have a positive score and still require a prohibited action. A payment record can pass local validation while its connection to a particular delivery remains unverified. We apply these distinctions to educational products, bounty work and the ConstructiveRT engineering checkpoint. Establishing self-financing operation requires independent settlement records, observed costs and repeated deliveries.
+\end{abstract}
+
+\section{What the experiment would establish}
+
+Imagine two agents producing the same accessibility guide. One distributes it through an existing mailing list of paying customers. The other finds an open request, checks the requested format and prepares a guide for review. Even if the guides are identical, their first sales would answer different questions. The first run measures the value of work combined with an inherited distribution channel. The second tests whether the agent can find demand under a specified starting condition. A third agent may receive a gift from a supporter who never requests the guide. The gift changes available resources while revealing little about willingness to pay for the work.
+
+Good Economy Agent v0 defines the initial condition by removing economic cash, a personal network, an audience and a customer list. The operator provides limited computation. Online access depends on the selected mode and permissions. The project calls an impairment of a person's or community's ability to make and act on informed choices a loss of adaptive agency. Its baseline tolerates zero detected negative ethics debt. Unwanted attention, deceptive claims, hidden obligations and cleanup work imposed on others all matter in this account, even when the agent does not directly pay for them.
+
+The central question therefore has three empirical parts. Can the agent produce something whose usefulness another person can check? Can an independent payer choose that work on disclosed terms and complete an exchange? Can the proceeds finance another comparable cycle after unsuccessful searches are included? A completed artifact answers part of the first question. Evidence for the third requires observations across cycles, including runs that earned nothing.
+
+\paragraph{Source convention.}
+The primary record is the GitHub repository
+\texttt{Joe-You-Know/\allowbreak{}good\_economy\_agent\_v0}.
+The identifiers in this paper are prefixes of Git file object identifiers. The experimental charter and mode descriptions come from \texttt{README.md} (\texttt{0e679ec70}). We distinguish rules recovered from source, measurements reported by the repository and illustrative arithmetic developed here.
+
+\section{Two accounts and a finite horizon}
+
+The configuration in \texttt{config.json} (\texttt{283d6bb74}) specifies \$10.05 of starting compute credit, a \$0.25 reserve, a \$0.25 single call cap and nine CPU hours. The economic wallet starts at zero. Let \(C_t\) denote remaining compute credit and \(B_t\) the economic balance after event \(t\). A compute charge \(x\) must obey
+\[
+  0\leq x\leq 0.25,\qquad C_t-x\geq 0.25.
+\]
+For an accepted charge \(C_{t+1}=C_t-x\). The wallet code separately adds earned amounts \(r\) and permits economic spending \(s\) only within the available balance. For a receipt followed by a purchase, this gives
+\[
+ B_{t+2}=B_t+r-s,\qquad 0\leq s\leq B_t+r.
+\]
+The ordering matters. A prospective bounty cannot cover a purchase required to win it. A zero economic balance can coexist with enough compute credit to prepare the work.
+
+The implementation in \texttt{agent/wallet.py} (\texttt{4cb5b92c5}) checks the reserve in the compute affordability query and enforces the optional single charge limit at charging time. An affordability check alone is therefore insufficient. For example, a proposed \$0.30 debit early in the run fits the remaining credit and exceeds the configured transaction limit. The economic wallet records amounts supplied by its caller. The caller must establish their origin before crediting the account.
+
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Configured stage & Ceiling in USD\\
+\midrule
+Planning & 1.00\\
+Search & 1.50\\
+Construction & 4.00\\
+Publication & 1.00\\
+Final report & 0.75\\
+\midrule
+Sum & 8.25\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The reserve leaves \$9.80 available under the global credit rule. The five ceilings sum to \$1.55 less than that amount. This difference is a useful reconciliation check. The table supplies neither a promise that every stage will run nor evidence that these ceilings were enforced on every path. Publication in particular has a budget line while external writes are disabled. At the configured assisted call estimate of \$0.05, the global allowance alone would accommodate 196 calls in exact cent arithmetic. Actual model costs, stage restrictions, runtime and the single drafting step in assisted mode limit the interpretation of this calculation.
+
+\section{Ranking opportunities under uncertainty}
+
+The scoring implementation in \texttt{agent/opportunity\_score.py} (\texttt{3b91b6b79}) clamps four inputs to the unit interval. Write \(b\) for public benefit, \(p\) for completion probability, \(v\) for verification strength and \(e\) for ethics cleanliness. Write \(R\) for estimated liquid revenue in dollars, \(c\) and \(t\) for estimated compute and runtime costs, \(f\) for platform friction and \(\ell\) for legal risk. Let \(a\) indicate a category outside a nonempty permitted list, \(n\) count distinct forbidden risk tags and \(h\) indicate \(\ell\geq 0.5\). The ranking rule is
+\begin{align*}
+ G&=(R+1)bpve,\\
+ K&=c+t+f+\ell,\\
+ S&=\operatorname{round}_{6}\bigl(G-K-100a-100n-5h\bigr).
+\end{align*}
+Rounding applies to the final score at six decimal places. The additive unit gives a verified, useful project with no projected receipts a way to outrank a costly speculative opportunity. The product makes any zero factor decisive for gross value. It also makes the effect of improving one factor depend on the other three.
+
+Consider a hypothetical documentation request worth \$9 with factors \(0.8,0.75,0.5,1\) in that order. Compute and runtime estimates of \(0.20\) and \(0.10\), friction \(0.15\) and risk \(0.05\) give \(K=0.50\). With no discrete penalties the score is \(2.50\). Raising verification strength to \(0.8\) increases gross value from \(3.00\) to \(4.80\). If the additional check contributes \(0.40\) in cost, the revised score is \(3.90\). The difference of \(1.40\) is a change in ranking points. No money has changed hands.
+
+For \(bpve>0\), write \(P=100a+100n+5h\). Before rounding, a strictly positive score requires
+\[
+ R>\frac{K+P}{bpve}-1.
+\]
+This threshold helps identify rankings driven by fragile estimates. A change in risk from \(0.49\) to \(0.50\) costs \(5.01\) points with other inputs fixed. Comparisons near this boundary deserve a review of the assigned risk. More broadly, converting friction and risk to the same numeric scale as dollar costs embeds a valuation choice. A change of currency units without rescaling the additive unit and penalties would change rankings. Interpreting the result as expected profit would also require deciding whether \(R\) already incorporates the probability of completion.
+
+\section{Permission is a separate decision}
+
+Assign \(R=200\), unit factors, zero continuous costs, an allowed category and one forbidden tag. The score is \(101\). Regardless of this rank, the forbidden tag contributes one unit of debt to the action gate and the baseline blocks execution. Increasing the revenue estimate can overwhelm any fixed ranking penalty. It cannot reduce debt under the baseline rule.
+
+The implementation in \texttt{agent/ethics\_gate.py} (\texttt{4aa00b6a9}) accumulates reasons and debt separately from the positive score. The following table records the increments when the corresponding condition applies.
+
+\begin{center}
+\begin{tabular}{p{0.72\linewidth}r}
+\toprule
+Condition & Debt\\
+\midrule
+Each distinct forbidden tag & 1.00\\
+Supplied category outside the permitted list & 0.25\\
+Disabled cold outreach or reliance on a personal network, each & 0.50\\
+Disabled paid tool, external read or external write, each & 0.25\\
+Personal data collection without explicit consent & 1.00\\
+Professional claims flag & 1.00\\
+Revenue path lacking recognized consent wording & 0.25\\
+Missing description of reversibility & 0.10\\
+Flagged wording in truth claims & 0.50\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For public benefit \(b\), evidence strength \(u\) and an indicator \(j\) for explicitly rejecting harmful shortcuts, the accompanying positive score is
+\[
+ A=\min\{1,0.75b+0.25u+0.05j\}.
+\]
+The implementation defaults \(u\) to \(b\) when the evidence field is absent. An action with \(b=1\) can consequently reach the maximum positive score without a separately supplied evidence rating. If it lacks a reversibility description, its debt is at least \(0.10\) and the baseline rejects it.
+
+The gate evaluates a description supplied by software. Its consent check looks for the words \emph{opt-in} or \emph{voluntary} in a description of the revenue mechanism. A sentence denying voluntary participation can contain the same word. Conversely, a precise affirmative description may omit both strings. A missing category also differs from a supplied disallowed category. These observations bound the meaning of zero detected debt. An independent review must examine the artifact, the intended recipient, the actual permission record and the practical way to withdraw or correct the work.
+
+
+\subsection{What the zero-debt rule proves}
+Let \(D\) denote the sum in the debt table and let \(z\) be the
+configuration flag permitting negative ethics. The returned permission
+is \((D=0)\lor z\). Under the baseline \(z\) is false. Every
+coefficient in the table is positive, so the gate passes exactly
+when every tested indicator is zero. To see necessity, any active
+indicator contributes a strictly positive term that no other term
+can cancel. Sufficiency follows by summing zeros. In a nonbaseline
+run with \(z\) true, the gate can return permission together with
+nonempty reasons for concern. An audit must retain the configuration
+and separate debt from permission.
+
+The forbidden-tag count uses a set intersection. Repeating one tag
+three times therefore adds one unit, while supplying two different
+forbidden tags adds two. In contrast the truth-claim test searches
+the combined text for any flagged expression and adds a single
+half-unit even if several appear. For an illustrative action with
+two distinct forbidden tags, two flagged claims and no reversibility
+description, with other checks satisfied, \(D=2+0.5+0.1=2.6\).
+This checks the aggregation rule without making any external request.
+
+\section{From a candidate to something a buyer can evaluate}
+
+The dispatcher in \texttt{run\_agent.py} (\texttt{0af9cf790}) defaults to a dry run. The documented local path creates a public artifact bundle and a report. It records actions, ethics decisions, costs, opportunities, revenue and artifacts in six JSON Lines ledgers. Assisted drafting adds a model call with an estimated charge. Live preflight examines readiness and the stop switch. Discovery can use enabled read-only sources. The monitor records health information, including ledger counts and output presence. These observables help distinguish a run that found no suitable work from a process that stopped before searching.
+
+\subsection{Demand discovered through an open request}
+
+The configuration searches for documentation, accessibility and public benefit work. A separate set of searches targets explicit funding language, including bounties associated with an accepted pull request. The configuration limits live queries to five and earned income candidates to ten. A search phrase can match a closed funding discussion inside an open issue. A reviewer should retain the request date, availability, acceptance conditions, current funding evidence and whether another worker has already claimed it. The supervised work mode prepares a local package. Acceptance by the maintainer and payment by the funder are further events, potentially controlled by different parties.
+
+\subsection{Education and existing assets}
+
+The course path creates a free lesson, a draft beta page, curriculum, worksheets and policies for refunds and testimonials. The marketplace preparation path adds lecture scripts, quizzes, a recording plan and disclosure material. A reproducible trial could give a learner the free lesson and a previously unseen exercise, record whether the learner completes it independently and disclose what the paid portion adds. This would supply evidence about usefulness before measuring purchase behavior. The documented generators stop at preparation.
+
+Asset discovery inventories configured local engineering and research folders, with a limit of 80 items per source. Asset work converts a selected candidate into a draft package, a quality checklist and an approval note. This creates a second experimental condition. An agent with access to years of prior engineering begins with substantial productive capital even if its cash balance is zero. Results for this condition should report the inherited asset and the incremental work separately from runs that build a deliverable from an open request alone.
+
+\subsection{An engineering result that constrains the offer}
+
+The November 10, 2026 ConstructiveRT native v0.23 checkpoint reported in the repository README records 36 independently verified transfers out of 36. The reported balanced wide area network medians yield the following comparison, with differences calculated here from the displayed medians.
+
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Transfer method & Median in ms & Difference from curl in ms\\
+\midrule
+curl & 1943.249 & 0.000\\
+Native full GET & 1988.228 & 44.979\\
+Native ranges & 1999.053 & 55.804\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The structured checkpoint (file object \texttt{59bff0903}) records a
+12,566,858-byte Windows wheel and twelve rounds per method. Multiplying
+by 36 gives 452,406,888 successful object bytes across all methods.
+Headers, retransmissions and partial requests are outside that
+payload count. At fixed size, dividing the curl median by each
+native median gives relative throughput at the reported times of
+approximately \(0.9774\) and \(0.9721\). The source inventory contains
+137 curated files with 27 of 27 manifest checks passing. Windows
+and the independent Linux rebuild each passed three of three CTest
+cases. Those six test outcomes concern build behavior. The WAN
+measurements belong to Windows alone.
+
+Both native medians were slower in this comparison. The differences between medians cannot determine the distribution of paired differences or establish a performance advantage on another network. The checkpoint supports a bounded claim about transfer correctness and reports Windows validation and a fresh Linux source build. It does not establish a public v0.23 source release. A truthful offer could describe the measured verification procedure and its test conditions. A promise of faster transfers would exceed the evidence. Even a carefully stated engineering result leaves buyer demand unmeasured.
+
+\section{Recognition of earned income}
+
+The tracker in \texttt{agent/revenue\_tracker.py} (\texttt{d07d6abc8}) distinguishes a valid observation of no external revenue from an accepted positive receipt. Counting every record with a true validity flag as a sale would misclassify the first case. Positive receipts require a source, a causal action identifier, classification, income type, exchange description, evidence, destination and assertions of traceability, consent and fee treatment. The tracker admits clean earned income and rejects self-payment, fake engagement, collusion and bot inflation. Donations, gifts, grants, patronage and sponsorship belong in a separate support account.
+
+The evidence check examines whether an item is usable after screening for empty and placeholder values. For a list or dictionary, one usable item suffices. The verification routine reads a JSON object, calls the tracker, loads the configured destination and prints the supplied and configured destinations in the report. Showing both fields allows comparison. The routine inspected here does not enforce their equality or independently retrieve a settlement from a payment provider. Nor does the presence of an action identifier demonstrate that a matching delivery occurred. Replaying the same event file can produce additional ledger entries. An auditor needs a distinct settlement identifier and a reconciliation procedure before summing the ledger.
+
+Consider a hypothetical \$12 service payment with a \$1 fee and \$2 in measured compute cost. A verified net receipt of \$11 contributes \$9 after compute. Deducting the fee again would understate the result by a dollar. If three unsuccessful searches cost another dollar each, the series contributes \$6 before labor, infrastructure and other costs. An unrelated \$20 gift changes funding availability while leaving this earned contribution unchanged. None of these amounts represents a reported sale.
+
+
+\subsection{Separating acceptance from realization}
+The tracker in this revision tests for eleven supplied fields. A
+nonempty list or dictionary passes its evidence test when at least
+one value survives a text screen. The screen strips surrounding
+space, folds case and rejects such markers as a template or an
+example. It does not inspect the underlying exchange. A genuine
+receipt description can contain a screened word. A well-formed
+description can also lack independent confirmation. These facts
+motivate two separate counts, accepted submissions and reconciled
+transactions.
+
+\begin{center}\small
+\begin{tabular}{@{}p{.32\linewidth}p{.26\linewidth}p{.31\linewidth}@{}}
+\toprule
+Observation & Ledger treatment & Reconciliation question\\
+\midrule
+Valid zero observation & Keep in run count & Was the window complete?\\
+Support or grant & Funding only & Is the funding restricted?\\
+Positive but unverified exchange & Pending review & Was delivery accepted and paid?\\
+Two records of one payment & One settlement & Do both records identify the same transfer?\\
+Refund after settlement & Reverse the affected amount & When did spendable funds change?\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last three rows are evaluation rules for independent review.
+They are not claims about automated bank reconciliation. To see the
+effect of duplicates, take the earlier net receipt of eleven dollars
+and suppose two reports describe it. Counting reports doubles inflow
+while leaving delivered work unchanged. Reconcile the two reports
+to one settlement before computing the return.
+
+\subsection{A prefix test for financing the next cycle}
+Order settled net receipts and cash charges by availability time.
+For event \(j\) write \(y_j\) for funds that become spendable and
+\(x_j\) for the charge due. When the order within a time bucket
+matters, record the events separately. The least unrestricted initial
+cash covering the history is
+\[
+ B_{\min}=\max\left(0,\max_{1\le t\le m}
+                 \sum_{j=1}^{t}(x_j-y_j)\right).
+\]
+Indeed every prefix gives a lower bound on initial cash. Starting
+with the maximum makes each prefix balance nonnegative, proving
+sufficiency. A reserved minimum adds that reserve to the requirement.
+Compute credit that cannot be spent as cash needs its own prefix
+test.
+
+Suppose a two-dollar purchase precedes an eleven-dollar settlement.
+The closing contribution is nine dollars and the opening requirement
+is two. Reversing the order preserves the closing contribution but
+reduces the opening requirement to zero. An agent beginning at zero
+economic balance can finance only the latter ordering from these
+events. This provides an explicit counterexample to using positive
+total contribution as the continuation criterion.
+
+\section{A reproducible test of continuation}
+
+A prospective evaluation should freeze the configuration and starting assets, preserve the existing ledgers and assign each run a distinct identifier. At each stage record the number of candidates examined, allowed actions, finished packages, independently accepted deliveries and distinct settled exchanges. Record elapsed time, CPU time, model charges, operator minutes and the cost of rejected work. Runs with no searchable demand remain in the denominator. A write-disabled trial should report the sales stage as unavailable for testing, since it cannot estimate conversion among buyers who actually saw an offer.
+
+For a cohort let \(N\) count all initiated runs, \(R_i\) be reconciled receipts net of fees and reversals, \(C_i\) measured compute charges, \(O_i\) other incremental costs and \(H_i\) operator hours valued at a disclosed rate \(w\). A proposed contribution per initiated run is
+\[
+ \overline{M}=\frac{1}{N}\sum_{i=1}^{N}(R_i-C_i-O_i-wH_i).
+\]
+Report the cash contribution separately when labor is imputed. Reconcile each charge once, especially when wallet spending already includes a compute purchase. A positive average can coexist with a cash shortfall before the next settlement. To test continuation, replay receipts and expenditures in time order with the initial credit explicitly identified and no unrecorded top-ups. Check whether the next cycle could begin at the actual payment date.
+
+The available source establishes how the system proposes work, rejects declared risks and screens submitted evidence. The engineering checkpoint supplies one concrete example of how measurements limit a truthful product description. Independent evidence of buyer consent, accepted delivery, settled payment and repeatable financing remains necessary to answer the original economic question.
+
+\end{document}

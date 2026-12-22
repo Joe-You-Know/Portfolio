@@ -1,0 +1,968 @@
+
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{amsthm}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.65em}
+
+\newtheorem{definition}{Definition}[section]
+\newtheorem{theorem}[definition]{Theorem}
+\newtheorem{axiom}[definition]{Axiom}
+\newtheorem{principle}[definition]{Principle}
+\newtheorem{remark}[definition]{Remark}
+
+\newcommand{\joinC}{\mathbin{\sqcup_{\!C}}}
+\newcommand{\eqC}{\mathrel{\cong_{\!C}}}
+\newcommand{\neqC}{\mathrel{\neq_{\!C}}}
+\newcommand{\simC}{\mathrel{\sim_{\!C}}}
+\newcommand{\equivC}{\mathrel{\equiv_{\!C}}}
+\newcommand{\SubC}{\operatorname{Sub}_{C}}
+\newcommand{\Term}{\operatorname{Term}}
+\newcommand{\Join}{\mathbin{\Join}}
+\newcommand{\distC}{d_{C}}
+\newcommand{\cut}{\mathord{\downarrow}}
+\newcommand{\upjoin}{\mathord{\uparrow}}
+
+\title{\textbf{Primitive Iterative Cut--Report Law}\\
+\large Exhaustion, Indexed Zero Reports, and the Triadic Structure of Construction}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Ordinary arithmetic compresses subtraction into a signed scalar relation such as
+\[
+5-12=-7.
+\]
+That projection does not faithfully represent the underlying constructive event.
+A carrier containing five distinguishable units permits five successful cuts.
+The remaining seven instructions cannot remove nonexistent content and therefore
+do not construct a negative carrier. Instead, each instruction after exhaustion
+emits an indexed zero report recording what was attempted.
+
+Subtraction is therefore primitive only as an ordered chain of cuts. Its complete
+result retains the initial carrier, every incoming unjoin instruction, each
+intermediate report, the exhaustion boundary, and every post-exhaustion attempt.
+Furthermore, every report has three inseparable faces:
+\[
+\boxed{
+\text{construction},\qquad
+\text{contents},\qquad
+\text{interpretation}.
+}
+\]
+These faces form a triadic report simplex. No single face, and no scalar
+projection of one face, is equivalent to the complete report.
+\end{abstract}
+
+\section{Indexed Null Occurrences}
+
+Let
+\[
+[]_i
+\]
+denote the \(i\)-th distinguishable null occurrence.
+
+The subscript is not decorative. It records that a particular report occurrence
+exists. Consequently,
+\[
+[]_1 \neqC []_2,
+\]
+even though both flatten to the same conventional empty projection.
+
+Let
+\[
+\joinC
+\]
+denote constructive joining. Unlike extensional set union, constructive joining
+retains:
+\begin{itemize}[leftmargin=2em]
+    \item occurrence identity;
+    \item order or adjacency;
+    \item construction ancestry;
+    \item the number of joined reports.
+\end{itemize}
+
+\begin{definition}[Constructive \(n\)-carrier]
+Define
+\[
+\boxed{
+U_n
+=
+[]_1\joinC[]_2\joinC\cdots\joinC[]_n.
+}
+\]
+\end{definition}
+
+Thus,
+\[
+U_1=[]_1,
+\]
+\[
+U_2=[]_1\joinC[]_2,
+\]
+and
+\[
+U_5
+=
+[]_1\joinC[]_2\joinC[]_3\joinC[]_4\joinC[]_5.
+\]
+
+Although each member has null scalar content, the constructive carrier records
+five distinct report occurrences. Therefore,
+\[
+U_m\neqC U_n
+\qquad\text{whenever }m\neq n.
+\]
+
+Their flattened empty projections may agree, but their constructive reports do
+not.
+
+\section{The Null Carrier and a Zero Report}
+
+A distinction is required between:
+\begin{enumerate}[leftmargin=2em]
+    \item no remaining carrier;
+    \item a report that an attempted cut encountered no remaining carrier.
+\end{enumerate}
+
+Write
+\[
+\varepsilon_C
+\]
+for the exhausted carrier state. It means that no carrier unit remains available
+for removal.
+
+By contrast,
+\[
+0_i
+\]
+is an indexed report emitted by the \(i\)-th attempted cut after exhaustion.
+
+\begin{definition}[Indexed zero ledger]
+Define
+\[
+\boxed{
+Z_k=[0_1,0_2,\ldots,0_k].
+}
+\]
+\end{definition}
+
+The initial failure lane is denoted \(Z_0\), meaning that no failed-cut report has
+yet been emitted. It is not identified with \(0_1\). Therefore,
+\[
+Z_0\neqC Z_1,
+\]
+and
+\[
+Z_1\neqC Z_2.
+\]
+
+In particular,
+\[
+[0_1,0_2]
+\]
+records two distinct failed attempts. It is not equivalent to a single
+undifferentiated zero.
+
+\section{Constructive Subtraction State}
+
+A subtraction state must retain both the remaining carrier and the failed-cut
+ledger.
+
+\begin{definition}[Cut state]
+Define
+\[
+\boxed{
+\Sigma(r,f)
+=
+\langle U_r,Z_f\rangle,
+}
+\]
+where:
+\begin{itemize}[leftmargin=2em]
+    \item \(U_r\) is the remaining constructive carrier;
+    \item \(Z_f\) records the post-exhaustion cut attempts.
+\end{itemize}
+When \(r=0\), the first lane is represented by the exhausted state
+\(\varepsilon_C\).
+\end{definition}
+
+The initial state for removing \(n\) units from \(m\) units is
+\[
+\boxed{
+\Sigma_0=\Sigma(m,0).
+}
+\]
+
+This state does not yet report subtraction. It reports the carrier before the
+first incoming cut instruction.
+
+\section{Primitive Cut Operator}
+
+Subtraction is not primitive as a binary scalar operator. The primitive operation
+is one attempted cut.
+
+Let
+\[
+\cut_j
+\]
+denote the \(j\)-th incoming unjoin instruction.
+
+\begin{definition}[One constructive cut]
+The cut operator acts by
+\[
+\boxed{
+\cut\Sigma(r,f)
+=
+\begin{cases}
+\Sigma(r-1,f), & r>0,\\[4pt]
+\Sigma(0,f+1), & r=0.
+\end{cases}
+}
+\]
+\end{definition}
+
+The two cases have different meanings.
+
+If \(r>0\), one available carrier unit is successfully detached:
+\[
+U_r
+\eqC
+U_{r-1}\joinC[]_r.
+\]
+
+The output report retains \(U_{r-1}\).
+
+If \(r=0\), there is no carrier occurrence available to detach. The cut
+instruction is still a real event, so it emits a new indexed zero report:
+\[
+Z_f
+\longmapsto
+Z_{f+1}.
+\]
+
+No negative carrier is constructed.
+
+\section{Cut Triangles}
+
+Each attempted subtraction has three indispensable vertices:
+\begin{enumerate}[leftmargin=2em]
+    \item the incoming report;
+    \item the cut instruction;
+    \item the outgoing report.
+\end{enumerate}
+
+\begin{definition}[Primitive cut triangle]
+For the \(j\)-th cut, define
+\[
+\boxed{
+\Theta_j
+=
+\Delta_{\cut}
+\left(
+\Sigma_{j-1};
+\cut_j;
+\Sigma_j
+\right).
+}
+\]
+Its oriented vertices are
+\[
+\left\langle
+\Sigma_{j-1},
+\cut_j,
+\Sigma_j
+\right\rangle.
+\]
+\end{definition}
+
+The first vertex records what existed before the instruction. The second records
+what was attempted. The third records what the instruction actually produced.
+
+Removing any one of the three loses causal information:
+\begin{itemize}[leftmargin=2em]
+    \item without the incoming report, what was acted upon is unknown;
+    \item without the instruction, the cause of the transition is unknown;
+    \item without the outgoing report, the effect is unknown.
+\end{itemize}
+
+Successive cut triangles join along their shared report:
+\[
+\Theta_1
+\Join_{\Sigma_1}
+\Theta_2
+\Join_{\Sigma_2}
+\cdots
+\Join_{\Sigma_{n-1}}
+\Theta_n.
+\]
+
+This is an oriented simplex chain, not a row--column grid.
+
+\section{Iterative Subtraction}
+
+\begin{definition}[Constructive subtraction report]
+The subtraction of \(n\) attempted units from \(U_m\) is the complete joined
+chain
+\[
+\boxed{
+\SubC(U_m,n)
+=
+\Theta_1
+\Join
+\Theta_2
+\Join\cdots\Join
+\Theta_n.
+}
+\]
+Equivalently, it retains the sequence
+\[
+\Sigma_0
+\stackrel{\cut_1}{\longrightarrow}
+\Sigma_1
+\stackrel{\cut_2}{\longrightarrow}
+\cdots
+\stackrel{\cut_n}{\longrightarrow}
+\Sigma_n.
+\]
+\end{definition}
+
+The terminal state alone is not the complete subtraction report. It is merely
+the exposed boundary of the complete cut ancestry.
+
+\section{Iterative Cut--Report Theorem}
+
+\begin{theorem}[Exact terminal report]
+Beginning with \(U_m\), after \(n\) attempted cuts the terminal state is
+\[
+\boxed{
+\Sigma_n
+=
+\begin{cases}
+\Sigma(m-n,0), & n\le m,\\[4pt]
+\Sigma(0,n-m), & n>m.
+\end{cases}
+}
+\]
+Thus:
+\begin{itemize}[leftmargin=2em]
+    \item before exhaustion, every cut reduces the remaining carrier by one;
+    \item after exhaustion, every cut appends exactly one indexed zero report.
+\end{itemize}
+\end{theorem}
+
+\begin{proof}
+Begin with
+\[
+\Sigma_0=\Sigma(m,0).
+\]
+
+For each of the first \(m\) cut instructions, the remaining carrier count is
+positive. Definition 4.1 therefore applies its first branch:
+\[
+\Sigma(m,0)
+\to
+\Sigma(m-1,0)
+\to\cdots\to
+\Sigma(0,0).
+\]
+
+If \(n\le m\), the chain terminates before or at exhaustion, giving
+\[
+\Sigma_n=\Sigma(m-n,0).
+\]
+
+If \(n>m\), the first \(m\) cuts exhaust the carrier. Each of the remaining
+\(n-m\) instructions encounters \(r=0\), so Definition 4.1 applies its second
+branch:
+\[
+\Sigma(0,0)
+\to
+\Sigma(0,1)
+\to\cdots\to
+\Sigma(0,n-m).
+\]
+
+No step enters a negative carrier state. Therefore,
+\[
+\Sigma_n=\Sigma(0,n-m).
+\]
+\end{proof}
+
+\section{No Negative Carrier Theorem}
+
+\begin{theorem}[Constructive subtraction never produces negative content]
+For every constructive carrier \(U_m\) and every finite number \(n\) of cut
+instructions,
+\[
+\SubC(U_m,n)
+\]
+contains no state \(U_r\) with \(r<0\).
+\end{theorem}
+
+\begin{proof}
+The cut rule has only two output cases:
+\[
+r>0\implies r\mapsto r-1,
+\]
+and
+\[
+r=0\implies f\mapsto f+1.
+\]
+
+There is no rule
+\[
+0\mapsto -1.
+\]
+
+Once the remaining carrier reaches zero, the construction changes lanes:
+subsequent instructions increase the indexed failure ledger rather than
+decreasing the carrier. Therefore negative content is not constructively
+generated.
+\end{proof}
+
+\section{The Meaning of a Conventional Negative Number}
+
+The conventional statement
+\[
+5-12=-7
+\]
+can be recovered only by flattening two distinct lanes into one signed scalar.
+
+The constructive terminal report is
+\[
+\boxed{
+\Sigma(0,7)
+=
+\left\langle
+\varepsilon_C,
+[0_1,\ldots,0_7]
+\right\rangle.
+}
+\]
+
+A conventional signed projection could map
+\[
+\langle U_r,Z_f\rangle
+\longmapsto
+r-f.
+\]
+
+Under that projection,
+\[
+\langle U_0,Z_7\rangle
+\longmapsto
+0-7=-7.
+\]
+
+But \(-7\) is not a carrier. It is a lossy scalar encoding of the two-lane
+report
+\[
+\boxed{
+\text{nothing remains, and seven additional removals were attempted.}
+}
+\]
+
+This projection erases:
+\begin{itemize}[leftmargin=2em]
+    \item the original five-unit carrier;
+    \item the five successful cuts;
+    \item the exhaustion event;
+    \item the ordering of the seven failed attempts;
+    \item the identity of each zero report.
+\end{itemize}
+
+Consequently, \(-7\) must not be treated as the primitive result.
+
+\section{Example: Five Units and Twelve Attempted Cuts}
+
+Let
+\[
+U_5
+=
+[]_1\joinC[]_2\joinC[]_3\joinC[]_4\joinC[]_5.
+\]
+
+The complete state chain is
+\[
+\Sigma(5,0)
+\stackrel{\cut_1}{\longrightarrow}
+\Sigma(4,0),
+\]
+\[
+\Sigma(4,0)
+\stackrel{\cut_2}{\longrightarrow}
+\Sigma(3,0),
+\]
+\[
+\Sigma(3,0)
+\stackrel{\cut_3}{\longrightarrow}
+\Sigma(2,0),
+\]
+\[
+\Sigma(2,0)
+\stackrel{\cut_4}{\longrightarrow}
+\Sigma(1,0),
+\]
+\[
+\Sigma(1,0)
+\stackrel{\cut_5}{\longrightarrow}
+\Sigma(0,0).
+\]
+
+At this point the initial carrier has been exhausted.
+
+The remaining instructions produce
+\[
+\Sigma(0,0)
+\stackrel{\cut_6}{\longrightarrow}
+\Sigma(0,1),
+\]
+\[
+\Sigma(0,1)
+\stackrel{\cut_7}{\longrightarrow}
+\Sigma(0,2),
+\]
+continuing until
+\[
+\Sigma(0,6)
+\stackrel{\cut_{12}}{\longrightarrow}
+\Sigma(0,7).
+\]
+
+The terminal report is therefore
+\[
+\boxed{
+\Term\!\left(\SubC(U_5,12)\right)
+=
+\left\langle
+\varepsilon_C,
+[0_1,0_2,0_3,0_4,0_5,0_6,0_7]
+\right\rangle.
+}
+\]
+
+The result does not claim that seven negative objects exist. It reports seven
+removal instructions for which no removable carrier remained.
+
+\section{Attempt-Conservation Law}
+
+The complete report separates successful and unsuccessful instructions.
+
+Let:
+\begin{itemize}[leftmargin=2em]
+    \item \(s\) be the number of successful cuts;
+    \item \(f\) be the number of post-exhaustion attempts;
+    \item \(r\) be the remaining carrier count.
+\end{itemize}
+
+Then the construction retains
+\[
+\boxed{
+m=r+s
+}
+\]
+and
+\[
+\boxed{
+n=s+f.
+}
+\]
+
+The first identity accounts for the original carrier. The second accounts for
+every incoming instruction. No event disappears.
+
+Eliminating \(s\) gives the scalar projection
+\[
+m+f=r+n,
+\]
+but the source-faithful form is the paired ledger
+\[
+\boxed{
+(m=r+s,\qquad n=s+f).
+}
+\]
+
+This distinguishes carrier conservation from instruction accounting.
+
+\section{Intrinsic Adjacency Without an Axis}
+
+The familiar display
+\[
+U_5,\ U_4,\ U_3,\ U_2,\ U_1,\ U_0
+\]
+can be drawn as rows of decreasing length, producing the visual appearance of a
+right triangle. That drawing is not the primitive geometry.
+
+The primitive geometry is determined solely by constructive adjacency.
+
+\begin{definition}[Constructive neighbor relation]
+Two reports are neighbors when one admissible primitive operation transforms one
+into the other:
+\[
+\Sigma_i\simC\Sigma_{i+1}.
+\]
+Each neighbor transition has unit constructive distance:
+\[
+\distC(\Sigma_i,\Sigma_{i+1})=1.
+\]
+\end{definition}
+
+The distance between two states is the minimum number of primitive faces crossed:
+\[
+\boxed{
+\distC(\Sigma_i,\Sigma_j)
+=
+\min
+\left\{
+\text{number of joined cut faces connecting them}
+\right\}.
+}
+\]
+
+Along a single cut chain,
+\[
+\distC(\Sigma_i,\Sigma_j)=|i-j|.
+\]
+
+Likewise, within an indexed carrier,
+\[
+\boxed{
+\distC([]_i,[]_j)=|i-j|.
+}
+\]
+
+Therefore,
+\[
+\distC([]_1,[]_2)=1,
+\]
+while
+\[
+\distC([]_1,[]_5)=4.
+\]
+
+No horizontal axis, vertical axis, origin, straight line, or Euclidean angle is
+required. A drawing may bend, fold, or compile the chain into triangles,
+rhombi, trapezoids, or higher simplices. The intrinsic adjacency remains
+unchanged.
+
+The constructive joins are the geometry.
+
+\section{The Triadic Report}
+
+Every report has three inseparable faces.
+
+\begin{definition}[Triadic constructive report]
+Define a report as
+\[
+\boxed{
+\mathcal R
+=
+\left\langle
+\mathsf C,
+\mathsf M,
+\mathsf I
+\right\rangle,
+}
+\]
+where:
+\begin{itemize}[leftmargin=2em]
+    \item \(\mathsf C\) is the \emph{construction face}: how the report came to exist;
+    \item \(\mathsf M\) is the \emph{content face}: what occurrences or carriers the report contains;
+    \item \(\mathsf I\) is the \emph{interpretation face}: what the construction and contents report.
+\end{itemize}
+\end{definition}
+
+These are not ordered by importance. Each is incident to both others:
+\[
+\mathsf C\leftrightarrow\mathsf M,
+\qquad
+\mathsf M\leftrightarrow\mathsf I,
+\qquad
+\mathsf I\leftrightarrow\mathsf C.
+\]
+
+They therefore form a closed three-face relation.
+
+\begin{axiom}[Report inseparability]
+A valid report cannot be reduced to any proper subset of
+\[
+\{\mathsf C,\mathsf M,\mathsf I\}
+\]
+without information loss.
+\end{axiom}
+
+In particular:
+\begin{itemize}[leftmargin=2em]
+    \item identical contents do not imply identical construction;
+    \item identical construction does not imply identical interpretation;
+    \item identical interpretation does not imply identical contents.
+\end{itemize}
+
+Complete constructive equivalence requires all three faces to agree:
+\[
+\boxed{
+\mathcal R\equivC\mathcal R'
+\iff
+\mathsf C\equivC\mathsf C',
+\quad
+\mathsf M\equivC\mathsf M',
+\quad
+\mathsf I\equivC\mathsf I'.
+}
+\]
+
+\section{Example of Triadic Distinction}
+
+Consider
+\[
+[0_1,\ldots,0_7].
+\]
+
+Its three faces may be written as follows.
+
+The construction face is
+\[
+\mathsf C
+=
+\text{seven ordered cut instructions applied after exhaustion}.
+\]
+
+The content face is
+\[
+\mathsf M
+=
+[0_1,\ldots,0_7].
+\]
+
+The interpretation face is
+\[
+\mathsf I
+=
+\text{seven removals were attempted when no removable carrier remained}.
+\]
+
+A scalar zero preserves none of that structure. A conventional \(-7\) preserves
+only a compressed numerical contrast and incorrectly invites interpretation as
+negative content.
+
+\section{Nested Triangularity}
+
+Two distinct but compatible triangles now appear.
+
+First, every report is internally triadic:
+\[
+\mathcal R
+=
+\langle
+\mathsf C,\mathsf M,\mathsf I
+\rangle.
+\]
+
+Second, every cut event is an operational triangle:
+\[
+\Theta_j
+=
+\langle
+\mathcal R_{j-1},\cut_j,\mathcal R_j
+\rangle.
+\]
+
+Thus each vertex of the operational triangle is itself a complete triadic
+report.
+
+The construction is therefore not a flat array. It is a nested simplex complex:
+\[
+\boxed{
+\text{triadic reports joined by triadic operations}.
+}
+\]
+
+This provides a natural reason that rows and columns are an inadequate primitive
+representation. A rectangular layout separates roles that are mutually incident
+and treats an arbitrary coordinate axis as foundational. The simplex
+representation does not.
+
+\section{Correction to Quotient-Face Transport}
+
+The existing face-transport law remains valid when subtraction is treated as an
+admissible cut within its constructive domain. However, signed shears such as
+\[
+\delta_r=-q
+\]
+must not be stored as negative carriers or primitive negative displacements.
+
+Instead, define an oriented finite instruction:
+\[
+\boxed{
+\mathfrak d
+\in
+\left\{
+\upjoin^k,\,
+\equiv,\,
+\cut^k
+\right\}.
+}
+\]
+
+Here:
+\begin{itemize}[leftmargin=2em]
+    \item \(\upjoin^k\) means join \(k\) occurrences;
+    \item \(\equiv\) means retain the carrier;
+    \item \(\cut^k\) means attempt \(k\) iterative cuts.
+\end{itemize}
+
+The relation
+\[
+r_{j+1}=r_j-q
+\]
+must therefore be replaced primitively by
+\[
+\boxed{
+R_{j+1}
+=
+\cut^q(R_j).
+}
+\]
+
+If \(R_j\) contains at least \(q\) removable occurrences, the output is a
+smaller carrier. If exhaustion occurs during those \(q\) instructions, the
+remaining instructions emit indexed zero reports. They do not continue into a
+negative remainder.
+
+Similarly, the former signed shear
+\[
+(\delta_b,\delta_r)=(1,-q)
+\]
+becomes the oriented instruction pair
+\[
+\boxed{
+(\delta_b,\delta_r)
+=
+(\upjoin^1,\cut^q).
+}
+\]
+
+This removes the presupposition of a signed coordinate axis.
+
+\section{Zero-Boundary Subdivision}
+
+A quotient block may be transported only while its iterative cuts remain
+admissible as carrier reductions.
+
+Suppose a block carries the instruction
+\[
+Z_j
+=
+\cut^k(X_j;Y_j),
+\]
+or under scalar projection,
+\[
+z_j=x_j-ky_j.
+\]
+
+The block must be subdivided at the first member where the required cut reaches
+exhaustion.
+
+There are then two distinct regions:
+\begin{enumerate}[leftmargin=2em]
+    \item a positive-carrier region, in which all required cuts succeed;
+    \item an exhaustion region, in which excess instructions emit indexed zero reports.
+\end{enumerate}
+
+The transport must not extend the affine recurrence into negative scalar values
+and then reinterpret them afterward. The zero face is an actual constructive
+boundary.
+
+This means the previous audit category called \emph{negative-shear random cases}
+should be replaced by
+\[
+\boxed{
+\text{oriented downward-shear cases with exact zero-boundary splitting}.
+}
+\]
+
+The new audit must verify:
+\begin{itemize}[leftmargin=2em]
+    \item no constructed carrier has negative size;
+    \item every downward instruction is executed iteratively;
+    \item each block splits exactly where exhaustion first occurs;
+    \item every post-exhaustion instruction emits one indexed zero;
+    \item the flattened signed projection, when requested, agrees with the
+    two-lane report but is never used internally.
+\end{itemize}
+
+\section{Primitive Subtraction Principle}
+
+\begin{principle}[Primitive iterative subtraction]
+\[
+\boxed{
+\textbf{Subtraction is an ordered sequence of attempted cuts on a constructive report.}
+}
+\]
+\end{principle}
+
+Before exhaustion:
+\[
+\boxed{
+U_r
+\stackrel{\cut}{\longmapsto}
+U_{r-1}.
+}
+\]
+
+At exhaustion:
+\[
+\boxed{
+U_0
+\stackrel{\cut}{\longmapsto}
+[0_1].
+}
+\]
+
+After exhaustion:
+\[
+\boxed{
+[0_1,\ldots,0_f]
+\stackrel{\cut}{\longmapsto}
+[0_1,\ldots,0_f,0_{f+1}].
+}
+\]
+
+No negative carrier is produced.
+
+The complete subtraction report retains:
+\begin{itemize}[leftmargin=2em]
+    \item the starting carrier;
+    \item every incoming unjoin instruction;
+    \item every successful removal;
+    \item the exact exhaustion boundary;
+    \item every post-exhaustion attempt;
+    \item the terminal indexed zero ledger;
+    \item the construction, contents, and interpretation of every report.
+\end{itemize}
+
+Every report satisfies the triadic principle:
+\[
+\boxed{
+\textbf{construction, contents, and interpretation are mutually incident and inseparable.}
+}
+\]
+
+This law should replace the signed-shear foundation of the quotient-fan engine
+before that engine is extended further.
+
+\end{document}

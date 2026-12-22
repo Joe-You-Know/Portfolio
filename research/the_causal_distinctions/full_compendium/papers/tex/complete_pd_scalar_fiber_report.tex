@@ -1,0 +1,466 @@
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{hyperref}
+
+\definecolor{ReportBlue}{HTML}{1E4F7A}
+\definecolor{ReportGray}{HTML}{5C6670}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=ReportBlue,
+  urlcolor=ReportBlue,
+  citecolor=ReportBlue,
+  pdftitle={Complete Scalar Fibers of the Normal-Point/Artificial-Point Transport},
+  pdfsubject={Exact scalar reconstruction and qday17--20 fiber audit}
+}
+
+\pagestyle{myheadings}
+\markright{\textcolor{ReportGray}{Complete \(P{:}D\) scalar fibers -- Technical report}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{remark}{Remark}
+\newcommand{\Fp}{\mathbf F_p}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\fiber}{\operatorname{Fib}}
+\newcommand{\card}[1]{\left|#1\right|}
+
+\title{\vspace{-2.4em}
+  \textbf{\color{ReportBlue}Complete Scalar Fibers of the\\
+  Normal-Point/Artificial-Point Transport}\\[0.45em]
+  \large Exact reconstruction and exhaustive qday17--20 audit
+}
+\author{}
+\date{August 29, 2026}
+
+\begin{document}
+\maketitle
+\vspace{-2.0em}
+
+\begin{abstract}
+An artificial curve point \(D_d\) is constructed so that its abscissa carries
+the literal scalar \(d\), up to a retained forward lift and field wrap.  A
+normal point \(P_d\) and \(D_d\) are then subjected to the same point
+transformations.  This report audits the scalar fibers of \(D_d\), the
+normal/artificial relative displacement, the homologous motion pair
+\((\Delta P,\Delta D)\), and the complete coordinate-free relationship.
+
+The principal result is an exact integer reconstruction
+\[
+d=pw+\bigl[x_P+\delta_x^{P:D}\bigr]_p-s,
+\]
+which makes parity only a possible final projection, not the primary
+attachment.  Across all \(982{,}584\) finite qday17--20 states, the complete
+motion packet has fiber size one.  Point \(D\) alone has only short lift-run
+fibers, of maximum size \(17,18,20,17\) on the four controls; retaining the
+lift and field wrap reduces every such fiber to a singleton.  No discrete
+logarithms, parity classifiers, fitted envelopes, or lookup tables are used.
+\end{abstract}
+
+\section{Purpose and correction of scope}
+
+The relevant object is not a map from a parity bit into a point packet.  It is
+the complete scalar-bearing relationship
+\[
+\mathcal R_d
+  =\mathcal R(P_d,D_d,\Delta P_d,\Delta D_d,s_d,w_d),
+\]
+formed before any projection to \(\Z/2\Z\).
+
+The artificial point has already been constructed.  The scalar is carried in
+that construction; it is not a third geometric endpoint.  The normal and
+artificial lanes are transformed in parallel:
+\[
+P_d\longmapsto T(P_d),
+\qquad
+D_d\longmapsto T(D_d).
+\]
+The audit therefore asks a fiber question:
+\[
+\card{\fiber_{\mathcal R}(r)}
+  =\card{\{d:\mathcal R_d=r\}}.
+\]
+An exponential count such as \(2^i\) could arise only after intentionally
+discarding all but \(i\) binary measurements.  It is not the multiplicity of
+the complete integer packet.
+
+\section{Scalar-bearing artificial point}
+
+Let \(p\) be the field modulus and let \(d\) be represented by an ordinary
+integer in the control interval.  Starting at \(d\bmod p\), move forward by
+the least nonnegative integer \(s_d\) for which the selected curve model
+admits an artificial point.  Retain both the selected field abscissa \(x_D\)
+and the number \(w_d\) of field wraps:
+\begin{equation}
+  d+s_d=pw_d+x_D,
+  \qquad 0\le x_D<p.
+  \label{eq:lift}
+\end{equation}
+The deterministic square-root convention selects the smaller of the two
+integer representatives when both are present.  The ordinate is retained in
+the packet, but the exact scalar reconstruction below requires only the
+abscissa, lift, and wrap.
+
+\begin{proposition}[Artificial-point scalar fiber]
+The packet \((D_d,s_d,w_d)\) has scalar fiber size one.
+\end{proposition}
+
+\begin{proof}
+Equation~\eqref{eq:lift} gives the explicit inverse
+\[
+d=pw_d+x_D-s_d.
+\]
+Consequently two scalars with the same \(D_d,s_d,w_d\) are equal.
+\end{proof}
+
+This proposition is independent of a short Weierstrass presentation.  It
+uses only the integer lift identity defining the scalar-bearing coordinate.
+
+\section{Exact reconstruction from the \(P{:}D\) relationship}
+
+Let \(P=(x_P,y_P)\) be the normal point and \(D=(x_D,y_D)\) the artificial
+point.  Retain their cyclic abscissa displacement
+\begin{equation}
+  \delta_x^{P:D}=(x_D-x_P)\bmod p,
+  \qquad 0\le\delta_x^{P:D}<p.
+  \label{eq:relative-x}
+\end{equation}
+It follows immediately that
+\begin{equation}
+  x_D=\bigl[x_P+\delta_x^{P:D}\bigr]_p.
+  \label{eq:recover-xd}
+\end{equation}
+
+\begin{theorem}[Exact \(P{:}D\) scalar compiler]
+For every finite normal point and constructed artificial point,
+\begin{equation}
+  \boxed{
+  d=pw_d+\bigl[x_P+\delta_x^{P:D}\bigr]_p-s_d.
+  }
+  \label{eq:compiler}
+\end{equation}
+Thus the packet \((P,\delta_x^{P:D},s_d,w_d)\) has scalar fiber size one.
+\end{theorem}
+
+\begin{proof}
+Substitute Equation~\eqref{eq:recover-xd} into
+Equation~\eqref{eq:lift}.  The right-hand side is an ordinary integer, so no
+parity choice, modular inversion, or discrete logarithm remains.
+\end{proof}
+
+\begin{remark}
+Reducing Equation~\eqref{eq:compiler} modulo two recovers a scalar-parity
+formula, but this loses information.  Parity is a corollary of the scalar
+compiler, not the coordinate to which the geometry must be attached.
+\end{remark}
+
+\section{Homologous point motions}
+
+Two common transformations were applied to both lanes:
+\[
+T_2(X)=2X,
+\qquad
+T_G(X)=X+G.
+\]
+For a finite transition, define the within-lane cyclic displacements
+\[
+\Delta_2P=T_2(P)-P,
+\qquad
+\Delta_2D=T_2(D)-D,
+\]
+\[
+\Delta_GP=T_G(P)-P,
+\qquad
+\Delta_GD=T_G(D)-D,
+\]
+with both affine coordinates retained modulo \(p\).  The two homologous
+motion packets are
+\[
+\Delta P=(\Delta_2P,\Delta_GP),
+\qquad
+\Delta D=(\Delta_2D,\Delta_GD).
+\]
+
+The transformed relative displacements are
+\[
+\delta^{2P:2D}=2D-2P,
+\qquad
+\delta^{P+G:D+G}=(D+G)-(P+G).
+\]
+Typed infinity transitions are retained as distinguished packet values.
+They are omitted only from affine closure equations that require finite
+coordinates.
+
+The complete coordinate-free motion packet audited here is
+\begin{align}
+\mathcal C_d=\bigl(&
+\delta^{P:D},
+\Delta_2P,\Delta_2D,
+\Delta_GP,\Delta_GD, \nonumber\\
+&\delta^{2P:2D},
+\delta^{P+G:D+G},
+s_d,w_d
+\bigr).
+\label{eq:complete-packet}
+\end{align}
+It contains relative positions and homologous motions but no absolute
+\(P\)- or \(D\)-coordinate pair.
+
+\section{Audit protocol}
+
+\subsection{Controls}
+
+\begin{table}[ht]
+\centering
+\caption{Exhaustive control ranges.}
+\label{tab:controls}
+\begin{tabular}{lrrr}
+\toprule
+Control & Field modulus \(p\) & Scalar order \(n\) & Finite states \\
+\midrule
+qday17 & \(65{,}647\)  & \(65{,}173\)  & \(65{,}172\) \\
+qday18 & \(131{,}251\) & \(130{,}579\) & \(130{,}578\) \\
+qday19 & \(262{,}153\) & \(262{,}567\) & \(262{,}566\) \\
+qday20 & \(525{,}043\) & \(524{,}269\) & \(524{,}268\) \\
+\midrule
+Total & -- & -- & \(982{,}584\) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The typed identity \(d=0\) is excluded from finite affine fiber counts.
+Every other state \(d=1,\ldots,n-1\) is included.
+
+\subsection{Projections measured}
+
+For each control, exact fibers were enumerated for:
+\begin{itemize}
+  \item \(D\) alone;
+  \item \(D\) with \(s\), and \(D\) with \(s,w\);
+  \item the base relative displacement \(\delta^{P:D}\);
+  \item \(\Delta P\) alone and \(\Delta D\) alone;
+  \item the joint motion packet \((\Delta P,\Delta D)\);
+  \item the transformed relative packet
+        \((\delta^{2P:2D},\delta^{P+G:D+G})\);
+  \item the complete coordinate-free packet \(\mathcal C_d\).
+\end{itemize}
+All keys were compared exactly as integer tuples.  No hashing approximation
+was used to decide equality.
+
+\subsection{Excluded methods}
+
+The audit uses:
+\[
+\text{discrete logarithms}=0,\quad
+\text{parity projections}=0,\quad
+\text{classifiers}=0,\quad
+\text{lookup tables}=0.
+\]
+
+\section{Fiber results}
+
+\subsection{Artificial-point fibers}
+
+\begin{table}[ht]
+\centering
+\caption{Scalar fibers of the artificial-point projections.}
+\label{tab:d-fibers}
+\begin{tabular}{lrrrr}
+\toprule
+Control
+& Finite states
+& Distinct \(D\)
+& \(\max\card{\fiber_D}\)
+& \(\max\card{\fiber_{D,s,w}}\) \\
+\midrule
+qday17 & \(65{,}172\)  & \(32{,}345\)  & 17 & 1 \\
+qday18 & \(130{,}578\) & \(64{,}942\)  & 18 & 1 \\
+qday19 & \(262{,}566\) & \(131{,}283\) & 20 & 1 \\
+qday20 & \(524{,}268\) & \(261{,}739\) & 17 & 1 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The multiplicity of \(D\) alone is exactly the finite multiplicity created by
+the next-valid-abscissa lift.  It is bounded on the controls by the local run
+of invalid starting abscissas; it is not exponential in a bit count.
+
+On qday19 the scalar interval extends past \(p\).  The projection \((D,s)\)
+therefore has \(413\) two-element fibers, comprising \(826\) states.  Members
+of each pair differ by \(p\), for example
+\[
+121
+\quad\text{and}\quad
+262{,}274=121+262{,}153.
+\]
+Adding the wrap \(w\) separates every pair.
+
+\subsection{Homologous motion fibers}
+
+\begin{table}[ht]
+\centering
+\caption{Maximum fiber size of the motion projections.}
+\label{tab:motion-fibers}
+\begin{tabular}{lrrrr}
+\toprule
+Control
+& \(\Delta P\)
+& \(\Delta D\)
+& \((\Delta P,\Delta D)\)
+& \(\mathcal C_d\) \\
+\midrule
+qday17 & 1 & 17 & 1 & 1 \\
+qday18 & 1 & 18 & 1 & 1 \\
+qday19 & 1 & 20 & 1 & 1 \\
+qday20 & 1 & 17 & 1 & 1 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The artificial motion \(\Delta D\) is a deterministic function of \(D\), so
+it reproduces the same lift-run multiplicities as \(D\) alone.  The normal
+motion \(\Delta P\) is singleton on every control.  Consequently, the paired
+motion packet \((\Delta P,\Delta D)\) is also singleton on all
+\(982{,}584\) states, even without adding \(s\) and \(w\).
+
+\subsection{Relative-position fibers}
+
+\begin{table}[ht]
+\centering
+\caption{Maximum fiber size of reduced relative projections.}
+\label{tab:relative-fibers}
+\begin{tabular}{lrr}
+\toprule
+Control
+& Base relative \(\delta^{P:D}\)
+& Transformed relative pair \\
+\midrule
+qday17 & 4 & 4 \\
+qday18 & 1 & 1 \\
+qday19 & 2 & 1 \\
+qday20 & 2 & 2 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A single relative displacement is therefore almost injective on these
+controls, but it is not a general scalar compiler.  Qday17 contains one
+four-element base-relative fiber:
+\[
+\{39{,}856,\ 41{,}962,\ 55{,}340,\ 57{,}164\}.
+\]
+The homologous motion data resolves this collision completely.
+
+\section{Exact closure validation}
+
+The scalar compiler and motion relationships were checked independently of
+fiber cardinality.
+
+\begin{table}[ht]
+\centering
+\caption{Closure validation.  Every reported failure count is zero.}
+\label{tab:closures}
+\begin{tabular}{lrrrr}
+\toprule
+Control
+& Scalar states
+& Double tested
+& Add tested
+& Typed add skips \\
+\midrule
+qday17 & \(65{,}172\)  & \(65{,}172\)  & \(65{,}170\)  & 2 \\
+qday18 & \(130{,}578\) & \(130{,}578\) & \(130{,}576\) & 2 \\
+qday19 & \(262{,}566\) & \(262{,}566\) & \(262{,}564\) & 2 \\
+qday20 & \(524{,}268\) & \(524{,}268\) & \(524{,}267\) & 1 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The following checks all had zero failures:
+\begin{itemize}
+  \item reconstruction of \(d\) from \((D,s,w)\);
+  \item reconstruction of \(d\) from
+        \((P,\delta_x^{P:D},s,w)\);
+  \item base relative-position closure;
+  \item doubled relative-motion closure;
+  \item shared-addition relative-motion closure.
+\end{itemize}
+The typed skips in Table~\ref{tab:closures} are infinity transitions where an
+affine difference is not defined.  They remain distinguished values in the
+fiber keys and are not counted as failures.
+
+\section{Interpretation}
+
+\subsection{Why the \(2^i\) argument does not apply}
+
+An \(i\)-bit projection partitions a set into bit-pattern classes and can
+leave many compatible scalar values.  The complete packet does not perform
+that projection.  It retains:
+\[
+\text{integer lift}+\text{field wrap}
++\text{relative point position}
++\text{homologous motion}.
+\]
+Equation~\eqref{eq:compiler} already gives a direct integer inverse when
+\((P,\delta_x^{P:D},s,w)\) is available.  The measured complete
+coordinate-free packet \(\mathcal C_d\) is likewise singleton on every
+control.  There is therefore no evidential basis in these data for replacing
+its scalar fiber by a \(2^i\)-sized family.
+
+\subsection{Information loss is visible and controlled}
+
+The audit also shows exactly where collisions enter:
+\begin{itemize}
+  \item discarding \(s\) merges consecutive invalid starting abscissas into
+        the same \(D\);
+  \item discarding \(w\) merges field-separated representatives when the
+        scalar interval crosses \(p\);
+  \item retaining only one relative displacement can leave isolated
+        geometric collisions;
+  \item retaining both homologous motions resolves every observed collision.
+\end{itemize}
+These are named, finite projection losses.  They are not intrinsic ambiguity
+of the full scalar-bearing construction.
+
+\section{Theorem and empirical boundary}
+
+\paragraph{Theorem.}
+Equations~\eqref{eq:lift}--\eqref{eq:compiler} prove that
+\((D,s,w)\) and \((P,\delta_x^{P:D},s,w)\) each have scalar fiber size one.
+This result is an integer identity and does not depend on a short curve
+equation.
+
+\paragraph{Exhaustive control evidence.}
+The normal motion \(\Delta P\), paired motion
+\((\Delta P,\Delta D)\), and complete coordinate-free packet
+\(\mathcal C_d\) each have maximum fiber size one across every finite
+qday17--20 state.
+
+\paragraph{Open proof obligation.}
+The observed injectivity of \(\Delta P\) alone, and hence of the selected
+coordinate-free motion construction on arbitrary curves, is not established
+by the control scan.  A general theorem must prove injectivity of the chosen
+homologous motion map or characterize its exceptional locus.  This open
+obligation does not affect the exact scalar compiler
+Equation~\eqref{eq:compiler}.
+
+\section{Conclusion}
+
+The complete \(P{:}D\) construction carries an integer scalar relationship,
+not merely a parity relation.  The only non-singleton fibers observed before
+completion are the explicit consequences of discarding lift, wrap, or motion
+information.  Once the complete packet is retained, every one of the
+\(982{,}584\) finite qday17--20 states is separated.
+
+\end{document}

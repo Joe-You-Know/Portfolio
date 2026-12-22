@@ -1,0 +1,1106 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs}
+\usepackage{booktabs,longtable,array,tabularx}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{cleveref}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,fit}
+\usepackage{listings}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{caption}
+\usepackage{float}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!45!black,
+  citecolor=blue!45!black,
+  urlcolor=blue!45!black,
+  pdftitle={Constructive Midpoint Scaling II: Public Center-Origin Attachment and Renormalization Carry Compression on secp256k1},
+  pdfauthor={Joseph Fredrickson}
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{Constructive Midpoint Scaling II}
+\fancyhead[R]{Joseph Fredrickson}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{14pt}
+
+\titleformat{\section}{\large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.6em}{}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{principle}[theorem]{Principle}
+\newtheorem{computational}[theorem]{Computational Result}
+
+\newcommand{\Fp}{\mathbb F_p}
+\newcommand{\Ocal}{\mathcal O}
+\newcommand{\remp}{\operatorname{rem}_p}
+\newcommand{\Chart}{\operatorname{Chart}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Kstate}{\mathfrak K}
+\newcommand{\Sstate}{\mathcal S}
+\newcommand{\Aamp}{\mathcal A}
+\newcommand{\Zjet}{\mathcal Z}
+\newcommand{\PiState}{\boldsymbol\Pi}
+\newcommand{\Aug}{\operatorname{Aug}}
+
+\title{\textbf{Constructive Midpoint Scaling II}\\[0.3em]
+\Large Public Center-Origin Attachment and Renormalization Carry Compression on secp256k1\\[0.2em]
+\large Structured-Loss Carriers, Adaptive Quotient Width, and Blind Bounded-Interval Audits}
+\author{Joseph Fredrickson\\Independent Researcher\\Orem, Utah, USA}
+\date{August 14, 2026\\\small Draft v0.1}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Constructive Midpoint Scaling I established a forward Mersenne quotient--remainder transport on secp256k1 under the assumption that an initial public carrier had already been attached. The present paper develops a public bounded-interval attachment layer and a structured representation of the information deliberately discarded during repeated scale change. The construction joins two previously separate ingredients. First, a public center seam
+\[
+C=[(n-1)/2]G,\qquad -C=C+G
+\]
+normalizes an arbitrary even-length public interval into two ordered center-origin rails and initializes the public channels $U_-=C-P$ and $U_+=C+P$. A W-free derivative-rhombus carry and synchronized reciprocal--remainder chart provide a non-telescoping public position packet $\Pi$. Second, each ordered public channel is augmented by a finite affine-cubic behavior carrier. At dyadic scale $j$, the fixed public anchor $T_j=-[2^j]G=(U_j,V_j)$ defines two signed gap lanes
+\[
+D_j=U_j-X,\qquad E_j=\eta_j-J,
+\]
+where $J=v_0H$ and $\eta_j=v_0V_j$. Coarse quotient cells of the $D$ and $E$ gaps are retained while their within-cell remainders are intentionally discarded.
+
+The exact renormalization law is affine:
+\[
+D_{j+1}=D_j+(U_{j+1}-U_j),\qquad
+E_{j+1}=E_j+(\eta_{j+1}-\eta_j).
+\]
+A public shell-crossing bound chooses the smallest provisional width $b_j\in\{4,5,6\}$ needed to keep the fresh behavior envelope bounded. The central result is the Renormalization Carry Compression Lemma. For a fixed cell width $W$, every later scale report queries the same discarded initial remainder by one public threshold. Consequently $k$ later scale reports yield at most $k+1$ realizable carry classes per lane, not $2^k$ independent carry histories. The complete carry history is therefore an ordered threshold rank requiring at most $\lceil\log_2(k+1)\rceil$ bits per lane.
+
+A sealed public-only secp256k1 experiment constructed the Section-8 center-origin state and the new adaptive carrier from the target point and interval without copying the planted scalar, center index, or rail label into the blind sandbox. On a complete audited population of 4,096 normalized positions, a heavily coarsened reciprocal packet $\Pi_4$ had maximum fiber 31 and the first adaptive $D/E$ packet had maximum fiber 8, while their join left only three doubletons. The single renormalization carry vector $(c_D^-,c_E^-)$ on the minus channel resolved all three, giving 4,096 distinct joined packets. This is a finite-population injectivity result, not a universal inverse theorem. The paper proves the public attachment and renormalization identities and isolates the remaining task: convert the attached bounded packet into a range-independent recursive index update without a population-compiled inverse map.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+\section{Purpose, relation to Paper I, and scope}
+
+Constructive Midpoint Scaling I develops a forward recursive Mersenne carrier for a scalar state that is already attached to a public curve carrier \cite{FredricksonCMSI}. Its central scope boundary is explicit: the forward transport is algebraically closed after attachment, while public recovery of the initial carrier is deferred.
+
+A separate center-origin construction supplies public isolation, a non-telescoping reciprocal packet, reflection/orientation transport, ordered center channels, and a terminal constructive-zero verifier \cite{FredricksonCenter}. That work also isolates a remaining problem: its exact center-channel theorem verifies a supplied dyadic path, but a range-independent local separator was not proved. The present paper joins these two lines by changing what a contraction step is required to preserve.
+
+The guiding principle is not that no information may be lost. Instead, discarded information is retained through a bounded law of future effect. A carrier class may represent many scalar positions. What is required is that its image under the next public scale change remain a small, algebraically characterized collection of fresh carrier classes.
+
+\begin{principle}[Structured loss]
+A lossy carrier is constructive when the distinctions it discards reappear under future transport only through a bounded, explicitly transported quotient, carry, shell, or boundary report. Loss is represented by the law governing its future effect, not by restoring the discarded state in full.
+\end{principle}
+
+\subsection{What is proved here}
+
+The paper proves the following exact statements.
+\begin{enumerate}[label=P\arabic*.]
+\item An even-length public scalar interval can be shifted onto the public center seam by one public group translation, after which the ordered center channels are constructed directly from the isolated target.
+\item The affine-cubic gap lanes $D_j,E_j$ renormalize by public anchor translation without moving the carrier point.
+\item Coarse quotient cells transport by one bounded normalization carry per lane at fixed width.
+\item The minimum provisional width can be selected from the transported carrier interval and the fresh shell cuts before renormalization.
+\item Successive fixed-width scale changes query one discarded remainder by public thresholds, so $k$ reports produce at most $k+1$ remainder classes per lane.
+\end{enumerate}
+
+\subsection{Computational statements}
+The following statements are finite audit results and are not promoted to universal theorems.
+\begin{enumerate}[label=C\arabic*.]
+\item On the complete audited 512-position normalized population, the first joined coarse reciprocal plus adaptive $D/E$ packet was injective.
+\item On the complete audited 4,096-position normalized population, the first joined packet had exactly three doubleton fibers and no larger fiber.
+\item On that 4,096-position population, the minus-channel carry vector from the first renormalization resolved all three doubletons.
+\item On larger carrier-only populations of 16,384 and 65,536 positions, cumulative public carry thresholds kept the observed maximum fibers at four without appending fresh full packets.
+\end{enumerate}
+
+\subsection{Non-claims}
+\begin{enumerate}[label=NC\arabic*.]
+\item Population injectivity of a public packet is not by itself an inverse formula from that packet to the scalar index.
+\item No unrestricted secp256k1 discrete-logarithm solution is proved here.
+\item No asymptotic complexity theorem is inferred from the 512-, 4,096-, 16,384-, or 65,536-position finite audits.
+\item The empirical one-bit resolver $c_D\oplus c_E$ observed for the three 4,096-position doubletons is not asserted as a general law. The principled retained object is the two-bit carry vector $(c_D,c_E)$.
+\item The present paper constructs and compresses a public bounded-interval carrier. A final formal bridge from this center-origin packet to every state variable of the Paper-I Mersenne carrier remains a separate closing step.
+\end{enumerate}
+
+\section{Curve, center seam, and public interval normalization}
+
+The secp256k1 curve is
+\[
+E:\quad y^2=x^3+7\pmod p,
+\]
+with prime subgroup order $n$ and standard generator $G$ \cite{SEC2}. Set
+\[
+\nu=\frac{n-1}{2},\qquad C=[\nu]G.
+\]
+Since $2\nu=n-1$,
+\[
+2C=-G,
+\]
+and
+\[
+-C=[\nu+1]G=C+G.
+\]
+Thus $C$ and $-C$ form adjacent scalar indices sharing one affine $x$-coordinate.
+
+Define the center-out rails
+\begin{equation}
+A_k=[\nu-k]G,\qquad B_k=[\nu+1+k]G=-A_k,
+\qquad 0\le k<\nu.
+\label{eq:center-rails}
+\end{equation}
+
+\subsection{Public normalization of an arbitrary even interval}
+
+Let the declared scalar interval be
+\[
+I=[L,L+2W-1]
+\]
+with $2W<n$. Let the hidden scalar be $d=L+i$, where $0\le i<2W$, and let
+\[
+P=[d]G.
+\]
+Define the public shift
+\begin{equation}
+\boxed{s=\nu-W+1-L}
+\label{eq:public-shift}
+\end{equation}
+and the normalized public point
+\begin{equation}
+\boxed{P_c=P+[s]G.}
+\label{eq:Pc}
+\end{equation}
+
+\begin{theorem}[Public center normalization]
+For $P=[L+i]G$ and $P_c$ defined by \eqref{eq:Pc},
+\[
+0\le i<W\quad\Longrightarrow\quad P_c=A_{W-1-i},
+\]
+while
+\[
+W\le i<2W\quad\Longrightarrow\quad P_c=B_{i-W}.
+\]
+The construction uses only $P,L,W,n,G$ and does not require the rail or center index.
+\end{theorem}
+
+\begin{proof}
+The shifted scalar is
+\[
+L+i+s=\nu-W+1+i.
+\]
+If $0\le i<W$, then
+\[
+\nu-W+1+i=\nu-(W-1-i),
+\]
+which is the scalar of $A_{W-1-i}$. If $i=W+j$, $0\le j<W$, then
+\[
+\nu-W+1+W+j=\nu+1+j,
+\]
+which is the scalar of $B_j$.
+\end{proof}
+
+\subsection{Ordered center channels}
+
+For any normalized public root $P_c$, define
+\begin{equation}
+\boxed{U_-=C-P_c,\qquad U_+=C+P_c.}
+\label{eq:center-channels}
+\end{equation}
+The center-origin channel theorem from \cite{FredricksonCenter} gives
+\begin{align}
+(U_-(A_k),U_+(A_k))&=([k]G,-[k+1]G),\label{eq:A-channels}\\
+(U_-(B_k),U_+(B_k))&=(-[k+1]G,[k]G),\label{eq:B-channels}
+\end{align}
+and in both cases
+\begin{equation}
+\boxed{U_-+U_+=-G.}
+\label{eq:channel-sum}
+\end{equation}
+The ordered pair carries both rail possibilities from the beginning. No external rail label is supplied.
+
+\section{Non-telescoping reciprocal packet and integrated public state}
+
+This section summarizes the upstream public packet required by the new carrier. The derivation is proved in detail in \cite{FredricksonCenter}; it is restated here to make the attachment pipeline self-contained.
+
+\subsection{W-free derivative rhombus}
+
+Let $\psi_n$ be the $n$-division polynomial and define the invariant derivative operator
+\[
+\mathcal D=2y\frac{d}{dx}.
+\]
+At a nonidentity subgroup point $P$, define the first derivative amplitude
+\[
+\Aamp(P)=\mathcal D\psi_n(P).
+\]
+The W-free derivative-rhombus identity states that for admissible $P,Q$,
+\begin{equation}
+\boxed{
+ n^2\Aamp(P+Q)\Aamp(P-Q)
+ (x(P)-x(Q))^{n^2}
+ +\Aamp(P)^2\Aamp(Q)^2=0
+}
+\label{eq:wfree-rhombus}
+\end{equation}
+in $\Fp$.
+
+Choose canonical representatives in $[0,p-1]$. For center-out endpoints, the two sides of \eqref{eq:wfree-rhombus} have the same field value. Retain their exact integer difference as
+\begin{equation}
+L_{k,t}=R_{k,t}+q_{k,t}p.
+\label{eq:rhombus-carry}
+\end{equation}
+The integer $q_{k,t}$ is the derivative-rhombus carry.
+
+\subsection{Synchronized reciprocal chart}
+
+Reduce synchronized carries at scales $t$ and $2t$ once:
+\[
+q_{k,t}=h_{k,t}p+r_{k,t},\qquad
+q_{k,2t}=h_{k,2t}p+r_{k,2t},
+\]
+where $0\le r_{k,t},r_{k,2t}<p$. Set
+\[
+x=r_{k,t},\qquad y=r_{k,2t}.
+\]
+For $y\ne0$, perform
+\[
+x=ay+s,\qquad 0\le s<y,
+\]
+and retain the inverse witness
+\[
+yv=1+\mu p.
+\]
+The reciprocal chart is
+\begin{equation}
+\boxed{\Pi_{k,t}=\Chart(x,y)=(a,s,v,\mu).}
+\label{eq:Pi-chart}
+\end{equation}
+It is exactly decodable because
+\[
+y=\frac{1+\mu p}{v},\qquad x=ay+s.
+\]
+An explicit $y=0$ mode retains $x$ instead.
+
+The same source derives an exact closed child-remainder law. If $r_L,r_R,r_P$ denote the left-child, right-child, and parent carry remainders, then
+\begin{equation}
+\boxed{
+r_R=\remp\big((\alpha r_P-j-\rho_Rr_L)\rho_L^{-1}\big),
+}
+\label{eq:closed-child-remainder}
+\end{equation}
+for public field coefficients $\alpha,j,\rho_L,\rho_R$ attached to the synchronized block. Equation \eqref{eq:closed-child-remainder} requires neither the large integer carries nor the hidden scalar index.
+
+\subsection{Integrated center-origin state}
+
+Let $a$ denote a boundary displacement and
+\[
+H_a=[a]G.
+\]
+Define
+\begin{equation}
+D_-=U_--H_a,\qquad D_+=U_+-H_a.
+\label{eq:center-boundary}
+\end{equation}
+Then
+\begin{equation}
+D_-+H_a=U_-,\qquad D_++H_a=U_+.
+\label{eq:center-invariants}
+\end{equation}
+The integrated public state is
+\begin{equation}
+\boxed{
+\Sstate_{a,t}(P_c)=\big(\Pi_{a,t},H_a,D_-,D_+\big).
+}
+\label{eq:section8-state}
+\end{equation}
+At the correct terminal center index, exactly one of $D_-,D_+$ equals $\Ocal$; every false bounded terminal index leaves both nonzero \cite{FredricksonCenter}.
+
+The earlier construction used \eqref{eq:section8-state} primarily as a path certificate. The purpose of the next sections is to attach a bounded structured-loss packet directly to the public channels and to transport that packet without requiring a unique local exact-position decision.
+
+\section{Affine-cubic behavior carrier on a public channel}
+
+Fix the reference scalar
+\[
+v_0=y(G).
+\]
+For any public affine carrier point
+\[
+R=(X,H),
+\]
+define the affine-cubic coordinate and fixed-reference lift
+\begin{equation}
+Y=X^3+7\pmod p,\qquad J=v_0H\pmod p.
+\label{eq:YJ}
+\end{equation}
+This is the same fixed-reference philosophy used in Paper I, but here it is attached to the two public center channels rather than to a preattached Mersenne remainder state \cite{FredricksonCMSI}.
+
+\subsection{Dyadic public transport anchors}
+
+At scale $j\ge1$, define the fixed public anchor
+\begin{equation}
+\boxed{T_j=-[2^j]G=(U_j,V_j).}
+\label{eq:Tj}
+\end{equation}
+Let
+\begin{equation}
+C_j=U_j^3+7\pmod p,\qquad \eta_j=v_0V_j\pmod p.
+\label{eq:Ceta}
+\end{equation}
+The carrier point $R$ does not move when $j$ changes. Only the public anchor changes.
+
+\begin{definition}[Signed gap lanes]
+For a fixed public channel point $R=(X,H)$ define
+\begin{equation}
+\boxed{D_j=U_j-X,\qquad E_j=\eta_j-J,}
+\label{eq:DE-gaps}
+\end{equation}
+where $U_j,X,\eta_j,J$ use canonical representatives in $[0,p-1]$ and $D_j,E_j$ are ordinary signed integer differences.
+\end{definition}
+
+\subsection{Finite local behavior report}
+
+The fixed translation formulas of Paper I contain the denominator gap and two cubic shell expressions. At scale $j$, define
+\begin{align}
+\delta_{D,j}&=\ind[D_j<0],\label{eq:deltaD}\\
+\delta_{E,j}&=\ind[E_j<0],\label{eq:deltaE}\\
+\alpha_j&=\left\lfloor\frac{C_j+21+3U_j^2X}{p^3}\right\rfloor,\label{eq:alpha}\\
+\beta_j&=\left\lfloor\frac{Y+21+3U_jX^2}{p^3}\right\rfloor.\label{eq:beta}
+\end{align}
+The local behavior class is
+\begin{equation}
+\boxed{\chi_j(R)=(\delta_{D,j},\delta_{E,j},\alpha_j,\beta_j).}
+\label{eq:chi}
+\end{equation}
+The class is a report of the current carrier geometry. It is not a validity bit and is not required to determine the next class by itself.
+
+\begin{remark}
+On the tested secp256k1 scales, only a small subset of the formally possible tuples occurs. Earlier audits found between four and eight recurring local classes depending on the dyadic anchor. The finite alphabet is empirical at this stage; the renormalization identities below do not require a global eight-state automaton.
+\end{remark}
+
+\section{Coarse quotient cells and adaptive carrier width}
+
+The signed gap range is
+\[
+-(p-1)\le D_j,E_j\le p-1.
+\]
+Let
+\[
+B=p-1
+\]
+and shift each signed gap into
+\[
+0\le z\le 2p-2.
+\]
+For $b$ retained quotient bits define
+\begin{equation}
+\boxed{
+W_b=\left\lceil\frac{2p-1}{2^b}\right\rceil.
+}
+\label{eq:Wb}
+\end{equation}
+A coarse cell index is
+\begin{equation}
+q_D^{(b)}=\left\lfloor\frac{D_j+B}{W_b}\right\rfloor,
+\qquad
+q_E^{(b)}=\left\lfloor\frac{E_j+B}{W_b}\right\rfloor.
+\label{eq:qDE}
+\end{equation}
+The within-cell remainders are deliberately not retained in the provisional packet.
+
+\subsection{Fresh shell cuts}
+
+At the next scale $j+1$, abbreviate
+\[
+U'=U_{j+1},\quad C'=C_{j+1},\quad \eta'=\eta_{j+1}.
+\]
+The fresh $D$-sign cut is
+\[
+c_D=0.
+\]
+The $\alpha$ shell changes when
+\[
+C'+21+3U'^2X\ge p^3.
+\]
+Define
+\begin{equation}
+X_\alpha=\left\lceil\frac{p^3-C'-21}{3U'^2}\right\rceil
+\label{eq:Xalpha}
+\end{equation}
+when this lies in $[0,p)$, and the corresponding gap cut
+\begin{equation}
+\boxed{c_\alpha=U'-X_\alpha+1.}
+\label{eq:calpha}
+\end{equation}
+For the $\beta$ shell define
+\begin{equation}
+X_\beta=\min\left\{x\in[0,p-1]:
+(x^3+7\bmod p)+21+3U'x^2\ge p^3\right\}
+\label{eq:Xbeta}
+\end{equation}
+when the set is nonempty, and
+\begin{equation}
+\boxed{c_\beta=U'-X_\beta+1.}
+\label{eq:cbeta}
+\end{equation}
+Inactive cuts are omitted. Thus
+\begin{equation}
+\mathcal B_D^{(j+1)}=\{0,c_\alpha,c_\beta\}_{\rm active},
+\qquad
+\mathcal B_E^{(j+1)}=\{0\}.
+\label{eq:boundary-sets}
+\end{equation}
+
+\subsection{Pre-renormalization envelope bound}
+
+Suppose the current coarse cells imply intervals
+\[
+D_j\in I_D=[L_D,U_D],\qquad E_j\in I_E=[L_E,U_E].
+\]
+Let
+\[
+\Delta U_j=U_{j+1}-U_j,
+\qquad
+\Delta\eta_j=\eta_{j+1}-\eta_j.
+\]
+Translate the whole intervals:
+\begin{align}
+I_D^+&=[L_D+\Delta U_j,U_D+\Delta U_j],\label{eq:IDplus}\\
+I_E^+&=[L_E+\Delta\eta_j,U_E+\Delta\eta_j].\label{eq:IEplus}
+\end{align}
+Define
+\begin{align}
+k_D(b)&=\#\{c\in\mathcal B_D^{(j+1)}:L_D^+(b)<c\le U_D^+(b)\},\label{eq:kD}\\
+k_E(b)&=\ind[L_E^+(b)<0\le U_E^+(b)].\label{eq:kE}
+\end{align}
+Then the number of fresh shell cells touched by the transported coarse rectangle is bounded by
+\begin{equation}
+\boxed{
+\mu_j(b)=(1+k_D(b))(1+k_E(b)).
+}
+\label{eq:mu}
+\end{equation}
+
+\begin{proposition}[Adaptive quotient width]
+Fix a shell-envelope budget $\mu_\star$. The carrier may choose
+\begin{equation}
+\boxed{
+b_j=\min\{b\in\{4,5,6\}:\mu_j(b)\le\mu_\star\}.
+}
+\label{eq:adaptive-b}
+\end{equation}
+If no $b\le6$ meets the budget, retain $b_j=6$ together with one explicit boundary-side refinement $\epsilon_{\partial,j}$ for the offending cut.
+\end{proposition}
+
+\begin{proof}
+For each $b$, the current quotient values determine $I_D,I_E$ exactly as coarse integer intervals. Equations \eqref{eq:IDplus}--\eqref{eq:IEplus} transport those intervals without evaluating any member separately. Every crossed $D$ cut increases the number of touched $D$ shell regions by at most one; the sole $E$ cut doubles the number of $E$ regions only when it lies inside the transported $E$ interval. Their Cartesian product gives \eqref{eq:mu}. Choosing the minimum tested width satisfying the budget is therefore constructive from public interval endpoints and fresh public shell cuts.
+\end{proof}
+
+The provisional per-channel packet is
+\begin{equation}
+\boxed{
+\Kstate_j(R)=
+\big(\chi_j,b_j,q_{D,j},q_{E,j},\epsilon_{\partial,j}\big).
+}
+\label{eq:Kj}
+\end{equation}
+At the identity channel $R=\Ocal$, the implementation retains an explicit finite identity mode rather than forcing affine gap reconstruction.
+
+\section{Exact renormalization map}
+
+The key simplification is that the carrier point $R=(X,H)$ does not change when the scale changes. Only the public dyadic anchor $T_j$ changes.
+
+\begin{theorem}[Exact gap renormalization]
+For the same carrier point $R$ at consecutive scales,
+\begin{equation}
+\boxed{D_{j+1}=D_j+\Delta U_j,}
+\label{eq:Drenorm}
+\end{equation}
+\begin{equation}
+\boxed{E_{j+1}=E_j+\Delta\eta_j.}
+\label{eq:Erenorm}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+By definition,
+\[
+D_{j+1}=U_{j+1}-X=(U_j-X)+(U_{j+1}-U_j)=D_j+\Delta U_j.
+\]
+The $E$ identity is identical with $\eta$ and $J$ in place of $U$ and $X$.
+\end{proof}
+
+Thus the fresh sign reports may be read directly as shifted thresholds on the old gaps:
+\begin{align}
+\delta_{D,j+1}&=\ind[D_j<U_j-U_{j+1}],\label{eq:newdeltaD}\\
+\delta_{E,j+1}&=\ind[E_j<\eta_j-\eta_{j+1}].\label{eq:newdeltaE}
+\end{align}
+The cubic shell reports are likewise functions of $D_j$ because
+\[
+X=U_j-D_j.
+\]
+This explains why the coarse class $\chi_j$ alone need not determine $\chi_{j+1}$: a whole old shell region can overlap more than one shifted fresh shell.
+
+\subsection{Fixed-width quotient transport}
+
+Fix one coarse width $W$. For either lane $L\in\{D,E\}$, shift to a nonnegative coordinate and write
+\begin{equation}
+\widehat L_j=q_{L,j}W+r_{L,j},\qquad 0\le r_{L,j}<W.
+\label{eq:Lqr}
+\end{equation}
+Write the public anchor shift as
+\begin{equation}
+\Delta_{L,j}=s_{L,j}W+t_{L,j},\qquad 0\le t_{L,j}<W.
+\label{eq:Deltaqr}
+\end{equation}
+Then
+\begin{equation}
+\boxed{
+c_{L,j}=\left\lfloor\frac{r_{L,j}+t_{L,j}}{W}\right\rfloor\in\{0,1\},
+}
+\label{eq:carry-one-step}
+\end{equation}
+\begin{equation}
+\boxed{q_{L,j+1}=q_{L,j}+s_{L,j}+c_{L,j},}
+\label{eq:q-one-step}
+\end{equation}
+and
+\begin{equation}
+\boxed{r_{L,j+1}=r_{L,j}+t_{L,j}-c_{L,j}W.}
+\label{eq:r-one-step}
+\end{equation}
+The discarded within-cell remainder therefore affects the fresh quotient through one bounded carry bit.
+
+\section{Renormalization Carry Compression}
+
+The one-step law is useful, but its composition is the central structural result.
+
+\begin{lemma}[Renormalization Carry Compression]
+\label{lem:RCC}
+Fix a carrier lane $L$ and a quotient-cell width $W>0$. At the initial scale write
+\begin{equation}
+\widehat L_1=q_1W+r_1,
+\qquad 0\le r_1<W,
+\label{eq:RCC-start}
+\end{equation}
+where $r_1$ is deliberately discarded from the retained carrier packet.
+
+Let $A_m$ be the public anchor coordinate for lane $L$ at scale $m$ ($A_m=U_m$ for the $D$ lane and $A_m=\eta_m$ for the $E$ lane). Since renormalization changes only the public anchor,
+\[
+L_m=L_1+(A_m-A_1).
+\]
+For each later scale write the cumulative public anchor displacement as
+\begin{equation}
+A_m-A_1=S_mW+T_m,
+\qquad 0\le T_m<W.
+\label{eq:RCC-shift}
+\end{equation}
+Then
+\begin{equation}
+\boxed{q_m=q_1+S_m+c_m,}
+\label{eq:RCC-q}
+\end{equation}
+where
+\begin{equation}
+\boxed{
+c_m=
+\left\lfloor\frac{r_1+T_m}{W}\right\rfloor
+=\ind[r_1\ge W-T_m]
+\in\{0,1\}.
+}
+\label{eq:RCC-c}
+\end{equation}
+Consequently, $k$ later scale reports yield at most $k+1$ realizable carry classes for the lane, rather than $2^k$ unconstrained binary carry histories.
+\end{lemma}
+
+\begin{proof}
+Substitute \eqref{eq:RCC-start} and \eqref{eq:RCC-shift}:
+\[
+\widehat L_m
+=q_1W+r_1+S_mW+T_m
+=(q_1+S_m)W+(r_1+T_m).
+\]
+Since $0\le r_1,T_m<W$,
+\[
+0\le r_1+T_m<2W,
+\]
+so at most one normalization carry is required, proving \eqref{eq:RCC-q}. The carry is one exactly when
+\[
+r_1+T_m\ge W,
+\]
+which is \eqref{eq:RCC-c}.
+
+Now define the public threshold
+\begin{equation}
+\theta_m=W-T_m.
+\label{eq:theta}
+\end{equation}
+Every later carry is the predicate
+\[
+c_m=\ind[r_1\ge\theta_m]
+\]
+on the same hidden quantity $r_1$. If the $h\le k$ distinct thresholds are sorted as
+\[
+\theta_{(1)}<\cdots<\theta_{(h)},
+\]
+they partition $[0,W)$ into at most $h+1\le k+1$ intervals. All carry predicates are constant inside each interval. Hence there are at most $k+1$ realizable carry words.
+\end{proof}
+
+\begin{corollary}[Carry history is a threshold rank]
+Let
+\begin{equation}
+\boxed{
+\rho_k(r_1)=\#\{\theta_m:\theta_m\le r_1\}.
+}
+\label{eq:rho-rank}
+\end{equation}
+After the public thresholds are sorted, $\rho_k$ determines the realizable carry report. Therefore one lane requires at most
+\begin{equation}
+\boxed{\lceil\log_2(k+1)\rceil}
+\label{eq:rank-bits}
+\end{equation}
+bits of threshold-rank state after $k$ later scale reports.
+\end{corollary}
+
+\begin{corollary}[Interval-refinement form]
+After processing some public thresholds, the discarded remainder need not be restored. It is enough to retain the unique threshold interval
+\[
+r_1\in[\theta_{(a)},\theta_{(a+1)})
+\]
+containing it. A new public threshold either leaves this interval unchanged or splits it into two children. Hence if $N_k$ is the number of possible remainder subclasses after $k$ reports,
+\begin{equation}
+\boxed{N_{k+1}\le N_k+1,}
+\label{eq:linear-refinement}
+\end{equation}
+not $N_{k+1}\le2N_k$.
+\end{corollary}
+
+\begin{corollary}[Two-lane bound]
+For independent $D$- and $E$-lane threshold ranks, a crude Cartesian upper bound after $k$ reports is
+\begin{equation}
+\boxed{N_{DE}(k)\le(k+1)^2,}
+\label{eq:two-lane-bound}
+\end{equation}
+in place of the unconstrained two-bit-per-scale bound $4^k$.
+\end{corollary}
+
+\subsection{Adaptive-width extension}
+
+If the quotient width changes from $W_j$ to $W_{j+1}$, write
+\[
+\widehat L_j=q_jW_j+r_j,
+\qquad 0\le r_j<W_j,
+\]
+and divide the public affine term relative to the next width:
+\begin{equation}
+q_jW_j+\Delta_{L,j}=s_jW_{j+1}+t_j,
+\qquad 0\le t_j<W_{j+1}.
+\label{eq:adaptive-shift}
+\end{equation}
+Then
+\begin{equation}
+\boxed{
+q_{j+1}=s_j+\kappa_j,
+\qquad
+\kappa_j=\left\lfloor\frac{r_j+t_j}{W_{j+1}}\right\rfloor,
+}
+\label{eq:kappa}
+\end{equation}
+with
+\begin{equation}
+\boxed{
+0\le\kappa_j\le\left\lceil\frac{W_j}{W_{j+1}}\right\rceil.
+}
+\label{eq:kappa-bound}
+\end{equation}
+Thus adaptive refinement replaces a binary carry by another bounded finite renormalization digit; it does not expose the discarded remainder.
+
+\section{The augmented public attachment packet}
+
+For a normalized public target $P_c$, construct the ordered center channels $U_-,U_+$ and the reciprocal packet $\Pi$ from the isolated target. Attach the first adaptive behavior packet to each ordered channel:
+\[
+\Kstate_1^-:=\Kstate_1(U_-),\qquad
+\Kstate_1^+:=\Kstate_1(U_+).
+\]
+Let $\Pi_4$ denote the deliberately coarsened reciprocal fingerprint used in the finite blind audits: four-bit bins for the synchronized carry remainders together with a coarse chart-position report. The first augmented packet is
+\begin{equation}
+\boxed{
+\Aug_1(P_c)
+=
+\big(\Pi_4(P_c),\Kstate_1^-,\Kstate_1^+\big).
+}
+\label{eq:aug1}
+\end{equation}
+
+The persistent structured-loss form does not require appending a complete fresh $\Kstate_j$ at every scale. By \cref{lem:RCC}, later scale effects can be represented by the threshold ranks of the initially discarded remainders. A compact persistent packet is therefore
+\begin{equation}
+\boxed{
+\mathscr C_m=
+\big(\Pi_4,\Kstate_1^-,\Kstate_1^+,
+\rho_D^-,\rho_E^-,\rho_D^+,\rho_E^+\big).
+}
+\label{eq:persistent-packet}
+\end{equation}
+The ranks are refined only when a new public threshold crosses the currently retained remainder interval.
+
+\section{The three doubletons and the one-step separator}
+
+The complete 4,096-position audit of \eqref{eq:aug1} produced 4,093 distinct classes: 4,090 singletons and exactly three doubletons. Their audit-position labels were
+\begin{equation}
+\boxed{
+(313,2422),\qquad(857,1096),\qquad(2144,4023).
+}
+\label{eq:doubletons}
+\end{equation}
+These labels are used only by the external population validator; they are not present in the blind target packet constructor.
+
+At the first renormalization $j=1\to2$ with four-bit width
+\[
+W=W_4,
+\]
+the minus-channel public anchor shifts satisfy
+\begin{align}
+\Delta U_1&=s_DW+t_D, &s_D&=0,
+&\frac{t_D}{W}&\approx0.955000097857010,\label{eq:doubleton-D-shift}\\
+\Delta\eta_1&=s_EW+t_E, &s_E&=3,
+&\frac{t_E}{W}&\approx0.122421176200083.\label{eq:doubleton-E-shift}
+\end{align}
+Therefore the carry thresholds are
+\begin{align}
+\frac{W-t_D}{W}&\approx0.044999902142990,\label{eq:Dthreshold-num}\\
+\frac{W-t_E}{W}&\approx0.877578823799917.\label{eq:Ethreshold-num}
+\end{align}
+
+\begin{table}[H]
+\centering
+\caption{The three $\Aug_1$ doubletons and the decisive minus-channel renormalization carry. The listed $r/W$ values are external audit diagnostics; the retained carrier uses only the resulting bounded carry.}
+\label{tab:doubletons}
+\small
+\begin{tabular}{@{}c c c c c c c@{}}
+\toprule
+pair & member & $(q_{D,1}^-,q_{E,1}^-)$ & $r_D/W$ & $r_E/W$ & $(c_D^-,c_E^-)$ & $(q_{D,2}^-,q_{E,2}^-)$\\
+\midrule
+313/2422 & 313  & (12,1) & 0.123235 & 0.274767 & (1,0) & (13,4)\\
+          & 2422 & (12,1) & 0.930246 & 0.993256 & (1,1) & (13,5)\\
+\addlinespace
+857/1096 & 857  & (10,5) & 0.130506 & 0.308343 & (1,0) & (11,8)\\
+          & 1096 & (10,5) & 0.017049 & 0.531558 & (0,0) & (10,8)\\
+\addlinespace
+2144/4023 & 2144 & (9,7) & 0.131288 & 0.045261 & (1,0) & (10,10)\\
+           & 4023 & (9,7) & 0.036061 & 0.130433 & (0,0) & (9,10)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For the first pair, only $c_E^-$ differs. For the other two, only $c_D^-$ differs. The fresh local behavior class $\chi_2^-$, adaptive width, and boundary-overflow flag agree within each pair. Thus the complete second fresh packet is not the minimal new datum for this obstruction set.
+
+\begin{computational}[Minimal principled separator on the 4,096-position audit]
+Appending only the minus-channel carry vector
+\[
+\boxed{(c_D^-,c_E^-)}
+\]
+to $\Aug_1$ produced 4,096 distinct population classes. Appending $c_D^-$ alone left the pair $(313,2422)$; appending $c_E^-$ alone left the other two pairs. For this finite obstruction set, $c_D^-\oplus c_E^-$ also happened to separate all three pairs, but no general XOR law is asserted.
+\end{computational}
+
+This audit isolates the exact role of the second scale: it does not contribute an unrelated new coordinate. It asks whether the previously discarded first-cell remainder crossed a public renormalization threshold.
+
+\section{Sealed blind public-attachment audit}
+
+\subsection{Protocol}
+
+The blind target constructor receives only public curve parameters, the public point, and the declared interval. For an even-length interval it performs:
+\begin{enumerate}
+\item the public center shift \eqref{eq:public-shift}--\eqref{eq:Pc};
+\item the public center channels \eqref{eq:center-channels};
+\item direct division-polynomial derivative-amplitude evaluation at the isolated target;
+\item W-free rhombus carries at the public scales used by $\Pi$;
+\item the coarsened reciprocal packet $\Pi_4$;
+\item adaptive $D/E$ packets on both ordered center channels.
+\end{enumerate}
+
+The secret scalar, center index, and rail label are stored separately and are not copied into the blind sandbox. The decoder rejects secret-like input keys. An external validator may read the secret vault after the blind run only for correctness scoring. Population enumeration is likewise external and is used only to measure packet fibers; it does not construct the target packet.
+
+\subsection{Complete 512-position control}
+
+On the complete normalized population of 512 positions, the observed packet statistics were:
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+packet & distinct classes & maximum fiber\\
+\midrule
+coarse $\Pi_4$ & 291 & 6\\
+$D/E$ depth 1 & 470 & 3\\
+$D/E$ depth 3 & 503 & 2\\
+$D/E$ depth 6 & 512 & 1\\
+$\Pi_4 + D/E$ depth 1 & \textbf{512} & \textbf{1}\\
+\bottomrule
+\end{tabular}
+\end{center}
+Neither coarsened component was independently injective, while their first join was injective on the complete audited population.
+
+\subsection{Complete 4,096-position control}
+
+The 4,096-position audit used the same public packet architecture. Twelve hidden targets included both rails, interval endpoints, and center-seam cases. The blind construction completed all twelve with zero secret-access failures, and the external validator reported zero algebraic mismatches.
+
+\begin{table}[H]
+\centering
+\caption{Population-wide packet fibers on the complete audited 4,096-position normalized interval.}
+\label{tab:4096-fibers}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+packet & classes & max fiber & singleton classes\\
+\midrule
+coarse $\Pi_4$ & 584 & 31 & 78\\
+exact $\Pi$ control & 4096 & 1 & 4096\\
+$D/E$ depth 1 & 3085 & 8 & 2326\\
+$D/E$ depth 2 & 3659 & 5 & 3290\\
+$D/E$ depth 3 & 4031 & 3 & 3970\\
+$D/E$ depth 6 & 4093 & 2 & 4090\\
+$\Pi_4 + D/E$ depth 1 & \textbf{4093} & \textbf{2} & \textbf{4090}\\
+$\Pi_4 + D/E$ depth 2 & \textbf{4096} & \textbf{1} & \textbf{4096}\\
+$\Pi_4 + D/E$ depth 1 $+(c_D^-,c_E^-)$ & \textbf{4096} & \textbf{1} & \textbf{4096}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+All twelve hidden targets happened to be singleton under the first augmented packet, but the complete population check is stronger: exactly three doubleton classes remained. The one-step minus-channel carry vector resolved those three without appending a complete second fresh behavior packet.
+
+\subsection{Carrier-only widening audit}
+
+To isolate the renormalization mechanism from the reciprocal packet, a separate audit retained the first $D/E$ packet and applied the seven public cumulative carry-threshold comparisons on both channels, without adding $\Pi_4$.
+
+\begin{table}[H]
+\centering
+\caption{Carrier-only widening audit. The larger populations are not blind scalar-recovery claims; they measure the fiber behavior of the threshold-renormalized $D/E$ carrier.}
+\label{tab:widening}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+population & initial $D/E_1$ max fiber & final max fiber & final average fiber\\
+\midrule
+4096 & 8 & 2 & 1.001467\\
+16384 & 12 & 4 & 1.003123\\
+65536 & 34 & 4 & 1.015417\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+These measurements are consistent with the structural claim of \cref{lem:RCC}: repeated scale changes do not produce independent carry histories. They refine the position of one discarded remainder among public thresholds.
+
+\section{Adaptive-width audit}
+
+The adaptive rule \eqref{eq:adaptive-b} was tested with two envelope budgets.
+
+For the loose budget $\mu_\star=4$, all 49,164 tested packets at each of seven transitions selected the default four-bit width. For the tighter budget $\mu_\star=2$, four bits still handled approximately 97--98.5\% of packets per transition; a fifth bit handled most of the remainder, a sixth bit handled most of what remained, and only about 0.1--0.2\% of packets still required an explicit boundary-side refinement after six bits.
+
+\begin{table}[H]
+\centering
+\caption{Tight-budget adaptive width selection in the audit. Percentages are rounded from the recorded packet counts.}
+\label{tab:adaptive-width}
+\small
+\begin{tabular}{@{}c r r r r@{}}
+\toprule
+transition & $b=4$ & $b=5$ & $b=6$ & boundary split after 6\\
+\midrule
+1$\to$2 & 96.91\% & 2.35\% & 0.74\% & 0.20\%\\
+2$\to$3 & 96.96\% & 2.30\% & 0.74\% & 0.21\%\\
+3$\to$4 & 98.50\% & 1.14\% & 0.36\% & 0.09\%\\
+4$\to$5 & 96.83\% & 2.40\% & 0.77\% & 0.21\%\\
+5$\to$6 & 98.43\% & 1.16\% & 0.41\% & 0.09\%\\
+6$\to$7 & 98.02\% & 1.21\% & 0.77\% & 0.19\%\\
+7$\to$8 & 98.53\% & 0.74\% & 0.73\% & 0.18\%\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The width therefore behaves as a local geometric resource rather than a global scalar-bit parameter. Precision is increased only when the transported coarse interval would otherwise cross too many fresh shell boundaries.
+
+\section{Public threshold orders on secp256k1}
+
+For the fixed four-bit width used in the recursive carry audit, the cumulative $D$-lane thresholds from scale 1 were observed in the following order:
+\begin{center}
+\begin{tabular}{@{}cr@{}}
+\toprule
+cumulative scale & $\theta_D/W$\\
+\midrule
+1$\to$2 & 0.044999902142990\\
+1$\to$8 & 0.109661762014396\\
+1$\to$6 & 0.214934468420966\\
+1$\to$7 & 0.531892627933701\\
+1$\to$5 & 0.594103688273886\\
+1$\to$3 & 0.719067429928239\\
+1$\to$4 & 0.998619557447878\\
+\bottomrule
+\end{tabular}
+\qquad
+\begin{tabular}{@{}cr@{}}
+\toprule
+cumulative scale & $\theta_E/W$\\
+\midrule
+1$\to$7 & 0.247564385733808\\
+1$\to$3 & 0.280823414672587\\
+1$\to$5 & 0.506285614148064\\
+1$\to$4 & 0.576873358115584\\
+1$\to$2 & 0.877578823799917\\
+1$\to$6 & 0.896797171333928\\
+1$\to$8 & 0.918197038470345\\
+\bottomrule
+\end{tabular}
+\end{center}
+Seven later scales therefore require at most eight remainder intervals, or three bits of threshold rank, per lane. The numeric order is curve- and anchor-specific; the $k+1$ bound of \cref{lem:RCC} is not.
+
+\section{Reference public packet constructor}
+
+The following pseudocode summarizes the architecture actually tested. It constructs the public packet; it does not consult an interval population to invert that packet.
+
+\begin{lstlisting}[language=Python,basicstyle=\ttfamily\small,frame=single,caption={Public center-origin attachment with structured-loss carrier.}]
+def attach_public_packet(P, L, U):
+    # inclusive interval, required even population
+    Npop = U - L + 1
+    assert Npop % 2 == 0
+    W = Npop // 2
+
+    nu = (n - 1) // 2
+    C  = scalar_mul(nu, G)
+    s  = nu - W + 1 - L
+    Pc = P + scalar_mul(s, G)
+
+    Uminus = C - Pc
+    Uplus  = C + Pc
+    assert Uminus + Uplus == -G
+
+    Pi = reciprocal_packet_from_isolated_point(Pc)
+    Pi4 = coarse_reciprocal_packet(Pi, bits=4)
+
+    Kminus = adaptive_DE_packet(Uminus, scale=1)
+    Kplus  = adaptive_DE_packet(Uplus,  scale=1)
+
+    return (Pi4, Kminus, Kplus)
+\end{lstlisting}
+
+When later separation is required, the packet need not append a complete new $D/E$ state. For each lane, compute the next public threshold from the cumulative anchor displacement and refine the threshold-rank interval. In the 4,096-position audit, the first minus-channel carry vector already removed the only three collisions of the first augmented packet.
+
+\section{Interpretation}
+
+\subsection{Why this is not candidate pruning}
+
+The two center channels are both present from public initialization. The behavior classes $\chi_j$ are not labels for ``correct'' and ``incorrect'' paths. Coarse quotient cells intentionally identify many exact gap values. Renormalization then transports the class as a whole. If a discarded within-cell remainder matters later, it reappears as a bounded carry or threshold-rank refinement.
+
+Thus the state evolution has the form
+\[
+\boxed{
+\text{distinguish}
+\;\to\;
+\text{transport}
+\;\to\;
+\text{discard fine remainder}
+\;\to\;
+\text{retain threshold rank}
+\;\to\;
+\text{renormalize}.
+}
+\]
+It is not defined as an expanding tree followed by deletion of invalid leaves.
+
+\subsection{Why the $k+1$ law matters}
+
+If each scale contributed an independent carry bit, one lane would have $2^k$ possible carry histories after $k$ scales. The Renormalization Carry Compression Lemma proves that fixed-width reports are nested threshold questions about one discarded remainder. The correct growth law is at most
+\[
+k+1.
+\]
+For the two $D/E$ lanes, the crude product bound is $(k+1)^2$, and the reciprocal packet, shell class, and coupling between the ordered center channels can reduce the realized fiber further.
+
+The three 4,096-position doubletons illustrate the mechanism directly. The first packet did not need a second independent geometric coordinate. It needed only to know on which side of one public threshold the already discarded remainder lay.
+
+\subsection{Relationship to constructive quotient discipline}
+
+A quotient carrier is safe only for operations proved compatible with its discarded fiber \cite{FredricksonPCL,FredricksonPCA}. Here the compatibility statement is explicit: the future effect of the discarded remainder is the bounded carry \eqref{eq:RCC-c}, and repeated future effects are ordered threshold predicates on that same remainder. The paper therefore does not equate a quotient report with the underlying exact gap. It proves the law by which the missing remainder can matter later.
+
+\section{Remaining formal work}
+
+The present draft closes public packet construction and the local renormalization law more tightly than the earlier candidate-path formulation, but several steps remain before a full inversion theorem could be stated.
+
+\begin{enumerate}
+\item \textbf{Range-independent inverse of the attached packet.} The finite audits show that the joined public packet can be singleton on complete bounded populations. A constructive formula that maps the packet directly to the next center index/fiber, without a population-compiled inverse table, is still required.
+\item \textbf{Uniform shell-alphabet bounds.} The observed local alphabets remain small on the tested secp256k1 scales, but a global theorem bounding the active cubic shell cuts has not yet been proved.
+\item \textbf{General adaptive-width theorem.} The envelope rule is exact once the fresh shell cuts are known. A global bound on how often $b>4$ or an explicit asymptotic storage theorem remains open.
+\item \textbf{Bridge to the complete Paper-I Mersenne state.} The present center-origin packet is a public bounded-interval attachment state. A final formal identification of the exact fields required to initialize every Paper-I Mersenne transport variable remains to be written.
+\item \textbf{Blind end-to-end recursion.} The next decisive experiment should run only the public packet and recursive threshold-rank updates, produce a bounded final scalar fiber without a population validator, and then use exact scalar multiplication only as the final external check.
+\end{enumerate}
+
+\section{Conclusion}
+
+The construction developed here changes the attachment problem from exact-state preservation to controlled structured loss. A public bounded interval is shifted onto the secp256k1 center seam, where two ordered center channels and a non-telescoping reciprocal packet are initialized from the isolated target. Each channel receives a finite affine-cubic behavior carrier with coarse signed gap quotients. Scale change moves only the public anchor, giving the exact affine renormalization
+\[
+D_{j+1}=D_j+\Delta U_j,\qquad
+E_{j+1}=E_j+\Delta\eta_j.
+\]
+The deliberately discarded within-cell remainders affect the next quotient only through bounded normalization carries.
+
+The central structural lemma shows that repeated scale changes do not interrogate independent hidden bits. They compare one discarded remainder with a sequence of public thresholds. Accordingly, $k$ later scale reports yield at most $k+1$ remainder classes per lane and can be represented by an ordered threshold rank. The finite blind audits support the practical strength of this representation: on the complete 4,096-position normalized population, the first coarsened reciprocal plus adaptive $D/E$ packet left only three doubletons, and one minus-channel renormalization carry vector resolved all three.
+
+These results do not yet constitute a general discrete-logarithm inversion theorem. They do, however, supply the missing algebraic explanation for why a lossy public carrier can remain small under repeated scale change: the loss is not erased and later rediscovered by search; it is retained through a bounded law of change.
+
+\appendix
+\section{Audit artifact map}
+
+The draft is accompanied by the following implementation and report artifacts used in the stated finite audits:
+\begin{itemize}[leftmargin=2em]
+\item \texttt{paper2\_section8\_augmented\_blind\_decoder.py}
+\item \texttt{paper2\_section8\_augmented\_public\_cases\_w4096.json}
+\item \texttt{paper2\_section8\_augmented\_validation\_w4096.json}
+\item \texttt{paper2\_validate\_section8\_augmented\_blind\_w4096.py}
+\item \texttt{paper2\_aug1\_doubleton\_obstruction\_report.json}
+\item \texttt{paper2\_aug1\_doubleton\_obstruction\_derivation.md}
+\item \texttt{paper2\_adaptive\_width\_rule.py}
+\item \texttt{paper2\_adaptive\_width\_rule\_report.json}
+\item \texttt{paper2\_renormalization\_map.py}
+\item \texttt{paper2\_renormalization\_map\_report.json}
+\item \texttt{paper2\_cumulative\_carry\_bracketing\_audit.py}
+\item \texttt{paper2\_one\_step\_renormalization\_recursive\_report.json}
+\item \texttt{paper2\_global\_remainder\_budget\_report.json}
+\end{itemize}
+
+\section{Reproduction note}
+
+The sealed blind architecture intentionally separates target construction from population validation. The public packet constructor may read only public curve parameters, the public target, and the declared interval. Secret scalar metadata and population-wide fiber enumeration belong to an external validation process and must not be used to construct the target packet.
+
+\begin{thebibliography}{9}
+
+\bibitem{SEC2}
+Standards for Efficient Cryptography Group,
+\emph{SEC 2: Recommended Elliptic Curve Domain Parameters}, Version 2.0, 2010.
+
+\bibitem{Silverman}
+J. H. Silverman,
+\emph{The Arithmetic of Elliptic Curves}, 2nd ed., Graduate Texts in Mathematics 106, Springer, 2009.
+
+\bibitem{Ward}
+M. Ward,
+\emph{Memoir on Elliptic Divisibility Sequences}, American Journal of Mathematics 70(1), 31--74, 1948.
+
+\bibitem{FredricksonCenter}
+J. Fredrickson,
+\emph{Center-Origin Dyadic Decoding on Odd-Order Elliptic Curves: W-Free Reciprocal Transport, Blind Public Recovery, and Constructive-Zero Verification}, working manuscript, August 2026.
+
+\bibitem{FredricksonCMSI}
+J. Fredrickson,
+\emph{Constructive Midpoint Scaling I: Recursive Mersenne Carrier Transport on secp256k1}, working manuscript, August 2026.
+
+\bibitem{FredricksonPCA}
+J. Fredrickson,
+\emph{Primitive Constructive Algebra: A Pre-Coordinate Algebra of Closure, Projection, Boundary, and Causal Trace}, Draft v0.4, 2026.
+
+\bibitem{FredricksonPCL}
+J. Fredrickson,
+\emph{Primitive Constructive Logic: Complete Proof}, working manuscript, 2026.
+
+\end{thebibliography}
+
+\end{document}

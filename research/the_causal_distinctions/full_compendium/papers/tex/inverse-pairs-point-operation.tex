@@ -1,0 +1,163 @@
+\documentclass[11pt]{article}
+
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{margin=1in}
+
+\title{\textbf{Inverse-Pair Step (IPS):}\\
+A Generator-Anchored, EEA-Profiled Point Operation on secp256k1}
+\author{Joseph Fredrickson, Harutz}
+\date{12/12/2025}
+
+\newtheorem{definition}{Definition}
+\newtheorem{proposition}{Proposition}
+\newtheorem{remark}{Remark}
+
+\begin{document}
+\maketitle
+
+\section{Purpose and Overview}
+This document defines a third elliptic-curve point operation---beyond classical
+\emph{Point Doubling} and \emph{Point Addition}---that treats modular inversion
+as a first-class, explicitly profiled operation via the Extended Euclidean Algorithm (EEA).
+
+The goal is to evolve a point by consuming exactly one modular-inversion denominator
+drawn directly from the point geometry, while simultaneously emitting a structured
+EEA signature (quotients, remainders, and optional causal-time channels).
+
+\section{Curve and Field}
+We work over the prime field $\mathbb{F}_p$ where $p$ is the secp256k1 field prime,
+and the curve is the short Weierstrass form:
+\[
+E: y^2 \equiv x^3 + 7 \pmod p.
+\]
+Let $G=(x_G,y_G)$ denote the standard secp256k1 generator.
+
+\section{The Inverse Modular Pair}
+\begin{definition}[Inverse Modular Pair]
+For any non-infinity point $P=(x_P,y_P)\in E(\mathbb{F}_p)$, define the
+\emph{inverse modular pair}:
+\[
+\Pi(P) := \big(D_{\mathrm{add}}(P),\, D_{\mathrm{dbl}}(P)\big)
+       := \big((x_G - x_P)\bmod p,\; (2y_P)\bmod p\big).
+\]
+\end{definition}
+
+\begin{remark}[Two-valued symmetry]
+Because points $(x_P,y_P)$ and $(x_P,-y_P)$ share the same $x$-coordinate,
+$D_{\mathrm{add}}(P)$ is identical for both, while
+\[
+D_{\mathrm{dbl}}(x_P,-y_P) \equiv -D_{\mathrm{dbl}}(x_P,y_P) \pmod p.
+\]
+Thus for a fixed $D_{\mathrm{add}}$, there are generally two possible
+$D_{\mathrm{dbl}}$ values: $D_{\mathrm{dbl}}$ and $p-D_{\mathrm{dbl}}$.
+\end{remark}
+
+\section{EEA-Profiled Modular Inversion}
+\begin{definition}[EEA Profile]
+Given $D\in\mathbb{F}_p^\ast$, let $\mathrm{InvEEA}(D)$ return:
+\[
+\mathrm{InvEEA}(D) := \big(D^{-1}\bmod p,\; \mathbf{q}(D),\; \mathbf{r}(D),\; T(D)\big),
+\]
+where:
+\begin{itemize}
+  \item $D^{-1}\bmod p$ is the modular inverse computed via EEA,
+  \item $\mathbf{q}(D)=(q_0,q_1,\dots)$ is the sequence of EEA quotients,
+  \item $\mathbf{r}(D)=(r_0,r_1,\dots)$ is the sequence of EEA remainders,
+  \item $T(D)$ is an optional time-channel (e.g., causal-time accumulation).
+\end{itemize}
+\end{definition}
+
+\section{IPS: Inverse-Pair Step Operation}
+IPS is defined in two \emph{modes}, each consuming exactly one of the two denominators
+from $\Pi(P)$, performing one point update, and emitting the next inverse modular pair.
+
+\subsection{IPS\_DBL (Doubling-Mode IPS)}
+\begin{definition}[IPS\_DBL]
+Given $P=(x_P,y_P)\neq \mathcal{O}$ with $y_P\not\equiv 0\pmod p$:
+\begin{enumerate}
+  \item Compute $D := D_{\mathrm{dbl}}(P) \equiv 2y_P \pmod p$.
+  \item Compute $\mathrm{InvEEA}(D)$ to obtain $D^{-1}$ and EEA signature.
+  \item Form the tangent slope:
+  \[
+  \lambda \equiv (3x_P^2)\cdot D^{-1} \pmod p.
+  \]
+  \item Compute $P' = 2P$ via:
+  \[
+  x_{P'} \equiv \lambda^2 - 2x_P \pmod p,\qquad
+  y_{P'} \equiv \lambda(x_P - x_{P'}) - y_P \pmod p.
+  \]
+  \item Emit $\Pi(P') = (x_G-x_{P'}\bmod p,\;2y_{P'}\bmod p)$ plus the EEA profile.
+\end{enumerate}
+\end{definition}
+
+\subsection{IPS\_ADDG (Generator-Add Mode IPS)}
+\begin{definition}[IPS\_ADDG]
+Given $P=(x_P,y_P)\neq \mathcal{O}$ and $x_P\not\equiv x_G\pmod p$:
+\begin{enumerate}
+  \item Compute $D := D_{\mathrm{add}}(P) \equiv (x_G-x_P)\pmod p$.
+  \item Compute $\mathrm{InvEEA}(D)$ to obtain $D^{-1}$ and EEA signature.
+  \item Form the chord slope:
+  \[
+  \lambda \equiv (y_G-y_P)\cdot D^{-1} \pmod p.
+  \]
+  \item Compute $P' = P+G$ via:
+  \[
+  x_{P'} \equiv \lambda^2 - x_P - x_G \pmod p,\qquad
+  y_{P'} \equiv \lambda(x_P - x_{P'}) - y_P \pmod p.
+  \]
+  \item Emit $\Pi(P')$ plus the EEA profile.
+\end{enumerate}
+\end{definition}
+
+\section{IPS State and Transition Signature}
+A practical IPS implementation treats the following as the operational state:
+\[
+\mathcal{S}(P) := \big(P,\; \Pi(P)\big),
+\]
+and logs a transition signature at each step:
+\[
+\Sigma := \Big(\text{mode},\; D,\; \mathbf{q}(D),\; \mathbf{r}(D),\; T(D),\; \Pi(P)\rightarrow\Pi(P')\Big).
+\]
+
+\section{Dyadic Shells and a Shell Transition Graph}
+Define the \emph{dyadic shell index} of a nonzero field element $D$ as:
+\[
+\mathrm{shell}(D) := \lfloor \log_2(D)\rfloor.
+\]
+For each IPS step, one can record:
+\[
+\Big(\text{mode},\; \mathrm{shell}(D),\; q_0,\; q_1\Big)
+\]
+and build a directed multigraph whose nodes are these tuples and whose edges
+represent observed successive steps. This provides a compact, structured view
+of how the field prime $p$ is repeatedly decomposed against denominators emitted
+by elliptic-curve geometry.
+
+\section{Collapse Test (Predictability of Next Shell)}
+Define a \emph{collapse key}:
+\[
+K := \big(\text{used},\; \mathrm{shell}(D),\; q_0,\; q_1\big).
+\]
+A collapse test measures whether $K$ predicts the next shell value
+$\mathrm{shell}(D_{\text{next}})$ deterministically or near-deterministically.
+
+\subsection*{Current empirical status}
+In the currently provided collapse-test dataset, all observed keys had
+$\text{ambiguity}=1$ and $\text{purity}=100\%$ across the recorded transitions,
+i.e., every observed key mapped to a single next-shell outcome within that dataset.
+(This reflects the present sample and should be re-evaluated on larger runs.)\footnote{See the uploaded \texttt{ips\_collapse\_test.json}.}
+
+\section{Conclusion}
+IPS re-casts elliptic-curve iteration as a deterministic walk that:
+\begin{itemize}
+  \item consumes exactly one geometric denominator per step,
+  \item computes inversion strictly via EEA, emitting quotient/remainder structure,
+  \item advances the point, and
+  \item emits the next inverse modular pair.
+\end{itemize}
+This provides a unified operational layer for: point arithmetic, inversion profiling,
+dyadic-shell analysis, and transition-graph/collapse diagnostics.
+
+\end{document}

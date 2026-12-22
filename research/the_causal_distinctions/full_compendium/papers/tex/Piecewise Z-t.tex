@@ -1,0 +1,27 @@
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage{geometry}
+\geometry{margin=1in}
+
+\begin{document}
+
+\section*{Final Unified Model for \textbf{Z(t)}}
+
+
+The waveform $Z(t)$ is defined piecewise across four regions:
+
+\[
+\begin{aligned}
+Z_1(t) &= -1.70 \cdot e^{-\frac{(t - 1440.65)^2}{2 \cdot 69.49^2}} \cdot \cos\left(8.11 \times 10^{-4} \cdot (t - 1440.65) - 1.59\right) \\[0.5em]
+Z_2(t) &= -7.16 \times 10^{-4} \cdot e^{-\frac{(t - 2548.73)}{1580.11}} \\[0.5em]
+Z_3(t) &= -0.0356 \cdot \exp\left(-\frac{(t - 7187.59)^2}{2 \cdot (136.21)^2}\right) \cdot \cos\left(0.01645 \cdot (t - 7187.59) + 5.233\right) \\[0.5em]
+Z_4(t) &=\phantom{+}0.00673 \cdot \cos\left(0.00947 \cdot (t - 10000) + 2.792\right) \\
+&\quad + 0.00411 \cdot \cos\left(0.01378 \cdot (t - 10000) - 0.538\right) \\
+&\quad + 0.00353 \cdot \cos\left(0.01120 \cdot (t - 10000) - 3.075\right) \\
+&\quad + 0.00320 \cdot \cos\left(0.00861 \cdot (t - 10000) + 2.593\right) \\
+&\quad + 0.00314 \cdot \cos\left(0.00345 \cdot (t - 10000) + 2.365\right)
+\end{aligned}
+\]
+
+
+\end{document}

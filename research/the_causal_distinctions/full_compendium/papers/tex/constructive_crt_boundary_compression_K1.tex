@@ -1,0 +1,1530 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,longtable,multirow}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{float}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{pgfplots}
+\usepackage{tikz}
+\usepackage{siunitx}
+\usepackage{url}
+
+\pgfplotsset{compat=1.18}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!55!black}
+\setlist{itemsep=2pt,topsep=5pt}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{observation}[theorem]{Observation}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{experiment}[theorem]{Experiment}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{limitation}[theorem]{Limitation}
+
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\ceil}[1]{\left\lceil #1 \right\rceil}
+\newcommand{\floor}[1]{\left\lfloor #1 \right\rfloor}
+\newcommand{\bits}{\operatorname{bits}}
+\newcommand{\Full}{\mathsf{FULL}}
+
+\title{\textbf{Constructive CRT Boundary Compression for the}\par
+\textbf{$K=1$ Stern--Brocot Entrance Cell}\par\vspace{0.6em}
+\large Quotient--Remainder Period Compression, Modular Hyperbolae, and Future-Equivalent Boundary States}
+\author{Anonymous Draft}
+\date{September 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $N=pq$ be a balanced semiprime with unknown factors $p<q$, and suppose that a public interval $P\le p\le U$ is available. We study a constructive quotient--remainder factor-reduction framework in which the factor interval is transported to a Stern--Brocot ratio interval and publicly certifiable Euclidean runs are compiled without reconstructing $p$ or $q$.
+
+A distinguished obstruction occurs when the current primitive Stern--Brocot cell satisfies
+\[
+K:=a'b'-ab=1,\qquad a'b-ab'=1.
+\]
+We prove that this condition is rigid: it forces $b=b'=1$ and $a'=a+1$, so $K=1$ occurs only in a cell between consecutive integers. For balanced ordered factors satisfying $1<q/p<2$, this is the one-time entrance cell $1/1<q/p<2/1$.
+
+At this cell a relative quadratic-character condition degenerates identically. We therefore replace it by a fixed smooth-modulus ladder. For every modulus $M$ coprime to $N$, the unknown factor pair lies on the modular hyperbola $pq\equiv N\pmod M$. Complete residue periods inside the public factor rectangle admit exact quotient compression, reducing the nontrivial online problem to partial boundary arcs. Direct representations of these arcs by individual residues, contiguous runs, quotient coordinates, or exact hyperbolic floor rectangles exhibit substantial state growth. In contrast, quotienting the boundary by future CRT behavior produces a dramatic empirical collapse.
+
+In reported development controls from 64 through 80 bits, raw first-boundary product-strip populations ranging from approximately $10^5$ to more than $2.1\times10^7$ collapsed to approximately $21$--$52$ complete future-equivalence classes. We derive the exact next-prime lift recurrence
+\[
+\eta+ru+yt+Mtu\equiv0\pmod\ell
+\]
+and a quotient-of-quotient boundary representation in which complete $\ell$-periods are multiplicities and only a small cyclic remainder arc participates in the future transition.
+
+The exact identities in this paper are proved. The numerical compression results are exploratory development measurements unless explicitly identified as regenerated audit data. The work does not establish a polynomial-time factoring algorithm or an asymptotic improvement over existing general-purpose factorization methods. We therefore define separately the compressed-state support $H_j$, the ambient local alphabet $A_j$, and the compressed transition-generation cost $G_j$. The central open problem is whether $G_j$ and $H_j$ remain polynomially bounded in the input length when the future quotient is computed before the large precursor geometry is materialized.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+\section{Introduction}
+Let
+\[
+N=pq,\qquad p<q,
+\]
+where $p,q$ are unknown positive integers, principally balanced primes. Suppose a public interval
+\[
+P\le p\le U
+\]
+is available. Since $q=N/p$, the ratio
+\[
+x:=\frac qp=\frac{N}{p^2}
+\]
+satisfies
+\begin{equation}
+\boxed{\frac{N}{U^2}\le x\le\frac{N}{P^2}.}
+\label{eq:ratio-band}
+\end{equation}
+
+The central constructive objective is not to enumerate values of $p$. Instead, the public band is transported through rational cells in which repeated Euclidean updates can sometimes be certified directly by quotient--remainder relations. The rational coordinate system used here is the Stern--Brocot/Farey neighbor structure: adjacent reduced fractions obey a determinant-one relation, and mediants refine the interval. This is classical; see, for example, the treatment in \emph{Concrete Mathematics} and Lagarias' survey on number-theoretic dynamical systems \cite{graham1994,lagarias1992}. Our use differs in purpose: the cell is treated as a public unimodular coordinate chart for a hidden factor pair.
+
+A previous branch of the construction yields a relative square/character condition on the unresolved Euclidean direction. That condition degenerates when $K^2=1$, where
+\[
+K:=a'b'-ab.
+\]
+The present paper isolates $K=1$, proves that it is a rigid entrance phenomenon, and develops a complementary mechanism based on periodicity, modular hyperbolae, fixed CRT ladders, quotient--remainder period compression, and future-equivalence classes.
+
+Congruences of the form $xy\equiv a\pmod m$ and the distribution of their points in boxes are standard objects in analytic and computational number theory; Shparlinski's survey gives a broad account of modular hyperbolae and their applications \cite{shparlinski2012}. The present construction is not an application of an equidistribution theorem: the modular hyperbola is instead used as an exact factor-compatibility graph, and the focus is on composable boundary representation.
+
+For computational factoring context we compare only at the level of problem framing. Standard references distinguish trial division and wheel-style presieving from exponential and subexponential factoring algorithms \cite{crandall2005,riesel1994}. The number field sieve, including its general-integer variant, is the conventional asymptotic benchmark for large general composites; the foundational 1993 volume edited by Lenstra and Lenstra contains the early algorithmic development and the Buhler--Lenstra--Pomerance analysis \cite{lenstra1993,buhler1993}. No complexity comparison with GNFS is claimed here because the compressed transition cost derived below is still open.
+
+\section{Stern--Brocot residual coordinates}
+\begin{definition}[Primitive cell]
+A primitive Stern--Brocot cell containing $x=q/p$ is a pair
+\[
+\frac ab<\frac qp<\frac{a'}{b'}
+\]
+with
+\[
+a'b-ab'=1.
+\]
+\end{definition}
+
+Define
+\begin{equation}
+r_L:=bq-ap,\qquad r_R:=a'p-b'q.
+\label{eq:residual-def}
+\end{equation}
+The strict cell inequalities imply $r_L,r_R>0$.
+
+\begin{proposition}[Unimodular residual inversion]
+\label{prop:unimodular}
+For a primitive cell,
+\[
+\boxed{p=b\,r_R+b'r_L,\qquad q=a\,r_R+a'r_L.}
+\]
+Thus $(p,q)$ and $(r_L,r_R)$ are related by an integer unimodular change of coordinates.
+\end{proposition}
+\begin{proof}
+From \eqref{eq:residual-def},
+\[
+b'r_L+b r_R=b'(bq-ap)+b(a'p-b'q)=(a'b-ab')p=p.
+\]
+Similarly,
+\[
+a'r_L+a r_R=a'(bq-ap)+a(a'p-b'q)=(a'b-ab')q=q.
+\]
+\end{proof}
+
+\begin{proposition}[Mediant direction]
+\label{prop:mediant-direction}
+Let $A=a+a'$ and $B=b+b'$. Then
+\[
+\boxed{Bq-Ap=r_L-r_R.}
+\]
+Consequently
+\[
+\frac qp>\frac AB\iff r_L>r_R,
+\qquad
+\frac qp<\frac AB\iff r_R>r_L.
+\]
+\end{proposition}
+\begin{proof}
+Directly,
+\[
+(b+b')q-(a+a')p=(bq-ap)-(a'p-b'q)=r_L-r_R.
+\]
+\end{proof}
+
+Since $q=N/p$, comparison to the mediant is equivalently the public square comparison
+\begin{equation}
+Ap^2\lessgtr BN.
+\label{eq:factor-threshold}
+\end{equation}
+
+\section{Public Euclidean-run compilation}
+If the current cell is $a/b<q/p<a'/b'$, a right Euclidean run updates
+\[
+(a,b)\mapsto(a+ka',b+kb')
+\]
+and, in hidden residual coordinates,
+\[
+r_L\mapsto r_L-k r_R.
+\]
+A publicly certifiable run length is
+\begin{equation}
+\boxed{
+k_R=\floor{\frac{bN-aU^2-1}{a'U^2-b'N}}.
+}
+\label{eq:right-run}
+\end{equation}
+The reflected left formula is
+\begin{equation}
+\boxed{
+k_L=\floor{\frac{a'P^2-b'N-1}{bN-aP^2}}.
+}
+\label{eq:left-run}
+\end{equation}
+The public process stalls when the mediant lies inside the current ratio band:
+\begin{equation}
+\boxed{
+\frac N{U^2}\le\frac{a+a'}{b+b'}\le\frac N{P^2}.
+}
+\label{eq:stall}
+\end{equation}
+At a stall the unresolved information is the sign of $r_L-r_R$.
+
+A retained project audit of these formulas contains 120 controls each at 24, 32, and 40 bits, with zero recorded failures. The median primitive Stern--Brocot step count was 6 at each size, and the median number of QR run blocks was 3, 2, and 3 respectively. These are regenerated audit-file values rather than reconstructed prose-session statistics; see Appendix~\ref{app:repro}.
+
+\section{Squared residual coordinates}
+Define
+\begin{equation}
+X:=r_L^2,\qquad Y:=r_R^2,\qquad T:=4r_Lr_R,
+\label{eq:XYT}
+\end{equation}
+and
+\[
+C:=ab'+a'b.
+\]
+
+\begin{proposition}[Residual $N$-closure]
+\label{prop:Nclosure}
+\begin{equation}
+\boxed{4N=4a'b'X+4abY+CT.}
+\label{eq:Nclosure}
+\end{equation}
+\end{proposition}
+\begin{proof}
+Proposition~\ref{prop:unimodular} gives
+\[
+N=(br_R+b'r_L)(ar_R+a'r_L)
+=abY+a'b'X+C r_Lr_R.
+\]
+Multiply by $4$.
+\end{proof}
+
+Define
+\[
+S:=X+Y,\qquad D:=X-Y,
+\]
+and
+\[
+G_+:=4(a'b'+ab),\qquad G_-:=4(a'b'-ab).
+\]
+Because $r_L,r_R>0$,
+\begin{equation}
+\boxed{\sgn D=\sgn(r_L-r_R).}
+\label{eq:D-sign}
+\end{equation}
+
+\begin{proposition}[Relative-coordinate closure]
+\label{prop:relative-closure}
+The state satisfies
+\begin{align}
+\boxed{8N=G_+S+G_-D+2CT,}
+\label{eq:relative-linear}\\
+\boxed{4D^2+T^2=4S^2.}
+\label{eq:relative-quadratic}
+\end{align}
+\end{proposition}
+\begin{proof}
+Substitute $X=(S+D)/2$ and $Y=(S-D)/2$ into \eqref{eq:Nclosure}. Also
+\[
+S^2-D^2=(X+Y)^2-(X-Y)^2=4XY,
+\]
+while $T^2=16XY$.
+\end{proof}
+
+\section{Relative-character polynomial and the exceptional cell}
+Set
+\[
+K:=a'b'-ab.
+\]
+Elimination of the nuisance coordinates leads to the relative polynomial
+\begin{equation}
+\boxed{F(D):=D^2-4KND+4N^2.}
+\label{eq:F}
+\end{equation}
+For a genuine residual state this polynomial is an integer square. Its discriminant is
+\begin{equation}
+\boxed{\Delta_F=16N^2(K^2-1).}
+\label{eq:Fdisc}
+\end{equation}
+The square/character mechanism therefore becomes degenerate at $K=\pm1$. We focus on $K=1$.
+
+\section{Rigidity of the $K=1$ entrance cell}
+\begin{proposition}[$K=1$ rigidity]
+\label{prop:K1-rigidity}
+If
+\[
+a'b-ab'=1
+\]
+and
+\[
+a'b'-ab=1,
+\]
+then
+\[
+\boxed{b=b'=1,\qquad a'=a+1.}
+\]
+Thus the cell is between consecutive integers:
+\[
+\boxed{\frac a1<\frac qp<\frac{a+1}{1}.}
+\]
+\end{proposition}
+\begin{proof}
+Subtract the determinant identities:
+\[
+(a+a')(b'-b)=0.
+\]
+Positivity gives $b'=b$. Then $b(a'-a)=1$, forcing $b=b'=1$ and $a'-a=1$.
+\end{proof}
+
+\begin{corollary}[Balanced entrance]
+If $1<q/p<2$, the $K=1$ primitive cell is
+\[
+\boxed{\frac11<\frac qp<\frac21.}
+\]
+After a Stern--Brocot refinement leaves this integer cell, the same trajectory cannot encounter another $K=1$ cell without returning to an integer-denominator cell.
+\end{corollary}
+
+Thus $K=1$ is naturally a one-time entrance resolver in the balanced regime.
+
+\section{The $K=1$ square carrier}
+At $K=1$ we have $b=b'=1$, $a'=a+1$, and
+\[
+C=2a+1.
+\]
+
+\begin{proposition}[$K=1$ factor-square identity]
+\label{prop:K1-square}
+At a $K=1$ cell,
+\begin{equation}
+\boxed{D=2N-Cp^2,}
+\label{eq:DK1}
+\end{equation}
+or equivalently
+\begin{equation}
+\boxed{Cp^2=2N-D.}
+\label{eq:K1square}
+\end{equation}
+\end{proposition}
+\begin{proof}
+Expanding $D=r_L^2-r_R^2$ yields
+\[
+D=(a^2-a'^2)p^2+(b^2-b'^2)q^2+2KN.
+\]
+At $K=1$, $b=b'=1$ and $a'=a+1$, so the $q^2$ term vanishes and $a^2-a'^2=-(2a+1)=-C$.
+\end{proof}
+
+The sign threshold is therefore
+\begin{equation}
+\boxed{p_*=\sqrt{\frac{2N}{C}},}
+\label{eq:pstar}
+\end{equation}
+with
+\[
+D>0\iff p<p_*,\qquad D<0\iff p>p_*.
+\]
+The square identity alone does not identify $p$: any trial integer $s$ produces $D_s=2N-Cs^2$. The missing event is exact divisibility $s\mid N$.
+
+\section{Divisibility as quotient--remainder ancestry}
+Let
+\[
+N=q_s s+r_s,\qquad 0\le r_s<s.
+\]
+Then $s\mid N$ iff $r_s=0$. Setting $E:=Cs^2$ gives
+\begin{equation}
+\boxed{CN^2=q_s^2E+C r_s(2q_s s+r_s).}
+\label{eq:squaredQR}
+\end{equation}
+
+\begin{proposition}[Squared remainder zero]
+For positive $s$,
+\[
+\boxed{C r_s(2q_s s+r_s)=0\iff r_s=0.}
+\]
+\end{proposition}
+\begin{proof}
+The second factor is positive, so the product vanishes exactly when $r_s=0$.
+\end{proof}
+
+Near balanced factors, however, the constant quotient blocks of $q_s=\floor{N/s}$ have width about one. Thus ordinary quotient blocks are exact but do not supply large interval compression in the target regime.
+
+\section{Modular hyperbola and periodic factor compatibility}
+Let $M\ge2$ satisfy $\gcd(M,N)=1$. Every factor pair satisfies
+\begin{equation}
+\boxed{pq\equiv N\pmod M.}
+\label{eq:hyperbola}
+\end{equation}
+For each unit residue $r\pmod M$,
+\begin{equation}
+\boxed{q\equiv Nr^{-1}\pmod M.}
+\label{eq:inversegraph}
+\end{equation}
+Thus the factor-compatible residues form a scaled inverse graph on $(\Z/M\Z)^\times$, a special case of the classical modular hyperbola $xy\equiv a\pmod m$ \cite{shparlinski2012}.
+
+The construction differs from conventional wheel factorization. Wheel methods use small-prime periodicity primarily to skip integers lying in prohibited residue classes before trial division or another test \cite{riesel1994,crandall2005}. Here the complementary residue is retained: a residue for one factor determines the other through \eqref{eq:inversegraph}. The intended object is therefore a coupled CRT state rather than a one-coordinate rejection wheel.
+
+\section{A fixed smooth CRT ladder}
+Choose a divisibility ladder
+\begin{equation}
+\boxed{M_1\mid M_2\mid\cdots,\qquad M_{j+1}=M_j\ell_{j+1},}
+\label{eq:ladder}
+\end{equation}
+where $\ell_{j+1}$ is a small prime not dividing $M_j$. A primorial example begins
+\[
+2,6,30,210,2310,30030,510510,9699690,223092870,6469693230,\ldots
+\]
+The ladder rule and prime-local inverse tables can be prepared independently of $N$.
+
+For a new instance, define
+\[
+I_p=[P,U]
+\]
+and
+\begin{equation}
+\boxed{I_q=\left[\ceil{\frac NU},\floor{\frac NP}\right].}
+\label{eq:Iq}
+\end{equation}
+The public factor rectangle is $I_p\times I_q$.
+
+\begin{remark}[Uniform versus precompiled complexity]
+For a single fixed maximum input size, the ladder data may literally be precomputed. For asymptotic complexity, an unbounded sequence of precomputed tables would constitute nonuniform advice unless its generation cost is counted. Accordingly, Section~\ref{sec:complexity-defs} distinguishes (i) the finite local alphabet induced by a selected ladder level, (ii) the online support size, and (iii) the work required to generate the compressed successor state. No asymptotic claim in this paper is allowed to discard growing precomputation without accounting for it.
+\end{remark}
+
+\section{Exact rectangle counting and full-period compression}
+For an interval $I=[L,U]$, define the exact residue multiplicity
+\begin{equation}
+\boxed{c_I(r;M)=\floor{\frac{U-r}{M}}-\floor{\frac{L-1-r}{M}}.}
+\label{eq:cI}
+\end{equation}
+
+\begin{lemma}[Exact modular-hyperbola rectangle count]
+\label{lem:rectanglecount}
+The number of pairs $(p,q)\in I_p\times I_q$ satisfying \eqref{eq:hyperbola} is
+\begin{equation}
+\boxed{H_M=\sum_{\substack{r\bmod M\\(r,M)=1}} c_{I_p}(r;M)c_{I_q}(Nr^{-1};M).}
+\label{eq:HM}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Each admissible first coordinate has a unit residue $r$, and \eqref{eq:inversegraph} fixes the second-coordinate residue. The multiplicity factors count the integer lifts in the two intervals.
+\end{proof}
+
+Write
+\[
+|I_p|=A_pM+B_p,\qquad |I_q|=A_qM+B_q,
+\]
+with $0\le B_p,B_q<M$. Let $\mathcal A_p,\mathcal A_q\subset\Z/M\Z$ be the respective cyclic boundary arcs. Then
+\[
+c_{I_p}(r;M)=A_p+\mathbf 1_{\mathcal A_p}(r),
+\]
+and similarly for $I_q$.
+
+Define
+\[
+U_M(\mathcal A):=\#\{r\in\mathcal A:(r,M)=1\}.
+\]
+
+\begin{proposition}[Complete-period decomposition]
+\label{prop:perioddecomp}
+The exact count decomposes as
+\begin{align}
+H_M={}&A_pA_q\varphi(M)+A_qU_M(\mathcal A_p)+A_pU_M(\mathcal A_q)\\
+&+\boxed{J_M(\mathcal A_p,\mathcal A_q;N)},
+\label{eq:HMdecomp}
+\end{align}
+where
+\begin{equation}
+\boxed{J_M(\mathcal A,\mathcal B;N)=\#\{r\in\mathcal A:(r,M)=1,\ Nr^{-1}\bmod M\in\mathcal B\}.}
+\label{eq:J}
+\end{equation}
+\end{proposition}
+\begin{proof}
+Expand the product of the two complete-period-plus-boundary indicators in \eqref{eq:HM}. Inversion and multiplication by $N$ permute the unit group.
+\end{proof}
+
+All complete periods are therefore quotient-compressible. The difficult state is the partial boundary interaction $J_M$.
+
+\section{First-boundary growth}
+If both intervals contain complete periods, explicit unit-residue materialization produces $\varphi(M)$ states, although the correct symbolic description is simply the whole unit group. Once the first partial level is reached, the residual $J_M$ interaction is sparse.
+
+A density heuristic is
+\begin{equation}
+\boxed{J_M\approx\frac{W_pW_q\varphi(M)}{M^2},}
+\label{eq:density}
+\end{equation}
+where $W_p,W_q$ are the two boundary widths. In the 32-bit and larger development controls reported below, this estimate tracked the first-partial population closely.
+
+The important empirical obstruction is that the live residues are usually isolated: maximal consecutive $r$-runs have nearly the same count as live points. The quotient coordinate $k=(pq-N)/M$ behaves similarly. Thus neither coordinate locality supplies the desired compression.
+
+\section{Bilinear displacement coordinates}
+Write
+\[
+p=P+x,\qquad q=Q_0+y,\qquad Q_0:=\ceil{N/U}.
+\]
+Then
+\begin{equation}
+pq-N=B+L+E,
+\label{eq:bilinear}
+\end{equation}
+with
+\[
+B:=PQ_0-N,\qquad L:=Q_0x+Py,\qquad E:=xy.
+\]
+At a compatible modular-hyperbola point,
+\[
+pq-N=kM.
+\]
+Thus
+\begin{equation}
+\boxed{kM=B+L+E.}
+\label{eq:kMLE}
+\end{equation}
+
+In the narrow balanced rectangles used in the development tests, the nonlinear displacement obeyed $E<L$ throughout nontrivial displacement points. Therefore the QR statement
+\[
+E=0\cdot L+E
+\]
+is not vacuous: it certifies that the cross term remains inside one linear-displacement band.
+
+Relative to $M$, write
+\[
+B+L=Q_AM+R_A,\qquad E=Q_EM+R_E,
+\]
+and normalize
+\[
+R_A+R_E=\kappa M+\rho.
+\]
+Since $0\le R_A,R_E<M$, necessarily $\kappa\in\{0,1\}$. For a compatible point $\rho=0$.
+
+\begin{proposition}[Bilinear QR ancestry]
+\label{prop:bilinear}
+For every compatible modular-hyperbola point,
+\begin{equation}
+\boxed{k=Q_A+Q_E+\kappa.}
+\label{eq:kancestry}
+\end{equation}
+\end{proposition}
+\begin{proof}
+Substitute the two QR decompositions into \eqref{eq:kMLE} and use $R_A+R_E=\kappa M$.
+\end{proof}
+
+The carry $\kappa$ is bounded, but $Q_E=\floor{xy/M}$ can vary over many values. This motivates classifying product-quotient strips by their future rather than retaining $Q_E$ as an absolute state coordinate.
+
+\section{$Q_E$-strips and the failure of exact floor rectangles}
+A fixed value $Q_E=q$ defines
+\begin{equation}
+\boxed{qM\le xy<(q+1)M.}
+\label{eq:QEstrip}
+\end{equation}
+For $x>0$,
+\begin{equation}
+\boxed{L_q(x)=\ceil{\frac{qM}{x}},\qquad U_q(x)=\floor{\frac{(q+1)M-1}{x}}.}
+\label{eq:ybound}
+\end{equation}
+After clipping to the public $y$-range, the strip is exact.
+
+A natural attempt is to decompose the $x$-axis into maximal intervals on which both floor boundaries are constant. This is an exact hyperbolic rectangle decomposition, but it is too fine. Representative middle-strip counts $R_j$ reached millions by 64 bits, and simple quotient-change arguments give very large lower bounds for wider 72- and 80-bit controls. The future transition therefore must identify many distinct floor rectangles before they are treated as separate states.
+
+\section{Exact CRT child lifting}
+Let the current modulus be $M$ and the next ladder prime be $\ell$, with $M'=M\ell$. Suppose a current residue pair satisfies
+\begin{equation}
+ry=N+\eta M.
+\label{eq:eta}
+\end{equation}
+Every lift has
+\[
+r'=r+tM,\qquad y'=y+uM,\qquad 0\le t,u<\ell.
+\]
+
+\begin{lemma}[CRT lift equation]
+\label{lem:lift}
+The lift satisfies $r'y'\equiv N\pmod{M\ell}$ if and only if
+\begin{equation}
+\boxed{\eta+ru+yt+Mtu\equiv0\pmod\ell.}
+\label{eq:liftcongruence}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Expand
+\[
+(r+tM)(y+uM)-N=M(\eta+ru+yt+Mtu).
+\]
+Divisibility by $M\ell$ is exactly \eqref{eq:liftcongruence}.
+\end{proof}
+
+\begin{corollary}[Deterministic child coordinate]
+\label{cor:child}
+If $r+Mt\not\equiv0\pmod\ell$, then for every $t$ there is exactly one compatible child coordinate
+\begin{equation}
+\boxed{u\equiv-(\eta+yt)(r+Mt)^{-1}\pmod\ell.}
+\label{eq:u}
+\end{equation}
+\end{corollary}
+
+Thus a nominal $\ell^2$ child grid is a one-dimensional deterministic family. The next-prime transition sees only finite local residue data.
+
+\section{Complete future behavior}
+If
+\begin{equation}
+pq-N=hM_j,
+\label{eq:h}
+\end{equation}
+then survival to $M_{j+1}=M_j\ell_{j+1}$ is equivalent to $\ell_{j+1}\mid h$. After exact division by that prime, the next survival test uses $\ell_{j+2}$, and so on.
+
+\begin{definition}[Death depth]
+The death depth of a current point is the first $d\ge0$ at which the next required ladder prime fails to divide the successive quotient of $h$. The true factor pair has $h=0$ and is assigned depth $\infty$.
+\end{definition}
+
+\begin{definition}[Complete future histogram]
+For a $Q_E$-strip define
+\begin{equation}
+\boxed{\Theta(Q_E)=(c_0,c_1,c_2,\ldots,c_\infty),}
+\label{eq:Theta}
+\end{equation}
+where $c_d$ is the number of states of death depth $d$. Two strips are future-equivalent if their complete histograms agree.
+\end{definition}
+
+Conditioning on one more level of survival shifts the finite histogram:
+\[
+(c_0,c_1,c_2,\ldots,c_\infty)\mapsto(c_1,c_2,c_3,\ldots,c_\infty).
+\]
+This is an exact QR interpretation of future behavior: the future type is the prefix length of zero remainders obtained by dividing $h$ by the precompiled prime ladder.
+
+\section{Quotienting the quotient boundaries}
+The absolute values $L_q(x),U_q(x)$ in \eqref{eq:ybound} vary too rapidly. The next CRT prime $\ell$, however, only sees the admissible $y$-interval modulo $\ell$.
+
+Let
+\[
+n_q(x):=U_q(x)-L_q(x)+1
+\]
+and write
+\begin{equation}
+\boxed{n_q(x)=Q_\ell(x)\ell+R_\ell(x),\qquad0\le R_\ell(x)<\ell.}
+\label{eq:boundaryQR}
+\end{equation}
+Set
+\begin{equation}
+\boxed{A_\ell(x):=L_q(x)\bmod\ell.}
+\label{eq:Aell}
+\end{equation}
+Then the entire admissible interval modulo $\ell$ is represented by
+\begin{equation}
+\boxed{\Xi_\ell(x)=(Q_\ell(x),A_\ell(x),R_\ell(x)).}
+\label{eq:Xi}
+\end{equation}
+
+If $Q_\ell>0$, every residue modulo $\ell$ occurs at least once. For existence-only future behavior, this can be replaced by a symbolic $\Full$ state plus a multiplicity. If $Q_\ell=0$, the visible residues form one cyclic arc beginning at $A_\ell$ with length $R_\ell$.
+
+\begin{proposition}[Finite one-step boundary alphabet]
+\label{prop:alphabet}
+Ignoring multiplicity and current CRT lift data, the existence-relevant quotient-boundary state at prime $\ell$ belongs to an alphabet of size at most
+\begin{equation}
+\boxed{1+\ell^2.}
+\label{eq:alphabetbound}
+\end{equation}
+\end{proposition}
+\begin{proof}
+There is one $\Full$ state. Otherwise $A_\ell$ and $R_\ell$ each have at most $\ell$ values.
+\end{proof}
+
+This proposition is intentionally local. It does not bound the work required to aggregate a large strip into these labels.
+
+\section{Compressed future carrier}
+Let
+\[
+\tau_{\rm CRT}:=(r\bmod\ell,\ y\bmod\ell,\ \eta\bmod\ell)
+\]
+be the local parent lift type. A partial-boundary structural state is
+\begin{equation}
+\boxed{\sigma=(A_\ell,R_\ell,\tau_{\rm CRT}),}
+\label{eq:sigma}
+\end{equation}
+with an analogous $\Full$ variant. Let $\mu_\sigma$ denote its multiplicity.
+
+\begin{definition}[Compressed future histogram]
+\label{def:H}
+The level-$j$ boundary carrier is
+\begin{equation}
+\boxed{\mathcal H_j=\{\sigma\mapsto\mu_\sigma\}.}
+\label{eq:H}
+\end{equation}
+Equal structural states compose by multiplicity addition:
+\begin{equation}
+\boxed{(\mu_1,\sigma)\star(\mu_2,\sigma)=(\mu_1+\mu_2,\sigma).}
+\label{eq:merge}
+\end{equation}
+\end{definition}
+
+The empirical observation motivating this object is that enormously many raw strip or geometric states may share the same future behavior. The unresolved issue is whether $\mathcal H_{j+1}$ can be generated directly from $\mathcal H_j$ without visiting a comparably large precursor partition.
+
+\section{Precompiled-ladder algorithms}
+\subsection{Ladder precomputation}
+\begin{algorithm}[H]
+\caption{PrecompileSmoothLadder}
+\label{alg:precompile}
+\begin{algorithmic}[1]
+\Require Ordered primes $\ell_1,\ldots,\ell_L$
+\Ensure Ladder records $\mathcal P_1,\ldots,\mathcal P_L$
+\State $M\gets1$
+\For{$j=1,\ldots,L$}
+    \State $\ell\gets\ell_j$
+    \State $M_{\rm old}\gets M$
+    \State $M\gets M_{\rm old}\ell$
+    \State Precompute $M_{\rm old}\bmod\ell$ and $(M_{\rm old}\bmod\ell)^{-1}$
+    \For{$r=1,\ldots,\ell-1$}
+        \State Precompute $r^{-1}\bmod\ell$
+    \EndFor
+    \State Store $\mathcal P_j=(M_{\rm old},\ell,M,\text{local inverses})$
+\EndFor
+\State \Return $\{\mathcal P_j\}_{j=1}^L$
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Exact residue-level lift}
+\begin{algorithm}[H]
+\caption{LiftCRTState}
+\label{alg:lift}
+\begin{algorithmic}[1]
+\Require Parent $(r,y,\eta)$ at modulus $M$; next prime $\ell$; boundary predicate $\mathrm{Inside}$
+\Ensure Exact surviving child list modulo $M\ell$
+\State $\mathcal C\gets\varnothing$
+\For{$t=0,\ldots,\ell-1$}
+    \State $r'\gets r+tM$
+    \If{$r'\equiv0\pmod\ell$}
+        \State \textbf{continue}
+    \EndIf
+    \State $u\gets-(\eta+yt)(r+Mt)^{-1}\pmod\ell$
+    \State $y'\gets y+uM$
+    \If{$\mathrm{Inside}(r',y')$}
+        \State $\eta'\gets(r'y'-N)/(M\ell)$
+        \State Append $(r',y',\eta')$ to $\mathcal C$
+    \EndIf
+\EndFor
+\State \Return $\mathcal C$
+\end{algorithmic}
+\end{algorithm}
+
+Algorithm~\ref{alg:lift} is an exact correctness specification, not the desired asymptotically compressed implementation.
+
+\subsection{Future-quotiented next-prime transition}
+\begin{algorithm}[H]
+\caption{CompressedNextPrimeTransition}
+\label{alg:compressed}
+\begin{algorithmic}[1]
+\Require Current histogram $\mathcal H_j$; current $M_j$; next prime $\ell$; ladder metadata
+\Ensure Aggregated next-level structural histogram $\mathcal H_{j+1}$
+\State Initialize empty associative map $\mathcal H_{j+1}$
+\ForAll{$\sigma\in\supp\mathcal H_j$}
+    \State $\mu\gets\mathcal H_j[\sigma]$
+    \State Decode $\tau=(r_\ell,y_\ell,\eta_\ell)$ and boundary type $\mathcal A$
+    \For{$t=0,\ldots,\ell-1$}
+        \If{$r_\ell+M_jt\equiv0\pmod\ell$}
+            \State \textbf{continue}
+        \EndIf
+        \State $u\gets-(\eta_\ell+y_\ell t)(r_\ell+M_jt)^{-1}\pmod\ell$
+        \If{$\mathcal A\neq\Full$ \textbf{and} $u\notin\mathcal A$}
+            \State \textbf{continue}
+        \EndIf
+        \State Compute child CRT type $\tau'$ by the exact lift recurrence
+        \State Obtain the child's next-prime quotient-boundary report $(\Full)$ or $(A_{\ell'},R_{\ell'})$
+        \State Form structural key $\sigma'$
+        \State $\mathcal H_{j+1}[\sigma']\gets\mathcal H_{j+1}[\sigma']+\mu$
+    \EndFor
+\EndFor
+\State \Return $\mathcal H_{j+1}$
+\end{algorithmic}
+\end{algorithm}
+
+The line ``obtain the child's next-prime quotient-boundary report'' is the current computational frontier. A polynomial-time theorem requires that this report be generated from compressed boundary data without materializing a super-polynomial partition.
+
+\subsection{$K=1$ entrance resolver}
+\begin{algorithm}[H]
+\caption{$K=1$ Fixed-Ladder Entrance Resolver}
+\label{alg:K1}
+\begin{algorithmic}[1]
+\Require $N$; public interval $[P,U]$; $K=1$ cell coefficient $C$; smooth ladder
+\Ensure Sign of $D$, unique factor-compatible lift, or \textsc{Unresolved}
+\State $Q_{\min}\gets\ceil{N/U}$; $Q_{\max}\gets\floor{N/P}$
+\State $p_*\gets\sqrt{2N/C}$
+\For{$j=1,2,\ldots$}
+    \If{$g:=\gcd(N,M_j)>1$ and $g<N$}
+        \State \Return nontrivial factor $g$
+    \EndIf
+    \State Split both intervals into complete $M_j$-periods and boundary arcs
+    \State Accumulate complete-period terms using Proposition~\ref{prop:perioddecomp}
+    \State Update compressed boundary histogram $\mathcal H_j$
+    \If{compatible count is $0$}
+        \State \Return \textsc{Inconsistent}
+    \ElsIf{compatible count is $1$}
+        \State Recover the unique compatible lift $(s,q)$
+        \State \Return $D>0$ if $s<p_*$, else $D<0$
+    \ElsIf{all surviving structural states are certified to one side of $p_*$}
+        \State \Return corresponding sign of $D$
+    \EndIf
+\EndFor
+\State \Return \textsc{Unresolved}
+\end{algorithmic}
+\end{algorithm}
+
+\section{Formal complexity quantities}
+\label{sec:complexity-defs}
+A finite local alphabet is not, by itself, a complexity bound. To avoid conflating representation size with the cost of constructing that representation, we define the following quantities.
+
+\begin{definition}[Input length]
+Let
+\[
+n:=\ceil{\log_2 N}.
+\]
+The public interval endpoints and any requested ladder truncation are part of the input description unless fixed independently.
+\end{definition}
+
+\begin{definition}[Ambient local alphabet]
+At level $j$, let $\Sigma_j$ be the set of structural labels permitted by the chosen next-prime representation, including the boundary visibility state and CRT lift residues. Define
+\begin{equation}
+\boxed{A_j:=|\Sigma_j|.}
+\label{eq:Aj}
+\end{equation}
+Proposition~\ref{prop:alphabet} controls only a boundary component of $A_j$.
+\end{definition}
+
+\begin{definition}[Realized support]
+For the actual instance $N$, define
+\begin{equation}
+\boxed{H_j:=|\supp\mathcal H_j|,\qquad H_{\max}(N):=\max_j H_j.}
+\label{eq:Hcomplexity}
+\end{equation}
+This measures the number of distinct structural states retained after all available mergers.
+\end{definition}
+
+\begin{definition}[Transition-generation cost]
+Let
+\begin{equation}
+\boxed{G_j(N)}
+\label{eq:Gj}
+\end{equation}
+be the number of primitive compressed boundary/QR/CRT operations required to compute $\mathcal H_{j+1}$ from the supplied compressed representation of $\mathcal H_j$, excluding operations whose results are already part of a fixed finite precomputation independent of $n$. If a table or precomputation grows with $n$, its construction or advice length must be accounted for separately.
+\end{definition}
+
+\begin{definition}[Bit-operation cost]
+Let $T_j(N)$ denote the bit-operation cost of the level-$j$ transition, including arithmetic on multiplicities and interval endpoints. Define
+\[
+T(N):=\sum_jT_j(N).
+\]
+A polynomial-time result would require a uniform construction for which $T(N)\le n^{O(1)}$ over the claimed input family.
+\end{definition}
+
+\begin{remark}
+The empirical statement ``$H_j$ is small'' is weaker than ``$G_j$ is small.'' A post-hoc quotient may have tiny support while requiring an enormous precursor enumeration. The goal of Algorithms~\ref{alg:compressed}--\ref{alg:K1} is therefore not merely to define an equivalence relation but to seek a direct generator whose $G_j$ scales with the quotient rather than the precursor geometry.
+\end{remark}
+
+\begin{definition}[Uniform ladder cost]
+For asymptotic analysis let $L(n)$ be the number of ladder primes used on $n$-bit inputs. Define $P(n)$ as the bit cost of generating all prime-local data through level $L(n)$ from a fixed algorithmic rule. A uniform polynomial-time claim requires both $P(n)$ and the online $T(N)$ to be polynomial in $n$. If $P(n)$ is excluded, the resulting statement is explicitly nonuniform.
+\end{definition}
+
+These definitions isolate the exact open statement:
+\begin{equation}
+\boxed{\text{Can }H_{\max}(N),\ \sum_jG_j(N),\ P(n),\text{ and }T(N)\text{ all be bounded by }n^{O(1)}?}
+\label{eq:opencomplexity}
+\end{equation}
+Nothing in the present experiments proves \eqref{eq:opencomplexity}.
+
+\section{Average and amortized constructive complexity}
+\label{sec:average-complexity}
+Worst-case support is an important diagnostic, but it is not the only meaningful measure for the present recursion.  The nested CRT ladder produces a strongly nonuniform death profile: most incompatible states disappear at the first additional prime, fewer survive two primes, and only a very small tail reaches deeper levels.  We therefore distinguish worst-case, distributional, and amortized transition costs.
+
+\begin{definition}[Survival population]
+Fix a level $j$ and a finite continuation horizon $m$.  Let
+\begin{equation}
+\begin{aligned}
+C_{j,t}
+&=\#\{\text{states present at level $j$ surviving at least}\notag\\[-0.3ex]
+&\hspace{4.2em}\text{$t$ additional CRT transitions}\},
+\qquad 0\le t\le m.
+\end{aligned}
+\end{equation}
+Thus $C_{j,0}$ is the current population and $C_{j,t+1}\le C_{j,t}$.
+\end{definition}
+
+\begin{definition}[Death profile]
+Let $c_{j,d}$ be the number of states that survive exactly $d$ further transitions and fail on transition $d+1$.  If a distinguished state remains after the chosen horizon, let $c_{j,\infty}$ denote its multiplicity.  Then, before termination,
+\begin{equation}
+\boxed{
+C_{j,t}
+=
+c_{j,\infty}+\sum_{d\ge t}c_{j,d}.
+}
+\label{eq:survival-from-death}
+\end{equation}
+\end{definition}
+
+\begin{proposition}[Exact amortized transition identity]
+\label{prop:amortized-identity}
+Suppose the recursion is run until the last finite death class has been separated from the persistent class, and let $d_{\max}$ be the largest finite death depth.  If one unit of state-transition work is charged each time a currently surviving state is advanced by one CRT level, then
+\begin{equation}
+\boxed{
+W^{\mathrm{state}}_j
+=
+\sum_{t=0}^{d_{\max}} C_{j,t}
+=
+\sum_{d=0}^{d_{\max}}(d+1)c_{j,d}
++(d_{\max}+1)c_{j,\infty}.
+}
+\label{eq:exact-amortized-work}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+A state of finite death depth $d$ participates in exactly $d+1$ transition tests before it is removed.  A state retained through the final separating transition participates in $d_{\max}+1$ tests.  Summing either by transition level or by state gives the two equal expressions in \eqref{eq:exact-amortized-work}.
+\end{proof}
+
+\begin{definition}[Normalized recursive overhead]
+Define
+\begin{equation}
+\boxed{
+\alpha_j
+:=
+\frac{W^{\mathrm{state}}_j}{C_{j,0}}.
+}
+\label{eq:alpha}
+\end{equation}
+The value $\alpha_j=1$ would mean that essentially all states are processed only once; values close to $1$ indicate a shallow surviving tail even when $C_{j,0}$ is large.
+\end{definition}
+
+For the representative complete death profiles reported in Section~\ref{sec:experiments}, the exact values obtained from Proposition~\ref{prop:amortized-identity} are shown in Table~\ref{tab:amortized-overhead}.
+
+\begin{table}[H]
+\centering
+\caption{Exact state-transition overhead derived from representative death profiles.  The work column counts state-level CRT transition tests through separation of the last finite death class.}
+\label{tab:amortized-overhead}
+\begin{tabular}{rrrr}
+\toprule
+bits & initial population $C_{0}$ & $W^{\mathrm{state}}$ & $\alpha=W^{\mathrm{state}}/C_0$ \\
+\midrule
+64 & $139623$ & $144487$ & $1.03484$ \\
+72 & $916629$ & $945577$ & $1.03158$ \\
+80 & $24888332$ & $25745035$ & $1.03442$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Thus, for these representative controls, recursive continuation beyond the first boundary increased the state-transition count by only about $3$--$4\%$.  This statement concerns the continuation of an already materialized state population; it does not include the cost of constructing the first compressed boundary representation.
+
+\subsection{Prime-ladder survival heuristic}
+The following model is useful for interpreting the observed death profiles, but it is not used as a theorem.
+
+\begin{observation}[Equidistributed-survival heuristic]
+If the current quotient $h$ behaves approximately uniformly modulo the next unused ladder prime $\ell_{j+t+1}$, conditional on its previous required divisibilities, then
+\begin{equation}
+\mathbb E[C_{j,t+1}\mid C_{j,t}]
+\approx
+\frac{C_{j,t}}{\ell_{j+t+1}}.
+\label{eq:survival-heuristic-one}
+\end{equation}
+Consequently,
+\begin{equation}
+\boxed{
+\mathbb E[C_{j,t}]
+\approx
+\frac{C_{j,0}}
+{\prod_{i=1}^{t}\ell_{j+i}}.
+}
+\label{eq:survival-heuristic}
+\end{equation}
+\end{observation}
+
+Under this heuristic, the normalized state-transition overhead is approximated by
+\begin{equation}
+\boxed{
+\mathbb E[\alpha_j]
+\approx
+1+
+\frac1{\ell_{j+1}}
++
+\frac1{\ell_{j+1}\ell_{j+2}}
++
+\frac1{\ell_{j+1}\ell_{j+2}\ell_{j+3}}
++\cdots.
+}
+\label{eq:alpha-heuristic}
+\end{equation}
+Because the ladder primes increase, this series converges rapidly.  For a continuation beginning with $29,31,37,\ldots$, the displayed series is approximately $1.0356$, close to the representative values in Table~\ref{tab:amortized-overhead}.  Agreement over these few controls is evidence for further testing, not proof of independence or equidistribution.
+
+\subsection{Distributional complexity over semiprime families}
+Let $\mathcal F_n$ denote a specified distribution or finite benchmark family of $n$-bit balanced semiprimes, together with a specified rule for constructing the public factor interval.  Distributional statements are meaningful only relative to this declared family.
+
+\begin{definition}[Average, median, and quantile work]
+For an online work measure $W(N)$, define
+\begin{align}
+\overline W(n)
+&:=
+\mathbb E_{N\sim\mathcal F_n}[W(N)],
+\label{eq:average-work}
+\\
+W_{0.50}(n)
+&:=
+\operatorname{median}_{N\sim\mathcal F_n}W(N),
+\label{eq:median-work}
+\\
+W_{\tau}(n)
+&:=
+\inf\{w:\Pr_{N\sim\mathcal F_n}[W(N)\le w]\ge\tau\},
+\qquad 0<\tau<1.
+\label{eq:quantile-work}
+\end{align}
+The proposed benchmark panel is
+\[
+\boxed{
+W_{0.50},\quad
+\overline W,\quad
+W_{0.90},\quad
+W_{0.99},\quad
+W_{\max}.
+}
+\]
+\end{definition}
+
+These quantities distinguish common polynomial-looking behavior from a potentially expensive tail.  Reporting only $W_{\max}$ may obscure the behavior of most instances, while reporting only the mean may obscure a heavy tail.
+
+\begin{definition}[Average compressed constructive complexity]
+Let $c_j(N)$ be the bit-operation cost of advancing one realized structural state at level $j$.  Define
+\begin{equation}
+\boxed{
+\mathcal A_n
+:=
+\mathbb E_{N\sim\mathcal F_n}
+\left[
+\sum_j H_j(N)c_j(N)
+\right].
+}
+\label{eq:average-constructive-complexity}
+\end{equation}
+This is distinct from the precursor-generation cost $G_j$; a complete online average must include both.
+\end{definition}
+
+A more complete distributional online cost is therefore
+\begin{equation}
+\boxed{
+\mathcal T_n
+:=
+\mathbb E_{N\sim\mathcal F_n}
+\left[
+\sum_j \bigl(G_j(N)+H_j(N)c_j(N)\bigr)
+\right].
+}
+\label{eq:average-total-online}
+\end{equation}
+
+\subsection{Effective polynomial exponent and prevalence}
+To distinguish genuinely polynomial-in-$n$ behavior from a slowly varying subexponential curve over finite ranges, define the two-scale effective exponent
+\begin{equation}
+\boxed{
+\gamma_{\mathrm{eff}}(n_1,n_2)
+=
+\frac{
+\log \mathcal T_{n_2}-\log \mathcal T_{n_1}
+}{
+\log n_2-\log n_1
+}.
+}
+\label{eq:gamma-effective}
+\end{equation}
+If $\mathcal T_n\asymp n^\gamma$, then $\gamma_{\mathrm{eff}}$ should stabilize near $\gamma$.  Persistent upward drift is evidence against a fixed-degree polynomial model.
+
+To quantify how frequent polynomial-looking instances are, rather than merely whether they occur, define for constants $\gamma,c>0$
+\begin{equation}
+\boxed{
+\Pi_{\gamma,c}(n)
+:=
+\Pr_{N\sim\mathcal F_n}
+\left[W(N)\le c n^\gamma\right].
+}
+\label{eq:polylog-prevalence}
+\end{equation}
+The curve $\Pi_{\gamma,c}(n)$ is an empirical prevalence statistic, not an asymptotic complexity theorem.  It directly addresses whether polylogarithmic-in-$N$ operation counts, equivalently polynomial-in-$n=\log_2N$ counts, are rare exceptions or occupy a substantial fraction of the chosen benchmark family.
+
+\subsection{The revised complexity target}
+The strongest experimentally relevant target is therefore not only
+\[
+H_{\max}(n)\stackrel{?}{=}n^{O(1)},
+\]
+but the joint scaling of
+\begin{equation}
+\boxed{
+\left(
+W_{0.50}(n),
+\overline W(n),
+W_{0.90}(n),
+W_{0.99}(n),
+W_{\max}(n),
+\gamma_{\mathrm{eff}}(n_1,n_2),
+\Pi_{\gamma,c}(n)
+\right).
+}
+\label{eq:distributional-panel}
+\end{equation}
+The representative death profiles suggest that, once a first-boundary population is available, the additional recursive CRT work is close to linear in that initial population with a small constant overhead.  Consequently the experimentally decisive bottleneck is the cost of constructing the first future-quotiented boundary histogram without materializing its enormous precursor geometry.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.78\textwidth,
+    height=0.43\textwidth,
+    xlabel={Semiprime bit length},
+    ylabel={Normalized recursive overhead $\alpha$},
+    xmin=62,
+    xmax=82,
+    ymin=1.00,
+    ymax=1.05,
+    xtick={64,72,80},
+    grid=major
+]
+\addplot+[mark=*] coordinates {
+    (64,1.03484)
+    (72,1.03158)
+    (80,1.03442)
+};
+\end{axis}
+\end{tikzpicture}
+\caption{Exact normalized state-transition overhead computed from the representative complete death profiles.  The near-flat values motivate average/amortized scaling tests but do not establish an asymptotic bound.}
+\label{fig:amortized-overhead}
+\end{figure}
+
+\section{Experimental methodology and provenance}
+\label{sec:experiments}
+The experiments summarized here fall into two provenance classes.
+
+\paragraph{Regenerated audit data.}
+The project contains a retained JSON audit for the public Stern--Brocot Euclidean-run compiler. Its summary reports, at 24, 32, and 40 bits, 120 cases each and zero failures. These figures are directly reproducible from the retained file used in preparing this manuscript.
+
+\paragraph{Development-session measurements.}
+The boundary-block, future-equivalence, quotient-strip, and quotient-of-quotient tables below summarize measurements produced during the research session that led to this draft. Some were generated by transient experimental code rather than a single archived benchmark bundle. They are therefore labeled exploratory and should be regenerated from a versioned harness before external submission. This manuscript intentionally does not silently upgrade those measurements into independently reproducible results.
+
+The general development regime was: balanced semiprimes; ordered planted factors $p<q$; public bands typically of approximately $p/256$ width, with tighter bands in matched-geometry controls; planted factors used only for post-hoc verification; and a fixed primorial-style ladder. At each first-partial level, multiple representations of the same boundary interaction were compared.
+
+\section{Consolidated experimental results}
+\subsection{Public Stern--Brocot run compiler audit}
+\begin{table}[H]
+\centering
+\caption{Retained public run-compiler audit. These values were read from the archived project JSON.}
+\label{tab:run-audit}
+\begin{tabular}{rrrrrr}
+\toprule
+$N$ bits & cases & failures & median SB steps & median QR blocks & max steps/block\\
+\midrule
+24 & 120 & 0 & 6.0 & 3.0 & 10.5\\
+32 & 120 & 0 & 6.0 & 2.0 & 9.5\\
+40 & 120 & 0 & 6.0 & 3.0 & 12.0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Boundary-only state after complete-period compression}
+The following are exploratory development-session summaries.
+\begin{table}[H]
+\centering
+\caption{First-partial boundary state after full-period symbolic compression.}
+\label{tab:first-boundary}
+\begin{tabular}{rrrrr}
+\toprule
+bits & controls & median $W_p$ & median $W_q$ & median boundary blocks\\
+\midrule
+24 & 30 & 11 & 13 & 2\\
+32 & 30 & 165 & 222.5 & 32\\
+40 & 20 & 2794 & 3584 & 73.5\\
+48 & 12 & 38348 & 53575.5 & 802\\
+56 & 4 & 572262 & 739684.5 & 7881.5\\
+\bottomrule
+\end{tabular}
+\end{table}
+The live residues were typically isolated, so maximal consecutive-run counts were essentially the live-point counts.
+
+\subsection{Exact quotient-rectangle growth}
+\begin{table}[H]
+\centering
+\caption{Representative exploratory exact quotient-rectangle counts $R_j$ within $Q_E$-strips.}
+\label{tab:Rj}
+\begin{tabular}{rrrr}
+\toprule
+bits & near $0.1Q_E^{\max}$ & near $0.5Q_E^{\max}$ & near $Q_E^{\max}$\\
+\midrule
+32 & 104 & 89 & 2\\
+40 & 2073 & 1759 & 9\\
+48 & 25434 & 21789 & 16\\
+56 & 471150 & 382786 & 18\\
+64 & 6121632 & 4589205 & 29\\
+\bottomrule
+\end{tabular}
+\end{table}
+Development calculations also gave middle-strip lower bounds exceeding approximately $4.49\times10^7$ at 72 bits and $4.899\times10^8$ at 80 bits. These observations falsify explicit constant-floor rectangles as the desired compressed representation.
+
+\subsection{Complete future-equivalence collapse}
+\begin{table}[H]
+\centering
+\caption{Exploratory raw $Q_E$-strip populations versus complete future classes.}
+\label{tab:future}
+\begin{tabular}{lrr}
+\toprule
+regime & raw $Q_E$-strips & complete future classes\\
+\midrule
+64-bit matched geometry & $\sim1.2\times10^5$ & $\sim24$\\
+72-bit matched geometry & $\sim1.0\times10^5$ & $\sim22$\\
+80-bit matched geometry & $\sim0.8\times10^5$ & $\sim22$\\
+72-bit wider rectangle & 792218 & 28\\
+80-bit wider rectangle & 21389615 & 52\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Representative development death profiles included
+\[
+134910,4566,143,3,1_\infty
+\]
+for a 64-bit control,
+\[
+888432,27467,711,17,1,1_\infty
+\]
+for a wider 72-bit control, and
+\[
+24058540,803602,25488,683,18,1_\infty
+\]
+for a wider 80-bit control. The profiles show that most false states die immediately under the next ladder prime, followed by rapid collapse.
+
+\subsection{Quotient-of-quotient structural compression}
+\begin{table}[H]
+\centering
+\caption{Exploratory next-prime structural compression.}
+\label{tab:structural}
+\begin{tabular}{rrrrrr}
+\toprule
+bits & next $\ell$ & geometric states & exact QR states & structural types & $1+\ell^2$\\
+\midrule
+32 & 11 & 69 & 28 & 28 & 122\\
+40 & 17 & 1499 & 190 & 123 & 290\\
+48 & 19 & 25368 & 218 & 176 & 362\\
+56 & 23 & 515358 & 257 & 257 & 530\\
+64 & 29 & 6191463 & 587 & 328 & 842\\
+\bottomrule
+\end{tabular}
+\end{table}
+The 64-bit representative example maps approximately $6.19\times10^6$ geometric states to 328 structural next-prime labels. This does not imply that the 328 labels can yet be generated in 328 operations; that distinction is exactly what $G_j$ formalizes.
+
+\section{Figures}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+width=0.90\textwidth,height=0.53\textwidth,
+ymode=log,
+xlabel={Experimental regime},ylabel={State count},
+symbolic x coords={64-match,72-match,80-match,72-wide,80-wide},
+xtick=data,x tick label style={rotate=30,anchor=east},legend pos=north west,grid=major]
+\addplot+[mark=*] coordinates {(64-match,120000)(72-match,100000)(80-match,80000)(72-wide,792218)(80-wide,21389615)};
+\addlegendentry{Raw $Q_E$-strips}
+\addplot+[mark=square*] coordinates {(64-match,24)(72-match,22)(80-match,22)(72-wide,28)(80-wide,52)};
+\addlegendentry{Complete future classes}
+\end{axis}
+\end{tikzpicture}
+\caption{Exploratory raw product-strip populations versus complete future-equivalence support. The vertical axis is logarithmic.}
+\label{fig:raw-future}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.82\textwidth,height=0.47\textwidth,xlabel={Semiprime bit length},ylabel={Complete future classes},xmin=62,xmax=82,ymin=0,ymax=35,xtick={64,72,80},grid=major]
+\addplot+[mark=*] coordinates {(64,24)(72,22)(80,22)};
+\end{axis}
+\end{tikzpicture}
+\caption{Exploratory complete future-class count under approximately matched boundary geometry. The near-flat behavior over this short range is empirical and is not an asymptotic boundedness claim.}
+\label{fig:matched}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.90\textwidth,height=0.53\textwidth,ymode=log,xlabel={Semiprime bit length},ylabel={Representative state count},xtick={32,40,48,56,64},grid=major,legend pos=north west]
+\addplot+[mark=*] coordinates {(32,69)(40,1499)(48,25368)(56,515358)(64,6191463)};
+\addlegendentry{Geometric states}
+\addplot+[mark=square*] coordinates {(32,28)(40,123)(48,176)(56,257)(64,328)};
+\addlegendentry{Structural next-prime types}
+\end{axis}
+\end{tikzpicture}
+\caption{Exploratory quotient-of-quotient compression. The structural count is support size, not transition-generation work.}
+\label{fig:structural}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.88\textwidth,height=0.50\textwidth,ymode=log,xlabel={Semiprime bit length},ylabel={Middle-strip exact rectangles $R_j$},xtick={32,40,48,56,64},grid=major]
+\addplot+[mark=triangle*] coordinates {(32,89)(40,1759)(48,21789)(56,382786)(64,4589205)};
+\end{axis}
+\end{tikzpicture}
+\caption{Representative exploratory growth of exact constant-floor rectangle count at a middle $Q_E$-strip. This is the representation that future quotienting is intended to avoid.}
+\label{fig:Rj}
+\end{figure}
+
+\section{Position relative to existing methods}
+\subsection{Stern--Brocot and Farey structure}
+Classical Stern--Brocot and Farey theory supplies determinant-one neighbor relations, mediants, and continued-fraction structure \cite{graham1994,lagarias1992}. Those methods normally organize rational approximation or continued fractions. Here the determinant-one relation is used as an exact coordinate transformation for the unknown factor pair, and the public factor band is used to compile repeated hidden Euclidean subtractions. The novelty claimed in this manuscript is therefore not the Stern--Brocot tree itself but the residual-coordinate and boundary-compression construction built on it.
+
+\subsection{Modular hyperbolae}
+The distribution of points satisfying $xy\equiv a\pmod m$ has an established literature involving exponential sums, character sums, box counts, and geometric properties \cite{shparlinski2012,shparlinski2007}. Our exact count \eqref{eq:HM} is elementary; no new equidistribution theorem is claimed. The research question here is algorithmic representation: whether the factor-compatible points inside a narrow rectangle can be carried through a nested CRT ladder by a compressed future state instead of explicit point enumeration.
+
+\subsection{Wheel-style periodicity and sieving}
+Wheel factorization and small-prime presieving exploit periodic residue classes to avoid candidates that are divisible by selected small primes \cite{riesel1994,crandall2005}. Our smooth-modulus ladder likewise exploits fixed small-prime periodicity, but the state differs in two respects. First, it retains the coupled relation $q\equiv Nr^{-1}\pmod M$ rather than only permitted values of one coordinate. Second, complete periods are preserved as quotient multiplicities and composed through nested CRT lifts. It is therefore more accurate to view the construction as a coupled modular-hyperbola boundary automaton than as a conventional wheel sieve.
+
+\subsection{General-purpose factorization and GNFS}
+Modern computational factoring references separate exponential methods from subexponential methods such as the quadratic sieve and number field sieve \cite{crandall2005}. The number field sieve literature develops algebraic and rational smoothness relations, sieving, linear algebra, and square-root reconstruction; for general integers its heuristic asymptotic complexity is conventionally expressed in $L_N[1/3,c]$ notation \cite{lenstra1993,buhler1993}. The present construction has not reached a justified asymptotic running-time expression. In particular, a small observed $H_j$ does not replace a bound on $G_j$ or $T(N)$. Consequently no claim of superiority to GNFS is made.
+
+\section{Interpretation of the compression hierarchy}
+\begin{table}[H]
+\centering
+\caption{Qualitative behavior of successive representations.}
+\label{tab:hierarchy}
+\begin{tabular}{p{0.40\textwidth}p{0.51\textwidth}}
+\toprule
+Representation & Observed or proved behavior\\
+\midrule
+Candidate factor integers & Large; direct traversal is the baseline to avoid.\\
+Explicit unit residues modulo $M_j$ & Large; before partiality, explicit count is $\varphi(M_j)$.\\
+Complete unit-group block & Exactly compressible symbolically to complete periods plus boundary.\\
+Partial boundary residues & Sparse but may contain thousands or millions of isolated states.\\
+Contiguous residue runs & Little empirical compression.\\
+Quotient $k=(pq-N)/M$ runs & Little empirical compression.\\
+Exact $Q_E$ floor rectangles & Can grow to millions or larger.\\
+Complete future-equivalence classes & Very small empirically relative to raw state.\\
+Next-prime QR structural types & Finite local alphabet; operational generation cost remains open.\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The recurring constructive pattern is
+\begin{equation}
+\boxed{\text{large repeated structure}\longrightarrow\text{quotient multiplicity}+\text{small remainder boundary}.}
+\label{eq:pattern}
+\end{equation}
+When the quotient boundary itself varies too rapidly, the next step is to quotient that boundary by the information the future transition can distinguish.
+
+\section{Connection to the complete factoring recurrence}
+The intended full chain is
+\[
+N\to\text{public ratio band}\to\text{Stern--Brocot QR run}\to\text{stalled cell}.
+\]
+At a nondegenerate stalled cell, the relative square/character machinery may constrain $\sgn D$. At the exceptional balanced entrance cell $K=1$, the present CRT construction is intended to supply the complementary resolver:
+\[
+\boxed{
+\begin{aligned}
+K=1
+&\to \text{factor rectangle}
+\to pq\equiv N\pmod{M_j}\\
+&\to \text{period QR compression}
+\to \text{future quotient}\\
+&\to \sgn D
+\to \text{resume public Euclidean run}.
+\end{aligned}}
+\]
+Because Proposition~\ref{prop:K1-rigidity} makes $K=1$ an integer-cell phenomenon, this resolver is structurally localized rather than required at every later rational cell.
+
+\section{Limitations and falsifiable claims}
+\begin{limitation}[Experimental provenance]
+Except for the archived public run-compiler audit identified in Table~\ref{tab:run-audit}, the numerical tables are development-session summaries. A submission version should regenerate every fixture from a versioned harness and publish machine-readable outputs.
+\end{limitation}
+
+\begin{limitation}[Support is not generation work]
+A post-hoc partition into few future classes does not prove that the partition can be found without first generating the large precursor population. This is why $G_j$ is defined separately from $H_j$.
+\end{limitation}
+
+\begin{limitation}[Finite alphabet is local]
+The bound $1+\ell^2$ applies only to one boundary-visibility component before the CRT lift type is included. Even a finite ambient alphabet does not bound the number or complexity of geometric regions whose multiplicities must be accumulated into that alphabet.
+\end{limitation}
+
+\begin{limitation}[No current polynomial-time theorem]
+Neither the integrated Stern--Brocot/CRT factor recurrence nor the transition generator has been proved polynomial in $\log N$.
+\end{limitation}
+
+The central claims are deliberately falsifiable. It is enough to exhibit a family for which either $H_{\max}$ or $G_j$ grows superpolynomially to refute the corresponding polynomial-state or polynomial-transition hypothesis.
+
+\section{Open problems}
+The next mathematical target is a direct formula for
+\begin{equation}
+\boxed{\mathcal H_j\longmapsto\mathcal H_{j+1}}
+\label{eq:target}
+\end{equation}
+from boundary QR data without enumerating exact floor rectangles. Specific questions are:
+\begin{enumerate}
+\item Can the distribution of $\Xi_\ell(x)=(Q_\ell,A_\ell,R_\ell)$ over an entire $Q_E$-strip be counted by a number of QR boundary operations polynomial in $\log N$?
+\item Can identical CRT lift types be merged before their underlying $x$-ranges are materialized?
+\item Is there a closed recurrence for the multiplicity histogram $\mathcal H_j$ whose support and generation cost depend only polynomially on the ladder depth and prime sizes?
+\item Under balanced-semiprime scaling, what are the empirical growth laws of $H_{\max}(N)$, $G_j(N)$, and total bit cost $T(N)$?
+\item Can the same future-equivalence mechanism compress the nondegenerate $K^2\ne1$ stalled-cell state?
+\item Can a uniqueness or sign certificate be obtained from the compressed carrier without reconstructing the candidate factor until the terminal state?
+\end{enumerate}
+
+\section{Conclusion}
+The $K=1$ Stern--Brocot cell initially appears to destroy the relative quadratic-character mechanism because its character polynomial becomes identically square. The determinant identities instead show that this is a rigid consecutive-integer entrance cell. Its unresolved sign becomes a divisor-location problem relative to the public threshold $p_*=\sqrt{2N/C}$.
+
+A smooth nested modulus family gives the exact coupled periodic relation $pq\equiv N\pmod M$. Complete periods inside the public factor rectangle are eliminated exactly by quotient multiplicity. The remaining boundary interaction is sparse but does not admit useful compression through ordinary residue runs, quotient runs, or exact hyperbolic floor rectangles.
+
+The strongest empirical compression appears only after states are quotiented by their future CRT behavior. The exact lift law
+\[
+\eta+ru+yt+Mtu\equiv0\pmod\ell
+\]
+shows why: the next transition observes only small-prime residue data. Quotienting the quotient boundary reduces large absolute interval variation to complete-period multiplicity plus a small cyclic remainder arc. This motivates the carrier
+\[
+\boxed{\mathcal H_j=\{\text{future QR/CRT type}\mapsto\text{multiplicity}\}.}
+\]
+
+The paper's current frontier is now precise. The unresolved question is not whether a post-hoc future quotient exists; it does by definition and is empirically small in the tested controls. The question is whether that quotient can be \emph{generated directly} with $G_j$ and total bit cost polynomial in $\log N$. Establishing or falsifying that property is the next step toward determining the computational significance of the construction.
+
+\appendix
+\section{Reproducibility protocol}
+\label{app:repro}
+A publication-grade computational supplement should store one row per fixture with the following fields:
+\begin{enumerate}
+\item random-seed or deterministic fixture identifier;
+\item bit length of $N$;
+\item planted $p,q$, marked verification-only;
+\item public interval $[P,U]$ and derived $I_q$;
+\item current Stern--Brocot cell $(a,b,a',b')$;
+\item $K,C$;
+\item current ladder index, modulus $M_j$, and next prime $\ell_{j+1}$;
+\item complete-period quotients and boundary arcs;
+\item exact $J_j$ boundary count for audit;
+\item raw residue population and contiguous-run count;
+\item raw $k$ population and contiguous $k$-run count;
+\item number of $Q_E$ strips;
+\item exact quotient-rectangle count $R_j$ for sampled or exhaustively feasible strips;
+\item complete death-depth histogram and number of future classes;
+\item quotient-of-quotient structural support $H_j$;
+\item transition-generation work $G_j$;
+\item bit-operation or timed cost, with implementation/language/hardware identified;
+\item whether the persistent terminal state equals the planted factor pair.
+\end{enumerate}
+
+The harness should distinguish three information classes:
+\begin{enumerate}[label=(\alph*)]
+\item \textbf{public online data}: quantities available to the selector;
+\item \textbf{verification-only data}: planted factors or hidden residuals used only after a decision is produced;
+\item \textbf{precomputed ladder data}: quantities independent of the individual $N$, with generation cost and size recorded whenever they grow with the tested input scale.
+\end{enumerate}
+
+For each reported aggregate, the supplement should include sample size, median, minimum, maximum, and preferably quantiles rather than only a single representative trajectory.
+
+\section{Retained run-compiler audit metadata}
+The archived project file used for Table~\ref{tab:run-audit} reports the following rules:
+\[
+\text{right: }k=\floor{\frac{bN-aU^2-1}{a'U^2-b'N}},
+\qquad
+\text{left: }k=\floor{\frac{a'P^2-b'N-1}{bN-aP^2}},
+\]
+with hidden updates
+\[
+r_L\leftarrow r_L-k r_R
+\]
+and
+\[
+r_R\leftarrow r_R-k r_L,
+\]
+respectively. Its summary contains 120 fixtures at each of 24, 32, and 40 bits and records zero failures.
+
+\section{Representative ladder}
+A primorial-style ladder uses
+\[
+\ell_i=2,3,5,7,11,13,17,19,23,29,31,\ldots
+\]
+and
+\[
+M_j=\prod_{i=1}^j\ell_i.
+\]
+The first values are
+\[
+2,6,30,210,2310,30030,510510,9699690,223092870,6469693230,\ldots
+\]
+At each transition $M_{j+1}=M_j\ell_{j+1}$, prime-local inverse tables and $M_j\bmod\ell_{j+1}$ may be prepared from the ladder rule.
+
+\begin{thebibliography}{99}
+
+\bibitem{buhler1993}
+J.~P. Buhler, H.~W. Lenstra Jr., and C. Pomerance,
+``Factoring integers with the number field sieve,''
+in \emph{The Development of the Number Field Sieve},
+A.~K. Lenstra and H.~W. Lenstra Jr., eds.,
+Lecture Notes in Mathematics 1554, Springer, 1993, pp.~50--94.
+
+\bibitem{crandall2005}
+R. Crandall and C. Pomerance,
+\emph{Prime Numbers: A Computational Perspective}, 2nd ed.,
+Springer, New York, 2005.
+
+\bibitem{graham1994}
+R.~L. Graham, D.~E. Knuth, and O. Patashnik,
+\emph{Concrete Mathematics: A Foundation for Computer Science}, 2nd ed.,
+Addison--Wesley, 1994.
+
+\bibitem{lagarias1992}
+J.~C. Lagarias,
+``Number theory and dynamical systems,''
+in \emph{The Unreasonable Effectiveness of Number Theory},
+Proceedings of Symposia in Applied Mathematics, vol.~46,
+American Mathematical Society, 1992, pp.~35--72.
+
+\bibitem{lenstra1993}
+A.~K. Lenstra and H.~W. Lenstra Jr., eds.,
+\emph{The Development of the Number Field Sieve},
+Lecture Notes in Mathematics 1554, Springer, Berlin, 1993.
+
+\bibitem{riesel1994}
+H. Riesel,
+\emph{Prime Numbers and Computer Methods for Factorization}, 2nd ed.,
+Progress in Mathematics 126, Birkh\"auser, Boston, 1994.
+
+\bibitem{shparlinski2007}
+I.~E. Shparlinski,
+``Distribution of points on modular hyperbolas,''
+in \emph{Proceedings of the 4th China--Japan Seminar on Number Theory},
+Series on Number Theory and Its Applications, vol.~2,
+World Scientific, 2007, pp.~155--189.
+
+\bibitem{shparlinski2012}
+I.~E. Shparlinski,
+``Modular hyperbolas,''
+\emph{Japanese Journal of Mathematics}, vol.~7, no.~2,
+pp.~235--294, 2012.
+doi:10.1007/s11537-012-1140-8.
+
+\end{thebibliography}
+
+\end{document}

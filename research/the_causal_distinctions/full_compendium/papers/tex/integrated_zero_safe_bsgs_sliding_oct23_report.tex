@@ -1,0 +1,103 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.83in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array,microtype,xcolor,hyperref,xurl}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=blue}
+\newtheorem{proposition}{Proposition}
+\newtheorem{remark}{Remark}
+\newcommand{\Fp}{\mathbb{F}_p}
+\newcommand{\ord}{\operatorname{ord}}
+\title{\vspace{-1.5em}Zero-Safe Baby/Giant Initialization with Sliding QR Corrections\\\large Integrated Normalizer--Correction--Leaf Audit, October 23, 2026}
+\author{Causal Mathematics --- computational integration note}
+\date{October 23, 2026}
+\begin{document}
+\maketitle\vspace{-1.3em}
+\begin{abstract}
+An integrated evaluator combines publicly prepared complementary-norm normalizers, zero-safe baby/giant initialization of all three unreduced v44/v47 correction progressions, residue-class sliding updates, and two sliding leaf progressions. Every factor retains a signed local order, nonzero leading unit, and indexed source-event occurrence. Across 19 test cases on five curve configurations (including secp256k1), the complete correction and norm-half reports agree with a direct, history-preserving evaluator in 2,176 comparisons. An additional independent check obtains 54 matching normalizers and 207 matching norm-half values (42 true zero outputs). The integrated evaluator uses 27.6\% fewer exact field QR cuts and 11.5\% less summed measured evaluation time in this prototype, but performs 14.8 times as many elliptic group operations. We separate quotient counts, inversions, memory, elapsed time, and a precisely declared operand-width work proxy; no unrestricted scalar recovery or bit-complexity speedup theorem is claimed.
+\end{abstract}
+\section{Typed input and exact states}
+Let $E_b:y^2=x^3+b$ over the prime field $\Fp$ and let $G$ have order $n$. Each field reduction records the unique Euclidean division $Z=qp+r$, $0\le r<p$. All point inputs below are public; known source labels appear only in construction of independent test oracles. We assume a source interval short enough to distinguish the indexed occurrences used by the construction. Write $U_m=[m]G=(u_m,v_m)$, and
+\[
+F_m(X)=\prod_{i=1}^m(X-x_{[i]G}),\quad K_m=-4v_m^2\bigl(F_m'(u_m)\bigr)^2.
+\]
+For a rational vertical factor $v_a(P)=x_P-a$, record the complete source-labelled Laurent state
+\[
+\mathcal{L}=(\nu,U,\mathcal I),\qquad\nu\in\mathbb{Z},\quad U\in\Fp^\times,
+\]
+where $\mathcal I$ contains the individual signed occurrences. At an anchor $A=(a,b)$ the local events for $P=A,-A,O$ have respectively $(\nu,U)=(1,2b),(1,-2b),(-2,1)$. Multiplication adds orders and concatenates events, while dividing states uses a certified inverse of a \emph{nonzero unit}, never the inverse of a zero field report. Cancellation of net orders does not erase the original events.
+
+\section{Correction decomposition and sliding theorem}
+Fix $L=2^d$, $P_j=P_0+[2j]G$, and for scale $m=2^\ell$ let $N_m=L/(2m)$. We retain the three original v44 correction carriers rather than only their telescoped product:
+\begin{align*}
+U_{m,j}&=V_{N_m}(P_j,[4m]G;u_{2m}),\\
+T_{m,j}&=V_{N_m}(P_j+[2m]G,[4m]G;u_m),\\
+D_{m,j}&=V_{N_m}(P_j,[4m]G;u_m),
+\end{align*}
+where $V_N(P,Q;a)=\prod_{k=0}^{N-1}\bigl(x_{P+[k]Q}-a\bigr)$ denotes a rational-function producer with its signed event ledger. The complete correction is
+\[
+\boxed{R_{L,1}(P_j)=\prod_{m=1,2,\ldots,L/2}K_m^{-N_m}U_{m,j}^{4m}T_{m,j}D_{m,j}^{-2m}.}
+\]
+This is the three-progression source-preserving form of the v44/v47 correction. If $\mathcal V_{m,j}$ denotes any constituent window whose first factor is $f_{m,j}$, with the appropriate fixed start shift and anchor, then the source indices give the exact undivided identity
+\[
+\boxed{\mathcal V_{m,j+2m}\,f_{m,j}=\mathcal V_{m,j}\,f_{m,j+L}.}
+\]
+Indeed, $P_{j+2m}=P_j+[4m]G$, and $4mN_m=2L$; the two windows share their other $N_m-1$ indexed factors. At a zero or pole, the corresponding Laurent update is
+\[
+\nu_{j+2m}=\nu_j+\nu_{\mathrm{in}}-\nu_{\mathrm{out}},\qquad
+U_{j+2m}=U_j U_{\mathrm{in}}U_{\mathrm{out}}^{-1},
+\]
+with the occurrence of the outgoing indexed event removed and the incoming occurrence appended. The inverse is legal because $U_{\mathrm{out}}\neq0$ by construction. The two leaf products $V_L(P_j,[2]G;u_1)$ and $V_L(P_j+G,[2]G;u_1)$ slide by one query step. The complete norm half is
+\[
+\boxed{H_L(P_j)=R_{L,1}(P_j)V_L(P_j,[2]G;u_1)^2V_L(P_j+G,[2]G;u_1).}
+\]
+The companion $F_{2L}$ follows from the v44 conjugate norm, with the separately certified exceptional chart.
+
+\section{Zero-safe baby/giant initialization}
+For each window seed, partition its $N$ indices by $N=wh+r$, $0\le r<w$, with $w$ near $\sqrt N$. Form the public baby table $P+[i]Q$, $0\le i<w$; giant offsets $[kw]Q$ locate every occurrence of $A$, $-A$, and $O$ by equality searches. Each detected index receives its original signed order, unit, and source identifier. The remaining contiguous regular index runs are evaluated by a denominator-aware quadratic baby-polynomial pair and giant points. A giant whose addition chart is singular is repaired by a direct \emph{affected-block} product, after the true exceptional factors have been punctured. This supplies a zero-safe initial Laurent state; each later window uses the undivided sliding identity rather than reconstructing the long product.
+
+The normalizers are prepared separately through the public baby/giant producer
+\[
+\boxed{K_{2m}=-4v_{2m}^2V_{2m-1}(G,G;u_{2m})^2.}
+\]
+The implementation explicitly meters the polynomial-pair QR cuts as well as the ordinary curve operations. Public coordinate translates use a cache of nearby completed offsets and shared dyadic powers of $G$. These transformations do not inspect the scalar of the query point.
+
+\section{Numerical audit and unified counters}
+Five configurations were evaluated: 17-bit $b=7$, 17-bit $b=6$ with a different group order, 18-bit $b=7$, 19-bit $b=7$, and secp256k1. Window widths $L$ range from 16 to 128 and batches from 32 to 64 queries. The direct comparison uses the same prepared normalizers, a sequentially cached public point orbit, literal three-carrier correction factors, and two literal leaf-product walks.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Evaluation meter & Direct & Integrated & Integrated / direct\\\midrule
+Exact field QR reductions & 1,342,746 & 972,491 & 0.7243\\
+Certified nonzero inversions & 138,681 & 128,196 & 0.9244\\
+Elliptic group operations & 6,715 & 99,120 & 14.7610\\
+Elapsed evaluation time (s) & 19.74 & 17.47 & 0.8851\\
+QR division-width work proxy & $30.49\times10^9$ & $26.64\times10^9$ & 0.8736\\\bottomrule
+\end{tabular}
+\end{center}
+The public normalizer ladder (prepared once per case for both methods) contributes 48,199 additional QR cuts and 1,886 group operations across all 19 cases. With this common cost added, the aggregate QR reduction is 26.6\% and elapsed-time reduction is about 11.4\%. The maximum per-case \texttt{tracemalloc} evaluation-phase peaks were 280,924 bytes (integrated) versus 138,156 bytes (direct); these numbers are \emph{not} process peak resident memory and exclude previously prepared states.
+
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Curve, $L$, queries & Direct QR & Integrated QR & Direct (s) & Integrated (s)\\\midrule
+17-bit $b=7$, $16$, $32$ & 10,112 & 11,940 & 0.080 & 0.106\\
+17-bit $b=7$, $64$, $64$ (neutral start) & 81,904 & 57,068 & 0.745 & 0.539\\
+17-bit $b=7$, $128$, $64$ & 164,736 & 105,965 & 1.451 & 0.892\\
+secp256k1, $64$, $64$ (neutral start) & 81,904 & 57,068 & 3.026 & 2.852\\
+secp256k1, $128$, $32$ & 83,392 & 84,813 & 3.037 & 3.462\\\bottomrule
+\end{tabular}
+\end{center}
+There were 1,088 public query evaluations, 2,176 exact correction/$H_L$ comparisons, and zero discrepancies. The full ledgers retained 177 signed source-event records; 21 complete results had zero net order while retaining nonempty source history. The initializer identified 97 exceptional index occurrences and repaired 30 internal giant blocks. A separate independent v44 oracle verified 54 normalizers and 207 $H_L$ values, including 42 genuine zero outputs, with no mismatches.
+
+Three additional repetitions of two representative batches gave median observed evaluation times of 0.749 vs 1.247 s for the 17-bit $L=128$, $M=64$ case, and 2.763 vs 3.006 s for secp256k1 $L=64$, $M=64$ (integrated vs direct). These small repeat counts do not establish hardware-independent performance.
+
+\section{Scope and next engineering gate}
+The division-width proxy is defined as $\sum_Z \max(1,\mathrm{bits}(|Z|))\,\mathrm{bits}(p)$ over all exact field QR input producers $Z$. It is a declared schoolbook-division \emph{workload proxy}, not a measured CPU bit-operation count: costs within certified inversions, elliptic arithmetic, memory management, and Python's big-integer implementation are not reduced to this score. Those operations are instead reported by their separate counts and wall times. The larger group-op and allocation counts expose the cost of repeated baby/giant public point tables. A useful next implementation would share those tables and polynomial-pair product trees across anchors $u_m$ and $u_{2m}$ and across neighboring seed windows, while retaining the source-indexed event ledger. None of the identities implies inversion of arbitrary secp256k1 scalar labels.
+
+\paragraph{Reproducibility.} The attached source, independent checker, full benchmark, and machine-readable summary are:
+\begin{itemize}
+\setlength{\itemsep}{0pt}\setlength{\topsep}{2pt}
+\item \path{integrated_zero_safe_bsgs_sliding_oct23.py}
+\item \path{audit_integrated_zero_safe_independent.py}
+\item \path{integrated_zero_safe_bsgs_sliding_oct23_benchmark.csv}
+\item \path{integrated_zero_safe_bsgs_sliding_oct23_results.json}
+\end{itemize}
+The identities descend from v44, v47, and the October 23 fast-normalizer addendum.
+\end{document}

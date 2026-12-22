@@ -1,0 +1,394 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{bm}
+
+\title{Current Findings on Anchored \(2G\)-Orbit Stencils, Local Quartile Windows, and Fourier Structure}
+\author{Prepared from current toy-curve investigations}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We summarize the current findings from a sequence of toy-curve experiments on odd-order elliptic subgroups, focused on the ordered \(2G\)-orbit, anchored inverse channels to \(G\) and \(2G\), local quartile identifiability, and Fourier-domain structure. The central observation is that the ordered \(2G\)-walk induces a four-lane transported stencil in the original \(G\)-indexing, and that this quartile structure is not pointwise visible in \(x\)-projection alone but becomes locally identifiable in short contiguous windows once \(y\)-sensitive anchored channels are included. Fourier analysis further suggests a stable pairing law: \(x\)-channels preserve quartile-pair symmetries, while \(y\)-channels break them and carry most of the discriminative power.
+\end{abstract}
+
+\section{Setup}
+
+Let \(E/\mathbb{F}_p\) be an elliptic curve of prime odd subgroup order \(n\), with generator
+\[
+G \in E(\mathbb{F}_p), \qquad \langle G \rangle \cong \mathbb{Z}_n.
+\]
+For a scalar \(d \in \{0,1,\dots,n-1\}\), write
+\[
+P_d = dG.
+\]
+
+Because \(n\) is odd, multiplication by \(2\) is invertible modulo \(n\). Thus the ordered \(2G\)-walk
+\[
+0,\; 2G,\; 4G,\; 6G,\;\dots
+\]
+visits every subgroup point, but it does so in a nontrivial transported order when read relative to the original \(G\)-indexing.
+
+\subsection{Toy curves used}
+
+The following toy curves were used.
+
+\paragraph{17-bit curve.}
+\[
+p=65647,\qquad n=65173,\qquad G=(12976,52834).
+\]
+
+\paragraph{18-bit curve.}
+\[
+p=131251,\qquad n=130579,\qquad G=(66566,127721).
+\]
+
+\paragraph{19-bit curve.}
+\[
+p=262153,\qquad n=262567,\qquad G=(44507,141754).
+\]
+
+In each case, the curve was consistent with the model
+\[
+y^2 = x^3 + 7 \pmod p,
+\]
+the subgroup order was odd, and the ordered \(2G\)-walk traversed the full subgroup.
+
+\section{Transported quartile structure of the \(2G\)-walk}
+
+Although \(\langle 2G \rangle = \langle G \rangle\) as a set of points, the ordered \(2G\)-walk induces a four-lane transport structure when read in the original \(G\)-indexing. On the tested toy curves, the full ordered \(2G\)-walk decomposes into four contiguous blocks:
+\[
+\text{even} \;\to\; \text{odd-symmetry} \;\to\; \text{odd} \;\to\; \text{even-symmetry}.
+\]
+Each block has size
+\[
+\frac{n-1}{4}
+\]
+when \(n \equiv 1 \pmod 4\), with the obvious near-equal variant when needed.
+
+The crucial distinction is:
+\begin{itemize}[leftmargin=2em]
+\item as a subgroup, \(\langle 2G\rangle = \langle G\rangle\);
+\item as an ordered transport through the original \(G\)-indexing, the \(2G\)-walk realizes a structured quartile stencil.
+\end{itemize}
+
+Thus the relevant notion is not generic scalar parity in \(\mathbb{Z}_n\), but rather \emph{transported index class} in the original \(G\)-orbit.
+
+\section{Anchored inverse channels}
+
+For an anchor \(A\in\{G,2G\}\) and a subgroup point \(P\), define the coordinate differences
+\[
+\Delta x_A(P)=x_A-x_P,\qquad \Delta y_A(P)=y_A-y_P
+\]
+modulo \(p\). Whenever these are nonzero, define the anchored inverse channels
+\[
+U_{x,A}(P)=(x_A-x_P)^{-1}\pmod p,\qquad
+U_{y,A}(P)=(y_A-y_P)^{-1}\pmod p.
+\]
+
+We therefore obtain four pointwise channels:
+\[
+U_{x,G},\quad U_{y,G},\quad U_{x,2G},\quad U_{y,2G}.
+\]
+
+\subsection{Pointwise uniqueness results}
+
+On the \(17\)-bit toy curve, using only the \(x\)-anchor inverses
+\[
+\bigl(U_{x,G}(P),\,U_{x,2G}(P)\bigr),
+\]
+the map identifies the point only up to sign symmetry:
+\[
+P_d \leftrightarrow P_{n-d}.
+\]
+Equivalently, the \(x\)-anchor signature depends only on the \(x\)-column, not the branch.
+
+More precisely:
+\begin{itemize}[leftmargin=2em]
+\item there are \(32586\) distinct \(x\)-only signatures;
+\item every signature occurs exactly twice;
+\item the two occurrences are exactly \(d\) and \(n-d\).
+\end{itemize}
+
+Once the \(y\)-channels are included, the full anchored signature
+\[
+\Bigl(U_{x,G}(P),U_{y,G}(P),U_{x,2G}(P),U_{y,2G}(P)\Bigr)
+\]
+was pointwise unique across all nonzero subgroup points on the tested \(17\)-bit curve:
+\begin{itemize}[leftmargin=2em]
+\item \(65172\) distinct signatures for \(65172\) nonzero subgroup points;
+\item all buckets of size \(1\).
+\end{itemize}
+
+Thus:
+\begin{quote}
+\(x\)-anchoring alone identifies points up to generator symmetry, while \(x+y\)-anchoring breaks that ambiguity completely.
+\end{quote}
+
+\section{Immediate neighborhood behavior in the ordered \(2G\)-walk}
+
+Let \(A\in\{G,2G\}\) be one of the anchor points as encountered in the ordered \(2G\)-walk. The local neighborhood around \(A\) always has the form
+\[
+(-A)\;\to\;A\;\to\;(A+2G)
+\]
+inside that ordered walk.
+
+Under the anchored inverse metric:
+\begin{itemize}[leftmargin=2em]
+\item at the predecessor \(-A\), one has \(x_A=x_{-A}\), so \(U_{x,A}\) is singular, while \(U_{y,A}\) remains finite;
+\item at the anchor \(A\), both \(x\)- and \(y\)-differences vanish, so both inverse channels are singular;
+\item at the successor \(A+2G\), both channels return to finite values.
+\end{itemize}
+
+Thus the \emph{qualitative local stencil} of the return to \(G\) and the return to \(2G\) is the same:
+\[
+\text{singular in }x,\quad \text{then doubly singular at the anchor},\quad \text{then finite again.}
+\]
+The difference is numerical rather than structural.
+
+\section{Fourier analysis}
+
+\subsection{Half-split Fourier analysis}
+
+We split the ordered \(2G\)-walk into two halves corresponding to the lower and upper transported halves of the original \(G\)-indexing, and computed Fourier magnitude spectra of the anchored channels.
+
+For each channel, singular points were removed, values were converted to signed representatives in
+\[
+\left[-\frac{p-1}{2},\;\frac{p-1}{2}\right],
+\]
+the mean was removed, and FFT magnitude spectra were taken.
+
+The stable outcome across the \(17\)-, \(18\)-, and \(19\)-bit curves was:
+
+\begin{enumerate}[label=(\arabic*), leftmargin=2em]
+\item The \(x\)-channels are spectrally identical across the two halves:
+\[
+U_{x,G}^{\mathrm{even}} \text{ vs. } U_{x,G}^{\mathrm{odd}},\qquad
+U_{x,2G}^{\mathrm{even}} \text{ vs. } U_{x,2G}^{\mathrm{odd}}
+\]
+had FFT magnitude correlation essentially equal to \(1\).
+
+\item The \(y\)-channels are spectrally distinct across the two halves:
+\[
+U_{y,G}^{\mathrm{even}} \text{ vs. } U_{y,G}^{\mathrm{odd}},\qquad
+U_{y,2G}^{\mathrm{even}} \text{ vs. } U_{y,2G}^{\mathrm{odd}}
+\]
+had spectrum correlations near \(0\).
+
+\item The combined complex channels
+\[
+C_G = U_{x,G} + i U_{y,G},\qquad C_{2G}=U_{x,2G}+iU_{y,2G}
+\]
+had intermediate behavior, with half-split spectrum correlations around \(0.22\) to \(0.24\).
+\end{enumerate}
+
+Thus:
+\begin{quote}
+\(x\)-projection alone preserves the half-symmetry; \(y\)-projection breaks it; the combined \(x+iy\) signal retains a softened but still distinct half-structure.
+\end{quote}
+
+\subsection{Quartile Fourier analysis}
+
+We then refined the analysis by computing FFT spectra separately on each of the four quartile blocks in the ordered \(2G\)-walk.
+
+The stable pattern across the tested scales was:
+
+\paragraph{\(x\)-anchored pairing law.}
+The \(x\)-channels preserve strong \emph{paired quartile symmetry}.
+
+For \(U_{x,G}\):
+\[
+(\text{even},\text{even-symmetry}) \text{ were nearly identical spectrally,}
+\]
+while
+\[
+(\text{odd-symmetry},\text{odd}) \text{ were moderately similar.}
+\]
+
+For \(U_{x,2G}\), a similar pairing persisted, though shifted in emphasis.
+
+\paragraph{\(y\)-anchored separation law.}
+The \(y\)-channels were almost fully decorrelated across quartiles, and therefore act as the main spectral discriminator between quartiles.
+
+\paragraph{Complex channel behavior.}
+For the combined complex channels
+\[
+C_G,\qquad C_{2G},
+\]
+the quartile spectra were neither identical nor random: they retained a stable two-pair organization. In particular:
+\[
+(\text{even},\text{even-symmetry})
+\quad\text{and}\quad
+(\text{odd-symmetry},\text{odd})
+\]
+remained the natural spectral pairings, while \(y\)-content supplied the separation.
+
+\subsection{Interpretation of the Fourier findings}
+
+The Fourier findings suggest a stable law-like pattern:
+\begin{quote}
+The \(x\)-channels preserve quartile-pair symmetries, while the \(y\)-channels break those symmetries and carry most of the discriminative power. Consequently, the local and spectral information needed to distinguish individual quartiles resides primarily in the \(y\)-asymmetric anchored phase structure.
+\end{quote}
+
+This pattern was observed consistently under scaling from \(17\) to \(18\) to \(19\) bits.
+
+\section{Local contiguous windows in the ordered \(2G\)-walk}
+
+We then studied \emph{small contiguous windows} in the ordered \(2G\)-walk:
+\[
+P,\;P+2G,\;P+4G,\;\dots,\;P+2(L-1)G.
+\]
+
+To remove trivial pointwise uniqueness, we did not use the raw anchored values directly. Instead, for a window of length \(L\), we computed the sign pattern of successive changes in the four anchored channels:
+\[
+\Delta U(j)=U(j+1)-U(j),
+\]
+keeping only the directional signs. This yields a local stencil rather than an exact point signature.
+
+We then asked whether the resulting local stencil determines the starting quartile uniquely.
+
+\subsection{17-bit curve}
+
+For the \(17\)-bit curve:
+\[
+n=65173.
+\]
+
+The observed quartile-unique window rates were:
+\[
+L=2:\ \text{essentially none},\qquad
+L=3:\ \text{essentially none},
+\]
+\[
+L=4:\ \text{small amount},\qquad
+L=5:\ \text{partial},
+\]
+\[
+L=6:\ 81.72\%,\qquad
+L=7:\ 97.95\%,\qquad
+L=8:\ 99.83\%.
+\]
+
+\subsection{18-bit curve}
+
+For the \(18\)-bit curve:
+\[
+n=130579.
+\]
+
+The observed quartile-unique rates were:
+\[
+L=2:\ 0.0115\%,\qquad
+L=3:\ 0.0168\%,\qquad
+L=4:\ 0.1815\%,
+\]
+\[
+L=5:\ 13.70\%,\qquad
+L=6:\ 69.17\%,\qquad
+L=7:\ 95.74\%,\qquad
+L=8:\ 99.55\%.
+\]
+
+\subsection{19-bit curve}
+
+For the \(19\)-bit curve:
+\[
+n=262567.
+\]
+
+The observed quartile-unique rates were:
+\[
+L=2:\ 0.0057\%,\qquad
+L=3:\ 0.0084\%,\qquad
+L=4:\ 0.0411\%,
+\]
+\[
+L=5:\ 6.26\%,\qquad
+L=6:\ 53.02\%,\qquad
+L=7:\ 92.15\%,\qquad
+L=8:\ 99.22\%.
+\]
+
+\subsection{Very short and short windows}
+
+Using the definitions proposed during the investigation:
+\[
+\text{very short} \; \sim \; \sqrt{\sqrt{\sqrt{n}}},
+\qquad
+\text{short} \; \sim \; \sqrt{\sqrt{n}},
+\]
+the toy curves gave:
+\begin{itemize}[leftmargin=2em]
+\item for \(17\) bits, very short \(\approx 3\), short \(\approx 16\);
+\item for \(18\) bits, very short \(\approx 4\), short \(\approx 19\);
+\item for \(19\) bits, very short \(\approx 4\), short \(\approx 23\).
+\end{itemize}
+
+Observed behavior:
+\begin{itemize}[leftmargin=2em]
+\item \emph{very short} windows do \emph{not} meaningfully identify quartile;
+\item \emph{short} windows produce perfect quartile resolution on all tested toy curves.
+\end{itemize}
+
+\section{Working law-shaped hypothesis}
+
+The current evidence supports the following hypothesis.
+
+\begin{quote}
+\textbf{Anchored \(2G\)-Orbit Quartile Law (working form).}
+On odd-order elliptic subgroups, the ordered \(2G\)-walk carries a four-lane transported stencil in the original \(G\)-indexing. This stencil is not pointwise visible in \(x\)-projection alone, but becomes locally identifiable once a contiguous window captures enough \(y\)-asymmetric anchored phase variation relative to \(G\) and \(2G\). The critical window length appears to be small and to grow at most very slowly with subgroup order.
+\end{quote}
+
+A quantitative formulation is:
+\[
+Q(L;n) = \Pr(\text{quartile uniquely identified by an }L\text{-window}),
+\]
+and the data suggest that \(Q(L;n)\) exhibits a threshold-type transition in \(L\):
+\[
+Q(L;n)\approx \sigma\!\bigl(\alpha(n)(L-L_c(n))\bigr),
+\]
+where \(\sigma\) is sigmoid-like, and \(L_c(n)\) is a slowly growing critical window length.
+
+Empirically on the tested curves:
+\[
+L_c(n)\approx 6\text{--}8
+\]
+already gives strong to near-complete quartile separation, despite \(n\) roughly doubling across the tested scales.
+
+\section{Summary of current discoveries}
+
+The present toy-curve investigations support the following findings:
+
+\begin{enumerate}[label=\textbf{F\arabic*.}, leftmargin=2.5em]
+\item The ordered \(2G\)-walk induces a genuine four-lane transported stencil when viewed in the original \(G\)-indexing.
+\item Anchored \(x\)-inverse channels alone identify points only up to sign symmetry.
+\item Adding the anchored \(y\)-inverse channels breaks that symmetry and yields pointwise uniqueness on the tested \(17\)-bit curve.
+\item The return to \(G\) and return to \(2G\) in the ordered \(2G\)-walk have the same qualitative singular stencil under anchored inversion; differences are numerical, not structural.
+\item Fourier analysis shows a stable pairing law:
+\begin{itemize}[leftmargin=2em]
+\item \(x\)-channels preserve quartile-pair symmetries,
+\item \(y\)-channels break those symmetries,
+\item combined \(x+iy\) signals retain a softened but stable quartile-pair structure.
+\end{itemize}
+\item Local quartile identifiability does not appear in very short windows, but rises sharply in windows of length approximately \(6\) to \(8\) and becomes perfect at the proposed short scale \(\sqrt{\sqrt{n}}\) on all tested toy curves.
+\item The observed threshold appears to be driven not by point identity, but by the amount of local \(y\)-asymmetric phase information captured in the contiguous \(2G\)-window.
+\end{enumerate}
+
+\section{Next steps}
+
+The most natural continuations are:
+\begin{enumerate}[label=(\arabic*), leftmargin=2em]
+\item scale the same tests to \(20\)-bit and \(21\)-bit toy curves;
+\item isolate the individual contribution of \(U_{y,G}\) and \(U_{y,2G}\) to quartile uniqueness;
+\item test whether the critical threshold is governed more directly by local sign changes, curvature turns, or low-frequency phase motifs rather than raw window length;
+\item fit the transition function \(Q(L;n)\) over more scales to estimate the asymptotic growth of \(L_c(n)\).
+\end{enumerate}
+
+\end{document}

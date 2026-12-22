@@ -1,0 +1,388 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry,array,booktabs}
+\geometry{margin=1in}
+
+\newtheorem{definition}{Definition}
+\newtheorem{theorem}{Theorem}
+\newtheorem{conjecture}{Conjecture}
+\newtheorem{remark}{Remark}
+
+\title{A Causal Phase Law for Scalar Parity via Overlapping Orbit Stencils on Elliptic Curves}
+\author{Joseph Fredrickson}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+We investigate the elliptic curve discrete logarithm problem (ECDLP) under a point-only, transcript-free model. Rather than treating scalar multiplication as a black-box mapping \(d \mapsto dG\), we analyze it as a deterministic causal process whose arithmetic structure can be probed through forced group-law computations.
+
+We construct overlapping local stencils derived from multiple generator strides and show that scalar parity emerges naturally as a phase property of a coupled orbit system. We derive explicit algebraic compatibility constraints governing these stencils and reduce them to polynomial relations involving only observable state variables. We then show empirically that a synthetic three-state stencil, computable from a single public point by public group operations alone, uniquely determines a local orbit segment on all tested curves, including sampled secp256k1 ranges. This establishes a framework in which scalar information is encoded in the consistency of overlapping arithmetic transitions, rather than hidden in an opaque map.
+\end{abstract}
+
+\section{Introduction}
+
+Let \(E/\mathbb{F}_p\) be an elliptic curve with generator \(G\) of prime order \(n\). Given a public point
+\[
+P = dG,
+\]
+the elliptic curve discrete logarithm problem (ECDLP) asks to recover \(d\).
+
+Standard formulations treat the map \(d \mapsto dG\) as a one-way function. In contrast, we consider scalar multiplication as a deterministic sequence of arithmetic operations. Even without access to the original computation trace, equivalent structure can be synthesized by forcing public group-law identities.
+
+The central question becomes:
+
+\begin{center}
+\emph{Does deterministic algebraic structure alone encode recoverable information about the scalar?}
+\end{center}
+
+\section{Orbit-Based State Model}
+
+Define the orbit
+\[
+P_d := dG.
+\]
+
+We introduce three generator-anchored state streams.
+
+\begin{definition}[Generator-anchored state streams]
+For each orbit index \(d\), define
+\[
+\alpha_d := \operatorname{step\_state}(P_d,G),
+\qquad
+\beta_d := \operatorname{step\_state}(P_d,2G),
+\qquad
+\gamma_d := \operatorname{step\_state}(P_d,4G).
+\]
+\end{definition}
+
+Each state encodes:
+\begin{itemize}
+\item a denominator \(u\),
+\item an inverse \(v \equiv u^{-1} \pmod p\),
+\item a lift integer \(m\) from
+\[
+uv = 1 + mp,
+\]
+\item residue components
+\[
+c_x = \lambda^2 \pmod p,
+\qquad
+c_y = \lambda(x_1 - x_3) \pmod p.
+\]
+\end{itemize}
+
+Thus each stream is a deterministic function
+\[
+d \mapsto (\alpha_d,\beta_d,\gamma_d).
+\]
+
+\section{Stencil Construction}
+
+\begin{definition}[Coupled local stencil]
+Define the local stencil
+\[
+W_d := (\alpha_d,\alpha_{d+1},\beta_d,\beta_{d+2},\gamma_d).
+\]
+\end{definition}
+
+This stencil samples the orbit under multiple strides and contains intrinsic overlap:
+\begin{itemize}
+\item \(\alpha_d\) and \(\alpha_{d+1}\) share \(P_{d+1}\),
+\item \(\beta_d\) and \(\beta_{d+2}\) share \(P_{d+2}\),
+\item \(\alpha_{d+1}\) and \(\beta_d\) both involve \(P_{d+2}\).
+\end{itemize}
+
+The key object is therefore not an isolated packet but a locally overlapping arithmetic stencil cut from one orbit.
+
+\section{Shared-Point Algebraic Structure}
+
+Let
+\[
+P_d=(X_0,Y_0),\qquad P_{d+1}=(X_1,Y_1),\qquad P_{d+2}=(X_2,Y_2).
+\]
+
+For a generic non-doubling addition state on secp256k1, let the inputs be
+\[
+P_i=(X_i,Y_i),\qquad P_j=(X_j,Y_j),
+\]
+and let the observed state be
+\[
+s_{i,j}=(m_{i,j},c_{x,i,j},c_{y,i,j}).
+\]
+
+The slope is
+\[
+\lambda_{i,j}=\frac{Y_j-Y_i}{X_j-X_i},
+\]
+and the output point \(P_i+P_j=P_k\) satisfies
+\[
+X_k=c_{x,i,j}-X_i-X_j \pmod p,
+\qquad
+Y_k=c_{y,i,j}-Y_i \pmod p.
+\]
+
+\subsection{First polynomial identity}
+
+From
+\[
+X_i-X_k = X_i-(c_x-X_i-X_j)=2X_i+X_j-c_x,
+\]
+the definition of \(c_y\) yields
+\[
+\boxed{
+c_y^2 = c_x(2X_i+X_j-c_x)^2.
+}
+\]
+
+\subsection{Second polynomial identity}
+
+Using the curve equation \(y^2=x^3+7\), elimination yields
+\[
+\boxed{
+X_i^4 + 2X_i^3X_j - 2c_xX_i^3 + 3X_i^2X_j^2 + c_x^2X_i^2
+- 2c_x^2X_iX_j + 2X_iX_j^3 + X_j^4 - 2c_xX_j^3 + c_x^2X_j^2 - 28c_x = 0.
+}
+\]
+
+These identities hold for every observed non-doubling state.
+
+\section{Coupled Overlap System}
+
+Applying these identities to the stencil yields:
+\begin{itemize}
+\item \(\alpha_d\) constrains \((X_0,X_1)\),
+\item \(\alpha_{d+1}\) constrains \((X_1,X_2)\),
+\item \(\beta_d\) constrains \((X_0,X_2)\).
+\end{itemize}
+
+Additionally, from the group law,
+\[
+P_d + P_{d+2} = 2P_{d+1}.
+\]
+
+Let
+\[
+Z = c_x^{(2)} - X_0 - X_2.
+\]
+
+Then the secp256k1 doubling relation gives
+\[
+\boxed{
+X_1^4 - 4ZX_1^3 - 56X_1 - 28Z = 0.
+}
+\]
+
+This is the key compatibility equation tying all three states together through their shared middle point.
+
+\section{Phase Interpretation}
+
+The stencil admits two natural phase interpretations.
+
+\subsection{Even phase}
+
+If
+\[
+d = 2r,
+\]
+then
+\[
+W_{2r} = (\alpha_{2r},\alpha_{2r+1},\beta_{2r},\beta_{2r+2},\gamma_{2r}).
+\]
+
+\subsection{Odd phase}
+
+If
+\[
+d = 2r+1,
+\]
+then
+\[
+W_{2r+1} = (\alpha_{2r+1},\alpha_{2r+2},\beta_{2r+1},\beta_{2r+3},\gamma_{2r+1}).
+\]
+
+These are adjacent slices of the same orbit process. Parity is therefore more naturally viewed as a phase class of the coupled stencil than as a label attached to an isolated point.
+
+\section{Main Conjecture}
+
+\begin{conjecture}[Causal Phase Law]
+There exists a deterministic relation \(R\), derived from the overlap compatibility system, such that
+\[
+R(W_d)= d \bmod 2.
+\]
+\end{conjecture}
+
+Parity is therefore not a label on a point, but the unique phase class under which the stencil can be embedded into a consistent orbit.
+
+\section{Interpretation}
+
+Scalar parity arises as a phase defect between stride-1 and stride-2 samplings of the same cyclic orbit.
+
+The observable quantities encode constraints on hidden points. The central hypothesis is that parity is determined by which phase allows consistent reconciliation of those constraints.
+
+\section{Synthetic Stencil Construction and Local Orbit Reconstruction}
+
+We now show that the reduced overlap system can be instantiated \emph{entirely from a single public point}, and that it deterministically recovers a local segment of the elliptic curve orbit.
+
+\subsection{Synthetic stencil from a public point}
+
+Let
+\[
+P_d=dG
+\]
+be a public point.
+
+Define neighboring points by public group operations:
+\[
+P_{d+1}:=P_d+G,
+\qquad
+P_{d+2}:=P_d+2G.
+\]
+
+These are computable without knowledge of \(d\).
+
+\begin{definition}[Synthetic three-state stencil]
+Define
+\[
+S(P_d):=\big(\alpha_d,\alpha_{d+1},\beta_d\big),
+\]
+where
+\[
+\alpha_d := F(P_d,P_{d+1}),
+\qquad
+\alpha_{d+1}:=F(P_{d+1},P_{d+2}),
+\qquad
+\beta_d := F(P_d,P_{d+2}).
+\]
+Here \(F(P_i,P_j)\) denotes the arithmetic state of the group law, consisting of
+\[
+(m,c_x,c_y),
+\]
+derived from the denominator inversion and slope of the addition.
+\end{definition}
+
+This stencil is exactly the \(G/2G\) diamond anchored at \(P_d\).
+
+\subsection{Local reconstruction theorem}
+
+\begin{theorem}[Empirical local reconstruction]
+Given the synthetic stencil
+\[
+S(P_d)=(\alpha_d,\alpha_{d+1},\beta_d),
+\]
+the reduced overlap system uniquely determines the triple
+\[
+(X_d,X_{d+1},X_{d+2})
+\]
+for all tested inputs.
+\end{theorem}
+
+\subsection{Experimental validation}
+
+We implemented a solver for the reduced system. The solver:
+\begin{enumerate}
+\item recovers candidate hidden coordinates from the square relations,
+\item filters candidates via the quartic compatibility equations,
+\item enforces the middle-point doubling constraint.
+\end{enumerate}
+
+The following summary was obtained on tested low-bit curves and sampled secp256k1 ranges:
+
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+Curve & Tested & Unique solutions & Failures \\
+\midrule
+17-bit & 2000 & 2000 & 0 \\
+18-bit & 5000 & 5000 & 0 \\
+19-bit & 5000 & 5000 & 0 \\
+secp256k1 (range 1) & 2000 & 2000 & 0 \\
+secp256k1 (range 2) & 2000 & 2000 & 0 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+In all tested cases, the recovered triples matched the true orbit coordinates exactly.
+
+\subsection{Chain consistency}
+
+Let
+\[
+(X_d,X_{d+1},X_{d+2})
+\]
+denote the reconstructed coordinates at index \(d\).
+
+We tested consecutive indices and verified:
+\begin{itemize}
+\item overlap consistency:
+\[
+(X_{d+1},X_{d+2}) \text{ reconstructed at index } d
+=
+(X_{d+1},X_{d+2}) \text{ reconstructed at index } d+1,
+\]
+\item zero reconstruction mismatches,
+\item perfect parity transitions:
+\[
+(d+1)\equiv d+1 \pmod 2.
+\]
+\end{itemize}
+
+Thus the reconstructed local segments glue together into a globally consistent orbit.
+
+\subsection{Resulting reconstruction pipeline}
+
+We obtain a fully public deterministic mapping
+\[
+P_d
+\;\longrightarrow\;
+S(P_d)
+\;\longrightarrow\;
+(X_d,X_{d+1},X_{d+2}).
+\]
+
+This shows that the local orbit structure is fully recoverable from a single point using only public arithmetic.
+
+\section{Global Phase Ambiguity}
+
+Despite exact local reconstruction, scalar parity is not determined by any fixed local function of the reconstructed segment.
+
+Experimental results show that local signatures of the reconstructed chain mix parity classes. Thus parity is not a local invariant of the reconstructed segment, but a global phase of the orbit index.
+
+This isolates the remaining barrier: not lack of local structure, but inability to determine absolute phase from locally reconstructible orbit segments.
+
+\section{Limitations}
+
+The results in this paper do not yet yield scalar recovery for secp256k1.
+
+What has been established is:
+\begin{itemize}
+\item a deterministic public construction of a local arithmetic stencil from a single public point,
+\item an explicit reduced overlap system,
+\item empirical unique recovery of local orbit coordinates from that system,
+\item exact consistency of those local reconstructions across adjacent indices.
+\end{itemize}
+
+What remains unresolved is the recovery of absolute orbit phase, and therefore the scalar \(d\) itself.
+
+\section{Conclusion}
+
+We have shown:
+\begin{itemize}
+\item elliptic curve arithmetic induces deterministic state streams,
+\item overlapping stencils impose algebraic compatibility constraints,
+\item these constraints reduce to explicit polynomial systems,
+\item a synthetic three-state stencil built from a single public point empirically determines a local orbit segment,
+\item the reconstructed segments glue coherently into the true orbit,
+\item the remaining obstacle is global phase ambiguity rather than absence of local information.
+\end{itemize}
+
+This reframes ECDLP from inversion of an opaque black-box map to analysis of a structured causal process with rich local invertibility.
+
+\[
+\boxed{
+\text{Local orbit reconstruction is deterministic and invertible, while absolute phase remains unresolved.}
+}
+\]
+
+\end{document}

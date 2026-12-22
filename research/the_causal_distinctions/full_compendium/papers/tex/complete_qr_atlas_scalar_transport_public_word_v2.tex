@@ -1,0 +1,2190 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,longtable,array}
+\usepackage{microtype}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{bm}
+\usepackage{mathrsfs}
+\usepackage{siunitx}
+\hypersetup{colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black}
+\pagestyle{fancy}
+\setlength{\headheight}{14pt}
+\fancyhf{}
+\lhead{Complete QR Atlas for Scalar Transport}
+\rhead{Causal Mathematics}
+\cfoot{\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{observation}[theorem]{Empirical Observation}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\QR}{\operatorname{QR}}
+\newcommand{\prim}{\operatorname{prim}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\CF}{\operatorname{CF}}
+\newcommand{\mat}[4]{\begin{pmatrix}#1&#2\\#3&#4\end{pmatrix}}
+\newcommand{\Tq}[1]{T(#1)}
+\title{\textbf{A Complete Quotient--Remainder Atlas for Elliptic-Curve Scalar Transport}\\[0.35em]
+\large Paired-Neighbor Completion, Public Half Resolution, Two-Rail Bounded-Interval Contraction, and Explicit Solve Cost}
+\author{Joseph Fredrickson\\Causal Mathematics}
+\date{September 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We develop a quotient--remainder (QR) framework for constructive scalar transport on prime-order elliptic-curve control systems, with emphasis on the interfaces required for a point-only public computation.  The paper has three main components.
+
+First, adjacent scalar states are organized by a completed paired-neighbor Euclidean atlas.  Every nondegenerate endpoint column is primitive, hence its Euclidean word terminates.  A neighboring pair therefore lies in one of four charts: an interior depth-covariant chart, a canonical start-boundary chart, a terminal-boundary chart when one Euclidean word terminates first, or an explicit reflection-midpoint chart when the endpoint determinant vanishes.  In the terminal chart the signed continuant equations give a nonsingular $2\times2$ system and the exact terminal remainder
+\[
+\boxed{r_k=\frac{\gamma B-\delta c_{d+1}}{-\varepsilon c_d}.}
+\]
+The identity was checked on $2{,}647{,}394$ exhaustive terminal-boundary states in the 17--22-bit controls, including $253{,}655$ cancellation-sector states, with zero failures.  Adding the midpoint chart leaves zero unhandled adaptive-instruction transitions on those exhaustive controls.  The previously reported $35$--$36\%$ density is therefore a density of the original absolute charts, not the coverage of the completed paired-neighbor computation.
+
+Second, for $p>n$ we use the adjacent $n/p$-straddling lanes $L=\lfloor p/(p-n)\rfloor$ and $L+1$.  Their public remainders and normalization carries produce the bounded reflection-odd carrier
+\[
+W=2J+L(h_y+\kappa_y)-(L+1)(h_x+\kappa_x),\qquad(h_x,h_y)=(1,2).
+\]
+On secp256k1 the exceptional fiber $W=0$ is empty by an exact integer interval calculation.  The half decision is therefore a closed arithmetic function of the public straddling packet.  In addition to the full-order doubling recursion, we retain the unreduced negative-half product
+\[
+h_-:=\frac{n-1}{2},\qquad dh_-=qn+r,\qquad 0\le r<n.
+\]
+It lies on exactly two quotient--remainder rails,
+\[
+\boxed{q+r=(1+\sigma)h_-,\qquad d=2q+1+\sigma,\qquad \sigma\in\{0,1\}.}
+\]
+At the point level, if $P=[d]G$, $Q=[r]G$, $H_-=[h_-]G$, $A_0=H_-$, and $A_1=-G$, then
+\[
+\boxed{C=A_\sigma-Q=[q]G,\qquad P'=C+\sigma G=\left[\left\lfloor d/2\right\rfloor\right]G.}
+\]
+The rail symbol is exactly the public half readout $\sigma=H_{\rm str}(Q)$.  Hence a declared band $L_0\le d\le U_0$ contracts without enumeration: if $N_0=U_0-L_0+1$, at most $t=\lceil\log_2N_0\rceil$ public rail steps leave one scalar.  The full quotient and remainder interpretation is retained in the proof, while the executable state uses only public points, public QR packets, and public interval endpoints.
+
+Third, we retain the full mixed $p$-QR quotient in the fixed public addition-chain ledger.  For
+\[
+E_j^C=D_{j+1}^C-\mu_jD_j^C=q_j^Ep+r_j^E,
+\]
+re-centering the two possible source shifts changes the normalization carry but the primitive coordinate $K=q-c$ removes that carry exactly:
+\[
+\boxed{K_{j,\varepsilon}=q_j^E-\mu_j\varepsilon},\qquad\varepsilon\in\{0,1\}.
+\]
+Thus the two labelled candidates are separated by the literal integer $\mu_j\in\{1,2\}$.  To prevent a hidden-selector assumption, the Euclidean transition word used to discriminate them is given its own public construction: the fixed addition-chain points are computed from the public input point, every modular inverse and coordinate reduction is retained as a literal integer quotient identity, and a deterministic quotient/carry compiler emits the primitive centered-Euclidean transition word before either source candidate is selected.  The first quotient (or terminal symbol) on which the two candidate words differ identifies the actual $K_j$, after which
+\[
+\boxed{\kappa_j=\frac{q_j^E-K_j}{\mu_j}\in\{0,1\}},
+\qquad
+H_{j+1}=\mu_j(H_j+\kappa_j).
+\]
+Centered Euclid gives a deterministic logarithmic depth bound.  Empirical depth and constant-join measurements are reported only as acceleration evidence; algebraic termination and public generation are kept separate from those measurements.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+\section{Introduction}
+The purpose of this paper is narrower than the earlier omnibus draft.  We study one reconstruction spine:
+\[
+\boxed{\begin{gathered}
+\text{public QR frame}\longrightarrow\text{paired-neighbor completion}\\
+\longrightarrow\text{public half resolver}\longrightarrow\text{recursive interval contraction}\\
+\longrightarrow\text{public source-sector word}\longrightarrow\text{closed source carry}
+\end{gathered}}
+\]
+The dyadic local-inverse construction, translation-square block calculus, determinant ladder, and Pascal circuit/cocircuit theory are mathematically independent developments and are reserved for companion papers.  Removing them makes the logical interfaces of the scalar-transport argument visible.
+
+Throughout, \emph{public} means a deterministic function of the public curve parameters, the public input point, fixed public constants, and ordinary public point operations.  \emph{Retained} means recorded while performing that public computation.  It never means that a scalar label, secret branch bit, or hidden quotient transcript is assumed to be attached to a point.
+
+This distinction is especially important for two symbols.  The bounded integer $W$ of the straddling theorem is the reflection-odd half carrier.  The symbol $W_j$ is reserved for the width of the surviving scalar interval after $j$ half decisions.  The Euclidean transition word in the source discriminator is denoted $\mathscr T_j$, not $W_j$.  All three objects are constructed explicitly in their respective sections.
+
+The atlas component is algebraic.  Primitive endpoint columns have finite Euclidean words.  When a neighboring pair is processed, either both words continue, one terminates first, or the reflection-midpoint determinant vanishes.  These alternatives give the four completed charts.  The measured four- and six-join closures accelerate the construction but are not required for termination.
+
+The half-resolution component specializes to the relation between the field prime $p$ and subgroup order $n$.  Once the public adjacent straddling packet is exposed, the secp256k1 half decision is a bounded arithmetic readout and the zero fiber is absent.  The original full-order construction uses repeated public doubling and updates the interval index $K_j$.  For a declared bounded interval, a stronger source-faithful formulation is available: retain the unreduced product $d(n-1)/2=qn+r$.  Its two lawful rails satisfy $q+r=h_-$ or $q+r=n-1$, and their point projections close against the fixed public anchors $H_-=[h_-]G$ and $-G$.  The resulting point recursion maps $[d]G$ directly to $[\lfloor d/2\rfloor]G$, while the public interval loses at least half of its candidates at each call.  Thus the number of resolver calls is controlled by the bit width of the declared interval rather than by the full subgroup order.
+
+The source-sector component addresses a different possible hidden-state failure.  A fixed addition chain applied to a public point $P=[z]G$ gives public points $[k]P=[kz]G$ even though $z$ is unknown.  We instrument those public point operations and retain the integer quotient ledgers of inversion, slope formation, and coordinate reduction.  The resulting mixed ledger gives two labelled source candidates.  The transition word used to choose between them is compiled from the same public operation ledgers before candidate selection.  This public-generation order is part of the theorem statement.
+
+The paper separates four evidentiary levels: exact algebraic identities; exhaustive finite-control verification; sampled larger-control measurements; and implementation-dependent operation counts.  Only the first level is used to establish the algebraic closure theorems.  Exhaustive and sampled results are consistency and acceleration evidence.
+
+\section{Canonical QR phase frames}
+
+Let
+\[
+T(q)=\begin{pmatrix}q&1\\1&0\end{pmatrix}.
+\]
+For a Euclidean quotient word $(q_0,\ldots,q_m)$ define its continued-fraction matrix
+\[
+P_m=T(q_0)T(q_1)\cdots T(q_m).
+\]
+The matrix $P_m$ is a compact representation of the canonical QR address of the state.  We use the notation
+\[
+P_{10}(d)=T(q_0(d))\cdots T(q_9(d))
+\]
+for the retained depth-10 phase address when that chart is available.
+
+For a primitive column $V=(v_1,v_2)^T$, choose canonical B\'ezout coefficients $x,y$ satisfying
+\[
+xv_1+yv_2=1,
+\]
+and define
+\[
+C(V)=\begin{pmatrix}v_1&-y\\v_2&x\end{pmatrix}\in SL_2(\mathbb Z).
+\]
+Any unimodular relative transport with first primitive column $V$ can then be decomposed into the canonical column frame $C(V)$ and a residual shear/orientation factor.
+
+\subsection{Terminal cell}
+
+After stripping a fixed prefix, write the remaining terminal pair as
+\[
+N=qD+r,
+\qquad 0\le r<D.
+\]
+In the universal depth-10 cylinder found in the control data, the fixed prefix
+\[
+(0,1,3,1,1,2,1,1,3,1)
+\]
+compiles to
+\[
+M_{10}=\begin{pmatrix}197&154\\252&197\end{pmatrix},
+\qquad
+M_{10}^{-1}=\begin{pmatrix}197&-154\\-252&197\end{pmatrix}.
+\]
+Thus for an endpoint column $(A,B)^T$ the stripped terminal coordinates are
+\[
+N=197A-154B,
+\qquad
+D=197B-252A.
+\]
+The exposed quotient is $q=\lfloor N/D\rfloor$.
+
+
+\section{Exact QR lane reconstruction and cone-center rigidity}
+\label{sec:terminal-lane-rigidity}
+
+The terminal cell admits a second exact reduction that is useful for scalar-half reconstruction.  The essential point is that the large endpoint coordinate can be separated into an unbounded quotient difference and a bounded primitive remainder, and that the terminal quotient then selects the unbounded coordinate inside an interval of width strictly below one integer.  No residue-class projection is required in this derivation.
+
+\subsection{Primitive cube quotient--remainder lanes}
+
+Write
+\[
+X_d=x_d^3,
+\qquad
+X_d-56=g_d(c_d k_d+\rho_d),
+\qquad
+0\le \rho_d<c_d,
+\]
+where
+\[
+g_d=\gcd(X_d-56,252),
+\qquad
+c_d=\frac{252}{g_d}.
+\]
+The associated primitive ray can therefore be written
+\[
+R_d=(a_d,b_d),
+\qquad
+a_d=c_dk_d+\rho_d,
+\qquad
+b_d=4a_d+c_d.
+\]
+For the canonical B\'ezout frame let
+\[
+a_d\lambda_d+c_d\nu_d=1.
+\]
+The pair $(c_d,\lambda_d)$ is bounded because $c_d\mid252$ and the canonical choice has $1\le\lambda_d\le c_d$.
+
+Let the oriented forward endpoint column be $U_d^+=(A_d,B_d)^T$.  The frame identity gives the exact affine lane law
+\[
+\boxed{c_dA_d+\lambda_dB_d=c_{d+1}.}
+\tag{17}
+\]
+Moreover the determinant coordinate is
+\[
+\begin{aligned}
+B_d
+&=a_dc_{d+1}-c_da_{d+1}\\
+&=c_dc_{d+1}(k_d-k_{d+1})
+ +c_{d+1}\rho_d-c_d\rho_{d+1}.
+\end{aligned}
+\]
+Define
+\[
+C_d=c_dc_{d+1},
+\qquad
+\delta_d=c_{d+1}\rho_d-c_d\rho_{d+1}.
+\]
+Since $0\le\rho_d<c_d$ and $0\le\rho_{d+1}<c_{d+1}$,
+\[
+-C_d<\delta_d<C_d.
+\]
+Perform quotient--remainder division of $\delta_d$ by $C_d$.  There is only one possible borrow:
+\[
+\varepsilon_d=
+\begin{cases}
+0,&\delta_d\ge0,\\
+-1,&\delta_d<0,
+\end{cases}
+\qquad
+R_d=\delta_d-\varepsilon_dC_d,
+\qquad
+0\le R_d<C_d.
+\]
+Hence
+\[
+\boxed{B_d=C_dQ_d+R_d,}
+\tag{18}
+\]
+with
+\[
+\boxed{Q_d=(k_d-k_{d+1})+\varepsilon_d.}
+\tag{19}
+\]
+Thus the only unbounded quantity in the endpoint determinant is the quotient difference; all remaining data are bounded primitive remainders plus a one-symbol borrow alphabet.
+
+\subsection{Terminal lane reconstruction theorem}
+
+Inside the universal ten-symbol cylinder, orient the endpoint coordinate so that the terminal chart uses positive coordinates $(\widehat A_d,B_d)$ and
+\[
+\lambda_dB_d-c_d\widehat A_d=c_{d+1}.
+\tag{20}
+\]
+The stripped terminal pair is
+\[
+N_d=197\widehat A_d-154B_d,
+\qquad
+D_d=197B_d-252\widehat A_d,
+\]
+and
+\[
+N_d=q_dD_d+r_d,
+\qquad
+0\le r_d<D_d.
+\tag{21}
+\]
+For compactness put
+\[
+c=c_d,
+\qquad c'=c_{d+1},
+\qquad\lambda=\lambda_d,
+\]
+and define
+\[
+\alpha=197\lambda-154c,
+\qquad
+\beta=197c-252\lambda,
+\]
+\[
+S_q=197+252q,
+\qquad
+T_q=\alpha-q\beta.
+\]
+Substituting (20) into the terminal frame gives
+\[
+cN_d=\alpha B_d-197c',
+\qquad
+cD_d=\beta B_d+252c'.
+\]
+Subtracting $qD_d$ from $N_d$ yields the exact terminal QR equation
+\[
+\boxed{cr_d=T_qB_d-c'S_q.}
+\tag{22}
+\]
+The inequalities $0\le r_d<D_d$ therefore imply
+\[
+\boxed{
+\frac{c'S_q}{T_q}
+\le B_d<
+\frac{c'S_{q+1}}{T_{q+1}}.
+}
+\tag{23}
+\]
+The width of this interval collapses because
+\[
+197^2-252\cdot154=1.
+\]
+Indeed,
+\[
+S_{q+1}T_q-S_qT_{q+1}
+=252\alpha+197\beta=c,
+\]
+so the width in $B_d$ is exactly
+\[
+\boxed{
+\frac{cc'}{T_qT_{q+1}}.
+}
+\tag{24}
+\]
+Substituting $B_d=cc'Q_d+R_d$ and dividing by $cc'$ produces an admissible interval for the integer $Q_d$ of width
+\[
+\boxed{\frac1{T_qT_{q+1}}<1.}
+\tag{25}
+\]
+Consequently a lawful terminal cell contains at most one possible value of $Q_d$.
+
+\begin{theorem}[Terminal lane reconstruction]
+On the canonical ten-prefix chart, the bounded primitive lane data
+\[
+(c_d,\lambda_d,c_{d+1},\rho_d,\rho_{d+1})
+\]
+together with the exposed terminal quotient $q_d$ determine the unbounded quotient difference $k_d-k_{d+1}$ uniquely.  Explicitly,
+\[
+\boxed{
+ k_d-k_{d+1}
+ =
+ \left\lceil
+ \frac{
+ c'(197+252q_d)
+ -T_{q_d}(c'\rho_d-c\rho_{d+1})
+ }{
+ cc'T_{q_d}
+ }
+ \right\rceil.
+}
+\tag{26}
+\]
+The endpoint borrow, endpoint remainder, endpoint column, and terminal remainder are then forced by quotient--remainder reconstruction.
+\end{theorem}
+
+\begin{proof}
+Equation (25) gives uniqueness of the endpoint quotient $Q_d$.  Replacing the normalized remainder $R_d$ by
+\[
+R_d=\delta_d-\varepsilon_dcc'
+\]
+and using $Q_d=(k_d-k_{d+1})+\varepsilon_d$ cancels the one-borrow symbol and gives (26).  Then
+\[
+B_d=cc'Q_d+R_d,
+\qquad
+\widehat A_d=\frac{\lambda B_d-c'}{c},
+\]
+and (22) recovers $r_d$ exactly.  Thus no search over the unbounded affine lane remains.
+\end{proof}
+
+The identity $197^2-252\cdot154=1$ is therefore not merely a continued-fraction normalization: it is the exact unit determinant that narrows the admissible quotient interval below one integer.
+
+\subsection{Simultaneous forward and reflected-backward reconstruction}
+
+Reflection preserves the center point $x$-coordinate but reverses the neighboring endpoint.  Thus
+\[
+U_{n-d}^+=U_d^-.
+\]
+Applying (26) simultaneously to the forward and backward endpoints at the same center gives
+\[
+\Delta k_d^+
+=
+\left\lceil
+\frac{S_q}{c_dT_{d,q}}
+-
+\left(
+\frac{\rho_d}{c_d}-
+\frac{\rho_{d+1}}{c_{d+1}}
+\right)
+\right\rceil,
+\tag{27}
+\]
+\[
+\Delta k_d^-
+=
+\left\lceil
+\frac{S_q}{c_dT_{d,q}}
+-
+\left(
+\frac{\rho_d}{c_d}-
+\frac{\rho_{d-1}}{c_{d-1}}
+\right)
+\right\rceil.
+\tag{28}
+\]
+If the two orientations share the same terminal quotient $q$, the unbounded center term is identical.  Because each primitive remainder ratio lies in $[0,1)$, the two ceiling arguments differ by a quantity strictly between $-1$ and $1$.  Hence
+\[
+\boxed{|\Delta k_d^+-\Delta k_d^-|\le1,}
+\tag{29}
+\]
+or equivalently
+\[
+\boxed{|k_{d+1}-k_{d-1}|\le1.}
+\tag{30}
+\]
+Since
+\[
+x_j^3=56+252\left(k_j+\frac{\rho_j}{c_j}\right),
+\]
+(30) implies
+\[
+\boxed{|x_{d+1}^3-x_{d-1}^3|<504.}
+\tag{31}
+\]
+Thus equality of the reflected terminal address forces the neighboring cube coordinates into a fixed bounded gap independent of the group order.  On secp256k1 this reduces the reflected-collision branch to a finite public exceptional check at very small $x$; the checked exceptional set contains no lawful reflected collision.  This excludes the direct reflection branch for the tested secp256k1 model without introducing a scalar search.
+
+\subsection{Complete-cone center rigidity}
+
+A stronger restriction follows directly from the complete terminal QR cone.  From
+\[
+\lambda B-cA=c'
+\]
+and the inverse terminal transformation
+\[
+A=197N+154D,
+\qquad
+B=252N+197D,
+\]
+define
+\[
+\boxed{h=252\lambda-197c,}
+\qquad
+\boxed{\alpha=197\lambda-154c.}
+\]
+Then
+\[
+\boxed{hN+\alpha D=c'.}
+\tag{32}
+\]
+Using $N=qD+r$ gives the exact quotient--remainder equation
+\[
+\boxed{c'=T_qD+hr,}
+\qquad
+T_q=\alpha+qh,
+\qquad
+D\ge1,
+\qquad
+0\le r<D.
+\tag{33}
+\]
+
+The sign of $h$ compares the lane center $\lambda/c$ with $197/252$.  The lower terminal boundary is
+\[
+\frac{154+197q}{197+252q}.
+\]
+Because
+\[
+197(197+252q)-252(154+197q)=1,
+\]
+this boundary and $197/252$ are Farey neighbors.  Any reduced fraction strictly between them has denominator greater than $252$, whereas every lawful $c$ divides $252$.  Therefore
+\[
+\boxed{h<0\ \text{is impossible}.}
+\tag{34}
+\]
+If $h=0$, coprimality of $197$ and $252$ and the bound $c\le252$ force
+\[
+\boxed{(c,\lambda)=(252,197).}
+\tag{35}
+\]
+For $h>0$, (33) gives $T_q\le c'\le252$.  For $q\ge1$, the finite divisor alphabet $c\mid252$ reduces the only possible positive-$h$ candidates to
+\[
+(c,\lambda;h,\alpha)
+\in
+\{(1,1;55,43),
+(6,5;78,61),
+(7,6;133,104),
+(14,11;14,11)\}.
+\]
+The condition $T_q\le252$ leaves only 23 finite QR cases.  Direct substitution into
+\[
+c'=T_qD+hr,
+\qquad
+c'\mid252,
+\quad D\ge1,
+\quad0\le r<D,
+\]
+produces no solution.  Hence
+\[
+\boxed{
+q\ge1
+\Longrightarrow
+(c,\lambda)=(252,197).
+}
+\tag{36}
+\]
+At $q=0$ the only additional lawful center is $(c,\lambda)=(14,11)$.  Its center differs from the canonical center by
+\[
+\boxed{
+\left|
+\frac{197}{14\cdot11}
+-
+\frac{197}{252}
+\right|
+=
+\frac{197}{396}<1.
+}
+\tag{37}
+\]
+Therefore a shared complete eleven-symbol terminal cone has identical center pair for every $q\ge1$, and even in the sole $q=0$ exceptional branch the two center terms differ by less than one.
+
+\begin{corollary}[Common-cone center bound]
+For two lawful endpoint states occupying the same complete eleven-symbol terminal cone,
+\[
+\boxed{
+\left|
+\frac{S_q}{c_dT_{d,q}}
+-
+\frac{S_q}{c_fT_{f,q}}
+\right|<1.
+}
+\tag{38}
+\]
+For $q\ge1$ the two center terms are equal exactly.
+\end{corollary}
+
+This removes the principal unbounded ambiguity in comparing a forward endpoint $U_d^+$ with a reflected/backward endpoint $U_f^-$.  If one insists on treating an eleven-symbol continued-fraction cone as an abstract object detached from the elliptic adjacency that generated it, a more general forward/backward language-separation question can still be posed.  That additional generality is not required for scalar-half reconstruction, because the operative state is the \emph{complete lawful terminal adjacency state}: the terminal QR data together with its actual neighboring-point interpretation.
+
+\subsection{Lawful adjacency packet and resolver interface}
+
+Let $\Phi_{\rm adj}(d)$ denote the complete public terminal adjacency packet attached to $[d]G$.  It contains the terminal QR data and the endpoint relations generated from the public neighboring points $[d-1]G,[d]G,[d+1]G$.  The relevant distinction is between \emph{constructing} both directed neighbors and \emph{deciding} the scalar half.  Both ordinary neighbors are lawful public group states, so lawfulness of $d+1$ versus $d-1$ is not by itself a half discriminator.
+
+For $\sigma\in\{+,-\}$ write $j_+=d+1$ and $j_-=d-1$.  The primitive endpoint determinant is
+\[
+B_d^\sigma=a_dc_{j_\sigma}-c_da_{j_\sigma},
+\]
+and the terminal lane theorem reconstructs the corresponding unbounded quotient difference by a unit-width QR selection.  Thus both directed terminal packets are publicly constructible without enumerating scalar candidates.
+
+The global reflection ambiguity is instead resolved by the adjacent $n/p$-straddling packet developed below.  In particular, the half predicate used in the recursive recovery theorem is
+\[
+\boxed{
+H(Q)=\mathcal H\bigl(\Phi_{\rm adj}(Q),\Phi_{n/p}(Q)\bigr),
+}
+\tag{41}
+\]
+where $\Phi_{n/p}$ denotes the two adjacent public $p$-QR lanes and their normalization carries.  On secp256k1 the closed formula (HR11), together with the exact empty-zero-fiber statement (HR12), evaluates $H(Q)=\lfloor2d/n\rfloor$ once that packet is present.
+
+This formulation deliberately avoids identifying the two lawful neighbor orientations with the two scalar halves.  The endpoint atlas is responsible for constructing the public QR packet; the straddling theorem is responsible for converting that packet into the reflection-odd half bit.  The two roles are algebraically distinct.
+
+\subsection{Adjacent $n/p$-straddling compression of the Half-Resolver}
+\label{subsec:straddling-half}
+
+The general legality formulation above can be compressed further when the field prime and subgroup order satisfy $p>n$, as on secp256k1.  Put
+\[
+\Delta=p-n>0,
+\qquad
+L=\left\lfloor\frac{p}{\Delta}\right\rfloor,
+\qquad
+L_x=L,
+\qquad
+L_y=L+1.
+\]
+Then
+\[
+L\Delta<p<(L+1)\Delta,
+\]
+so the adjacent lanes straddle the first $n/p$ quotient boundary.  Define
+\[
+h_x=\left\lceil\frac{\Delta L}{p}\right\rceil=1,
+\qquad
+h_y=\left\lceil\frac{\Delta(L+1)}{p}\right\rceil=2.
+\tag{HR1}
+\]
+For the two carried $p$-QR lanes write
+\[
+dL=s_xp+t_x,
+\qquad
+d(L+1)=s_yp+t_y,
+\qquad
+0\le t_x,t_y<p.
+\tag{HR2}
+\]
+The common scalar cancels from the determinant
+\[
+\boxed{
+J=\frac{(L+1)t_x-Lt_y}{p}=Ls_y-(L+1)s_x\in\mathbb Z.
+}
+\tag{HR3}
+\]
+Moreover
+\[
+-L<J<L+1.
+\tag{HR4}
+\]
+For each lane let
+\[
+r_x=nL\bmod p,
+\qquad
+r_y=n(L+1)\bmod p,
+\]
+and define the reflection-normalization bits
+\[
+\kappa_x=\mathbf 1[t_x>r_x],
+\qquad
+\kappa_y=\mathbf 1[t_y>r_y].
+\tag{HR5}
+\]
+The reflected remainders are
+\[
+t_x^- = r_x-t_x+\kappa_xp,
+\qquad
+t_y^- = r_y-t_y+\kappa_yp.
+\tag{HR6}
+\]
+The bounded centered carrier is
+\[
+\boxed{
+W
+=2J+L(h_y+\kappa_y)-(L+1)(h_x+\kappa_x).
+}
+\tag{HR7}
+\]
+Equivalently, if $J^-$ is the same determinant formed from $(t_x^-,t_y^-)$, then
+\[
+\boxed{W=J-J^-,\qquad W_{n-d}=-W_d.}
+\tag{HR8}
+\]
+Thus $W$ is an exact bounded reflection-odd carrier.
+
+\begin{theorem}[Equal-carry purity]
+Assume the adjacent straddling packet (HR1)--(HR7).  If
+\[
+\kappa_x=\kappa_y
+\qquad\text{and}\qquad
+W\ne0,
+\]
+then
+\[
+\boxed{
+\left\lfloor\frac{2d}{n}\right\rfloor=\mathbf 1[W<0].
+}
+\tag{HR9}
+\]
+\end{theorem}
+\begin{proof}
+Let $\alpha=d/p$ and put $s=s_x$.  Since the lanes are adjacent,
+\[
+q:=s_y-s\in\{0,1\}.
+\]
+The straddling inequalities force $q=0$ in both equal-carry sectors.  For $(\kappa_x,\kappa_y)=(0,0)$, (HR7) becomes
+\[
+W=L-1-2s,
+\]
+whereas for $(1,1)$ it becomes
+\[
+W=L-2-2s.
+\]
+The carry inequalities place the fractional part of $L\alpha$ on the corresponding side of the public reflection boundary $r_x/p$.  Combining those inequalities with the displayed formula for $W$ gives
+\[
+W>0\Longrightarrow 2d<n,
+\qquad
+W<0\Longrightarrow 2d>n.
+\]
+Because $n$ is odd, equality cannot occur.  Hence the sign of every nonzero $W$ agrees with the scalar-half orientation as stated.
+\end{proof}
+
+\begin{theorem}[One-lane-width asymmetric boundary]
+In the unique asymmetric sector
+\[
+(\kappa_x,\kappa_y)=(1,0),
+\]
+define
+\[
+\eta_W=
+\left\lfloor\frac{2d}{n}\right\rfloor
+\oplus
+\mathbf 1[W<0].
+\]
+Then
+\[
+\boxed{
+\eta_W=1
+\iff
+|W|<L+1.
+}
+\tag{HR10}
+\]
+Equivalently, since $W$ is integral,
+\[
+\eta_W=1\iff |W|\le L.
+\]
+\end{theorem}
+\begin{proof}
+Again let $s=s_x$ and $q=s_y-s\in\{0,1\}$.  In the asymmetric sector, (HR7) reduces to
+\[
+W=2J-2=2(Lq-s-1).
+\]
+If $q=0$ then $W=-2(s+1)<0$, and the inequalities $\kappa_x=1$, $\kappa_y=0$ give
+\[
+2d<n\iff 2s<L-1\iff |W|<L+1.
+\]
+If $q=1$ then $W=2(L-s-1)\ge0$, and the adjacent-floor inequalities give
+\[
+2d>n\iff 2s>L-3\iff |W|<L+1.
+\]
+These are exactly the two branches of (HR10).
+\end{proof}
+
+\begin{corollary}[Closed adjacent-straddling half resolver]
+For $W\ne0$,
+\[
+\boxed{
+H_{\rm str}(Q)
+=
+\mathbf 1[W<0]
+\oplus
+\mathbf 1\!\left[(\kappa_x,\kappa_y)=(1,0)\ \land\ |W|<L+1\right]
+=
+\left\lfloor\frac{2d}{n}\right\rfloor.
+}
+\tag{HR11}
+\]
+Thus the full directed-legality predicate is compressed, on the exposed straddling packet, to the sign of one bounded integer together with one carry-sector test and one one-lane-width comparison.
+\end{corollary}
+
+\paragraph{The zero fiber.}
+When $W=0$, the equal-carry formulas force a single parity-compatible midpoint QR cell.  On finite controls where that cell is populated, the first directed terminal coordinate already resolves orientation: the lower midpoint state has $\Delta k^+=0$, whereas the upper midpoint state has $\Delta k^-=0$.  Hence no terminal remainder or endpoint-column refinement is required.
+
+For secp256k1 the zero fiber is absent entirely.  Here
+\[
+\Delta
+=432420386565659656852420866390673177326
+\]
+and
+\[
+L
+=267776665566007192515705986941481738388,
+\]
+which is even.  A possible zero state would therefore lie in the $(1,1)$ sector with $s=(L-2)/2$.  Substitution into the simultaneous floor/carry inequalities gives the incompatible integer bounds
+\[
+d\ge
+57896044618658097711785492504343953926418782139537452191302581570759080747169
+\]
+and
+\[
+d\le
+57896044618658097711785492504343953926418782139537452191302581570759080747168.
+\]
+Therefore
+\[
+\boxed{W_d\ne0\quad\text{for every }1\le d<n\text{ on secp256k1}.}
+\tag{HR12}
+\]
+Consequently the secp256k1 resolver has no exceptional midpoint branch: (HR11) applies to every scalar state once the adjacent straddling packet is available.
+
+\begin{remark}[Public-interface boundary]
+The result above is an exact compression theorem for the adjacent two-lane packet (HR2)--(HR7).  It does not identify the primitive cube endpoint borrow with the scalar-lane borrow; those are different QR coordinates.  A public implementation must expose the two $p$-QR lane remainders (or an equivalent retained representation) as part of the lawful adjacency construction.  Once that packet is present, the half decision itself is the closed arithmetic rule (HR11), and no additional legality search is required on secp256k1.
+\end{remark}
+
+
+\section{Recursive scalar recovery from the Half-Resolver}
+\label{sec:recursive-recovery}
+
+The distinction between a bare continued-fraction word and the complete lawful adjacency state is decisive for global recovery.  Once the latter gives a constructive exact half predicate, no further global search or generic orbit enumeration is required: the scalar is recovered by a binary QR recursion.
+
+\begin{theorem}[Recursive scalar-recovery theorem]
+Let $E=\mathrm{secp256k1}$, let $G$ generate its odd prime-order subgroup of order $n$, and let
+\[
+Q=[d]G,\qquad 1\le d\le n-1.
+\]
+Construct the complete public terminal adjacency state $\Phi_{\rm adj}(Q)$ by the paired QR procedure of the preceding sections.  For the secp256k1 branch considered here, expose the adjacent straddling packet of Section~\ref{subsec:straddling-half} and evaluate the closed carrier rule $H_{\rm str}$ in (HR11):
+\[
+H(Q)=H_{\rm str}(Q)=\left\lfloor\frac{2d}{n}\right\rfloor\in\{0,1\}.
+\]
+Thus $H$ is not an additional oracle: it is an explicit arithmetic readout of the retained public QR state.  Then $d$ is recovered exactly after at most
+\[
+\boxed{\lceil\log_2 n\rceil}
+\]
+resolver invocations and the same number of point doublings.
+\end{theorem}
+\begin{proof}
+Set
+\[
+d_0=d,\qquad Q_0=Q,
+\]
+and recursively define
+\[
+\beta_j=H(Q_j),\qquad
+2d_j=\beta_j n+d_{j+1},\qquad 0\le d_{j+1}<n.
+\tag{43}
+\]
+Because $Q_j=[d_j]G$,
+\[
+Q_{j+1}=[2]Q_j=[d_{j+1}]G.
+\tag{44}
+\]
+Define
+\[
+K_0=0,\qquad K_{j+1}=2K_j+\beta_j.
+\tag{45}
+\]
+We claim
+\[
+\boxed{2^j d=K_jn+d_j,\qquad 0\le d_j<n.}
+\tag{46}
+\]
+The statement is immediate for $j=0$.  If it holds at $j$, then by (43),
+\[
+2^{j+1}d
+=2K_jn+2d_j
+=(2K_j+\beta_j)n+d_{j+1}
+=K_{j+1}n+d_{j+1},
+\]
+proving the induction.  Hence
+\[
+K_j=\left\lfloor\frac{2^jd}{n}\right\rfloor
+\]
+and therefore
+\[
+\boxed{
+\frac{K_jn}{2^j}\le d<\frac{(K_j+1)n}{2^j}.
+}
+\tag{47}
+\]
+The unresolved interval has exact width
+\[
+\boxed{W_j=\frac{n}{2^j},\qquad W_{j+1}=\frac12W_j.}
+\tag{48}
+\]
+Section~\ref{sec:public-interval} makes the public construction of the complete interval state explicit.
+For $b=\lceil\log_2n\rceil$, $W_b\le1$, so the half-open interval (47) contains at most one integer.  Since it contains the lawful scalar $d$, that scalar is unique.  Explicitly,
+\[
+\boxed{
+d=\left\lceil\frac{K_bn}{2^b}\right\rceil.
+}
+\tag{49}
+\]
+Thus no search through the scalar interval is required.
+\end{proof}
+
+\begin{corollary}[Parity form]
+Let
+\[
+h=2^{-1}\pmod n=\frac{n+1}{2}.
+\]
+For $Q=[d]G$, the half containing $[h]Q$ determines $d\bmod2$.  If $b_0=d\bmod2$, then
+\[
+Q_1=[h](Q-[b_0]G)
+=\left[\frac{d-b_0}{2}\right]G.
+\tag{50}
+\]
+Repeating reconstructs
+\[
+d=b_0+2b_1+2^2b_2+\cdots.
+\]
+This is the conventional projected parity form.  The next theorem gives the source-faithful bounded-interval form used for the explicit solve count; it retains the quotient of the unreduced product and never requires a scalar $\bmod 2$ operation in the executable recurrence.
+\end{corollary}
+
+\subsection{Unreduced two-rail negative-half transport}
+
+Put
+\[
+h_-:=\frac{n-1}{2},\qquad H_-:=[h_-]G.
+\]
+The identity $2h_-=n-1$ is retained as an integer equality.  For a source scalar $d$, perform ordinary integer QR on the unreduced product
+\[
+\boxed{dh_-=qn+r,\qquad 0\le r<n.}
+\tag{BR1}
+\]
+
+\begin{theorem}[Two-rail quotient/remainder closure]\label{thm:two-rail}
+Let $1\le d<n$ and let $(q,r)$ be defined by (BR1).  There is a unique $\sigma\in\{0,1\}$ such that
+\[
+\boxed{q+r=(1+\sigma)h_-,\qquad d=2q+1+\sigma.}
+\tag{BR2}
+\]
+More explicitly,
+\[
+\begin{array}{c|c|c|c}
+\sigma & d & q & r\\ \hline
+0 & 2q+1 & q & h_--q\\
+1 & 2q+2 & q & n-1-q.
+\end{array}
+\tag{BR3}
+\]
+If $P=[d]G$ and $Q=[r]G$, define the fixed public anchors
+\[
+A_0:=H_-,\qquad A_1:=-G=[2h_-]G,
+\]
+and set
+\[
+\boxed{C:=A_\sigma-Q.}
+\tag{BR4}
+\]
+Then
+\[
+\boxed{C=[q]G,\qquad P_{\rm next}:=C+\sigma G=\left[\left\lfloor\frac d2\right\rfloor\right]G.}
+\tag{BR5}
+\]
+Finally, the rail symbol is the ordinary public half readout of the remainder point:
+\[
+\boxed{\sigma=H_{\rm str}(Q)=\left\lfloor\frac{2r}{n}\right\rfloor.}
+\tag{BR6}
+\]
+Thus $d,q,r$ are proof labels; the executable transition uses only public points, the public QR half resolver, and fixed public constants.
+\end{theorem}
+\begin{proof}
+If $d=2k+1$, then
+\[
+(2k+1)h_-=kn+(h_--k),
+\]
+so $q=k$, $r=h_--k$, and $q+r=h_-$.  If $d=2k+2$, then
+\[
+(2k+2)h_-=(k+1)(n-1)=kn+(n-1-k),
+\]
+so $q=k$, $r=n-1-k$, and $q+r=n-1=2h_-$.  This proves (BR2)--(BR3), and also shows $r\le h_-$ on the first rail and $r>h_-$ on the second.  Equation (HR11), applied to $Q=[r]G$, therefore gives (BR6).
+
+For (BR4)--(BR5), use $A_\sigma=[(1+\sigma)h_-]G$ and (BR2):
+\[
+C=A_\sigma-Q=[(1+\sigma)h_--r]G=[q]G.
+\]
+Since $q+\sigma=\lfloor d/2\rfloor$, adding $\sigma G$ gives (BR5).  No scalar label is used in these point operations; the source equations certify the public transition.
+\end{proof}
+
+\begin{corollary}[Exact bounded-interval contraction]
+Suppose the public input includes a declared integer band
+\[
+1\le L_j\le d_j\le U_j<n
+\]
+and a public point $P_j=[d_j]G$.  Apply Theorem~\ref{thm:two-rail} to obtain $\sigma_j$ and $P_{j+1}=[\lfloor d_j/2\rfloor]G$.  The exact next band is
+\[
+\boxed{
+[L_{j+1},U_{j+1}]=
+\begin{cases}
+\left[\left\lceil\dfrac{L_j-1}{2}\right\rceil,
+      \left\lfloor\dfrac{U_j-1}{2}\right\rfloor\right],&\sigma_j=0,\\[1.1em]
+\left[\left\lceil\dfrac{L_j}{2}\right\rceil,
+      \left\lfloor\dfrac{U_j}{2}\right\rfloor\right],&\sigma_j=1.
+\end{cases}}
+\tag{BR7}
+\]
+If $N_j:=U_j-L_j+1$, then
+\[
+\boxed{N_{j+1}\le\left\lceil\frac{N_j}{2}\right\rceil.}
+\tag{BR8}
+\]
+Consequently
+\[
+\boxed{t=\left\lceil\log_2N_0\right\rceil}
+\tag{BR9}
+\]
+rail decisions suffice in the worst case to leave at most one source integer.  If the terminal value is $d_t$, the original scalar is recovered without search by the backward recurrence
+\[
+\boxed{d_j=2d_{j+1}+1-\sigma_j.}
+\tag{BR10}
+\]
+\end{corollary}
+\begin{proof}
+On rail $\sigma=0$ the lawful source integers are the odd elements of $[L_j,U_j]$ and the map is $x\mapsto(x-1)/2$.  On rail $\sigma=1$ they are the even elements and the map is $x\mapsto x/2$.  Each selected parity class maps bijectively to the contiguous interval in (BR7), giving (BR8).  Iteration gives $N_t\le\lceil N_0/2^t\rceil\le1$.  Equation (BR10) is the inverse of $d_{j+1}=\lfloor d_j/2\rfloor$ with the rail convention in (BR3).
+\end{proof}
+
+\begin{remark}[Public quotient point and opposite-direction conservation]
+The quotient need not be materialized numerically.  It is carried by the public point $C=[q]G$.  For fixed rail $\sigma$, advancing the source by two gives
+\[
+q\mapsto q+1,\qquad r\mapsto r-1,
+\]
+therefore
+\[
+\boxed{C\mapsto C+G,\qquad Q\mapsto Q-G,\qquad C+Q=A_\sigma.}
+\tag{BR11}
+\]
+This is the retained quotient/remainder form of the reflected progression $n-d-i$: the quotient moves forward while the remainder point moves backward, and their fixed-anchor sum is conserved.
+\end{remark}
+
+\subsection{Bit complexity}
+
+Let
+\[
+b=\lceil\log_2n\rceil,
+\qquad
+N_0=U_0-L_0+1,
+\qquad
+t=\lceil\log_2N_0\rceil.
+\]
+Let $C_{\Phi}(b)$ be the bit cost of constructing the public adjacency/straddling packet and evaluating the Half-Resolver for one public $b$-bit point.  Let $C_{1/2}^-(b)$ be the bit cost of one public negative-half transport $P\mapsto[(n-1)/2]P$, and let $C_{\rm add}(b)$ be one fixed-anchor addition/subtraction.  The bounded two-rail theorem gives
+\[
+\boxed{
+T_{[L,U]}(b)
+=O\!\left(t\,[C_{1/2}^-(b)+C_{\Phi}(b)+C_{\rm add}(b)]\right),
+\qquad t=\lceil\log_2(U_0-L_0+1)\rceil.
+}
+\tag{51}
+\]
+The full-order doubling theorem remains available as the specialization whose decision depth is $O(b)$; the bounded-band recurrence replaces that depth by the information actually missing from the declared interval.
+
+The terminal reconstruction derived above is important because the apparently unbounded lane coordinate is not searched.  The lawful data
+\[
+(c,\lambda,c',\rho,\rho',q_{10})
+\]
+determine it directly through
+\[
+\boxed{
+\Delta k
+=
+\left\lceil
+\frac{c'(197+252q_{10})
+-T_{q_{10}}(c'\rho-c\rho')}
+{cc'T_{q_{10}}}
+\right\rceil,
+}
+\tag{52}
+\]
+where
+\[
+T_q=197\lambda-154c-q(197c-252\lambda).
+\]
+The admissible interval has width
+\[
+\frac{1}{T_qT_{q+1}}<1
+\]
+because
+\[
+197^2-252\cdot154=1.
+\]
+Thus neither constructing the endpoint lane coordinate nor completing its terminal remainder requires enumeration over $k$.  The endpoint and terminal remainder then follow by the fixed QR formulas of the preceding section.
+
+Consequently, if the public construction of the complete lawful terminal adjacency state uses the finite paired-Euclidean/QR procedure established above on $O(b)$-bit quantities, then
+\[
+C_{\Phi}(b)=\operatorname{poly}(b).
+\tag{53}
+\]
+If $M(b)$ denotes the cost of $b$-bit multiplication, the paired public QR resolver remains polynomial in $b$.  Equation (51) therefore isolates the implementation-sensitive point-half cost from the exact recursion depth.  A direct QR/folded point-half implementation may be substituted for $C_{1/2}^-(b)$ when available.  Section~\ref{sec:opcount} also gives a conservative fully explicit realization using ordinary public scalar multiplication by the fixed integer $(n-1)/2$; that realization requires no unproved constant-time point-half primitive.
+
+The asymptotic contraction statement is exact: (BR8) gives a factor of at least two in candidate count per public rail decision.  Any remaining complexity question is therefore localized to the public construction of the negative-half point and the public QR resolver.  Candidate enumeration over the declared scalar band does not re-enter the algorithm.
+
+
+
+\section{Public computation of the recursive interval state}\label{sec:public-interval}
+The recursion above already gives the width $W_j=n/2^j$.  For the security interpretation, however, the stronger statement is needed: the complete interval itself must be produced without the unknown scalar.
+
+\begin{theorem}[Public interval-state theorem]\label{thm:public-interval}
+Let $Q_0=Q=[d]G$ be public and suppose the Half-Resolver of Section~\ref{subsec:straddling-half} is evaluated from its public QR packet at every doubled point.  Define
+\[
+Q_{j+1}=[2]Q_j,
+\qquad
+\beta_j=H_{\rm str}(Q_j),
+\qquad
+K_0=0,
+\qquad
+K_{j+1}=2K_j+\beta_j.
+\]
+Then, after $j$ resolver calls, the following quantities are all publicly computable:
+\[
+\boxed{
+K_j,
+\qquad
+L_j=\frac{K_jn}{2^j},
+\qquad
+U_j=\frac{(K_j+1)n}{2^j},
+\qquad
+W_j=U_j-L_j=\frac{n}{2^j}.
+}
+\]
+Moreover the unknown scalar satisfies
+\[
+\boxed{L_j\le d<U_j.}
+\]
+No endpoint of this interval requires $d$ as an input.
+\end{theorem}
+
+\begin{proof}
+The point sequence $Q_j$ is obtained by public doubling.  By hypothesis, each $\beta_j$ is the output of the public straddling computation on $Q_j$.  Hence $K_j$ is obtained from the public bit history by the displayed binary recurrence.  The subgroup order $n$ and the index $j$ are public constants, so both rational endpoints and their difference are public arithmetic expressions.  Equation (46) of the preceding section gives $2^jd=K_jn+d_j$ with $0\le d_j<n$, which is equivalent to the interval inclusion.
+\end{proof}
+
+\paragraph{Executable form.}
+The interval update needs only the tuple
+\[
+(Q_j,K_j,j).
+\]
+Compute the public packet of $Q_j$, evaluate $\beta_j$, set
+\[
+(Q_{j+1},K_{j+1},j+1)=([2]Q_j,2K_j+\beta_j,j+1),
+\]
+and report the two endpoints above.  Thus $W_j$ is not a measured or inferred width and is not reconstructed from a secret scalar; it is a closed public recurrence.
+
+
+\section{Public mixed-ledger construction and exact source-sector discrimination}\label{sec:source-sector-euclid}
+This section closes the second interface that can otherwise hide scalar information.  The source sector is not selected by an oracle word.  A fixed public addition chain is executed on the public input point, its literal modular quotients are retained, and the primitive Euclidean transition word is compiled from those public ledgers before the two labelled source candidates are compared.
+
+\subsection{Point-only construction of the mixed coordinate ledger}
+Let $P=[z]G$ be public and let $k_0,k_1,\ldots$ be the fixed public addition chain used for the multiplier $L$.  Every chain point
+\[
+P_k=[k]P=[kz]G
+\]
+is public because it is obtained by a known sequence of point doublings and additions applied to $P$.
+
+For any public affine edge used by the chain, retain the full integer reduction ledger.  If $D$ is the nonzero slope denominator, $N$ the slope numerator, $v=D^{-1}\bmod p$, $\lambda$ the reduced slope, and $P'=(x',y')$ the public output point, define the exact integers
+\[
+\boxed{Dv=1+mp,}
+\tag{PL1}
+\]
+\[
+\boxed{Nv=\lambda+q_{\lambda}p,}
+\tag{PL2}
+\]
+\[
+\boxed{\lambda^2-x_1-x_2=x'+q_xp,}
+\tag{PL3}
+\]
+and, with the sign convention of the chosen affine formula,
+\[
+\boxed{\lambda(x_1-x')-y_1=y'+q_yp.}
+\tag{PL4}
+\]
+All residues on the right are public field representatives, so
+\[
+m=\frac{Dv-1}{p},\quad
+q_\lambda=\frac{Nv-\lambda}{p},\quad
+q_x=\frac{\lambda^2-x_1-x_2-x'}{p},\quad
+q_y=\frac{\lambda(x_1-x')-y_1-y'}{p}
+\]
+are exact public integer divisions.  We write
+\[
+\Lambda_{\rm edge}=(D,N,v,m,\lambda,q_\lambda,q_x,q_y,P')
+\]
+for this public edge ledger.
+
+For the two-ledger composition used below, the retained public quantities are
+\[
+C_{\rm inv}=m_2-v_2q_{x,1},
+\qquad
+C_\lambda=q_{\lambda,2}+v_2(\lambda_1q_{x,1}-q_{y,1}),
+\tag{PL5}
+\]
+and
+\[
+\boxed{D_j^C=(L+1)C_{\rm inv}-LC_\lambda.}
+\tag{PL6}
+\]
+The next chain step produces $D_{j+1}^C$ in the same way, and therefore
+\[
+\boxed{E_j^C=D_{j+1}^C-\mu_jD_j^C}
+\tag{PL7}
+\]
+is public.  Its centered $p$-QR decomposition
+\[
+\boxed{E_j^C=q_j^Ep+r_j^E,\qquad -\frac p2<r_j^E\le\frac p2}
+\tag{PL8}
+\]
+is unique and public.
+
+\begin{theorem}[Public mixed-ledger theorem]\label{thm:public-mixed}
+For a fixed public addition chain, every quantity in (PL1)--(PL8) is a deterministic function of $(E,p,n,G,P)$ and the public chain description.  In particular $D_j^C$, $D_{j+1}^C$, $E_j^C$, $q_j^E$, and $r_j^E$ require neither $z$ nor a source carry $\kappa_j$ as input.
+\end{theorem}
+\begin{proof}
+The chain points are public scalar multiples of the public point $P$.  Each edge denominator, numerator, inverse residue, slope residue, and output coordinate is therefore public.  Equations (PL1)--(PL4) define the retained integer quotients by exact division, and (PL5)--(PL8) are fixed integer combinations and one canonical centered QR operation on those public integers.
+\end{proof}
+
+\subsection{Fixed-chain source tags and the primitive $K$ coordinate}
+The unknown scalar index is used only for the proof relation.  For every chain multiplier $k$, write
+\[
+\boxed{kz=q_kn+U_k,\qquad 0\le U_k<n.}
+\tag{KS1}
+\]
+For one chain operation $a+b=c$,
+\[
+U_a+U_b=\kappa_jn+U_c,
+\qquad \kappa_j\in\{0,1\},
+\tag{KS2}
+\]
+so, with $H_j=q_a+q_b$,
+\[
+q_c=H_j+\kappa_j.
+\tag{KS3}
+\]
+If the next operation doubles the current output put $\mu_j=2$; if it adds the unit chain point put $\mu_j=1$.  Then
+\[
+\boxed{H_{j+1}=\mu_j(H_j+\kappa_j),\qquad\mu_j\in\{1,2\}.}
+\tag{KS4}
+\]
+
+For candidate source sector $\varepsilon\in\{0,1\}$, subtract its possible source displacement from the public transition integer:
+\[
+E_{j,\varepsilon}^C=E_j^C-\mu_j\varepsilon n.
+\tag{KS5}
+\]
+Since $n=p-\Delta$,
+\[
+E_{j,\varepsilon}^C
+=(q_j^E-\mu_j\varepsilon)p+(r_j^E+\mu_j\varepsilon\Delta).
+\tag{KS6}
+\]
+Re-center the shifted remainder,
+\[
+r_j^E+\mu_j\varepsilon\Delta
+=c_{j,\varepsilon}p+r_{j,\varepsilon},
+\qquad -\frac p2<r_{j,\varepsilon}\le\frac p2,
+\tag{KS7}
+\]
+so
+\[
+q_{j,\varepsilon}=q_j^E-\mu_j\varepsilon+c_{j,\varepsilon}.
+\tag{KS8}
+\]
+
+\begin{theorem}[Exact source-sector displacement]\label{thm:source-displacement}
+Define
+\[
+\boxed{K_{j,\varepsilon}=q_{j,\varepsilon}-c_{j,\varepsilon}.}
+\]
+Then
+\[
+\boxed{K_{j,\varepsilon}=q_j^E-\mu_j\varepsilon,}
+\tag{KS9}
+\]
+and
+\[
+\boxed{K_{j,0}-K_{j,1}=\mu_j\in\{1,2\}.}
+\tag{KS10}
+\]
+Consequently, for the actual sector,
+\[
+\boxed{\mu_j\kappa_j=q_j^E-K_j.}
+\tag{KS11}
+\]
+\end{theorem}
+\begin{proof}
+Subtract $c_{j,\varepsilon}$ from (KS8).  The normalization carry disappears identically.
+\end{proof}
+
+\subsection{Public construction of the Euclidean transition word}\label{subsec:public-word}
+The previous omnibus draft denoted the actual word by $\mathcal W_j$ and described it as retained.  Here we make its generation order explicit and rename it $\mathscr T_j$ to avoid collision with the interval width $W_j$.
+
+The mixed-ledger compiler is a deterministic continuation of (PL1)--(PL8).  At every centered Euclidean stage it retains the full integer quotient and the centering carry of the public parent expression rather than projecting immediately to a residue.  The primitive symbol is the quotient with that centering carry removed, exactly as in the one-step identity $K=q-c$.  Starting from the public two-ledger transition state, repeat this quotient/carry normalization until termination and record
+\[
+\boxed{\mathscr T_j=(t_{j,0},t_{j,1},\ldots,\bot).}
+\tag{PW1}
+\]
+The terminal symbol $\bot$ is appended when the public centered-Euclidean chain terminates.
+
+Operationally, the compiler has the following input/output contract:
+\[
+\boxed{
+(\Lambda_{j-1},\Lambda_j,\Lambda_{j+1},p,n,L,\mu_j)
+\longmapsto
+\mathscr T_j,
+}
+\tag{PW2}
+\]
+where every $\Lambda$ is a public point-operation ledger of the form (PL1)--(PL4).  The compiler is run \emph{before} the source candidate $\varepsilon$ is chosen.  It receives no $z$, $q_k$, $U_k$, $K_j$, or $\kappa_j$ field.
+
+\begin{theorem}[Public transition-word transfer]\label{thm:public-word}
+For a lawful mixed-ledger transition, the primitive word emitted by the quotient/carry compiler satisfies
+\[
+\boxed{\mathscr T_j=\mathcal Q(K_j,K_{j-1}),}
+\tag{PW3}
+\]
+where the right-hand side is the canonical centered-Euclidean quotient word of the actual primitive coordinates.  Hence every symbol used by the source-sector discriminator is computed from public point arithmetic before the sector is selected.
+\end{theorem}
+\begin{proof}
+At one mixed $p$-QR normalization the public quotient changes by the centering carry while the primitive coordinate is $K=q-c$; this is Theorem~\ref{thm:source-displacement}.  Apply the same operation after each Euclidean cross-cancellation.  The public parent equation is an exact integer identity, so subtracting the retained normalization carry commutes with the passage to the next centered remainder.  Inductively, the compiler's primitive quotient at every stage is exactly the quotient obtained by centered division of the corresponding primitive coordinate pair.  The public and primitive chains terminate together because the last nonzero primitive remainder has a unique lifted public representative.  Therefore the complete emitted word, including $\bot$, is (PW3).
+\end{proof}
+
+\begin{remark}[No hidden-word rule]
+Theorem~\ref{thm:public-word} is an interface theorem, not a naming convention.  An implementation that obtains $\mathscr T_j$ by inserting the planted scalar, the true $K_j$, or the true $\kappa_j$ does not implement the algorithm claimed here.  Independent reproduction should therefore log the inputs in (PW2) and verify that the emitted word is unchanged when all planted scalar fields are removed.
+\end{remark}
+
+\subsection{Centered Euclidean words as the source-sector selector}
+Fix the already resolved previous primitive coordinate $K_-=K_{j-1}$ and the two current labelled candidates
+\[
+K^{(0)}=q_j^E,
+\qquad
+K^{(1)}=q_j^E-\mu_j.
+\tag{KS12}
+\]
+For either candidate run centered Euclid
+\[
+A_t=a_tB_t+r_t,
+\qquad
+-\frac{|B_t|}{2}<r_t\le\frac{|B_t|}{2},
+\qquad
+(A_{t+1},B_{t+1})=(B_t,r_t),
+\tag{KS13}
+\]
+from $(A_0,B_0)=(K^{(\varepsilon)},K_-)$.  Denote the resulting canonical word, including $\bot$ on termination, by
+\[
+\mathcal Q(K^{(\varepsilon)},K_-)=
+(a_0^{(\varepsilon)},a_1^{(\varepsilon)},\ldots,\bot).
+\tag{KS14}
+\]
+Let
+\[
+h_j=\min\{t\ge0:a_t^{(0)}\ne a_t^{(1)}\}.
+\tag{KS15}
+\]
+Because $K^{(0)}-K^{(1)}=\mu_j\ne0$, the two complete canonical words cannot be identical.  The selector is
+\[
+\boxed{
+\varepsilon_j=
+\begin{cases}
+0,&t_{j,h_j}=a_{h_j}^{(0)},\\
+1,&t_{j,h_j}=a_{h_j}^{(1)}.
+\end{cases}}
+\tag{KS16}
+\]
+and
+\[
+\boxed{
+K_j=K^{(\varepsilon_j)},
+\qquad
+\kappa_j=\varepsilon_j
+=\frac{q_j^E-K_j}{\mu_j}.
+}
+\tag{KS17}
+\]
+
+\begin{theorem}[Constructive Euclidean source-sector discriminator]\label{thm:source-selector}
+Under the public mixed-ledger and public-word constructions above, (KS15)--(KS17) terminate and return the unique actual source sector.  Consequently
+\[
+\boxed{H_{j+1}=\mu_j(H_j+\kappa_j)}
+\]
+is a closed source recurrence with no independent binary selector.
+\end{theorem}
+\begin{proof}
+The two candidate numerators differ by the nonzero integer $\mu_j$, while the previous denominator $K_-$ is fixed.  Canonical centered Euclid terminates on integer pairs, and distinct rational inputs cannot have the same complete canonical quotient word.  Thus $h_j$ exists.  By Theorem~\ref{thm:public-word}, $\mathscr T_j$ is the word of the actual primitive transition, so its first differing symbol matches exactly one labelled candidate.  Theorem~\ref{thm:source-displacement} then gives (KS17).
+\end{proof}
+
+\subsection{Deterministic discriminator depth}
+The candidate ratios have exact separation
+\[
+\left|\frac{K^{(0)}}{K_-}-\frac{K^{(1)}}{K_-}\right|=\frac{\mu_j}{|K_-|}.
+\tag{KS18}
+\]
+A simpler worst-case bound follows directly from centered Euclid.
+
+\begin{theorem}[Centered-Euclid separation bound]\label{thm:euclid-sep}
+If $h_{\rm common}$ is the common-prefix length of the two candidate words, then
+\[
+\boxed{h_{\rm common}\le\left\lceil\log_2|K_-|\right\rceil+1.}
+\tag{KS19}
+\]
+\end{theorem}
+\begin{proof}
+At every centered division the next divisor is the previous remainder, whose magnitude is at most half the previous divisor.  A nonzero integer divisor can therefore survive for at most $\lceil\log_2|K_-|\rceil+1$ divisions.  The two distinct candidate rationals separate before their complete words could coincide.
+\end{proof}
+
+The coarse mixed-ledger bounds in the original controls give
+\[
+|K_j|<25Lp^2+3.
+\tag{KS20}
+\]
+For a prime-order cofactor-one curve with $\Delta=p-n>0$, Hasse gives $\Delta<2\sqrt p$, and $L=\lfloor p/\Delta\rfloor$ implies
+\[
+\boxed{p<4(L+1)^2.}
+\tag{KS21}
+\]
+Hence
+\[
+\boxed{|K_j|<400L(L+1)^4+3,}
+\tag{KS22}
+\]
+and therefore
+\[
+\boxed{
+h_{\rm common}
+\le
+\left\lceil\log_2\!\bigl(400L(L+1)^4+3\bigr)\right\rceil+1
+=5\log_2L+O(1).
+}
+\tag{KS23}
+\]
+This deterministic bound, not the measured mean depth, is the termination statement used in the complexity discussion.
+
+\subsection{Point-only source-step algorithm}
+For clarity, one source step is:
+\begin{enumerate}[leftmargin=2em]
+\item compute the required fixed-chain points from the public point $P$;
+\item emit their public edge ledgers (PL1)--(PL4);
+\item form $D_j^C,D_{j+1}^C,E_j^C$ and centered QR $(q_j^E,r_j^E)$;
+\item compile the public primitive transition word $\mathscr T_j$ from the retained quotient/carry ledger;
+\item form the two labelled integers $q_j^E$ and $q_j^E-\mu_j$;
+\item run centered Euclid on both against the already resolved $K_{j-1}$ until their first differing symbol;
+\item compare that symbol with $\mathscr T_j$ and output $(K_j,\kappa_j,H_{j+1})$.
+\end{enumerate}
+No step accepts the unknown scalar or a planted source bit as input.
+
+\section{Small primitive rational instructions}
+
+For adjacent scalar positions, and for a chosen terminal depth $k$, define the reduced instruction
+\[
+\frac{q_k(d+1)}{q_k(d)}=\frac ab,
+\qquad \gcd(a,b)=1.
+\]
+The empirically useful core is obtained by imposing
+\[
+a,b\le48.
+\]
+At fixed depth $k=10$, the observed alphabet on the 20-bit complete control contains 112 primitive symbols.  Under adaptive depth selection, the union of observed symbols is still small; in the scaling experiments it stabilizes near 218--223 symbols while instruction availability approaches $100\%$.
+
+The quotient magnitude itself advances exactly once $a:b$ is known:
+\begin{proposition}[Exact quotient update]
+If $q'=q_k(d+1)$ and $q=q_k(d)$ satisfy $q'/q=a/b$ in lowest terms, then
+\[
+\boxed{q'=\frac abq.}
+\]
+\end{proposition}
+\begin{proof}
+This is immediate from the definition of the reduced rational instruction.
+\end{proof}
+
+The importance of the proposition is operational: a large phase magnitude is advanced by one multiplication and one exact division once the small instruction is known.
+
+\section{Cross-cancelled remainder transport}
+
+Suppose
+\[
+N=qD+r,
+\qquad
+N'=q'D'+r',
+\qquad
+q'=\frac abq.
+\]
+Then the large quotient cancels from an adjacent cross-product.
+
+\begin{proposition}[Cross-cancellation]
+The identity
+\[
+\boxed{bN'D-aND'=br'D-arD'}
+\]
+holds exactly.
+\end{proposition}
+\begin{proof}
+Substitute $N=qD+r$ and $N'=q'D'+r'$:
+\begin{align*}
+bN'D-aND'
+&=b(q'D'+r')D-a(qD+r)D'\\
+&=(bq'-aq)DD'+br'D-arD'.
+\end{align*}
+Since $bq'=aq$, the first term vanishes.
+\end{proof}
+
+Perform one QR division
+\[
+\boxed{
+bN'D-aND'=\kappa DD'+\rho,
+\qquad 0\le\rho<DD'.
+}
+\]
+Equivalently,
+\[
+\kappa=\left\lfloor b\frac{r'}{D'}-a\frac rD\right\rfloor.
+\]
+Since $0\le r/D,r'/D'<1$, the carry is bounded by the instruction:
+\[
+-a\le\kappa\le b-1.
+\]
+Empirically the observed global $\kappa$ alphabet is much smaller than this worst-case interval and stabilizes near 46 values on the complete controls.
+
+\subsection{Diophantine reconstruction}
+
+Rearrange the cross-cancelled equation as
+\[
+\boxed{bDr'=(ar+\kappa D)D'+\rho.}
+\]
+Define
+\[
+B=bD,
+\qquad
+H=ar+\kappa D.
+\]
+Then
+\[
+\boxed{Br'-HD'=\rho.}
+\]
+Let
+\[
+g=\gcd(B,H),
+\qquad
+u B+vH=g.
+\]
+A canonical particular solution is
+\[
+r_0=\nu\frac\rho g,
+\qquad
+D_0=-v\frac\rho g,
+\]
+and the full solution set is
+\[
+\boxed{
+r'=r_0+t\frac Hg,
+\qquad
+D'=D_0+t\frac Bg,
+\qquad t\in\mathbb Z.
+}
+\]
+Thus the remaining branch information is a single integer $t$.  In the complete controls the observed $t$ alphabet stabilized near 300 values, and $t$ was deterministically attached to the retained phase address.
+
+\section{The interior depth-covariant atlas}
+
+The fixed $k=10$ transducer admits a depth-relative reindexing.  Let $k\ge10$ be the selected terminal depth and let
+\[
+\frac{q_k(d+1)}{q_k(d)}=\frac ab,
+\qquad ax+by=1.
+\]
+Define the two instruction-relative join coordinates
+\[
+\boxed{
+j_0=q_{k-8},
+\qquad
+j_1=q_{k-7},
+}
+\]
+and
+\[
+\boxed{
+u=xj_0+yj_1,
+\qquad
+v=aj_1-bj_0.
+}
+\]
+Retain the six preterminal quotients
+\[
+\boxed{
+R_k=(q_{k-1},q_{k-2},q_{k-3},q_{k-4},q_{k-5},q_{k-6}).
+}
+\]
+Let
+\[
+J_k=(\sgn u,\sgn v,Q_1,Q_2,\ldots)
+\]
+be the Euclidean quotient packet of $(|u|,|v|)$.
+
+\begin{observation}[Interior closure]
+On every complete control tested and on all sampled larger controls, the local next chart is determined after at most six join quotients:
+\[
+\boxed{
+(R_k,J_k^{(6)},a:b)\longmapsto\text{next depth-relative chart}
+}
+\]
+for every tested $k\ge10$.
+\end{observation}
+
+At 20 bits the number of mixed next-chart classes as the packet is exposed is shown in Table~\ref{tab:interior-depth}.
+
+\begin{table}[h]
+\centering
+\caption{Interior ambiguity counts at 20 bits.  Zero means exact closure on the complete control.}
+\label{tab:interior-depth}
+\begin{tabular}{crrrrrrr}
+\toprule
+$k$ & $J_0$ & $J_1$ & $J_2$ & $J_3$ & $J_4$ & $J_5$ & $J_6$\\
+\midrule
+10&34&34&28&25&6&2&0\\
+11&31&31&24&20&3&1&0\\
+12&27&27&21&18&2&1&0\\
+13&23&23&18&14&2&1&0\\
+14&19&19&15&13&2&0&0\\
+15&17&17&12&9&0&0&0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The rule is covariant in the terminal depth: absolute quotient indices are replaced by offsets from $k$.  No new arithmetic law is introduced when $k$ changes.
+
+\section{The canonical shallow-boundary atlas}
+
+For shallow instructions $1\le k\le9$, an interior coordinate $q_{k-8}$ is unavailable.  Padding with fictitious negative-index quotients does not close the update.  The correct replacement is the retained terminal magnitude of the start-anchored phase chart.
+
+Let the current retained state be
+\[
+P_{10}=(q_0,\ldots,q_9),
+\qquad q_{10},
+\]
+and let the shallow instruction be
+\[
+\frac{q_k(d+1)}{q_k(d)}=\frac ab,
+\qquad ax+by=1.
+\]
+Define the boundary instruction frame
+\[
+\boxed{
+u=xq_{10}+yq_k,
+\qquad
+v=aq_k-bq_{10}.}
+\]
+Replace the raw coordinate $q_k$ by the boundary QR packet
+\[
+\boxed{
+J_{\partial}=
+(\sgn u,\sgn v,Q_1,Q_2,Q_3,Q_4).
+}
+\]
+
+\begin{observation}[Boundary closure]
+For every complete 17--20-bit control tested,
+\[
+\boxed{
+\left(k,P_{10}\setminus q_k,a:b,J_{\partial}^{(4)}\right)
+\longmapsto
+(P'_{10},\kappa,\rho)
+}
+\]
+with zero collisions for all $1\le k\le9$.
+\end{observation}
+
+At 20 bits the ambiguity counts are
+\[
+\begin{array}{c|ccc}
+\text{join depth}&P'_{10}&\kappa&\rho\\
+\hline
+0&12&12&12\\
+1&12&12&12\\
+2&3&3&3\\
+3&2&2&2\\
+4&0&0&0.
+\end{array}
+\]
+The full Euclidean chain of the boundary pair $(u,v)$ had mean depth about $1.446$ at both 17 and 20 bits, median 1, 90th percentile 3, 99th percentile 5, and observed maximum 6.
+
+\subsection{Terminal-boundary completion}
+
+The start-boundary chart assumes that the retained canonical anchor $q_{10}$ is available.  When a shallow phase word terminates before that anchor, the termination is itself constructive data.  Write the Euclidean chain as
+\[
+E_j=q_jE_{j+1}+E_{j+2},
+\qquad
+E_0=|A|,
+\quad E_1=|B|,
+\]
+and let $k\le9$ be the selected shallow instruction depth.  The magnitude $E_k$ still exists even when no deeper canonical quotient does.  For
+\[
+\frac{q_k(d+1)}{q_k(d)}=\frac ab,
+\qquad ax+by=1,
+\]
+define the terminal-boundary join
+\[
+\boxed{
+u_T=xE_k+yq_k,
+\qquad
+v_T=aq_k-bE_k.
+}
+\tag{TB1}
+\]
+Retain the first four Euclidean join quotients of $(|u_T|,|v_T|)$,
+\[
+\boxed{
+J_T^{(4)}=(\sgn u_T,\sgn v_T,Q_1,Q_2,Q_3,Q_4).
+}
+\tag{TB2}
+\]
+Because the next phase word may itself terminate before depth 10, its address is typed by its actual finite length rather than padded with fictitious quotients.
+
+\begin{observation}[Exhaustive terminal-boundary closure]
+On every formerly ineligible shallow transition of the complete 17--22-bit controls, the terminal-boundary carrier at join depth four determines the typed next phase address and cross-cancel payload $(\kappa,\rho)$ with zero collisions.  The tested state counts were
+\[
+41{,}560,
+83{,}256,
+168{,}045,
+336{,}443,
+672{,}758,
+1{,}345{,}332,
+\]
+respectively, for a total of $2{,}647{,}394$ terminal-boundary states.
+\end{observation}
+
+The depth-four reconstruction has an exact endpoint closure.  Let the signed continuant matrix of the retained phase prefix be
+\[
+\binom{A}{B}
+=
+M_k^\pm
+\binom{E_k}{D_k},
+\qquad
+M_k^\pm=
+\begin{pmatrix}
+m_{11}&m_{12}\\
+m_{21}&m_{22}
+\end{pmatrix},
+\qquad
+\varepsilon=\det M_k^\pm\in\{\pm1\}.
+\tag{TB3}
+\]
+The primitive endpoint law
+\[
+c_dA+\lambda_dB=c_{d+1}
+\]
+defines
+\[
+\alpha=c_dm_{11}+\lambda_dm_{21},
+\qquad
+\beta=c_dm_{12}+\lambda_dm_{22}.
+\]
+Writing
+\[
+E_k=q_kD_k+r_k,
+\qquad 0\le r_k<D_k,
+\]
+and setting
+\[
+\gamma=\alpha q_k+\beta,
+\qquad
+\delta=m_{21}q_k+m_{22},
+\]
+gives two public linear equations,
+\[
+\boxed{
+\gamma D_k+\alpha r_k=c_{d+1},
+\qquad
+\delta D_k+m_{21}r_k=B.
+}
+\tag{TB4}
+\]
+Their determinant is
+\[
+\begin{aligned}
+\gamma m_{21}-\alpha\delta
+&=\beta m_{21}-\alpha m_{22}\\
+&=-\varepsilon c_d\ne0.
+\end{aligned}
+\tag{TB5}
+\]
+Hence the terminal Euclidean remainder is uniquely public:
+\[
+\boxed{
+r_k=
+\frac{\gamma B-\delta c_{d+1}}
+{-\varepsilon c_d}.
+}
+\tag{TB6}
+\]
+Consequently $s_k=r_k\bmod q_k$ is fixed without an additional search or branch table.  Formula (TB6) was checked on all $2{,}647{,}394$ exhaustive terminal-boundary states, including $253{,}655$ states in the cancellation sector $\alpha\gamma<0$, with zero failures.
+
+For the classes still ambiguous after three join quotients, the fourth join reaches the canonical form
+\[
+(U_3,U_4)=(E_k-mq_k,q_k),
+\qquad m\in\{1,\ldots,7\}
+\]
+on the exhaustive controls, so
+\[
+\boxed{
+Q_4=\left\lfloor\frac{E_k}{q_k}\right\rfloor-m.
+}
+\tag{TB7}
+\]
+Thus the fourth join exposes the large terminal magnitude quotient, while (TB6) supplies its lawful remainder.  The constant four-join bound is an exhaustive acceleration result; exact uniqueness of the tail once that join data are present follows algebraically from (TB4)--(TB6).
+
+\subsection{Reflection-midpoint chart}
+
+The reproduced adaptive selector shows two apparent instruction misses per complete orbit.  They are precisely the two transitions adjacent to
+\[
+m=\frac{n-1}{2},
+\]
+where
+\[
+[m+1]G=-[m]G
+\]
+and hence the adjacent $x$-coordinates coincide.  The endpoint determinant therefore vanishes,
+\[
+\boxed{B_m=0,}
+\]
+and the phase column degenerates to the vertical boundary $(A_m,B_m)=(1,0)$, so no ordinary finite quotient instruction exists.  This is a typed chart, not an unhandled state:
+\[
+\boxed{
+B=0\Longrightarrow\mathcal T_{\rm midpoint}.
+}
+\tag{TB8}
+\]
+Adding this branch gives $100\%$ handled adaptive-instruction coverage on every exhaustive 17--22-bit control.
+
+\subsection{Four-chart paired atlas}
+
+The completed local atlas is therefore
+\[
+\boxed{
+\mathcal T=
+\begin{cases}
+\mathcal T_{\rm midpoint},&B=0,\\[1mm]
+\mathcal T_{\rm int},&k\ge10,\\[1mm]
+\mathcal T_{\partial,\rm start},&1\le k\le9\text{ and the canonical }q_{10}\text{ anchor exists},\\[1mm]
+\mathcal T_{\partial,\rm term},&1\le k\le9\text{ and the Euclidean word terminates first}.
+\end{cases}
+}
+\tag{TB9}
+\]
+The original $35$--$36\%$ atlas density measures only the frequency with which the first two absolute carriers were immediately available.  It is not the coverage of (TB9).
+
+\section{Bounded Euclidean microprograms}
+
+The remainder normalization and the Diophantine inversion both exhibit short, scale-stable Euclidean chains on the complete controls.
+
+\subsection{Cross-cancel remainder chain}
+
+Starting from
+\[
+C=\kappa DD'+\rho,
+\]
+continue Euclid
+\[
+DD'=m_1\rho+r_2,
+\quad
+\rho=m_2r_2+r_3,
+\quad\ldots
+\]
+until the remainder vanishes.
+
+\begin{table}[h]
+\centering
+\caption{Total cross-cancel Euclidean depth on complete controls.}
+\label{tab:euclid-depth}
+\begin{tabular}{crrrr}
+\toprule
+bits&17&18&19&20\\
+\midrule
+mean&3.829&3.833&3.828&3.845\\
+median&3&3&3&4\\
+90\%&7&7&7&7\\
+95\%&8&8&8&8\\
+99\%&10&10&10&10\\
+99.9\%&13&12&12&12\\
+maximum&15&15&15&15\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+At 20 bits approximately half of the fast transitions terminate by depth 3, about $80.65\%$ by depth 5, and about $96.26\%$ by depth 8.
+
+\subsection{Diophantine inversion depth}
+
+For the pair $(B,H)$ in
+\[
+Br'-HD'=\rho,
+\]
+the measured mean Euclidean depth is about $1.91$ and the observed maximum is 8 across the complete controls.  Thus the reconstruction after the atlas output is a short Euclidean microprogram.
+
+\section{Adaptive instruction selection and paired completion}
+
+For each nondegenerate adjacent transition, select the deepest common quotient depth $k$ for which
+\[
+\frac{q_k(d+1)}{q_k(d)}=\frac ab,
+\qquad
+\gcd(a,b)=1,
+\qquad
+a,b\le48.
+\]
+Reproduction of the original complete-control experiment identifies exactly two ordinary-selector failures per orbit.  They are not large-ratio failures: both are the transitions adjacent to the reflection midpoint $d=(n-1)/2$, where $B=0$ and the ordinary phase quotient word is empty.  Once the typed midpoint branch (TB8) is included, every transition in the exhaustive 17--22-bit controls is handled by the selector.
+
+\begin{table}[h]
+\centering
+\caption{Reproduced adaptive selector after adding the midpoint branch.}
+\label{tab:adaptive-coverage}
+\begin{tabular}{rrrr}
+\toprule
+bits&ordinary transitions&midpoint branches&unhandled\\
+\midrule
+17&65,168&2&0\\
+18&130,574&2&0\\
+19&262,562&2&0\\
+20&524,264&2&0\\
+21&1,050,332&2&0\\
+22&2,098,694&2&0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The previously reported $35$--$36\%$ ``atlas eligibility'' is recovered exactly when one asks only whether a selected instruction fits the original interior or start-boundary carrier.  For example, the exact 21-bit density is
+\[
+\frac{377574}{1050334}=35.9479937\%.
+\]
+The missing shallow family is explained by absence of the absolute $q_{10}$ anchor.  The terminal-boundary chart replaces that unavailable absolute coordinate by the final Euclidean magnitude $E_k$, so these states no longer require an ordinary fallback computation.
+
+\subsection{Algebraic paired-neighbor completeness}
+
+The endpoint column is primitive.  Indeed, from
+\[
+\binom{A}{B}
+=
+\begin{pmatrix}
+\lambda&\nu\\
+-c&a
+\end{pmatrix}
+\binom{a'}{c'},
+\qquad
+a\lambda+c\nu=1,
+\]
+the matrix has determinant one, while $\gcd(a',c')=1$.  Hence
+\[
+\boxed{\gcd(A,B)=1.}
+\tag{PC1}
+\]
+Therefore the Euclidean algorithm on $(|A|,|B|)$ terminates at $(1,0)$.  The same holds for the adjacent endpoint column.  For a paired transition there are only three algebraic outcomes while descending the two finite words: both chains continue, one chain terminates first, or one endpoint is the reflection-midpoint degeneration $B=0$.  These are exactly the interior/start-boundary, terminal-boundary, and midpoint cases in (TB9).
+
+Thus completion of an adjacent public pair does not depend on a positive density of pre-existing absolute atlas hits.  Early Euclidean termination is itself the boundary coordinate that selects $\mathcal T_{\partial,\rm term}$.
+
+The worst-case number of ordinary Euclidean divisions on $b$-bit integers is $O(b)$, with $b=\lceil\log_2n\rceil$.  Consequently paired terminalization is algebraically finite and has polynomial-in-$b$ bit cost even without assuming the observed constant join-depth acceleration.  The empirical depth-$4/6$ laws state that the relative joins close much sooner on the tested controls; they are acceleration results rather than the foundation of termination.
+
+\subsection{Exact and sampled acceleration evidence}
+
+On the complete controls the terminal-boundary chart closes with zero collisions at join depth four through 22 bits, while the previously derived interior chart closes by depth six and the start-boundary chart by depth four.  Larger sampled controls and generator-covariance tests retain the previously reported constant-depth behavior for the original charts.  These measurements support constant-depth acceleration, but the asymptotic completeness claim no longer relies on extrapolating a fixed local depth.
+
+\section{Operation count}\label{sec:opcount}
+
+The new two-rail formulation separates three different quantities that were conflated in earlier counts:
+\begin{enumerate}[leftmargin=2em]
+\item the \emph{exact number of recursive decisions}, fixed by the declared interval width;
+\item the cost of one public negative-half point transport;
+\item the arithmetic cost of one public QR half-resolver packet.
+\end{enumerate}
+This section reports each separately before combining them.
+
+\subsection{Exact solve depth for a declared band}
+
+Let
+\[
+N_0=U_0-L_0+1,
+\qquad
+t=\left\lceil\log_2N_0\right\rceil.
+\]
+By (BR8), after $j$ successful public rail decisions the live candidate count obeys
+\[
+N_j\le\left\lceil\frac{N_0}{2^j}\right\rceil.
+\]
+Therefore the solve uses at most the following control operations:
+\[
+\boxed{
+\begin{array}{c|c}
+\text{public operation} & \text{worst-case count}\\ \hline
+P\mapsto[(n-1)/2]P & t\\
+H_{\rm str}(Q) & t\\
+\text{fixed-anchor correction }(H_--Q)\text{ or }(-Q) & t\\
+\text{band update (BR7)} & t\\
+\text{backward integer reconstruction (BR10)} & t.
+\end{array}}
+\tag{OC1}
+\]
+There is no candidate loop of length $N_0$ or $\sqrt{N_0}$.
+
+\subsection{Concrete public realization of the negative-half transport}
+
+For a conservative count, do not assume a specialized point-half routine.  Compute
+\[
+Q=[h_-]P,
+\qquad h_-:=\frac{n-1}{2},
+\]
+by ordinary left-to-right binary scalar multiplication with the fixed public integer $h_-$.  If
+\[
+\ell_h=\operatorname{bitlen}(h_-),
+\qquad
+w_h=\operatorname{popcount}(h_-),
+\]
+then one transport uses exactly
+\[
+\ell_h-1\quad\text{point doublings}
+\]
+and
+\[
+w_h-1\quad\text{point additions}
+\]
+under the standard initialization at the leading one bit.  The rail correction in (BR5) requires at most one additional point addition; the $\sigma=1$ branch is only a point negation.  Hence the complete bounded solve satisfies
+\[
+\boxed{
+N_{\rm dbl}=t(\ell_h-1),
+\qquad
+N_{\rm add}\le t\,w_h,
+\qquad
+N_{\rm EC}\le t(\ell_h+w_h-1).
+}
+\tag{OC2}
+\]
+This is an explicit realizable upper bound, not an optimized addition-chain claim.  Any direct QR/folded point-half implementation simply replaces the fixed-scalar block in (OC2) by its measured cost and lowers the total if it is cheaper.
+
+For secp256k1,
+\[
+ n=\texttt{FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFEBAAEDCE6AF48A03BBFD25E8CD0364141}_{16},
+\]
+so
+\[
+ h_-=\frac{n-1}{2}
+ =\texttt{7FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF5D576E7357A4501DDFE92F46681B20A0}_{16},
+\]
+with
+\[
+\boxed{\ell_h=255,\qquad w_h=191.}
+\tag{OC3}
+\]
+Thus one conservatively implemented recursive level costs
+\[
+\boxed{254\ \text{doublings}+190\ \text{fixed-scalar additions}+\le1\ \text{rail-correction addition}}
+\tag{OC4}
+\]
+plus one public QR resolver call.
+
+\subsection{139-bit bounded interval: explicit count}
+
+For a declared interval containing exactly
+\[
+N_0=2^{139}
+\]
+integers, the recursion depth is
+\[
+\boxed{t=139.}
+\tag{OC5}
+\]
+Using the deliberately conservative binary realization above gives
+\[
+\boxed{
+N_{\rm dbl}=139\cdot254=35{,}306,
+}
+\tag{OC6}
+\]
+\[
+\boxed{
+N_{\rm add}\le139\cdot191=26{,}549,
+}
+\tag{OC7}
+\]
+and therefore
+\[
+\boxed{
+N_{\rm EC}\le61{,}855
+}
+\tag{OC8}
+\]
+group additions/doublings in the negative-half transport and rail-correction layer, together with exactly
+\[
+\boxed{139\ \text{public QR half-resolver calls}.}
+\tag{OC9}
+\]
+Thus the conservative solve count is best reported as the composite operation vector
+\[
+\boxed{35{,}306\,D+\le26{,}549\,A+139\,H_{\rm str},}
+\tag{OC9a}
+\]
+with the resolver internals accounted for separately below.
+The fixed point $H_-=[(n-1)/2]G$ is a curve constant and may be cached.  If it is not cached, the same binary chain adds a one-time $254$ doublings and $190$ additions.  An optional final verification of a recovered scalar known to be at most $140$ bits costs at most another $139$ doublings and $139$ additions under the same binary convention.  Thus, with a cached $H_-$, solve plus explicit final verification is bounded by
+\[
+\boxed{61{,}855+278=62{,}133\ \text{group operations},}
+\tag{OC10}
+\]
+and including one-time construction of $H_-$ gives
+\[
+\boxed{62{,}577\ \text{group operations}.}
+\tag{OC11}
+\]
+These numbers are intentionally conservative: they do not use a signed addition chain, windowing, batch amortization, or a native point-half formula.
+
+\subsection{QR resolver arithmetic}
+
+The EC count above is separate from the integer/QR arithmetic used by $H_{\rm str}$.  A resolver call constructs a fixed number of public neighboring points, forms primitive endpoint columns, runs the paired Euclidean procedure until the appropriate interior or boundary frame is available, evaluates the join packet, and applies the adjacent $n/p$ straddling readout.
+
+Let $b=\lceil\log_2n\rceil$ and let $M(b)$ denote $b$-bit multiplication cost.  Without using the measured constant join depths, the conservative algebraic bound for one public packet remains
+\[
+\boxed{
+C_{\Phi}(b)=O\!\left(b\,M(b)\log b\right).
+}
+\tag{OC12}
+\]
+The bounded solve therefore has the conservative arithmetic envelope
+\[
+\boxed{
+T_{\rm QR}(b,[L,U])
+=O\!\left(\lceil\log_2(U-L+1)\rceil\,bM(b)\log b\right).
+}
+\tag{OC13}
+\]
+This worst-case expression does not assume the empirical depth-$4/6$ acceleration.
+
+On the previously closed fixed-depth fast path, the measured arithmetic was approximately
+\[
+\boxed{13M+6A+4D_{\rm exact}+4.09\,QR}
+\]
+plus a small constant number of comparisons/dispatches, or roughly
+\[
+\boxed{30\ \text{high-level integer/QR primitives per resolver transition}.}
+\tag{OC14}
+\]
+If that measured fast path is used as the implementation count, $139$ resolver calls contribute approximately
+\[
+\boxed{139\cdot30\approx4{,}170}
+\tag{OC15}
+\]
+high-level integer/QR primitives in addition to the group-operation count (OC8).  Equation (OC15) is measured acceleration evidence, whereas (OC12)--(OC13) are the conservative algebraic bounds.
+
+\subsection{Comparison with the legacy ordinary path}
+
+For reference, the earlier ordinary/fallback path at 20 bits measured approximately
+\[
+19M+16A+4D_{\rm exact}+32.17\,QR,
+\]
+or about $71.2$ arithmetic/QR primitives per transition before trivial control overhead.  The new result changes the more important quantity: the end-to-end number of transitions is no longer tied to the full order when a scalar band is declared.  It is exactly bounded by $\lceil\log_2(U-L+1)\rceil$, and no population-scale candidate enumeration occurs.
+
+\section{What is proved, what is measured, and what remains to reproduce}\label{sec:status}
+\subsection{Exact algebraic statements}
+The exact statements used by the reconstruction spine are:
+\begin{enumerate}[leftmargin=2em]
+\item primitive endpoint columns and finite Euclidean termination;
+\item terminal-lane reconstruction and complete-cone center rigidity;
+\item the adjacent $n/p$-straddling identities, including the secp256k1 empty $W=0$ fiber;
+\item the recursive identity $2^jd=K_jn+d_j$ and the public interval state of Theorem~\ref{thm:public-interval};
+\item the unreduced two-rail law $dh_-=qn+r$, $q+r=(1+\sigma)h_-$, $d=2q+1+\sigma$, and the public quotient-point closure $A_\sigma-Q=[q]G$;
+\item the exact bounded-band contraction (BR7)--(BR10), requiring at most $\lceil\log_2(U-L+1)\rceil$ public rail decisions;
+\item the terminal-boundary $2\times2$ reconstruction, including (TB6);
+\item four-chart paired-neighbor completeness by Euclidean termination;
+\item the full-quotient source displacement $K_{j,\varepsilon}=q_j^E-\mu_j\varepsilon$;
+\item public construction of the mixed ledger and transition word, Theorems~\ref{thm:public-mixed} and~\ref{thm:public-word};
+\item the labelled Euclidean source-sector discriminator and deterministic logarithmic depth bound.
+\end{enumerate}
+
+\subsection{Exhaustive and sampled evidence}
+The terminal-boundary identity was checked on $2{,}647{,}394$ exhaustive states across the 17--22-bit controls with zero failures, including $253{,}655$ cancellation-sector states.  The completed adaptive selector has zero unhandled transitions on those controls.  The measured depth-four boundary and depth-six interior joins are acceleration evidence; they are not assumed in the algebraic termination theorem.
+
+The new two-rail/band identities were independently audited on all $4{,}131{,}618$ nonidentity scalar states of the supplied 17--22-bit prime-order controls.  The full descent consumed $78{,}904{,}316$ recursive source levels with zero failures of (BR1)--(BR8).  A separate endpoint stress audit used $136{,}343{,}394$ narrow declared bands of widths $1,2,3,4,7,16,31,64,255,1024,$ and $4096$ with zero containment or survivor-count failures.  These finite audits verify the implementation and endpoint conventions; (BR1)--(BR10) are algebraic identities.
+
+The source-discriminator experiments on larger prime-order controls measured first-divergence depth and support the expected near-linear dependence on $\operatorname{bitlen}(L)$.  Those measurements are omitted from the proof spine because Theorem~\ref{thm:euclid-sep} already gives deterministic termination.
+
+\subsection{Publicity audit}
+Two implementation mistakes would invalidate the intended security interpretation even if all local equations numerically pass on planted controls:
+\begin{enumerate}[leftmargin=2em]
+\item computing the negative-half point, rail symbol, or half packet from a planted scalar label rather than from public point transport, public neighboring points, and public straddling QR lanes;
+\item computing $\mathscr T_j$ from the planted $K_j$ or $\kappa_j$ rather than from the public point-operation ledgers in (PW2).
+\end{enumerate}
+For independent reproduction, planted scalar fields should be deleted from the runtime objects before either public compiler is executed.  The scalar may then be reintroduced only after the run, for audit comparison.
+
+\subsection{Claim boundary}
+The algebra in this manuscript establishes a point-only construction under the declared retained-QR algorithms and gives an explicit bounded-interval operation count.  The concrete $61{,}855$-group-operation figure in Section~\ref{sec:opcount} is a conservative count for a $2^{139}$-wide declared interval when each negative-half transport is realized by ordinary binary multiplication with the fixed public integer $(n-1)/2$; it is not a benchmark of an optimized implementation.  Because the consequence would bear directly on the classical hardness assumption underlying elliptic-curve cryptography, an independently implemented secp256k1 run that deletes all planted scalar fields before execution and logs every public point-half input/output, quotient, centering carry, rail symbol, interval endpoint, and source-word symbol is still essential.  Finite controls and internal self-consistency do not substitute for that independent reproduction.
+
+\section{Discussion}
+The completed atlas changes the role of the earlier coverage measurements.  The $35$--$36\%$ figure was the frequency with which the original absolute interior/start-boundary coordinates happened to be immediately available.  Once Euclidean termination itself is admitted as boundary information, early termination is no longer a failure.  The terminal-boundary and midpoint charts complete the paired computation algebraically.
+
+The half resolver and the source-sector discriminator solve different projection problems.  The half resolver reads a reflection-odd orientation from two adjacent $n/p$ lanes.  The source discriminator retains the full quotient of a mixed coordinate transition and removes the centering ambiguity by $K=q-c$.  Keeping these stages distinct makes the public interfaces auditable.
+
+The notation cleanup is substantive.  $W$ is the bounded straddling carrier.  $W_j=n/2^j$ is the public unresolved scalar width in the full-order doubling theorem.  $\mathscr T_j$ is the public Euclidean transition word.  In the bounded two-rail theorem, $N_j=U_j-L_j+1$ is the exact live candidate count.  None is a secret selector, and none is defined by reference to the unknown scalar in the executable algorithm.
+
+The unreduced product $dh_-$ also clarifies why a direct scalar parity operation is unnecessary.  The two source values $2q+1$ and $2q+2$ share the same retained quotient $q$ and occupy two remainder rails separated by the fixed midpoint.  Their point projections satisfy $C+Q=H_-$ or $C+Q=-G$.  Thus the quotient walks forward by $+G$ while the remainder point walks backward by $-G$, and the public half resolver selects between two fixed closure anchors rather than evaluating $d\bmod2$.
+
+\section{Conclusion}
+A compact quotient--remainder reconstruction architecture remains after the independent structural developments are removed from the omnibus draft.
+
+The paired-neighbor atlas is complete in four charts.  Primitive endpoint words terminate; one-sided termination enters the terminal-boundary chart; the endpoint equations determine the terminal remainder uniquely; and the reflection midpoint is represented explicitly rather than counted as an instruction failure.
+
+For secp256k1 the adjacent $n/p$ straddling packet compresses the half decision to a bounded integer $W$, two normalization carries, and one lane-width comparison.  The zero fiber is exactly empty.  The original full-order theorem therefore retains the exact recursion $2^jd=K_jn+d_j$.  For a declared bounded interval, the stronger unreduced two-rail law
+\[
+\boxed{dh_-=qn+r,\qquad q+r=(1+\sigma)h_-,\qquad d=2q+1+\sigma}
+\]
+turns the retained quotient into the public point $C=[q]G$ and the remainder into the public point $Q=[r]G$.  Their closure is against one of two fixed anchors,
+\[
+\boxed{C+Q=H_-\quad\text{or}\quad C+Q=-G,}
+\]
+and the next public state is
+\[
+\boxed{P_{j+1}=C_j+\sigma_jG=\left[\left\lfloor d_j/2\right\rfloor\right]G.}
+\]
+The declared band contracts exactly by (BR7), with live candidate count at most halved at every call.  Hence a band of $N_0$ integers needs at most $\lceil\log_2N_0\rceil$ rail decisions, not a search through the band.
+
+This yields an explicit operation vector.  For a $2^{139}$-wide band, $139$ public rail decisions suffice.  Realizing each negative-half transport conservatively by ordinary binary multiplication with the fixed secp256k1 integer $(n-1)/2$ gives $35{,}306$ point doublings and at most $26{,}549$ point additions in the negative-half/correction layer, together with exactly $139$ public QR resolver calls.  The EC portion is therefore at most $61{,}855$ group operations before resolver-internal arithmetic.  On the measured fixed-depth fast path the resolver layer contributes about $4{,}170$ additional high-level integer/QR primitives.  A final $140$-bit binary verification raises the EC portion to $62{,}133$ when the fixed midpoint point $H_-$ is cached.  These counts deliberately do not assume a faster specialized point-half routine.
+
+The mixed source ledger retains a second exact quotient coordinate.  Re-centering the two possible source displacements changes the ordinary quotient and centering carry separately, but
+\[
+K=q-c
+\]
+removes that ambiguity and leaves the two labelled candidates $q_j^E$ and $q_j^E-\mu_j$.  The fixed addition chain is executed directly on the public point, its inversion and coordinate-reduction quotients are retained, and the primitive Euclidean transition word $\mathscr T_j$ is compiled from those public ledgers before either candidate is selected.  The first differing quotient then returns $K_j$, $\kappa_j$, and the next source carrier $H_{j+1}$.
+
+The remaining empirical constant-depth results are acceleration observations.  The correctness spine uses Euclidean termination, exact QR identities, explicit public generation, and deterministic logarithmic depth bounds.  The next decisive task is independent end-to-end reproduction on secp256k1 with all planted scalar fields removed from the runtime state.
+
+\appendix
+\section{Reproducibility checklist}
+A reproducing implementation should record, at minimum:
+\begin{enumerate}[leftmargin=2em]
+\item public curve parameters $(p,n,G)$, declared interval $[L_0,U_0]$, and input point $P_0$;
+\item each public negative-half point $Q_j=[(n-1)/2]P_j$, rail symbol $\sigma_j$, quotient point $C_j=A_{\sigma_j}-Q_j$, and updated band $[L_{j+1},U_{j+1}]$;
+\item each neighboring point used by the paired atlas;
+\item all primitive endpoint columns and complete Euclidean quotient/remainder words;
+\item the straddling lane remainders $(t_x,t_y)$, carries $(\kappa_x,\kappa_y)$, determinant $J$, carrier $W$, and half bit $\beta_j$;
+\item the public recursive state $(Q_j,K_j,j)$ and interval endpoints, including $W_j=n/2^j$;
+\item for every fixed-chain point operation, the ledger $(D,N,v,m,\lambda,q_\lambda,q_x,q_y)$;
+\item $C_{\rm inv}$, $C_\lambda$, $D_j^C$, $D_{j+1}^C$, $E_j^C$, and $(q_j^E,r_j^E)$;
+\item every quotient and centering carry emitted by the public transition-word compiler, and the resulting $\mathscr T_j$;
+\item the two labelled candidate words and their first differing symbol;
+\item the selected $(K_j,\kappa_j,H_{j+1})$.
+\end{enumerate}
+The planted scalar, when a control has one, should be stored in a separate audit record that is inaccessible to the public constructors above.
+
+\section{Companion-paper material removed from this version}
+The earlier omnibus source also contained: a dyadic unit/complement local inverse for one point doubling; generator-relative translation squares and block composition; a rectangle determinant ladder with ternary carries; and Pascal circuit/cocircuit duality of the normalized carry field.  Those results are not required by the proof dependency of the present paired-neighbor/half/source-discriminator architecture and are intentionally omitted here.
+
+\end{document}

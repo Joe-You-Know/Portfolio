@@ -1,0 +1,100 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=0.79in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=blue}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newcommand{\Rem}{\operatorname{Rem}}
+\newcommand{\Pole}{\operatorname{poledeg}}
+\title{An Exact Public Canonical-Phase Witness:\\Reflected $x$-Roots, Ordinate Orientation, and the Source-Lift Obstruction}
+\author{Causal Mathematics research note, v41}
+\date{October 22, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We test a public-point-specific witness for the three-way canonical literal-power phase of the v39--v40 paired integer--point construction. A short signed-secant quotient signature fails by explicit phase collisions. A different, exact witness succeeds: one source-labelled abscissa-root certificate detects the two outer canonical scalar bands simultaneously, and one ordinate check determines orientation, with a separate one-sided boundary anchor. A sorted exact-integer root ledger evaluates the same construction in logarithmically many coordinate comparisons after linear known-anchor preparation. We prove a sharp polar-degree bound for the unordered outer-root detector, preserve the distinct v40 lower bound for a \emph{single rational phase-valued function}, audit every canonical source on three control curves, and compare the unrestricted integer-source lifts $z$ and $z+n$. The witness is not a generic efficient elliptic discrete-logarithm algorithm.
+\end{abstract}
+\section{Typed source, phase, and obstruction}
+Let $E/\mathbb F_p$ be the curve $y^2=x^3+7$, $G$ have odd prime order $n$, and $1<t<n/2$. The source-paired declaration is $z\mathrel{=\!@\!=}P_z=[z]G$; point equality does not identify distinct integer construction histories. Fix a multiplicative base $g$ and the known full-cycle report
+\[
+ \tau=\Rem_p(g^n),\qquad \tau,1,\tau^{-1}\text{ pairwise distinct}.
+\]
+Retaining ordinary integer quotient--remainder (QR), $z\pm t=q_\pm n+r_\pm$ with $0\le r_\pm<n$. For the \emph{canonical representative} $0\le z<n$, the phase exponent $\sigma=q_++q_-$ obeys
+\begin{equation}
+ \sigma=\begin{cases}-1,&0\le z<t,\\0,&t\le z<n-t,\\1,&n-t\le z<n,\end{cases}
+ \qquad \Phi_{\mathrm{can}}(P_z)=\Rem_p(\tau^\sigma).\tag{1}
+\end{equation}
+The unrestricted integer lift is different. The same elliptic point is produced by $z+n$, but
+\begin{equation}
+ P_{z+n}=P_z,\qquad H_{z+n}=\Rem_p(H_z\tau),\qquad
+ \Phi_{\mathrm{literal}}(z+n)=\Rem_p(\Phi_{\mathrm{literal}}(z)\tau^2).\tag{2}
+\end{equation}
+Thus no single-valued function of the point and its deterministic secants can supply \emph{every unrestricted source-lift phase} when $\tau^2\ne1$. This does not prevent a function of the \emph{canonical} point from selecting (1).
+\section{A two-stage source-labelled public certificate}
+Write the known anchor points $[j]G=(x_j,y_j)$, and compile
+\begin{equation}
+ \boxed{X_t(Z)=\prod_{j=1}^{t-1}(Z-x_j).}\tag{3}
+\end{equation}
+For the odd-order subgroup, $y_j\ne0$, $x_j=x_{n-j}$, and all $x_1,\ldots,x_{t-1}$ are distinct. Consequently, the field QR report $X_t(x_P)=q_Xp+r_X$ vanishes precisely when $P$ belongs to
+\[
+ \{[j]G:1\le j<t\}\ \cup\ \{-[j]G:1\le j<t\}.
+\]
+The last high-phase endpoint, $-[t]G=[n-t]G$, is \emph{not} in this pairwise root set. It requires one explicit point-equality check. The neutral point similarly has its own typed source chart. For the remaining finite point with $r_X=0$, its matching $x_j$ is unique, and its canonical $y$ is either $y_j$ or $p-y_j$. Therefore
+\begin{equation}
+ \boxed{\Phi_{\mathrm{can}}(P)=
+ \begin{cases}
+ \tau^{-1},&P=\mathcal O,\\
+ \tau,&P=-[t]G,\\
+ \tau^{-1},&r_X=0,\ y_P=y_j,\\
+ \tau,&r_X=0,\ y_P=p-y_j,\\
+ 1,&r_X\ne0\text{ and }P\ne-[t]G.
+ \end{cases}}\tag{4}
+\end{equation}
+A nonzero $r_X$ may be accompanied by the standard \emph{exact} inverse QR witness $r_Xv=1+ap$; a zero remainder retains the source-labelled anchor's two-coordinate meeting. No hidden query scalar index is used in the evaluation.
+\begin{theorem}[Canonical-phase certificate]
+Equation (4) is an exact public-point certificate for every point in the specified order-$n$ subgroup. The only scalar-indexed objects it requires are the \emph{known} anchors used in the preprocessing.
+\end{theorem}
+\begin{proof}
+For nonneutral $P=[z]G$, an equality $x_P=x_j$ implies $P=[j]G$ or $P=-[j]G$ by the two solutions of the curve equation with that abscissa. By odd order these are distinct and their ordinates differ by sign. The range $1\le j<t$ places the first point in the low phase and its reflection in the high phase. The asymmetric missing endpoint $z=n-t$ is checked directly. All other nonneutral points are in the central phase. The neutral chart represents $z=0$, which is in the low phase.
+\end{proof}
+\section{Ordered $x$-root QR without evaluating the full product}
+Instead of multiplying all $t-1$ factors online, sort the \emph{canonical integer abscissas} of the known anchors:
+\[
+ x_{(1)}<x_{(2)}<\cdots<x_{(t-1)}.
+\]
+Given public $x_P$, exact integer binary search yields either a matching root with retained known ordinate, or a strict predecessor/successor inequality
+\begin{equation}
+ x_{(i)}<x_P<x_{(i+1)},\tag{5}
+\end{equation}
+with the obvious lower and upper endpoint variants. Because the preparation ledger is complete, (5) is a lawful nonroot witness. These \emph{field-coordinate integer} inequalities are not assertions about the hidden scalar's integer order. A sorted root table takes $O(t)$ known generator additions, $O(t)$ entries and $O(t\log t)$ sorting comparisons; query evaluation needs $O(\log t)$ integer comparisons, plus the exceptional endpoint and ordinate checks. Evaluating (3) literally instead takes $t-1$ field factors per query.
+\section{Two distinct degree obligations}
+\begin{proposition}[Sharp unordered outer-root degree]
+Let $F\in\mathbb F_p(E)$ be nonzero and regular at the $2(t-1)$ points $\pm[j]G$ for $1\le j<t$, and vanish at all of them. Its pole divisor has degree at least $2(t-1)$. The polynomial $X_t(x)$ attains equality.
+\end{proposition}
+\begin{proof}
+A nonzero rational function has equally many zeros and poles counted with multiplicity and degree. The $2(t-1)$ specified subgroup points are distinct. The elliptic coordinate $x$ has one pole of order two at the neutral point; hence $X_t(x)$ has pole degree $2(t-1)$ and vanishes at exactly the stated pairs.
+\end{proof}
+This is a \emph{zero detector} only. It does not contradict the v40 bound $\Pole(\Psi)\ge n-2t$ for a single rational function $\Psi$ that directly outputs the three phase values everywhere. Equation (4) is a piecewise QR-zero/ordinate-comparison circuit, not such a single rational function. The known ordinates can also be expressed as a polynomial $Y_t(x)$ of degree at most $t-2$ satisfying $Y_t(x_j)=y_j$; small-width interpolation is checked in the executable audit. The full large-width coefficient array was not compiled.
+\section{Exhaustive oracle, source-lift, and secant tests}
+The independent scalar index is used only to build the control orbit and verify the reported phase. The witness itself uses only a supplied point, the known generator-rooted table, and exact integer comparisons. The direct product (3), its nonzero inverse-QR witness, interpolation, and two-factor coordinate-norm comparison are tested on separate subsets, rather than claiming a full product was evaluated on every point.
+\begin{center}\small
+\begin{tabular}{rrrrrrrr}
+\toprule
+bits & $n$ & $t$ & roots & full-phase checks & max comparisons & mixed secant signatures & errors\\
+\midrule
+17 & 65,173 & 10,862 & 10,861 & 65,173 & 15 & 8 / 10 & 0\\
+18 & 130,579 & 21,763 & 21,762 & 130,579 & 16 & 8 / 8 & 0\\
+19 & 262,567 & 43,761 & 43,760 & 262,567 & 17 & 8 / 8 & 0\\
+\midrule
+all & 458,319 & & & 458,319 & & & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+All 458,319 canonical reports were correct. Every $z\to z+n$ lift was separately checked using (2); the canonical point witness deliberately stays unchanged while its \emph{literal source-lift report} changes. Each curve also passed 240 independent two-coordinate norm comparisons and small-width interpolation checks. The v40 three-field-report secant signature (centered determinant sign, neighboring abscissa ordering, inverse-lift quotient parity) remains ambiguous: in the 17-bit curve, known-scalar verification positions $3$, $10865$, and $54312$ yield identical signature $(-1,-1,1)$ but the three different canonical phases $-1,0,1$. This disproves using \emph{that} inexpensive signature as a universal phase selector, not all possible signed-secant circuits.
+\par\medskip
+For secp256k1, a separate known-anchor certificate with $t=128$ passed 18 known-scalar probes, including the asymmetric endpoint and neutral chart, with zero failures. It also certifies that the public Puzzle 140 point lies outside those two \emph{small} phase intervals. For its actual ordinate-derived $t\approx2.75\cdot10^{76}$, no anchor table was compiled. The \emph{independently advertised} Puzzle 140 scalar bound $2^{139}\le z<2^{140}<t$ instead determines its v40 primary phase as $\tau^{-1}$; that is a bound-derived result, not extraction from the secants.
+\section{Cost and research boundary}
+The one-root-set construction saves a factor of roughly two in stored anchor references relative to compiling two separate signed outer-region lists. After known-anchor preparation the exact sorted-coordinate decision takes logarithmically many comparisons; this is a reusable point-specific canonical-phase witness and avoids scanning the scalar order \emph{per query}. But preparation and memory remain $\Theta(t)$, where $t$ is a substantial fraction of $n$ in the control tests. For cryptographic-size $t$, this is not practical and is asymptotically worse in preprocessing than square-root meet-in-the-middle methods. The full integer-lift history remains inaccessible from the point alone when $\tau^2\ne1$.
+\par\medskip
+The open target remains: construct a \emph{bounded-preparation} asymmetric secant or source-carry witness whose proven exclusion is stronger than the collision-prone short signatures and whose degree/work audit is compatible with v40. A point-only coordinate order test must never be renamed a scalar-order quotient.
+\end{document}

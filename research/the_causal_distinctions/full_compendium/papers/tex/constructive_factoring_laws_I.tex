@@ -1,0 +1,1817 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{xcolor}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!55!black,
+  citecolor=blue!55!black,
+  urlcolor=blue!55!black,
+  pdftitle={Constructive Factoring Laws I},
+  pdfauthor={Joseph Fredrickson}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\QR}{\operatorname{QR}}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\g}{\operatorname{gcd}}
+\newcommand{\Bcal}{\mathcal B}
+\newcommand{\Pcal}{\mathcal P}
+\newcommand{\Fcal}{\mathcal F}
+\newcommand{\Scal}{\mathcal S}
+
+\title{\textbf{Constructive Factoring Laws I}\\[0.4em]
+\large Square-Shell Ratio Closure, Cross-Resolution, Exact QR Transport,\\
+and Recursive Interval Carriers}
+\author{Joseph Fredrickson\\Independent Researcher}
+\date{September 3, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $N$ be a positive composite integer.  For every declared natural-number carrier $x$ with
+$x^2\le N$, write the square defect
+\[
+\Delta_x=N-x^2
+\]
+and resolve it by complete quotient--remainder extraction,
+\[
+\Delta_x=k_xx+r_x,\qquad 0\le r_x<x.
+\]
+Then
+\[
+\boxed{N=x(x+k_x)+r_x.}
+\]
+Thus the ordinary quotient and remainder of $N/x$ are recovered from a square-defect carrier, while
+$r_x:x$ remains a retained residual ratio rather than being discarded into a scalar decimal projection.
+Exact factor closure is the typed zero event $r_x=0$, at which point $x$ is a divisor and the complementary
+factor is $x+k_x$.
+
+The canonical square-shell entry sets
+\[
+s=\floor{\sqrt N},\qquad N=s^2+R,\qquad R=ks+\rho,\qquad C=s+k,
+\]
+so that
+\[
+N=sC+\rho.
+\]
+No factor-balance assumption is used: $s$ is only a universal product boundary.  For a downward carrier
+displacement $a$, put $p=s-a$ and resolve
+\[
+aC+\rho=u(s-a)+r,\qquad 0\le r<s-a.
+\]
+This yields the central factor law
+\[
+\boxed{N=(s-a)(C+u)+r.}
+\]
+The zero fiber $r=0$ is exactly the divisor fiber.  At closure,
+\[
+p=s-a,\qquad q=C+u,
+\]
+and the two displacement coordinates satisfy the exact cross-resolution law
+\[
+\boxed{a(C+u)=us-\rho.}
+\]
+Consequently
+\[
+\boxed{u=\frac{aC+\rho}{s-a}},\qquad
+\boxed{a=\frac{us-\rho}{C+u}}.
+\]
+The quotient coordinate obeys an exact one-step QR transition and an arbitrary-block transition, so large
+carrier displacements can be transported without recomputing division from the original $N$ at every
+intermediate state.
+
+A second exact law identifies factor content directly:
+\[
+\boxed{\g(C+u,us-\rho)=\g(C+u,N).}
+\]
+Hence for any finite interval $u\in[U,U+L)$ the product carrier
+\[
+P_{U,L}=\prod_{j=0}^{L-1}(C+U+j)
+\]
+admits the block factor report
+\[
+\g(N,P_{U,L}).
+\]
+The interval length $L$ is itself a natural-number carrier.  Any QR decomposition $L=AB+R_L$ induces an
+exact composition law for interval summaries, and the canonical square-shell decomposition of $L$ may be
+applied recursively.  Thus factor displacement, quotient displacement, and interval length all lie inside
+one recursively closed quotient--remainder grammar.
+
+The results in this paper are exact algebraic identities and finite carrier laws.  They do not by themselves
+establish an asymptotic factoring improvement over existing algorithms.  The remaining algorithmic problem
+is whether the recursively composable carrier summaries can locate or certify the zero fiber with
+substantially less work than explicit scalar traversal.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+\section{Scope and constructive setting}
+
+This paper isolates a compact family of exact factoring laws that arise when multiplication, division,
+quotient, remainder, and ratio are retained as finite construction reports rather than immediately collapsed
+to scalar projections.  The underlying conventions follow Primitive Constructive Logic (PCL), in which
+complete division retains its dividend source, divisor carrier, quotient multiplicity, and residual carrier,
+and a proper ratio retains both finite sides of the relation \cite{pcl2026}.  The resulting language is also
+compatible with the factor-carrier and quotient-plateau constructions developed in Constructive Shell
+Factorization and the Number-Simplex Extension \cite{csfv10,numbersimplex,modinvcarrier}.
+
+The paper is deliberately narrow.  It establishes exact identities, transition laws, and recursive interval
+composition.  It does not assume a random model for factors, it does not require smoothness assumptions, and
+it does not depend on the factors being near one another.
+
+\subsection{Standing notation}
+
+Unless otherwise specified, let
+\[
+N\in\N,\qquad N>1.
+\]
+For the principal semiprime interpretation one may write
+\[
+N=pq,\qquad 1<p<q,
+\]
+but most identities below hold for arbitrary composite $N$ and arbitrary divisors.
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Symbol & Meaning \\
+\midrule
+$s$ & canonical lower square carrier $\floor{\sqrt N}$ \\
+$R$ & square-shell defect $N-s^2$ \\
+$k,\rho$ & QR data $R=ks+\rho$, $0\le\rho<s$ \\
+$C$ & upper square-shell quotient carrier $s+k$ \\
+$a$ & downward displacement from $s$ \\
+$p_a$ & displaced carrier $s-a$ \\
+$u$ & whole upward quotient displacement from $C$ \\
+$r$ & retained remainder at the displaced carrier \\
+$L$ & finite interval length or block displacement \\
+$\gamma,\Gamma_L$ & one-step and block quotient-crossing counts \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Retained quotient--remainder reports}
+
+For positive integers $A,B$, complete QR extraction is written
+\[
+A=qB+r,\qquad 0\le r<B.
+\]
+The scalar quotient $q$ is only one component of the report.  The residual relation $r:B$ retains the
+carrier against which the incomplete group was measured.  Common replication and common cancellation may be
+performed without first replacing that relation by a decimal value.  Exact division occurs when the retained
+remainder closes to the typed zero associated with the declared carrier.
+
+This paper will use conventional integer notation in proofs, while the interpretation of $r:B$ remains the
+retained finite ratio described above.
+
+\section{The four-stage quotient--product law}
+
+The first law is elementary algebraically, but it is foundational for the later carrier construction.
+
+\begin{theorem}[Square-defect quotient law]\label{thm:square-defect}
+Let $x\in\N$ satisfy $x^2\le N$.  Define
+\[
+\Delta_x=N-x^2
+\]
+and QR-resolve
+\[
+\Delta_x=k_xx+r_x,\qquad 0\le r_x<x.
+\]
+Then
+\[
+\boxed{N=x(x+k_x)+r_x.}
+\]
+Consequently,
+\[
+\boxed{\floor{N/x}=x+k_x},\qquad
+\boxed{N\bmod x=r_x}.
+\]
+\end{theorem}
+
+\begin{proof}
+Substitute the QR decomposition of $\Delta_x$:
+\[
+N=x^2+\Delta_x=x^2+k_xx+r_x=x(x+k_x)+r_x.
+\]
+Because $0\le r_x<x$, the final expression is the canonical QR decomposition of $N$ against $x$.
+\end{proof}
+
+The construction can be displayed as four finite stages:
+\[
+\boxed{
+ x\;\longmapsto\;x^2\;\longmapsto\;\Delta_x=N-x^2
+ \;\longmapsto\;(k_x,r_x)\;\longmapsto\;N=x(x+k_x)+r_x.
+}
+\]
+
+\begin{corollary}[Factor closure]\label{cor:factor-closure-x}
+Under Theorem~\ref{thm:square-defect},
+\[
+\boxed{x\mid N\iff r_x=0.}
+\]
+If $r_x=0$, the complementary factor is
+\[
+\boxed{N/x=x+k_x.}
+\]
+\end{corollary}
+
+\begin{corollary}[Factor-gap extraction]\label{cor:factor-gap-x}
+If $N=pq$ and the declared carrier is the factor $x=p$, then
+\[
+\Delta_p=p(q-p),
+\]
+so
+\[
+\boxed{k_p=q-p},\qquad \boxed{r_p=0}.
+\]
+Thus the whole resolution of the square-defect ratio $\Delta_p:p$ is exactly the factor gap.
+\end{corollary}
+
+\subsection{Factor content of the retained ratio}
+
+The retained ratio also carries the exact common factor content of the original dividend.
+
+\begin{theorem}[Square-defect factor-overlap law]\label{thm:square-gcd}
+For every $x$,
+\[
+\boxed{\g(x,N-x^2)=\g(x,N).}
+\]
+\end{theorem}
+
+\begin{proof}
+Since $N-x^2\equiv N\pmod{x}$, the two gcds are equal.
+\end{proof}
+
+Let
+\[
+g=\g(x,\Delta_x),\qquad x=ga,\qquad \Delta_x=gb,
+\]
+with $\g(a,b)=1$.  Then
+\[
+N=g^2a^2+gb=g(ga^2+b).
+\]
+Hence a nontrivial common carrier of $x$ and its square defect is already a nontrivial factor of $N$.
+At complete denominator cancellation $a=1$, one has $g=x$ and $x\mid N$.
+
+This gives a factor-complete interpretation of the residual ratio:
+\[
+\Delta_x:x=(gb):(ga)=b:a.
+\]
+The unresolved denominator after cancellation is precisely $a=x/\g(x,N)$.
+
+\section{Canonical square-shell entry without a balance assumption}
+
+Set
+\[
+\boxed{s=\floor{\sqrt N}}
+\]
+and define the square-shell defect
+\[
+\boxed{R=N-s^2.}
+\]
+Then
+\[
+s^2\le N<(s+1)^2=s^2+2s+1,
+\]
+so
+\[
+\boxed{0\le R\le 2s.}
+\]
+QR-resolve the retained square-shell ratio:
+\[
+\boxed{R=ks+\rho,\qquad 0\le\rho<s,}
+\]
+and define
+\[
+\boxed{C=s+k.}
+\]
+Then
+\[
+\boxed{N=sC+\rho.}\label{eq:shell-normal}
+\]
+
+\begin{definition}[Square-shell packet]
+The canonical shell report of $N$ is
+\[
+\boxed{\Scal(N)=(s,k,\rho,C)}
+\]
+with the relations above.
+\end{definition}
+
+Because $R\le2s$, the first quotient $k$ is bounded:
+\[
+k\in\{0,1,2\},
+\]
+with $k=2$ only when $R=2s$.
+
+\begin{proposition}[No balance hypothesis]\label{prop:no-balance}
+Let $N=pq$ with $1<p\le q$.  If $p<q$, then
+\[
+\boxed{p\le s<q.}
+\]
+If $p=q$, then $p=q=s$.
+No bound on $q/p$ or $q-p$ is required.
+\end{proposition}
+
+\begin{proof}
+For $p<q$, one has $p^2<pq=N<q^2$, hence
+\[
+p<\sqrt N<q.
+\]
+Since $p$ is an integer, $p\le\floor{\sqrt N}=s$, while $s<q$.  The square case is immediate.
+\end{proof}
+
+Thus the square root is used only as a canonical product boundary.  Arbitrary factor imbalance is represented
+by displacement away from that boundary; it is not approximated or assumed small.
+
+\section{Square-shell cross-resolution}
+
+Let
+\[
+\boxed{p_a=s-a},\qquad 0\le a<s.
+\]
+Starting from $N=sC+\rho$, write
+\[
+N=(s-a)C+(aC+\rho).
+\]
+QR-resolve the second term against the displaced carrier $p_a=s-a$:
+\[
+\boxed{aC+\rho=u_a(s-a)+r_a,\qquad 0\le r_a<s-a.}\label{eq:cross-qr}
+\]
+Substitution gives the principal factoring law.
+
+\begin{theorem}[Displaced factor-carrier law]\label{thm:displaced}
+For every $a\in\{0,1,\ldots,s-1\}$, the QR state in
+\eqref{eq:cross-qr} satisfies
+\[
+\boxed{N=(s-a)(C+u_a)+r_a.}\label{eq:main-factor-law}
+\]
+Equivalently,
+\[
+\boxed{\floor{N/(s-a)}=C+u_a},\qquad
+\boxed{N\bmod(s-a)=r_a}.
+\]
+\end{theorem}
+
+\begin{proof}
+Use
+\[
+N=(s-a)C+(aC+\rho)
+\]
+and substitute \eqref{eq:cross-qr}.
+\end{proof}
+
+\begin{definition}[Square-shell factor state]
+The complete state at displacement $a$ is
+\[
+\boxed{\Fcal_N(a)=(a,p_a,u_a,r_a)}.
+\]
+Its projected product report is \eqref{eq:main-factor-law}.
+\end{definition}
+
+\begin{theorem}[Zero-fiber divisor theorem]\label{thm:zero-fiber}
+For $1<p_a\le s$,
+\[
+\boxed{p_a\mid N\iff r_a=0.}
+\]
+At closure,
+\[
+\boxed{p=p_a=s-a},\qquad
+\boxed{q=C+u_a}.
+\]
+\end{theorem}
+
+\begin{proof}
+Equation \eqref{eq:main-factor-law} is the canonical QR decomposition of $N$ against $p_a$.
+\end{proof}
+
+\begin{theorem}[Divisor--zero-fiber correspondence]\label{thm:bijection}
+Every divisor $d$ of $N$ with $1<d\le s$ determines exactly one nontrivial zero-fiber state,
+\[
+a=s-d,\qquad u=N/d-C,\qquad r=0.
+\]
+Conversely every nontrivial state with $r=0$ determines the divisor pair
+\[
+d=s-a,\qquad N/d=C+u.
+\]
+\end{theorem}
+
+\begin{proof}
+Immediate from Theorem~\ref{thm:zero-fiber} and uniqueness of Euclidean quotient and remainder.
+\end{proof}
+
+For a semiprime $N=pq$ with $p<q$, the nontrivial lower-side zero fiber is unique.
+
+\section{The cross-resolution law}
+
+At exact closure, \eqref{eq:cross-qr} becomes
+\[
+aC+\rho=u(s-a).
+\]
+Rearranging gives the central cross relation.
+
+\begin{theorem}[Cross-resolution law]\label{thm:cross}
+At a divisor closure state,
+\[
+\boxed{a(C+u)=us-\rho.}\label{eq:cross}
+\]
+Equivalently,
+\[
+\boxed{u=\frac{aC+\rho}{s-a}},\label{eq:u-of-a}
+\]
+\[
+\boxed{a=\frac{us-\rho}{C+u}.}\label{eq:a-of-u}
+\]
+Both displayed ratios are whole natural-number reports at exact factor closure.
+\end{theorem}
+
+\begin{proof}
+From $aC+\rho=u(s-a)$, move $au$ to the left:
+\[
+aC+au=us-\rho.
+\]
+Factor the left side.  The dual maps follow by division by their positive carriers.
+\end{proof}
+
+\begin{corollary}[Factor-gap law]\label{cor:factor-gap-shell}
+At closure,
+\[
+\boxed{q-p=k+a+u.}
+\]
+\end{corollary}
+
+\begin{proof}
+Since $q=C+u=s+k+u$ and $p=s-a$,
+\[
+q-p=(s+k+u)-(s-a)=k+a+u.
+\]
+\end{proof}
+
+The variables $a$ and $u$ therefore have literal factor meaning:
+\[
+a=s-p,
+\qquad
+u=q-C.
+\]
+They are not abstract coordinates on a generic hyperbola; they are the downward and upward displacements
+from the canonical shell pair.
+
+\subsection{A second displacement form}
+
+Write
+\[
+b=q-C.
+\]
+At closure $b=u$.  One may also separate the excess of the upper displacement over the lower displacement by
+\[
+t=b-a.
+\]
+Then
+\[
+q-p=k+2a+t.
+\]
+Substituting $b=a+t$ into the product equation gives
+\[
+\boxed{st=a(a+k+t)+\rho.}\label{eq:t-law}
+\]
+Thus the factor gap may alternatively be reconstructed from the pair $(a,t)$.
+
+\section{The quotient-crossing function}
+
+Define
+\[
+\boxed{F(a)=\frac{aC+\rho}{s-a}},\qquad 0\le a<s.
+\]
+By \eqref{eq:shell-normal},
+\[
+aC+\rho=sC+\rho-(s-a)C=N-(s-a)C,
+\]
+so
+\[
+\boxed{F(a)=\frac{N}{s-a}-C.}\label{eq:F-hidden}
+\]
+Hence
+\[
+u_a=\floor{F(a)},
+\qquad
+r_a=(s-a)\bigl(F(a)-u_a\bigr)
+\]
+in scalar projection, while the constructive state retains $r_a:(s-a)$.
+
+\begin{proposition}[Strict monotonicity]\label{prop:F-monotone}
+$F(a)$ is strictly increasing on the integer domain $0\le a<s$.
+Moreover, with $p=s-a>1$,
+\[
+\boxed{F(a+1)-F(a)=\frac{N}{p(p-1)}.}
+\]
+\end{proposition}
+
+\begin{proof}
+Using \eqref{eq:F-hidden},
+\[
+F(a+1)-F(a)
+=\frac{N}{p-1}-\frac{N}{p}
+=\frac{N}{p(p-1)}>0.
+\]
+\end{proof}
+
+This monotone linear-fractional form is the source of the exact quotient-plateau boundaries below.
+
+\section{Exact one-step QR transport}
+
+Suppose the current state is
+\[
+aC+\rho=up+r,
+\qquad
+p=s-a,
+\qquad
+0\le r<p.
+\]
+Increase the displacement by one:
+\[
+a'=a+1,
+\qquad
+p'=p-1.
+\]
+Then
+\[
+(a+1)C+\rho=up+r+C.
+\]
+Because $p=(p-1)+1$,
+\[
+up+r+C=u(p-1)+(u+r+C).
+\]
+The residual mass $u+r+C$ may cross more than one complete $(p-1)$-carrier.
+
+\begin{theorem}[One-step QR transition]\label{thm:one-step}
+Define
+\[
+\boxed{\gamma=
+\floor{\frac{u+r+C}{p-1}}.}
+\]
+Then the next state is
+\[
+\boxed{u'=u+\gamma,}
+\]
+\[
+\boxed{r'=u+r+C-\gamma(p-1),}
+\]
+with $0\le r'<p-1$.  Thus
+\[
+\boxed{
+(a,p,u,r)\longmapsto
+(a+1,p-1,u+\gamma,
+ u+r+C-\gamma(p-1)).
+}
+\]
+\end{theorem}
+
+\begin{proof}
+QR-resolve the residual mass $u+r+C$ against the new carrier $p-1$.
+\end{proof}
+
+\begin{corollary}[Whole quotient levels crossed]\label{cor:gamma}
+Let
+\[
+Q_p=\floor{N/p}=C+u.
+\]
+Then
+\[
+\boxed{\gamma=Q_{p-1}-Q_p.}
+\]
+Thus a single carrier displacement may cross multiple whole quotient levels.
+\end{corollary}
+
+This transition is deterministic and does not require a fresh division of the original $N$ once the current
+state is known.
+
+\section{Exact arbitrary-block QR transport}
+
+The same algebra collapses an arbitrary displacement block.
+
+\begin{theorem}[Block transport]\label{thm:block-transport}
+Suppose
+\[
+aC+\rho=up+r,
+\qquad p=s-a,
+\]
+and let $L$ satisfy $0<L<p$.  Define
+\[
+\boxed{\Gamma_L=
+\floor{\frac{r+L(u+C)}{p-L}}.}
+\]
+Then the endpoint after displacement $L$ is
+\[
+\boxed{a_L=a+L,\qquad p_L=p-L,}
+\]
+\[
+\boxed{u_L=u+\Gamma_L,}
+\]
+\[
+\boxed{r_L=r+L(u+C)-\Gamma_L(p-L).}
+\]
+Equivalently,
+\[
+\boxed{
+\Fcal_N(a+L)=
+\mathscr T_L\bigl(\Fcal_N(a)\bigr)
+}
+\]
+with the displayed endpoint law.
+\end{theorem}
+
+\begin{proof}
+Starting from
+\[
+(a+L)C+\rho=up+r+LC,
+\]
+replace
+\[
+up=u(p-L)+Lu.
+\]
+Then
+\[
+(a+L)C+\rho
+=u(p-L)+\bigl[r+L(u+C)\bigr].
+\]
+QR-resolve the bracketed term against $p-L$.
+\end{proof}
+
+\begin{corollary}[Accumulated quotient crossings]
+If the same block is expanded into unit transitions, then
+\[
+\boxed{\Gamma_L=\sum_{j=0}^{L-1}\gamma_j.}
+\]
+\end{corollary}
+
+The two counts are distinct:
+\[
+L=\text{number of carrier displacements},
+\]
+while
+\[
+\Gamma_L=\text{number of whole quotient levels crossed}.
+\]
+
+\subsection{Direct transport from the square shell}
+
+At the initial state
+\[
+a=0,\qquad p=s,\qquad u=0,\qquad r=\rho,
+\]
+Theorem~\ref{thm:block-transport} becomes
+\[
+\boxed{
+u_L=
+\floor{\frac{LC+\rho}{s-L}},}
+\]
+\[
+\boxed{r_L=LC+\rho-u_L(s-L).}
+\]
+Thus
+\[
+\boxed{LC+\rho=u_L(s-L)+r_L.}\label{eq:direct-block}
+\]
+Factor closure at displacement $L$ is exactly $r_L=0$.
+
+\section{Whole-crossing coordinates and quotient plateaus}
+
+Because $F(a)$ is monotone, one may parameterize by quotient level $u$ rather than by carrier displacement
+$a$.
+
+\begin{theorem}[Plateau boundary law]\label{thm:plateau}
+For $u\in\N_0$, define
+\[
+\boxed{A_u=
+\ceil{\frac{us-\rho}{C+u}}.}
+\]
+Whenever the level $u$ is attained, $A_u$ is the least integer displacement satisfying
+\[
+F(a)\ge u.
+\]
+Consequently the $u$-plateau is
+\[
+\boxed{A_u\le a<A_{u+1}.}
+\]
+\end{theorem}
+
+\begin{proof}
+The inequality $F(a)\ge u$ is
+\[
+\frac{aC+\rho}{s-a}\ge u.
+\]
+Since $s-a>0$,
+\[
+aC+\rho\ge us-au,
+\]
+so
+\[
+a(C+u)\ge us-\rho.
+\]
+The least integer $a$ satisfying this inequality is the stated ceiling.
+\end{proof}
+
+\begin{corollary}[Exact whole-crossing criterion]\label{cor:whole-crossing}
+A level $u$ closes to a factor exactly when
+\[
+\boxed{C+u\mid us-\rho.}
+\]
+The corresponding displacement is
+\[
+\boxed{a=\frac{us-\rho}{C+u}.}
+\]
+\end{corollary}
+
+This is the integer form of the retained ratio closure; no decimal approximation is required.
+
+\section{The factor-overlap identity}
+
+The numerator and denominator of the cross-resolved ratio are not independent.  Define
+\[
+D_u=C+u,
+\qquad
+A_u^*=us-\rho.
+\]
+Then
+\[
+A_u^*=us-\rho=s(C+u)-(sC+\rho)=sD_u-N.
+\]
+
+\begin{theorem}[Cross-ratio factor-overlap law]\label{thm:cross-gcd}
+For every $u\in\N_0$,
+\[
+\boxed{\g(C+u,us-\rho)=\g(C+u,N).}
+\]
+\end{theorem}
+
+\begin{proof}
+Using $us-\rho=s(C+u)-N$,
+\[
+\g(C+u,us-\rho)
+=\g(C+u,s(C+u)-N)
+=\g(C+u,N).
+\]
+\end{proof}
+
+\begin{corollary}[Divisor equivalence]\label{cor:divisor-u}
+\[
+\boxed{C+u\mid us-\rho\iff C+u\mid N.}
+\]
+\end{corollary}
+
+Therefore the whole-crossing condition and the divisor condition are the same QR event under the linear
+change of coordinate $u\mapsto C+u$.
+
+\begin{remark}[Exact closure versus factor-bearing carrier]
+There are two useful conditions:
+\[
+C+u\mid N
+\]
+is exact whole closure, while
+\[
+1<\g(C+u,N)<N
+\]
+only requires $C+u$ to carry a nontrivial factor of $N$.  The second condition may occur when $C+u$ is a
+multiple of a factor rather than itself a divisor.  For factor recovery this is already sufficient; for
+localization of the exact whole-crossing coordinate it is a broader event.
+\end{remark}
+
+\section{Finite block factor certificates}
+
+Let a finite quotient-coordinate interval be
+\[
+\mathcal I(U,L)=\{U,U+1,\ldots,U+L-1\}.
+\]
+Define its denominator product carrier
+\[
+\boxed{
+P_{U,L}=\prod_{j=0}^{L-1}(C+U+j).
+}\label{eq:block-product}
+\]
+The same product may be reduced modulo $N$ before the final gcd without changing the gcd report.
+
+\begin{definition}[Block factor report]
+\[
+\boxed{G_{U,L}=\g(N,P_{U,L}).}
+\]
+\end{definition}
+
+\begin{theorem}[Finite block factor certificate]\label{thm:block-gcd}
+For a finite interval $\mathcal I(U,L)$:
+\begin{enumerate}[label=(\roman*)]
+\item If $G_{U,L}=1$, no denominator carrier $C+u$ in the block shares nontrivial factor content with $N$.
+\item If $1<G_{U,L}<N$, then $G_{U,L}$ is a nontrivial factor of $N$.
+\item If $G_{U,L}=N$, the product block collectively contains all prime-power obligations of $N$; refinement
+may be used if the responsible sub-block or exact whole-crossing coordinate is required.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Every common prime divisor of $N$ and $P_{U,L}$ divides at least one factor of the product
+\eqref{eq:block-product}.  The three cases are then the standard exact gcd alternatives.
+\end{proof}
+
+For a semiprime $N=pq$, a proper gcd immediately returns either $p$ or $q$.
+
+\subsection{Numerator-side equivalence}
+
+Since
+\[
+us-\rho\equiv s(C+u)\pmod N,
+\]
+one has over a block
+\[
+\prod_{u=U}^{U+L-1}(us-\rho)
+\equiv
+s^L\prod_{u=U}^{U+L-1}(C+u)
+\pmod N.
+\]
+When $\g(s,N)=1$, multiplication by $s^L$ is a unit modulo $N$, so the numerator-product and
+denominator-product blocks have the same gcd with $N$.
+
+\section{Recursive interval-carrier law}
+
+The interval length $L$ is not external bookkeeping.  It is itself a finite natural-number carrier and may
+be subjected to the same QR grammar.
+
+\subsection{General composable interval summaries}
+
+Let $(\mathfrak M,\star,e)$ be a monoid, and let $\Phi(j)\in\mathfrak M$ be a position-dependent local report.
+Define the ordered interval summary
+\[
+\boxed{
+\Bcal(U,L)=
+\Phi(U)\star\Phi(U+1)\star\cdots\star\Phi(U+L-1),
+}
+\]
+with $\Bcal(U,0)=e$.
+
+\begin{theorem}[QR interval composition]\label{thm:interval-qr}
+Let
+\[
+\boxed{L=AB+R_L,\qquad 0\le R_L<B.}
+\]
+Then
+\[
+\boxed{
+\Bcal(U,L)=
+\left(
+\mathop{\star}_{i=0}^{A-1}
+\Bcal(U+iB,B)
+\right)
+\star
+\Bcal(U+AB,R_L).
+}\label{eq:interval-qr}
+\]
+\end{theorem}
+
+\begin{proof}
+The interval $[U,U+L)$ is the disjoint ordered concatenation of $A$ complete consecutive blocks of length
+$B$ followed by one block of length $R_L$.  Associativity of $\star$ gives \eqref{eq:interval-qr}.
+\end{proof}
+
+Theorem~\ref{thm:interval-qr} is the exact lift of the scalar QR relation $L=AB+R_L$ to any composable
+interval report.
+
+\subsection{Canonical square-shell decomposition of the length}
+
+For $L\ge1$, set
+\[
+\boxed{\sigma=\floor{\sqrt L}},
+\]
+\[
+\boxed{\Delta_L=L-\sigma^2.}
+\]
+Resolve
+\[
+\boxed{\Delta_L=\kappa\sigma+\rho_L,
+\qquad 0\le\rho_L<\sigma,}
+\]
+and define
+\[
+\boxed{D_L=\sigma+\kappa.}
+\]
+Then
+\[
+\boxed{L=\sigma D_L+\rho_L.}\label{eq:length-shell}
+\]
+Because $0\le\Delta_L\le2\sigma$, one has
+\[
+\kappa\in\{0,1,2\}
+\]
+and therefore
+\[
+D_L\in\{\sigma,\sigma+1,\sigma+2\}.
+\]
+
+Applying Theorem~\ref{thm:interval-qr} to \eqref{eq:length-shell} yields
+\[
+\boxed{
+\Bcal(U,L)=
+\left(
+\mathop{\star}_{i=0}^{\sigma-1}
+\Bcal(U+iD_L,D_L)
+\right)
+\star
+\Bcal(U+\sigma D_L,\rho_L).
+}\label{eq:square-interval}
+\]
+
+\begin{theorem}[Recursive interval-carrier closure]\label{thm:recursive-interval}
+Every child length $D_L$, every remainder length $\rho_L$, and the repetition count $\sigma$ in
+\eqref{eq:square-interval} are themselves finite natural-number carriers.  The same QR interval law may be
+applied recursively at every nonterminal length.  Hence the class of composable interval summaries is closed
+under recursive square-shell decomposition of interval length.
+\end{theorem}
+
+\begin{proof}
+Equation \eqref{eq:interval-qr} holds for every positive integer length and every valid QR decomposition.
+Since $D_L,\rho_L,\sigma\in\N_0$ are again finite lengths or finite repetition counts, the same theorem may
+be applied to each nonterminal component.  Associativity preserves the exact parent summary under arbitrary
+recursive regrouping.
+\end{proof}
+
+\subsection{Length depth}
+
+For $L\ge4$, the principal child length obeys
+\[
+D_L\le\floor{\sqrt L}+2.
+\]
+Thus along a principal recursive branch the scale obeys
+\[
+L\longmapsto O(L^{1/2})\longmapsto O(L^{1/4})
+\longmapsto O(L^{1/8})\longmapsto\cdots.
+\]
+Equivalently, the bit length is approximately halved at each level.
+
+\begin{proposition}[Structural recursion depth]\label{prop:depth}
+If square-shell length decomposition is applied recursively until all child lengths are bounded by a fixed
+constant, then the maximum recursion depth is
+\[
+\boxed{O(\log\log L)}.
+\]
+\end{proposition}
+
+\begin{proof}
+For sufficiently large $L$, a principal child is at most $\sqrt L+2\le 2\sqrt L$.  Taking logarithms shows
+that each recursion level approximately halves $\log L$.  A constant bound is therefore reached after
+$O(\log\log L)$ levels.
+\end{proof}
+
+\begin{remark}[Depth is not total work]
+Proposition~\ref{prop:depth} concerns the depth of the length representation, not the total arithmetic cost of
+expanding every terminal element.  A naive evaluation that opens every leaf still performs work proportional
+to the represented interval size.  Any asymptotic speedup requires summaries that can be joined, certified,
+or terminated without materializing all leaves.
+\end{remark}
+
+\section{Recursive block factor carriers}
+
+For factor overlap, take the monoid
+\[
+\mathfrak M=\Z/N\Z
+\]
+under multiplication and define
+\[
+\Phi(u)=C+u\pmod N.
+\]
+Then
+\[
+\boxed{
+\Pcal(U,L)=
+\prod_{j=0}^{L-1}(C+U+j)\pmod N.
+}
+\]
+The join law is
+\[
+\boxed{
+\Pcal(U,L_1+L_2)
+=\Pcal(U,L_1)\Pcal(U+L_1,L_2)\pmod N.
+}\label{eq:product-join}
+\]
+Attach the exact factor report
+\[
+\boxed{
+\mathcal G(U,L)=\g(N,\Pcal(U,L)).
+}
+\]
+
+Under any QR length decomposition $L=AB+R_L$,
+\[
+\boxed{
+\Pcal(U,L)=
+\left[
+\prod_{i=0}^{A-1}
+\Pcal(U+iB,B)
+\right]
+\Pcal(U+AB,R_L)
+\pmod N.
+}\label{eq:product-qr}
+\]
+
+The square-shell form of $L$ may therefore be applied recursively to the block product itself.  The same
+construction may also be applied to the repetition count of child blocks, producing superblocks of
+superblocks.  No new algebraic theory is required at higher levels; only the declared carrier changes.
+
+\subsection{Conditional refinement rule}
+
+A recursively represented block may be assigned one of three exact reports:
+\[
+\mathcal G(U,L)=1,
+\]
+\[
+1<\mathcal G(U,L)<N,
+\]
+or
+\[
+\mathcal G(U,L)=N.
+\]
+The middle case already resolves a nontrivial factor.  The first case certifies absence of factor overlap in
+the block product.  The final case may be recursively refined if localization is needed.
+
+This gives a deterministic block grammar rather than a requirement that every coordinate $u$ be evaluated
+as an unrelated scalar division.
+
+\section{A compact two-level recursive architecture}
+
+The construction contains two nested but algebraically identical uses of finite carriers.
+
+\subsection{Outer factor carrier}
+
+The integer $N$ produces
+\[
+N\longmapsto(s,k,\rho,C),
+\]
+then
+\[
+(a,p,u,r)
+\]
+with
+\[
+\boxed{N=(s-a)(C+u)+r.}
+\]
+The factor event is $r=0$.
+
+\subsection{Inner interval carrier}
+
+A finite range of quotient displacements produces
+\[
+(U,L)
+\longmapsto
+\Pcal(U,L),
+\]
+and the length itself resolves as
+\[
+L=AB+R_L
+\]
+or canonically as
+\[
+L=\sigma D_L+\rho_L.
+\]
+Every resulting block length may be recursively resolved again.
+
+Thus the complete architecture is
+\[
+\boxed{
+\begin{aligned}
+\text{number}
+&\longrightarrow \text{QR carrier}
+\longrightarrow \text{factor-displacement interval}\\
+&\longrightarrow \text{QR carrier of the interval length}
+\longrightarrow \text{subinterval reports}
+\longrightarrow\cdots
+\end{aligned}
+}
+\]
+Factor imbalance, quotient displacement, and interval length are all internal coordinates of the same finite
+construction.
+
+\section{Recursive denominator resolution of retained ratios}
+
+The interval law is the main recursive mechanism of this paper, but the retained ratio itself also admits a
+lossless denominator recursion.
+
+Given a finite ratio $A:B$ with $B>1$, choose
+\[
+c=\floor{\sqrt B}.
+\]
+Resolve both sides against the same smaller carrier:
+\[
+A=q_Ac+r_A,
+\qquad
+B=q_Bc+r_B,
+\]
+with $0\le r_A,r_B<c$ after the appropriate QR extraction of each side.  Then
+\[
+\boxed{
+A:B=
+\left(q_A+\frac{r_A}{c}\right):
+\left(q_B+\frac{r_B}{c}\right).
+}
+\]
+Cross-multiplication by $c$ reconstructs the original ratio exactly.
+
+Repeatedly replacing the denominator carrier by its square carrier produces a finite hierarchy
+\[
+B\longmapsto\floor{\sqrt B}
+\longmapsto\floor{B^{1/4}}
+\longmapsto\cdots.
+\]
+This is a lossless refactoring of the original ratio, not an independent source of factor information.  Its
+role is to expose a smaller finite carrier grammar on which common cancellation or other closure operations
+may be performed.
+
+\section{Worked example: \texorpdfstring{$N=141733$}{N=141733}}
+
+Take
+\[
+N=141733.
+\]
+The canonical square carrier is
+\[
+\boxed{s=376}
+\]
+because
+\[
+376^2=141376<141733<377^2.
+\]
+The square-shell defect is
+\[
+\boxed{R=357.}
+\]
+Since
+\[
+357=0(376)+357,
+\]
+we have
+\[
+\boxed{k=0,\qquad \rho=357,\qquad C=376.}
+\]
+Thus
+\[
+\boxed{141733=376(376)+357.}
+\]
+The retained ratio is $357:376$.
+
+The true factorization is
+\[
+141733=271\cdot523.
+\]
+Therefore
+\[
+\boxed{a=376-271=105}
+\]
+and
+\[
+\boxed{u=523-376=147.}
+\]
+The cross QR numerator is
+\[
+aC+\rho=105(376)+357=39837.
+\]
+The displaced lower carrier is
+\[
+s-a=271.
+\]
+Exact closure occurs because
+\[
+\boxed{39837=147(271)+0.}
+\]
+Hence
+\[
+\boxed{N=(376-105)(376+147)=271\cdot523.}
+\]
+
+The cross-resolution law gives
+\[
+105(376+147)=147(376)-357,
+\]
+that is,
+\[
+\boxed{105(523)=54915=55272-357.}
+\]
+The factor gap is
+\[
+q-p=523-271=252,
+\]
+and Corollary~\ref{cor:factor-gap-shell} gives
+\[
+\boxed{k+a+u=0+105+147=252.}
+\]
+
+\subsection{Quotient-crossing function}
+
+Here
+\[
+F(a)=\frac{376a+357}{376-a}.
+\]
+At the factor displacement,
+\[
+F(105)=\frac{39837}{271}=147.
+\]
+Thus the factor is an exact whole crossing of the retained QR carrier.
+
+\subsection{First one-step transitions}
+
+At $a=0$,
+\[
+p=376,\qquad u=0,\qquad r=357.
+\]
+For the next carrier,
+\[
+\gamma=\floor{\frac{0+357+376}{375}}=1,
+\]
+so
+\[
+u'=1,
+\qquad
+r'=733-375=358.
+\]
+At later steps $\gamma$ need not remain one.  The quotient transition therefore records exact multi-level
+crossings rather than imposing a unit quotient walk.
+
+\subsection{Factor content of the initial ratio}
+
+The first retained ratio factors as
+\[
+376=2^3\cdot47,
+\qquad
+357=3\cdot7\cdot17.
+\]
+Hence
+\[
+\g(376,357)=1,
+\]
+so no denominator factor cancels at the initial square shell.  By
+Theorem~\ref{thm:square-gcd}, this is the same report as
+\[
+\g(376,141733)=1.
+\]
+At the true lower factor $271$,
+\[
+N-271^2=68292=271\cdot252,
+\]
+so the retained defect ratio closes completely to
+\[
+\boxed{68292:271=252:1.}
+\]
+
+\subsection{Recursive denominator example}
+
+The initial ratio $357:376$ may be recursively refactored through the denominator chain
+\[
+376\longrightarrow19\longrightarrow4\longrightarrow2\longrightarrow1.
+\]
+Indeed,
+\[
+357=18(19)+15,
+\qquad
+376=19(19)+15,
+\]
+so
+\[
+357:376=
+\left(18+\frac{15}{19}\right):
+\left(19+\frac{15}{19}\right).
+\]
+Then
+\[
+15=3(4)+3,
+\qquad
+19=4(4)+3,
+\]
+and so on.  This chain is an exact finite re-expression of the original ratio; the independent factor event
+still occurs only when the displaced carrier reaches a zero remainder.
+
+\section{Relation to earlier constructive factor structures}
+
+Constructive Shell Factorization previously developed factor-square residual ratios, hinge closure, shifted
+residue-lane hyperbolas, Mobius divisibility, transport cusps, and deterministic closure carriers
+\cite{csfv10}.  The Number-Simplex Extension subsequently emphasized that quotient plateaus and Euclidean
+ancestry can be represented as finite affine bundles rather than unrelated scalar remainder samples
+\cite{numbersimplex}.  The modular-inversion carrier work likewise showed that apparently irregular scalar
+transitions can arise from deterministic replacement of finite factor-carrier closure obligations
+\cite{modinvcarrier}.
+
+The present paper isolates a particularly small normal form:
+\[
+\boxed{N=(s-a)(C+u)+r.}
+\]
+The prior abstract integer branch coordinate is replaced by literal factor displacements
+\[
+a=s-p,
+\qquad
+u=q-C.
+\]
+The associated Mobius relation is
+\[
+\boxed{a=\frac{us-\rho}{C+u},}
+\]
+and its integer points are exactly divisor closures.  The additional contribution here is that the same QR
+grammar is applied not only to the factor coordinates but also recursively to the lengths of the intervals
+used to summarize them.
+
+\section{Algorithmic forms}
+
+The laws admit several exact evaluation modes.  They are mathematically equivalent but may have different
+implementation costs.
+
+\subsection{Direct carrier transport}
+
+Initialize
+\[
+(a,p,u,r)=(0,s,0,\rho).
+\]
+Repeatedly apply Theorem~\ref{thm:one-step}.  Exact factor closure occurs at the first nontrivial state with
+$r=0$.
+
+The explicit number of unit carrier transitions to a lower factor $p$ is
+\[
+I_a=s-p.
+\]
+No claim is made that this count is small for arbitrarily imbalanced factors.
+
+\subsection{Block carrier transport}
+
+Use Theorem~\ref{thm:block-transport} to transport an entire declared displacement $L$ directly.  This avoids
+materializing the intermediate QR states when only the endpoint report is required.
+
+\subsection{Whole-crossing transport}
+
+Enumerate or otherwise generate whole quotient levels $u$ and compute their plateau boundaries
+\[
+A_u=\ceil{\frac{us-\rho}{C+u}}.
+\]
+An exact whole crossing occurs when the ceiling argument is already integral.
+
+\subsection{Block factor-overlap transport}
+
+For a finite quotient interval, construct the product carrier $P_{U,L}$ and compute one gcd against $N$.
+The interval length may itself be recursively represented by Theorem~\ref{thm:recursive-interval}.
+
+\section{Complexity status}
+
+The current results establish exact finite laws but do not by themselves establish a new asymptotic
+factorization bound.  Any implementation-level complexity claim must account for at least:
+\begin{align*}
+I_a &:= \text{number of explicit carrier transitions},\\
+I_u &:= \text{number of quotient whole levels materialized},\\
+M_P &:= \text{number and bit-size of multiplications used in block products},\\
+G &:= \text{number and bit-size of gcd operations},\\
+B &:= \text{number of recursively materialized interval blocks},\\
+D_B &:= \text{maximum recursive interval depth}.
+\end{align*}
+
+The exact structural result
+\[
+D_B=O(\log\log L)
+\]
+for repeated square-root length carriers does not imply that the total number of arithmetic operations is
+$O(\log\log L)$.  If every terminal member is expanded, the original interval cardinality reappears.
+
+The algorithmic opportunity is therefore specific: a block summary must be capable of being composed,
+certified, or terminated without recursively opening all of its represented members.  The gcd block report
+is one exact certificate; whether it yields a superior global locator depends on how cheaply the required
+product carriers can be generated and how often refinement is necessary.
+
+\section{Scope and non-claims}
+
+\begin{enumerate}[label=\textbf{NC\arabic*.},leftmargin=*]
+\item The square carrier $s=\floor{\sqrt N}$ is not a near-equal-factor hypothesis.  All factor imbalance is
+retained exactly by $a$ and $u$.
+
+\item The paper does not claim that $s$ and $R=N-s^2$ alone identify the factor in constant time.  They form
+the complete canonical boundary packet from which the displacement carrier is constructed.
+
+\item Recursive denominator resolution is a lossless refactoring of a retained ratio; it does not create new
+independent information.
+
+\item Recursive interval decomposition gives logarithmic-in-bit-length structural depth, not automatically
+sublinear total arithmetic cost.
+
+\item A batch product gcd is not free.  The cost of constructing and reducing its product carrier must be
+included in any algorithmic comparison.
+
+\item The block factor report can detect a multiple of a true factor even when the corresponding denominator
+carrier is not itself an exact divisor.  This is sufficient for factor recovery but is broader than exact
+whole-crossing localization.
+
+\item No asymptotic replacement for QS, NFS/GNFS, ECM, or other established algorithms is claimed here.
+
+\item No small-prime CRT sieve is required by the core laws.  If modular projections are introduced in a later
+implementation, they are auxiliary projections rather than foundational definitions of the carrier.
+
+\item Constructive zero denotes retained exact-division closure.  The paper does not assign a scalar value to
+an ordinary undefined expression such as $0/0$.
+\end{enumerate}
+
+\section{Main factoring laws}
+
+For reference, the complete core may be summarized as the following laws.
+
+\paragraph{Law I: square-defect quotient/product resolution.}
+\[
+\boxed{
+N=x^2+\Delta_x,
+\quad
+\Delta_x=k_xx+r_x
+\quad\Longrightarrow\quad
+N=x(x+k_x)+r_x.
+}
+\]
+
+\paragraph{Law II: square-defect factor overlap.}
+\[
+\boxed{\g(x,N-x^2)=\g(x,N).}
+\]
+
+\paragraph{Law III: canonical square-shell normal form.}
+\[
+\boxed{
+s=\floor{\sqrt N},
+\quad
+R=ks+\rho,
+\quad
+C=s+k,
+\quad
+N=sC+\rho.
+}
+\]
+
+\paragraph{Law IV: displaced factor carrier.}
+\[
+\boxed{
+aC+\rho=u(s-a)+r
+\quad\Longrightarrow\quad
+N=(s-a)(C+u)+r.
+}
+\]
+
+\paragraph{Law V: typed zero factor closure.}
+\[
+\boxed{r=0\iff(s-a)\mid N.}
+\]
+At closure,
+\[
+\boxed{p=s-a,\qquad q=C+u.}
+\]
+
+\paragraph{Law VI: cross-resolution.}
+\[
+\boxed{a(C+u)=us-\rho.}
+\]
+
+\paragraph{Law VII: dual whole maps.}
+\[
+\boxed{u=\frac{aC+\rho}{s-a}},
+\qquad
+\boxed{a=\frac{us-\rho}{C+u}}.
+\]
+
+\paragraph{Law VIII: factor gap.}
+\[
+\boxed{q-p=k+a+u.}
+\]
+
+\paragraph{Law IX: one-step QR transport.}
+\[
+\boxed{
+\gamma=\floor{\frac{u+r+C}{p-1}},
+\quad
+u'=u+\gamma,
+\quad
+r'=u+r+C-\gamma(p-1).
+}
+\]
+
+\paragraph{Law X: arbitrary-block QR transport.}
+\[
+\boxed{
+\Gamma_L=\floor{\frac{r+L(u+C)}{p-L}},
+}
+\]
+\[
+\boxed{
+u_L=u+\Gamma_L,
+\qquad
+r_L=r+L(u+C)-\Gamma_L(p-L).}
+\]
+
+\paragraph{Law XI: quotient plateau boundary.}
+\[
+\boxed{A_u=\ceil{\frac{us-\rho}{C+u}}.}
+\]
+
+\paragraph{Law XII: factor-overlap identity.}
+\[
+\boxed{\g(C+u,us-\rho)=\g(C+u,N).}
+\]
+
+\paragraph{Law XIII: finite block factor certificate.}
+\[
+\boxed{
+G_{U,L}=\g\left(
+N,
+\prod_{j=0}^{L-1}(C+U+j)
+\right).
+}
+\]
+
+\paragraph{Law XIV: general QR interval composition.}
+If
+\[
+L=AB+R_L,
+\]
+then
+\[
+\boxed{
+\Bcal(U,L)=
+\left(
+\mathop{\star}_{i=0}^{A-1}
+\Bcal(U+iB,B)
+\right)
+\star
+\Bcal(U+AB,R_L).
+}
+\]
+
+\paragraph{Law XV: recursive square-shell interval carrier.}
+With
+\[
+\sigma=\floor{\sqrt L},
+\quad
+L-\sigma^2=\kappa\sigma+\rho_L,
+\quad
+D_L=\sigma+\kappa,
+\]
+one has
+\[
+\boxed{L=\sigma D_L+\rho_L}
+\]
+and therefore
+\[
+\boxed{
+\Bcal(U,L)=
+\left(
+\mathop{\star}_{i=0}^{\sigma-1}
+\Bcal(U+iD_L,D_L)
+\right)
+\star
+\Bcal(U+\sigma D_L,\rho_L),
+}
+\]
+with the same law recursively applicable to every nonterminal child length.
+
+\section{Research direction}
+
+The exact algebra is now closed enough that the next question can be stated without ambiguity:
+\[
+\boxed{
+\begin{minipage}{0.88\textwidth}
+\centering
+Can recursively composable QR interval summaries locate or certify the zero fiber\\
+without materializing a number of scalar states comparable to the represented interval?
+\end{minipage}
+}
+\]
+
+Useful next objects include:
+\begin{enumerate}[leftmargin=*]
+\item closed product or factor-content summaries for consecutive denominator blocks;
+\item quotient-plateau summaries that combine Theorem~\ref{thm:plateau} with recursive length carriers;
+\item recursive block-gcd localization trees whose branching is driven only by nontrivial factor reports;
+\item factor-complete summaries that retain common carrier ancestry rather than only a final gcd scalar;
+\item empirical operation counts measured against the actual represented interval size and integer bit length.
+\end{enumerate}
+
+The relevant test is not whether the identities are exact; they are.  The relevant test is whether the
+recursive carrier representation prevents the interval refinement tree from approaching one terminal block
+per represented scalar state.
+
+\section{Conclusion}
+
+The quotient/product relation of a declared carrier $x$ may be recovered from its square defect in a fixed
+finite grammar:
+\[
+N=x^2+\Delta_x,
+\qquad
+\Delta_x=k_xx+r_x,
+\qquad
+N=x(x+k_x)+r_x.
+\]
+The canonical square boundary packages the original integer as
+\[
+N=sC+\rho,
+\]
+and every lower carrier $p=s-a$ has the exact cross-resolved state
+\[
+\boxed{N=(s-a)(C+u)+r.}
+\]
+The factorization event is the typed zero fiber $r=0$, not the vanishing of the initial square-shell defect.
+At closure the factors are
+\[
+p=s-a,
+\qquad
+q=C+u,
+\]
+and the two displacements satisfy
+\[
+\boxed{a(C+u)=us-\rho.}
+\]
+The numerator and denominator of this cross relation carry exactly the same factor overlap with $N$:
+\[
+\boxed{\g(C+u,us-\rho)=\g(C+u,N).}
+\]
+Hence finite quotient-coordinate intervals possess exact batch factor reports.
+
+Most importantly, the interval length is not external to the construction.  A finite interval of length $L$
+is itself a natural-number carrier, and every QR decomposition of $L$ lifts exactly to a composition of
+interval summaries.  Its square-shell decomposition can be repeated recursively, so the factor carrier is
+closed not only under displacement transport but also under recursive formation of the blocks used to
+transport it.
+
+The resulting framework does not rely on factor balance.  It replaces balance assumptions with exact
+displacement coordinates and replaces isolated scalar remainder tests with a finite, recursively composable
+quotient--remainder carrier.  The open problem is now computationally precise: determine whether these exact
+block summaries can be evaluated and refined with enough compression to yield a genuine factoring speedup.
+
+\appendix
+
+\section{Verification identities}
+
+For convenient audit, the following identities all follow from
+\[
+N=sC+\rho,
+\qquad
+p=s-a.
+\]
+
+\subsection{Hidden quotient identity}
+\[
+aC+\rho
+=N-pC,
+\]
+so
+\[
+\frac{aC+\rho}{p}
+=\frac{N}{p}-C.
+\]
+
+\subsection{Closure inversion}
+At $r=0$,
+\[
+aC+\rho=up.
+\]
+Then
+\[
+a(C+u)=us-\rho,
+\]
+and
+\[
+a=s-\frac{N}{C+u}.
+\]
+Thus integrality of $a$ is exactly divisibility of $N$ by $C+u$.
+
+\subsection{One-step audit}
+From
+\[
+aC+\rho=up+r
+\]
+and $p'=p-1$,
+\[
+(a+1)C+\rho=u p'+(u+r+C).
+\]
+The QR of the second term against $p'$ gives Theorem~\ref{thm:one-step}.
+
+\subsection{Block audit}
+For $p_L=p-L$,
+\[
+(a+L)C+\rho=u p_L+\bigl[r+L(u+C)\bigr].
+\]
+QR extraction of the bracketed term against $p_L$ gives Theorem~\ref{thm:block-transport}.
+
+\subsection{Cross-gcd audit}
+\[
+us-\rho=s(C+u)-N
+\]
+implies
+\[
+\g(C+u,us-\rho)
+=\g(C+u,N).
+\]
+
+\section{Recursive interval pseudocode}
+
+The following mathematical pseudocode records the recursive carrier grammar without asserting a particular
+implementation strategy.
+
+\begin{enumerate}[leftmargin=*]
+\item Input an interval start $U$ and length $L$.
+\item If $L$ is a declared terminal size, compute its local summary directly.
+\item Otherwise compute
+\[
+\sigma=\floor{\sqrt L},
+\qquad
+L-\sigma^2=\kappa\sigma+\rho_L,
+\qquad
+D_L=\sigma+\kappa.
+\]
+\item Recursively construct the $\sigma$ consecutive summaries
+\[
+\Bcal(U+iD_L,D_L),\qquad i=0,\ldots,\sigma-1,
+\]
+and the remainder summary
+\[
+\Bcal(U+\sigma D_L,\rho_L).
+\]
+\item Join them in order using $\star$.
+\item For the factor-product specialization, reduce joins modulo $N$ and attach the gcd report
+\[
+\mathcal G(U,L)=\g(N,\Pcal(U,L)).
+\]
+\item If a proper nontrivial gcd is produced, return the factor.  If localization rather than factor recovery
+is required, recursively refine only the block whose report requires further resolution.
+\end{enumerate}
+
+\section{Reference implementation equations for \texorpdfstring{$N=141733$}{N=141733}}
+
+The complete canonical packet is
+\[
+(s,R,k,\rho,C)=(376,357,0,357,376).
+\]
+At the true closure,
+\[
+(a,p,u,r)=(105,271,147,0).
+\]
+The principal identities are
+\[
+141733=376^2+357,
+\]
+\[
+141733=376(376)+357,
+\]
+\[
+105(376)+357=147(271),
+\]
+\[
+141733=271(376+147),
+\]
+\[
+105(523)=147(376)-357,
+\]
+\[
+523-271=0+105+147=252.
+\]
+Each line is an exact integer equality and can be used as a unit test for a software implementation of the
+carrier laws.
+
+\begin{thebibliography}{9}
+
+\bibitem{pcl2026}
+Joseph Fredrickson,
+\emph{Primitive Constructive Logic: Distinction, Report, Set, Index, Number, Operation, Constructive Zero,
+and the Foundations of Mathematical Meaning},
+Complete Proof v1.0, July 14, 2026.
+
+\bibitem{csfv10}
+Joseph Fredrickson,
+\emph{Constructive Shell Factorization, Version 10: Primitive Geometry, Hinge Closure, Source Routing,
+Transport Cusps, Deterministic Closure Carriers, and the Closed-Form Partner-Reflection Law},
+June 23, 2026.
+
+\bibitem{numbersimplex}
+Joseph Fredrickson,
+\emph{Number-Simplex Extension Rather Than Number-Field Extension},
+2026.
+
+\bibitem{modinvcarrier}
+Joseph Fredrickson,
+\emph{A Constructive Factor-Carrier Transition Law for Modular Inversion: Unit-Complement Closure,
+Natural-Number Ratio Resolution, and the Exact Discrete Law for $\Delta m$},
+September 2026.
+
+\end{thebibliography}
+
+\end{document}

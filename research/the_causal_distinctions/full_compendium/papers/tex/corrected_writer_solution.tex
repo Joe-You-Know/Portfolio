@@ -1,0 +1,523 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{siunitx}
+\usepackage{lmodern}
+
+\title{I-Beam Truss Minimum-Mass Solution}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+The problem is fundamentally a minimum-mass redesign of identical cylindrical truss members as I-beams under a fixed compressive design load. Because all members are identical, the final number of beams does not affect the minimum cross-sectional dimensions of any one redesigned member. The beam count can therefore be treated as fixed for the section-sizing calculation and checked separately for consistency with the original truss weight limit.
+
+The solution proceeds by first recovering the beam length, then establishing the stress and Euler-buckling requirements, then computing the two principal second moments of area for the I-section. The designated $y$-axis must remain the weak axis, so every admissible section must satisfy
+$$
+I_{\mathrm{area},y}<I_{\mathrm{area},x}.
+$$
+Finally, the web dimensions are restricted to positive increments of $1/16\ \mathrm{in}$, and the admissible section with the smallest cross-sectional area is selected.
+
+\section*{Step 1: Determine the beam length}
+
+The original cylindrical member satisfies
+$$
+\rho=\frac{m_{\mathrm{beam}}}{V}.
+$$
+
+The exact pound-to-kilogram conversion is
+$$
+1\ \mathrm{lb}=0.45359237\ \mathrm{kg},
+$$
+so
+$$
+m_{\mathrm{beam}}
+=
+306.82\ \mathrm{lb}
+\left(0.45359237\frac{\mathrm{kg}}{\mathrm{lb}}\right)
+=
+139.1712109634\ \mathrm{kg}.
+$$
+
+Using
+$$
+\rho=4.43\ \mathrm{g/cm^3}=4430\ \mathrm{kg/m^3},
+$$
+the cylindrical volume is
+$$
+V
+=
+\frac{139.1712109634\ \mathrm{kg}}
+{4430\ \mathrm{kg/m^3}}
+=
+0.0314156232423\ \mathrm{m^3}.
+$$
+
+With radius
+$$
+r=0.10\ \mathrm{m}
+$$
+and the problem-specified value
+$$
+\pi=3.14,
+$$
+the member length is
+$$
+l
+=
+\frac{V}{\pi r^2}
+=
+\frac{0.0314156232423\ \mathrm{m^3}}
+{3.14(0.10\ \mathrm{m})^2}
+=
+1.0004975555\ \mathrm{m}.
+$$
+
+Thus, to the precision intended by the problem,
+$$
+l\approx1.00\ \mathrm{m}.
+$$
+
+\section*{Step 2: Check the original beam-count limit}
+
+The original truss satisfies
+$$
+m_{\mathrm{beam}}N_{\mathrm{beams}}g<275000\ \mathrm{N}.
+$$
+
+Therefore,
+$$
+N_{\mathrm{beams}}
+<
+\frac{275000\ \mathrm{N}}
+{
+(139.1712109634\ \mathrm{kg})
+(9.81\ \mathrm{m/s^2})
+}
+\approx201.5.
+$$
+
+Since the structural count must satisfy
+$$
+N_{\mathrm{beams}}=3vt,
+$$
+with integer $v$ and $t$, the relevant admissible count below the limit is
+$$
+N_{\mathrm{beams}}=198=3(6)(11).
+$$
+
+This is consistent with the regular-hexagon construction, but the beam count is fixed from this point onward and does not affect the minimum section dimensions.
+
+\section*{Step 3: I-beam cross-sectional area}
+
+For the redesigned I-beam,
+$$
+A_I=2f_wf_t+w_hw_t,
+$$
+where
+$$
+f_w=2\frac{9}{16}\ \mathrm{in}
+=\frac{41}{16}\ \mathrm{in},
+$$
+$$
+f_t=\frac14\ \mathrm{in},
+$$
+and $w_h$ is the clear web height between the flanges.
+
+If
+$$
+w_t=Cw_h,
+$$
+then
+$$
+A_I=2f_wf_t+Cw_h^2,
+$$
+so
+$$
+C=\frac{A_I-2f_wf_t}{w_h^2},
+$$
+and
+$$
+\frac{w_t}{w_h}=C.
+$$
+
+Because mass is directly proportional to area for fixed material density and member length, minimizing mass is equivalent to minimizing
+$$
+A_I.
+$$
+
+\section*{Step 4: Applied-stress and Euler-buckling requirements}
+
+Each redesigned member must independently carry the full design load
+$$
+F=275000\ \mathrm{N}.
+$$
+
+Hence
+$$
+\sigma_{\mathrm{applied}}
+=
+\frac{F}{A_I}.
+$$
+
+The direct-stress limit is
+$$
+\sigma_{\mathrm{applied}}
+\leq648\ \mathrm{MPa}.
+$$
+
+The Euler critical stress about the designated weak $y$-axis is
+$$
+\sigma_{\mathrm{cr}}
+=
+\frac{\pi^2EI_{\mathrm{area},y}}
+{A_I(Kl)^2},
+$$
+where
+$$
+E=114\ \mathrm{GPa},
+\qquad
+K=1.
+$$
+
+Buckling requires
+$$
+\sigma_{\mathrm{applied}}<\sigma_{\mathrm{cr}}.
+$$
+
+Substituting
+$$
+\sigma_{\mathrm{applied}}=\frac{F}{A_I}
+$$
+gives
+$$
+\frac{F}{A_I}
+<
+\frac{\pi^2EI_{\mathrm{area},y}}
+{A_I(Kl)^2}.
+$$
+
+The common factor $A_I$ cancels, giving the required weak-axis second moment
+$$
+I_{\mathrm{area},y}
+>
+\frac{F(Kl)^2}{\pi^2E}.
+$$
+
+Using
+$$
+F=275000\ \mathrm{N},
+\qquad
+K=1,
+\qquad
+l\approx1\ \mathrm{m},
+\qquad
+E=114\times10^9\ \mathrm{N/m^2},
+$$
+and $\pi=3.14$,
+$$
+I_{\mathrm{area},y}
+>
+\frac{
+275000\ \mathrm{N}(1\ \mathrm{m})^2
+}{
+3.14^2(114\times10^9\ \mathrm{N/m^2})
+}
+=
+2.4466314067\times10^{-7}\ \mathrm{m^4}.
+$$
+
+Using the exact relation
+$$
+1\ \mathrm{m}
+=
+\frac{5000}{127}\ \mathrm{in},
+$$
+this becomes approximately
+$$
+I_{\mathrm{area},y}
+>
+0.587805\ \mathrm{in^4}.
+$$
+
+\section*{Step 5: Principal second moments of area}
+
+For a symmetric I-section, the weak-axis second moment is
+$$
+I_{\mathrm{area},y}
+=
+2\left(\frac{f_tf_w^3}{12}\right)
++
+\frac{w_hw_t^3}{12}.
+$$
+
+No parallel-axis term is required for $I_{\mathrm{area},y}$ because the centroids of the web and flanges lie on the same vertical centroidal axis.
+
+For the horizontal centroidal axis, the distance from either flange centroid to the section centroid is
+$$
+d
+=
+\frac{w_h+f_t}{2}.
+$$
+
+Therefore, applying the parallel-axis theorem to the two flanges,
+$$
+I_{\mathrm{area},x}
+=
+2\left[
+\frac{f_wf_t^3}{12}
++
+f_wf_t
+\left(
+\frac{w_h+f_t}{2}
+\right)^2
+\right]
++
+\frac{w_tw_h^3}{12}.
+$$
+
+The last term,
+$$
+\frac{w_tw_h^3}{12},
+$$
+is the web's own centroidal second moment of area; the parallel-axis contributions are the flange terms
+$$
+f_wf_td^2.
+$$
+
+The prompt requires the $y$-axis to remain the weak axis, so every candidate must satisfy
+$$
+I_{\mathrm{area},y}
+<
+I_{\mathrm{area},x}.
+$$
+
+\section*{Step 6: Test the lightest candidate near the crossover}
+
+The minimum permitted web thickness is
+$$
+w_t=\frac{1}{16}\ \mathrm{in}.
+$$
+
+A continuous comparison against the Euler lower bound alone suggests a web height slightly above
+$$
+1.089\ \mathrm{in},
+$$
+so the first nearby quantized candidate is
+$$
+w_h=1\frac18\ \mathrm{in}.
+$$
+
+For
+$$
+w_h=1\frac18\ \mathrm{in},
+\qquad
+w_t=\frac1{16}\ \mathrm{in},
+$$
+the strong-axis second moment is
+$$
+I_{\mathrm{area},x}
+=
+2\left[
+\frac{
+\left(2\frac{9}{16}\right)
+\left(\frac14\right)^3
+}{12}
++
+\left(2\frac{9}{16}\right)
+\left(\frac14\right)
+\left(
+\frac{
+\left(1\frac18\right)+\frac14
+}{2}
+\right)^2
+\right]
++
+\frac{
+\left(\frac1{16}\right)
+\left(1\frac18\right)^3
+}{12}.
+$$
+
+This evaluates exactly to
+$$
+I_{\mathrm{area},x}
+=
+\frac{60917}{98304}\ \mathrm{in^4}
+\approx
+0.61967977\ \mathrm{in^4}.
+$$
+
+The corresponding actual weak-axis second moment is
+$$
+I_{\mathrm{area},y}
+=
+2\left[
+\frac{
+\left(\frac14\right)
+\left(2\frac{9}{16}\right)^3
+}{12}
+\right]
++
+\frac{
+\left(1\frac18\right)
+\left(\frac1{16}\right)^3
+}{12},
+$$
+which evaluates exactly to
+$$
+I_{\mathrm{area},y}
+=
+\frac{275693}{393216}\ \mathrm{in^4}
+\approx
+0.70112356\ \mathrm{in^4}.
+$$
+
+Thus,
+$$
+I_{\mathrm{area},x}
+<
+I_{\mathrm{area},y},
+$$
+so the $x$-axis would become the weak axis. Therefore,
+$$
+w_h=1\frac18\ \mathrm{in}
+$$
+is inadmissible even though it exceeds the Euler minimum inertia requirement.
+
+\section*{Step 7: Next admissible quantized height}
+
+Increase the web height by the next $1/16\ \mathrm{in}$ increment:
+$$
+w_h=1\frac{3}{16}\ \mathrm{in}.
+$$
+
+This still gives
+$$
+I_{\mathrm{area},x}
+<
+I_{\mathrm{area},y},
+$$
+so it remains inadmissible.
+
+At the next increment,
+$$
+w_h=1\frac14\ \mathrm{in},
+\qquad
+w_t=\frac1{16}\ \mathrm{in},
+$$
+the weak-axis second moment is
+$$
+I_{\mathrm{area},y}
+=
+2\left[
+\frac{
+\left(\frac14\right)
+\left(2\frac{9}{16}\right)^3
+}{12}
+\right]
++
+\frac{
+\left(1\frac14\right)
+\left(\frac1{16}\right)^3
+}{12},
+$$
+which evaluates exactly to
+$$
+I_{\mathrm{area},y}
+=
+\frac{45949}{65536}\ \mathrm{in^4}
+\approx
+0.70112610\ \mathrm{in^4}.
+$$
+
+Recalculating the horizontal-axis second moment gives
+$$
+I_{\mathrm{area},x}
+=
+\frac{3021}{4096}\ \mathrm{in^4}
+\approx
+0.73754883\ \mathrm{in^4}.
+$$
+
+Therefore,
+$$
+I_{\mathrm{area},y}
+<
+I_{\mathrm{area},x},
+$$
+so the $y$-axis remains the weak axis as required.
+
+The final cross-sectional area is
+$$
+A_I
+=
+2\left(2\frac{9}{16}\right)\left(\frac14\right)
++
+\left(1\frac14\right)\left(\frac1{16}\right)
+=
+1.359375\ \mathrm{in^2}.
+$$
+
+Using
+$$
+1\ \mathrm{in}=0.0254\ \mathrm{m},
+$$
+this is
+$$
+A_I
+=
+8.77014375\times10^{-4}\ \mathrm{m^2}.
+$$
+
+Hence
+$$
+\sigma_{\mathrm{applied}}
+=
+\frac{
+275000\ \mathrm{N}
+}{
+8.77014375\times10^{-4}\ \mathrm{m^2}
+}
+\approx
+313.56\ \mathrm{MPa},
+$$
+which satisfies
+$$
+313.56\ \mathrm{MPa}
+<
+648\ \mathrm{MPa}.
+$$
+
+Using the actual weak-axis inertia for this section,
+$$
+\sigma_{\mathrm{cr}}
+\approx
+374.01\ \mathrm{MPa},
+$$
+so
+$$
+\sigma_{\mathrm{applied}}
+<
+\sigma_{\mathrm{cr}}.
+$$
+
+Thus the section
+$$
+w_h=1\frac14\ \mathrm{in},
+\qquad
+w_t=\frac1{16}\ \mathrm{in}
+$$
+is admissible, while every smaller-area candidate on the $1/16\ \mathrm{in}$ grid fails at least one required condition.
+
+\section*{Final Answer}
+
+$$
+\boxed{
+\left[1\frac14\right]:
+\left[\frac1{16}\right]\mathrm{in}
+}
+$$
+
+\end{document}

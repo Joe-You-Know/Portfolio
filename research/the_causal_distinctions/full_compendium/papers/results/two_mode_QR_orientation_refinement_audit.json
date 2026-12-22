@@ -1,0 +1,240 @@
+{
+  "title": "Orientation refinement of the H10/H11 factor-complete QR carrier",
+  "orientation_bit": "sign of first nonzero component of primitive oriented mode vector",
+  "results": [
+    {
+      "bits": 17,
+      "records": 32761,
+      "stats": {
+        "shell": {
+          "keys": 32582,
+          "max_z": 2,
+          "ambiguous": 89,
+          "same_z_collapsed_rows": 90
+        },
+        "shell_o10": {
+          "keys": 32761,
+          "max_z": 1,
+          "ambiguous": 0,
+          "same_z_collapsed_rows": 0
+        },
+        "shell_o11": {
+          "keys": 32761,
+          "max_z": 1,
+          "ambiguous": 0,
+          "same_z_collapsed_rows": 0
+        },
+        "shell_both_orientation_bits": {
+          "keys": 32761,
+          "max_z": 1,
+          "ambiguous": 0,
+          "same_z_collapsed_rows": 0
+        },
+        "shell_signs10": {
+          "keys": 32761,
+          "max_z": 1,
+          "ambiguous": 0,
+          "same_z_collapsed_rows": 0
+        },
+        "shell_signs11": {
+          "keys": 32761,
+          "max_z": 1,
+          "ambiguous": 0,
+          "same_z_collapsed_rows": 0
+        },
+        "shell_all_source_signs": {
+          "keys": 32761,
+          "max_z": 1,
+          "ambiguous": 0,
+          "same_z_collapsed_rows": 0
+        },
+        "shell_o10_no_m": {
+          "keys": 32761,
+          "max_z": 1,
+          "ambiguous": 0,
+          "same_z_collapsed_rows": 0
+        },
+        "shell_o10_no_D": {
+          "keys": 32761,
+          "max_z": 1,
+          "ambiguous": 0,
+          "same_z_collapsed_rows": 0
+        },
+        "shell_o10_rs": {
+          "keys": 32761,
+          "max_z": 1,
+          "ambiguous": 0,
+          "same_z_collapsed_rows": 0
+        },
+        "orientation_only": {
+          "keys": 8,
+          "max_z": 3,
+          "ambiguous": 8,
+          "same_z_collapsed_rows": 0
+        },
+        "typed_zero_faces_plus_o10": {
+          "keys": 16,
+          "max_z": 3,
+          "ambiguous": 16,
+          "same_z_collapsed_rows": 0
+        }
+      }
+    },
+    {
+      "bits": 18,
+      "records": 65529,
+      "stats": {
+        "shell": {
+          "keys": 65285,
+          "max_z": 2,
+          "ambiguous": 122,
+          "same_z_collapsed_rows": 122
+        },
+        "shell_o10": {
+          "keys": 65529,
+          "max_z": 1,
+          "ambiguous": 0,
+          "same_z_collapsed_rows": 0
+        },
+        "shell_o11": {
+          "keys": 65529,
+          "max_z": 1,
+          "ambiguous": 0,
+          "same_z_collapsed_rows": 0
+        },
+        "shell_both_orientation_bits": {
+          "keys": 65529,
+          "max_z": 1,
+          "ambiguous": 0,
+          "same_z_collapsed_rows": 0
+        },
+        "shell_signs10": {
+          "keys": 65529,
+          "max_z": 1,
+          "ambiguous": 0,
+          "same_z_collapsed_rows": 0
+        },
+        "shell_signs11": {
+          "keys": 65529,
+          "max_z": 1,
+          "ambiguous": 0,
+          "same_z_collapsed_rows": 0
+        },
+        "shell_all_source_signs": {
+          "keys": 65529,
+          "max_z": 1,
+          "ambiguous": 0,
+          "same_z_collapsed_rows": 0
+        },
+        "shell_o10_no_m": {
+          "keys": 65529,
+          "max_z": 1,
+          "ambiguous": 0,
+          "same_z_collapsed_rows": 0
+        },
+        "shell_o10_no_D": {
+          "keys": 65529,
+          "max_z": 1,
+          "ambiguous": 0,
+          "same_z_collapsed_rows": 0
+        },
+        "shell_o10_rs": {
+          "keys": 65529,
+          "max_z": 1,
+          "ambiguous": 0,
+          "same_z_collapsed_rows": 0
+        },
+        "orientation_only": {
+          "keys": 8,
+          "max_z": 3,
+          "ambiguous": 8,
+          "same_z_collapsed_rows": 0
+        },
+        "typed_zero_faces_plus_o10": {
+          "keys": 16,
+          "max_z": 3,
+          "ambiguous": 16,
+          "same_z_collapsed_rows": 0
+        }
+      }
+    },
+    {
+      "bits": 19,
+      "records": 262137,
+      "stats": {
+        "shell": {
+          "keys": 131280,
+          "max_z": 2,
+          "ambiguous": 65429,
+          "same_z_collapsed_rows": 65428
+        },
+        "shell_o10": {
+          "keys": 262137,
+          "max_z": 1,
+          "ambiguous": 0,
+          "same_z_collapsed_rows": 0
+        },
+        "shell_o11": {
+          "keys": 262137,
+          "max_z": 1,
+          "ambiguous": 0,
+          "same_z_collapsed_rows": 0
+        },
+        "shell_both_orientation_bits": {
+          "keys": 262137,
+          "max_z": 1,
+          "ambiguous": 0,
+          "same_z_collapsed_rows": 0
+        },
+        "shell_signs10": {
+          "keys": 262137,
+          "max_z": 1,
+          "ambiguous": 0,
+          "same_z_collapsed_rows": 0
+        },
+        "shell_signs11": {
+          "keys": 262137,
+          "max_z": 1,
+          "ambiguous": 0,
+          "same_z_collapsed_rows": 0
+        },
+        "shell_all_source_signs": {
+          "keys": 262137,
+          "max_z": 1,
+          "ambiguous": 0,
+          "same_z_collapsed_rows": 0
+        },
+        "shell_o10_no_m": {
+          "keys": 262137,
+          "max_z": 1,
+          "ambiguous": 0,
+          "same_z_collapsed_rows": 0
+        },
+        "shell_o10_no_D": {
+          "keys": 262137,
+          "max_z": 1,
+          "ambiguous": 0,
+          "same_z_collapsed_rows": 0
+        },
+        "shell_o10_rs": {
+          "keys": 262137,
+          "max_z": 1,
+          "ambiguous": 0,
+          "same_z_collapsed_rows": 0
+        },
+        "orientation_only": {
+          "keys": 8,
+          "max_z": 3,
+          "ambiguous": 8,
+          "same_z_collapsed_rows": 0
+        },
+        "typed_zero_faces_plus_o10": {
+          "keys": 16,
+          "max_z": 3,
+          "ambiguous": 16,
+          "same_z_collapsed_rows": 0
+        }
+      }
+    }
+  ]
+}

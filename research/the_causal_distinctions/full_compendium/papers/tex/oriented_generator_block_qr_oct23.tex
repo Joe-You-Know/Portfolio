@@ -1,0 +1,117 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.62in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs,booktabs,longtable,microtype,hyperref,xcolor}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Fp}{\mathbb F_p}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\divr}{\operatorname{div}}
+\title{A Generator-Dependent Oriented QR Block Producer\\\large Source-Atom-Free Dyadic Assembly, Reflection-to-Cubic Closure, and Blind Signed-Band Audits}
+\author{Causal Mathematics --- exact constructive research record}
+\date{October 23, 2026}
+\begin{document}
+\linespread{0.96}\selectfont
+\maketitle
+\begin{abstract}
+We construct a public, generator-dependent rational-function producer whose zeros identify the \emph{positive} scalar-index block $[m+1]G,\ldots,[2m]G$, rather than the sixfold reflection/endomorphism orbit of an $x^3$ polynomial. The new block uses one evaluation of an existing signed-prefix circuit at a translated public point and a binary-composable secant (Miller) correction. It never reads the newly indexed source atoms, nor evaluates the successor cubic polynomial. A variant omits all normalizer evaluations when only signed zeros and poles are needed. We prove an exact reflection identity connecting the signed function to the original $F_m(x)$ and a three-sheet identity connecting it to $\mathcal T_m(x^3)$. Independent direct line-product, local Laurent, cubic, normalizer, and integer quotient--remainder checks pass on three scaled generators of the 17-bit curve, 18-/19-bit controls and secp256k1. A finite-state audit nevertheless finds conflicting successors for coarse and even one full-field parent value: this is a genuine new block producer, not yet a bounded-state discrete-logarithm algorithm or a sublinear online evaluator.
+\end{abstract}
+\section{Typed secant producer and source divisor}
+Work on $E_b:y^2=x^3+b$ over an odd prime field with a public generator $G$ of order $n$. Every arithmetic reduction retains the unique integer identity $Z=pQ+R$, $0\le R<p$. A nonzero unit $R$ has the certified inverse lift $R\widehat R=1+pQ_{\rm inv}$. No inverse is taken at a zero remainder. Exceptional values are represented by the valuation and leading unit of a local quotient--remainder (Laurent/Hasse) report.
+
+For points $A,B$, let $\ell_{A,B}$ denote their secant line, or tangent if $A=B$, and $v_{A+B}$ the vertical line through their sum. Set
+\[
+ g_{A,B}(P)=\frac{\ell_{A,B}(P)}{v_{A+B}(P)}.
+\]
+Its zeros and poles follow from the exactly three intersection occurrences of a line with the cubic, with the intersecting vertical pair cancelled:
+\[
+ \divr(g_{A,B})=(A)+(B)-(A+B)-(\OO). \tag{1}
+\]
+The identity includes tangent multiplicities and is interpreted with typed neutral and vertical charts. In particular, the numerators and denominators are retained before any field division.
+
+For an ordered block $D=(Q_1,\ldots,Q_m)$ let $S_j=Q_1+\cdots+Q_j$ and form the source-labelled secant producer
+\[
+ f_D(P)=\prod_{j=2}^m g_{S_{j-1},Q_j}(P),\qquad
+ \divr(f_D)=\sum_{j=1}^m(Q_j)-(S_m)-(m-1)(\OO). \tag{2}
+\]
+This defines the \emph{independent oracle} in our tests, not the recursive public evaluator. The leading Laurent unit at $\OO$, with local parameter $t=-x/y$, is $(-1)^{m-1}$ on regular source charts. Define $\mathscr F_m$ by (2) with $Q_j=[j]G$ and $S_m=A_m=[m(m+1)/2]G$. We initialize $\mathscr F_2=g_{G,2G}$; $m=1$ is a special degenerate one-zero divisor, not silently assigned a zero-producing function.
+
+\section{New block without new source atoms}
+Let $m\ge2$ be dyadic, $U=[m]G$, $A=A_m$, $W=[m-1]U$, and $B=A+[m]U=[m(3m+1)/2]G$. The standard binary secant producer $f_{k,U}$ has
+\[
+ \divr(f_{k,U})=k(U)-([k]U)-(k-1)(\OO),\quad f_{1,U}=1,
+\]
+with $f_{a+b,U}=f_{a,U}f_{b,U}g_{[a]U,[b]U}$. Thus $f_{k,U}$ takes $O(\log k)$ line operations to compile and evaluate for fixed $U$.
+\begin{theorem}[Oriented block producer]
+If $w_m=\mathscr F_m(-U)$ has a nonzero, finite field report, the exact normalized function for the \emph{new} positive source block is
+\begin{equation}
+ \boxed{\mathscr B_m(P)=\frac{\mathscr F_m(P-U)\,f_{m-1,U}(P)\,g_{A+U,W}(P)}{w_m}.} \tag{3}
+\end{equation}
+It has divisor
+\[
+ \divr(\mathscr B_m)=\sum_{j=m+1}^{2m}([j]G)-(B)-(m-1)(\OO). \tag{4}
+\]
+The complete oriented prefix updates exactly by
+\begin{equation}
+ \boxed{\mathscr F_{2m}(P)=\mathscr F_m(P)\mathscr B_m(P)g_{A,B}(P).} \tag{5}
+\end{equation}
+No point $[j]G$ for $m<j<2m$ occurs as an input to (3)--(5).
+\end{theorem}
+\begin{proof}
+Translation of the old prefix by $-U$ shifts all $m$ source zeros to $[m+1]G,\ldots,[2m]G$, shifts the group-sum pole to $A+U$, and relocates its $(m-1)$-fold neutral pole to $U$. Adding the source divisors of $f_{m-1,U}$ and $g_{A+U,W}$ cancels those two displaced poles and leaves exactly (4). The product in (5) cancels the intermediate group-sum poles $A$ and $B$, leaving the $2m$ source zeros and one pole at their total sum $A+B$. To fix the scalar unit, evaluate the leading coefficient at $\OO$: the unnormalized right-hand side of (3) has leading coefficient $w_m(-1)^{m-1}$, hence division by $w_m$ gives the prescribed $(-1)^{m-1}$. The same argument yields the normalization in (5). All steps have equivalent secant/vertical QR certificates.
+\end{proof}
+
+\paragraph{Normalizer-free source predicate.} If only the \emph{zero and pole locations} matter, omit $w_m$ entirely and recursively retain the unnormalized right-hand sides of (3)--(5). Their values differ from the normalized producer by a nonzero generator-dependent field unit, but their valuations are unchanged. This removes the growing normalizer \emph{from symbolic state construction}. The evaluator still needs one translated parent query and the public Miller correction.
+
+\section{Exact bridge to existing complementary-norm coefficients}
+The reflection product has precisely the divisor of the known $x$-polynomial after one fixed vertical compensation. Leading Laurent units give the exact identity
+\begin{equation}
+ \boxed{F_m(x_P)=(-1)^{m-1}(x_P-x_{A_m})\,\mathscr F_m(P)\mathscr F_m(-P).} \tag{6}
+\end{equation}
+For the order-three endomorphism $\phi(x,y)=(\beta x,y)$, $\beta^3=1$ and $\beta\ne1$, multiply (6) on all three sheets to obtain
+\begin{equation}
+ \boxed{\mathcal T_m(x_P^3)=(-1)^{m-1}(x_P^3-x_{A_m}^3)
+  \prod_{i=0}^2\mathscr F_m(\phi^i P)\mathscr F_m(-\phi^i P).} \tag{7}
+\end{equation}
+These are rational identities with zero/pole cancellations performed \emph{before} any inverse or canonical field remainder. Thus the new oriented producer is an exact signed refinement of the old source and cubic-orbit coefficient circuits.
+
+At $U=[m]G=(u,v)$, the $x$-derivative is recovered from the source-root leading unit $a_m=\operatorname{Lead}_x\mathscr F_m(U)$ and the fixed nonzero report $w_m=\mathscr F_m(-U)$:
+\begin{equation}
+ \boxed{F_m'(u)=(-1)^{m-1}(u-x_{A_m})a_m w_m.} \tag{8}
+\end{equation}
+Therefore the original complementary-norm normalizer cross-cancels into the signed frame:
+\begin{equation}
+ \boxed{K_m=-4v^2(u-x_{A_m})^2a_m^2w_m^2.} \tag{9}
+\end{equation}
+The formulas identify \emph{which} missing units connect the signed producer to the earlier normalized $F_m$ state. They do not imply that either unit is available in constant time.
+
+\section{QR implementation, zero-safe charts, and cost}
+For (3), all secant and translated-parent numerators and denominators are represented as typed field producers. For a regular target, their combined numerator $N_B$ and denominator $D_B$ satisfy $N_B=pQ_N+R_N$, $D_B=pQ_D+R_D$, $R_D\ne0$, and $R_D\widehat R_D=1+pQ_{\rm inv}$. The output retains the further complete division $R_N\widehat R_D=pQ_B+R_B$. At a zero or pole we do not perform this division: the local $x-x_P$ Laurent/Hasse valuations and leading units are combined first. The neutral chart uses $t=-x/y$; at $P=U$ the translated parent has a neutral pole which cancels the correction zero. These charts were exercised explicitly.
+
+\paragraph{Costs.} With raw, unnormalized circuit nodes, each dyadic extension adds one translated-parent call, a binary Miller correction with $O(\log m)$ secant nodes, and two fixed group-sum lines. Across $\log_2 L$ dyadic levels, the high-level description has $O(\log^2 L)$ symbolic correction nodes, subject to the normal source-anchor point arithmetic. Evaluating it recursively obeys $T(2m)=2T(m)+O(\log m)$ and is \emph{linear} in $m$ in the present implementation. The normalized variant additionally evaluates $w_m$ during construction. Neither is yet an unconditional sublinear-bit-cost online scalar-band decoder. A point-only QR field word may contain $\lceil\log_2p\rceil$ bits, even though a fixed number of words is carried.
+
+\section{Independent experimental record}
+Six public configurations were used: the 17-bit $p=65647$ curve at generator scales $1,2,17$; the supplied 18-/19-bit controls; and secp256k1. Known scalars occur only in fixture generation and oracle checking, not in the producer's public evaluation. Direct line products are independent of the source-atom-free compiler.
+\begin{center}\begin{tabular}{lrr}\toprule
+Audit & Checked & Mismatches\\\midrule
+Normalized new-block Laurent/Hasse jets & 2,092 & 0\\
+Normalized full-prefix Laurent/Hasse jets & 2,092 & 0\\
+Additional sampled signed-index-band reports, 17-bit, three generators & 13,740 & 0\\
+Reflection-to-$F_m$ jet bridge & 3,696 & 0\\
+Three-sheet cubic-orbit jet bridge & 3,696 & 0\\
+Normalizer-free block source/scale checks & 1,860 & 0\\
+Derivative-normalizer bridge & 24 & 0\\
+Integer QR witness replays & 66 & 0\\\bottomrule
+\end{tabular}\end{center}
+The sampled band reports included \emph{all} expected source zeros and fixed group-sum poles at widths $m=2,4,8,16$; the scan was not exhaustive over the entire 17-bit orbit. In the 2,092 new-block jet comparisons, 108 were nonregular. The reflection and cubic bridge tests each included 72 nonregular cases. No hidden source-index label was accessed to evaluate the public producer. An additional 116 signed-band valuation comparisons at widths $m=32,64$ on the 17-bit and secp256k1 curves passed without a mismatch.
+
+The bounded \emph{future-state} hypothesis remains false for the tested small reports. On 1,145 reproducibly sampled points of the original 17-bit generator, an ordinary 16-bin head of $\mathscr F_2(P)$ had 18 observed states; 16 had multiple $\mathscr F_4$ heads. Even retaining the full parent leading-unit jet $(e,u)$, 25 of 1,120 observed parent states had conflicting next jets. One regular counterexample has fixture indices $30732$ and $34444$, public points $(29565,53272)$ and $(56435,60368)$, and the \emph{same} full parent report $(e,u)=(0,51916)$, but successor reports $(0,15079)$ and $(0,9968)$. These are concrete obstructions to a future function of that single reported state, not to the augmented translated-parent circuit (3).
+
+A measurement of actual point operations confirms the present cost tradeoff. At width $m=16$, the compiled block query used 83 point calls compared with 51 in the direct sequential source-oracle calculation; at width $m=32$, the figures were 171 versus 100. The new method eliminates the requirement to \emph{possess the new source atoms}; it does not claim a point-operation speedup.
+
+\section{Conclusion and next target}
+We have made the previously missing generator-specific block producer: it computes an \emph{oriented} positive source interval from the previous oriented-prefix circuit state using public translations, QR-certified lines, and a logarithmic Miller correction. The reflection and cubic identities show exactly how it refines the old sixfold coefficient circuit and why the complementary-norm normalizer supplies its scale. The remaining research target is to eliminate the second translated-parent evaluation, or to compress its QR response into a finite future-closed packet. Testing whether the ratio of the two signed rails and the derivative-normalizer correction yields such a packet is more promising than repeatedly binning the same cubic remainder.
+
+\paragraph{Reproducibility.} The attached Python implementation \texttt{oriented\_block\_compiler.py} contains the point-only producer and the zero/pole leading-unit evaluator. The separate \texttt{audit\_*.py} scripts construct fixture-only source oracles, replay all stated checks, and write JSON result ledgers. They run with \texttt{py} on Windows and require only the Python standard library.
+\end{document}

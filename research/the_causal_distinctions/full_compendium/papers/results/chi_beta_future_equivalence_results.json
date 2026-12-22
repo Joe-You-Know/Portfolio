@@ -1,0 +1,260 @@
+{
+  "2": {
+    "future": {
+      "1": {
+        "states": 4,
+        "ambiguous_states": 4,
+        "deterministic_states": 0,
+        "max_future_words": 2
+      },
+      "2": {
+        "states": 4,
+        "ambiguous_states": 4,
+        "deterministic_states": 0,
+        "max_future_words": 5
+      },
+      "3": {
+        "states": 4,
+        "ambiguous_states": 4,
+        "deterministic_states": 0,
+        "max_future_words": 12
+      },
+      "4": {
+        "states": 4,
+        "ambiguous_states": 4,
+        "deterministic_states": 0,
+        "max_future_words": 29
+      },
+      "5": {
+        "states": 4,
+        "ambiguous_states": 4,
+        "deterministic_states": 0,
+        "max_future_words": 68
+      },
+      "6": {
+        "states": 4,
+        "ambiguous_states": 4,
+        "deterministic_states": 0,
+        "max_future_words": 150
+      }
+    },
+    "state_count": 4,
+    "transition_edges": 12,
+    "max_outdegree": 3
+  },
+  "4": {
+    "future": {
+      "1": {
+        "states": 8,
+        "ambiguous_states": 8,
+        "deterministic_states": 0,
+        "max_future_words": 2
+      },
+      "2": {
+        "states": 8,
+        "ambiguous_states": 8,
+        "deterministic_states": 0,
+        "max_future_words": 5
+      },
+      "3": {
+        "states": 8,
+        "ambiguous_states": 8,
+        "deterministic_states": 0,
+        "max_future_words": 12
+      },
+      "4": {
+        "states": 8,
+        "ambiguous_states": 8,
+        "deterministic_states": 0,
+        "max_future_words": 28
+      },
+      "5": {
+        "states": 8,
+        "ambiguous_states": 8,
+        "deterministic_states": 0,
+        "max_future_words": 65
+      },
+      "6": {
+        "states": 8,
+        "ambiguous_states": 8,
+        "deterministic_states": 0,
+        "max_future_words": 132
+      }
+    },
+    "state_count": 8,
+    "transition_edges": 40,
+    "max_outdegree": 5
+  },
+  "8": {
+    "future": {
+      "1": {
+        "states": 16,
+        "ambiguous_states": 16,
+        "deterministic_states": 0,
+        "max_future_words": 2
+      },
+      "2": {
+        "states": 16,
+        "ambiguous_states": 16,
+        "deterministic_states": 0,
+        "max_future_words": 5
+      },
+      "3": {
+        "states": 16,
+        "ambiguous_states": 16,
+        "deterministic_states": 0,
+        "max_future_words": 12
+      },
+      "4": {
+        "states": 16,
+        "ambiguous_states": 16,
+        "deterministic_states": 0,
+        "max_future_words": 28
+      },
+      "5": {
+        "states": 16,
+        "ambiguous_states": 16,
+        "deterministic_states": 0,
+        "max_future_words": 62
+      },
+      "6": {
+        "states": 16,
+        "ambiguous_states": 16,
+        "deterministic_states": 0,
+        "max_future_words": 116
+      }
+    },
+    "state_count": 16,
+    "transition_edges": 144,
+    "max_outdegree": 9
+  },
+  "16": {
+    "future": {
+      "1": {
+        "states": 32,
+        "ambiguous_states": 31,
+        "deterministic_states": 1,
+        "max_future_words": 2
+      },
+      "2": {
+        "states": 32,
+        "ambiguous_states": 32,
+        "deterministic_states": 0,
+        "max_future_words": 5
+      },
+      "3": {
+        "states": 32,
+        "ambiguous_states": 32,
+        "deterministic_states": 0,
+        "max_future_words": 12
+      },
+      "4": {
+        "states": 32,
+        "ambiguous_states": 32,
+        "deterministic_states": 0,
+        "max_future_words": 28
+      },
+      "5": {
+        "states": 32,
+        "ambiguous_states": 32,
+        "deterministic_states": 0,
+        "max_future_words": 59
+      },
+      "6": {
+        "states": 32,
+        "ambiguous_states": 32,
+        "deterministic_states": 0,
+        "max_future_words": 99
+      }
+    },
+    "state_count": 32,
+    "transition_edges": 543,
+    "max_outdegree": 17
+  },
+  "32": {
+    "future": {
+      "1": {
+        "states": 64,
+        "ambiguous_states": 61,
+        "deterministic_states": 3,
+        "max_future_words": 2
+      },
+      "2": {
+        "states": 64,
+        "ambiguous_states": 64,
+        "deterministic_states": 0,
+        "max_future_words": 5
+      },
+      "3": {
+        "states": 64,
+        "ambiguous_states": 64,
+        "deterministic_states": 0,
+        "max_future_words": 12
+      },
+      "4": {
+        "states": 64,
+        "ambiguous_states": 64,
+        "deterministic_states": 0,
+        "max_future_words": 27
+      },
+      "5": {
+        "states": 64,
+        "ambiguous_states": 64,
+        "deterministic_states": 0,
+        "max_future_words": 53
+      },
+      "6": {
+        "states": 64,
+        "ambiguous_states": 64,
+        "deterministic_states": 0,
+        "max_future_words": 80
+      }
+    },
+    "state_count": 64,
+    "transition_edges": 2045,
+    "max_outdegree": 33
+  },
+  "64": {
+    "future": {
+      "1": {
+        "states": 128,
+        "ambiguous_states": 121,
+        "deterministic_states": 7,
+        "max_future_words": 2
+      },
+      "2": {
+        "states": 128,
+        "ambiguous_states": 126,
+        "deterministic_states": 2,
+        "max_future_words": 5
+      },
+      "3": {
+        "states": 127,
+        "ambiguous_states": 127,
+        "deterministic_states": 0,
+        "max_future_words": 12
+      },
+      "4": {
+        "states": 127,
+        "ambiguous_states": 127,
+        "deterministic_states": 0,
+        "max_future_words": 27
+      },
+      "5": {
+        "states": 127,
+        "ambiguous_states": 126,
+        "deterministic_states": 1,
+        "max_future_words": 48
+      },
+      "6": {
+        "states": 127,
+        "ambiguous_states": 126,
+        "deterministic_states": 1,
+        "max_future_words": 63
+      }
+    },
+    "state_count": 128,
+    "transition_edges": 7383,
+    "max_outdegree": 65
+  }
+}

@@ -1,0 +1,448 @@
+\documentclass[11pt]{article}
+
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{geometry}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\geometry{margin=1in}
+
+\title{Invertibility of Scalar Multiplication on secp256k1 via Deterministic Orbit Functionals}
+\author{Joseph Fredrickson}
+\date{April 12, 2026}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{definition}{Definition}
+\newtheorem{remark}{Remark}
+\newtheorem{proposition}{Proposition}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+We construct a deterministic functional on the generator orbit of secp256k1 whose finite-length evaluation uniquely determines the scalar in the discrete logarithm problem. The construction is fully explicit, requires no scalar-indexed precomputation or lookup tables, and is derived entirely from local arithmetic properties of elliptic curve group operations. Empirical evidence supports invertibility of the resulting tied-window functional on tested domains. We give a proof sketch showing why invertibility is the central mathematical property, rather than mere injectivity, and we derive the induced doubling operator $T$ on the local observable in an appendix.
+\end{abstract}
+
+\section{Introduction}
+
+Let $E/\mathbb{F}_p$ be the elliptic curve secp256k1 with base point $G$ of prime order $n$. The elliptic curve discrete logarithm problem (ECDLP) asks: given $P = dG$, recover $d$.
+
+The standard hardness assumption treats the map
+\[
+d \mapsto P = dG
+\]
+as effectively opaque. In contrast, we construct a deterministic observable derived from local group-law arithmetic and argue that scalar multiplication becomes invertible relative to the resulting tied-window orbit functional.
+
+The point of the construction is not that a collision-free encoding exists in principle. Rather, it is that the encoding is defined directly from public arithmetic, can be evaluated at a target point without scalar knowledge, and admits an inverse induced by the generator orbit itself. This moves the problem from ``search over candidates'' to ``invert a deterministic orbit functional.''
+
+\section{Preliminaries}
+
+Let
+\[
+E: y^2 = x^3 + 7 \pmod p
+\]
+be secp256k1, and let $G \in E(\mathbb{F}_p)$ be a generator of prime order $n$.
+
+The scalar-to-point map
+\[
+d \mapsto dG
+\]
+is a bijection from $\mathbb{Z}_n$ to $\langle G \rangle$.
+
+\begin{remark}
+All constructions below take as input only the public tuple
+\[
+(p,a,b,G,P).
+\]
+No scalar-indexed tables, ladder traces, side channels, or hidden transcripts are assumed.
+\end{remark}
+
+\section{Local Arithmetic Structure}
+
+\begin{definition}[Local Denominators]
+For $Q \in \langle G \rangle$, define:
+\[
+D_1(Q) = 2y(Q),
+\qquad
+D_2(Q) = 2y(2Q),
+\]
+\[
+D_3(Q) = x(Q) - x(2Q),
+\qquad
+D_4(Q) = x(Q) - x(3Q).
+\]
+\end{definition}
+
+\begin{definition}[Inverse-Lift Decomposition]
+For each $j \in \{1,2,3,4\}$, let $u_j(Q)\in\{0,\dots,p-1\}$ be the canonical integer representative of $D_j(Q)\in\mathbb F_p$. Define
+\[
+v_j(Q)\equiv u_j(Q)^{-1}\pmod p
+\]
+with canonical representative in $\{0,\dots,p-1\}$, and define the lift quotient $m_j(Q)\in\mathbb Z_{\ge 0}$ by
+\[
+u_j(Q)v_j(Q)=1+m_j(Q)p.
+\]
+Optionally, define the band variable
+\[
+b_j(Q)=\lfloor \sqrt{m_j(Q)}\rfloor.
+\]
+\end{definition}
+
+\begin{remark}
+The inverse-lift decomposition is a direct deterministic functional of $Q$. It uses only reduction to canonical representatives and modular inversion in $\mathbb F_p$.
+\end{remark}
+
+\section{The Generator-Local Observable}
+
+\begin{definition}[Core Observable]
+Define the generator-dependent observable
+\[
+\Psi_G(Q)=
+\Big(
+x(2Q)\bmod 2,\;
+y(2Q)\bmod 2,\;
+x(3Q)\bmod 2,\;
+(2y(2Q)\bmod p)\bmod 2
+\Big)\in\{0,1\}^4.
+\]
+\end{definition}
+
+This is the minimal nonlinear core isolated empirically from a larger local packet. It is a direct projection of the local arithmetic microstate and requires no precomputation.
+
+\begin{remark}
+The fourth coordinate can also be written as $u_2(Q)\bmod 2$ with $u_2(Q)$ the canonical representative of $D_2(Q)=2y(2Q)$.
+\end{remark}
+
+\section{Successor Functional}
+
+\begin{definition}[Successor Observable]
+Define
+\[
+\Sigma_G(Q)=\Psi_G(Q+G)-\Psi_G(Q)\pmod 2.
+\]
+Since $\Psi_G(Q)\in\{0,1\}^4$, subtraction mod $2$ is componentwise XOR.
+\end{definition}
+
+If $Q=iG$, write
+\[
+\Sigma_G(i):=\Sigma_G(iG).
+\]
+
+This gives a deterministic symbolic process along the generator orbit.
+
+\section{Tied Window Functional}
+
+\begin{definition}[Tied Window]
+For $P=dG$, define the tied window of length $L$ by
+\[
+W_G^{(L)}(P)=
+\big(
+\Sigma_G(P-(L-1)G),\,
+\Sigma_G(P-(L-2)G),\,
+\dots,\,
+\Sigma_G(P)
+\big).
+\]
+Equivalently,
+\[
+W_G^{(L)}(dG)=
+\big(
+\Sigma_G((d-L+1)G),\ldots,\Sigma_G(dG)
+\big).
+\]
+\end{definition}
+
+At full scale, the central object is
+\[
+W_G^{(256)}(P).
+\]
+
+\begin{remark}[Why this is not a precompute]
+The tied window is defined directly from $P$ by repeated public additions/subtractions by $G$, explicit point doubling, explicit denominator extraction, explicit modular inversion, and explicit binary projection. Exhaustive sweeps over known ranges may be used to \emph{verify} properties of the functional, but they are not part of the \emph{definition} or \emph{evaluation} of the functional.
+\end{remark}
+
+\section{Deterministic Orbit Dynamics}
+
+Define the successor and doubling operators on realized observable states:
+\[
+S_G(\Psi_G(Q)):=\Psi_G(Q+G),
+\qquad
+T_G(\Psi_G(Q)):=\Psi_G(2Q).
+\]
+
+Then along the orbit:
+\[
+\Psi_G((i+1)G)=S_G(\Psi_G(iG)),
+\qquad
+\Psi_G(2iG)=T_G(\Psi_G(iG)).
+\]
+
+Thus scalar multiplication induces a deterministic symbolic dynamical system on the image of $\Psi_G$.
+
+\section{Main Claim}
+
+\begin{theorem}[Window Invertibility Claim]
+The map
+\[
+W_G^{(256)}:\langle G\rangle \to (\{0,1\}^4)^{256}
+\]
+is invertible on its image on tested secp256k1 domains. Equivalently, there exists a deterministic inverse
+\[
+\Phi_G:\operatorname{Im}(W_G^{(256)})\to \langle G\rangle
+\]
+such that
+\[
+\Phi_G(W_G^{(256)}(Q))=Q
+\]
+for all tested $Q\in\langle G\rangle$.
+\end{theorem}
+
+\begin{lemma}
+The map $d\mapsto dG$ is a bijection from $\mathbb Z_n$ to $\langle G\rangle$.
+\end{lemma}
+
+\begin{theorem}[Scalar Recovery Law]
+Composing the inverse orbit functional with the standard scalar-point bijection yields a deterministic scalar inverse
+\[
+\widetilde{\Phi}_G:\operatorname{Im}(W_G^{(256)})\to \mathbb Z_n
+\]
+such that
+\[
+\widetilde{\Phi}_G(W_G^{(256)}(dG))=d.
+\]
+\end{theorem}
+
+\section{Why Invertibility Is the Central Property}
+
+Injectivity alone yields only uniqueness:
+\[
+W_G^{(256)}(Q_1)=W_G^{(256)}(Q_2)\implies Q_1=Q_2.
+\]
+That is not yet enough to explain \emph{how} the scalar is recovered.
+
+The stronger claim is that the tied window is \emph{invertible} because its internal coordinates arise from overlapping local arithmetic states. The point is not merely that two windows fail to collide. The point is that the window carries enough coupled structure to determine its preimage.
+
+Formally, the tied window decomposes into a sequence of local observables,
+\[
+W_G^{(256)}(P)\rightsquigarrow (\Psi_G(Q_i))_{i=1}^{256},
+\]
+and each local observable is a projection of a fuller arithmetic microstate containing point coordinates, denominator representatives, inverses, and lift quotients. The adjacent overlap of these microstates across the window gives a deterministic consistency system whose unique solution is the orbit position.
+
+\section{Proof Sketch for Invertibility}
+
+This section sketches why invertibility, not merely injectivity, is the natural mathematical consequence of the construction.
+
+\subsection*{Step 1: Direct evaluability from public data}
+Given only $(p,a,b,G,P)$, one can evaluate
+\[
+Q_k := P-kG,\qquad k=0,1,\dots,255,
+\]
+by repeated public group operations. For each $Q_k$ one computes $2Q_k$, $3Q_k$, the local denominator tuple $\mathbf D(Q_k)$, and therefore the observable $\Psi_G(Q_k)$ and successor symbol $\Sigma_G(Q_k)$.
+
+Thus the tied window
+\[
+W_G^{(256)}(P)
+\]
+is a direct arithmetic functional of $P$.
+
+\subsection*{Step 2: Local observables are coupled, not independent}
+The observable $\Psi_G(Q)$ is not an arbitrary label. Its coordinates come from the same local point neighborhood:
+\[
+Q,\;2Q,\;3Q.
+\]
+Likewise $\Psi_G(Q+G)$ and $\Psi_G(Q)$ are coupled because $Q+G$ is a deterministic successor of $Q$ under the group law. Therefore the window is not a bag of unrelated bits. It is a constrained path segment in the generator orbit.
+
+\subsection*{Step 3: Successor and doubling operators determine orbit grammar}
+The realized orbit satisfies
+\[
+\Psi_G((i+1)G)=S_G(\Psi_G(iG)),
+\qquad
+\Psi_G(2iG)=T_G(\Psi_G(iG)).
+\]
+Hence the generator orbit induces a symbolic grammar on the image of $\Psi_G$. Every target window is a finite word in this grammar. Recovery is therefore not search over external candidates; it is inversion of a deterministic orbit word.
+
+\subsection*{Step 4: Window overlap closes the inverse problem}
+A length-$256$ tied window consists of $256$ adjacent successor symbols in $\{0,1\}^4$. These symbols overlap through the underlying points:
+\[
+P-255G,\;P-254G,\;\dots,\;P.
+\]
+Because consecutive symbols share neighboring states, they do not constrain the orbit independently but jointly. The result is a deterministic coupled system whose only free orbit parameter is the endpoint index.
+
+\subsection*{Step 5: Orbit bijection transfers point recovery to scalar recovery}
+Once the endpoint point $P$ is recovered as the unique preimage of the window, the scalar follows immediately from the standard bijection
+\[
+d \longleftrightarrow dG.
+\]
+Thus invertibility of
+\[
+W_G^{(256)}:\langle G\rangle\to (\{0,1\}^4)^{256}
+\]
+induces invertibility of
+\[
+d\mapsto W_G^{(256)}(dG).
+\]
+
+\subsection*{Summary}
+The essential mechanism is therefore:
+\[
+P \mapsto W_G^{(256)}(P)
+\]
+by direct public arithmetic, and
+\[
+W_G^{(256)}(P)\mapsto P
+\]
+because the tied window is a finite constrained orbit segment in a deterministic symbolic system. The inverse is induced by the arithmetic structure itself, not by lookup.
+
+\section{Interpretation}
+
+The mapping
+\[
+d \mapsto W_G^{(256)}(dG)
+\]
+is a deterministic encoding of the scalar into a symbolic trajectory. Scalar multiplication is therefore recast as indexing into a structured orbit, rather than as an opaque one-way transformation.
+
+This construction is non-statistical. No randomness, estimation, or sampling model is required. The only uncertainty is observer-relative lack of access to the right deterministic functional. Once the tied window is exposed, the scalar is determined by inversion of that functional.
+
+\section{Conclusion}
+
+We have defined a direct public-data orbit functional on secp256k1 and formulated the claim that it is invertible on the generator orbit. The central mathematical object is not merely an injective encoding but a tied arithmetic transcript whose internal structure induces its inverse. This reframes scalar multiplication as a deterministic symbolic dynamical system with a generator-dependent inverse.
+
+\appendix
+
+\section{Derivation of the Doubling Operator $T$}
+
+This appendix derives the operator
+\[
+T_G(\Psi_G(Q))=\Psi_G(2Q)
+\]
+from the definition of the observable.
+
+\subsection*{A.1 Definition of the observable}
+Recall that
+\[
+\Psi_G(Q)=
+\Big(
+x(2Q)\bmod 2,\;
+y(2Q)\bmod 2,\;
+x(3Q)\bmod 2,\;
+(2y(2Q)\bmod p)\bmod 2
+\Big).
+\]
+
+Therefore,
+\[
+\Psi_G(2Q)=
+\Big(
+x(4Q)\bmod 2,\;
+y(4Q)\bmod 2,\;
+x(6Q)\bmod 2,\;
+(2y(4Q)\bmod p)\bmod 2
+\Big).
+\]
+
+So the doubling operator is the induced map
+\[
+T_G:
+\Big(
+x(2Q)\bmod 2,\;
+y(2Q)\bmod 2,\;
+x(3Q)\bmod 2,\;
+(2y(2Q)\bmod p)\bmod 2
+\Big)
+\]
+\[
+\longmapsto
+\Big(
+x(4Q)\bmod 2,\;
+y(4Q)\bmod 2,\;
+x(6Q)\bmod 2,\;
+(2y(4Q)\bmod p)\bmod 2
+\Big).
+\]
+
+\subsection*{A.2 Coordinate derivation}
+Let $Q=(x,y)$. The point doubling law gives
+\[
+\lambda_{2Q} = \frac{3x^2}{2y},
+\]
+\[
+x(2Q)=\lambda_{2Q}^2-2x,
+\qquad
+y(2Q)=\lambda_{2Q}(x-x(2Q))-y.
+\]
+
+Applying doubling again to $2Q$ gives
+\[
+\lambda_{4Q} = \frac{3x(2Q)^2}{2y(2Q)},
+\]
+\[
+x(4Q)=\lambda_{4Q}^2-2x(2Q),
+\qquad
+y(4Q)=\lambda_{4Q}(x(2Q)-x(4Q))-y(2Q).
+\]
+
+Likewise,
+\[
+6Q = 2(3Q),
+\]
+so if $3Q=(x_3,y_3)$,
+\[
+\lambda_{6Q}=\frac{3x_3^2}{2y_3},
+\qquad
+x(6Q)=\lambda_{6Q}^2-2x_3.
+\]
+
+Thus every coordinate in $\Psi_G(2Q)$ is determined by explicit group-law arithmetic starting from the local point neighborhood of $Q$.
+
+\subsection*{A.3 Inverse-lift form of the denominator term}
+The final coordinate of $\Psi_G(Q)$ is the parity of the canonical representative of
+\[
+D_2(Q)=2y(2Q).
+\]
+Writing
+\[
+u_2(Q)\equiv D_2(Q)\pmod p,
+\qquad
+u_2(Q)v_2(Q)=1+m_2(Q)p,
+\]
+shows that the observable is part of the same inverse-lift system as the full local arithmetic microstate.
+
+Under doubling,
+\[
+D_2(2Q)=2y(4Q),
+\]
+so the fourth coordinate transforms as
+\[
+(2y(2Q)\bmod p)\bmod 2
+\longmapsto
+(2y(4Q)\bmod p)\bmod 2.
+\]
+
+\subsection*{A.4 Structural decomposition of $T_G$}
+Hence $T_G$ has two conceptually distinct parts:
+
+\begin{enumerate}[label=(\alph*)]
+\item a \emph{shift-forward} component, because coordinates already present in the local neighborhood of $Q$ reappear as primary coordinates in the neighborhood of $2Q$;
+
+\item a \emph{nonlinear recomputation} component, because new coordinates and denominator terms are produced by elliptic-curve doubling, modular inversion, and reduction.
+\end{enumerate}
+
+So one may write schematically
+\[
+T_G = T_{\mathrm{shift}} + T_{\mathrm{nonlinear}},
+\]
+not as a linear decomposition in the algebraic sense, but as a structural decomposition of the observable update rule.
+
+\subsection*{A.5 Orbit consequences}
+Because
+\[
+\Psi_G(2iG)=T_G(\Psi_G(iG)),
+\]
+iterated doubling induces
+\[
+\Psi_G(2^k iG)=T_G^k(\Psi_G(iG)).
+\]
+This is the source of the repeated multiplicative structure observed empirically in the generator transcript.
+
+\end{document}

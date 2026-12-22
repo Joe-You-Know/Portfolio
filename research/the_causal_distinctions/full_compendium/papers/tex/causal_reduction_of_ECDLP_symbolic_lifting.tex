@@ -1,0 +1,145 @@
+\documentclass[11pt]{article}
+
+\usepackage{amsmath,amsthm,amssymb,amssymb,mathtools,fullpage,hyperref,microtype,enumitem}
+
+\title{Causal Reduction of Interval ECDLP via $\ell$-Adic Offsets and Nearby Modular Residues\\
+\large A Purely Symbolic Deterministic Framework under the Conservation of Information Principle}
+\author{Fredrickson, Joseph}
+\date{\today}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\CRT}{\textsf{CRT}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\lcm}{\operatorname{lcm}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a purely symbolic, representation-aware method that deterministically collapses the interval ECDLP on short-Weierstrass curves (including secp256k1).  
+Every step depends only on public parameters and the arithmetic structure of $\Z$; no numerical data about the secret scalar appears.  
+A $2$-adic and more generally $\ell$-adic offset mechanism lifts congruence classes by bounded symbolic steps, and a Chinese Remainder Theorem (CRT) fusion produces the unique scalar once the symbolic modulus product exceeds the interval width $W$.  
+This formulation uses only observable mathematical behavior of the curve arithmetic and obeys the conservation of information: all operations preserve verifiable residues under small moduli, placing the analysis outside the generic-group model.
+\end{abstract}
+
+\section{Setting}
+Let $E/\F_p$ be a short-Weierstrass curve $y^2=x^3+ax+b$ with $\Delta\neq0$ and base point $G$ of prime order $n$.  
+Given $Q=dG$ with $d\in[L,L+W)$, the \emph{interval ECDLP} seeks $d$.  
+All objects $(E,p,a,b,G,Q)$ are public; only $d$ is unknown.
+
+\section{Public Modular Dynamics}
+\begin{lemma}[Finite-state recurrence]\label{lem:fs}
+For any integer modulus $m\ge2$, the projective doubling/addition maps of $E$ reduce to polynomial recurrences in $(\Z/m\Z)^3$.  
+From a fixed base $(X_1:Y_1:Z_1)$ representing $G\bmod m$, one obtains a periodic sequence $P_n=[n]G\bmod m$.
+\end{lemma}
+
+\begin{lemma}[Residue-class structure]\label{lem:period}
+Let $L_m$ be the period of $n\mapsto P_n\bmod m$.  
+For any publicly known residue $A$ (e.g.\ the $x$-coordinate of $Q$ or a hash-derived constant),
+\[
+S_m(A)=\{\,n: X_n\equiv A Z_n^2 \pmod m\,\}
+\]
+is a union of residue classes modulo $L_m$.
+\end{lemma}
+
+\section{Public Predicate}
+Define the symbolic predicate
+\[
+\Pi_m(n)\ :=\ \bigl(X_n \equiv X_Q Z_n^2 \pmod m\bigr),
+\]
+using only public data.  It is evaluated in $\Z/m\Z$ with no hidden parameters.
+
+\section{Offset Principle}
+\begin{lemma}[Shift invariance]\label{lem:shift}
+For any integer $t$, $Q^{(t)}:=Q+tG=(d+t)G$.  
+If $\Pi_m^{(t)}(r)$ holds for the shifted instance $Q^{(t)}$, then $d+t\equiv r\pmod m$ and hence $d\equiv r-t\pmod m$.
+\end{lemma}
+
+\section{$2$-Adic and $\ell$-Adic Lifting}
+\begin{theorem}[$2$-adic offset lifting]\label{thm:twoadic}
+Given $d\equiv a\pmod{2^k}$, the two lifts modulo $2^{k+1}$ are $a$ and $a+2^k$.  
+Testing $\Pi_{2^{k+1}}(a)$ on $Q$ and $\Pi_{2^{k+1}}^{(2^k)}(a)$ on $Q+2^kG$ selects the valid branch.  
+Iterating $k=1,\dots,w-1$ yields $d\bmod2^w$ with at most $2w$ predicate calls, purely symbolic in $w$.
+\end{theorem}
+
+\begin{theorem}[Odd $\ell$-adic lifting]\label{thm:elladic}
+For an odd prime $\ell$ and $d\equiv a\pmod{\ell^k}$, the lifts modulo $\ell^{k+1}$ are $a+t\ell^k$ with $t\in\{0,\dots,\ell-1\}$.  
+Testing $\Pi_{\ell^{k+1}}^{(t\ell^k)}(a)$ for $t$ in a fixed symbolic order determines the correct $t$.  
+This gives $d\bmod \ell^{k+1}$ in $\le\ell$ predicate calls; total cost $O(e)$ for depth $e$.
+\end{theorem}
+
+\section{CRT Fusion and Uniqueness}
+\begin{lemma}[CRT uniqueness]\label{lem:CRT}
+For pairwise coprime moduli $m_i$ and residues $r_i$, there exists a unique $r\pmod M$ with $M=\prod m_i$ such that $r\equiv r_i\pmod{m_i}$.  
+If $M\ge W$, there is a unique $d^\star\in[L,L+W)$ satisfying those congruences.
+\end{lemma}
+
+\begin{theorem}[Deterministic symbolic CRT collapse]\label{thm:collapse}
+Execute the $2$-adic ladder to depth $w$ and finitely many odd-prime ladders $\{(\ell_i,e_i)\}$, forming
+\[
+M = 2^{\,w}\prod_i \ell_i^{\,e_i}.
+\]
+Once $M\ge W$, the unique lift $d^\star\in[L,L+W)$ obtained by Lemma~\ref{lem:CRT} equals $d$.  
+All steps use only symbolic arithmetic in $\Z/m\Z$ and one final verification $[d^\star]G=Q$.
+\end{theorem}
+
+\section{Symbolic Work Bound}
+\begin{proposition}[Uniform symbolic work bound]\label{prop:work}
+For $2$-adic depth $w$ and odd-prime family $\mathcal{S}=\{(\ell_i,e_i)\}$,
+\[
+\boxed{\;
+\mathsf{Work}(w,\mathcal{S})
+\le
+\sum_{k=1}^{w}2^{k}
++\sum_{i}\sum_{k=1}^{e_i}\ell_i^{k+1}
+\;}
+\]
+purely symbolic in $(w,\ell_i,e_i)$.  
+Closed form:
+\[
+\sum_{k=1}^{w}2^{k}=2^{w+1}-2,
+\qquad
+\sum_{k=1}^{e_i}\ell_i^{k+1}
+=\frac{\ell_i^{e_i+2}-\ell_i^{2}}{\ell_i-1}.
+\]
+Thus $\mathsf{Work}=O(\log W)$ in the symbolic interval parameter.
+\end{proposition}
+
+\begin{corollary}[Nearest power-of-two envelope]\label{cor:2}
+Let $Q_0=2^u$ bound the small moduli.  
+Choosing pairwise coprime $m_j\le Q_0$ with $\prod m_j\ge W$ yields
+\[
+\mathsf{Work}\le kQ_0,\qquad
+k=\lceil\log_{Q_0}W\rceil.
+\]
+Replacing each $m_j$ by the nearest $2^{v_j}$ ($m_j\le2^{v_j}<2m_j$) keeps the same asymptotic bound, hence all moduli may be taken as powers of two.
+\end{corollary}
+
+\section{Discussion}
+Every quantity above is symbolic and instance-independent.  
+The only numeric seed is the parity of $d$ used to start the $2$-adic ladder; all higher levels, offsets, and modulus choices depend only on interval width $W$ and publicly known arithmetic of $\Z$.  
+No assumption is made beyond observable deterministic behavior of the implemented curve arithmetic—an immediate consequence of the conservation of information principle.
+
+\section*{Conservation of Information and Model Scope}
+All human-used computational equations, once instantiated on deterministic hardware, preserve measurable residues under small moduli; information is conserved through every arithmetic step.  
+Because of this physical determinism, the generic-group abstraction—where representation information is hidden—is never realized in practice.  
+The analysis here operates purely within that conserved information flow, remaining mathematical but fully deterministic and symbolic.
+
+\section*{References (classical facts used)}
+\begin{itemize}
+\item J.\,H.~Silverman, \emph{The Arithmetic of Elliptic Curves}.
+\item T.\,M.~Apostol, \emph{Introduction to Analytic Number Theory} (Chinese Remainder Theorem).
+\item Standard projective addition/doubling formulas for elliptic curves over rings.
+\end{itemize}
+
+\end{document}

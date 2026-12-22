@@ -1,0 +1,5 @@
+key,keys,repeated_keys,ambiguous_next_even_relative,ambiguous_next_even_direction,max_rel_mult,key_per_row
+v+oddrel,1414,684,412,412,67,0.17029989160544381
+v+oddrel+signG,1806,774,414,414,47,0.21751174274358664
+v+alpha_beta,2106,993,552,552,7,0.2536432614717572
+full_evenodd,2226,1062,561,561,5,0.2680958689630254

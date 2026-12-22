@@ -1,0 +1,94 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.82in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,tabularx,enumitem,microtype}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor}
+\definecolor{navy}{RGB}{17,44,82}
+\newtheorem{theorem}{Theorem}
+\title{Source-Interval Scaling of the Signed-Secant Prefix Filter\\\large Exact 17--28-bit Controls and a 256-bit Projection}
+\author{Causal Mathematics --- computational research supplement}
+\date{24 October 2026}
+\begin{document}
+\maketitle
+\vspace{-1.4em}
+\begin{abstract}
+The previously observed rejection percentages at 17, 18, and 19 bits do not decay by a fixed factor with each added subgroup bit. We identify an exceptional secant family whose source displacement is independent of the subgroup order, derive an exact quotient--remainder counting formula with cost proportional to the number of probes rather than the number of source-interval positions, and apply it to secp256k1. For a fixed 9,001-position interval, 16 dyadic strides, eight neighboring offsets and suffix width 512, the exact 256-bit rejection rate is 1,430/162,018 = 0.882618\% of incorrect candidate-prefix/target pairs. This persistent \emph{local} rejection rate does not establish efficient recovery over a full 256-bit scalar range.
+\end{abstract}
+\section{A source-displacement family that does not vanish}
+On the prime-order curve $y^2=x^3+7$, take the canonical source generator $S=[(n+1)/2]G$ and $H=[s]S$. For a proposed prefix $a$, $B=2^k$, and public target $P_\star=[d]S$, retain the public residual $R_a=P_\star-[aB]S$. Set $P=R_a+[t]S$ and $Q=P+H$. At an exact ordinate event $y(Q)=\varepsilon y(P)$, the verified cubic automorphism $\phi(x,y)=(\omega x,y)$ supplies $\lambda$ on the source orbit, and the unfinished residue $r$ satisfies
+\begin{equation}
+(\varepsilon\lambda^j-1)(r+t)=s+nq,\qquad q\in\mathbb Z,\quad 0\le r<n.\label{eq:event}
+\end{equation}
+There are five nontrivial types $(\varepsilon,j)$: two with $\varepsilon=1$ and three with $\varepsilon=-1$.
+
+In particular, for $(\varepsilon,j)=(-1,0)$ and \emph{even} $s$, the unique ordinary QR solution is
+\begin{equation}
+\boxed{\ r=n-\frac s2-t\ },\qquad
+\boxed{\ r+t+\frac s2=n\ }.\label{eq:near}
+\end{equation}
+This is a negative source displacement $-s/2-t$ relative to the proposed prefix base $aB$, irrespective of the size of $n$. If $d=aB-s/2-t$ belongs to the supplied source interval but $d$ does not belong to prefix $a$, the corresponding signed secant rejects that prefix. No proposed scalar suffix is enumerated. The event is exact and can equivalently be tested as a public point equality; it is a \emph{sparse known-offset test}, not a general scalar-inversion oracle.
+
+For 16 dyadic strides $s=1,2,4,\ldots,2^{15}$ and $t=0,\ldots,7$, 640 nominal event entries yield 623 distinct source residues on each examined prime-order $j=0,1,2$ automorphism control and on secp256k1; 103 of them belong to the order-independent family (\ref{eq:near}). For all 256 dyadic strides on secp256k1, there are 10,223 distinct residues, 2,023 of which belong to (\ref{eq:near}).
+
+\section{Endpoint-only exact exclusion count}
+Let $I=[\ell,u]\subseteq[1,n-1]$ and let $a_-=\lfloor\ell/B\rfloor$, $a_+=\lfloor u/B\rfloor$. Let $E\subseteq[0,n-1]$ be the exact set of event source remainders defined by (\ref{eq:event}) and the chosen stride/neighbor schedule. For each $r\in E$, a pair $(a,d)$ can be rejected only when
+\[
+d=aB+\delta,\qquad \delta\in\{r,r-n\},\qquad \ell\le d\le u,
+\]
+where $d$ belongs to a prefix other than $a$. Define
+\begin{equation}
+C(\delta)=\begin{cases}
+0,&0\le\delta<B,\\[2pt]
+\max\!\left(0,\min\!\left(a_+,\left\lfloor\frac{u-\delta}{B}\right\rfloor\right)
+-\max\!\left(a_-,\left\lceil\frac{\ell-\delta}{B}\right\rceil\right)+1\right),&\text{otherwise}.
+\end{cases}\label{eq:count}
+\end{equation}
+\begin{theorem}
+For an interval shorter than the subgroup order, the exact number of wrong candidate-prefix/target pairs excluded by this event test is
+\[
+\boxed{N_{\mathrm{reject}}=\sum_{r\in E}[C(r)+C(r-n)].}
+\]
+There are $N_{\mathrm{wrong}}=(a_+-a_-)(u-\ell+1)$ wrong candidate-prefix/target pairs. The formula uses $O(|E|)$ integer quotient--remainder and endpoint operations and does not enumerate the source interval.
+\end{theorem}
+\begin{proof}
+For fixed $a,d$, the integer $d-aB$ is strictly between $-n$ and $n$, so its canonical subgroup-order remainder $r$ determines exactly one of $r$ or $r-n$. The endpoint inequalities give the exact integer interval for $a$ in (\ref{eq:count}). A difference $0\le\delta<B$ means $d$ belongs to the candidate prefix and must not be called a rejection. No two distinct $r$ values count the same pair. Summing the disjoint candidate-pair counts proves the result.
+\end{proof}
+
+\section{Exact control comparison and secp256k1}
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}\toprule
+Prime-field bit length & Source interval & Wrong pairs & Excluded pairs & Excluded (\%)\\\midrule
+17 & $[1000,10000]$ & 162,018 & 2,318 & 1.4307\\
+18 & $[1000,10000]$ & 162,018 & 2,430 & 1.4998\\
+19 & $[1000,10000]$ & 162,018 & 1,614 & 0.9962\\
+20 & $[1000,10000]$ & 162,018 & 1,454 & 0.8974\\
+21--28 & $[1000,10000]$ & 162,018 & 1,430 & 0.8826\\
+256 & $[1000,10000]$ & 162,018 & 1,430 & 0.8826\\\midrule
+256 & $[1000,33000]$ & 1,024,032 & 3,008 & 0.2937\\\bottomrule
+\end{tabular}
+\end{center}
+The 21--28 row denotes eight separately evaluated prime-order curves, each with the displayed result. In the 256-bit, 9,001-position case, 975 distinct target positions (10.8321\%) admit at least one rejected wrong prefix, although only 1,430 of the 162,018 wrong prefix/target pairs are eliminated (0.8826\%). These percentages describe different populations and should not be conflated.
+
+\section{How wide can the 256-bit interval be?}
+The next table uses all 256 dyadic strides, $t=0,\ldots,7$, the interval $[1000,1000+2^h-1]$, and $B=2^{h-4}$ (roughly 16 candidate prefixes). The interval is varied while the prime-order curve remains secp256k1. Counts are exact, not fitted.
+\begin{center}
+\begin{tabular}{@{}rrr@{}}\toprule
+Interval width & Rejected wrong pairs & Rejected (\%)\\\midrule
+$2^9$ & 760 & 9.277344\\
+$2^{12}$ & 1,120 & 1.708984\\
+$2^{13}$ & 1,240 & 0.946045\\
+$2^{16}$ & 1,656 & 0.157928\\
+$2^{20}$ & 2,168 & 0.012922\\
+$2^{24}$ & 2,680 & 0.000998\\
+$2^{32}$ & 3,704 & 0.00000539\\\bottomrule
+\end{tabular}
+\end{center}
+The absolute exclusions grow approximately with the number of relevant dyadic offsets, while the possible wrong prefix/target pairs grow with source-interval width. The short-interval plateau is consequently real, but it is not a uniform percentage across arbitrary interval widths.
+
+For a full-range unknown 256-bit scalar, a fixed wrong prefix sees at most $623/n\approx 5.38\times10^{-75}$ event probability under a uniformly distributed source scalar using 16 strides. With all 256 strides, the bound is $10,223/n\approx8.83\times10^{-74}$. These are fractions, not percentage values. In the full scalar range, the exact wrong-pair counting formula yields essentially the same fractions. The fixed neighboring event family alone therefore does not show a general sub-square-root discrete-logarithm method.
+
+\section{Interpretation and next experiment}
+This test establishes a non-vanishing local negative-displacement event family. It reproduces the original 17--19-bit results, extends them to every usable 20--28-bit supplied control, and derives the exact secp256k1 rate. Direct public-point secant probes confirm example exclusions in intervals translated by $2^{128}$ and $2^{240}$, not only in the low source range.
+
+The next improvement must target \emph{adaptive} events selected from the retained $Lp/Up$ point-operation determinants, with a proved correlation between event-location coverage and public target data. Merely increasing a fixed table of exceptional offsets adds a finite number of known-point comparisons. The present calculation warrants using the filter as a rigorous local pruning component; it does not warrant extrapolating its local rejection percentage to the entire 256-bit scalar space.
+\end{document}

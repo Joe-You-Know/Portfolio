@@ -1,0 +1,153 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+
+\title{Paired-Orbit Parity Law for Cyclic Elliptic-Curve Subgroups}
+\author{}
+\date{}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newtheorem{definition}{Definition}
+
+\begin{document}
+
+\maketitle
+
+\section{Setup}
+
+Let \(E/\mathbb{F}_p\) be an elliptic curve and let \(G\) generate a cyclic subgroup of order \(n\).
+For \(d\in\mathbb{Z}/n\mathbb{Z}\), write
+\[
+P=dG.
+\]
+
+\section{Near-Factor Orbit Law}
+
+\begin{definition}[Near-factor decomposition]
+Let \(a,c,q\in\mathbb{Z}\) satisfy
+\[
+n-c=aq.
+\]
+\end{definition}
+
+\begin{definition}[Window coordinates]
+Write an orbit position \(t\) as
+\[
+t=mq+r,\qquad 0\le r<q.
+\]
+\end{definition}
+
+\begin{theorem}[Orbit placement law]
+In the \(aG\)-orbit, the point at position \(t=mq+r\) has original \(G\)-scalar
+\[
+\boxed{s\equiv ar-cm\pmod n.}
+\]
+\end{theorem}
+
+\begin{proof}
+\[
+at=a(mq+r)=amq+ar.
+\]
+Since \(aq=n-c\),
+\[
+amq=m(n-c)=mn-cm.
+\]
+Therefore
+\[
+at=mn+(ar-cm)\equiv ar-cm\pmod n.
+\]
+\end{proof}
+
+\section{Exact Paired-Orbit Law}
+
+If \(q\mid(n-1)\), define
+\[
+A_q=\frac{n-1}{q}.
+\]
+Then \(n-1=A_q q\), so \(c=1\) and the placement law becomes
+\[
+\boxed{s\equiv A_qr-m\pmod n,\qquad 0\le r<q.}
+\]
+
+Thus the \(A_qG\)-orbit has exact windows of size \(q\).
+
+\section{Small-Prime Guarantee}
+
+\begin{theorem}[Nearby divisibility guarantee]
+If \(n>3\) is prime, then \(n\not\equiv0\pmod3\). Therefore exactly one of
+\[
+n-1,\qquad n-2
+\]
+is divisible by \(3\).
+\end{theorem}
+
+\begin{proof}
+Since \(n>3\) is prime, \(n\) is not divisible by \(3\). Hence
+\[
+n\equiv1\pmod3
+\quad\text{or}\quad
+n\equiv2\pmod3.
+\]
+If \(n\equiv1\pmod3\), then \(3\mid(n-1)\). If \(n\equiv2\pmod3\), then \(3\mid(n-2)\).
+\end{proof}
+
+\section{Point-Only Anchor Metrics}
+
+For a public anchor \(A=aG\), define
+\[
+\Delta x_A=x(A)-x(P)\pmod p,
+\]
+\[
+\Delta y_A=y(A)-y(P)\pmod p.
+\]
+Then for fixed \(A\),
+\[
+x(P)=x(A)-\Delta x_A\pmod p,
+\]
+\[
+y(P)=y(A)-\Delta y_A\pmod p.
+\]
+Therefore
+\[
+\boxed{(\Delta x_A,\Delta y_A)\Longleftrightarrow P.}
+\]
+
+Since \(G\) generates a cyclic subgroup,
+\[
+\boxed{P\Longleftrightarrow d\pmod n.}
+\]
+
+\section{Parity Descent}
+
+Let \(Q=dG\). Since \(n\) is odd, \(2^{-1}\pmod n\) exists.
+
+If \(d\) is even, write \(d=2e\). Then
+\[
+2^{-1}Q=eG.
+\]
+
+If \(d\) is odd, write \(d=2e+1\). Then
+\[
+2^{-1}(Q-G)=eG.
+\]
+
+Thus
+\[
+\boxed{
+Q\mapsto
+\begin{cases}
+2^{-1}Q, & d\equiv0\pmod2,\\[4pt]
+2^{-1}(Q-G), & d\equiv1\pmod2,
+\end{cases}}
+\]
+recovers the next descent state.
+
+\section{Conclusion}
+
+The orbit law
+\[
+s\equiv ar-cm\pmod n
+\]
+is pure cyclic-group algebra. For prime subgroup orders \(n>3\), nearby factorizations are guaranteed to include small divisibility structure, such as a factor \(3\) in either \(n-1\) or \(n-2\). Paired or near-paired orbits convert that divisibility into exact small windows.
+
+\end{document}

@@ -1,0 +1,154 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=0.74in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=black}
+\setlength{\parskip}{0.25em}
+\setlength{\parindent}{0pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newcommand{\QR}{\operatorname{QR}}
+\newcommand{\Zer}[2]{0_{#1;#2}}
+\newcommand{\Ov}{\operatorname{Overlay}}
+\newcommand{\Append}{\operatorname{Append}}
+\title{A Native Successor for Source-Preserving Typed-Zero QR Histories\\\large Signed Remainder Transport, Lazy Indexed Refinement, and Oriented Secant Certificates}
+\author{Joseph Fredrickson\\Causal Mathematics --- constructive research note, version 7}
+\date{19 October 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The previous reversible QR partition rewrite used an explicit common-refinement witness and allowed future transport by decoding prior histories. This note derives a native successor that updates the oriented curve point, the first two retained integer quotient--remainder (QR) levels, and a persistent typed-zero proof graph without decoding old proof nodes or enumerating old source partitions. A symbolic overlay stores both QR extraction grammars and answers source-index questions by two local QR queries. The rule is verified on 2,400 neighboring secp256k1 steps, including 9,600 oriented $y$-producer certificates, 14,400 indexed-source probes, independent audits of the complete overlay sizes, and 128 ancestry-retaining detours. This establishes a native \emph{unbounded-provenance} successor, not a finite-state compression or a scalar inversion theorem.
+\end{abstract}
+
+\section{Constructive state and restricted domain}
+Fix the field size $p$, elliptic-curve generator $G=(g_x,g_y)$, and a known center $C=(x_C,y_C)$. Work with ordinary nonexceptional affine points $P_d=(x_d,y_d)$ and canonical integer representatives. A denominator $D_d$ is retained through the unique integer report
+\begin{equation}\label{eq:den}
+ x_C-x_d=t_dp+D_d,\qquad 0<D_d<p.
+\end{equation}
+Retain two QR levels, each with its quotient and remainder:
+\begin{equation}\label{eq:qr}
+ p=q_0D+r_0,\quad 0<r_0<D;\qquad D=q_1r_0+r_1,\quad 0\le r_1<r_0.
+\end{equation}
+The present implementation reports, rather than silently replaces, exceptional actions such as zero secant denominator or $r_0=0$; the following theorem concerns the displayed nonexceptional domain. Define
+\begin{equation}\label{eq:state}
+ \mathcal S_d=(P_d,D,q_0,r_0,q_1,r_1,\mathcal H_d),
+\end{equation}
+where $\mathcal H_d$ is a \emph{reference to} the prior rule-labelled typed-zero ancestry, not its flattened numerical projection. A closure $\Zer{N}{\Gamma}$ identifies source occurrences, extraction routes, multiplicities, and matching obligations; identical numerical zeros do not identify their $\Gamma$.
+
+\section{Native two-level quotient successor}
+Construct $P'=P+G=(x',y')$ via a retained secant. For $E$ the canonical representative of $g_x-x$, retain
+\begin{equation}\label{eq:sec}
+ Eu=1+ap,\quad L=(g_y-y)u,\qquad
+ L^2-x-g_x=Q_xp+x',\quad L(x-x')-y=Q_yp+y'.
+\end{equation}
+Obtain the canonical $D'$ from $x_C-x'=t'p+D'$ and define $\Delta=D'-D$. Unlike a fresh Euclidean evaluation of $p$ against $D'$, the next two quotient levels follow from the \emph{old} retained QR data.
+
+\begin{theorem}[Native signed-QR successor]\label{thm:successor}
+Suppose \eqref{eq:qr} holds and $0<D'<p$. Form
+\begin{align}
+ B_0&=r_0-q_0\Delta,  & B_0&=kD'+r_0', &0\le r_0'<D',\label{eq:b0}\\
+ q_0'&=q_0+k.\label{eq:q0}
+\end{align}
+If $r_0'>0$, set $A=1+q_0q_1$ and form
+\begin{align}
+ B_1&=r_1+A\Delta+q_1kD', & B_1&=\ell r_0'+r_1', &0\le r_1'<r_0',\label{eq:b1}\\
+ q_1'&=q_1+\ell.\label{eq:q1}
+\end{align}
+Then the new two-level QR equations hold exactly:
+\begin{equation}\label{eq:newqr}
+ \boxed{p=q_0'D'+r_0',\qquad D'=q_1'r_0'+r_1'.}
+\end{equation}
+No reevaluation of $p$ divided by $D'$ or of $D'$ divided by $r_0'$ is needed.
+\end{theorem}
+\begin{proof}
+By \eqref{eq:qr} and $D'=D+\Delta$,
+\[
+ p=q_0D'+(r_0-q_0\Delta)=q_0D'+B_0=(q_0+k)D'+r_0'.
+\]
+For the second level, the first result gives
+\[
+ r_0'-r_0=-q_0\Delta-kD'.
+\]
+Using $D=q_1r_0+r_1$, rearrange to obtain
+\[
+ D'-q_1r_0'=r_1+(1+q_0q_1)\Delta+q_1kD'=B_1.
+\]
+The signed QR of $B_1$ yields $D'=(q_1+\ell)r_0'+r_1'$. Uniqueness follows from the displayed canonical remainder bounds. This reasoning uses retained integer QR identities, not identification of distinct cancellation histories.
+\end{proof}
+
+\section{Native typed-zero source overlay}
+The root source is the fixed indexed interval $S=[0,p)$, containing $p$ distinct source positions. The two-level QR tuple $Q=(q_0,D,r_0,q_1,r_1)$ defines an \emph{extraction grammar} $\Pi_Q$ without an expanded list of interval leaves:
+\begin{enumerate}
+\item For $z\in S$, extract $z=iD+s$ with $0\le s<D$.
+\item If $i=q_0$, $z$ is in the outer $r_0$-tail, and its leaf ends at $p$.
+\item Otherwise extract $s=jr_0+t$, $0\le t<r_0$. If $j<q_1$, its path is $(i,j)$ and its leaf ends at $iD+(j+1)r_0$. If $j=q_1$, its path is the inner $r_1$-tail and its leaf ends at $(i+1)D$.
+\end{enumerate}
+Write $b_Q(z)$ for the next leaf boundary and $\gamma_Q(z)$ for its source-labelled extraction path. Given old and new grammars, define the lazy overlay response at $z$:
+\begin{equation}\label{eq:lazy}
+ \boxed{\Ov(Q,Q';z)=\bigl([z,b),\gamma_Q(z),\gamma_{Q'}(z)\bigr),\qquad
+ b=\min\{b_Q(z),b_{Q'}(z)\}.}
+\end{equation}
+It retains the same $p$ root positions on both sides. Repeatedly setting $z\leftarrow b$ reconstructs the exact old/new common refinement, but this iteration is \emph{not required} to advance to the next ECC state.
+
+\begin{proposition}[Lossless lazy refinement]
+For any two valid $Q,Q'$ over the same indexed $p$-source, the finite sequence of results from \eqref{eq:lazy} partitions $[0,p)$ exactly once and recovers both extraction paths at every source position. The symbolic descriptor $(Q,Q',\mathrm{rootID})$ suffices to answer any individual source-index correspondence query without expanding either complete partition.
+\end{proposition}
+\begin{proof}
+Each $z$ lies in exactly one old QR leaf and one new QR leaf. Their intersection starts at $z$ and runs until the smaller next boundary $b$. Both paths are constant over this interval. Inductively the next call starts at $b$, all intervals are nonempty and disjoint, and finite monotone advancement ends at $p$. Retaining $(\gamma_Q,\gamma_{Q'})$ permits independent recovery of either QR extraction path. No signed wall-balance term is thereby presumed to identify a primitive root occurrence.
+\end{proof}
+
+\section{Oriented source obligations and history successor}
+The secant's oriented $y$ producer in \eqref{eq:sec} supplies one rule-labelled certificate. With $\Delta=D'-D$, the geometric coordinate carry $c$ and vertical carry $\beta$ are retained through
+\begin{equation}\label{eq:carries}
+ \Delta+(x'-x)=cp,\qquad y+y'=\beta p+v,\qquad 0\le v<p.
+\end{equation}
+Then
+\begin{equation}\label{eq:y}
+ L\Delta=(Q_y+cL+\beta)p+v.
+\end{equation}
+Writing $J=Q_y+cL+\beta$ and $\epsilon=r_0'-r_0$, two additional signed balance certificates are
+\begin{align}
+ L(\epsilon+kD')+q_0v+q_0Jp&=0_{\Gamma_{y,0}},\label{eq:y0}\\
+ L(r_1'-r_1-q_1kD'+\ell r_0')-Av-AJp&=0_{\Gamma_{y,1}}.\label{eq:y1}
+\end{align}
+The subscripts signify retained derivation obligations, \emph{not} anonymous scalar zero or independently proved source-index pairings of every signed term.
+
+Define a \emph{native} history-extension constructor by
+\begin{equation}\label{eq:append}
+ \boxed{\mathcal H_{d+1}=\Append\bigl(\mathcal H_d,\;
+ \mathrm{Step}(Q,Q',\Ov(Q,Q';\cdot),P,P',\Gamma_x,\Gamma_y,\Gamma_{y,0},\Gamma_{y,1})\bigr).}
+\end{equation}
+The old history is a shared, opaque node reference. The new node stores the old/new QR grammars, local oriented point/secant data, derivation rule identifiers, and source-labelling policy. It can generate its own signed terms and counts from these parameters. Unlike the v6 decode--apply--encode construction, \eqref{eq:append} never calls a decoder of earlier history. It preserves ancestry by reference; querying an arbitrary ancestor still requires following the reference.
+
+An arbitrary $+G,-G$ detour that returns to the same oriented point appends two distinct nodes rather than identifying its history with the original point's history. Its two $y$-producer closures remain available as separate obligations.
+
+\section{Computational verification and limitations}
+The implementation was run on the existing twelve controlled secp256k1 consecutive-scalar sequences (200 $+G$ edges per run), with the known center $C=[2^{139}+2^{138}]G$. Only one initial QR seed per run is formed afresh; subsequent states use \eqref{eq:b0}--\eqref{eq:q1}. The independent audit compares to prior full source partitions and oriented certificates.
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Validation & Exact matches \\
+\midrule
+Native $+G$ state and both QR levels & $2400/2400$ \\
+Typed oriented $y$ certificates (four per edge) & $9600/9600$ \\
+Lossless regeneration of each local proof node & $2400/2400$ \\
+Two-level wall-correction reports & $2400/2400$ \\
+Indexed source queries (six per transition) & $14400/14400$ \\
+Expanded-overlay counts, \emph{independent audit only} & $2400/2400$ \\
+Retained $+G,-G$ detour ancestry & $128/128$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+Across all 2,400 edges, explicit common refinements would have contained $497{,}887$ intersection blocks; one edge required $101{,}460$. The native update instead retains two constant-length QR grammar descriptors and one local proof node per step. A straightforward JSON encoding of all $2{,}400$ self-reconstructible local nodes occupied $6{,}730{,}046$ bytes, excluding the fixed reconstruction-rule library; this is \emph{not} a controlled timing comparison or a measured byte-for-byte ratio against fully expanded source certificates.
+
+The native history graph grows with the number of actions. This work proves neither a finite cardinality of future-complete typed-zero histories nor a small state that forgets ancestry. Exceptional inverse or equal-coordinate transitions require separate retained status certificates. The $p$-source overlays have exact occurrence identity; oriented $y$ and wall closures have exact signed integer and rule provenance, but their signed lanes are not universally proven to represent identical primitive source occurrences. No scalar reconstruction or cryptographic break follows from the native successor.
+
+\section{Conclusion}
+There is a genuine native constructive transport law:
+\[
+ \boxed{(P,Q,\mathcal H)\xrightarrow{\;+G\;}\bigl(P',Q',\Append(\mathcal H,\mathrm{LocalWitness}(P,Q;P',Q'))\bigr)}
+\]
+where $Q'$ is obtained by two signed QR cross-cancellations and the source witness is a lazy indexed refinement, not an expanded prior history. Local future reports are generated without history decoding, while every prior typed-zero obligation remains recoverable through its persistent reference. The remaining problem is stronger: characterize any further algebraic identifications of these ancestry-aware witnesses that preserve all lawful future typed obligations, rather than merely their numerical values or point coordinates.
+\end{document}

@@ -1,0 +1,151 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.75in]{geometry}
+\linespread{0.965}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,longtable,hyperref,xcolor}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue}
+\emergencystretch=2em
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newcommand{\QR}{\operatorname{QR}}
+\newcommand{\poly}{\operatorname{poly}}
+\title{A Deterministic Bit-Cost Audit of Factorized Complementary-Norm Coefficient States\\[3pt]
+\large Linear Packing Removal, Certified Karatsuba Multiplication, Batched Quotient Inversion, and Complete Exceptional Charts}
+\author{Causal Mathematics --- technical research note}
+\date{October 23, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We reinstrument the integrated factorized source-polynomial engine to determine whether its remaining polynomial and quotient arithmetic supports a genuine sublinear bit-cost update, rather than only sublinear elliptic-point work. We isolate two previously hidden linear-in-width costs: nested baby/giant exception scans and repeated wide-integer divisions used to unpack polynomial products. A deterministic ordered index replaces the first; byte-aligned, single-pass Kronecker packing replaces the second. The packed multiplication is executed using an explicit three-product Karatsuba algorithm, giving a verifiable subquadratic bit-complexity bound independent of native big-integer multiplication choices. We batch independent nonzero inversions, eliminate unnecessary unit inversions, and maintain signed Laurent certificates at exceptional points. All revised routines agree with the earlier implementation, the direct polynomial oracle, and independent signed-chart reports in the tested cases. A worst-case bound is sublinear in the source width $L$ for fixed-bit-width fields and the usual scalable regime $b=\lceil\log_2 p\rceil=O(\log L)$. It is \emph{not} uniformly sublinear in $L$ for arbitrarily large field bit length $b$; an unconditional, unparameterized claim would violate input-reading costs. No discrete-logarithm inversion is claimed.
+\end{abstract}
+
+\section{Question and immutable source identities}
+Let $E_{b_0}:y^2=x^3+b_0$ be a nonsingular short-Weierstrass curve over the prime field $\mathbb F_p$ with odd prime-order generator $G$ of order $n$. In this paper $b=\lceil\log_2 p\rceil$ denotes the bit width, and $b_0$ denotes the curve constant. Set
+\[
+F_m(X)=\prod_{j=1}^{m}(X-x_{[j]G}),\qquad U_m=[m]G=(u_m,v_m),
+\quad K_m=-4v_m^2F'_m(u_m)^2.
+\]
+Every field projection is a retained integer division $Z=q p+r$, $0\le r<p$; each unit inverse is certified by $rv=1+qp$. For $8L<n$ and dyadic $L$, the source-atom-free circuit has the established identity
+\begin{equation}
+F_{2m}(X)=\operatorname{ExactQuotient}\!\left(
+ \operatorname{Norm}\left[\operatorname{HomogSub}(F_m)\right],
+ K_m(X-u_m)^{2m-1}\right).
+\label{eq:norm}
+\end{equation}
+The \texttt{ExactQuotient} node is justified by a proven zero polynomial remainder; it is not a unit-cost expanded-polynomial division. Its persistent state holds the prior circuit reference, new anchor and normalizer. The normalizer itself can be obtained without expansion:
+\begin{equation}
+K_{2m}=-4v_{2m}^{\,2}\left(\mathcal V_{2m-1}(G,G;u_{2m})\right)^2,
+\qquad
+\mathcal V_N(P,Q;a)=\prod_{j=0}^{N-1}(x_{P+[j]Q}-a).
+\label{eq:normfast}
+\end{equation}
+This is the factorized v44/v47 interface implemented and tested in the prior integrated run.
+
+\section{Two hidden costs and their deterministic removal}
+\subsection{Exceptional-block lookup}
+The original implementation searched every baby abscissa separately for each giant translation. For baby count $s\simeq\sqrt N$ and giant count $h\simeq\sqrt N$, this incurs $\Theta(sh)=\Theta(N)$ coordinate comparisons, even in regular charts. The revised evaluator stores two \emph{ordered} lists of baby points and baby abscissae, and uses binary search for equality tests. Its construction costs $O(s\log s)$ coordinate comparisons and its giant probes cost $O(h\log s)$. The implementation deliberately avoids hash-based expected-time claims.
+
+A candidate $A=(a,y_A)$ is used as a group point only if it passes the curve relation with an integer $p$-QR certificate. For a nonresidue input $a$ the synthetic $x$-only polynomial query is never submitted to the curve addition operator; root exceptions are impossible and the direct $x$-factor comparison remains valid.
+
+\subsection{Packed quotient extraction}
+A polynomial $A(X)=\sum_{i=0}^{r-1}a_iX^i$ is retained with canonical $0\le a_i<p$. For two polynomials of lengths $r,t$, set $d=\min(r,t)$ and choose a byte-aligned frame $w$ such that
+\begin{equation}
+w=8\left\lceil\frac{2b+\lceil\log_2(d+1)\rceil+2}{8}\right\rceil,
+\qquad B=2^w,
+\quad \operatorname{Pack}_B(A)=\sum_{i=0}^{r-1}a_iB^i.
+\label{eq:pack}
+\end{equation}
+The unreduced coefficient $c_k=\sum_{i+j=k}a_i b_j$ obeys $0\le c_k\le d(p-1)^2<B$. Thus
+\begin{equation}
+\operatorname{Pack}_B(A)\operatorname{Pack}_B(C)=\sum_k c_kB^k
+\end{equation}
+with \emph{no inter-lane carry}. The output bytes are decoded once, sequentially; each $c_k=q_kp+r_k$ is recorded or certified by its full quotient--remainder pair before the residue $r_k$ is retained as a field coefficient.
+
+The earlier loop repeatedly computed a quotient on an integer of successively decreasing length; over $\Theta(s)$ digits this may touch $\Theta(s^2w)$ bits. The revised code builds the packed inputs by linear byte writes, performs one large integer multiplication, converts its output to bytes once, and reads fixed-length slices. Framing and extraction each touch $O(sw)$ bits. A compact global packed-product witness supplies the source for the individual digit-QR certificates without storing an unnecessarily huge quotient at every extraction stage.
+
+\section{Explicit worst-case arithmetic, not a native-multiplier guess}
+In the test implementation large packed multiplications are performed using recursive Karatsuba:
+\begin{equation}
+xy=z_0+2^k(z_1-z_0-z_2)+2^{2k}z_2,\quad
+z_0=x_0y_0,\quad z_2=x_1y_1,\quad z_1=(x_0+x_1)(y_0+y_1).
+\end{equation}
+Inputs are split at $k=\lceil\max(\operatorname{bits}x,\operatorname{bits}y)/2\rceil$. Below a fixed 2,048-bit threshold, a native multiplication is charged by the conservative elementary schoolbook bound. A recursion on the larger operand width $W$ therefore satisfies $T(W)\le3T(\lceil W/2\rceil+1)+O(W)$, yielding
+\begin{equation}
+ M(W)=O\!\left(W^{\alpha}\right),\qquad \alpha=\log_2 3\approx1.584963.
+\label{eq:k}
+\end{equation}
+No assumption about the native Python multiplier's asymptotic implementation is used for the large packed product. Finite-field operations are bounded independently by schoolbook multiplication and long-division costs, and certified Euclidean inversion admits a conservative $O(b^3)$ bit bound. Batch inversion uses one certified inversion of the product of all nonzero denominators, plus a forward/backward multiplication pass. Since its incoming denominators have already been certified nonzero, this does not alter exceptional-chart semantics. For monic polynomial divisors, the inverse of the leading unit $1$ is the known exact QR unit certificate, and no Euclidean traversal is needed.
+
+\section{Exceptional charts and repair complexity}
+The evaluator carries an integer Laurent valuation $\nu$ and signed leading unit $u\in\mathbb F_p^\times$ through products, exact quotients, and power operations. At a translation hit, the local parameter $t=dx/(2y)$ yields a simple zero; the neutral point has the separately typed double pole of $x$. The pullback $P\mapsto-P$ reverses the parameter: a leading unit acquires $(-1)^\nu$. This parity correction is necessary at an odd signed valuation.
+
+\begin{lemma}[Bounded repair blocks for an admissible subgroup progression]
+Let $Q$ have prime order $n$ and $0<N<n$. For the baby/giant decomposition of the distinct points $P+[j]Q$, $0\le j<N$, each prescribed target $A,-A,O$ is met at most once. The denominator singularity $x_{P+[i]Q}=x_{[ks]Q}$ has at most two solutions in the complete disjoint baby/giant indexing, one for each point-equality sign. Consequently the exceptional repair set has bounded cardinality, with at most $O(s)$ direct factors per repaired block.
+\end{lemma}
+\noindent\emph{Reason.} Equality of abscissae means equality of points up to sign. In the cyclic subgroup, each sign gives an integer index relation. The quotient--remainder partition $j=ks+i$, $0\le i<s$ selects at most one permissible pair for each such relation because $0\le j<N<n$. The neutral endpoint has a separate chart. This argument assumes a nonidentity $Q$ in the stated prime-order subgroup and the declared, non-wrapping index interval.
+
+\section{Parameter-aware bit complexity}
+\begin{theorem}[Sublinear implicit-state bit-cost bound]
+Let $8L<n$, $L$ be a power of two, $s=\lceil\sqrt L\rceil$, and let $b=\lceil\log_2p\rceil$. The described deterministic circuit and vertical progression evaluator have a bit-cost upper bound of the form
+\begin{equation}
+\boxed{\displaystyle
+T(L,b)=O\!\left(\big[s(b+\log L)\big]^{\alpha}\log^2 L
+ +s\,b^3\log^2 L+s\,(b+\log L)\log^2 L\right),
+\qquad \alpha=\log_2 3.}
+\label{eq:main}
+\end{equation}
+The bound covers an implicit normalizer update and a complete signed v47 single-point norm query, not expansion of all $L+1$ coefficients. Its persistent high-level representation is $O(\log L)$ nodes and $O(b\log L)$ bits of anchor/normalizer labels; temporary multipoint arithmetic is larger. If $b=O(\log L)$ across a curve family, then
+\begin{equation}
+T(L,b)=O\!\left(L^{\alpha/2}\operatorname{polylog}L\right)
+ =O\!\left(L^{0.792482\ldots}\operatorname{polylog}L\right)=o(L).
+\label{eq:sub}
+\end{equation}
+\end{theorem}
+\begin{proof}[Proof outline]
+Each vertical progression uses $O(s)$ point constructions, a balanced product of $O(s)$ bounded-degree quadratic-algebra factors, and an $O(s)$-point remainder-tree evaluation of $O(s)$-degree public coefficient polynomials. Kronecker packing gives integer operands of $O(s(b+\log s))$ bits; Karatsuba and Newton quotient/remainder trees bound the polynomial stage by the first term of (\ref{eq:main}). There are $O(s)$ certified curve and field operations, each bounded conservatively in $b$, and ordered exception comparisons contribute $O(s\log s\,b)$. The lemma controls direct exceptional repair. Normalizers across dyadic depths cost the geometric sum of $T(L/2^j,b)$; the full cross-scale correction contains a geometrically decreasing set of progression lengths, with additional logarithmic multiplicity already allowed in (\ref{eq:main}). No expanded coefficient array is constructed. Under $b=O(\log L)$, the leading exponent $\alpha/2<1$; all other factors are logarithmic or square-root order.
+\end{proof}
+
+\paragraph{Exact limitation.} Equation (\ref{eq:main}) is an unconditional \emph{two-parameter} upper bound under the stated algebraic input conditions and explicit algorithms. A claim $T(L,b)=o(L)$ uniformly for every $b$ is false: if $b\ge L^2$, reading a single field coordinate already takes $\Omega(b)>L$ bit work. An unconditional sublinear result for expanded coefficient output is also impossible because writing $L+1$ field coefficients costs $\Omega(Lb)$ bits. A fixed secp256k1 curve has fixed finite $n$, so (\ref{eq:sub}) is interpreted as a uniform family statement, not an asymptotic limit internal to a single fixed group.
+
+\section{Replayed experiments}
+The updated deterministic evaluator was compared against the original October 23 implementation on four independent curve configurations (17, 18, 19 and 256 field bits). The work uses known scalar labels only to construct independent public-point fixtures and to compute offline truth; online evaluators do not receive query scalar labels. The following numbers are \emph{single Python runs}, not cycle-accurate bit-operation measurements.
+
+\begin{center}
+\small
+\begin{tabular}{rrrrrr}
+\toprule
+$L$ & secp state prep (s)& secp public query (s)& point calls & field QR cuts & metered bit-cost proxy\\
+\midrule
+128   &0.047&0.022&97  &10,354&1.216 billion\\
+512   &0.158&0.069&184 &36,107&3.246 billion\\
+2,048 &0.394&0.151&362 &78,378&9.621 billion\\
+8,192 &0.927&0.343&668 &167,216&28.075 billion\\
+16,384&1.426&0.458&1,045&206,147&47.245 billion\\
+\bottomrule
+\end{tabular}
+\end{center}
+The bit-cost proxy charges counted Karatsuba base products and split/join work, field quotient divisions, scalar multiplications, field additions, byte packing and an extra conservative coefficient for Euclidean back-substitution. It is a model trace of elementary-bit work, \emph{not} a hardware instruction counter or a certified tight upper constant. Its scaling is consistent with, but does not prove, the asymptotic theorem. For one original-versus-optimized A/B run at secp256k1 width 8,192, public query wall time decreased from 0.586 seconds to 0.332 seconds and state preparation from 1.363 seconds to 0.937 seconds (different run, before the final unit-division optimization).
+
+\begin{center}
+\small
+\begin{tabular}{rrrr}
+\toprule
+Full signed norm source width $L$ & v47 query (s)& point calls & field QR cuts\\
+\midrule
+128&0.236&1,298&90,849\\
+512&0.726&2,496&335,378\\
+2,048&1.660&4,782&832,306\\
+8,192&3.947&8,966&1,901,745\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Further tests: 360 new signed-chart/nonresidue checks passed; 66 independent integer-multiplier comparisons passed; 10 complete naïve convolution comparisons and 96 additional polynomial-evaluation checks passed. A signed root at $P=[9001]G$, $L=8192$ on secp256k1 was tested against the independent leading-unit product, returning valuation $+1$ and the correct unit. The complete regular v47 query at that width matched direct product evaluation. All recorded checks passed. These tests establish implementation agreement, not themselves an asymptotic proof.
+
+\section{Interpretation and next boundary}
+\textbf{Positive result.} The formerly linear exception scanning and packed-quotient copying are eliminated. The remaining polynomial arithmetic is now given an explicit deterministic Karatsuba/Euclidean worst-case analysis. Hence the \emph{implicit} coefficient-state update, its normalizer and a complete point query have sublinear bit complexity in $L$ for fixed-width fields and for prime-order curve families with $b=O(\log L)$, without heuristic cancellation assumptions. 
+
+\textbf{Non-claims.} There is no unconditional $o(L)$ bit bound uniform in arbitrarily large $b$; no sublinear full expanded coefficient output; no scalar recovery; no full-order elliptic-curve discrete-logarithm algorithm; and no proof that Python runtime must empirically follow the asymptotic exponent at modest $L$. The remaining engineering target is a tighter native multipoint kernel (including projective/batch-affine point generation) and stable reproducible measurements over more curve widths.
+
+\paragraph{Reproducibility.} The accompanying archive includes the original integrated Python engine, its optimized deterministic replacement, independent multiplication and signed-chart audits, a full-norm scaling replay, and raw JSON output. Run on Windows using \texttt{py} from the archive root. Source papers: \emph{Coefficient-Only Complementary-Norm Doubling} (Oct. 22), \emph{Factorized Complementary-Norm Circuits} (Oct. 22), \emph{Fast Normalizer Addendum} (Oct. 23), and \emph{Integrated Sublinear Execution} (Oct. 23).
+\end{document}

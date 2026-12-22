@@ -1,0 +1,941 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,longtable,array}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+\setlist[itemize]{topsep=3pt,itemsep=2pt}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt}
+
+\newtheorem{definition}{Definition}
+\newtheorem{principle}{Principle}
+\newtheorem{assumption}{Assumption}
+\newtheorem{theorem}{Theorem}
+\newtheorem{remark}{Remark}
+
+\lstset{
+  basicstyle=\ttfamily\small,
+  breaklines=true,
+  columns=fullflexible,
+  frame=single,
+  xleftmargin=0.5em,
+  xrightmargin=0.5em
+}
+
+\title{Observable-Indexed Elliptic-Curve Security under Constructive Algebra:\\
+Scalar-Orbit Phase Recovery, Delayed Branch Completion, Projection-Metric Rupture, and Deterministic Nonce Transcripts}
+\author{Joseph Fredrickson\\Independent Researcher\\Orem, Utah, USA\\\texttt{josephfredrickson@live.com}}
+\date{Draft v0.3 --- \today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Elliptic-curve security is usually stated as the hardness of recovering a scalar $d$ from a public point $Q=dG$. This paper reformulates that statement under Primitive Constructive Algebra (PCA). In PCA, the completed coordinate point $(x,y)$ is not treated as the primitive object. It is a reporting completion of a generator-indexed constructive orbit. On a short-Weierstrass curve $E:y^2=x^3+ax+b$, the $y$-coordinate is a delayed branch witness satisfying $y=\pm\sqrt{x^3+ax+b}$; it is not an independent constructive coordinate. The scalar orbit can therefore be studied through the folded $x$-projection $d\mapsto x_d$ and through a second-order generator-seeded recurrence. Doubling becomes a first-order $x$-law, generator addition becomes a second-order $x$-law, and the scalar becomes the phase of a closed recurrence cycle. This yields an observable-indexed security assumption: for a declared observable $O$ of the constructive orbit state $s_d$, recovering the phase $d$ from $O(s_d)$ is computationally infeasible.
+
+Draft v0.2 added the transition non-equivalence law: the projected operator $+G$ may be the same at every scalar step, but its constructive transition ledger is generally different at every phase. Draft v0.3 adds deterministic nonce-production ledgers. In RFC6979-style signing, the nonce is not primitive randomness; it is the accepted projected report of a deterministic HMAC/SHA construction transcript. For fixed message digest $z$ and scalar families $d_0+j$ or $d_0+2^{32}+j$, every HMAC/SHA round has deterministic message-schedule lanes, modular-addition carry lanes, state-update lanes, and accept/reject boundary events. Digest-only or signature-only observation may collapse that ledger, but the forward constructive transcript remains computable from the declared input. A toy HMAC-like ECDSA demonstration over $E/\mathbb F_{97}: y^2=x^3+7$ illustrates the principle with an explicit round ledger and phase-family table. The paper does not claim a practical attack on standard ECC or RFC6979. It defines the constructive security assumption that must be evaluated when recurrence, branch, denominator, quotient-lane, nonce-transcript, timing, or other ledger information is preserved rather than collapsed.
+\end{abstract}
+
+\tableofcontents
+
+\section{Introduction}
+Elliptic-curve cryptography is commonly introduced through the map
+\[
+Q=dG,
+\]
+where $G$ is a public generator, $d$ is a private scalar, and $Q$ is a public point. The standard security assumption is that recovering $d$ from $G$ and $Q$ is computationally infeasible.
+
+This statement is correct inside its usual projection grammar, but it hides a foundational choice: the coordinate point $Q=(x_Q,y_Q)$ is treated as the object of security. Primitive Constructive Algebra asks a prior question: what constructive process produced the reported point?
+
+The constructive object is not an isolated coordinate pair. It is the generator-indexed orbit
+\[
+G,2G,3G,\ldots,dG,\ldots,
+\]
+together with whatever branch, boundary, denominator, quotient-lane, timing, recurrence, nonce-production, or implementation information is preserved by the system under study. The point is a report of this process.
+
+The central claim of this paper is therefore not that elliptic-curve cryptography is broken. The claim is that the security assumption must be stated relative to the observable being allowed. A generic opaque group label, a completed point, an $x$-only projection, a denominator transcript, an implementation timing trace, and a deterministic nonce-production transcript are different observables. They may support different hardness statements.
+
+We call this the \emph{observable-indexed constructive ECC security assumption}.
+
+\section{Scope and Non-Claims}
+The following limitations are essential.
+\begin{enumerate}[label=NC\arabic*.]
+\item This paper does not claim a practical attack on elliptic-curve cryptography.
+\item This paper does not claim that standard elliptic-curve group-law calculations are invalid.
+\item This paper does not claim that classical ECDLP, Pollard-rho analysis, or generic group reasoning is false within its declared model.
+\item This paper does not claim that every implementation exposes denominator, timing, quotient-lane, nonce-transcript, or recurrence ledgers.
+\item This paper claims only that ECC hardness is not a projection-free statement. It depends on the observable through which the constructive orbit is accessed.
+\item This paper does not claim that SHA256 or HMAC digests are efficiently invertible. It claims that a forward evaluator can retain the constructive transcript that digest-only observation discards.
+\item The toy HMAC-like ECDSA demonstration in Section~\ref{sec:toy-hmac} is not a cryptographic construction. It is a minimal round-ledger model for demonstrating the PCA distinction between a transcript and its projected report.
+\end{enumerate}
+The goal is to define the security assumption under constructive algebra before discussing algorithms that might exploit or fail to exploit it.
+
+\section{Classical Projected ECC Security}
+Let $E/\mathbb F_p$ be an elliptic curve and let $G\in E(\mathbb F_p)$ have order $n$. The classical discrete logarithm problem is:
+\[
+\text{given }G\text{ and }Q=dG,\text{ recover }d\pmod n.
+\]
+In this formulation, the public point is the primitive datum. Depending on the representation, the point may be given as
+\[
+Q=(x_Q,y_Q),
+\]
+or as a compressed point consisting of $x_Q$ plus one branch bit.
+
+\begin{assumption}[Classical ECDLP]
+Given $G$ and $Q=dG$, recovering $d\in\mathbb Z/n\mathbb Z$ is computationally infeasible for the chosen curve, representation, and adversarial model.
+\end{assumption}
+
+Generic group reasoning strengthens the abstraction by replacing the visible coordinate point with an opaque group label. In that setting, the attacker can use group operations and equality tests but cannot inspect coordinate structure.
+
+\begin{assumption}[Opaque-label generic group form]
+The observable associated with $dG$ is an opaque label whose only usable structure is group equality and the allowed group operations.
+\end{assumption}
+
+This paper treats these as valid model assumptions, not as primitive facts. PCA asks what changes when the observable is not opaque and when the coordinate point is understood as a projection of a constructive orbit.
+
+\section{Constructive ECC Primitive}
+Let
+\[
+E:y^2=f(x)=x^3+ax+b
+\]
+be a short-Weierstrass curve over $\mathbb F_p$, with $p>3$ and nonsingular discriminant. Let $G$ have order $n$, and define
+\[
+P_d=dG=(x_d,y_d).
+\]
+
+\begin{definition}[Generator orbit]
+The generator orbit is the cyclic sequence
+\[
+O_G=\{P_d=dG:d\in\mathbb Z/n\mathbb Z\}.
+\]
+The scalar $d$ is the phase index of $P_d$ on this orbit.
+\end{definition}
+
+\begin{definition}[Completed point report]
+The affine coordinate pair
+\[
+P_d=(x_d,y_d)
+\]
+is the completed point report of the orbit state at phase $d$.
+\end{definition}
+
+\begin{principle}[Point as report]
+In a constructive treatment, the point $P_d=(x_d,y_d)$ is not automatically the primitive object. It is a report of the generator-indexed construction that produced it.
+\end{principle}
+
+This distinction matters because the scalar orbit has an adjacency structure that the coordinate report may visually destroy.
+
+\section{Delayed Branch Completion}
+On a short-Weierstrass curve,
+\[
+y^2=f(x)=x^3+ax+b.
+\]
+Thus a valid $x$-coordinate does not require an independent $y$-coordinate. It requires the value $f(x)$ to be a quadratic residue, together with a branch choice.
+
+\begin{definition}[Branch witness]
+Let $x\in\mathbb F_p$. If $f(x)$ is a quadratic residue, a branch witness for $x$ is a choice
+\[
+\sigma\in\{+,-\}
+\]
+such that
+\[
+y=\sigma\sqrt{f(x)}.
+\]
+The completed point is
+\[
+P_x^\sigma=(x,\sigma\sqrt{f(x)}).
+\]
+\end{definition}
+
+\begin{principle}[Delayed branch completion]
+The $y$-coordinate is a branch witness of $x$-admissibility. It may be reconstructed when full point completion is required, rather than treated as an independent constructive coordinate at every step.
+\end{principle}
+
+The constructive dependency is
+\[
+d\longmapsto dG\longmapsto x_d\longmapsto y_d=\pm\sqrt{f(x_d)}.
+\]
+
+\begin{remark}
+The phrase ``$y$ is the quadratic residue of $x$'' is understood precisely as follows: $f(x)$ must be a quadratic residue modulo $p$, and $y$ is one of its two square-root witnesses. The residue property belongs to $f(x)$; the branch witness is $y$.
+\end{remark}
+
+\section{Reflection Fold}
+Every non-neutral affine point satisfies
+\[
+-P=(x,-y).
+\]
+Therefore
+\[
+x(P)=x(-P).
+\]
+For the scalar orbit,
+\[
+P_{n-d}=-P_d,
+\]
+so
+\[
+x_{n-d}=x_d.
+\]
+
+\begin{principle}[Reflection fold]
+The $x$-projection folds the scalar orbit by the equivalence
+\[
+d\sim n-d.
+\]
+Thus the $x$-projection is generally two-to-one on non-neutral phases.
+\end{principle}
+
+This fold is not an error or a loss of algebraic validity. It identifies the role of the branch bit: branch completion distinguishes the two sides of the fold.
+
+\section{Projection-Metric Rupture}
+Elliptic-curve scalar multiplication has two very different notions of proximity.
+
+\begin{definition}[Orbit distance]
+For phases $a,b\in\mathbb Z/n\mathbb Z$, define the constructive orbit distance
+\[
+\delta_C(P_a,P_b)=\min(|a-b|,n-|a-b|).
+\]
+\end{definition}
+A one-step generator transition satisfies
+\[
+\delta_C(P_d,P_{d+1})=1.
+\]
+But the coordinate projection may send adjacent orbit states to field residues that appear far apart under any chosen integer lift. Thus
+\[
+\delta_C(P_a,P_b)\ll n
+\]
+does not imply coordinate closeness of $(x_a,y_a)$ and $(x_b,y_b)$.
+
+\begin{principle}[Projection-metric rupture]
+Small constructive orbit distance does not imply small coordinate displacement after projection. Coordinate scattering is therefore not evidence that the constructive orbit lacks adjacency or recurrence structure.
+\end{principle}
+
+\section{Constructive Point Laws}
+This section derives point laws in the $x$-projection with delayed branch completion.
+
+\subsection{Constructive doubling law}
+Let $P=(x,y)$ be a non-boundary point on $E:y^2=f(x)=x^3+ax+b$. The usual doubling slope is
+\[
+\lambda=\frac{3x^2+a}{2y}.
+\]
+The doubled $x$-coordinate is
+\[
+x_{2P}=\lambda^2-2x.
+\]
+Because only $\lambda^2$ is required, substitute $y^2=f(x)$:
+\[
+\lambda^2=\frac{(3x^2+a)^2}{4y^2}=\frac{(3x^2+a)^2}{4(x^3+ax+b)}.
+\]
+Therefore
+\[
+x_{2P}=\frac{(3x^2+a)^2}{4(x^3+ax+b)}-2x. \tag{1}
+\]
+Equivalently,
+\[
+x_{2P}=\frac{x^4-2ax^2-8bx+a^2}{4(x^3+ax+b)}. \tag{2}
+\]
+For secp256k1-form curves, $a=0$ and $b=7$, giving
+\[
+x_{2P}=\frac{x^4-56x}{4(x^3+7)}. \tag{3}
+\]
+
+\begin{theorem}[Doubling is an $x$-law]
+Away from the boundary $f(x)=0$, the $x$-coordinate of $2P$ is determined by $x(P)$ alone. The branch witness $y$ is not needed for the $x$-projection of doubling.
+\end{theorem}
+
+\begin{proof}
+The derivation above expresses $x_{2P}$ entirely as a rational function of $x$, $a$, and $b$ after substituting $y^2=f(x)$. Thus changing $y$ to $-y$ does not change $x_{2P}$.
+\end{proof}
+
+\subsection{Constructive addition pair law}
+Let $P=(x_P,y_P)$ and $Q=(x_Q,y_Q)$ with $x_P\ne x_Q$. The usual addition formula gives
+\[
+x_{P+Q}=\left(\frac{y_Q-y_P}{x_Q-x_P}\right)^2-x_P-x_Q.
+\]
+Similarly,
+\[
+x_{P-Q}=\left(\frac{y_Q+y_P}{x_Q-x_P}\right)^2-x_P-x_Q.
+\]
+Adding these two equations yields
+\[
+x_{P+Q}+x_{P-Q}=\frac{(y_Q-y_P)^2+(y_Q+y_P)^2}{(x_Q-x_P)^2}-2x_P-2x_Q.
+\]
+The numerator simplifies to $2y_P^2+2y_Q^2$. Substitute $y_P^2=f(x_P)$ and $y_Q^2=f(x_Q)$:
+\[
+x_{P+Q}+x_{P-Q}=\frac{2(f(x_P)+f(x_Q))}{(x_Q-x_P)^2}-2(x_P+x_Q). \tag{4}
+\]
+Thus
+\[
+x_{P+Q}=\frac{2(f(x_P)+f(x_Q))}{(x_Q-x_P)^2}-2(x_P+x_Q)-x_{P-Q}. \tag{5}
+\]
+
+\begin{theorem}[Addition is a second-order $x$-law]
+Away from the boundary $x_P=x_Q$, the pair of neighboring $x$-states $x_{P-Q}$ and $x_P$, together with the fixed $x_Q$, determines $x_{P+Q}$ without treating $y_P$ or $y_Q$ as independent coordinates.
+\end{theorem}
+
+\begin{proof}
+Equation (5) expresses $x_{P+Q}$ using only $x_P$, $x_Q$, $x_{P-Q}$, and the curve polynomial $f$.
+\end{proof}
+
+\subsection{Generator-orbit recurrence law}
+Set $P=P_d=dG$ and $Q=G$. Then $P+Q=P_{d+1}$ and $P-Q=P_{d-1}$. Equation (5) becomes
+\[
+x_{d+1}=\frac{2(f(x_d)+f(x_G))}{(x_G-x_d)^2}-2(x_d+x_G)-x_{d-1}\pmod p. \tag{6}
+\]
+For secp256k1-form curves, $f(x)=x^3+7$, so
+\[
+x_{d+1}=\frac{2(x_d^3+x_G^3+14)}{(x_G-x_d)^2}-2(x_d+x_G)-x_{d-1}\pmod p. \tag{7}
+\]
+
+\begin{definition}[Second-order orbit state]
+For non-boundary phases, define the second-order $x$-state
+\[
+s_d=(x_{d-1},x_d).
+\]
+\end{definition}
+
+\begin{definition}[Generator recurrence transition]
+The generator recurrence transition $T_G$ is
+\[
+T_G(s_d)=s_{d+1}=(x_d,x_{d+1}),
+\]
+where $x_{d+1}$ is given by (6).
+\end{definition}
+
+\begin{theorem}[Scalar multiplication as closed recurrence]
+Away from exceptional boundary events, the affine $x$-projection of the generator orbit is generated by the second-order recurrence (6). Since $G$ has finite order $n$, the recurrence is closed with period dividing $n$ after boundary completion is included.
+\end{theorem}
+
+\section{Boundary Events}
+The constructive point laws are rational laws and therefore carry explicit boundary conditions. For doubling, the denominator is $4f(x)$. If $f(x)=0$, then $y=0$ and $2P$ is the neutral element. For addition, the denominator is $(x_Q-x_P)^2$. If $x_P=x_Q$, then either $Q=P$ or $Q=-P$, and the operation moves to a doubling or neutral-boundary case.
+
+\begin{principle}[Boundary events are construction events]
+Exceptional denominator cases are not merely algebraic inconveniences. They mark changes in the constructive closure class of the point operation.
+\end{principle}
+
+\section{Transition Non-Equivalence and Ratio Ledgers}
+The generator recurrence may be written symbolically as
+\[
+P_d\longmapsto P_{d+1}=P_d+G.
+\]
+At the scalar-index level this is a uniform increment $d\mapsto d+1$. However, the constructive transition event is generally not uniform. Each step has its own denominator, numerator, inverse lift, quotient transcript, slope lift, and coordinate-reduction lane.
+
+\begin{definition}[Generator transition event]
+For a non-boundary addition step $P_d\ne \pm G$, define
+\[
+T_d^{+G}:P_d\to P_{d+1}=P_d+G.
+\]
+Let
+\[
+D_d=x_G-x_d\pmod p,
+\qquad
+U_d=y_G-y_d\pmod p.
+\]
+Let $V_d\equiv D_d^{-1}\pmod p$. The inverse lift is the integer $m_d$ satisfying
+\[
+D_dV_d=1+m_dp. \tag{8}
+\]
+The slope product has a second quotient lane:
+\[
+U_dV_d=\lambda_d+\ell_dp,
+\qquad 0\le \lambda_d<p. \tag{9}
+\]
+The $x$-coordinate update has a third quotient lane:
+\[
+\lambda_d^2-x_d-x_G=x_{d+1}+L_dp,
+\qquad 0\le x_{d+1}<p. \tag{10}
+\]
+The constructive transition ledger is
+\[
+\Lambda(T_d^{+G})=(D_d,U_d,V_d,m_d,q_{\rm EEA}(D_d),\lambda_d,\ell_d,L_d,x_{d+1},\ldots).
+\]
+\end{definition}
+
+\begin{principle}[Transition non-equivalence]
+Equal projected operators do not imply equal constructive transition events. In particular,
+\[
+T_d^{+G}=_{\pi}T_e^{+G}
+\]
+because both project to the operation ``add $G$'', but generally
+\[
+T_d^{+G}\ne_{\Lambda}T_e^{+G}.
+\]
+The scalar update $d\mapsto d+1$ is a uniform index update, not a uniform constructive event.
+\end{principle}
+
+\subsection{Constructive ratios as normalized reports}
+In PCA, a ratio is not treated as a primitive fractional object below one. A ratio is a normalized report over completed integer quantities. Thus a transition ratio such as $D_d:p$ records the integer relation between the denominator size and the field boundary. It may later be reported as $D_d/p$, but the constructive object is the pair of integer contributions.
+
+The transition ledger supports exact ratio reports such as
+\[
+\rho_D(T_d)=D_d:p,
+\quad
+\rho_U(T_d)=U_d:p,
+\quad
+\rho_{UD}(T_d)=U_d:D_d,
+\]
+\[
+\rho_{\rm inv}(T_d)=m_d:V_d,
+\quad
+\rho_\lambda(T_d)=\lambda_d:\ell_dp,
+\quad
+\rho_X(T_d)=x_{d+1}:L_dp.
+\]
+The sign of $L_d$ and of the unreduced total in (10) is part of the ledger.
+
+\begin{definition}[Factor-overlap signature]
+For a generator-addition transition, define
+\[
+A_d=m_dp+1=D_dV_d,
+\qquad
+B_d=U_dV_d=\lambda_d+\ell_dp.
+\]
+The factor-overlap signature is
+\[
+\omega_d=\gcd(A_d,B_d). \tag{11}
+\]
+Equivalently, using integer representatives,
+\[
+\omega_d=V_d\gcd(D_d,U_d).
+\]
+\end{definition}
+
+\subsection{Small-coordinate behavior is not one behavior}
+A reported coordinate satisfying $x_{d+1}\ll p$ is not a single constructive event type. It is the residue part of
+\[
+\lambda_d^2-x_d-x_G=x_{d+1}+L_dp.
+\]
+A small $x_{d+1}$ may arise from a small raw total, from a large positive raw total with many field-boundary crossings, or from a negative raw total lifted into the residue interval.
+
+\begin{principle}[Small report, multiple constructions]
+The condition $x\ll p$ is a projected report. Constructively, it must be refined by the lane identity $x_{\rm raw}=x+Lp$, the inverse-lift identity $DV=1+mp$, the slope-lift identity $UV=\lambda+\ell p$, and the factor-overlap relation between $mp+1$ and $UV$.
+\end{principle}
+
+\subsection{Toy transition ledgers over $E/\mathbb F_{97}:y^2=x^3+7$}
+On the toy curve used in this paper, let $G=(96,54)$ and $p=97$. The first transitions already show non-equivalence. The first row is the doubling transition $G\to 2G$; the remaining rows are generator-addition transitions.
+
+\begin{center}
+\begin{tabular}{c c r r r r r r r r r}
+\toprule
+$d$ & op & $D$ & $U$ & $V$ & $m$ & $\lambda$ & $\ell$ & $x_{next}$ & $L$ & $\omega$\\
+\midrule
+1 & dbl & 11 & 3 & 53 & 6 & 62 & 1 & 63 & 37 & 53\\
+2 & $+G$ & 33 & 2 & 50 & 17 & 3 & 1 & 44 & -2 & 50\\
+3 & $+G$ & 52 & 49 & 28 & 15 & 14 & 14 & 56 & 0 & 28\\
+4 & $+G$ & 40 & 33 & 17 & 7 & 76 & 5 & 95 & 57 & 17\\
+5 & $+G$ & 1 & 32 & 1 & 0 & 32 & 0 & 57 & 8 & 1\\
+6 & $+G$ & 39 & 24 & 5 & 2 & 23 & 1 & 85 & 3 & 15\\
+7 & $+G$ & 11 & 49 & 53 & 6 & 75 & 26 & 12 & 56 & 53\\
+8 & $+G$ & 84 & 16 & 82 & 71 & 51 & 13 & 68 & 25 & 328\\
+9 & $+G$ & 28 & 38 & 52 & 15 & 36 & 20 & 65 & 11 & 104\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Although rows 2 through 9 all project to the same schema $P_d\mapsto P_d+G$, their ledgers differ sharply. For example, the transition $2G\to 3G$ has $L=-2$, so the reported coordinate $x_3=44$ is obtained from a negative raw total,
+\[
+\lambda^2-x_2-x_G=-150=44-2\cdot 97.
+\]
+By contrast, the transition $3G\to 4G$ has $L=0$, so the coordinate is produced without a field-boundary crossing:
+\[
+\lambda^2-x_3-x_G=56.
+\]
+Both are ordinary additions by $G$, but they are not the same constructive event.
+
+\begin{theorem}[Ratio-ledger refinement]
+Let $T_d^{+G}$ and $T_e^{+G}$ be two non-boundary generator-addition transitions. Equality of projected operation schemas,
+\[
+T_d^{+G}=_{\pi}T_e^{+G},
+\]
+does not imply equality of transition ratio ledgers,
+\[
+(\rho_{UD},\rho_{\rm inv},\rho_\lambda,\rho_X,\omega,\operatorname{sgn}L)_d
+=
+(\rho_{UD},\rho_{\rm inv},\rho_\lambda,\rho_X,\omega,\operatorname{sgn}L)_e.
+\]
+Consequently, the orbit transition sequence admits constructive categories that are invisible to the projected group-law notation.
+\end{theorem}
+
+\subsection{Security meaning}
+Transition non-equivalence strengthens the observable-indexed security assumption. The completed point $P_d$ is not only a projection of the orbit phase. It is also the endpoint of a sequence of non-equivalent transition ledgers:
+\[
+\Lambda(T_0),\Lambda(T_1),\ldots,\Lambda(T_{d-1}).
+\]
+A constructive security claim must therefore specify whether these transition categories are collapsed, observable, bounded, or reconstructable.
+
+\section{Deterministic Nonce Production as a Constructive Transcript}\label{sec:nonce}
+The preceding sections concern the scalar-to-point map. ECDSA also uses a nonce. In deterministic signing schemes such as RFC6979, the nonce is not an external random draw. It is produced by a deterministic construction from the private scalar and the message hash. PCA therefore treats the nonce as a projected report of a nonce-production transcript.
+
+Let $n$ be the order of $G$, let $d\in[1,n-1]$ be the signing scalar, and let $z$ be the message digest report reduced as required by the signing scheme. RFC6979-style signing first constructs seed material from
+\[
+\operatorname{int2octets}(d)\quad\text{and}\quad \operatorname{bits2octets}(z).
+\]
+The HMAC/SHA state updates then deterministically generate candidate nonce material until a candidate satisfies the range condition
+\[
+1\le k<n.
+\]
+
+\begin{definition}[Deterministic nonce transcript]
+For fixed $d$ and $z$, define
+\[
+\Lambda_{\rm nonce}(d,z)
+=
+(A(d,z),K_0,V_0,K_1,V_1,\ldots,T_1,T_2,\ldots,c_1,c_2,\ldots),
+\]
+where $A(d,z)$ is the scalar-message seed, $K_i,V_i$ are deterministic HMAC-DRBG states, $T_i$ are emitted candidate bitstrings, and $c_i$ are candidate integer reports. The accepted deterministic nonce is
+\[
+k(d,z)=\pi_n(\Lambda_{\rm nonce}(d,z)),
+\]
+the first candidate satisfying $1\le c_i<n$.
+\end{definition}
+
+\begin{principle}[Nonce as report]
+In PCA, deterministic nonce output is not primitive randomness. It is the accepted projected report of a deterministic construction transcript.
+\end{principle}
+
+Thus
+\[
+k(d,z)=k(d',z')\not\Rightarrow \Lambda_{\rm nonce}(d,z)=\Lambda_{\rm nonce}(d',z').
+\]
+Equality of projected nonce reports does not imply equality of nonce-production constructions.
+
+\subsection{Scalar phase lanes}
+Fix a lane width $w$, especially $w=32$, and decompose a scalar as
+\[
+d=a2^w+b,
+\qquad 0\le b<2^w.
+\]
+The pair $(a,b)$ is the scalar phase-lane decomposition of $d$. Incrementing the scalar by $1$ and incrementing it by $2^w+1$ are not unrelated samples. They are fixed constructive transports:
+\[
+d+1=a2^w+(b+1),
+\]
+unless $b=2^w-1$, in which case a carry event occurs. Likewise,
+\[
+d+2^w+1=(a+1)2^w+(b+1),
+\]
+with the same low-lane tick and a fixed high-lane transport.
+
+For fixed $z$, define a phase family
+\[
+d_j=d_0+j,
+\qquad 1\le j\le 2^{33}.
+\]
+This window covers two full $2^{32}$ low-lane cycles. The shifted subfamilies
+\[
+d_j=d_0+j,
+\qquad
+d'_j=d_0+2^{32}+j
+\]
+share the same low-lane progression and differ by a fixed high-lane transport.
+
+\subsection{Round-indexed HMAC/SHA construction}
+HMAC has the schematic form
+\[
+\operatorname{HMAC}_K(M)=H((K\oplus\operatorname{opad})\|H((K\oplus\operatorname{ipad})\|M)),
+\]
+where $H$ is SHA256 in RFC6979. Each HMAC call has an inner SHA transcript and an outer SHA transcript. Each SHA256 compression block has schedule words $W_0,\ldots,W_{63}$ and state words $(A_t,B_t,C_t,D_t,E_t,F_t,G_t,H_t)$.
+
+For $t\ge 16$, SHA256 expands
+\[
+W_t=\sigma_1(W_{t-2})+W_{t-7}+\sigma_0(W_{t-15})+W_{t-16}\pmod{2^{32}}.
+\]
+Constructively this is a quotient-lane identity
+\[
+\sigma_1(W_{t-2})+W_{t-7}+\sigma_0(W_{t-15})+W_{t-16}
+= W_t+2^{32}q_t^W.
+\]
+The SHA256 round terms are
+\[
+T_t^1=H_t+\Sigma_1(E_t)+\operatorname{Ch}(E_t,F_t,G_t)+K_t+W_t\pmod{2^{32}},
+\]
+\[
+T_t^2=\Sigma_0(A_t)+\operatorname{Maj}(A_t,B_t,C_t)\pmod{2^{32}}.
+\]
+PCA retains the quotient lanes:
+\[
+H_t+\Sigma_1(E_t)+\operatorname{Ch}(E_t,F_t,G_t)+K_t+W_t=T_t^1+2^{32}q_t^1,
+\]
+\[
+\Sigma_0(A_t)+\operatorname{Maj}(A_t,B_t,C_t)=T_t^2+2^{32}q_t^2.
+\]
+The state updates also carry lanes:
+\[
+T_t^1+T_t^2=A_{t+1}+2^{32}q_t^A,
+\]
+\[
+D_t+T_t^1=E_{t+1}+2^{32}q_t^E.
+\]
+
+\begin{definition}[SHA round ledger]
+A SHA-style round ledger is the tuple
+\[
+\Lambda_t^{\rm SHA}=(W_t,q_t^W,T_t^1,q_t^1,T_t^2,q_t^2,A_{t+1},q_t^A,E_{t+1},q_t^E)
+\]
+together with its rotation, choice, and majority dependencies.
+\end{definition}
+
+A full compression block has
+\[
+\Lambda_{\rm block}^{\rm SHA}=(\Lambda_0^{\rm SHA},\ldots,\Lambda_{63}^{\rm SHA}).
+\]
+A full HMAC call has inner and outer block ledgers. RFC6979 has a sequence of HMAC calls. Therefore, for fixed $z$,
+\[
+j\mapsto \Lambda_{\rm RFC6979}(d_0+j,z)
+\]
+is a deterministic construction family.
+
+\begin{principle}[Digest collapse versus constructive measure]
+SHA256 collapses its construction only when the observable is restricted to the digest report. The forward constructive transcript remains uniquely determined by the input block. Digest opacity is not absence of constructive measure; it is a choice of observable.
+\end{principle}
+
+This does not imply that a digest-only observer can invert SHA256. It means that a constructive analysis is allowed to retain the round ledger, carry lanes, message-schedule lanes, seed transport lanes, and accept/reject boundary event instead of pretending that the digest report is the primitive object.
+
+\subsection{ECDSA signature relation}
+ECDSA signing reports
+\[
+r=x(kG)\bmod n,
+\qquad
+s=k^{-1}(z+rd)\bmod n.
+\]
+Constructively, this has at least three ledgers:
+\begin{enumerate}
+\item the deterministic nonce transcript $\Lambda_{\rm nonce}(d,z)$ whose accepted report is $k$;
+\item the scalar-orbit or $x$-recurrence ledger for $kG$ whose projected report gives $r$;
+\item the modular inverse and multiplication lane
+\[
+k s=z+rd+qn.
+\]
+\end{enumerate}
+Thus the signature pair $(r,s)$ is a report of a composite construction. A signature-only observable may collapse it. A transcript-preserving observable does not.
+
+\section{Toy Deterministic-HMAC ECDSA Demonstration}\label{sec:toy-hmac}
+This section gives a small synthetic example demonstrating the principle. It is not a secure hash, not RFC6979, and not a cryptographic recommendation. It is a compact model in which every round ledger can be printed.
+
+Use the toy curve
+\[
+E/\mathbb F_{97}:y^2=x^3+7,
+\qquad
+G=(96,54),
+\qquad
+n=79.
+\]
+Fix message digest report $z=37$ and signing scalar $d=6$.
+
+\subsection{Toy compression and HMAC-like construction}
+The toy compression uses 16-bit words and eight rounds. Its state is $(A,B,C,D)$, initialized as
+\[
+(A,B,C,D)=(\mathtt{0x6a09},\mathtt{0xbb67},\mathtt{0x3c6e},\mathtt{0xa54f}).
+\]
+Given inputs $(w_0,w_1,\operatorname{tag})$, define
+\[
+W_0=w_0,
+\qquad W_1=w_1,
+\qquad W_2=\operatorname{tag},
+\qquad W_3=w_0\oplus w_1\oplus \operatorname{tag}.
+\]
+For $4\le t<8$,
+\[
+W_t=\operatorname{rotl}_5(W_{t-1})+W_{t-2}+\mathtt{0x9e37}+t\pmod{2^{16}}.
+\]
+For round $t$ let
+\[
+K_t=\mathtt{0x6a09}+t\cdot \mathtt{0x1111}\pmod{2^{16}}.
+\]
+Define
+\[
+T^1_t=D+\operatorname{rotl}_3(A)+\operatorname{Ch}(B,C,D)+W_t+K_t\pmod{2^{16}},
+\]
+\[
+T^2_t=\operatorname{rotl}_7(A)+\operatorname{Maj}(A,B,C)\pmod{2^{16}}.
+\]
+The update is
+\[
+A'=T^1_t+T^2_t\pmod{2^{16}},
+\qquad
+D'=C+T^1_t\pmod{2^{16}},
+\]
+with $B'=A$ and $C'=B$. Each displayed quotient $q$ is the carry quotient of the corresponding unreduced addition over $2^{16}$.
+
+The toy HMAC-like construction is
+\[
+I=\operatorname{compress}(z\oplus\mathtt{0x3636},d,\mathtt{0x1111}),
+\]
+\[
+O=\operatorname{compress}(z\oplus\mathtt{0x5c5c},I,\mathtt{0x2222}).
+\]
+The nonce report is
+\[
+k=1+(O\bmod (n-1)).
+\]
+
+\subsection{Single synthetic signature}
+For $z=37$ and $d=6$, the demonstration produces
+\[
+I=\mathtt{0xbdf0},
+\qquad
+O=\mathtt{0x1864},
+\qquad
+k=5.
+\]
+Then
+\[
+kG=(95,22),
+\qquad
+r=95\bmod 79=16,
+\]
+and
+\[
+s=k^{-1}(z+rd)\bmod 79=74.
+\]
+Thus the synthetic signature report is
+\[
+(r,s)=(16,74),
+\]
+with a successful toy verification.
+
+\subsection{Round ledger for the synthetic signature}
+\begin{longtable}{c c c c c c c c c c}
+\caption{Toy inner and outer round ledgers for $d=6,z=37$. All values are hexadecimal except quotients.}\label{tab:toy-rounds}\\
+\toprule
+part & $t$ & $W$ & $T^1$ & $q^1$ & $T^2$ & $q^2$ & $A'$ & $q^A$ & $D'$/$q^D$\\
+\midrule
+\endfirsthead
+\toprule
+part & $t$ & $W$ & $T^1$ & $q^1$ & $T^2$ & $q^2$ & $A'$ & $q^A$ & $D'$/$q^D$\\
+\midrule
+\endhead
+inner & 0 & 3613 & d224 & 1 & 3f24 & 0 & 1148 & 1 & 0e92/1\\
+inner & 1 & 0006 & 4285 & 1 & df51 & 0 & 21d6 & 1 & fdec/0\\
+inner & 2 & 1111 & 9685 & 2 & 0c58 & 1 & a2dd & 0 & 008e/1\\
+inner & 3 & 2704 & dd03 & 0 & 90ad & 0 & 6db0 & 1 & ee4b/0\\
+inner & 4 & 8fd0 & 06c1 & 3 & fa0a & 0 & 00cb & 1 & 2897/0\\
+inner & 5 & bf51 & ce35 & 1 & 8659 & 0 & 548e & 1 & 7112/1\\
+inner & 6 & 1844 & 6fc7 & 2 & 8bb4 & 0 & fb7b & 0 & dd77/0\\
+inner & 7 & 6612 & 8ae3 & 3 & 0ec8 & 1 & 99ab & 0 & 8bae/0\\
+outer & 0 & 5c79 & f88a & 1 & 3f24 & 0 & 37ae & 1 & 34f8/1\\
+outer & 1 & bdf0 & 6a64 & 2 & 124a & 1 & 7cae & 0 & 25cb/1\\
+outer & 2 & 2222 & dbd4 & 1 & d5ec & 0 & b1c0 & 1 & 45dd/1\\
+outer & 3 & c3ab & 6ac8 & 2 & 1606 & 1 & 80ce & 0 & a276/0\\
+outer & 4 & 35d5 & bfc2 & 1 & 180e & 1 & d7d0 & 0 & 3c70/1\\
+outer & 5 & 1c8d & 93d1 & 2 & 7a2b & 1 & 0dfc & 1 & 4591/1\\
+outer & 6 & 65b5 & 6c56 & 2 & 83e2 & 1 & f038 & 0 & ed24/0\\
+outer & 7 & 7177 & a7b2 & 3 & f270 & 0 & 9a22 & 1 & 7f82/1\\
+\bottomrule
+\end{longtable}
+
+The table is the constructive object that a digest-only report discards. The final nonce report $k=5$ is only the endpoint projection of this transcript.
+
+\subsection{Toy phase-family demonstration}
+To mirror the real $2^{32}$ lane shift in small scale, use toy lane width $2^5=32$. Fix $d_0=5$, $z=37$, and compare the families $d_0+j$ and $d_0+32+j$ for $1\le j\le 8$.
+
+\begin{center}
+\begin{tabular}{c r r r r r r r r r r r r}
+\toprule
+$j$ & $d$ & low & high & $k$ & $r$ & $s$ & $d'$ & low' & high' & $k'$ & $r'$ & $s'$\\
+\midrule
+1 & 0x6 & 0x6 & 0x0 & 0x5 & 0x10 & 0x4a & 0x26 & 0x6 & 0x1 & 0x28 & 0x5 & 0x3b\\
+2 & 0x7 & 0x7 & 0x0 & 0x28 & 0x5 & 0x41 & 0x27 & 0x7 & 0x1 & 0xe & 0x37 & 0x2b\\
+3 & 0x8 & 0x8 & 0x0 & 0x27 & 0x5 & 0x4 & 0x28 & 0x8 & 0x1 & 0x42 & 0x15 & 0x30\\
+4 & 0x9 & 0x9 & 0x0 & 0x12 & 0x43 & 0x12 & 0x29 & 0x9 & 0x1 & 0x43 & 0x4e & 0x35\\
+5 & 0xa & 0xa & 0x0 & 0x4e & 0x11 & 0x1e & 0x2a & 0xa & 0x1 & 0x7 & 0x6 & 0x1e\\
+6 & 0xb & 0xb & 0x0 & 0x2b & 0x48 & 0x2d & 0x2b & 0xb & 0x1 & 0x4e & 0x11 & 0x16\\
+7 & 0xc & 0xc & 0x0 & 0x1a & 0x35 & 0x23 & 0x2c & 0xc & 0x1 & 0x3a & 0x34 & 0x24\\
+8 & 0xd & 0xd & 0x0 & 0x42 & 0x15 & 0x2b & 0x2d & 0xd & 0x1 & 0x40 & 0x3d & 0x29\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The shifted family has the same low-lane tick and a fixed high-lane transport. The projected $(k,r,s)$ reports change in a hash-like way, but the forward transcript is still deterministic at every round. This is the PCA point: construction is not erased by projection. Only the chosen observable discards it.
+
+\section{Observable-Indexed Hardness}
+Let $S_G$ be the constructive state space of the generator recurrence. In the simplest $x$-recurrence model,
+\[
+S_G=\{s_d=(x_{d-1},x_d):d\in\mathbb Z/n\mathbb Z\},
+\]
+augmented by boundary states as needed.
+
+\begin{definition}[Phase map]
+The phase map is
+\[
+\Phi:S_G\to\mathbb Z/n\mathbb Z,
+\qquad
+\Phi(s_d)=d.
+\]
+\end{definition}
+
+\begin{definition}[Observable]
+An observable is a map $O:S_G\to Z$ that specifies what information about the constructive orbit state is available.
+\end{definition}
+
+Examples include
+\[
+O_{\rm point}(s_d)=P_d,
+\quad
+O_x(s_d)=x_d,
+\quad
+O_{\rm comp}(s_d)=(x_d,\sigma_d),
+\quad
+O_{\rm generic}(s_d)=\text{opaque label of }P_d,
+\]
+and richer ledgers such as
+\[
+O_\Lambda(s_d)=(x_d,\sigma_d,\partial_d,\tau_d,R_d,\Omega_d,\ldots).
+\]
+For signing systems, observables may also include deterministic nonce transcript coordinates:
+\[
+O_{\rm sig\mbox{-}ledger}(d,z)= (r,s,\Lambda_{\rm nonce}(d,z),\Lambda_{kG},\Lambda_{ks=z+rd}).
+\]
+
+\begin{definition}[Observable-indexed ECC hardness]
+For a curve-generator pair $(E,G)$ and an observable $O$, define constructive ECC hardness as
+\[
+H_{\rm CECC}(E,G,O)=\operatorname{Cost}\big(O(s_d)\mapsto d\big),
+\]
+where $d$ is the phase of the unknown generator-orbit state.
+\end{definition}
+
+\begin{assumption}[Constructive ECC security assumption]
+For the declared observable $O$, recovering $d$ from $G$ and $O(s_d)$ is computationally infeasible at the claimed security level.
+\end{assumption}
+
+Thus ECC security is not a projection-free property. It is indexed by what the observer receives or can reconstruct.
+
+\section{Effective Phase Support}
+For an observable $O:S_G\to Z$, define the observable fiber
+\[
+F_z=O^{-1}(z)=\{s_d\in S_G:O(s_d)=z\}.
+\]
+If phases are sampled uniformly from $\mathbb Z/n\mathbb Z$, the projected collision mass is
+\[
+\beta_O=\sum_{z\in Z}\left(\frac{|F_z|}{n}\right)^2.
+\]
+The effective observable support is
+\[
+N_{\rm eff}(O)=\frac{1}{\beta_O}=\frac{n^2}{\sum_z |F_z|^2}. \tag{12}
+\]
+
+\begin{theorem}[Observable support law]
+The effective projected phase support of the scalar orbit under observable $O$ is given by (12). It equals $n$ only when $O$ is injective on phases, up to negligible boundary exceptions.
+\end{theorem}
+
+For the $x$-only observable, the reflection fold gives approximately two phases per non-boundary $x$ value:
+\[
+x_d=x_{n-d}.
+\]
+For odd prime-order subgroups this gives roughly
+\[
+N_{\rm eff}(O_x)\approx n/2.
+\]
+For the completed point observable, the branch witness separates the two sides of the fold, so
+\[
+N_{\rm eff}(O_{\rm point})\approx n.
+\]
+
+\begin{remark}
+Effective support is not the same as computational hardness. A projection may have support close to $n$ while still admitting a structural phase-recovery method, or it may have smaller support without yielding an efficient method. The support law identifies projected ambiguity, not a complete algorithmic lower bound.
+\end{remark}
+
+\section{Classical ECDLP as a Special Case}
+\begin{theorem}[Classical ECDLP as completed-point phase recovery]
+Let $O_{\rm point}(s_d)=P_d=(x_d,y_d)$. Then recovering the scalar $d$ from $G$ and $P_d$ is equivalent to recovering the phase of the generator recurrence from the completed point observable.
+\end{theorem}
+
+\begin{theorem}[Generic group model as ledger collapse]
+If the observable is an opaque group label preserving only equality and permitted group operations, then recurrence, denominator, branch-construction, quotient-lane, coordinate, nonce-transcript, and timing ledgers are collapsed. The resulting hardness statement is the generic group form of the discrete logarithm assumption.
+\end{theorem}
+
+Thus the usual $\sqrt n$ generic search scale is not a primitive constructive law. It is a consequence of the opaque-label observable and the algorithmic model operating on that observable.
+
+\section{Constructive Security Assumption}
+\begin{assumption}[Observable-indexed constructive ECDLP]
+Let $E/\mathbb F_p$ be a short-Weierstrass curve, let $G$ have order $n$, and let $s_d$ be the generator-orbit constructive state at phase $d$. For a declared observable
+\[
+O:S_G\to Z,
+\]
+the observable-indexed constructive discrete logarithm problem is to recover $d$ from $G$ and $O(s_d)$. The system is secure at level $\lambda$ only if
+\[
+\operatorname{Cost}\big(O(s_d)\mapsto d\big)\ge 2^\lambda
+\]
+under the declared computational model.
+\end{assumption}
+
+\begin{principle}[No unindexed ECC hardness]
+There is no fully specified constructive ECC hardness claim without specifying the observable $O$ and the ledger coordinates it preserves or discards.
+\end{principle}
+
+\section{Candidate Ledger Coordinates}
+A constructive analysis may consider observables richer than the completed point. Possible ledger coordinates include:
+\begin{enumerate}
+\item $x$-recurrence states $(x_{d-1},x_d)$;
+\item branch witnesses $\sigma_d$;
+\item denominator values used in doubling and addition;
+\item quotient transcripts of modular inversions;
+\item quotient-lane decompositions of modular reductions;
+\item recurrence residuals under delayed reduction;
+\item deterministic nonce-production transcripts;
+\item HMAC/SHA schedule lanes, compression-round carries, and candidate-rejection events;
+\item ECDSA modular inverse and multiplication lanes;
+\item timing traces or inversion step counts;
+\item boundary events and exceptional denominator classes;
+\item implementation-specific cache, memory, or branch behavior.
+\end{enumerate}
+
+\begin{principle}[Operational ledger requirement]
+A ledger coordinate has security relevance only if it is observable, bounded, reconstructable, or required by the declared construction law. Otherwise it remains an interpretive coordinate rather than an operational constraint.
+\end{principle}
+
+This guardrail prevents the constructive framework from becoming a universal hidden-structure slogan. A constructive security analysis must specify which ledger coordinates are actually available and why they reduce phase-recovery cost.
+
+\section{Relation to Existing PCA and $x,d$ Projection Work}
+This manuscript depends on two earlier conceptual shifts.
+
+First, Primitive Constructive Algebra reclassifies ordinary values, residues, bits, and points as reports of constructive objects when a richer ledger exists. Equality after projection does not imply constructive identity. Modular residues may hide quotient lanes; Boolean outputs may hide impulse routes; coordinate points may hide orbit construction; nonce reports may hide deterministic production transcripts.
+
+Second, the $x,d$ projection law of elliptic-curve scalar orbits shows that the scalar orbit can be studied through the $x$-projection, that $y$ is branch information rather than an independent coordinate, and that generator-seeded recurrence and delayed-reduction residuals are natural objects of analysis.
+
+The present paper isolates the security-assumption consequence:
+\[
+\text{ECC hardness}=\text{phase-recovery hardness under a declared observable}.
+\]
+It does not assert that the available observable in standard systems is automatically rich enough to recover the scalar efficiently. It defines the assumption that must be tested.
+
+\section{Research Program}
+The observable-indexed formulation suggests a concrete program.
+\begin{enumerate}
+\item \textbf{Finite toy-curve exhaustion.} For small curves, enumerate the generator orbit, $x$-recurrence states, branch witnesses, denominators, quotient transcripts, and timing profiles.
+\item \textbf{Fiber tables.} Compute $|O^{-1}(z)|$ for multiple observables $O$ and compare $N_{\rm eff}(O)$ against the claimed group order $n$.
+\item \textbf{Phase-local invariants.} Search for ledger coordinates whose changes correlate with scalar phase more strongly than projected point coordinates do.
+\item \textbf{Delayed-reduction residuals.} Study rational pre-reduction formulas and identify whether residual structure survives modular projection at useful scale.
+\item \textbf{Denominator transcript audits.} Test whether generator-anchored denominator or inversion transcripts contain reconstructable phase information.
+\item \textbf{Deterministic nonce transcript audits.} For fixed $z$, evaluate phase families $d_0+j$, $d_0+2^{32}+j$, $d_0+2^{64}+j$, and compare their HMAC/SHA round ledgers, carry lanes, and accept/reject events.
+\item \textbf{Observable realism.} Separate mathematical ledgers from implementation-observable ledgers. A coordinate is security-relevant only if the adversary can observe, bound, or reconstruct it.
+\item \textbf{Classical model comparison.} Show explicitly when the constructive model collapses back to classical ECDLP, RFC6979-as-pseudorandom-output, or the generic group model.
+\end{enumerate}
+
+\section{Conclusion}
+Elliptic-curve scalar multiplication is usually presented as a map from a private scalar to a public coordinate point. Under constructive algebra, the point is a completed report of a generator-seeded orbit. The $y$-coordinate is a delayed branch witness of $x$-admissibility, not an independent constructive coordinate. Doubling admits a first-order $x$-law, and generator addition admits a second-order $x$-recurrence. The scalar is therefore the phase of a closed recurrence cycle.
+
+The resulting security statement is observable-indexed. Given an observable $O(s_d)$ of the constructive orbit state, recovering $d$ is phase recovery under that observable. Classical ECDLP is the completed-point special case. The generic group model is the opaque-label, ledger-collapsed special case. Constructive analysis asks whether any preserved or reconstructable ledger coordinate changes the cost of phase recovery.
+
+Draft v0.3 adds that deterministic nonce production is also a constructive transcript. RFC6979/HMAC/SHA256-style signing does not produce primitive randomness; it produces a deterministic sequence of state updates, compression rounds, carry lanes, candidate projections, and boundary checks whose accepted nonce is a report. A digest-only or signature-only observable may collapse that transcript. A forward constructive measure retains it. Security claims involving deterministic nonces must therefore specify whether the nonce-production ledger is collapsed, observable, bounded, or reconstructable.
+
+This paper does not claim a practical scalar-recovery algorithm. It defines the constructive ECC security assumption: security is the infeasibility of orbit-phase recovery under the declared projection and ledger. That is the mathematical object to be tested.
+
+\begin{thebibliography}{9}
+\bibitem{pca} Joseph Fredrickson. \emph{Primitive Constructive Algebra: A Pre-Coordinate Algebra of Closure, Projection, Boundary, and Causal Trace}. Draft v0.4, 2026.
+\bibitem{xd} Joseph Fredrickson. \emph{The $x,d$ Projection Law of Elliptic-Curve Scalar Orbits: Delayed Reduction, $y$-Elimination, and Phase Recovery in Generator-Seeded Recurrences}. Working technical manuscript, 2026.
+\bibitem{causal-inversion} Joseph Fredrickson and Harutz. \emph{Causal Inversion in secp256k1: A Deterministic Generator-Anchored Reconstruction of the Scalar}. Working manuscript, December 19, 2025.
+\bibitem{blind} Joseph Fredrickson. \emph{Causal Reconciliation from a Blind Point: $4P=2(2P)=2P+P+P$ Without Scalar Knowledge}. Working manuscript, January 7, 2026.
+\bibitem{measure} Joseph Fredrickson. \emph{The Primitive Measure Theorem: Constructive Measure and Minimal Simplex Closure}. Revised June 11, 2026.
+\bibitem{rfc6979} Thomas Pornin. \emph{RFC 6979: Deterministic Usage of the Digital Signature Algorithm (DSA) and Elliptic Curve Digital Signature Algorithm (ECDSA)}. Internet Engineering Task Force, 2013.
+\bibitem{sha} National Institute of Standards and Technology. \emph{FIPS 180-4: Secure Hash Standard}. 2015.
+\end{thebibliography}
+
+\end{document}

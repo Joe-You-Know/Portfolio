@@ -1,0 +1,213 @@
+The problem is fundamentally about solving for the minimum mass from by a cylinder with an I-beam with given constraints under a fixed load. Recognize that regardless of the total number of beams, the beams are identical in size, so the ultimate number of beams, the perimeters, and the rest of the information regarding the beam count is not needed. So we can fix the number of beams $N_{beams}$ to be a constant without needing to calculate for it. So we first need to calculate the length. After that, we can verify what the number of beams are to double check whether it is consistent with the given load. From there we analyze the buckling and stress constraints, setting up both both $I_x$ and $I_y$ as general equations. We solve for $I_y$ using the Euler buckling equation and $I_x$ using the Parallel-Axis Theorem. From there, we fix a set web height to width ratio and use binary reduction to solve for the minimum ratio of $w_h$ and $w_t$.
+
+Step 1:
+
+Determine the length $l$ of the beam utilizing:
+
+$$\rho=\frac{m_{beam}}{V}$$
+
+An individual beam is said to weigh $306.82\mathrm{lbs}$ explicitly at $9.81\mathrm{m/s^2}$ gravity. The calculation from lbs to kg is exactly:
+
+$$\frac{45359237\mathrm{kg}}{100000000\mathrm{lbs}}$$
+
+which is exactly:
+
+$$m_{beam}=139.1712109634\mathrm{kg}$$
+
+$$V=\frac{139.1712109634\mathrm{kg}}{4430\mathrm{kg/m^3}}$$
+
+$$V=0.0314156232423\mathrm{m^3}$$
+
+$$l=\frac{V}{\pi r^2}$$
+
+$$l=\frac{0.0314156232423\mathrm{m^3}}{3.14(0.10\mathrm{m})^2}$$
+
+$$l\approx1.00050\mathrm{m}$$
+
+Step 2:
+
+Calculate the total number of beams:
+
+$$m_{beams}N_{beams}g\leq275000\mathrm{N}$$
+
+$$N_{beams}\leq \frac{275000\mathrm{N}} {139.1712109634\mathrm{kg}\times9.81\mathrm{m/s^2}}$$
+
+$$N_{beams}\leq201$$
+
+with $N_{beams}=3\times v\times t$ and $v$ and $t$ both need to be an integer:
+
+$$\frac{201}{3}=67$$
+
+But 67 is prime, so we factor the neighbor 66 ($11\times6$, where $v$ is 6 and $t$ is 11),
+
+$$66\times3=198$$
+
+$$N_{beams}=198$$
+
+and indeed:
+
+$$198\times139.1712109634\mathrm{kg}\times9.81\mathrm{m/s^2}\leq275000\mathrm{N}$$
+
+, which makes the truss the shape of a regular hexagon with a hole of a regular hexagon.
+
+Step 3:
+
+Change the cross-sectional area:
+
+from $A_c=\pi r^2 h$ to $A_I=2f_wf_t+w_hw_t$ with $w_h=H-2f_t$. As we are solving for the ratio $w_h:w_t$ we will set the area up for it:
+
+$$A_I=2f_wf_t+w_h(Cw_h)$$
+
+where $C$ is some constant such that $w_t=w_hC$, allowing us to use:
+
+$$A_I=2f_wf_t+Cw_h^2$$
+
+$$C=\frac{A_I-2f_wf_t}{w_h^2}$$
+
+$$\frac{w_t}{w_h}=C$$
+
+$$w_h:w_t=1:C$$
+
+Step 4:
+
+Setting up the critical buckling under Euler:
+
+$$\sigma_{cr}=\frac{\pi^2EI_{\mathrm{area},y}}{A_I(Kl)^2}$$
+
+with $E=114\mathrm{GPa}$, $K=1$, $l=1$, we get:
+
+$$I_y=\frac{F_{cr}(Kl)^2}{\pi^2E}$$
+
+Step 5:
+
+Calculate both $I_y$ and $I_x$:
+
+Since each beam is distributed over $l$ for the critical force $F$:
+
+$$P_{cr}=\frac{F_{cr}}{A_I}<275000\mathrm{N}$$
+
+$$I_y>\frac{F_{cr}(Kl)^2}{\pi^2E}$$
+
+$$I_y> \frac{275000\mathrm{N}(1\mathrm{m})^2} {3.14^2\left(114000000000\mathrm{N/m^2}\right)}$$
+
+$$I_y>\frac{244663}{1000000000000}\mathrm{m^4}$$
+
+However, $I_y$ is strictly said to be the weak axis, meaning $I_y<I_x$, so we must calculate $I_x$.
+The distance from flange centroid to section centroid is: $\frac{w_h+f_t}{2}$, therefore:
+
+$$I_x= 2\left[ \frac{f_wf_t^3}{12} + f_wf_t\left(\frac{w_h+f_t}{2}\right)^2 \right] + \frac{w_tw_h^3}{12}$$
+
+where $\frac{f_wf_t^3}{12}$ is each flange's second moment and $\frac{w_tw_h^3}{12}$ is the Parallel Axis Theorem's contribution.
+
+Substituting for $w_t=Cw_h$:
+
+$$I_x= 2\left[ \frac{f_wf_t^3}{12} + f_wf_t\left(\frac{w_h+f_t}{2}\right)^2 \right] + \frac{Cw_h^4}{12}$$
+
+Expanding:
+
+$$I_x= \frac{2}{3}f_wf_t^3 + \frac{1}{2}f_wf_tw_h^2 + f_wf_t^2w_h + \frac{Cw_h^4}{12}$$
+
+Step 6:
+
+Solving for the height:
+
+$$\frac{244663}{1000000000000}\mathrm{m^4} < I_y < \frac{2}{3}f_wf_t^3 + \frac{1}{2}f_wf_tw_h^2 + f_wf_t^2w_h + \frac{Cw_h^4}{12}$$
+
+where $f_w=2\frac{9}{16}\mathrm{in}$ and $f_t=\frac14\mathrm{in}$:
+
+$$\frac{244663}{1000000000000}\mathrm{m^4} < \frac{2}{3}\left(2\frac{9}{16}\mathrm{in}\right) \left(\frac14\mathrm{in}\right)^3 + \frac{1}{2}\left(2\frac{9}{16}\mathrm{in}\right) \left(\frac14\mathrm{in}\right)w_h^2 + \left(2\frac{9}{16}\mathrm{in}\right) \left(\frac14\mathrm{in}\right)^2w_h + \frac{Cw_h^4}{12}$$
+
+Converting to $\mathrm{in^4}$ appropriately using the exact ratio
+$\frac{625000000000000\mathrm{in^4}}{260144641\mathrm{m^4}}$:
+
+$$\frac{244663\times625000000000000} {260144641\times1000000000000}\mathrm{in^4} < \frac{2}{3}\left(2\frac{9}{16}\mathrm{in}\right) \left(\frac14\mathrm{in}\right)^3 + \frac{1}{2}\left(2\frac{9}{16}\mathrm{in}\right) \left(\frac14\mathrm{in}\right)w_h^2 + \left(2\frac{9}{16}\mathrm{in}\right) \left(\frac14\mathrm{in}\right)^2w_h + \frac{Cw_h^4}{12}$$
+
+Simplifying:
+
+$$\frac{152914375}{260144641}\mathrm{in^4} < \left( \frac{41}{1536} + \frac{41}{128}w_h^2 + \frac{41}{256}w_h + \frac{Cw_h^4}{12} \right)\mathrm{in^4}$$
+
+Setting to be solved:
+
+$$\frac{Cw_h^4}{12} + \frac{41}{128}w_h^2 + \frac{41}{256}w_h + \frac{41}{1536} - \frac{152914375}{260144641} >0$$
+
+$$\frac{C}{12}w_h^4 + \frac{41}{128}w_h^2 + \frac{41}{256}w_h - \frac{224210549719}{399582168576} >0$$
+
+Which because $w_t=Cw_h$ is a constant, leads to:
+
+$$\frac{\frac{w_t}{w_h}}{12}w_h^4 + \frac{41}{128}w_h^2 + \frac{41}{256}w_h - \frac{224210549719}{399582168576} >0$$
+
+Which leads to the cubic ratio:
+
+$$\frac{w_t}{12}w_h^3 + \frac{41}{128}w_h^2 + \frac{41}{256}w_h - \frac{224210549719}{399582168576} >0$$
+
+or simplifying:
+
+$$w_h\left( \frac{w_t}{12}w_h^2 + \frac{41}{128}w_h + \frac{41}{256} \right) - \frac{224210549719}{399582168576} >0$$
+
+which gives:
+
+$$w_h\neq0,\qquad w_t> \frac{ -127991163372w_h^2 - 63995581686w_h + 224210549719 }{ 33298514048w_h^3 }$$
+
+when
+
+$$w_t=\frac{1}{16}\mathrm{in}, \qquad w_h\approx1.08913\mathrm{in}.$$
+
+Step 7:
+
+Since $w_t$ needs to be greater than that we go to the nearest 1/16th for both:
+
+$$1\frac{1}{16}<1.08913$$
+
+But $w_h$ needs to be greater than 1.08913. So, to satisfy all constraints, the nearest 1/16th would be:
+
+$$w_h=1\frac18\mathrm{in}$$
+
+with
+
+$$w_t=\frac1{16}\mathrm{in}$$
+
+And before we settle, we need to make sure that this satisfies $I_x>I_y$:
+
+$$I_x= 2\left[ \frac{f_wf_t^3}{12} + f_wf_t\left(\frac{w_h+f_t}{2}\right)^2 \right] + \frac{w_tw_h^3}{12}$$
+
+$$I_x= 2\left[ \frac{ \left(2\frac{9}{16}\right)\left(\frac14\right)^3 }{12} + \left(2\frac{9}{16}\right) \left(\frac14\right) \left( \frac{w_h+\frac14}{2} \right)^2 \right] + \frac{w_tw_h^3}{12}$$
+
+$$I_x= 2\left[ \frac{ \left(2\frac{9}{16}\right)\left(\frac14\right)^3 }{12} + \left(2\frac{9}{16}\right) \left(\frac14\right) \left( \frac{1\frac18+\frac14}{2} \right)^2 \right] + \frac{ \left(\frac1{16}\right)\left(1\frac18\right)^3 }{12}$$
+
+$$I_x=\frac{60917}{98304}\mathrm{in^4}$$
+
+and calculating the actual $I_y$ with our calculated $w_h$ and $w_t$ on the weak axis:
+
+$$I_y= 2\left(\frac{f_tf_w^3}{12}\right) + \frac{w_hw_t^3}{12}$$
+
+$$I_y= 2\left( \frac{ \frac14 \left(2+\frac{9}{16}\right)^3 }{12} \right) + \frac{ \left(1+\frac18\right) \left(\frac1{16}\right)^3 }{12}$$
+
+$$I_y=\frac{275693}{393216}\mathrm{in^4}$$
+
+So $I_y$ is greater than $I_x$. But to remain the weak axis, we need to increase by sixteenths again:
+
+At
+
+$$w_h=1\frac{3}{16}\mathrm{in}, \qquad w_t=\frac1{16}\mathrm{in},$$
+
+the $y$-axis is still not the weak axis, so increase one more sixteenth.
+
+For
+
+$$w_h=1\frac14\mathrm{in}, \qquad w_t=\frac1{16}\mathrm{in},$$
+
+$$I_y= 2\left( \frac{ \frac14 \left(2+\frac{9}{16}\right)^3 }{12} \right) + \frac{ \left(1+\frac14\right) \left(\frac1{16}\right)^3 }{12}$$
+
+$$I_y=\frac{45949}{65536}\mathrm{in^4}$$
+
+Recalculating $I_x$ (since we changed the web height):
+
+$$I_x=\frac{3021}{4096}\mathrm{in^4}$$
+
+which $I_x>I_y$
+
+Thus, the ratio $[5/4:1/16]$ is the first to fulfill the requirements.
+
+Final Answer:
+
+$$[1\frac14:\frac1{16}]\mathrm{in}$$

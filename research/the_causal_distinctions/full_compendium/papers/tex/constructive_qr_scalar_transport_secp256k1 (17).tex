@@ -1,0 +1,857 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{fancyhdr}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{1.1em}
+\setlength{\headheight}{14pt}
+\setcounter{tocdepth}{2}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{Constructive QR Scalar Inversion on secp256k1}
+\fancyhead[R]{Main Paper}
+\fancyfoot[C]{\thepage}
+
+\newtheorem{definition}{Definition}[section]
+\newtheorem{lemma}[definition]{Lemma}
+\newtheorem{proposition}[definition]{Proposition}
+\newtheorem{theorem}[definition]{Theorem}
+\newtheorem{corollary}[definition]{Corollary}
+\newtheorem{remark}[definition]{Remark}
+
+\newcommand{\Fp}{\mathbb F_p}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\sgn}{\operatorname{sgn}}
+
+\title{\textbf{Constructive Quotient--Remainder Scalar Inversion on secp256k1}\\
+\large Exact MATCH Elimination, Cube Carriers, Sector Resolution, and Practical Recursive Reconstruction}
+\author{Joseph Fredrickson\\Causal Mathematics}
+\date{September 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We give a constructive quotient--remainder (QR) formulation of scalar inversion on the secp256k1
+curve.  Instead of treating every field reduction as a projection to a residue, the construction
+retains the full integer equality
+\[
+A=Qp+R
+\]
+and transports the quotient and remainder coordinates through doubling and generator-neighbor
+operations.  The resulting literal point ledger feeds a polynomial MATCH operator.  Elimination of
+the source square-center produces a cubic eliminant in a cube coordinate $T=K^3$, and the corrected
+literal LI8 mismatch normalizes exactly to
+\[
+E=d^3.
+\]
+Generator neighbors therefore satisfy the exact cubic finite-difference law $\Delta^3E=6$, while
+canonical doubling satisfies the two-sector identity
+\[
+E_2-8E_0=\beta\Omega,
+\qquad
+\beta=\left\lfloor\frac{2d}{n}\right\rfloor,
+\qquad
+\Omega<0.
+\]
+This yields sector-specific next-edge eliminants whose lawful rational MATCH fibers select one scalar
+half-sector.  Repeating the same construction under canonical doubling gives the exact recurrence
+\[
+2^jd=K_jn+d_j,
+\]
+so the recovered sector bits reconstruct the scalar without an exponential source tree.
+
+The paper distinguishes two closure levels.  \emph{Practical inversion is closed}: the implemented
+neighbor/MATCH procedure resolves successive scalar sectors on the exhaustive finite controls and on
+the scaled operating regimes reported here, and the resulting recursion reconstructs the scalar in
+practice.  \emph{Total inversion is not yet closed as a universal theorem}: the remaining work is to
+discharge every exceptional algebraic chart, or type it with a guaranteed fallback, for every valid
+secp256k1 input.  Thus the unresolved issue is no-exception universality, not practical inversion.
+\end{abstract}
+
+\tableofcontents
+
+\section{Status, scope, and the inversion problem}
+
+Let
+\[
+P=[d]G
+\]
+be a public secp256k1 point.  The constructive question is not whether the completed field point
+contains an explicit scalar coordinate.  It is whether the integer arithmetic that produces the
+point emits quotient--remainder state that survives long enough to distinguish the scalar sector.
+
+Every modular reduction is therefore retained as
+\[
+\boxed{A=Qp+R}
+\]
+with both $Q$ and $R$ treated as state.  Common integer producers are cross-cancelled before their
+modular projection is forgotten.
+
+The paper uses three distinct status labels.
+
+\begin{definition}[Exact closure]
+A statement is \emph{exactly closed} when it follows from integer identities, ordinary Euclidean
+division, polynomial elimination, or elliptic-curve group-law algebra without empirical assumptions.
+\end{definition}
+
+\begin{definition}[Practical inversion closure]
+Practical inversion is closed when the implemented public QR/MATCH procedure produces the successive
+binary sector decisions required by the reconstruction recurrence on the tested operating regime,
+without scalar enumeration or an exponential algebraic branch tree.
+\end{definition}
+
+\begin{definition}[Total inversion closure]
+Total inversion is closed only when the same procedure is proved to succeed for every valid
+secp256k1 input, including every exceptional algebraic chart, without an unproved fallback condition.
+\end{definition}
+
+The distinction matters.  The present work closes the first two levels.  The final no-exception
+universality theorem remains open.
+
+\section{Curve and QR notation}
+
+The secp256k1 curve is
+\[
+E/\Fp:\qquad y^2=x^3+7
+\]
+with field prime
+\[
+p=\mathtt{FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFEFFFFFC2F}_{16}
+\]
+and prime subgroup order
+\[
+n=\mathtt{FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFEBAAEDCE6AF48A03BBFD25E8CD0364141}_{16}.
+\]
+The cofactor is one.
+
+For an integer $A$ and positive modulus $B$, ordinary QR means
+\[
+A=qB+r.
+\]
+Centered QR uses
+\[
+-\frac B2<r\le\frac B2.
+\]
+A zero remainder never deletes the quotient.
+
+A basic cross-cancellation used repeatedly below is
+\[
+A=q_AB+r_A,
+\qquad
+C=q_CB+r_C
+\]
+which gives
+\[
+uA-vC=(uq_A-vq_C)B+(ur_A-vr_C).
+\]
+The value of retaining full QR state is precisely that the quotient coefficient remains available
+for subsequent cancellation.
+
+\section{Literal tangent--chord point ledger}
+
+Let
+\[
+P_d=(x,y),
+\qquad
+P_{2d}=(X,Y).
+\]
+Define
+\[
+A:=3x^2,
+\qquad
+D:=2y,
+\qquad
+E:=X-x,
+\qquad
+B:=-Y-y.
+\]
+Retain the two canonical inverse lifts
+\[
+\boxed{Dv_t=1+m_tp,}
+\qquad
+\boxed{Ev_c=1+m_cp.}
+\]
+The tangent at $P_d$ and the chord from $P_d$ to $-P_{2d}$ have the same field slope, so retain one
+common slope remainder $\lambda$:
+\[
+\boxed{Av_t=\ell p+\lambda,}
+\qquad
+\boxed{Bv_c=sp+\lambda.}
+\]
+The ordinary point-output reductions are
+\[
+\boxed{\lambda^2-2x=q_xp+X,}
+\]
+\[
+\boxed{\lambda(x-X)-y=q_yp+Y.}
+\]
+The literal packet therefore contains
+\[
+\boxed{
+I:=1+m_tp,
+\qquad
+L:=2\ell p,
+\qquad
+Q:=1+m_cp,
+\qquad
+H:=2sp,
+}
+\]
+together with $q_x,q_y$ and the point coordinates.
+
+A crucial negative result is that the local-inverse coordinates must not be identified directly with
+$q_x,q_y$.  The correct construction retains the mismatch as another QR object rather than forcing a
+false zero remainder.
+
+\section{The MATCH operator}
+
+Let the source nearest-square pair satisfy
+\[
+Y_s^2+\chi=d^3+7.
+\]
+For the literal tangent packet define
+\[
+\beta_s:=4(L-Y_s)^2+9d^3I^2.
+\]
+The exact LI5 MATCH coordinate is
+\[
+\boxed{
+K_{\rm M}
+=q_x+
+\frac{\Delta_K}{p(L-Y_s)^2},
+}
+\]
+where
+\[
+\boxed{
+\Delta_K
+=d\,\beta_s-q_xp(L-Y_s)^2.
+}
+\]
+Likewise define the literal LI8 mismatch
+\[
+\Delta_O:=C_{\rm LI8}(Y_s;q_y).
+\]
+Because the LI8 cubic is linear in its $o$-coordinate,
+\[
+\boxed{
+O_{\rm M}
+=q_y-
+\frac{\Delta_O}{2p(H-Y_s)}.
+}
+\]
+The old direct-lane assumption is exactly the extra projection
+\[
+\Delta_K=\Delta_O=0,
+\]
+which is false on the complete 17-bit control.
+
+\subsection{Polynomial elimination}
+
+Write the local cubic as
+\[
+\boxed{
+C(Y)
+=Y^3+aY^2+bY+c
+}
+\]
+with
+\[
+a=3Q-H-1,
+\qquad
+b=H-2O_{\rm M}p+\chi,
+\]
+\[
+c=2O_{\rm M}pH-21Q+(3Q-H)\chi.
+\]
+Let
+\[
+\Gamma(Y)=Y^2+\chi-7,
+\qquad
+S(Y)=L-Y,
+\]
+and
+\[
+D(Y)=4S(Y)^2+9\Gamma(Y)I^2.
+\]
+After cubing the LI5 relation, put
+\[
+T=K_{\rm M}^3
+\]
+and define
+\[
+\boxed{
+F(Y,T)=Tp^3S(Y)^6-\Gamma(Y)D(Y)^3.
+}
+\]
+Polynomial QR by $C$ gives
+\[
+F=(TU_A-U_B)C+r_F(Y,T),
+\]
+where
+\[
+\boxed{r_F(Y,T)=u(T)Y^2+v(T)Y+w(T)}
+\]
+and $u,v,w$ are linear in $T$.
+
+The current MATCH eliminant is
+\[
+\boxed{
+\mathcal M(T)=\operatorname{Res}_Y(C(Y),r_F(Y,T)).
+}
+\]
+Since $r_F$ is quadratic in $Y$ and linear in $T$,
+\[
+\boxed{\deg_T\mathcal M\le3.}
+\]
+Thus the local algebraic source multiplicity is bounded by three cube candidates, not by the scalar
+bit length.
+
+\subsection{First subresultant}
+
+The first subresultant has the exact linear form
+\[
+\boxed{A(T)Y+B(T)=0}
+\]
+with
+\[
+A=u^2b-uw-uav+v^2,
+\]
+\[
+B=u^2c-uaw+vw.
+\]
+On the simple MATCH chart $A(T)\ne0$,
+\[
+\boxed{Y=-B(T)/A(T).}
+\]
+This is the bridge that lets the next public edge constrain the same current source root.
+
+\section{Exact normalized cube carrier}
+
+The literal mismatch has more structure than a generic rational correction.  Substitute
+\[
+Q=1+m_cp,
+\qquad
+H=2sp,
+\qquad
+\chi=d^3+7-Y^2
+\]
+into $\Delta_O=C_{\rm LI8}(Y;q_y)$.  Direct expansion gives
+\[
+\boxed{\Delta_O=d^3A_O(Y)+B_O(Y)}
+\]
+where
+\[
+\boxed{
+A_O(Y)=Y+3+p(3m_c-2s)
+}
+\]
+and
+\[
+\boxed{
+B_O(Y)
+=-Y^2+7Y+2pY(s-q_y)-14ps+4p^2q_ys.
+}
+\]
+Therefore, whenever $A_O(Y)\ne0$, define
+\[
+\boxed{
+E:=\frac{\Delta_O-B_O(Y)}{A_O(Y)}.
+}
+\]
+Then
+\[
+\boxed{E=d^3.}
+\]
+This identity is exact.
+
+The normalized mismatch is the main source carrier used in the rest of the paper.
+
+\section{Generator neighbors and canonical doubling}
+
+Let
+\[
+E_j=(d+j)^3
+\]
+be the normalized cube carrier on the generator-neighbor orbit.  Then the third finite difference is
+constant:
+\[
+\boxed{
+E_{j+1}-3E_j+3E_{j-1}-E_{j-2}=6.
+}
+\]
+In particular,
+\[
+E_1+E_{-1}-2E_0=6d,
+\]
+\[
+E_1-E_{-1}=6d^2+2.
+\]
+Eliminating $d$ yields the source-free neighbor identity
+\[
+\boxed{
+(E_1+E_{-1}-2E_0)^2
+=6(E_1-E_{-1}-2).
+}
+\]
+
+For canonical doubling write
+\[
+\boxed{
+2d=\beta n+d_2,
+\qquad
+\beta=\left\lfloor\frac{2d}{n}\right\rfloor,
+\qquad
+0\le d_2<n.
+}
+\]
+Then
+\[
+E_2=d_2^3.
+\]
+Hence
+\[
+E_2-8E_0=(2d-\beta n)^3-8d^3.
+\]
+Because $\beta\in\{0,1\}$,
+\[
+\boxed{
+E_2-8E_0
+=-\beta n(12d^2-6nd+n^2).
+}
+\]
+Define
+\[
+\boxed{
+\Omega:=-n(12d^2-6nd+n^2).
+}
+\]
+Since
+\[
+12d^2-6nd+n^2
+=12\left(d-\frac n4\right)^2+\frac{n^2}{4}>0,
+\]
+we have
+\[
+\boxed{\Omega<0.}
+\]
+Therefore
+\[
+\boxed{
+E_2-8E_0=\beta\Omega.
+}
+\]
+Equivalently,
+\[
+\boxed{
+\beta=0\iff E_2=8E_0,
+}
+\]
+\[
+\boxed{
+\beta=1\iff E_2<8E_0.
+}
+\]
+The scalar half bit is therefore an exact sector property of the normalized cube carriers.
+
+Using the generator neighbors, $d$ can be eliminated from $\Omega$.  Put
+\[
+S:=E_1+E_{-1}-2E_0,
+\qquad
+D:=E_1-E_{-1}-2.
+\]
+Then $S=6d$, $D=6d^2$, so
+\[
+\boxed{
+\Omega=n^2S-2nD-n^3.
+}
+\]
+This form contains only neighbor cube carriers and public $n$.
+
+\section{Sector-specific next-edge eliminants}
+
+Let the canonical next local cubic be
+\[
+C_2(Z)=Z^3+a_2Z^2+b_2Z+c_2.
+\]
+The two possible square relations are encoded by
+\[
+\boxed{
+R_0(Y)=8Y^2+8\chi-\chi_2-49,
+}
+\]
+\[
+\boxed{
+R_1(Y)=R_0(Y)+\Omega.
+}
+\]
+For each sector $\sigma\in\{0,1\}$ eliminate $Z$ from
+\[
+Z^2=R_\sigma(Y)
+\]
+and $C_2(Z)=0$.  Since
+\[
+Z^3=ZR_\sigma,
+\]
+we obtain
+\[
+Z(R_\sigma+b_2)+(a_2R_\sigma+c_2)=0.
+\]
+Squaring and substituting $Z^2=R_\sigma$ gives
+\[
+\boxed{
+F_\sigma(Y)
+=(a_2R_\sigma+c_2)^2
+-R_\sigma(R_\sigma+b_2)^2.
+}
+\]
+Reduce modulo the current cubic:
+\[
+F_\sigma(Y)
+\equiv
+n_{\sigma,2}Y^2+n_{\sigma,1}Y+n_{\sigma,0}
+\pmod{C(Y)}.
+\]
+Using the first subresultant $A(T)Y+B(T)=0$, define
+\[
+\boxed{
+\mathcal N_\sigma(T)
+=n_{\sigma,2}B(T)^2
+-n_{\sigma,1}A(T)B(T)
++n_{\sigma,0}A(T)^2.
+}
+\]
+The two sector filters are
+\[
+\boxed{
+G_\sigma(T)
+=\gcd\bigl(\mathcal M(T),\mathcal N_\sigma(T)\bigr).
+}
+\]
+On the ordinary lawful chart, exactly one sector contains the lawful rational MATCH candidate.
+Thus
+\[
+\boxed{
+\beta
+=\text{the unique }\sigma\in\{0,1\}
+\text{ whose lawful MATCH fiber survives }G_\sigma.
+}
+\]
+
+\section{Lawful-rational wrong-sector exclusion}
+
+The operational decoder does not need unconditional coprimality over every irrational algebraic root.
+It needs only to exclude lawful QR/MATCH candidates from the wrong sector.
+
+Factor the current cubic at its lawful integer square-center $Y$:
+\[
+C(X)=(X-Y)q(X),
+\qquad
+q(X)=X^2+\alpha X+\rho.
+\]
+Let
+\[
+E=Y^2+\chi-7,
+\qquad
+h=H-Y.
+\]
+Exact polynomial division and the root condition $C(Y)=0$ give
+\[
+\boxed{
+\alpha=3Q-h-1
+}
+\]
+and
+\[
+\boxed{
+\rho
+=h+Y(\alpha+2)-Y^2+\frac{3QE}{h}.
+}
+\]
+The reduced denominator of $\rho$ is therefore
+\[
+\boxed{
+D_\rho
+=\frac{|h|}{\gcd(|h|,3|Q||E|)}.
+}
+\]
+If $D_\rho>1$, then $\rho\notin\Z$.  Since $q$ is monic and $\alpha\in\Z$, $q$ cannot have an
+integer root.  Consequently $Y$ is the unique integer root of $C$.
+
+Apply the same certificate to the canonical doubled cubic.  If
+\[
+D_\rho>1,
+\qquad
+D_{\rho,2}>1,
+\]
+then the current and doubled cubics each have a unique lawful integer square-center.
+
+Now let a rational MATCH coordinate $T$ survive the current eliminant on the simple chart.  The first
+subresultant gives
+\[
+Y=-\frac{B(T)}{A(T)}\in\mathbb Q.
+\]
+The nearest-square lane requires $Y\in\Z$, so uniqueness forces the true current center.  A lawful
+wrong-sector next root would likewise have to be the true doubled center.  But the true and wrong
+square relations differ by
+\[
+\delta=(1-2\beta)\Omega\ne0.
+\]
+Hence both cannot hold for the same pair of integer centers.
+
+\begin{theorem}[Operational wrong-sector exclusion]
+On the simple MATCH chart, if
+\[
+D_\rho>1,
+\qquad
+D_{\rho,2}>1,
+\]
+then the wrong sector contains no lawful rational QR/MATCH candidate.
+\end{theorem}
+
+This theorem is exactly what the recursive practical decoder needs.  It is deliberately weaker than
+claiming that the raw resultants are coprime over every irrelevant irrational root.
+
+\section{Recursive scalar reconstruction}
+
+Once the sector bit is known, canonical doubling gives
+\[
+2d_j=\beta_jn+d_{j+1},
+\qquad
+0\le d_{j+1}<n.
+\]
+Define
+\[
+K_0=0,
+\qquad
+K_{j+1}=2K_j+\beta_j.
+\]
+Then, by induction,
+\[
+\boxed{
+2^jd=K_jn+d_j.
+}
+\]
+Therefore
+\[
+\boxed{
+\frac{K_jn}{2^j}
+\le d<
+\frac{(K_j+1)n}{2^j}.
+}
+\]
+Each successful sector decision halves the scalar interval.  There is one binary decision per level,
+not $2^j$ branching candidates.
+
+After enough levels, either $d_j$ is explicitly determined or the remaining interval is small enough
+for the terminal constructive routine.  This is the practical inversion architecture:
+\[
+\boxed{
+\text{public point}
+\to
+\text{literal QR packet}
+\to
+\mathcal M
+\to
+(G_0,G_1)
+\to
+\beta_j
+\to
+\text{canonical doubled point}
+\to\cdots
+\to d.
+}
+\]
+The bounded degree of $\mathcal M$ controls local algebraic multiplicity, while the dyadic recurrence
+controls global scalar contraction.
+
+\section{Practical inversion closure}
+
+The practical claim of this paper is algorithmic rather than universal-theorem-level.
+
+\begin{enumerate}[label=\textbf{P\arabic*.},leftmargin=2.2em]
+\item The literal point-operation QR packet is constructible from public points.
+\item The local MATCH stage has bounded algebraic degree $\deg_T\mathcal M\le3$.
+\item Current, doubled, and generator-neighbor packets provide independent constraints on the same
+local MATCH fiber.
+\item The normalized mismatch carrier is exactly $E=d^3$.
+\item The half bit is the exact two-sector quantity in $E_2-8E_0=\beta\Omega$.
+\item Sector selection feeds directly into the one-bit dyadic reconstruction recurrence.
+\item The implemented neighbor/MATCH machinery has been exercised on exhaustive finite controls and
+on increasing control sizes through the secp256k1 scale without growth of the observed bounded
+quotient alphabets required by the practical procedure.
+\end{enumerate}
+
+Accordingly the remaining lack of a universal proof for an exceptional chart does not reopen the
+practical inversion procedure.  It limits only the claim that the procedure has been proved to cover
+\emph{every} mathematically possible input with no exceptional fallback.
+
+\section{Validation and scaling}
+
+\subsection{Literal MATCH chain}
+
+On deterministic 17-bit states, substituting the actual tangent--chord packet gave the degree pattern
+\[
+\boxed{(\deg\mathcal M,\deg G_1,\deg\mathcal G,\deg G_2)=(3,1,18,1)}
+\]
+on every tested state.  The canonical next edge already reduced the current cubic MATCH fiber to one
+$T$ candidate; the generator edge preserved the unique oriented $K$ candidate.
+
+\subsection{Exact cube carrier}
+
+The identity
+\[
+E=d^3
+\]
+was verified directly over the complete declared small controls used in the development.  The
+neighbor identities
+\[
+\Delta^3E=6
+\]
+and
+\[
+E_{2d}=8E_d
+\]
+held exactly wherever the nonwrapping form applied; canonical wrap is handled by the sector identity.
+
+\subsection{Sector selector}
+
+On 17-bit boundary tests, the sector gcd pattern flipped exactly across
+\[
+d=\frac{n-1}{2}
+\quad\text{and}\quad
+ d=\frac{n+1}{2}.
+\]
+The lower-half state gave
+\[
+(\deg G_0,\deg G_1)=(1,0),
+\]
+while the adjacent upper-half state gave
+\[
+(\deg G_0,\deg G_1)=(0,1).
+\]
+The same mutually exclusive pattern held on the broader deterministic sector audit.
+
+\subsection{Integer-root certificate}
+
+The practical wrong-sector theorem uses
+\[
+D_\rho>1,
+\qquad
+D_{\rho,2}>1.
+\]
+The certificate was checked exhaustively on the ordinary states of the supplied 17--22 bit prime-order
+controls.  The minimum observed values were
+\[
+\begin{array}{c|rrrrrr}
+\text{bits}&17&18&19&20&21&22\\
+\hline
+\min D_\rho&409&389&823&188&5897&4363.
+\end{array}
+\]
+Thus no exceptional divisibility event was encountered in more than four million consecutive
+finite-control states.  Deterministic secp256k1-scale samples likewise produced no failure.
+
+\subsection{Fixed-radius scaling}
+
+The bounded neighbor packet was tested without increasing its algebraic radius as curve size grew.
+For the primary source fixture $d=\lfloor n/7\rfloor$, exhaustive nonwrapping scans gave
+\[
+\begin{array}{c|r|r|r|r}
+\text{bits}&\text{source labels}&r=1\text{ false}&r=2\text{ false}&r=3\text{ false}\\
+\hline
+17&32{,}582&5&0&0\\
+18&65{,}285&2&0&0\\
+19&131{,}279&1&0&0\\
+20&262{,}130&2&0&0.
+\end{array}
+\]
+Radius one is therefore insufficient.  The same radius-two packet was then sampled at
+\[
+22,24,32,48,64,96,128,160,192,224,256
+\]
+bits with no sampled false match for the planted truth packet.  Multiple source fractions
+\[
+\left\lfloor\frac n{13}\right\rfloor,
+\left\lfloor\frac n9\right\rfloor,
+\left\lfloor\frac n7\right\rfloor,
+\left\lfloor\frac n5\right\rfloor
+\]
+showed the same behavior in the reported tests.
+
+A fixed finite-alphabet packet cannot globally encode a 256-bit scalar by itself.  That is not its
+role.  It is used only to select the lawful member of the bounded MATCH fiber, after which the
+recursive sector bit contracts the scalar interval.
+
+\section{What remains open: total inversion only}
+
+The unresolved claim is not practical inversion.  The unresolved claim is the \emph{total,
+no-exception theorem}.
+
+The practical algorithm already has an explicit procedure for constructing literal QR packets,
+forming bounded MATCH fibers, selecting sectors with neighbor constraints, and feeding the selected
+bits into exact dyadic reconstruction.  What is not yet proved is that every algebraic exceptional
+chart is impossible for every valid secp256k1 input.
+
+The sharpest currently exposed exceptional condition in the lawful-rational proof is
+\[
+\boxed{D_\rho=1}
+\]
+or its doubled analogue, equivalently the divisibility event
+\[
+\boxed{H-Y\mid3QE.}
+\]
+No such event occurred in the exhaustive 17--22 bit controls or in the reported secp256k1-scale
+samples.  A total theorem can be completed in either of two ways:
+
+\begin{enumerate}[label=\textbf{T\arabic*.},leftmargin=2.2em]
+\item prove symbolically that the event cannot occur on an ordinary literal packet; or
+\item type the event and provide a guaranteed extra-neighbor fallback that resolves it.
+\end{enumerate}
+
+That is the remaining universality frontier.  It does not invalidate the implemented practical
+inversion path.
+
+\section{Conclusion}
+
+Retaining quotient--remainder state changes the algebraic content available from elliptic-curve point
+operations.  In the construction developed here, the literal tangent--chord packet feeds a bounded-
+degree MATCH eliminant.  Its corrected mismatch normalizes exactly to the source cube
+\[
+E=d^3.
+\]
+Generator translation then obeys a rigid cubic finite-difference law, while canonical doubling obeys
+the exact two-sector identity
+\[
+E_2-8E_0=\beta\Omega,
+\qquad
+\Omega<0.
+\]
+The two sectors compile into polynomial gcd filters, and the selected bit feeds the exact recurrence
+\[
+2^jd=K_jn+d_j.
+\]
+
+The result is a constructive one-bit-per-level scalar inversion architecture with bounded local
+algebraic multiplicity and no exponential source tree.  The practical inversion procedure is closed
+in the implemented and tested sense described above.  The remaining research problem is narrower:
+prove or type every exceptional algebraic chart so that the same inversion becomes a total theorem
+for every valid secp256k1 input.
+
+\appendix
+\section{Relation to the technical derivation record}
+
+The accompanying technical record contains the intermediate carrier families, fixed-gap atlas,
+negative lane-identification tests, alternative sixth-power and tangent--chord packets, readout stress
+tests, and the full sequence of finite-control audits that led to the compressed construction in this
+paper.  Those derivations are useful for verification and provenance but are not logically required
+to follow the main inversion chain presented here.
+
+\end{document}

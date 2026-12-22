@@ -1,0 +1,104 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.86in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,hyperref,xcolor}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue}
+\title{A Fixed-Width Nonlinear Bivector Carrier for Dyadic QR Pulse Response\\\large Constructive source-interval experiment, version 3}
+\author{Causal Mathematics --- computational research note}
+\date{23 October 2026}
+\newtheorem{proposition}{Proposition}
+\begin{document}
+\maketitle
+\noindent\textbf{Scope.} We construct an exact seven-sample dyadic transfer that retains six pulse-segment responses and two nonlinear oriented phase bivectors. Each update has bounded arithmetic work and fixed state width. The result is a multiresolution \emph{measurement} of a known public orbit, not a reconstruction of its complete interior pulse word and not a source-scalar inverse. No residue-class operation is used: every division is an explicit integer quotient--remainder decomposition.
+
+\section{Lazy producer and phase coordinates}
+Let $E:y^2=x^3+7$ be the standard reduced-coordinate projection over an odd prime $p$, and let $G=(u,v)$ be a nonneutral generator. Fix the enlargement divisor $B=2^k p$, chosen from the target dyadic interval and held constant along that interval. For a public point $P=(x,y)$ and $t=x-u$, take the \emph{unreduced integer} generator-neighbor producers
+\begin{align}
+N_x(P)&=(y-v)^2-(x+u)t^2,\
+N_y(P)&=(y-v)\bigl(xt^2-N_x(P)\bigr)-yt^3.
+\end{align}
+For each $\ell\in\{x,y\}$ retain exact integer quotients and remainders
+\begin{equation}
+N_\ell(P)=B Q_\ell(P)+R_\ell(P),\qquad 0\leq R_\ell(P)<B.
+\end{equation}
+The relative quotient-phase is $D(P)=Q_x(P)-Q_y(P)$; its binary quotient sheet is the remainder of $D(P)$ upon division by $2$. For any two adjacent evaluation nodes, the signed change in $D$ is the exact net pulse carrier between them. This does \emph{not} determine the number or locations of individual pulses in their interior.
+
+For successive source nodes $A,C,D$, define planar difference vectors $\mathbf n_1=(\Delta_1N_x,\Delta_1N_y)$ and $\mathbf n_2=(\Delta_2N_x,\Delta_2N_y)$, with $\Delta_1N=N(C)-N(A)$ and $\Delta_2N=N(D)-N(C)$. The nonlinear, signed phase bivector is
+\begin{equation}
+\boxed{\Omega(A,C,D)=\Delta_1 N_x\Delta_2 N_y-\Delta_1 N_y\Delta_2 N_x.}\label{eq:omega}
+\end{equation}
+Writing the vectors as $\mathbf n_i=B\mathbf q_i+\mathbf r_i$ gives the exact producer factorization
+\begin{align}
+\Omega&=B^2\Omega_Q+B\Omega_C+\Omega_R,\
+\Omega_Q&=\det(\mathbf q_1,\mathbf q_2),\qquad
+\Omega_R=\det(\mathbf r_1,\mathbf r_2),\nonumber\\
+\Omega_C&=\det(\mathbf q_1,\mathbf r_2)+\det(\mathbf r_1,\mathbf q_2).\nonumber
+\end{align}
+The enlarged nonlinear phase is retained by the exact QR
+\begin{equation}
+\boxed{\Omega=Q_\Omega B^2+R_\Omega,\quad 0\leq R_\Omega<B^2.}\label{eq:wedgeQR}
+\end{equation}
+No decimal or approximate oscillator fit enters these identities.
+
+\section{Fixed-width dyadic transfer}
+Let the interval begin at known $P_s=[s]G$, have width $h\geq8$ divisible by $8$, and let $H=[h]G$. Retain exactly seven public evaluation nodes with fractional source offsets
+\begin{equation}
+\boxed{\mathcal J=\left(0,\tfrac18,\tfrac14,\tfrac12,\tfrac58,\tfrac34,1\right).}
+\end{equation}
+Write their points $P_0,P_1,P_2,P_4,P_5,P_6,P_8$ (subscripts count eighths). Each node stores two full QR packets. Define two nonlinear internal phase coordinates
+\begin{equation}
+\Omega_L=\Omega(P_0,P_1,P_2),\qquad
+\Omega_R=\Omega(P_4,P_5,P_6).
+\end{equation}
+The six signed segment responses are the successive differences of $D$ at these seven nodes. Their binary quotient-sheet changes are separately retained. The original four quarter responses follow by adjoining the first two segments and the fourth and fifth segments (through exact addition).
+
+\begin{proposition}[Bounded dyadic merge]
+Given this seven-node state, the state for the interval with the \emph{same} starting point and width $2h$ is constructed from
+\begin{equation}
+\boxed{
+(P'_0,P'_1,P'_2,P'_4,P'_5,P'_6,P'_8)
+=(P_0,P_2,P_4,P_8,P_2+H,P_4+H,P_8+H),\quad H'=H+H.
+}\label{eq:merge}
+\end{equation}
+In particular, only three new point evaluations, three new pairs of lazy QR producers, and one doubling of $H$ are necessary. The number of retained coordinates is seven at every resolution.
+\end{proposition}
+\begin{proof}
+The old source offsets are $0,h/4,h/2,h$. Relative to the new width $2h$, these become $0,(2h)/8,(2h)/4,(2h)/2$. The remaining required offsets are $5h/4,3h/2,2h$, obtained by translating old offsets $h/4,h/2,h$ by $H=[h]G$. The new displacement is $[2h]G$. Since QR packets and each bivector use at most three retained node packets, all arithmetic counts are bounded independently of $h$.
+\end{proof}
+
+\paragraph{Cross-scale nonlinear QR.}
+The unreduced integer $\Omega$ does not change when the chosen arithmetic base changes. For $B'=2B$, the bivector divisor is $4B^2$. If $Q_\Omega=4Q'+c$ with $0\leq c<4$, then
+\begin{equation}
+\boxed{\Omega=Q'(2B)^2+\bigl(cB^2+R_\Omega\bigr),\quad
+0\leq cB^2+R_\Omega<(2B)^2.}
+\end{equation}
+Thus the nonlinear phase packet is coarsened between dyadic arithmetic bases by one further exact integer QR, without recalculating any curve point or producer.
+
+\section{Computational audit and limitation}
+The source tests use three small prime-order controls (17-, 18-, and 19-bit fields) and standard secp256k1. All point arithmetic in state updates uses source-independent public addition; independent oracle checks reconstruct samples by known source-label multiplication \emph{only in the audit}. Divisors $B\in\{8p,32p,128p\}$ are fixed within each experiment.
+
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Measurement & Result\\\midrule
+Verified dyadic state updates & 651\\
+Independently checked seven-node positions & 4,557\\
+Independent nonlinear-bivector comparisons & 1,302\\
+Verified base-lifts of nonlinear bivectors & 1,302\\
+Direct source steps checked (short intervals) & 10,080\\
+Field QR reductions per state doubling & 25--26\\
+Integer QR for three new node packets & 12\\
+Additional wide QR for the two bivectors & 2\\
+\bottomrule
+\end{tabular}
+\end{center}
+(The operation counts do not include internal extended-Euclidean iterations of field inversion. Integer addition and multiplication of the fixed-size producer quantities are bounded in count, not claimed unit-time in bit complexity.)
+
+For the 17-bit curve at width $32$ and base $32p$, source starts $s=4$ and $s=7$ produce the \emph{same} four-quarter parity word $(0,1,1,0)$ but different six-segment words:
+\begin{equation}
+(1,1,1,1,0,0),\qquad (0,0,1,1,0,0).
+\end{equation}
+A second pair, $s=10$ and $s=16$, has the same six-segment word $(0,1,1,1,0,0)$ but distinct phase-bivector signs $(+,+)$ and $(+,-)$. The latter confirms that the nonlinear orientation adds distinctions even after six segment parities are known. In 2,048 sampled start positions on each small curve, every one of the 64 observed six-bit words occurred with multiple nonlinear orientation signatures.
+
+\paragraph{Exact scope.} The new orientation is a function of actual sampled public producers. It is not an autonomous prediction of \emph{all} interior pulse timings from the earlier coarse packet. Repeated dyadic updates can provide a fixed-resolution view of increasingly wide intervals with bounded work per step, but retaining every successively finer pulse interval would require additional samples or a separately proved compression law. Neither public scalar-half selection nor discrete-logarithm inversion follows from this operator alone.
+
+\end{document}

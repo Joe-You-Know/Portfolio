@@ -1,0 +1,269 @@
+
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{mathtools}
+\usepackage{hyperref}
+
+\title{Blind Causal Reconciliation: 4$G$ Diamond Constraints and Division-Polynomial Transport}
+\author{}
+\date{}
+
+\newcommand{\Fp}{\mathbb{F}_p}
+\newcommand{\inv}{^{-1}}
+\newcommand{\dd}{\mathrm{d}}
+
+\begin{document}
+\maketitle
+
+\section{Setting}
+
+Let $p>3$ be prime and let
+\begin{equation}
+E/\Fp:\quad y^2 = x^3 + ax + b
+\end{equation}
+be a short Weierstrass curve.
+Fix a point $G\in E(\Fp)$ and define the $G$-world orbit
+\begin{equation}
+P_k \coloneqq [k]G = (x_k,y_k),\qquad k=1,2,3,4.
+\end{equation}
+
+We study the \emph{4$G$ diamond} (two causal histories forced to reconcile):
+\begin{equation}\label{eq:diamond}
+P_4 = 2(2G) = ((2G+G)+G).
+\end{equation}
+
+Our goal is to express the reconciliation constraints as \emph{division-free} polynomial equalities that couple the inverses (EEA outputs) required by the two different computations, and then to \emph{transport} these constraints under a scalar offset $d$ using division polynomials.
+
+\section{Group Law via Slopes and Denominators (No Division)}
+
+For $P=(x_P,y_P)$, $Q=(x_Q,y_Q)$ with $P\neq \pm Q$, the add slope is
+\begin{equation}
+\lambda_{P,Q} = \frac{y_Q-y_P}{x_Q-x_P}\pmod p.
+\end{equation}
+For doubling $P$, the slope is
+\begin{equation}
+\lambda_{P,P} = \frac{3x_P^2+a}{2y_P}\pmod p.
+\end{equation}
+
+In \emph{blind/no-precompute} form, we avoid explicit inversion and keep the slope constraints as cross-multiplied equalities:
+\begin{align}
+\lambda_{P,Q}(x_Q-x_P) &= (y_Q-y_P),\\
+\lambda_{P,P}(2y_P) &= (3x_P^2+a).
+\end{align}
+
+\subsection{EEA targets as inverse variables}
+
+The ``EEA values'' are inverses of denominators:
+\begin{align}
+u_k &\coloneqq (2y_k)\inv \qquad\text{(doubling denominators)},\\
+v_k &\coloneqq (x_k-x_1)\inv \qquad\text{(add-to-generator denominators)},\\
+w_{i,j} &\coloneqq (x_i-x_j)\inv \qquad\text{(chord denominators)}.
+\end{align}
+
+These are the objects normally produced by running the extended Euclidean algorithm (EEA) on $(p,D)$ for each denominator $D$.
+
+\section{Bridge Constraints: ``Same Slope, Two Denominators''}
+
+A key identity for any group step $R=P+Q$ is the update equation
+\begin{equation}\label{eq:yupdate}
+y_R = \lambda(x_P-x_R)-y_P.
+\end{equation}
+Rearranging yields the alternate slope form
+\begin{equation}\label{eq:slope_alt}
+\lambda(x_P-x_R) = y_R + y_P.
+\end{equation}
+Thus a single slope can be expressed using two different denominators, producing \emph{bridge constraints} that couple different EEA inverses.
+
+\subsection{Doubling bridge at $P_k$}
+
+Let $P_{2k}=2P_k$. The slope satisfies both
+\begin{equation}
+\lambda^{\mathrm{dbl}}_k = (3x_k^2+a)\,u_k
+\qquad\text{and}\qquad
+\lambda^{\mathrm{dbl}}_k = (y_{2k}+y_k)\,w_{k,2k}.
+\end{equation}
+Equating gives the division-free bridge:
+\begin{equation}\label{eq:bridge_dbl}
+(3x_k^2+a)\,u_k = (y_{2k}+y_k)\,w_{k,2k}.
+\end{equation}
+In particular, for the 4$G$ diamond,
+\begin{align}
+(3x_1^2+a)\,u_1 &= (y_2+y_1)\,w_{1,2},\\
+(3x_2^2+a)\,u_2 &= (y_4+y_2)\,w_{2,4}.
+\end{align}
+
+\subsection{Add-to-generator bridge at $P_k$}
+
+Let $P_{k+1}=P_k+P_1$ (adding the generator). The slope satisfies both
+\begin{equation}
+\lambda^{\mathrm{gen}}_k = (y_k-y_1)\,v_k
+\qquad\text{and}\qquad
+\lambda^{\mathrm{gen}}_k = (y_{k+1}+y_k)\,w_{k,k+1}.
+\end{equation}
+Equating gives:
+\begin{equation}\label{eq:bridge_add}
+(y_k-y_1)\,v_k = (y_{k+1}+y_k)\,w_{k,k+1}.
+\end{equation}
+In the 4$G$ diamond we use $k=2,3$:
+\begin{align}
+(y_2-y_1)\,v_2 &= (y_3+y_2)\,w_{2,3},\\
+(y_3-y_1)\,v_3 &= (y_4+y_3)\,w_{3,4}.
+\end{align}
+
+\section{A Compact Cycle Constraint from the 4$G$ Diamond}
+
+Let $\lambda_2$ be the slope for doubling $2G\to 4G$, $\lambda_3$ for $2G+G\to 3G$, and $\lambda_4$ for $3G+G\to 4G$.
+From the $x$-coordinate update equations,
+\begin{align}
+x_4 &= \lambda_2^2 - 2x_2,\\
+x_3 &= \lambda_3^2 - x_2 - x_1,\\
+x_4 &= \lambda_4^2 - x_3 - x_1,
+\end{align}
+eliminating $x_3$ yields the slope-cycle identity
+\begin{equation}\label{eq:cycle_x}
+\lambda_2^2 + \lambda_3^2 - \lambda_4^2 = x_2.
+\end{equation}
+Substituting $\lambda_2=(3x_2^2+a)u_2$, $\lambda_3=(y_2-y_1)v_2$, $\lambda_4=(y_3-y_1)v_3$ converts \eqref{eq:cycle_x} into a coupled constraint among EEA inverses (and the intermediate state variables).
+
+\section{Scalar Offset by $d$ and Division-Polynomial Transport}
+
+Fix an integer $d$ and define the offset generator
+\begin{equation}
+Q \coloneqq [d]G.
+\end{equation}
+Define the $Q$-world orbit
+\begin{equation}
+R_k \coloneqq [k]Q = [k][d]G = [d][k]G = [d]P_k = (X_k,Y_k).
+\end{equation}
+The 4$Q$ diamond
+\begin{equation}
+R_4 = 2(2Q) = ((2Q+Q)+Q)
+\end{equation}
+has identical causal structure and thus identical bridge/cycle constraints, with $(x_k,y_k)$ replaced by $(X_k,Y_k)$ and $(u,v,w)$ replaced by $(U,V,W)$.
+
+\subsection{Division polynomial formulas for $[d]P$}
+
+For $P=(x,y)$ with $y\neq 0$, multiplication-by-$d$ has the standard division-polynomial form
+\begin{equation}\label{eq:divpoly_map}
+x([d]P)=\frac{\phi_d(P)}{\psi_d(P)^2},
+\qquad
+y([d]P)=\frac{\omega_d(P)}{\psi_d(P)^3},
+\end{equation}
+with
+\begin{equation}\label{eq:phi_def}
+\phi_d(P) \coloneqq x\,\psi_d(P)^2 - \psi_{d+1}(P)\psi_{d-1}(P),
+\end{equation}
+and one common choice of $\omega_d$ is
+\begin{equation}\label{eq:omega_def}
+\omega_d(P) \coloneqq \frac{\psi_{d+2}(P)\psi_{d-1}(P)^2 - \psi_{d-2}(P)\psi_{d+1}(P)^2}{4y}.
+\end{equation}
+(These are well-defined over $\Fp$ when the indicated denominators are nonzero; exceptional cases correspond to torsion/vertical tangencies and can be treated separately.)
+
+For each $k$, define shorthand
+\begin{equation}
+\Psi_k\coloneqq \psi_d(P_k),\quad \Phi_k\coloneqq \phi_d(P_k),\quad \Omega_k\coloneqq \omega_d(P_k).
+\end{equation}
+Then
+\begin{equation}\label{eq:XkYk}
+X_k=\frac{\Phi_k}{\Psi_k^2},\qquad Y_k=\frac{\Omega_k}{\Psi_k^3}.
+\end{equation}
+
+\subsection{Transport of EEA targets (explicit denominators and inverses)}
+
+The $Q$-world EEA targets are denominators like $2Y_k$, $X_i-X_j$, and $X_k-X_1$. Using \eqref{eq:XkYk}:
+\begin{align}
+2Y_k &= \frac{2\Omega_k}{\Psi_k^3},\\[4pt]
+X_i-X_j &= \frac{\Phi_i}{\Psi_i^2}-\frac{\Phi_j}{\Psi_j^2}
+= \frac{\Phi_i\Psi_j^2-\Phi_j\Psi_i^2}{\Psi_i^2\Psi_j^2},\\[4pt]
+X_k-X_1 &= \frac{\Phi_k\Psi_1^2-\Phi_1\Psi_k^2}{\Psi_k^2\Psi_1^2}.
+\end{align}
+Thus the inverse variables (``EEA values'') in the $Q$-world satisfy:
+\begin{align}
+U_k \coloneqq (2Y_k)\inv &= \frac{\Psi_k^3}{2\Omega_k},\\[4pt]
+W_{i,j}\coloneqq (X_i-X_j)\inv &=
+\frac{\Psi_i^2\Psi_j^2}{\Phi_i\Psi_j^2-\Phi_j\Psi_i^2},\\[4pt]
+V_k\coloneqq (X_k-X_1)\inv &=
+\frac{\Psi_k^2\Psi_1^2}{\Phi_k\Psi_1^2-\Phi_1\Psi_k^2}.
+\end{align}
+
+\section{Transported Bridge Constraints (Cleared of Denominators)}
+
+\subsection{Doubling bridge at $R_2$ (explicit, cleared)}
+
+In the $Q$-world, the doubling bridge for $R_4=2R_2$ is
+\begin{equation}\label{eq:Q_bridge_dbl_raw}
+(3X_2^2+a)(X_2-X_4) = (2Y_2)(Y_4+Y_2).
+\end{equation}
+Substituting \eqref{eq:XkYk} and clearing denominators yields
+\begin{equation}\label{eq:Q_bridge_dbl_cleared}
+\boxed{
+\bigl(3\Phi_2^2 + a\Psi_2^4\bigr)\,\bigl(\Phi_2\Psi_4^2 - \Phi_4\Psi_2^2\bigr)\,\Psi_4^3
+=
+2\Omega_2\,\bigl(\Omega_4\Psi_2^3 + \Omega_2\Psi_4^3\bigr)\,\Psi_2^4.
+}
+\end{equation}
+This is a deterministic polynomial constraint in the $G$-world data through $(\Psi_k,\Phi_k,\Omega_k)$.
+
+\subsection{Add-to-generator bridge at $R_2$ (explicit, cleared)}
+
+In the $Q$-world, the addition bridge for $R_3=R_2+R_1$ is
+\begin{equation}\label{eq:Q_bridge_add_raw_2}
+(Y_2-Y_1)(X_2-X_1) = (Y_3+Y_2)(X_2-X_3).
+\end{equation}
+Substituting \eqref{eq:XkYk} gives:
+\begin{align}
+Y_2-Y_1 &= \frac{\Omega_2}{\Psi_2^3}-\frac{\Omega_1}{\Psi_1^3}
+= \frac{\Omega_2\Psi_1^3-\Omega_1\Psi_2^3}{\Psi_2^3\Psi_1^3},\\[4pt]
+X_2-X_1 &= \frac{\Phi_2\Psi_1^2-\Phi_1\Psi_2^2}{\Psi_2^2\Psi_1^2},\\[4pt]
+Y_3+Y_2 &= \frac{\Omega_3}{\Psi_3^3}+\frac{\Omega_2}{\Psi_2^3}
+= \frac{\Omega_3\Psi_2^3+\Omega_2\Psi_3^3}{\Psi_3^3\Psi_2^3},\\[4pt]
+X_2-X_3 &= \frac{\Phi_2\Psi_3^2-\Phi_3\Psi_2^2}{\Psi_2^2\Psi_3^2}.
+\end{align}
+Multiplying \eqref{eq:Q_bridge_add_raw_2} by $\Psi_1^5\Psi_2^5\Psi_3^5$ clears denominators and yields
+\begin{equation}\label{eq:Q_bridge_add_cleared_2}
+\boxed{
+(\Omega_2\Psi_1^3-\Omega_1\Psi_2^3)\,(\Phi_2\Psi_1^2-\Phi_1\Psi_2^2)\,\Psi_3^5
+=
+(\Omega_3\Psi_2^3+\Omega_2\Psi_3^3)\,(\Phi_2\Psi_3^2-\Phi_3\Psi_2^2)\,\Psi_1^5.
+}
+\end{equation}
+
+\subsection{Add-to-generator bridge at $R_3$ (explicit, cleared)}
+
+Similarly, for $R_4=R_3+R_1$:
+\begin{equation}\label{eq:Q_bridge_add_raw_3}
+(Y_3-Y_1)(X_3-X_1) = (Y_4+Y_3)(X_3-X_4).
+\end{equation}
+With the same substitutions,
+\begin{align}
+Y_3-Y_1 &= \frac{\Omega_3\Psi_1^3-\Omega_1\Psi_3^3}{\Psi_3^3\Psi_1^3},\\
+X_3-X_1 &= \frac{\Phi_3\Psi_1^2-\Phi_1\Psi_3^2}{\Psi_3^2\Psi_1^2},\\
+Y_4+Y_3 &= \frac{\Omega_4\Psi_3^3+\Omega_3\Psi_4^3}{\Psi_4^3\Psi_3^3},\\
+X_3-X_4 &= \frac{\Phi_3\Psi_4^2-\Phi_4\Psi_3^2}{\Psi_3^2\Psi_4^2}.
+\end{align}
+Multiplying \eqref{eq:Q_bridge_add_raw_3} by $\Psi_1^5\Psi_3^5\Psi_4^5$ clears denominators:
+\begin{equation}\label{eq:Q_bridge_add_cleared_3}
+\boxed{
+(\Omega_3\Psi_1^3-\Omega_1\Psi_3^3)\,(\Phi_3\Psi_1^2-\Phi_1\Psi_3^2)\,\Psi_4^5
+=
+(\Omega_4\Psi_3^3+\Omega_3\Psi_4^3)\,(\Phi_3\Psi_4^2-\Phi_4\Psi_3^2)\,\Psi_1^5.
+}
+\end{equation}
+
+\section{Transport Lemma (Write-up Ready)}
+
+\paragraph{Lemma (Transport of reconciliation constraints under scalar offset).}
+Let $E/\Fp$ be a short Weierstrass curve with $p>3$, let $G\in E(\Fp)$, and fix $d\in\mathbb Z$.
+Let $P_k=[k]G$ and $R_k=[d]P_k$.
+Any group-law identity among points $\{P_k\}$ that can be written as a polynomial constraint in coordinates and slopes after clearing denominators (e.g.\ bridge constraints like \eqref{eq:bridge_dbl}--\eqref{eq:bridge_add} and diamond-cycle constraints like \eqref{eq:cycle_x}) holds verbatim among $\{R_k\}$.
+Moreover, substituting the division-polynomial map \eqref{eq:divpoly_map} expresses every $Q$-world denominator (and thus every EEA inverse target) as an explicit rational function of $(x_k,y_k)$; clearing denominators yields deterministic polynomial constraints in $(\psi_d(P_k),\phi_d(P_k),\omega_d(P_k))$.
+In particular, the transported bridges are given explicitly by \eqref{eq:Q_bridge_dbl_cleared}, \eqref{eq:Q_bridge_add_cleared_2}, and \eqref{eq:Q_bridge_add_cleared_3}.
+
+\section{Interpretation for Blind Causal Reconciliation}
+
+The quantities $u_k,v_k,w_{i,j}$ (and their transported counterparts $U_k,V_k,W_{i,j}$) are precisely the inversion outputs that would be obtained from EEA on $(p,D)$ for various denominators $D$.
+Bridge constraints couple \emph{different} denominators because a single slope admits multiple valid factorizations.
+The 4$G$ diamond introduces cycles that force compatibility among these inversion values; in ``blind'' settings, any point-derived witness (integer lift, residue constraint, remainder witness, etc.) that pins one denominator/inverse can propagate through the cycle to constrain or uniquely determine other inversion values, without precomputing all inverses.
+
+\end{document}

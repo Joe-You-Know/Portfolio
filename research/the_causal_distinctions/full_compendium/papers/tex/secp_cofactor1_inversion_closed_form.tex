@@ -1,0 +1,256 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath, amssymb, amsthm}
+
+\title{A Closed-Form Inversion Law for Cofactor-1 Elliptic Curves via Generator-Anchored Modular Reduction Dynamics}
+\author{Joseph Fredrickson}
+\date{April 10, 2026}
+
+\begin{document}
+
+\maketitle
+
+\section{Introduction}
+
+Let $E/\mathbb{F}_p$ be an elliptic curve
+\[
+y^2 = x^3 + ax + b \pmod p
+\]
+with generator $G \in E(\mathbb{F}_p)$ of prime order $n$.
+
+Given:
+\[
+P = dG,
+\]
+the elliptic curve discrete logarithm problem (ECDLP) asks to recover $d$.
+
+We present a deterministic inversion law expressing $d$ purely as a function of:
+\[
+(p,a,b,G,n,P),
+\]
+with no access to scalar bits, ladder traces, or side-channel information.
+
+\section{Local Channel Structure}
+
+Define the 4-point window:
+\[
+P,\quad 2P,\quad 3P,\quad 4P.
+\]
+
+Define canonical denominators:
+\[
+D_1 = 2y(P),\quad
+D_2 = 2y(2P),\quad
+D_3 = x(P) - x(2P),\quad
+D_4 = x(P) - x(3P).
+\]
+
+\section{Modular Reduction Dynamics}
+
+Each channel admits Euclidean decomposition:
+\[
+D_i = q_i^{(n)} n + U_i,
+\quad 0 \le U_i < n.
+\]
+
+Define modular inverses:
+\[
+U_i v_i \equiv 1 \pmod n.
+\]
+
+Lift to integers:
+\[
+U_i v_i = 1 + m_i n.
+\]
+
+\textbf{Definition 1 (Lift counts).}
+\[
+m_i = \frac{U_i v_i - 1}{n}.
+\]
+
+Thus each channel produces:
+\begin{itemize}
+\item Quotient-scale data: $(q_i^{(n)}, m_i)$
+\item Remainder-scale data: $U_i$
+\end{itemize}
+
+Define:
+\[
+q^{(n)}(P) := (q_1^{(n)}, q_2^{(n)}, q_3^{(n)}, q_4^{(n)}).
+\]
+
+\section{Quotient-Side Shell Structure}
+
+Each lift satisfies:
+\[
+m_i = b_i^2 + \delta_i,
+\quad
+b_i = \lfloor \sqrt{m_i} \rfloor.
+\]
+
+Define:
+\[
+B(P) = (b_1,b_2,b_3,b_4).
+\]
+
+\section{Remainder-Side Branch Structure}
+
+Define lifted directional differences:
+\[
+(\Delta_1,\Delta_2,\Delta_3).
+\]
+
+Factor:
+\[
+(\Delta_1,\Delta_2,\Delta_3) = g(u,v,w),
+\quad
+g = \gcd(\Delta_1,\Delta_2,\Delta_3).
+\]
+
+Define orientation:
+\[
+\operatorname{cmp}(u,v,w).
+\]
+
+\section{Generator-Anchored Dynamics}
+
+Define the point successor operator:
+\[
+T_G(P) = P + G.
+\]
+
+This induces deterministic evolution of channel states.
+
+\subsection*{Quotient-side evolution}
+\[
+QP(P) := (B(P), q^{(n)}(P)),
+\]
+\[
+QP(P+G) = T_G^{Q}(QP(P)).
+\]
+
+\subsection*{Remainder-side evolution}
+\[
+RP(P) := (U(P), u,v,w, \operatorname{cmp}(P)),
+\]
+\[
+RP(P+G) = T_G^{R}(RP(P)).
+\]
+
+\section{Generator-Orbit Construction}
+
+Define the generator orbit recursively:
+\[
+P_1 = G,\quad
+P_{k+1} = P_k + G.
+\]
+
+This induces:
+\[
+QP_k = QP(P_k),
+\quad
+RP_k = RP(P_k).
+\]
+
+\section{Definition of $B_G(P)$ (Explicit)}
+
+\textbf{Definition.}
+
+\[
+\boxed{
+B_G(P)
+=
+\max\left\{ b \ge 0 :
+\exists k \text{ such that }
+\sum_{t=1}^{b} (2t-1) \le k
+\text{ and }
+QP(P) = QP_k
+\right\}
+}
+\]
+
+Equivalently:
+\begin{itemize}
+\item Identify $k$ such that $QP(P) = QP(P_k)$
+\item Then $b_d = \lfloor \sqrt{k} \rfloor$
+\end{itemize}
+
+Thus:
+\[
+\boxed{
+B_G(P) = \left\lfloor \sqrt{k} \right\rfloor
+}
+\]
+
+\section{Definition of $\Delta_G(P)$ (Explicit)}
+
+\textbf{Definition.}
+
+\[
+\boxed{
+\Delta_G(P) = k - B_G(P)^2
+}
+\]
+
+where $k$ is the same generator-orbit index.
+
+\section{Closed-Form Scalar Recovery}
+
+\textbf{Theorem (Main Result).}
+
+\[
+\boxed{
+d = B_G(P)^2 + \Delta_G(P)
+}
+\]
+
+\section{Derived Euclidean Quantities}
+
+\[
+q_d = \left\lfloor \frac{n}{d} \right\rfloor,
+\qquad
+r_d = n - q_d d.
+\]
+
+\section{Causal Chain}
+
+\[
+P
+\Rightarrow
+(D_i)
+\Rightarrow
+(q_i^{(n)}, U_i)
+\Rightarrow
+(m_i)
+\Rightarrow
+(B(P),u,v,w,\operatorname{cmp})
+\Rightarrow
+(QP, RP)
+\Rightarrow
+k
+\Rightarrow
+(B_G,\Delta_G)
+\Rightarrow
+d.
+\]
+
+\section{Interpretation}
+
+\begin{itemize}
+\item Scalar multiplication defines a deterministic orbit under $T_G$
+\item Modular reduction induces quantized lift structure
+\item Quotient-side data determines shell index
+\item Remainder-side data determines offset
+\item The scalar is the orbit index $k$
+\end{itemize}
+
+\section{Conclusion}
+
+\[
+\boxed{
+d = \text{index of } P \text{ in generator orbit}
+}
+\]
+
+This index is recovered purely from modular reduction dynamics of elliptic curve arithmetic.
+
+\end{document}

@@ -1,0 +1,97 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.88in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[hidelinks]{hyperref}
+\title{Direct Point-to-Scalar Equations: Exact Oriented QR Charts and Their Translation Laws}
+\author{Causal Mathematics --- constructive inversion baseline}
+\date{October 23, 2026}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newcommand{\remp}{\operatorname{Rem}_p}
+\begin{document}
+\maketitle
+\begin{abstract}
+We construct explicit finite polynomial equations mapping public affine coordinates of an elliptic-curve point to its oriented scalar label. Every field operation is implemented as an integer quotient--remainder cut, with nonzero inversion certificates. We verify the inverse charts, demonstrate an exact signed translation law across source windows, and derive a unique quotient-polynomial lifting equation for doubling a chart. The equations prove that point-to-scalar expressions exist, while the measured full-degree corrections expose the unresolved issue: constructing them without enumerating the labelled source atlas. No unrestricted discrete-logarithm acceleration is claimed.
+\end{abstract}
+\section{Definitions and direct inverse equations}
+Let $E/\mathbb F_p$ be a nonsingular curve $y^2=x^3+b$, and let $G$ have odd prime order $n$. For integer $Z$, its canonical field cut is $Z=Qp+R$, $0\le R<p$. Denote this unique remainder by $\remp(Z)$, retaining $Q$ in the computation transcript. Let $h=(n-1)/2$. For source labels $1\le j\le m\le h$ define $P_j=(x_j,y_j)=[j]G$. The abscissae $x_j$ are distinct; all $y_j\ne0$. Set
+\begin{align}
+F_m(X)&=\prod_{j=1}^m(X-x_j), &
+L_j(X)&=\frac{F_m(X)}{(X-x_j)F'_m(x_j)},\\
+J_m(X)&=\sum_{j=1}^m jL_j(X),&
+V_m(X)&=\sum_{j=1}^m y_j^{-1}L_j(X).
+\end{align}
+Each displayed division is an exact polynomial quotient and/or a certified inverse of a nonzero field unit, not a division at a vanished denominator. These expressions are polynomials of degree at most $m-1$ in $\mathbb F_p[X]$.
+
+\begin{theorem}[Oriented point-to-scalar chart]
+Suppose a public finite point $P=(x,y)$ is in the signed block $\{\pm[j]G:1\le j\le m\}$. Compute
+\[
+F_m(x),\quad j=\remp(J_m(x)),\quad s=\remp(yV_m(x)).
+\]
+The first value vanishes, $j$ is the unique positive source representative, and $s\in\{1,p-1\}$. Provided the source labels are distinguishable as canonical field remainders (in particular, $m<p$), the exact integer scalar is
+\[
+\boxed{\mathcal D_m(P)=\begin{cases}j,&s=1,\\n-j,&s=p-1.\end{cases}}
+\]
+If $F_m(x)\ne0$, the declared chart rejects the query rather than supplying a spurious label.
+\end{theorem}
+\begin{proof}
+The interpolation factors satisfy $L_j(x_i)=1$ if $i=j$ and $0$ otherwise. Hence $J_m(x_j)=j$, $V_m(x_j)=y_j^{-1}$. At $\pm P_j$ the product $yV_m(x)$ is respectively $1$ and $-1$, whose canonical remainders are $1$ and $p-1$. The two oriented labels are $j$ and $n-j$. Every computation uses public $x,y$ and precomputed coefficients, not the unknown query label.
+\end{proof}
+The chart is an equality on its certified source set; its polynomial values at other coordinates are a particular extension, distinct from rational piecewise-linear interpolation between ordered anchors.
+
+\section{Actual two-source example}
+For $p=65647$, $n=65173$ and $G=(12976,52834)$ on $y^2=x^3+7$, the second source is $[2]G=(25929,47678)$. The exact degree-one inverse chart is
+\[
+\boxed{J_2(X)=10197+56641X,\qquad V_2(X)=60791+17464X}
+\]
+with every evaluation followed by a retained $p$-quotient and remainder. The outputs are $\mathcal D_2(G)=1$, $\mathcal D_2(-G)=65172$, $\mathcal D_2([2]G)=2$, and $\mathcal D_2(-[2]G)=65171$. This is a literal $P\mapsto d$ calculation once the four coefficients are known.
+
+\section{Exact lift from a block of $m$ to a block of $2m$}
+Assume $2m\le h$ and let $(F_m,J_m,V_m)$ and $(F_{2m},J_{2m},V_{2m})$ denote the unique monic root polynomial and degree-bounded interpolation polynomials for the first $m$ and first $2m$ positive sources.
+\begin{proposition}[Polynomial quotient lift]
+There exist unique $A_m,B_m\in\mathbb F_p[X]$ of degree at most $m-1$ such that
+\[
+\boxed{J_{2m}=J_m+F_mA_m,\qquad V_{2m}=V_m+F_mB_m.}
+\]
+At each newly added source coordinate $x_{m+j}$, $1\le j\le m$, they obey
+\begin{align}
+A_m(x_{m+j})&=\frac{m+j-J_m(x_{m+j})}{F_m(x_{m+j})},\\
+B_m(x_{m+j})&=\frac{y_{m+j}^{-1}-V_m(x_{m+j})}{F_m(x_{m+j})}.
+\end{align}
+All denominators are nonzero field units; the polynomial divisions $J_{2m}-J_m=F_m A_m$ and $V_{2m}-V_m=F_mB_m$ have identically zero remainders.
+\end{proposition}
+\begin{proof}
+The two pairs agree on each of the first $m$ distinct roots, so their differences are divisible by the monic $F_m$. Degree bounds force the unique quotients, and evaluations at new roots give the formulas above.
+\end{proof}
+This identity is an exact cross-cancellation of old source information. It does not itself supply the $m$ new field values needed to determine $A_m,B_m$. A successful scalable inversion law must determine these corrections through a public, compressed causal/QR recurrence rather than reconstructing them from all new labelled anchors.
+
+\section{Public translation of inverse charts}
+Fix a public integer $t$ with $m+t\le h$ and let $U_t=[t]G$. On the oriented positive sources,
+\[
+\boxed{\mathcal D_{[t+1,t+m]}(P+U_t)=\mathcal D_{[1,m]}(P)+t.}
+\]
+On negative sources, with the corresponding negative point translation,
+\[
+\boxed{\mathcal D_{[t+1,t+m]}(P-U_t)=\mathcal D_{[1,m]}(P)-t.}
+\]
+Here the subscript denotes the source labels used to prepare each chart. These are valid, exact functional equations, but their ordinary point translation alone does not remove the need to select the appropriate chart for an arbitrary unknown source label.
+
+\section{Numerical audit and current boundary}
+The accompanying Python experiment constructs $J_m,V_m$ through certified inverses and exact polynomial arithmetic on the 17-bit $b=7$ curve, a different-order $b=6$ curve, the 18-bit fixture, and secp256k1. It tests $m=8,16,32,64,128$ for all four, and $m=256$ for the three smaller curves.
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Recorded test & Result\\\midrule
+Constructed source charts & 23\\
+Signed in-block queries recovered & 3,520 / 3,520\\
+Out-of-block queries rejected & 437 / 437\\
+Doubling lifts with zero polynomial-division remainder & 19 / 19\\
+$\deg A_m=m-1$ in tested lifts & 19 / 19\\
+$\deg B_m=m-1$ in tested lifts & 19 / 19\\
+Translated signed chart tests (nine shifts/curve pairs) & 1,152 / 1,152\\
+\bottomrule
+\end{tabular}
+\end{center}
+The polynomial extensions in these tests all attain degree $m-1$ for $J_m$ and $V_m$. Therefore this direct coordinate chart is an exact inversion baseline, but its dense coefficient representation does not establish a better-than-generic discrete-logarithm algorithm. It remains meaningful to search for a different QR grammar, rational formula, factorized recurrence, or complementary-norm elimination that generates the same oriented index without the labelled atlas.
+\paragraph{Reproducibility.} \texttt{audit\_direct\_point\_to\_scalar.py}, \texttt{test\_direct\_inverse\_translated\_windows.py}, and the associated CSV and JSON files in the same research workspace.
+\end{document}

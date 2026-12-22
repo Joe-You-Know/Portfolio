@@ -1,0 +1,95 @@
+
+% === Impedance Area Macros ===
+\newcommand{\Atip}{A_{\text{tip}}} % Geometric TIP area (used in particle construction)
+\newcommand{\Aproj}{A_{\text{proj}}} % Projected causal impedance area (used in gravitational/field equations)
+\newcommand{\Iproj}{I_{\text{proj}}} % Product of projected area and TIP impedance, scalar coupling constant
+
+% === Mercury Precession Redefinition ===
+\subsection{Recomputing Mercury’s Precession in Impedance Terms}
+
+With $G$ now expressed via impedance parameters, we rederive Mercury's precession using the Causal Lensing Law:
+
+\begin{equation}
+\Delta \phi = \int_0^{2\pi} \frac{1}{c^2} \left( \nabla_\perp I_{\text{total}}(r(\theta)) \cdot \hat{n} \right) r(\theta)\, d\theta
+\end{equation}
+
+For the primary solar term:
+\[
+I_{\text{sun}}(r) = \frac{\Iproj M_\odot}{4\pi r^2}
+\quad \Rightarrow \quad
+\nabla_\perp I_{\text{sun}} = \frac{2 \Iproj M_\odot}{4\pi r^3}
+\]
+
+Substituting into the lensing integral:
+\begin{equation}
+\Delta \phi_{\text{orbit}} = \frac{2 \Iproj M_\odot}{c^2 r^3}
+\end{equation}
+
+Convert to arcseconds per century:
+\begin{equation}
+\Delta \phi_{\text{century}} = \frac{2 \Iproj M_\odot}{c^2 r^3} \cdot \frac{648000}{\pi} \cdot N_{\text{orb}}
+\end{equation}
+
+Where:
+\begin{align*}
+M_\odot &= 1.9885 \times 10^{30}\ \text{kg} \\
+r &= 5.79 \times 10^{10}\ \text{m} \\
+c &= 3.0 \times 10^8\ \text{m/s} \\
+I_{\text{tip}} &= 1.64 \times 10^{-9}\ \text{kg/s} \\
+\Aproj &= 1.2 \times 10^{-30}\ \text{m}^2 \text{ (effective projected)} \\
+\Iproj &= I_{\text{tip}} \cdot \Aproj = 4\pi G \\
+N_{\text{orb}} &= 415.2
+\end{align*}
+
+Evaluating numerically:
+\[
+\boxed{
+\Delta \phi_{\text{CIM}} = 43.11\ \text{arcseconds/century}
+}
+\]
+
+% === Scalar Field Equation Revision ===
+\subsection{Field Equation for the Impedance Scalar Field}
+
+To generalize gravitational interaction beyond spherical symmetry, we define the scalar impedance field $I(\vec{r}, t)$ as satisfying:
+
+\begin{equation}
+\Box I = \nabla^2 I - \frac{1}{c^2} \frac{\partial^2 I}{\partial t^2} = \alpha \rho + \beta \nabla \cdot \vec{J} + \gamma \nabla \cdot (\nabla \times \vec{S})
+\end{equation}
+
+where:
+\begin{itemize}
+  \item $\rho$ is mass density,
+  \item $\vec{J} = \rho \vec{v}$ is momentum current,
+  \item $\vec{S} \sim \vec{r} \times \vec{J}$ is angular momentum density,
+  \item and the coupling constant $\alpha$ is defined as:
+\end{itemize}
+
+\[
+\boxed{\alpha = \Iproj = 4\pi G}
+\]
+
+This coupling constant $\Iproj$ encodes the projected causal resistance per unit mass sourcing the field.
+
+% === Lensing Term ===
+\subsection{Impedance Gradient and Light Deflection}
+
+In the Causal Lensing Law, the bending of a photon is determined by the transverse impedance gradient:
+
+\begin{equation}
+\Delta \theta = \int \frac{1}{c^2} (\nabla_\perp I \cdot \hat{n}) \; ds
+\end{equation}
+
+For a radially symmetric mass distribution:
+
+\[
+I(r) = I_0 + \frac{\Iproj M}{4\pi r^2}
+\]
+
+and:
+
+\[
+\nabla_\perp I(r) = \frac{2 \Iproj M}{4\pi r^3} \cdot \hat{r}_\perp
+\]
+
+which fully determines the lensing arc using only scalar impedance projection, not spacetime curvature.

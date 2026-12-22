@@ -1,0 +1,322 @@
+\section{Causal Impedance Invertibility Hypothesis over Toy ECC}
+
+In this section we model an elliptic-curve group as a discrete causal system and treat the scalar multiplier \(d\) as a time index. We then introduce a bit-level decomposition of the worldline, a finite-difference hierarchy of observables, and finally state a causal invertibility hypothesis that can be tested on small curves and then extrapolated to larger systems such as secp256k1.
+
+\subsection{Toy curve and worldline dynamics}
+
+Let \(p = 163\) and consider the elliptic curve
+\begin{equation}
+  E: \quad y^2 \equiv x^3 + 7 \pmod p.
+\end{equation}
+Let \(G = (112, 53) \in E(\mathbb{F}_p)\) and suppose \(\langle G \rangle\) has prime order
+\begin{equation}
+  n = 139.
+\end{equation}
+We interpret the scalar
+\begin{equation}
+  d \in \{0,1,\dots,n-1\}
+\end{equation}
+as a discrete \emph{time index}, and define the worldline
+\begin{equation}
+  P_d := d G, \qquad d = 0,1,\dots,n-1,
+\end{equation}
+with the convention \(P_0 = \mathcal{O}\), the point at infinity.
+
+A single causal step in group time is given by
+\begin{equation}
+  d \mapsto d+1 \quad \Longleftrightarrow \quad P_d \mapsto P_{d+1} = P_d + G.
+\end{equation}
+Thus the group law on \(E\) induces a discrete-time dynamical system
+\begin{equation}
+  F : E(\mathbb{F}_p) \to E(\mathbb{F}_p), 
+  \qquad F(P) := P + G,
+\end{equation}
+and the worldline is the orbit of \(\mathcal{O}\) under repeated application of \(F\).
+
+Writing \(P_d = (x_d, y_d)\) and \(G = (x_G, y_G)\), the explicit causal update rule is
+\begin{align}
+  \lambda_d &= \frac{y_G - y_d}{x_G - x_d} \pmod p, \label{eq:lambda-def} \\
+  x_{d+1} &= \lambda_d^2 - x_d - x_G \pmod p, \label{eq:x-update} \\
+  y_{d+1} &= \lambda_d (x_d - x_{d+1}) - y_d \pmod p. \label{eq:y-update}
+\end{align}
+Equations \eqref{eq:lambda-def}--\eqref{eq:y-update} define a deterministic causal step that updates the state \((x_d,y_d)\) to \((x_{d+1},y_{d+1})\) using a fixed finite sequence of field operations (subtractions, multiplications, a single inversion, and modular reduction).
+
+In this view, the elliptic-curve walk is not a static algebraic object but a \emph{worldline}:
+\begin{equation}
+  d \longmapsto P_d
+\end{equation}
+with discrete time increment \(\Delta d = 1\) and fully specified microscopic causal dynamics.
+
+\subsection{Bit-level decomposition and global bit modes}
+
+We now decompose the time index \(d\) into binary components. Let
+\begin{equation}
+  d = \sum_{k=0}^{L-1} b_k 2^k, \qquad b_k \in \{0,1\},
+\end{equation}
+where \(L := \lceil \log_2 n \rceil\). By linearity of the group law,
+\begin{equation}
+  P_d = d G = \sum_{k=0}^{L-1} b_k \bigl( 2^k G \bigr).
+\end{equation}
+Define the bit-\(k\) global mode
+\begin{equation}
+  Q_k := 2^k G.
+\end{equation}
+Then we have the exact identity
+\begin{equation}
+  P_d = \sum_{k=0}^{L-1} b_k Q_k.
+\end{equation}
+
+Flipping a single bit \(b_k\) corresponds to adding or subtracting the associated mode \(Q_k\) in the group:
+\begin{itemize}
+  \item If \(b_k\) changes from \(0 \to 1\), then
+  \begin{equation}
+    d' = d + 2^k, \qquad P_{d'} - P_d = Q_k.
+  \end{equation}
+  \item If \(b_k\) changes from \(1 \to 0\), then
+  \begin{equation}
+    d' = d - 2^k, \qquad P_{d'} - P_d = -Q_k.
+  \end{equation}
+\end{itemize}
+
+Thus, in purely causal terms:
+\begin{enumerate}
+  \item Each bit position \(k\) corresponds to a fixed global displacement vector \(Q_k\) in the group.
+  \item This displacement is independent of the state \(P_d\): the same \(Q_k\) applies everywhere along the worldline.
+  \item The presence of bit \(k\) in the decomposition of \(d\) encodes that the worldline has included the time segment of length \(2^k\) associated with \(Q_k\).
+\end{enumerate}
+From a causal-impedance perspective, each \(Q_k\) acts as an ``eigen-motion'' of the system at temporal scale \(2^k\).
+
+\subsection{Finite-difference hierarchy of observables}
+
+To connect the group dynamics to measurable quantities, we introduce scalar observables defined along the worldline. Let
+\begin{equation}
+  H : \{0,\dots,n-1\} \to \mathbb{F}_p
+\end{equation}
+be any function of the time index, typically derived from the point coordinates. Examples include
+\begin{align}
+  H_x(d) &= x_d, \\
+  H_y(d) &= y_d, \\
+  H_{k}^{(x)}(d) &= x_d \bmod 2^k, \\
+  b^{(x)}_k(d) &= \left\lfloor \frac{x_d}{2^k} \right\rfloor \bmod 2,
+\end{align}
+where the latter two capture low-order bits or individual bits of the \(x\)-coordinate.
+
+Given any such observable \(H(d)\), we define discrete finite differences:
+\begin{align}
+  \Delta H(d) &= H(d+1) - H(d), \\
+  \Delta^2 H(d) &= \Delta H(d+1) - \Delta H(d), \\
+  \Delta^j H(d) &= \Delta\bigl( \Delta^{j-1} H(d) \bigr),
+\end{align}
+for \(j \ge 1\). These form a discrete hierarchy analogous to velocity, acceleration, jerk, snap, and higher derivatives in a continuous-time system.
+
+Crucially, these operators are themselves causal: each \(\Delta^j H(d)\) is a deterministic function of the underlying worldline segment
+\begin{equation}
+  \bigl\{ P_{d}, P_{d+1}, \dots, P_{d+j} \bigr\}
+\end{equation}
+and, ultimately, of the time index \(d\). The entire finite-difference hierarchy is therefore a derived causal structure that does not introduce randomness; it only re-expresses the dynamics in terms of observable variation.
+
+For bit-level observables such as \(b^{(x)}_k(d)\) we can likewise define
+\begin{equation}
+  \Delta b^{(x)}_k(d) = b^{(x)}_k(d+1) - b^{(x)}_k(d),
+\end{equation}
+recording bit flips along the worldline, and higher-order differences \(\Delta^j b^{(x)}_k(d)\) if desired.
+
+\subsection{Local windows and information content}
+
+Fix a finite window \(\mathcal{W} \subset \mathbb{Z}\). For a given observable \(H\), the local observation window centered at time \(d\) is the vector
+\begin{equation}
+  \mathcal{O}_H(d;\mathcal{W}) := \bigl( H(d+\delta) \bigr)_{\delta \in \mathcal{W}}.
+\end{equation}
+Likewise, we may consider multiple observables \(H_1,\dots,H_m\) and define the joint window
+\begin{equation}
+  \mathcal{O}(d;\mathcal{W}) := 
+  \Bigl( H_i(d+\delta) \Bigr)_{1 \le i \le m,\ \delta \in \mathcal{W}}.
+\end{equation}
+
+From a causal-impedance standpoint, the central question is:
+
+\begin{quote}
+  How much information about the time index \(d\) is encoded in a bounded local observation window \(\mathcal{O}(d;\mathcal{W})\), and how efficiently can one invert the map \(d \mapsto \mathcal{O}(d;\mathcal{W})\)?
+\end{quote}
+
+On the toy curve, since \(n\) is small, the map \(d \mapsto P_d\) is globally known and one can empirically test the injectivity and invertibility of such windows. The goal of the Causal Impedance approach is to understand these questions structurally, without relying on global enumeration.
+
+\subsection{Causal Impedance Invertibility Hypothesis (toy version)}
+
+We now state a hypothesis that captures the intuition that the causal structure of the worldline, combined with appropriately chosen observables, may allow recovery of the time index \(d\) from strictly local data with fewer operations than naive generic discrete-logarithm strategies.
+
+\begin{definition}[Local observable map]
+Let \(E(\mathbb{F}_p)\) be an elliptic curve group with generator \(G\) of prime order \(n\), and let \(P_d = dG\) denote the worldline. Fix observables \(H_1,\dots,H_m\) and a finite window \(\mathcal{W}\). Define
+\begin{equation}
+  \Phi : \{0,\dots,n-1\} \to \mathcal{S}, \qquad
+  \Phi(d) := \mathcal{O}(d;\mathcal{W}),
+\end{equation}
+where \(\mathcal{S}\) is the space of possible observation vectors.
+\end{definition}
+
+\begin{conjecture}[Causal Impedance Invertibility Hypothesis, toy ECC]
+For the toy curve \(E: y^2 = x^3 + 7 \pmod{163}\) with generator \(G\) of order \(n=139\), there exist:
+\begin{itemize}
+  \item a finite collection of observables \(H_1,\dots,H_m\) derived from the causal dynamics \eqref{eq:lambda-def}--\eqref{eq:y-update},
+  \item and a finite window \(\mathcal{W} \subset \mathbb{Z}\),
+\end{itemize}
+such that:
+\begin{enumerate}
+  \item The map \(\Phi(d) = \mathcal{O}(d;\mathcal{W})\) is injective; that is, different time indices yield distinct local observation patterns:
+  \begin{equation}
+    d_1 \ne d_2 \quad \Longrightarrow \quad \Phi(d_1) \ne \Phi(d_2).
+  \end{equation}
+  \item There exists an explicit inversion procedure
+  \begin{equation}
+    \Psi : \mathcal{S} \to \{0,\dots,n-1\}
+  \end{equation}
+  such that \(\Psi(\Phi(d)) = d\) for all \(d\), and the computational complexity of \(\Psi\) is strictly less than \(O(\sqrt{n})\) group operations.
+\end{enumerate}
+\end{conjecture}
+
+In the toy setting, the second condition can be interpreted concretely as the existence of a deterministic algebraic or combinatorial inversion strategy that does not require global enumeration of the worldline or generic discrete-logarithm techniques. The first condition formalizes the idea that the causal structure of the worldline imprints itself uniquely into a bounded local observation window.
+
+\subsection{Structural implications for larger curves}
+
+While the conjecture above is stated for a specific small curve, the structure it relies on is general:
+
+\begin{enumerate}
+  \item \emph{Worldline causality.} For any elliptic curve with generator \(G\), the sequence \(P_d = dG\) forms a deterministic worldline with a fixed microscopic update rule given by the group law. This is independent of curve size.
+
+  \item \emph{Bit modes as global eigen-motions.} For any curve, each bit position \(k\) in the scalar decomposition defines a global mode \(Q_k = 2^k G\) with the property that flipping bit \(k\) always shifts the worldline by the same displacement \(Q_k\), regardless of the current state.
+
+  \item \emph{Observable finite-difference hierarchy.} Any projection \(H(d)\) (e.g., low-order bits or residues of the coordinates) admits a finite-difference hierarchy \(\Delta^j H(d)\) that is purely derived from the underlying causal update rule. These differences encode structured patterns along the worldline, not randomness.
+
+  \item \emph{Local windows and information content.} The central question for large curves such as secp256k1 is whether small local windows of such observables, together with the known causal dynamics, can constrain the scalar \(d\) more efficiently than generic discrete-logarithm models assume.
+\end{enumerate}
+
+The Causal Impedance approach treats elliptic-curve scalar multiplication not as a black-box algebraic operation but as a physically meaningful causal process with a structured impedance landscape. The toy curve provides a controlled setting in which the Causal Impedance Invertibility Hypothesis can be precisely formulated and experimentally tested. Any scaling of this hypothesis to cryptographic-size curves must preserve the same causal ingredients: worldline determinism, bit-level global modes, and a finite-difference hierarchy of observables that together encode sufficient information to recover the time index \(d\) from strictly local data.
+\subsection{Causal signature map for elliptic-curve walks}
+\label{subsec:causal_signature_map}
+
+Let $E$ be a short Weierstrass elliptic curve
+\begin{equation}
+  E : y^2 \equiv x^3 + 7 \pmod p,
+\end{equation}
+with base point $G$ of order $n$. For any scalar $d \in \mathbb{Z}$ we write
+\begin{equation}
+  Q(d) := dG = (x_d, y_d) \in E(\mathbb{F}_p),
+\end{equation}
+and interpret $d$ as a discrete \emph{time index} along the causal orbit generated by $G$.
+
+\paragraph{Discrete causal derivatives.}
+We define the first and higher order discrete derivatives of the walk $\{Q(d)\}$ by
+\begin{align}
+  V(d) &:= \Delta_d Q := Q(d+1) - Q(d), \\
+  A(d) &:= \Delta_d V := V(d+1) - V(d), \\
+  J(d) &:= \Delta_d A := A(d+1) - A(d), \\
+  S(d) &:= \Delta_d J := J(d+1) - J(d),
+\end{align}
+and, more generally,
+\begin{equation}
+  D^{(k)}(d) := \Delta_d D^{(k-1)}(d), \qquad D^{(1)}(d) := V(d),
+\end{equation}
+for $k \ge 2$. In the CIM language, $V(d)$ may be viewed as the \emph{velocity} of the orbit at time $d$, $A(d)$ as its \emph{acceleration}, and $D^{(k)}(d)$ as higher-order causal responses (jerk, snap, etc.).
+
+\paragraph{Slope decomposition and impedance observables.}
+Each forward step $Q(d) \mapsto Q(d+1)$ is implemented by an elliptic-curve group operation with a well-defined slope
+\begin{equation}
+  \lambda(d) = \frac{\lambda_{\text{num}}(d)}{\lambda_{\text{den}}(d)} \pmod p,
+\end{equation}
+where the numerator and denominator are determined by the group law:
+\begin{equation}
+  (\text{addition}) \quad
+  \lambda_{\text{num}}(d) = y_{d_0} - y_d,\quad
+  \lambda_{\text{den}}(d) = x_{d_0} - x_d,
+\end{equation}
+for some $Q(d_0)$, and
+\begin{equation}
+  (\text{doubling}) \quad
+  \lambda_{\text{num}}(d) = 3x_d^2,\quad
+  \lambda_{\text{den}}(d) = 2y_d.
+\end{equation}
+We then define the associated causal observables
+\begin{align}
+  C_{\lambda}(d) &:= \Delta_d \lambda(d)
+    = \lambda(d+1) - \lambda(d) \pmod p, \\
+  C_{\lambda\_n}(d) &:= \Delta_d \lambda_{\text{num}}(d)
+    = \lambda_{\text{num}}(d+1) - \lambda_{\text{num}}(d), \\
+  I_{\lambda\_d}(d) &:= \Delta_d \lambda_{\text{den}}(d)
+    = \lambda_{\text{den}}(d+1) - \lambda_{\text{den}}(d), \\
+  R_{\lambda\_d}(d) &:= \Delta_d \big(\lambda_{\text{den}}(d)^{-1} \bmod p\big),
+\end{align}
+which we interpret, respectively, as \emph{slope curvature}, \emph{numerator curvature}, \emph{denominator impedance}, and \emph{inverse-denominator impedance flow}.
+
+\paragraph{Modular wrap-around harmonics.}
+To make explicit the interaction with the finite-field boundary, we lift coordinates to integers $X_d, Y_d$ such that
+\begin{equation}
+  x_d \equiv X_d \pmod p, \qquad y_d \equiv Y_d \pmod p.
+\end{equation}
+We define wrap indices
+\begin{equation}
+  w_x(d) := \left\lfloor \frac{X_d}{p} \right\rfloor, \qquad
+  w_y(d) := \left\lfloor \frac{Y_d}{p} \right\rfloor,
+\end{equation}
+and their discrete changes
+\begin{equation}
+  \Delta w_x(d) := w_x(d+1) - w_x(d), \qquad
+  \Delta w_y(d) := w_y(d+1) - w_y(d).
+\end{equation}
+These quantities record when the lifted motion crosses a multiple of $p$, i.e.\ when the orbit encounters modular wrap-around. In CIM terms this encodes a harmonically structured impedance boundary.
+
+\paragraph{Finite-field resonance bands.}
+Let $\mathcal{M} = \{ m_1, \dots, m_r \}$ be a fixed collection of small moduli (e.g.\ primes and powers of $2$). For each $m \in \mathcal{M}$ define
+\begin{align}
+  \rho_{x,m}(d) &:= x_d \bmod m, &
+  \Delta \rho_{x,m}(d) &:= \rho_{x,m}(d+1) - \rho_{x,m}(d) \bmod m, \\
+  \rho_{y,m}(d) &:= y_d \bmod m, &
+  \Delta \rho_{y,m}(d) &:= \rho_{y,m}(d+1) - \rho_{y,m}(d) \bmod m.
+\end{align}
+We collect these into a resonance feature vector
+\begin{equation}
+  R(d) :=
+  \big(
+    \Delta \rho_{x,m_1}(d), \Delta \rho_{y,m_1}(d),
+    \dots,
+    \Delta \rho_{x,m_r}(d), \Delta \rho_{y,m_r}(d)
+  \big),
+\end{equation}
+which captures how the orbit projects into local ``resonance bands'' across the chosen moduli.
+
+\paragraph{The causal signature over a window.}
+For a window size $L \ge 1$, we define the \emph{causal signature} of the orbit at time $d$ as the concatenation
+\begin{equation}
+  S_L(d) :=
+  \Big(
+    \{ V(d+i), A(d+i), J(d+i), S(d+i), \dots \}_{i=0}^{L-1},
+    \{ \lambda(d+i), C_{\lambda}(d+i), C_{\lambda\_n}(d+i),
+       I_{\lambda\_d}(d+i), R_{\lambda\_d}(d+i) \}_{i=0}^{L-1},
+\end{equation}
+\begin{equation}
+    \phantom{S_L(d) := \Big(}
+    \{ \Delta w_x(d+i), \Delta w_y(d+i) \}_{i=0}^{L-1},
+    \{ R(d+i) \}_{i=0}^{L-1}
+  \Big),
+\end{equation}
+taking values in some finite product space $\mathcal{S}_L$ determined by the chosen representation and moduli. Intuitively:
+\begin{itemize}
+  \item the first block encodes velocity, acceleration, and higher-order discrete derivatives of the orbit;
+  \item the second block describes the slope machinery and its impedance-driven evolution;
+  \item the third block captures wrap-around harmonics at the field boundary; and
+  \item the fourth block records multi-modulus resonance behavior.
+\end{itemize}
+
+\paragraph{Causal Impedance Invertibility Hypothesis.}
+Fix $E$, $G$, and a finite index domain $\mathcal{D} \subset \mathbb{Z}$. The \textbf{Causal Impedance Invertibility Hypothesis} over $E$ asserts that there exists $L_0$ (depending on $E$, $G$, and the chosen observables) such that for all $L \ge L_0$, the map
+\begin{equation}
+  S_L : \mathcal{D} \longrightarrow \mathcal{S}_L
+\end{equation}
+is injective. Equivalently, for sufficiently large windows, no two distinct time indices $d_1 \neq d_2$ in $\mathcal{D}$ share the same causal signature:
+\begin{equation}
+  S_L(d_1) = S_L(d_2) \quad \Longrightarrow \quad d_1 = d_2.
+\end{equation}
+When this holds, a (possibly implicit) inverse mapping
+\begin{equation}
+  I_L : \mathrm{Im}(S_L) \to \mathcal{D}, \qquad I_L\big(S_L(d)\big) = d,
+\end{equation}
+exists at the level of pure mathematics, reflecting the underlying causal determinism of the elliptic-curve walk as seen through the chosen impedance observables.

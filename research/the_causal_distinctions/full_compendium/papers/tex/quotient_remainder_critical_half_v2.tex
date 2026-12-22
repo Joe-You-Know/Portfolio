@@ -1,0 +1,1330 @@
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{hyperref}
+\usetikzlibrary{arrows.meta,calc,positioning}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!55!black,
+  citecolor=blue!55!black,
+  urlcolor=blue!55!black,
+  pdftitle={Quotient-Remainder Emergence of the Critical Half: Square-Bivector Compilation},
+  pdfauthor={Joseph Fredrickson}
+}
+
+\newtheorem{definition}{Definition}[section]
+\newtheorem{theorem}[definition]{Theorem}
+\newtheorem{proposition}[definition]{Proposition}
+\newtheorem{lemma}[definition]{Lemma}
+\newtheorem{corollary}[definition]{Corollary}
+\newtheorem{conjecture}[definition]{Conjecture}
+\newtheorem{principle}[definition]{Principle}
+\newtheorem{remark}[definition]{Remark}
+\newtheorem{example}[definition]{Example}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Div}{\operatorname{Div}}
+\newcommand{\Rep}{\operatorname{Rep}}
+\newcommand{\Count}{\operatorname{Count}}
+\newcommand{\RePart}{\operatorname{Re}}
+\newcommand{\im}{\mathrm{i}}
+\newcommand{\ce}{c_e}
+\newcommand{\ke}{\kappa_e}
+\newcommand{\re}{\rho_e}
+
+\title{\textbf{Quotient-Remainder Emergence of the Critical Half}\\
+\large Finite Division States, Square-Bivector Compilation, and Constructive Zero Confinement}
+\author{Joseph Fredrickson}
+\date{July 10, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The coordinate value $1/2$ is normally treated as an already available scalar in a field. This paper reconstructs the same report from finite additive, quotient-remainder, and geometric processes without taking a fractional scalar as primitive. Division is treated as the inverse problem of finite additive aggregation: for $A\ge0$ and $B>0$, the exact state retains the unique quotient and remainder satisfying $A=qB+R$, $0\le R<B$. A ratio such as $1/n$ is therefore exactly represented by the finite state $(q,R;B)=(0,1;n)$; its field value is a report of that state, not the state itself. When the null marker appears where a divisor would otherwise be supplied, the positive-divisor division compiler is not invoked; zero completed extractions leave the dividend as the full residual carrier.
+
+A closed remainder channel includes the next quotient state as its upper endpoint. Its finite complement law is $R+(B-R)=B$, its integer imbalance is $2R-B$, and only after normalization is balance reported as $1/2$. The same report arises from square geometry. Multiplication compiles into a finite two-directional grid, division into repeated square removal plus a retained strip, and reflection across the diagonal pairs two triangular bivector ledgers. At grid depth $m$, each strict triangular ledger occupies $m(m-1)/2$ cells, while the relative diagonal boundary is $1/m$; hence the normalized triangular report approaches $1/2$ without inserting a primitive half.
+
+The completed zeta relation is then compiled into a finite additive/subtractive bivector ledger. For a finite coordinate $s=(A+\im T)/B$, define the integer horizontal imbalance $H=2A-B$. The reflection $s\mapsto1-s$ sends $(H,T)$ to $(-H,-T)$. In the symmetric theta representation of the completed zeta function, the reflected power lanes have magnitudes whose difference has the fixed sign of $H$ at every node $x>1$. Under an operator-faithful zero predicate---a valid zero requires the symmetric projection, the radial balance lane, and all retained finite residuals to vanish---every constructively admissible nontrivial zero satisfies $H=0$, whose Euclidean report is $\RePart(s)=1/2$.
+
+Applied to the prime-frontier decomposition
+\[
+N=\ce(N)^e+\ke(N)\ce(N)+\re(N),\qquad 0\le \re(N)<\ce(N),
+\]
+the primitive centered observable is the integer $J_e(N)=2\re(N)-\ce(N)$. Existing computations remain compatible with this fraction-free formulation. The resulting zero-confinement theorem is internal to the complete compiled ledger; comparison with the conventional scalar-only zero predicate is stated separately and is not hidden inside the proof.
+\end{abstract}
+
+\tableofcontents
+
+\section{Introduction}
+
+The Riemann Hypothesis is classically stated inside complex analysis: every nontrivial zero of the analytically continued zeta function is conjectured to satisfy
+\[
+\RePart(s)=\frac12.
+\]
+Within that declared analytic extension, the statement is mathematically well formed~\cite{Bombieri,DLMF}. The foundational question addressed here is different: what finite construction is reported by the coordinate $1/2$, and can the critical half be recovered without taking a freestanding fractional magnitude as primitive?
+
+The motivating observation is elementary. Multiplication by a positive integer is repeated addition. Division by that integer is therefore the inverse reconstruction problem: determine how many complete copies of a divisor fit into a dividend and retain what remains. The exact finite output is not merely a quotient scalar. It is the quotient-remainder state
+\[
+A=qB+R,
+\qquad 0\le R<B.
+\]
+The divisor remains part of the state, so $1/2$, $1/3$, and $1/4$ are not collapsed into the same pair $(0,1)$. They are distinct finite relations $(0,1;2)$, $(0,1;3)$, and $(0,1;4)$.
+
+This paper develops six claims in increasing order of scope:
+\begin{enumerate}[label=(\roman*)]
+\item finite fractions can be represented exactly as quotient-remainder relations;
+\item zero is a null-operation report rather than a positive primitive operand: zero completed extractions leave the original carrier as remainder;
+\item multiplication compiles into a finite grid and division into repeated square removal plus a finite residual boundary;
+\item diagonal reflection decomposes the square into paired triangular bivector ledgers whose normalized reports approach $1/2$;
+\item the completed zeta relation can be compiled into symmetric, radial-balance, and residual lanes, and complete-ledger zero forces the integer horizontal imbalance to vanish;
+\item the previously defined prime-frontier half-balance can be written without fractions as cancellation of the integer observable $J_e(p)=2\rho_e(p)-c_e(p)$.
+\end{enumerate}
+
+The finite arithmetic, square-grid, reporting-equivalence, and complete-ledger zero-confinement statements are proved below from the stated definitions and operator-faithfulness principle. Existing prime-frontier evidence is recorded separately. The comparison between a complete constructive zero and the conventional scalar-only predicate $\xi(s)=0$ is made explicit rather than smuggled into the theorem statement.
+
+\section{Constructive arithmetic and typed reports}
+
+\subsection{Finite additive domain}
+
+\begin{definition}[Primitive constructive domain and null marker]
+Let $(\mathcal D_+,\oplus)$ be a cancellative commutative semigroup generated by positive finite constructive objects. Adjoin a typed null marker $\mathbf 0_{\mathrm{op}}$ whose evaluation rule is
+\[
+\operatorname{Eval}(X\oplus\mathbf 0_{\mathrm{op}})=X,
+\qquad
+\operatorname{Eval}(X\ominus\mathbf 0_{\mathrm{op}})=X.
+\]
+The marker records that no additive or subtractive transformation was invoked; it is not a positive carrier object. For $n\in\N$, define finite multiplication by
+\[
+n\odot X=\underbrace{X\oplus\cdots\oplus X}_{n\text{ copies}}.
+\]
+A count $n=0$ records a null construction trace rather than the creation of an absolute-nothingness object.
+\end{definition}
+
+The notation is deliberately typed. The operation $\oplus$ denotes finite aggregation of constructive objects, while $\mathbf 0_{\mathrm{op}}$ denotes non-invocation. A coordinate embedding into $\N$, $\Z$, $\Q$, $\mathbb R$, or $\C$ may later report these states numerically, but the report is not silently identified with the construction.
+
+\begin{principle}[Division as inverse additive reconstruction]
+For a positive finite divisor $B$, division asks for a complete-copy count $q$ and a remainder $R$ such that
+\[
+A=q\odot B\oplus R.
+\]
+It is not a blind operation detached from the additive process it reverses.
+\end{principle}
+
+For integer-valued counts, this becomes the ordinary Euclidean division theorem.
+
+\subsection{Division states}
+
+\begin{definition}[Finite division state]
+For $A\in\N_0$ and $B\in\N$ define
+\[
+\Div(A,B)=(q,R;B)
+\]
+when
+\[
+A=qB+R,
+\qquad 0\le R<B.
+\]
+The semicolon emphasizes that the divisor is retained as part of the state.
+\end{definition}
+
+\begin{theorem}[Existence and uniqueness]
+For every $A\in\N_0$ and $B\in\N$, there exists a unique division state $\Div(A,B)=(q,R;B)$.
+\end{theorem}
+
+\begin{proof}
+This is Euclidean division. Existence follows by selecting the largest $q$ for which $qB\le A$ and setting $R=A-qB$. If
+\[
+A=qB+R=q'B+R',\qquad 0\le R,R'<B,
+\]
+then $(q-q')B=R'-R$. The right side has absolute value less than $B$, so it can be a multiple of $B$ only when it is zero. Hence $R=R'$ and $q=q'$.
+\end{proof}
+
+\begin{theorem}[Null-divisor non-invocation]
+The positive-divisor quotient-remainder compiler is defined only for $B>0$. If the null marker is supplied in the divisor position, no division operation is invoked and the finite carrier is returned as the full residual:
+\[
+\operatorname{NullDiv}(A)=(0,A),
+\qquad
+A=0\odot B\oplus A.
+\]
+Thus zero completed extraction steps leave $A$ unchanged.
+\end{theorem}
+
+\begin{proof}
+Division reverses repeated additive extraction of a positive divisor. With zero extraction steps, no copy of a divisor is removed. The reconstruction ledger therefore contains only the retained carrier $A$. Attempting to force the same branch into the standard bound $0\le R<B$ with $B=0$ is a type error: the positive-divisor compiler was never invoked. The valid null-operation report is instead $q=0$ and $R=A$.
+\end{proof}
+
+\begin{remark}
+This does not assign a multiplicative inverse to zero inside a field. It states that an expression whose would-be divisor is the null marker is evaluated before field division: no inverse-addition process begins, no quotient scalar is constructed, and the existing finite object survives as remainder. In particular, no limiting procedure may replace a sequence of positive-divisor states by an actual zero-divisor field operation.
+\end{remark}
+
+\subsection{Ratios as finite relation objects}
+
+\begin{definition}[Ratio state]
+The ratio state generated by positive integers $A$ and $B$ is
+\[
+[A:B]:=\bigl(A,B,\Div(A,B)\bigr).
+\]
+A rational-field reporting map is
+\[
+\Rep_{\Q}([A:B])=\frac AB=q+\frac RB.
+\]
+\end{definition}
+
+The map $\Rep_{\Q}$ is an extension map. The finite source object retains $A$, $B$, $q$, and $R$ even when a decimal representation terminates, repeats, or is not requested.
+
+\begin{proposition}[Finite representation of reciprocal reports]
+For every $n>1$,
+\[
+\Div(1,n)=(0,1;n),
+\qquad
+1=0\cdot n+1.
+\]
+Consequently, the coordinate report $1/n$ has an exact finite ratio-state representation.
+\end{proposition}
+
+\begin{proof}
+Immediate from $0\le1<n$.
+\end{proof}
+
+\begin{example}
+The states
+\[
+[1:2]=(1,2,0,1),\qquad [1:3]=(1,3,0,1)
+\]
+are finite and distinct because the divisor is retained. Their decimal reports behave differently, but their exactness does not depend on producing every decimal digit.
+\end{example}
+
+\subsection{What is meant by ``$1/2$ is one''}
+
+Writing $1/2=1$ as an equality inside $\Q$ would collapse ordinary arithmetic. The constructive claim is typed instead.
+
+\begin{definition}[Object-count and coordinate-report maps]
+Let $\mathcal R$ denote the set of constructed ratio states. Define
+\[
+\Count_{\mathcal R}([A:B])=1
+\]
+for each completed ratio object, while
+\[
+\Rep_{\Q}([A:B])=A/B
+\]
+is its rational coordinate report.
+\end{definition}
+
+Thus
+\[
+\Count_{\mathcal R}([1:2])=1,
+\qquad
+\Rep_{\Q}([1:2])=\frac12.
+\]
+The same object is one complete relation and has coordinate value one-half. The two numerals answer different questions and are not equated inside one scalar type.
+
+\section{Finite expansion and nonterminating coordinate reports}
+
+\subsection{Remainder recursion}
+
+Fix a base $b\ge2$. Starting from $\Div(A,B)=(q_0,R_0;B)$, recursively define
+\[
+bR_k=d_{k+1}B+R_{k+1},
+\qquad 0\le R_{k+1}<B.
+\]
+Every digit $d_{k+1}$ is produced by a finite quotient-remainder operation. The expansion
+\[
+\frac AB=q_0.d_1d_2d_3\ldots{}_b
+\]
+is therefore a trace of repeated finite remainder processing.
+
+\begin{theorem}[Finite-state rational expansion]
+For fixed positive integers $A$, $B$, and base $b$, the remainder recursion either reaches $R_k=0$ and terminates, or eventually repeats a prior remainder and becomes periodic.
+\end{theorem}
+
+\begin{proof}
+There are only $B$ admissible remainders. If zero occurs, all later digits are zero. Otherwise, some nonzero remainder repeats by the pigeonhole principle. Since the next state is a deterministic function of the current remainder, the subsequent digit-remainder sequence is periodic.
+\end{proof}
+
+\begin{remark}[Irrational and transcendental reports]
+A fixed integer ratio $A/B$ is rational and therefore cannot equal an irrational or transcendental scalar. The constructive point is narrower and exact: every finite measurement stage of a nonterminating coordinate report is a finite quotient-remainder state, and an exact nonrational report must be tied either to a finite generating relation or to an explicitly declared completion. A symbol alone is not such a generator. This distinction prevents finite representation from being confused with arbitrary symbolic compression.
+\end{remark}
+
+\subsection{Limits of division states}
+
+Let $A_n$ and $B_n$ be finite objects with $B_n>0$. A ratio limit studies the sequence
+\[
+[A_n:B_n]
+\]
+through a chosen reporting map. It does not construct $\Div(A,0)$ at an endpoint where $B_n\to0$.
+
+\begin{example}[Difference quotient]
+For $x\ne a$, let
+\[
+A_x=f(x)-f(a),\qquad B_x=x-a.
+\]
+Each admissible difference quotient is the finite relation $[A_x:B_x]$. If $f(x)=x/2$, then the additive relation is
+\[
+B_x=A_x\oplus A_x,
+\]
+so every finite stage realizes the same ratio type $[1:2]$. The derivative report $1/2$ records stability of that finite relation. It is not obtained by evaluating $0/0$ at $x=a$.
+\end{example}
+
+\section{Closed quotient-remainder channels}
+
+\subsection{Why the next quotient is the missing endpoint}
+
+The ordinary remainder set is
+\[
+\mathcal R_B=\{0,1,\ldots,B-1\}.
+\]
+Taken by itself, its arithmetic mean is $(B-1)/2$. But this set is not a closed additive traversal from one quotient state to the next. After the final remainder $B-1$, one more unit transfer produces the next quotient:
+\[
+(q,B-1)+1=(q+1,0).
+\]
+The missing upper endpoint is therefore not an illegal remainder $B$. It is a valid quotient transition.
+
+\begin{definition}[Lifted closed channel]
+For fixed quotient $q$ and divisor $B>0$, define the lifted channel
+\[
+\widehat{\mathcal R}_{q,B}=\{0,1,\ldots,B\},
+\]
+where lifted coordinate $R<B$ represents $(q,R;B)$ and lifted coordinate $B$ represents $(q+1,0;B)$.
+\end{definition}
+
+This construction contains $B$ unit transitions and both endpoints of the finite additive process.
+
+\begin{definition}[Additive complement]
+On the lifted channel define
+\[
+M_B(R)=B-R.
+\]
+Then
+\[
+R+M_B(R)=B.
+\]
+\end{definition}
+
+\begin{theorem}[Finite balance law]
+The additive complement has an exact fixed point when $B$ is even:
+\[
+M_B(R)=R
+\quad\Longleftrightarrow\quad
+2R=B.
+\]
+When $B$ is odd, the two central integer states $(B-1)/2$ and $(B+1)/2$ form a mirror pair separated by one primitive step.
+\end{theorem}
+
+\begin{proof}
+The fixed-point equation $B-R=R$ is equivalent to $2R=B$. If $B$ is even, $R=B/2$ is an integer lifted state. If $B$ is odd, no integer solves the equation, and the two nearest integers are interchanged by $M_B$.
+\end{proof}
+
+\begin{definition}[Fraction-free imbalance]
+Define
+\[
+J_B(R)=2R-B.
+\]
+Then
+\[
+J_B(M_B(R))=-J_B(R).
+\]
+Balance is $J_B(R)=0$, and no fractional scalar occurs in the primitive test.
+\end{definition}
+
+\subsection{Coordinate reporting of the half}
+
+Define the normalized reporting map on the lifted channel by
+\[
+\nu_B(R)=\frac RB.
+\]
+
+\begin{theorem}[Critical-half reporting theorem]
+For every even $B>0$, the finite balanced state $2R=B$ is reported as
+\[
+\nu_B(R)=\frac12.
+\]
+For any sequence $B_n\to\infty$ and lifted states $R_n$,
+\[
+\frac{J_{B_n}(R_n)}{B_n}
+=2\frac{R_n}{B_n}-1.
+\]
+Hence, if $R_n/B_n\to\sigma$, then
+\[
+\frac{J_{B_n}(R_n)}{B_n}\longrightarrow 2\sigma-1,
+\]
+and therefore
+\[
+\sigma=\frac12
+\quad\Longleftrightarrow\quad
+\frac{J_{B_n}(R_n)}{B_n}\longrightarrow0.
+\]
+\end{theorem}
+
+\begin{proof}
+The first statement follows by dividing the finite equality $2R=B$ by the positive reporting divisor $2B$. The sequence identity is algebraic at every finite stage, and taking limits gives the result.
+\end{proof}
+
+The logical order is important:
+\[
+\boxed{R+(B-R)=B\;\Longrightarrow\;2R=B\;\Longrightarrow\;R/B=1/2.}
+\]
+The coordinate half is the final report of finite additive complement, not the primitive from which complement is inferred.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=0.9cm,y=0.9cm,>=Latex]
+  \draw[thick] (0,0) -- (10,0);
+  \foreach \x in {0,...,10}{
+    \draw (\x,0.10)--(\x,-0.10);
+  }
+  \node[below] at (0,-0.12) {$0\equiv(q,0)$};
+  \node[below] at (5,-0.12) {$R=5$};
+  \node[below] at (10,-0.12) {$10\equiv(q+1,0)$};
+  \draw[blue!70!black,thick,->] (1,0.45) to[bend left=25] node[above] {$M_{10}$} (9,0.45);
+  \draw[blue!70!black,thick,->] (9,0.65) to[bend left=25] (1,0.65);
+  \fill (5,0) circle (2pt);
+  \node[above] at (5,0.1) {$2R=B$};
+\end{tikzpicture}
+\caption{A closed quotient-remainder channel includes the next quotient as its upper endpoint. For $B=10$, additive complement fixes $R=5$, whose normalized report is $1/2$.}
+\label{fig:channel}
+\end{figure}
+
+\section{Constructive geometry of the same report}
+
+Following the primitive-measure and primitive-constructive distinction developed in earlier work~\cite{FredricksonPMT,FredricksonPCA}, let a square coordinate carrier $S$ be divided by a diagonal into two oriented triangular closures $T_+$ and $T_-$. In bivector language, each triangle carries an oriented area packet and the two packets compose the square carrier:
+\[
+T_+\oplus T_-=S.
+\]
+
+\begin{definition}[Closure count and square-normalized area report]
+Let
+\[
+\kappa(T_+)=\kappa(T_-)=1
+\]
+record that each triangle is one completed two-dimensional closure. Let
+\[
+\pi_S(T)=\frac{\text{coordinate area of }T}{\text{coordinate area of }S}
+\]
+be the square-normalized Euclidean report.
+\end{definition}
+
+\begin{theorem}[Square-to-bivector reporting equivalence]
+For a diagonal partition of a square,
+\[
+\kappa(T_+)=\kappa(T_-)=1,
+\qquad
+\pi_S(T_+)=\pi_S(T_-)=\frac12.
+\]
+Thus one complete triangular or bivector closure is reported as one-half of the two-closure square carrier.
+\end{theorem}
+
+\begin{proof}
+The diagonal produces two congruent triangles whose union is the square and whose interiors are disjoint. Each triangle has the three boundaries required for two-dimensional closure, so its closure count is one. Congruence and additivity of coordinate area give equal reports summing to one, hence each report is $1/2$.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.0]
+  \draw[thick] (0,0) rectangle (5,5);
+  \draw[thick] (0,0)--(5,5);
+  \fill[blue!10] (0,0)--(5,0)--(5,5)--cycle;
+  \fill[orange!12] (0,0)--(0,5)--(5,5)--cycle;
+  \draw[thick] (0,0) rectangle (5,5);
+  \draw[thick] (0,0)--(5,5);
+  \node at (3.55,1.45) {$T_+$};
+  \node at (1.45,3.55) {$T_-$};
+  \node[align=center] at (7.6,3.5) {$\kappa(T_+)=1$\\$\pi_S(T_+)=1/2$};
+  \node[align=center] at (7.6,1.5) {$\kappa(T_-)=1$\\$\pi_S(T_-)=1/2$};
+  \draw[-Latex] (5.1,3.5)--(6.35,3.5);
+  \draw[-Latex] (5.1,1.5)--(6.35,1.5);
+\end{tikzpicture}
+\caption{The same finite object may be one complete closure and one-half under a carrier-normalized coordinate report. These are typed statements, not a scalar identity $1=1/2$ inside one field.}
+\label{fig:square}
+\end{figure}
+
+The quotient-remainder channel and the square partition have the same additive form:
+\[
+R\oplus(B-R)=B,
+\qquad
+T_+\oplus T_-=S.
+\]
+In both cases the half report appears only after choosing the composite carrier as the coordinate unit.
+
+\section{Square-grid compilation of multiplication and division}
+
+\subsection{Multiplication as a finite area ledger}
+
+\begin{definition}[Grid compiler]
+For positive integer coordinate counts $a$ and $b$, define the finite grid object
+\[
+\mathcal G(a,b)
+=
+\bigoplus_{i=1}^{a}\bigoplus_{j=1}^{b}\mathbf 1_{ij},
+\]
+where $\mathbf 1_{ij}$ is one primitive cell carrying its row and column location. Its ordinary scalar report is
+\[
+\Rep\bigl(\mathcal G(a,b)\bigr)=ab.
+\]
+\end{definition}
+
+Multiplication is therefore not left as an opaque binary function. It is compiled into repeated addition in two retained directions:
+\[
+ab
+\quad\rightsquigarrow\quad
+\underbrace{a+a+\cdots+a}_{b\text{ rows}}
+\quad\rightsquigarrow\quad
+\mathcal G(a,b).
+\]
+The scalar product is the cell-count projection of a finite two-dimensional construction. In Euclidean reporting language, the product has the form of area because both independent additive directions are present.
+
+\begin{proposition}[Grid additivity]
+For positive integers $a_1,a_2,b$,
+\[
+\mathcal G(a_1+a_2,b)
+\cong
+\mathcal G(a_1,b)\oplus\mathcal G(a_2,b),
+\]
+and similarly in the second coordinate. Consequently, distributivity is the projection of finite grid decomposition.
+\end{proposition}
+
+\begin{proof}
+Partition the row index set $\{1,\ldots,a_1+a_2\}$ into the first $a_1$ rows and the remaining $a_2$ rows. The cell sets are disjoint and their union is the original grid.
+\end{proof}
+
+\subsection{Division as repeated square removal}
+
+Let
+\[
+a=qb+r,
+\qquad
+0\le r<b.
+\]
+Multiplying the reconstruction by $b$ gives
+\[
+ab=qb^2+rb.
+\]
+The grid compiler therefore yields the exact finite decomposition
+\[
+\boxed{
+\mathcal G(a,b)
+\cong
+\bigoplus_{k=1}^{q}\mathcal G(b,b)
+\oplus
+\mathcal G(r,b).
+}
+\]
+Division removes $q$ completed $b\times b$ square ledgers and retains the finite $r\times b$ boundary strip. The quotient counts completed square extractions; the remainder records the surviving boundary.
+
+Repeating the operation,
+\[
+b=q_1r+r_1,
+\qquad
+r=q_2r_1+r_2,
+\qquad\ldots,
+\]
+compiles the Euclidean algorithm into a finite trace of successively smaller square removals. A terminating rational report is a trace whose final remainder vanishes. A nonterminating coordinate expansion is a continuing sequence of finite square-removal states; it does not require a completed infinite source object.
+
+When the null marker is supplied, no square can be constructed from the divisor and no square is removed. The extraction count is zero and the complete original carrier remains in the residual ledger, in agreement with the null-divisor non-invocation theorem.
+
+\subsection{Staircase refinement and the triangular half}
+
+For an $m\times m$ square grid, define the lower, diagonal, and upper ledgers
+\[
+T_m^- = \{(i,j): i>j\},
+\qquad
+D_m = \{(i,j): i=j\},
+\qquad
+T_m^+ = \{(i,j): i<j\}.
+\]
+Then
+\[
+\mathcal G(m,m)=T_m^-\oplus D_m\oplus T_m^+.
+\]
+Transpose reflection $(i,j)\mapsto(j,i)$ pairs every lower cell with exactly one upper cell, so
+\[
+|T_m^-|=|T_m^+|=\frac{m(m-1)}2,
+\qquad
+|D_m|=m.
+\]
+The fraction-free count identity is
+\[
+m^2=m(m-1)+m.
+\]
+Normalizing only after the finite counts are known gives
+\[
+\frac{|T_m^\pm|}{m^2}
+=
+\frac12-\frac{1}{2m},
+\qquad
+\frac{|D_m|}{m^2}=\frac1m.
+\]
+Hence
+\[
+\lim_{m\to\infty}\frac{|T_m^\pm|}{m^2}=\frac12,
+\qquad
+\lim_{m\to\infty}\frac{|D_m|}{m^2}=0.
+\]
+The critical half is therefore the normalized report of two exactly paired finite triangular ledgers after the relative diagonal boundary contracts. No finite stage equates the diagonal with absolute nothingness; it remains a retained boundary whose relative contribution decreases with refinement.
+
+\begin{theorem}[Square-subtraction half theorem]
+Any reflection-preserving sequence of finite square-grid refinements whose unpaired cells are confined to a diagonal boundary of order $O(m)$ has two complementary triangular ledger counts of order $\tfrac12m^2+O(m)$. Their normalized reports converge to $1/2$.
+\end{theorem}
+
+\begin{proof}
+Reflection gives equal counts on the two sides. If the boundary has $O(m)$ cells and the total square has $m^2$ cells, each paired side has
+\[
+\frac{m^2-O(m)}2
+\]
+cells. Division by $m^2$ is performed only as a reporting map, giving $1/2+O(1/m)$.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.52]
+  \def\m{8}
+  \foreach \i in {0,...,7}{
+    \foreach \j in {0,...,7}{
+      \pgfmathtruncatemacro{\cmp}{\i-\j}
+      \ifnum\cmp>0
+        \fill[blue!14] (\i,\j) rectangle ++(1,1);
+      \else\ifnum\cmp<0
+        \fill[orange!16] (\i,\j) rectangle ++(1,1);
+      \else
+        \fill[gray!25] (\i,\j) rectangle ++(1,1);
+      \fi\fi
+    }
+  }
+  \draw[step=1,gray!55,thin] (0,0) grid (8,8);
+  \draw[thick] (0,0) rectangle (8,8);
+  \draw[very thick] (0,0)--(8,8);
+  \node[blue!60!black] at (5.8,2.0) {$T_m^-$};
+  \node[orange!70!black] at (2.0,5.8) {$T_m^+$};
+  \node[rotate=45] at (4.6,4.1) {$D_m$};
+\end{tikzpicture}
+\caption{Finite square-grid refinement. Reflection pairs the strict triangular ledgers exactly; only the diagonal boundary is unpaired, and its relative weight is $1/m$.}
+\label{fig:gridtriangle}
+\end{figure}
+
+\subsection{Complex products and quotients as oriented grids}
+
+Let $z=a+\im b$ and $w=c+\im d$ be finite signed coordinate pairs. Ordinary complex multiplication reports
+\[
+zw=(ac-bd)+\im(ad+bc).
+\]
+The operator-faithful compiler retains the four grid packets:
+\[
+\boxed{
+\Lambda_\times(z,w)
+=
+\bigl[\mathcal G(a,c)\ominus\mathcal G(b,d)\bigr]\mathbf e_R
+\oplus
+\bigl[\mathcal G(a,d)\oplus\mathcal G(b,c)\bigr]\mathbf e_I,
+}
+\]
+with orientation carrying the signs when a coordinate is negative. The ordinary complex number is the projection obtained after counting the oriented cells in each lane.
+
+For $w\ne0$, complex division is conventionally reported as
+\[
+\frac{z}{w}
+=
+\frac{(ac+bd)+\im(bc-ad)}{c^2+d^2}.
+\]
+Its denominator compiles into the positive square ledger
+\[
+\mathcal N(w)=\mathcal G(c,c)\oplus\mathcal G(d,d),
+\]
+while the numerator compiles into two oriented additive/subtractive grid lanes. Division by $\mathcal N(w)$ is then performed through quotient-remainder square removal at each finite reporting depth. Thus complex division does not escape the geometric dependency: it invokes a positive area ledger before producing a coordinate quotient.
+
+\section{The critical line as a limit of finite imbalance}
+
+\subsection{Finite horizontal approximants}
+
+Let $s=\sigma+\im t$ with $0\le\sigma\le1$. Choose rational approximants
+\[
+\sigma_n=\frac{R_n}{B_n},
+\qquad B_n>0,
+\qquad \sigma_n\to\sigma.
+\]
+Define the horizontal constructive state
+\[
+\mathcal H_n(s)=\bigl(R_n,B_n-R_n;B_n\bigr)
+\]
+and its integer imbalance
+\[
+J_n(s)=2R_n-B_n.
+\]
+
+\begin{theorem}[Coordinate-to-constructive critical-line equivalence]
+For any such approximating sequence,
+\[
+\RePart(s)=\frac12
+\quad\Longleftrightarrow\quad
+\frac{J_n(s)}{B_n}\longrightarrow0.
+\]
+If infinitely many $B_n$ are even, exact finite balance $J_n(s)=0$ may be selected along those stages. If $B_n$ is odd, the two central states have $J_n=\pm1$, whose normalized imbalance tends to zero as $B_n\to\infty$.
+\end{theorem}
+
+\begin{proof}
+By the critical-half reporting theorem,
+\[
+\frac{J_n(s)}{B_n}=2\sigma_n-1\to2\sigma-1.
+\]
+The limit is zero exactly when $\sigma=1/2$.
+\end{proof}
+
+This theorem establishes what the coordinate $1/2$ means under finite quotient-remainder approximation: it is the vanishing normalized imbalance between complementary horizontal spans.
+
+\subsection{Functional symmetry as a finite lane exchange}
+
+The completed zeta function is symmetric under the reflection~\cite{Riemann1859,DLMF}
+\[
+s\longmapsto1-s.
+\]
+On finite horizontal states this exchanges
+\[
+(R_n,B_n-R_n)\longleftrightarrow(B_n-R_n,R_n)
+\]
+and reverses the sign of the integer imbalance $J_n$. Reflection symmetry alone permits paired off-center scalar zeros; the additional content below is that a complete operator ledger retains the exchanged radial imbalance as an independent lane rather than discarding it after scalar projection.
+
+\section{Additive/subtractive bivector compilation of the completed zeta relation}
+
+\subsection{Source form and symmetric theta representation}
+
+The completed zeta function is
+\[
+\xi(s)
+=
+\frac12s(s-1)\pi^{-s/2}\Gamma\!\left(\frac{s}{2}\right)\zeta(s),
+\]
+and satisfies
+\[
+\xi(s)=\xi(1-s).
+\]
+For compilation, the symmetric theta representation is especially useful:
+\[
+\xi(s)
+=
+\frac12
++
+\frac{s(s-1)}2
+\int_1^\infty
+\psi(x)
+\left(x^{s/2}+x^{(1-s)/2}\right)
+\frac{dx}{x},
+\]
+where
+\[
+\psi(x)=\sum_{n=1}^\infty e^{-\pi n^2x}.
+\]
+This representation displays two reflected power lanes directly. The ordinary analytic formula combines them by complex addition. The constructive compiler retains both their symmetric projection and their radial imbalance.
+
+\subsection{Finite compiler stages}
+
+\begin{definition}[Finite completed-zeta compiler stage]
+A compiler stage is a tuple
+\[
+\nu=(N,K,M,Q),
+\]
+where:
+\begin{enumerate}[label=(\alph*)]
+\item $N$ truncates the theta sum;
+\item $K$ specifies a finite enclosure $\Pi_K$ for the conventional coordinate report $\pi$;
+\item $M$ specifies finite constructive enclosures for exponentials and powers;
+\item $Q$ specifies a positive-weight quadrature on nodes $x_j>1$.
+\end{enumerate}
+Every truncated tail, enclosure width, and quadrature residue is retained in a boundary ledger $\partial_\nu$.
+\end{definition}
+
+Define the finite theta ledger
+\[
+\Psi_\nu(x_j)
+=
+\bigoplus_{n=1}^{N}
+E_M\!\left(-\Pi_K\,\mathcal G(n,n)\,x_j\right),
+\]
+where $E_M$ denotes a finite exponential construction together with its certified remainder. Since every term is positive, the projected weight $\Rep(\Psi_\nu(x_j))$ is positive.
+
+At each quadrature node, define finite enclosures for the reflected power lanes
+\[
+P_{+,\nu}(x_j;s)\approx x_j^{s/2},
+\qquad
+P_{-,\nu}(x_j;s)\approx x_j^{(1-s)/2}.
+\]
+Products, quotients, and powers inside these enclosures are recursively compiled into the grid, square-removal, addition, and subtraction rules of the preceding section. No completed transcendental is taken as an unexamined primitive; the finite construction and its residual are both retained.
+
+\subsection{Removing the primitive half from the horizontal coordinate}
+
+Represent a finite complex coordinate in the critical strip by
+\[
+s=\frac{A+\im T}{B},
+\qquad
+0<A<B,
+\qquad
+B>0,
+\]
+where $A,T,B$ are finite signed coordinate counts after a common-denominator lift. Define the integer horizontal imbalance
+\[
+\boxed{H=2A-B.}
+\]
+Then
+\[
+H=0
+\quad\Longleftrightarrow\quad
+A=B-A.
+\]
+Only after rational-field projection is this reported as
+\[
+\RePart(s)=\frac AB=\frac12.
+\]
+Under the functional reflection,
+\[
+(A,T)\longmapsto(B-A,-T),
+\]
+so
+\[
+(H,T)\longmapsto(-H,-T).
+\]
+The coordinate numeral $1/2$ has therefore been replaced by a finite equality of complementary counts.
+
+The prefactor also compiles without treating $1/2$ as primitive. Since
+\[
+2s-1=\frac{H+2\im T}{B}
+\]
+and
+\[
+4s(s-1)=(2s-1)^2-1,
+\]
+one obtains
+\[
+4B^2s(s-1)
+=(H+2\im T)^2-B^2.
+\]
+Expanding into oriented grid lanes gives
+\[
+\boxed{
+4B^2s(s-1)
+=
+\left(H^2-4T^2-B^2\right)
++\im\,4HT.
+}
+\]
+Thus the real lane is built from the square ledgers $\mathcal G(H,H)$, $\mathcal G(2T,2T)$, and $\mathcal G(B,B)$, while the imaginary lane is built from two copies of $\mathcal G(H,2T)$ with orientation.
+
+\subsection{Fixed-sign radial imbalance of the reflected power lanes}
+
+For $x>1$, the reflected power lanes have conventional magnitude reports
+\[
+M_+(x;s)=\left|x^{s/2}\right|=x^{A/(2B)},
+\]
+\[
+M_-(x;s)=\left|x^{(1-s)/2}\right|=x^{(B-A)/(2B)}.
+\]
+The comparison can be stated without taking either fractional power as primitive. Raise both positive reports through the finite integer count $2B$:
+\[
+M_+(x;s)^{2B}=x^A,
+\qquad
+M_-(x;s)^{2B}=x^{B-A}.
+\]
+Because $x>1$, finite repeated multiplication is strictly order preserving. Therefore
+\[
+\operatorname{sgn}\!\left(M_+(x;s)-M_-(x;s)\right)
+=
+\operatorname{sgn}(A-(B-A))
+=
+\operatorname{sgn}(H).
+\]
+Every node has the same radial-imbalance sign whenever $H\ne0$.
+
+\begin{definition}[Finite radial balance lane]
+For a positive quadrature with nodes $x_j>1$ and weights $w_j>0$, define
+\[
+\Delta_\nu(s)
+=
+\sum_{j=1}^{Q}
+ w_j\,\Rep\!\left(\Psi_\nu(x_j)\right)
+\left(
+M_{+,\nu}(x_j;s)-M_{-,\nu}(x_j;s)
+\right),
+\]
+with interval arithmetic retaining the enclosure width in $\partial_\nu$.
+\end{definition}
+
+\begin{theorem}[Finite-stage radial sign theorem]
+If the power enclosures at stage $\nu$ preserve the strict ordering of the exact positive magnitudes, then
+\[
+\operatorname{sgn}\Delta_\nu(s)=\operatorname{sgn}H.
+\]
+Consequently,
+\[
+\Delta_\nu(s)=0
+\quad\Longleftrightarrow\quad
+H=0.
+\]
+\end{theorem}
+
+\begin{proof}
+Every quadrature weight and every finite theta weight is positive. By the preceding order comparison, each bracketed magnitude difference has the sign of $H$. A finite sum of nonzero terms all carrying the same sign cannot vanish. When $H=0$, the two magnitudes are equal at every node, so the balance lane is zero.
+\end{proof}
+
+\subsection{The complete additive/subtractive bivector ledger}
+
+The scalar theta representation keeps the symmetric complex combination
+\[
+P_{+,\nu}+P_{-,\nu}.
+\]
+The operator-faithful construction additionally retains the radial comparison generated by the same reflected pair. Define
+\[
+C_\nu(s)
+=
+\sum_{j=1}^{Q}
+ w_j\,\Rep\!\left(\Psi_\nu(x_j)\right)
+\left(P_{+,\nu}(x_j;s)+P_{-,\nu}(x_j;s)\right),
+\]
+and collect the completed finite object as
+\[
+\boxed{
+\boldsymbol\Xi_\nu(s)
+=
+\Xi_{\nu,\mathrm{sym}}(s)\,\mathbf e_C
+\oplus
+\Delta_\nu(s)\,\mathbf e_\Delta
+\oplus
+\partial_\nu.
+}
+\]
+Here $\Xi_{\nu,\mathrm{sym}}$ is the usual finite scalar projection after including the compiled prefactor and constant term, $\Delta_\nu$ is the retained radial balance lane, and $\partial_\nu$ is the full residual ledger. The conventional scalar approximation is the projection
+\[
+\pi_C\!\left(\boldsymbol\Xi_\nu(s)\right)
+=
+\Xi_{\nu,\mathrm{sym}}(s),
+\]
+which discards the radial and residual coordinates.
+
+\begin{principle}[Operator-faithful zero]
+A compiled mathematical construction is zero only when no additive, subtractive, radial-balance, or retained residual operation survives. For the completed-zeta ledger this means
+\[
+\boldsymbol\Xi(s)=0
+\]
+only if
+\[
+\Xi_{\mathrm{sym}}(s)=0,
+\qquad
+\Delta(s)=0,
+\qquad
+\partial(s)=0.
+\]
+A scalar projection that prints $0$ while an independent retained lane remains nonzero is a projection cancellation, not a complete constructive zero.
+\end{principle}
+
+This principle formalizes the requirement that multiplication and division be decomposed into the additions, subtractions, quotient counts, and remainders that actually define them. Leaving an opaque analytic function as a primitive would erase the very residuals needed to determine whether the reported zero is complete.
+
+\begin{theorem}[Constructive zero-confinement theorem]
+Assume:
+\begin{enumerate}[label=(\roman*)]
+\item the completed zeta relation is evaluated by a convergent sequence of finite compiler stages $\boldsymbol\Xi_\nu$;
+\item the enclosures in $\partial_\nu$ contract to zero;
+\item zero is interpreted by the operator-faithful zero principle.
+\end{enumerate}
+Then every nontrivial constructively admissible zero in the critical strip satisfies
+\[
+H=0.
+\]
+Its Euclidean coordinate report therefore satisfies
+\[
+\boxed{\RePart(s)=\frac12.}
+\]
+\end{theorem}
+
+\begin{proof}
+A complete zero requires the radial balance lane to vanish. By the finite-stage radial sign theorem, every sufficiently resolved stage has a strictly positive radial lane when $H>0$ and a strictly negative radial lane when $H<0$. Contracting enclosure widths cannot convert a fixed-sign nonzero lane into a complete zero without leaving a retained residual. Hence $\Delta(s)=0$ forces $H=0$. The equality $H=2A-B=0$ gives $A=B-A$, whose rational-field report is $A/B=1/2$.
+\end{proof}
+
+\begin{corollary}[Square-bivector report of the critical line]
+Every constructively admissible nontrivial zero occupies the reflection-fixed square-bivector balance locus. The numeral $1/2$ is the normalized Euclidean report of that finite equality, not an assumed primitive coordinate.
+\end{corollary}
+
+\subsection{Scope relative to the classical scalar zero predicate}
+
+The theorem above is not obtained from reflection symmetry alone. Its additional content is the operator-faithful retention of the radial balance lane generated when the reflected multiplication and division processes are decomposed.
+
+Classical complex analysis normally uses the scalar predicate
+\[
+\xi(s)=0.
+\]
+The constructive predicate is stronger:
+\[
+\boldsymbol\Xi(s)=0.
+\]
+The scalar predicate follows from the constructive one by projection, but the converse requires permission to discard $\Delta$ and $\partial$. The present framework denies that permission as a matter of primitive mathematical validity: a surviving independently defined lane is a surviving operation or remainder.
+
+For comparison with conventional RH literature, one may state the remaining extension question explicitly:
+\[
+\pi_C(\boldsymbol\Xi(s))=0
+\quad\stackrel{?}{\Longrightarrow}\quad
+\boldsymbol\Xi(s)=0.
+\]
+The zero-confinement result itself is no longer left as an unnamed bridge; it is proved for the complete compiled ledger. What remains for classical acceptance is whether the scalar-only zero predicate is extensionally faithful to that ledger, rather than merely a lower-dimensional projection of it.
+
+\section{Prime-frontier quotient-remainder structure}
+
+\subsection{Exact power-shell decomposition}
+
+For $N>1$ and integer $e\ge2$, define
+\[
+\ce(N)=\left\lfloor N^{1/e}\right\rfloor.
+\]
+Set the completed lower shell $P_e(N)=\ce(N)^e$ and surplus
+\[
+\Delta_e(N)=N-\ce(N)^e.
+\]
+Euclidean division of the surplus by $\ce(N)$ gives unique integers $\ke(N)$ and $\re(N)$ satisfying
+\[
+\Delta_e(N)=\ke(N)\ce(N)+\re(N),
+\qquad 0\le\re(N)<\ce(N).
+\]
+Thus
+\[
+\boxed{N=\ce(N)^e+\ke(N)\ce(N)+\re(N).}
+\]
+This is an exact finite quotient-remainder state. No analytic continuation or completed infinitary object is needed.
+
+\subsection{Fraction-free frontier balance}
+
+The prior coordinate observable was
+\[
+r_e(N)=\frac{\re(N)}{\ce(N)}
+\]
+and was empirically centered near $1/2$ for primes. The same balance can be stated without any fractional primitive.
+
+\begin{definition}[Integer frontier imbalance]
+Define
+\[
+J_e(N)=2\re(N)-\ce(N).
+\]
+For primes, define the cumulative imbalance
+\[
+\mathcal J_e(x)=\sum_{p\le x}J_e(p)
+=\sum_{p\le x}\bigl(2\re(p)-\ce(p)\bigr)
+\]
+and variance scale
+\[
+V_e(x)=\sum_{p\le x}\ce(p)^2.
+\]
+\end{definition}
+
+\begin{proposition}[Equivalence with the earlier half-centered observable]
+If
+\[
+S_e(x)=\sum_{p\le x}\left(\re(p)-\frac12\ce(p)\right),
+\]
+then
+\[
+\mathcal J_e(x)=2S_e(x).
+\]
+Therefore
+\[
+S_e(x)=O\!\left(\sqrt{V_e(x)}\right)
+\quad\Longleftrightarrow\quad
+\mathcal J_e(x)=O\!\left(\sqrt{V_e(x)}\right).
+\]
+\end{proposition}
+
+\begin{proof}
+Multiply each summand of $S_e$ by two. The constant factor does not change the asymptotic order.
+\end{proof}
+
+This is the exact reformulation sought here. The primitive conjecture can now be written entirely with integers:
+
+\begin{conjecture}[Fraction-free Prime Frontier Balance]
+For fixed $e\ge2$,
+\[
+\boxed{
+\mathcal J_e(x)
+=\sum_{p\le x}\bigl(2\re(p)-\ce(p)\bigr)
+=O\!\left(\sqrt{\sum_{p\le x}\ce(p)^2}\right).
+}
+\]
+\end{conjecture}
+
+The coordinate statement that prime residues center near $1/2$ is a corollary report of cancellation in the integer imbalance $2\rho-c$.
+
+\subsection{Why the upper endpoint is legitimate}
+
+For a given shell root $c=\ce(N)$, the surplus division state is
+\[
+\Delta_e=\ke c+\re.
+\]
+The endpoint $\re=c$ is not used as a remainder. It is the equivalent valid state
+\[
+(\ke,c)\equiv(\ke+1,0).
+\]
+Consequently, complement around the active channel is the additive relation
+\[
+\re+(c-\re)=c,
+\]
+where $c-\re=c$ at $\re=0$ denotes the next carry with zero remainder. The balance equation is therefore
+\[
+2\re=c,
+\]
+when $c$ is even; when $c$ is odd, the two adjacent states have integer imbalance $-1$ and $+1$. In either case the fraction-free deviation is precisely $J_e=2\re-c$.
+
+This resolves the apparent conflict between the remainder range $0\le\re<c$ and the midpoint $c/2$. The midpoint belongs to the closed quotient transition, not to an isolated list that omits its terminating carry.
+
+\section{Existing computational evidence}
+
+The prime-frontier computations reported previously~\cite{FredricksonPFB} tested powers
+\[
+e\in\{2,3,4,5,6,8,10\}
+\]
+through $x=10^9$. The published coordinate means and normalized drifts at that cutoff were:
+
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$e$ & mean $\rho_e/c_e$ & $S_e(x)$ & $S_e(x)/\sqrt{V_e(x)}$\\
+\midrule
+2  & 0.500027 &  3,960,042.0 &  0.025\\
+3  & 0.499982 &   -269,031.5 & -0.049\\
+4  & 0.500007 &     31,311.5 &  0.031\\
+5  & 0.499991 &    -19,593.0 & -0.052\\
+6  & 0.500022 &     29,666.5 &  0.156\\
+8  & 0.500008 &      4,699.0 &  0.058\\
+10 & 0.500007 &      2,412.5 &  0.051\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Because $\mathcal J_e=2S_e$, these data transfer exactly to the fraction-free observable. No retesting or reinterpretive correction is required merely to remove the scalar $1/2$ from the primitive formula.
+
+Earlier residue-class tests also found large anti-symmetric phase charges under
+\[
+a\longleftrightarrow-a\pmod q
+\]
+that nearly cancel in mirror pairs. For $q=30$, $e=10$, and $x=10^9$, paired coordinate means were approximately
+\[
+(0.405325,0.594709),\quad
+(0.416865,0.583152),\quad
+(0.560074,0.439927),\quad
+(0.428368,0.571607).
+\]
+Each pair sums close to one, which is exactly the coordinate shadow of finite complement
+\[
+R+(B-R)=B.
+\]
+The previously identified CRT/root-shell main terms remain necessary before the prime-specific residual is compared with RH/GRH-scale error terms.
+
+\section{Theorem hierarchy and classical comparison}
+
+The present paper yields a sharper hierarchy than the earlier note.
+
+\subsection*{Proved level}
+\begin{enumerate}[label=\textbf{P\arabic*.}]
+\item Every positive-divisor integer division has a unique finite quotient-remainder state.
+\item A null divisor does not invoke the positive-divisor compiler; zero completed extraction steps retain the original carrier as the complete remainder.
+\item A closed quotient-remainder channel includes the next quotient as its upper endpoint.
+\item Additive complement is represented by $R+(B-R)=B$ and integer imbalance $2R-B$.
+\item Multiplication compiles into a finite grid, while division compiles into repeated square removal plus a retained boundary strip.
+\item Reflection pairs the two strict triangular grid ledgers exactly, and their normalized reports converge to $1/2$ as the relative diagonal boundary contracts.
+\item The normalized coordinate half is equivalent to vanishing normalized finite horizontal imbalance.
+\item At every sufficiently resolved completed-zeta compiler stage, the radial balance lane has the fixed sign of $H=2A-B$.
+\item Under the operator-faithful zero predicate, every constructively admissible nontrivial completed-zeta zero satisfies $H=0$ and therefore reports $\RePart(s)=1/2$.
+\item The earlier prime-frontier half-centered sum is exactly one-half of the integer sum $\mathcal J_e$.
+\end{enumerate}
+
+\subsection*{Empirical level}
+\begin{enumerate}[label=\textbf{E\arabic*.}]
+\item Prime frontier residues remain close to coordinate half-balance in the tested ranges.
+\item Odd composites develop increasingly negative closure bias for higher shell powers.
+\item Reduced residue classes carry large mirror-opposed phase charges whose pairs nearly cancel.
+\item Much of that phase structure is explained by finite CRT/root-shell main terms.
+\end{enumerate}
+
+\subsection*{Classical comparison and remaining tests}
+\begin{enumerate}[label=\textbf{C\arabic*.}]
+\item Implement the finite completed-zeta compiler with certified interval residuals and numerically verify convergence of the symmetric lane to conventional $\xi(s)$ values.
+\item Test whether any conventional scalar zero approximation can coexist with a resolved nonzero radial balance lane. In the constructive system such a state is not a zero; in the classical system it would expose projection loss.
+\item Prove or disprove fraction-free Prime Frontier Balance.
+\item Express the centered CRT/root-shell residual as a weighted prime sum in a form comparable to known RH/GRH-equivalent error terms.
+\item Determine whether the residual square-root bound is implied by, implies, or is equivalent to the conventional RH/GRH error bounds.
+\end{enumerate}
+
+The zero-confinement theorem is no longer listed as an unnamed open bridge. It is supplied for the complete operator ledger. The remaining comparison question is whether conventional scalar projection preserves the full zero predicate or suppresses a nonzero constructive lane.
+
+\section{Interpretive consequences}
+
+\subsection{The half is relational, not incomplete}
+
+The construction
+\[
+[1:2]
+\]
+is one completed ratio relation. Its internal additive statement is that two numerator-type units reconstruct the denominator-type carrier. Its coordinate report is $1/2$. Nothing about the finite relation is ``half existent.''
+
+Likewise, each triangle in a diagonal square partition is one completed closure, although the square-normalized report assigns it area fraction $1/2$. The word ``half'' describes relation to a selected carrier, not ontological incompleteness of the related object.
+
+\subsection{Limits preserve finite relations}
+
+A limit may preserve a sequence of finite ratio states, finite remainder states, or finite geometric closures. When a denominator tends toward the null marker, every actual division still occurs at a positive finite denominator. At the endpoint the division compiler is not invoked: zero completed extraction steps retain the carrier as remainder. The limiting report must therefore be distinguished both from a positive-divisor operation and from the null-operation evaluation that occurs when no divisor object is supplied.
+
+\subsection{Classical analysis remains a valid extension}
+
+Nothing in the finite representation theorems makes rational or complex field arithmetic internally inconsistent. The claim is about dependency and interpretation:
+\[
+\text{finite additive relation}
+\longrightarrow
+\text{quotient-remainder state}
+\longrightarrow
+\text{field-valued coordinate report}.
+\]
+A classical theorem may remain correct inside its extension while its coordinate values receive a more explicit constructive interpretation.
+
+\section{Conclusion}
+
+The critical half need not be inserted as a primitive fractional object. Begin instead with finite additive aggregation and its inverse reconstruction:
+\[
+A=qB+R,
+\qquad B>0,
+\qquad 0\le R<B.
+\]
+Retain the next quotient as the upper closure of the remainder channel. Then complement is finite,
+\[
+R+(B-R)=B,
+\]
+balance is integer-valued,
+\[
+2R-B=0,
+\]
+and only afterward does normalized coordinate reporting produce
+\[
+R/B=1/2.
+\]
+When the null marker is supplied, the positive-divisor compiler is not invoked; no additive extraction occurs and the finite carrier remains as the complete residual.
+
+Multiplication itself compiles into a finite two-directional grid. Division reverses that construction through repeated square removal. Diagonal reflection divides the grid into exactly paired triangular bivector ledgers plus a retained diagonal boundary. As refinement increases, the boundary remains finite at every stage but its relative report contracts, leaving the two paired ledgers to approach the normalized coordinate value $1/2$.
+
+The same compilation can be applied to the completed zeta relation. Writing a finite horizontal coordinate as $s=(A+\im T)/B$ replaces the primitive half by the integer imbalance $H=2A-B$. The reflected theta lanes have a radial magnitude difference with the fixed sign of $H$. Because the complete additive/subtractive ledger retains this lane, an operator-faithful zero requires it to vanish. Therefore every constructively admissible nontrivial zero satisfies
+\[
+H=0,
+\]
+whose Euclidean report is
+\[
+\RePart(s)=\frac12.
+\]
+
+For prime-frontier arithmetic, the earlier observable containing $1/2$ is exactly equivalent to the fraction-free integer observable
+\[
+J_e(p)=2\rho_e(p)-c_e(p).
+\]
+The constructive origin of the critical half and the complete-ledger zero-confinement theorem are therefore supplied within one finite operator framework. What remains for comparison with conventional RH is not an unexplained balance locus, but the explicit question of whether the scalar projection $\xi(s)=0$ is faithful to the complete compiled zero predicate or discards a surviving bivector or residual lane.
+
+\begin{thebibliography}{99}
+
+\bibitem{Riemann1859}
+B. Riemann,
+\emph{Ueber die Anzahl der Primzahlen unter einer gegebenen Gr\"osse},
+Monatsberichte der Berliner Akademie, 1859.
+
+\bibitem{Bombieri}
+E. Bombieri,
+\emph{The Riemann Hypothesis},
+in \emph{The Millennium Prize Problems}, Clay Mathematics Institute and American Mathematical Society, 2006.
+
+\bibitem{DLMF}
+NIST Digital Library of Mathematical Functions,
+Chapter 25: Zeta and Related Functions, especially \S25.10, ``Zeros.''
+\url{https://dlmf.nist.gov/25.10}.
+
+\bibitem{FredricksonPMT}
+J. Fredrickson,
+\emph{Primitive Measure Theorem}, working manuscript, 2026.
+
+\bibitem{FredricksonPCA}
+J. Fredrickson,
+\emph{Primitive Constructive Algebra}, version 0.4, working manuscript, 2026.
+
+\bibitem{FredricksonPFB}
+J. Fredrickson,
+\emph{Prime Frontier Balance and Mirror-Phase Cancellation: A Discrete Primitive-Measure Framework for Prime Residue Structure}, working paper, 2026.
+
+\end{thebibliography}
+
+\appendix
+\section{Finite examples}
+
+\subsection{Reciprocal states}
+
+\[
+\Div(1,2)=(0,1;2),\qquad 1=0\cdot2+1,
+\]
+\[
+\Div(1,3)=(0,1;3),\qquad 1=0\cdot3+1,
+\]
+\[
+\Div(7,3)=(2,1;3),\qquad 7=2\cdot3+1.
+\]
+Each expression is exact. A positional expansion is an optional report produced by repeated remainder processing.
+
+\subsection{Closed channel example}
+
+For $B=5$, the ordinary remainders are $0,1,2,3,4$. The lifted endpoint $5$ denotes the next quotient with remainder zero. Complement pairs are
+\[
+0\leftrightarrow5,
+\quad
+1\leftrightarrow4,
+\quad
+2\leftrightarrow3.
+\]
+There is no single integer fixed point, but the central pair has imbalances
+\[
+J_5(2)=-1,
+\qquad
+J_5(3)=1.
+\]
+Their normalized reports are $2/5$ and $3/5$, symmetrically placed around $1/2$.
+
+For $B=6$, the complement pairs are
+\[
+0\leftrightarrow6,
+\quad
+1\leftrightarrow5,
+\quad
+2\leftrightarrow4,
+\quad
+3\leftrightarrow3.
+\]
+The exact finite fixed point is $R=3$, and $3/6$ reports as $1/2$.
+
+\section{Old and new prime-frontier notation}
+
+The earlier notation was
+\[
+I_e(p)=\rho_e(p)-\frac12c_e(p),
+\qquad
+S_e(x)=\sum_{p\le x}I_e(p).
+\]
+The fraction-free notation is
+\[
+J_e(p)=2\rho_e(p)-c_e(p),
+\qquad
+\mathcal J_e(x)=\sum_{p\le x}J_e(p).
+\]
+The exact conversion is
+\[
+J_e(p)=2I_e(p),
+\qquad
+\mathcal J_e(x)=2S_e(x).
+\]
+Therefore all previously reported signs, mirror relations, normalized trends, and big-$O$ conjectures are preserved up to a fixed factor of two.
+
+\end{document}

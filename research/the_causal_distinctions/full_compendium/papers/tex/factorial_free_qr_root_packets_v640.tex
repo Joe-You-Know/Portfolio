@@ -1,0 +1,151 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=0.75in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array,microtype,hyperref}
+\usepackage[T1]{fontenc}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=black}
+\setlength{\parskip}{2.5pt}\setlength{\parindent}{0pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newcommand{\Fp}{\mathbb F_p}
+\newcommand{\Rem}{\operatorname{Rem}}
+\newcommand{\Quo}{\operatorname{Quo}}
+\newcommand{\GCD}{\operatorname{gcd}}
+\title{\vspace{-1.0em}\textbf{Factorial-Free Root Packets and the Limits of Short QR Count Certificates}\\[-2pt]
+\large Causal Mathematics Technical Addendum v6.40}
+\author{Joseph Fredrickson \and Harutz (AI research collaboration)}
+\date{5 November 2026}
+\begin{document}
+\maketitle
+\vspace{-1.25em}
+\begin{abstract}
+The v6.39 partial-factorial certificate replaces completed coordinate-interval products by their monic greatest-common-divisor packets, but its unresolved kernel-growth bound remains proportional to the number of unprocessed coordinates. We construct a complementary \emph{factorial-free} exact producer: compile the degree-$m$ multiplicative-orbit coordinate polynomial using one Gaussian-binomial quotient recurrence, factor the degree-$m/2$ folded trace polynomial, and classify its two-root factors by canonical integer QR. This computes the interval GCD packet without ever constructing the interval factorial. Five small-field comparisons agree coefficient-for-coefficient with v6.38; three tests on the original 256-bit prime also pass. A degree bound excludes uniformly low-degree direct interval annihilators, and the first field-sum QR count test is shown too weak to force midpoint populations for unresolved factors of degree at least three. The result is an exact alternative arithmetic producer, \emph{not} a sublinear-in-$m$ count algorithm or a discrete-logarithm inversion result.
+\end{abstract}
+\vspace{-0.35em}
+\section{Problem and canonical integer semantics}
+Let $p$ be an odd prime, $d,z\in\Fp^*$, and let $m<\operatorname{ord}(d)$. The canonical multiplicative orbit is specified by complete integer quotients
+\[
+ zd^t=pQ_t+r_t,\qquad 0\le r_t<p,\qquad 0\le t<m.
+\]
+The field root polynomial and its canonical integer area are
+\[
+ P_m(X)=\prod_{t=0}^{m-1}(X-r_t)\in\Fp[X],\qquad
+ A_m=\sum_{t=0}^{m-1}r_t=pK_m+\rho_m,\quad 0\le\rho_m<p.
+\]
+As in v6.32, $\rho_m=\Rem_p\bigl(z(1+d+\cdots+d^{m-1})\bigr)$ is obtainable by binary composition. For an integer-coordinate interval $I=[L,U)\subseteq[1,p)$, the v6.37--v6.39 producer evaluates
+\[
+ F_I(X)=\prod_{a=L}^{U-1}(X-a),\qquad
+ N_I=\deg\GCD(P_m,F_I),
+\]
+through an interval factorial or its folded trace equivalent. We seek a certificate of $N_I$ that does not require producing $F_I$.
+
+\section{A linear-size polynomial producer}
+Write $P_m(X)=\sum_{k=0}^m(-1)^k e_kX^{m-k}$. All divisions below are in $\Fp$; each inverse may be retained with a full Bezout/QR identity $uv=1+qp$.
+\begin{theorem}[Gaussian coefficient transport]
+For $1\le k\le m$,
+\begin{equation}\label{eq:qbinom}
+ \boxed{e_0=1,\qquad
+ e_k=e_{k-1}\,z d^{k-1}\frac{1-d^{m-k+1}}{1-d^k}.}
+\end{equation}
+All denominators are nonzero because $m<\operatorname{ord}(d)$. The $m+1$ coefficients can be produced in $O(m)$ field multiplications and one batched Euclidean inversion, independent of the interval cardinality $U-L$.
+\end{theorem}
+\begin{proof}
+The elementary symmetric coefficients of the geometric roots are
+$e_k=z^k d^{k(k-1)/2}\prod_{i=1}^{k}(1-d^{m-i+1})/(1-d^i)$,
+by the finite Gaussian-binomial product identity (or by induction on the factor $X-zd^{m-1}$). Dividing the $k$th expression by the $(k-1)$st yields \eqref{eq:qbinom}. All $1-d^i$ are invertible for $1\le i\le m$. Batch inversion takes one inverse of their total product and forward/backward field multiplication passes. No intermediate $r_t$ is constructed.
+\end{proof}
+
+For $m=2h$, let $C=\Rem_p(z^2d^{m-1})$. Complementary pairs have fixed field product $C$. With $S_t=r_t+r_{m-1-t}$ in $\Fp$, their monic folded polynomial is $H_h(W)=\prod_{t=0}^{h-1}(W-S_t)$, and
+\begin{equation}\label{eq:fold}
+ \boxed{P_{2h}(X)=X^h H_h(X+C/X).}
+\end{equation}
+This is an identity of polynomials: each factor $X^2-S_tX+C$ has precisely the corresponding two coordinate roots.
+
+\section{Factorial-free correlated subresultant packet}
+For each canonical integer coordinate $a\ne0$, set
+$\phi_C(a)=\Rem_p(a+Ca^{-1})$.
+For a root $S$ of $H_h$, let $u_S,v_S\in[1,p)$ be the two canonical roots of $X^2-SX+C$ (their field discriminant is a square). Define
+\[
+ c_I(S)=\boldsymbol 1[L\le u_S<U]+\boldsymbol 1[L\le v_S<U]\in\{0,1,2\}.
+\]
+\begin{theorem}[Exact factorial-free packet]
+Under $2h<\operatorname{ord}(d)$, the folded trace roots are distinct and
+\begin{equation}\label{eq:packet}
+ \boxed{
+ g_I(W):=\prod_{H_h(S)=0}(W-S)^{c_I(S)}
+ =\GCD\!\left(H_h(W)^2,\prod_{a=L}^{U-1}(a^2-aW+C)\right),
+ }
+\end{equation}
+with both GCDs made monic. Consequently, $N_I=\deg g_I$. Once the linear factors of $H_h$ have been recovered, the left-hand expression needs no integer-coordinate factorial construction and its arithmetic cost is independent of $U-L$.
+\end{theorem}
+\begin{proof}
+For any $a\in I$, $a^2-aW+C=-a(W-\phi_C(a))$. Its factor $W-S$ occurs precisely when $a$ equals one of the two canonical roots of $X^2-SX+C$. The two coordinate roots are distinct because the original orbit roots are distinct; thus the multiplicity contributed by $I$ is exactly $c_I(S)$ and is bounded by the multiplicity two present in $H_h^2$. Taking the monic GCD proves \eqref{eq:packet}.
+\end{proof}
+\begin{corollary}[Partial factor bound]
+If $H_h=H_{\mathrm{resolved}}H_{\mathrm{active}}$, and the resolved linear trace factors account for $c$ roots in $I$, then without constructing any factors of the interval factorial,
+\[
+ \boxed{c\ \le N_I\ \le c+2\deg H_{\mathrm{active}}.}
+\]
+Whenever a trace factor is resolved, this bound can be fed directly into the v6.34 high-prefix quotient comparison. It is an exact bound but usually requires nearly all trace factors to close at unit accuracy.
+\end{corollary}
+
+\section{Limits of direct compressed annihilators and first-moment QR}
+\begin{proposition}[Minimum degree of an interval trace cover]
+For nonzero $a,b\in\Fp$, $\phi_C(a)=\phi_C(b)$ if and only if $a=b$ or $ab=C$. Hence every fiber of $\phi_C$ contains at most two elements. If $I$ contains $N$ distinct nonzero coordinates, any nonzero polynomial vanishing at every trace image $\phi_C(a)$, $a\in I$, has degree at least $\lceil N/2\rceil$.
+\end{proposition}
+\begin{proof}
+Multiplying $a+C/a=b+C/b$ by $ab$ gives $(a-b)(ab-C)=0$ in $\Fp$. A degree-$s$ nonzero field polynomial has at most $s$ distinct roots.
+\end{proof}
+Thus a \emph{direct annihilating polynomial} of uniformly bounded degree cannot replace an interval of width approximately $p/2$. This does not forbid compressed programs, factorizations, or a different correlated integer-lift bound.
+
+There is also a sharp limitation of the first quotient coordinate. Suppose an unresolved factor has $r$ canonical coordinate roots with known field sum $\sigma$. Their ordinary sum is $\sigma+qp$ for some integer $0\le q<r$. At the threshold $B$, a hypothesized number $c$ of roots in $[B,p)$ passes the unavoidable bounds only if
+\begin{equation}\label{eq:sumqr}
+ cB+(r-c)\ \le\ \sigma+qp\ \le\ c(p-1)+(r-c)(B-1).
+\end{equation}
+The candidate-sum interval has width
+$ c(p-1-B)+(r-c)(B-2)$.
+If $r\min(B-2,p-1-B)\ge p-1$, that interval covers every field remainder, for \emph{every} candidate $c$. Therefore this one-coefficient test cannot narrow the root count. At the original 256-bit $B=2^{255}$, the condition holds for every $r\ge3$.
+This is a limitation of the stated QR relaxation, not of all coefficient- or subresultant-based rules.
+
+\section{Reproduction and measurements}
+The Python audit generates $P_m$ by \eqref{eq:qbinom}, independently constructs $H_h$ by closed geometric moments, factors $H_h$ over the field, and compares its monic certificate \eqref{eq:packet} coefficient-for-coefficient against the v6.38 factorial-ring method. The full orbit is visited only by a separate verification check.
+\begin{center}\small
+\begin{tabular}{rrrrr}
+\toprule
+$p$ & $m$ & $I$ & $\deg H_h$ & $N_I$\\
+\midrule
+101 & 32 & $[32,101)$ & 16 & 19\\
+607 & 64 & $[256,607)$ & 32 & 40\\
+607 & 64 & $[256,431)$ & 32 & 19\\
+2027 & 64 & $[512,2027)$ & 32 & 50\\
+2027 & 128 & $[512,2027)$ & 64 & 98\\
+\bottomrule
+\end{tabular}
+\end{center}
+All five tests agreed coefficient-for-coefficient, and all five independent integer-area QR checks passed.
+On the original 256-bit prime and original phase generator, no interval factorial was constructed for the following root-count queries:
+\begin{center}\small
+\begin{tabular}{rrrr}
+\toprule
+$m$ & $\deg H_h$ & $N_{[2^{255},p)}$ & $K_m$\\
+\midrule
+32&16&18&17\\
+64&32&33&33\\
+128&64&60&64\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $m=128$, the Python q-binomial coefficient pass took under $0.001$ seconds and SymPy's folded degree-64 factor-and-classify pass approximately $5.3$ seconds. These timings are implementation-specific. Direct generation of $128$ known field orbit residues remains substantially cheaper.
+
+For the original-field midpoint, 200 sampled subsets were tested at each factor size $r=1,2,3,4,8,16,32,64,128$. The first-moment QR feasibility test \eqref{eq:sumqr} left all $r+1$ candidate counts admissible in every sample with $r\ge2$. In 100 randomized pair orders on each of four control configurations, the equally coarse total-area QR bounds never certified the area quotient before the last pair had been classified. These negative controls prohibit interpreting the partial-factor statement as a demonstrated early-stop acceleration.
+
+The trace-image cover lower bound was checked directly on the three smaller primes. For a 1,515-coordinate interval over $p=2027$, there were $950$ distinct trace images; the general lower bound gives at least $758$.
+
+\section{What must come next}
+\begin{enumerate}
+\item \textbf{Use higher correlated coefficients.} The field-sum quotient alone is insufficient at midpoint scale. A next candidate is the two-moment determinant $r S_2-S_1^2=\sum_{i<j}(u_i-u_j)^2$, but useful integer bounds would require preserving the coupled QR lifts of $S_1$ and $S_2$ rather than treating their quotients independently.
+\item \textbf{Avoid complete root splitting.} The factorial-free route has replaced the interval-width dependence by polynomial factorization in degree $h$, but a uniformly bounded root-count certificate from unresolved factors has not been derived.
+\item \textbf{Measure blind inversion end-to-end.} Neither the recovered unordered root set nor the small polynomial packet identifies the hidden phase index of a public target. No square-root search improvement follows from these identities alone.
+\end{enumerate}
+\paragraph{Conclusion.} A compact monic GCD packet of degree at most $m$ can now be produced without constructing the giant interval factorial: compile geometric coefficients and split the folded polynomial. The direct low-degree interval annihilator and first-moment QR routes have concrete limitations. The remaining mathematical target is a \emph{correlated higher-order QR/subresultant bound} on an unresolved factor that contracts its integer root-count range without splitting all its roots.
+\end{document}

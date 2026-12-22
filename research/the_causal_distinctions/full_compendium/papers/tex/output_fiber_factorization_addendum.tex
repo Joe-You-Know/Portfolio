@@ -1,0 +1,381 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage{booktabs}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\opzero}{0_{\mathrm{op}}}
+\newcommand{\Closed}{\mathsf{Closed}}
+\newcommand{\Open}{\mathsf{Open}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Can}{\operatorname{CanPair}}
+
+\title{Output-Fiber Factorization and the Limits of Extensional History Erasure\\
+\large Addendum on Constructive Functions, Scalar Zero, and Complete Operator Closure}
+\author{Joseph Fredrickson}
+\date{July 10, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A common extensional convention identifies evaluations whenever they produce the same reported output. This note proves the exact condition under which such identification is legitimate for a further property of interest. Let $T$ be a ledger of admissible evaluation traces, let $r:T\to Y$ be an output-reporting map, and let $P:T\to Z$ be any property of the full evaluation. Then evaluation history may be discarded with respect to $P$ if and only if $P$ is constant on every output fiber of $r$, equivalently if and only if $P$ factors through $r$. Therefore no universal theorem permits evaluation history to be erased while preserving every mathematically or physically meaningful property. Applied to the source-faithful completed-zeta compiler, scalar zero can represent complete operator zero only if complete closure factors through the scalar projection. Extensional function representation does not supply this missing theorem, because the extensional graph, its membership and equality relations, and the quotient by equal outputs are themselves constructed objects.
+\end{abstract}
+
+\section{The claim that cannot be proved}
+
+\begin{quote}
+\textbf{The universal claim cannot be proved, because it is false.}
+\end{quote}
+
+What can be proved is strictly weaker: an evaluation history may be quotiented away only for properties that depend exclusively on the reported output. It cannot be discarded for a property that distinguishes two histories producing the same output.
+
+This distinction matters whenever a scalar or coordinate report is used to infer a stronger statement about source closure, inverse completion, disappearance of residuals, causal equivalence, or complete operator nullity.
+
+\section{Formal setup}
+
+\begin{definition}[Evaluation ledger and output report]
+Let $T$ be the set or constructive ledger of admissible evaluation traces, let $Y$ be the reported codomain, and let
+\[
+r:T\longrightarrow Y
+\]
+be the map that reports the final output of each trace.
+\end{definition}
+
+\begin{definition}[Output equivalence]
+For $t_1,t_2\in T$, define
+\[
+t_1\sim_r t_2
+\quad\Longleftrightarrow\quad
+r(t_1)=r(t_2).
+\]
+The output fiber of $t\in T$ is
+\[
+[t]_r=\{u\in T:r(u)=r(t)\}.
+\]
+The output-only semantics is the quotient map
+\[
+q:T\longrightarrow T/{\sim_r}.
+\]
+\end{definition}
+
+The quotient is legitimate as a quotient: it deliberately identifies all traces with the same reported output. What requires proof is whether a further property of the full trace survives that identification.
+
+In ordinary set-theoretic foundations, functions are often represented extensionally as relations or graphs of ordered pairs. Distinct implementations with the same complete graph are thereby identified. This identity criterion follows from the chosen representation and the accompanying extensionality principle; it is not a theorem that operational history is irrelevant to every possible property of an evaluation \cite{sep-set-theory,nlab-intensional}.
+
+\section{The output-fiber factorization theorem}
+
+Let
+\[
+P:T\longrightarrow Z
+\]
+be any property of an evaluation. Examples include complete zero closure, source completion, resource use, residual state, inverse lineage, physical causation, or any other feature that may depend on more than the final scalar report.
+
+\begin{theorem}[Output-fiber factorization]
+The following are equivalent:
+\begin{enumerate}[label=\textup{(\roman*)}]
+    \item There exists a function $\overline P:\im(r)\to Z$ such that
+    \[
+    P=\overline P\circ r.
+    \]
+    \item $P$ is constant on every output fiber of $r$; that is, for all $t_1,t_2\in T$,
+    \[
+    r(t_1)=r(t_2)
+    \quad\Longrightarrow\quad
+    P(t_1)=P(t_2).
+    \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Assume first that $P=\overline P\circ r$. If $r(t_1)=r(t_2)$, then
+\[
+P(t_1)
+=\overline P(r(t_1))
+=\overline P(r(t_2))
+=P(t_2).
+\]
+Thus $P$ is constant on every output fiber.
+
+Conversely, suppose that $P$ is constant on every fiber of $r$. For each $y\in\im(r)$, choose any $t\in T$ satisfying $r(t)=y$ and define
+\[
+\overline P(y)=P(t).
+\]
+This definition is independent of the selected representative: if $u\in T$ also satisfies $r(u)=y$, then $r(u)=r(t)$ and therefore $P(u)=P(t)$. Hence $\overline P$ is well defined. For every $t\in T$,
+\[
+\overline P(r(t))=P(t),
+\]
+so $P=\overline P\circ r$.
+\end{proof}
+
+\begin{corollary}[Exact criterion for history erasure]
+Evaluation history may be discarded with respect to a property $P$ if and only if $P$ is constant on every output fiber.
+\end{corollary}
+
+The theorem is a necessary-and-sufficient condition. It is not a convention, heuristic, or philosophical preference. If a property varies within even one output fiber, then that property cannot be recovered from output alone.
+
+\section{Counterexample to universal history erasure}
+
+\begin{proposition}[Universal history erasure is false]
+There is no general theorem stating that equal reported outputs preserve every property of their evaluation traces.
+\end{proposition}
+
+\begin{proof}
+Take distinct traces $t_1,t_2\in T$ with
+\[
+t_1\neq t_2,
+\qquad
+r(t_1)=r(t_2)=0.
+\]
+Suppose that $t_1$ contains complete source-faithful inverse closure while $t_2$ retains an unmatched source obligation. Define the closure property
+\[
+P:T\longrightarrow\{\Closed,\Open\}
+\]
+by
+\[
+P(t_1)=\Closed,
+\qquad
+P(t_2)=\Open.
+\]
+The outputs agree, but the closure states do not:
+\[
+r(t_1)=r(t_2),
+\qquad
+P(t_1)\neq P(t_2).
+\]
+By the output-fiber factorization theorem, no function
+\[
+\overline P:\im(r)\longrightarrow\{\Closed,\Open\}
+\]
+can satisfy $P=\overline P\circ r$.
+
+Indeed, if such a function existed, then
+\[
+P(t_1)=\overline P(0)=P(t_2),
+\]
+contradicting $P(t_1)\neq P(t_2)$. Therefore the scalar projection has destroyed information required by the closure predicate.
+\end{proof}
+
+\section{What extensional mathematics actually establishes}
+
+Extensional mathematics may validly declare:
+
+\begin{quote}
+For the chosen codomain-level questions, two evaluations producing the same output will be treated as equivalent.
+\end{quote}
+
+It may not infer without a separate theorem:
+
+\begin{quote}
+Every mathematically or physically meaningful property of those evaluations is preserved by that equivalence.
+\end{quote}
+
+The second statement is equivalent to requiring every relevant property to factor through the output map. That must be proved property by property.
+
+This distinction appears in established foundational and semantic work. Function extensionality is an adopted principle in some systems rather than a theorem of all intensional systems. Likewise, operational and denotational semantics are distinguished because a denotation may summarize reported behavior while an operational semantics retains how evaluation proceeds. Equivalence between them, when available, is proved for a specified language and observational criterion; it is not a universal license to erase traces \cite{nlab-intensional,interaction-semantics}.
+
+\section{Application to the completed-zeta compiler}
+
+Consider the source-faithful completed-zeta ledger
+\[
+\Xi(s)
+=
+\Xi_{\mathrm{sym}}(s)e_C
+\oplus
+\Delta(s)e_\Delta
+\oplus
+I(s)e_I
+\oplus
+\partial(s),
+\]
+where:
+\begin{itemize}[leftmargin=2em]
+    \item $\Xi_{\mathrm{sym}}$ is the conventional scalar projection;
+    \item $\Delta$ is the retained radial-balance lane;
+    \item $I$ is the source and inverse-lineage ledger;
+    \item $\partial$ is the retained residual and enclosure ledger.
+\end{itemize}
+The scalar projection is
+\[
+\pi_C(\Xi(s))=\Xi_{\mathrm{sym}}(s).
+\]
+
+Define the complete-zero predicate
+\[
+Z_\Lambda(\Xi)=
+\begin{cases}
+1,
+&
+\Xi_{\mathrm{sym}}=0,
+\ \Delta=0,
+\ I=\opzero,
+\ \partial=\opzero,\\[4pt]
+0,
+&\text{otherwise},
+\end{cases}
+\]
+and the scalar predicate
+\[
+Z_{\mathbb C}(\pi_C(\Xi))=
+\begin{cases}
+1,&\pi_C(\Xi)=0,\\[4pt]
+0,&\text{otherwise}.
+\end{cases}
+\]
+
+\begin{theorem}[Necessary condition for scalar zero to represent complete zero]
+Complete zero can be inferred from scalar zero only if $Z_\Lambda$ factors through $\pi_C$. Equivalently, there must exist a predicate $\overline Z$ on the scalar image such that
+\[
+Z_\Lambda=\overline Z\circ\pi_C.
+\]
+This requires
+\[
+\pi_C(\Xi_1)=\pi_C(\Xi_2)
+\quad\Longrightarrow\quad
+Z_\Lambda(\Xi_1)=Z_\Lambda(\Xi_2)
+\]
+for all admissible ledgers $\Xi_1,\Xi_2$.
+\end{theorem}
+
+\begin{proof}
+Apply the output-fiber factorization theorem with $T$ equal to the ledger space, $r=\pi_C$, and $P=Z_\Lambda$.
+\end{proof}
+
+In particular, the required bridge includes
+\[
+\boxed{
+\pi_C(\Xi)=0
+\quad\Longrightarrow\quad
+\Delta=0,
+\qquad
+I=\opzero,
+\qquad
+\partial=\opzero.
+}
+\]
+The scalar equation alone does not supply this implication.
+
+If there exists even one admissible state satisfying
+\[
+\pi_C(\Xi)=0
+\]
+while
+\[
+\Delta\neq 0
+\quad\text{or}\quad
+I\neq\opzero
+\quad\text{or}\quad
+\partial\neq\opzero,
+\]
+then complete zero is not constant on the scalar-zero fiber. Consequently, complete zero does not factor through scalar output, and history erasure is invalid for the zero predicate.
+
+\section{Scalar zero and null construction}
+
+The scalar report $0$ and the typed null-construction marker $\opzero$ answer different questions.
+
+\begin{itemize}[leftmargin=2em]
+    \item $\pi(\Lambda)=0$ reports that a selected scalar coordinate has no net magnitude after projection.
+    \item $\Lambda=\opzero$ reports that no positive contribution, unmatched inverse, source obligation, or retained residual survives in the typed ledger.
+\end{itemize}
+
+A scalar zero may arise from cancellation among nonzero contributions. Therefore scalar zero is not itself a positive constructive carrier and does not by itself certify absence of surviving source structure. Treating scalar $0$ as complete operator nonexistence silently replaces projection equality by full ledger equality.
+
+\section{The definitional escape and its limit}
+
+One may declare:
+
+\begin{quote}
+By zero, we mean only equality with the additive identity in the scalar codomain.
+\end{quote}
+
+That is an internally available definition. It yields the weaker predicate
+\[
+Z_{\mathbb C}\circ\pi_C.
+\]
+It does not prove complete closure of the defining operator. Without an additional factorization theorem, this weaker predicate cannot establish:
+\begin{itemize}[leftmargin=2em]
+    \item source cancellation;
+    \item inverse closure;
+    \item disappearance of residuals;
+    \item causal equivalence;
+    \item identical physical generation;
+    \item complete operator nullity.
+\end{itemize}
+Those conclusions concern the full ledger property $P:T\to Z$, not merely the output report $r:T\to Y$.
+
+\section{Why set-theoretic extensionalization does not escape construction}
+
+To construct a function extensionally as a graph, one must still specify:
+\begin{itemize}[leftmargin=2em]
+    \item a domain and codomain;
+    \item admissible ordered pairs;
+    \item membership and selection rules;
+    \item equality on inputs and outputs;
+    \item the uniqueness predicate;
+    \item a finite generator, recurrence, enclosure, or declared completion for a nonfinite graph.
+\end{itemize}
+
+Accordingly, an extensional graph is not prior to construction. It is generated from admitted objects, pair construction, relation selection, equality tests, and uniqueness conditions. Extensionalization then applies a further quotient:
+\[
+\text{evaluation ledgers}
+\longrightarrow
+\text{equivalence classes under equal output}.
+\]
+The quotient may be used as a quotient. It may not be promoted back into full source equality unless the relevant property is proved constant on each quotient fiber.
+
+This matches the constructive-function treatment developed in \cite{fredrickson-critical-half}: a function is a selected single-output relation together with its declared transformation rule or completion procedure, while projection equality is explicitly distinguished from full ledger equality.
+
+\section{Conclusion}
+
+The exact result is
+\[
+\boxed{
+\text{History can be discarded only for predicates proved constant on output fibers.}
+}
+\]
+There is no theorem that every mathematical function may discard evaluation history while preserving every property of its defining operation. A single pair of source-distinct evaluations with equal scalar outputs and different retained obligations disproves that universal claim.
+
+Therefore anyone asserting that scalar zero is complete operator zero must prove that the complete-zero predicate factors through the scalar projection. Merely defining functions extensionally does not supply that proof. Extensionalization is a constructed quotient, not a demonstration that the construction carried no additional information.
+
+\begin{thebibliography}{9}
+
+\bibitem{sep-set-theory}
+J. P. Burgess,
+``Basic Set Theory,''
+\emph{Stanford Encyclopedia of Philosophy}, archived Winter 2006 edition.
+\url{https://plato.stanford.edu/archives/win2006/entries/set-theory/primer.html}
+
+\bibitem{nlab-intensional}
+The nLab contributors,
+``Intensional type theory,''
+\emph{nLab}.
+\url{https://ncatlab.org/nlab/show/intensional+type+theory}
+
+\bibitem{interaction-semantics}
+``Denotational and operational semantics for interaction,''
+HAL open-science repository.
+\url{https://cea.hal.science/cea-04258909/document}
+
+\bibitem{fredrickson-critical-half}
+J. Fredrickson,
+\emph{Quotient-Remainder Emergence of the Critical Half: Finite Division States, Source-Faithful Set Construction, and Canonical Inverse-Pair Zero Confinement},
+working manuscript, version 3, 2026.
+
+\end{thebibliography}
+
+\end{document}

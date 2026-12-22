@@ -1,0 +1,204 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.86in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,microtype,hyperref}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newtheorem{remark}{Remark}
+\newcommand{\Rem}{\operatorname{Rem}}
+\newcommand{\Quot}{\operatorname{Quot}}
+\title{Three-Generator Mixed-Path Quotient--Remainder Constraints:\\What They Can Certify About Unknown Source Intervals}
+\author{Causal Mathematics --- independent constructive audit}
+\date{23 October 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We test whether the nonlinear ordered-frequency recurrence and the exact mixed-path
+integer determinants in \emph{A Constant-Register Recurrence for Ordered Three-Generator
+Frequency Histories} imply a source-index-free interval-exclusion certificate.  The
+mixed determinants are valid for every pair of curve points.  Moreover, the two
+reference generators of that manuscript are negatives of one another, and their
+integer determinant quotients obey a rigid reflection law.  Consequently their
+zero remainders cannot, alone, reject any candidate interval.  We verify that
+fact on six curves and test whether short calibrated quotient-parity histories
+provide a sound replacement.  They do not in the tested cases.  This does not
+exclude a new nonlocal or nonlinear QR relation that depends on the candidate
+source interval; it identifies what such a relation must add.
+\end{abstract}
+
+\section{Exact source setting}
+Work on $E:y^2=x^3+7$ over a prime field with canonical integer representatives
+$0\le x,y<p$ and generator $G$ of odd prime order $n$.  Set
+\[
+L=\left\lfloor\frac{n-1}{4}\right\rfloor,\qquad U=n-L,\qquad
+B=[U]G,\qquad G_L=[L]G=-B.
+\]
+Let $P$ be an arbitrary public nonneutral subgroup point.  The uploaded
+recurrence evaluates $[j]P$ and $[j]B$ from fixed-register adjacent-abscissa
+states.  Its full integer curve producer is
+\[
+y_R^2-x_R^3-7=pq_R,\quad q_R=La_R+r^L_R=Ub_R+r^U_R,
+\quad 0\le r^L_R<L,\quad 0\le r^U_R<U.
+\]
+All arithmetic below is expressed with exact integer quotients and
+remainders; no unknown scalar is used to construct the public observables.
+
+\section{The mixed-path determinant and its exact redundancy}
+Take any regular pair $V=(x,y)$ and $W=(u,v)$, define
+\[
+T=(u-x)^2,\qquad S=ux(x+u)+14,\qquad
+c=x(V+W),\qquad e=x(V-W).
+\]
+The two integer producer equations from the uploaded manuscript are
+\begin{equation}\label{eq:det}
+T(c+e)-2S=pH(V,W),\qquad T(e-c)-4yv=pK(V,W).
+\end{equation}
+A zero remainder in either equation is a \emph{universal chord identity}, not
+a scalar-index membership condition.
+
+\begin{theorem}[Negative-reference quotient syzygy]\label{thm:syzygy}
+On every regular chart, with $-W=(u,p-v)$ in canonical representatives,
+\begin{equation}\label{eq:syzygy}
+\boxed{H(V,-W)=H(V,W),\qquad K(V,-W)=-K(V,W)-4y.}
+\end{equation}
+The identities apply independently at every synchronized step
+$V=[j]P$, $W=[j]B$, without requiring a candidate relative scalar index.
+\end{theorem}
+\begin{proof}
+Replacing $W$ by $-W$ exchanges the two mixed paths: $c'=e$, $e'=c$.
+The abscissa $u$, hence $T$ and $S$, is unchanged.  The first equation in
+\eqref{eq:det} gives $H'=H$.  The second gives
+\[
+pK'=T(c-e)-4y(p-v)=-\bigl(T(e-c)-4yv\bigr)-4yp
+       =-pK-4yp.
+\]
+Divide the exact integer equation by $p$, retaining its zero remainder.
+\end{proof}
+
+\begin{corollary}[Universal zero-remainder tests cannot exclude intervals]
+Fix any nonempty source interval $I=[s,s+h)$ and any public point $P$
+for which the mixed charts are regular.  The two zero-remainder predicates
+in \eqref{eq:det}, evaluated at $P$ and at the negative reference $-B$,
+are satisfied regardless of whether $P=[d]G$ has $d\in I$.
+The same is true of any finite conjunction of their time-indexed versions.
+\end{corollary}
+\begin{proof}
+Each equation is a curve-addition identity valid for all regular $V,W$.
+Take $V=[j]P$, $W=[j]B$ for each selected $j$, independently of $d$.
+The theorem shows that the $-B$ equations add no independent vanishing test.
+\end{proof}
+
+\section{Does retaining the quotient parity recover exclusion?}
+We first constructed a public six-bit signature from
+\[
+\bigl(H(P,B),K(P,B),q(P),q(P+B),q(P-B),
+\Quot_U(H(P,B))-\Quot_L(K(P,B))\bigr)
+\]
+by taking the ordinary remainder after division by two of each integer.
+For the cross-time experiment in Table 1 we used a separate \emph{seven-bit
+per-time} signature consisting of the parities of $H,K,q(V),q(V+W),q(V-W)$
+and both $L$- and $U$-quotients of $q(V)$, at synchronized times
+$j=1,2,4$. For each candidate interval we calibrated the \emph{accepted
+signature set} only on the first eight reference source labels; we then
+checked all remaining labels in the interval. This is a deliberately weak
+but reproducible test of the claim that a short source swath predicts an
+entire dyadic block.
+
+\begin{table}[h!]
+\centering\small
+\caption{Inside points erroneously excluded by an eight-source initial signature set.
+All records use the 17-bit control curve.}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Candidate interval & Width & $j=1$ & $j=1,2$ & $j=1,2,4$\\\midrule
+$[64,96)$ &32 &23 &24 &24\\
+$[512,640)$ &128 &104 &118 &120\\
+$[2048,2304)$ &256 &203 &247 &248\\
+\bottomrule\end{tabular}
+\end{table}
+
+These are \emph{false exclusions of genuine interval members}, not weak
+classification errors.  For example, for $[512,640)$ the source indices
+$d=526$ (inside) and $d=647$ (outside) have the identical six-bit
+one-step mixed-path signature $(0,0,0,0,0,0)$, although their exact
+$(H,K)$ quotients differ.  Thus even that signature cannot distinguish
+them, and a calibration based on the first eight interval sources is not
+a sound whole-interval exclusion rule.
+
+\begin{table}[h!]
+\centering\small
+\caption{Independent regular mixed-path quotient and reflection tests, including
+inside and outside query points.}
+\begin{tabular}{@{}lrr@{}}\toprule
+Curve & Exact determinant pairs & Negative-reference syzygies\\\midrule
+17-, 18-, 19-, 20-, 21-bit controls (each) & 1,688 & 1,688\\
+secp256k1 & 1,688 & 1,688\\\midrule
+Total &10,128&10,128\\\bottomrule\end{tabular}
+\end{table}
+
+All corresponding integer producers had zero remainder after division by
+$p$.  Every test held for interval members and nonmembers.  The wider
+three-time signature was also tested at three interval widths on four
+small curves, with no sound initial-eight extrapolation observed.
+These are exact computational checks of a proven universal identity, not
+a proof that every conceivable quotient-based selector must fail.
+
+\section{A genuine, but local, interval-exclusion certificate}
+The same complementary-path arithmetic can generate a \emph{nonuniversal}
+zero condition by fixing the source anchor $A=[s]G$ and the displacement $G$.
+Put $a=x(A)$ and $u=x(G)$, and form the integer polynomial
+\begin{equation}\label{eq:local}
+\begin{split}
+\mathcal C_{s,1}(z)=(z-a)\bigl[&(a-u)^2z^2
+ -(2au(a+u)+28)z\\
+ &+a^2u^2-28(a+u)\bigr].
+\end{split}
+\end{equation}
+On a regular chart, the quadratic factor has exactly the two abscissae
+$x(A-G)$ and $x(A+G)$ as roots in the field.  Hence
+\begin{equation}\label{eq:exclude}
+\boxed{\Rem_p\bigl(\mathcal C_{s,1}(x_P)\bigr)\ne0
+       \quad\Longrightarrow\quad d\notin[s-1,s+2).}
+\end{equation}
+This is a \emph{valid unknown-index interval exclusion} using a fixed-degree
+producer and no candidate source supplied by the query.  If the remainder
+is zero, the signed sheet must still be checked: $P$ and $-P$ have the
+same abscissa.  Across six curves, 72 labelled in-interval queries gave
+zero, 2,399 ordinary out-of-interval queries gave nonzero, and 73 tested
+opposite-sheet occurrences also gave zero as predicted; none contradicted
+\eqref{eq:exclude}.  This establishes the width-three case, not a
+large-width bounded merge.
+
+\section{The constraint still missing}
+For a public query $P$, testing whether its unknown source belongs to
+$I=[s,s+h)$ is equivalent to finding whether there exists an integer
+$0\le r<h$ with
+\begin{equation}\label{eq:membership}
+\boxed{P-[s]G=[r]G.}
+\end{equation}
+This is a genuine \emph{source-interval-dependent} condition.
+It is different from \eqref{eq:det}, which holds for arbitrary pairs of
+points.  A proposed bounded operator must produce some new, independently
+computable invariant of \eqref{eq:membership} that is necessary for every
+$r$ in the interval but can fail for points outside.  It must avoid
+reconstructing each candidate and must not carry an undisclosed lookup of
+source labels.
+
+There is a limited algebraic degree warning: when $h$ target abscissae are
+distinct, any \emph{nonzero univariate polynomial in the query abscissa}
+that vanishes on all $h$ of them has degree at least $h$.  This does not
+exclude nonlinear QR tests, multivariate source lifts, or special circuits;
+it only shows why a fixed-degree zero-test of that restricted form cannot
+represent arbitrary growing intervals.
+
+\paragraph{Determination.} The nonlinear recurrence remains an exact,
+constant-register \emph{forward} producer, and the synchronized mixed
+integer determinants are exact.  However the currently proposed
+mixed-determinant vanishing conditions are automatically true for all
+candidate intervals.  Their independently retained quotient words carry
+coordinate information but the tested short-swath calibration does not
+yield a valid unknown-index interval exclusion rule.  The next proof
+target is a source-interval-dependent relation coupling the query state
+to a \emph{whole interval} without evaluating its individual sources.
+
+\end{document}

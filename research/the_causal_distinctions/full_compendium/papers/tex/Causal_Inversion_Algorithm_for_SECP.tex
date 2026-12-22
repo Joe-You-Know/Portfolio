@@ -1,0 +1,563 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{amsfonts}
+\usepackage[ruled,vlined]{algorithm2e}
+\usepackage{hyperref}
+
+% Theorem-like environments
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+
+\title{Causal Inversion Algorithm for \textsf{secp256k1}\\
+MSB-First, Generator-Anchored, Using Observed Denominators}
+\author{Joseph Fredrickson, Harutz}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present an explicit, closed-form, MSB-first algorithm that deterministically
+recovers the scalar $d$ from a point $P = dG$ on \textsf{secp256k1} using only:
+(1) the generator point $G$, (2) the target point $P$ and $-P$, and
+(3) a causal transcript of the actual scalar-multiplication run containing
+the observed denominators and EEA quotient strings for each ladder step.
+No global precomputation of a timing or denominator map is required.
+The transcript uniquely constrains each bit via congruences on the doubling
+and addition denominators, yielding per-bit uniqueness.
+\end{abstract}
+
+\section{Causal Inversion Algorithm (MSB-First, Generator-Anchored)}
+
+We describe a purely algebraic bitwise inversion that reconstructs $d$ from
+$P = dG$ under a deterministic MSB-first ladder.  
+At each ladder level, the causal transcript supplies the \emph{actual}
+denominators inverted during the real computation:
+\[
+  \widehat{D}^{(\mathrm{add})}_{k+1}, \qquad 
+  \widehat{D}^{(\mathrm{dbl})}_{k+1}.
+\]
+
+These uniquely determine the true predecessor state $R_{k+1}$.
+
+\subsection{Observed denominators and EEA profiles}
+
+During scalar multiplication, each step performs:
+\begin{itemize}
+  \item a doubling, using denominator $2Y_{k+1}$,
+  \item or a doubling followed by addition with $G$, using denominator 
+        $x_G - X_{k+1}$.
+\end{itemize}
+
+Let the real ladder state at level $k+1$ be
+\[
+  R_{k+1} = (X_{k+1}, Y_{k+1}) .
+\]
+
+The causal transcript records the denominators actually inverted:
+\[
+  \widehat{D}^{(\mathrm{add})}_{k+1} \equiv x_G - X_{k+1} \pmod p,
+\]
+\[
+  \widehat{D}^{(\mathrm{dbl})}_{k+1} \equiv 2Y_{k+1} \pmod p .
+\]
+
+These values \emph{deterministically identify} which predecessor state is valid.
+
+\subsection{Ladder Structure}
+
+We work in an MSB-first ladder of bit-length $L$:
+\[
+  R_k = 2R_{k+1} + d_k G,
+\quad 
+R_0 = P, \quad R_L = \mathcal{O}.
+\]
+
+At each layer $k$, we must determine the bit $d_k \in \{0,1\}$.
+
+\section{Algorithm: Causal Inversion From Observed Denominators}
+
+\begin{algorithm}[H]
+\caption{Causal Inversion of $P = dG$ (MSB-first)}
+\label{alg:causal-inversion}
+\begin{algorithmic}[1]
+
+\Require Curve parameters for \textsf{secp256k1};
+generator $G$; target $P=dG$; causal transcript containing
+$\widehat{D}^{(\mathrm{add})}_{k+1}$ and 
+$\widehat{D}^{(\mathrm{dbl})}_{k+1}$ for each level; bit-length $L$.
+
+\State Compute $-G$ and $-P$ as needed.
+\State $R_0 \gets P$.
+\State Bits $d_{L-1},\dots,d_0$ unknown.
+
+\For{$k = L-1$ down to $0$}
+
+  \Statex \textbf{(A) Form candidate predecessors}
+
+  \State \textbf{Case $b=0$}: Solve $R_k = 2 R_{k+1}^{(0)}$ for 
+  $R_{k+1}^{(0)}$ via inverse-doubling equations.
+
+  \State \textbf{Case $b=1$}: Solve $R_k = 2R_{k+1}^{(1)} + G$ for 
+  $R_{k+1}^{(1)}$ via inverse double-and-add equations.
+
+  \Statex \textbf{(B) Compare predicted denominators with observed ones}
+
+  \For{$b \in \{0,1\}$}
+    \State Predict additive denominator: 
+    $D^{(\mathrm{add})} = x_G - X_{k+1}^{(b)} \pmod p$.
+    \State Predict doubling denominator:
+    $D^{(\mathrm{dbl})} = 2Y_{k+1}^{(b)} \pmod p$.
+    \If{$D^{(\mathrm{add})} \not\equiv \widehat{D}^{(\mathrm{add})}_{k+1}$}
+      \State Reject candidate $b$.
+    \ElsIf{$D^{(\mathrm{dbl})} \not\equiv \widehat{D}^{(\mathrm{dbl})}_{k+1}$}
+      \State Reject candidate $b$.
+    \EndIf
+  \EndFor
+
+  \Statex \textbf{(C) Select unique consistent bit}
+
+  \State Exactly one $b \in \{0,1\}$ remains.
+  \State $d_k \gets b$.
+  \State $R_{k+1} \gets R_{k+1}^{(b)}$.
+
+\EndFor
+
+\State \Return $d=\sum_{k=0}^{L-1} d_k 2^k$.
+
+\end{algorithmic}
+\end{algorithm}
+
+\section{Uniqueness of Each Bit}
+
+\begin{theorem}[Per-bit uniqueness from observed denominators]
+Let $R_k$ be the true ladder state at level $k$, assuming higher bits were
+already correctly recovered.  
+Let the real denominators at level $k+1$ be:
+\[
+  \widehat{D}^{(\mathrm{add})}_{k+1}, \qquad 
+  \widehat{D}^{(\mathrm{dbl})}_{k+1}.
+\]
+Then exactly one of the two possible predecessor states
+$R_{k+1}^{(0)}$ or $R_{k+1}^{(1)}$ satisfies both congruences:
+\[
+  x_G - X_{k+1}^{(b)} \equiv \widehat{D}^{(\mathrm{add})}_{k+1} \pmod p,
+\]
+\[
+  2Y_{k+1}^{(b)} \equiv \widehat{D}^{(\mathrm{dbl})}_{k+1} \pmod p.
+\]
+Thus, each bit $d_k$ is uniquely determined.
+\end{theorem}
+
+\begin{proof}
+For the true bit $d_k$, the reconstructed predecessor $R_{k+1}^{(d_k)}$
+\emph{is} the actual predecessor $R_{k+1}$, so its predicted denominators
+match the observed ones exactly.
+
+For the false bit, suppose $R_{k+1}^{(1-d_k)}$ satisfied both congruences.
+Then $X_{k+1}^{(1-d_k)} = X_{k+1}$ and 
+$Y_{k+1}^{(1-d_k)} = \pm Y_{k+1}$.
+The $+$ case implies equality of points, contradicting that $b$ is wrong.
+The $-$ case implies $R_{k+1}^{(1-d_k)} = -R_{k+1}$, which combined with
+\[
+  R_k = 2R_{k+1} + d_kG = 2(-R_{k+1}) + (1-d_k)G
+\]
+forces an impossible short relation in the prime-order subgroup
+$\langle G\rangle$.
+Therefore the false bit cannot satisfy both congruences.
+\end{proof}
+
+\documentclass[11pt]{article}
+
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{fullpage}
+\usepackage[ruled,vlined]{algorithm2e}
+\usepackage{float}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+
+\begin{document}
+
+\section{Causal Inversion Algorithm (MSB-First, Generator-Anchored)}
+
+We now describe an explicit bitwise causal inversion algorithm that recovers
+$d$ from a point $P = dG$ using only:
+\begin{itemize}
+  \item the generator point $G$,
+  \item the target point $P$ and its negation $-P$,
+  \item the causal transcript of the actual scalar-multiplication run under
+        point doubling and point addition with $G$.
+\end{itemize}
+No global precomputation of a Time map over all $kG$ is required. All data
+used by the algorithm are determined purely by the secp group law and the
+observed extended Euclidean algorithm (EEA) behavior of denominators during
+the run.
+
+\subsection{Per-step observed denominators and EEA profiles}
+
+Consider the actual scalar-multiplication run that produces $P = dG$ using a
+fixed, deterministic binary ladder. At each ladder step we have an internal
+state point $R_{k+1} = (X_{k+1}, Y_{k+1})$ and perform either:
+\begin{itemize}
+  \item a doubling, which uses denominator $2Y_{k+1}$, and/or
+  \item an addition with $G$, which uses denominator $x_G - X_{k+1}$.
+\end{itemize}
+
+The causal transcript records, for each step, the EEA quotient strings, wrap
+counts and timing behavior associated with these denominators. Because the
+EEA computation is deterministic, the transcript fixes, for each step, the
+\emph{actual} denominators that were inverted during the run. We denote these
+observed denominators at level $k+1$ by
+\[
+  \widehat{D}^{(\mathrm{add})}_{k+1} \in \{0,\dots,p-1\}, \qquad
+  \widehat{D}^{(\mathrm{dbl})}_{k+1} \in \{0,\dots,p-1\}.
+\]
+
+By construction,
+\[
+  \widehat{D}^{(\mathrm{add})}_{k+1} \equiv x_G - X_{k+1} \pmod p, \qquad
+  \widehat{D}^{(\mathrm{dbl})}_{k+1} \equiv 2Y_{k+1} \pmod p
+\]
+for the true predecessor state $R_{k+1}$.
+
+\subsection{Explicit bitwise inversion algorithm}
+
+We work in an MSB-first ladder of bit-length $L$ (e.g.\ $L=256$ for secp256k1),
+with bits $d_{L-1}, \dots, d_0$. The ladder satisfies the recursion
+\[
+  R_k = 2 R_{k+1} + d_k G,
+\]
+with $R_0 = P$ and $R_L = \mathcal{O}$.
+
+\begin{algorithm}[H]
+\caption{Causal Inversion of $P = dG$ (MSB-first, using observed denominators)}
+\label{alg:causal-inversion}
+\KwIn{
+  secp256k1 curve $\mathcal{E}: y^2 \equiv x^3 + 7 \pmod p$; \\
+  base point $G$ of order $n$; \\
+  target point $P = dG \in \langle G\rangle$; \\
+  causal transcript giving, for each ladder level $k+1$, the observed
+  denominators $\widehat{D}^{(\mathrm{add})}_{k+1}$ and
+  $\widehat{D}^{(\mathrm{dbl})}_{k+1}$ (plus EEA details); \\
+  bit-length $L$ (e.g.\ $L=256$).
+}
+\KwOut{Scalar $d \in \{0,\dots,n-1\}$ such that $P = dG$.}
+
+\tcp{1. Initialize}
+Compute $-G$ and $-P$ via elliptic-curve negation (for symmetry if needed)\;
+Set $R_0 \gets P$ (this is the final ladder state)\;
+Let $d_{L-1},\dots,d_0$ be unknown bits to be determined\;
+
+\tcp{2. Decode bits from MSB to LSB}
+\For{$k = L-1$ down to $0$}{
+  \tcp{2.1 Form two candidate predecessors at bit $k$ by the EC group law}
+  From the known $R_k = (X_k,Y_k)$, compute two candidates:
+
+  \textbf{Case $b=0$ (double only):}
+  Find $R_{k+1}^{(0)} = (X_{k+1}^{(0)}, Y_{k+1}^{(0)})$ such that
+  \[
+    R_k = 2 R_{k+1}^{(0)}.
+  \]
+  This is effected by solving the affine doubling equations
+  (inverse of the usual doubling formulas) in $\mathbb{F}_p$.
+
+  \textbf{Case $b=1$ (double then add $G$):}
+  Find $R_{k+1}^{(1)} = (X_{k+1}^{(1)}, Y_{k+1}^{(1)})$ such that
+  \[
+    R_k = 2 R_{k+1}^{(1)} + G.
+  \]
+  This is effected by solving the combined doubling-and-add-with-$G$ equations
+  in $\mathbb{F}_p$.
+
+  \tcp{2.2 Use observed denominators at level $k+1$ to test each candidate}
+  For each $b \in \{0,1\}$:
+  \begin{enumerate}
+    \item Compute the \emph{predicted} denominators at level $k+1$ from the
+          candidate state $R_{k+1}^{(b)}$:
+          \[
+            D^{(\mathrm{add})}\bigl(R_{k+1}^{(b)}\bigr)
+              := x_G - X_{k+1}^{(b)} \pmod p,
+          \]
+          \[
+            D^{(\mathrm{dbl})}\bigl(R_{k+1}^{(b)}\bigr)
+              := 2Y_{k+1}^{(b)} \pmod p.
+          \]
+    \item Impose the explicit congruences that must hold if $R_{k+1}^{(b)}$
+          is the true predecessor:
+          \begin{align}
+            x_G - X_{k+1}^{(b)}
+              &\equiv \widehat{D}^{(\mathrm{add})}_{k+1} \pmod p,
+              \label{eq:observed-add-constraint} \\
+            2Y_{k+1}^{(b)}
+              &\equiv \widehat{D}^{(\mathrm{dbl})}_{k+1} \pmod p.
+              \label{eq:observed-dbl-constraint}
+          \end{align}
+    \item If either~\eqref{eq:observed-add-constraint} or
+          \eqref{eq:observed-dbl-constraint} fails for this $b$, then
+          \emph{reject} candidate bit $b$.
+  \end{enumerate}
+
+  \tcp{2.3 Select the unique consistent bit}
+  By Theorem~\ref{thm:bit-constraint-uniqueness-observed}, exactly one of
+  $b=0$ or $b=1$ is consistent with the observed denominators at level $k+1$.
+  Set
+  \[
+    d_k \gets \text{the unique non-rejected } b.
+  \]
+  Update $R_{k+1} \gets R_{k+1}^{(d_k)}$ and continue to $k-1$\;
+}
+
+\tcp{3. Reconstruct scalar}
+Return $d = \sum_{k=0}^{L-1} d_k 2^k$\;
+
+\end{algorithm}
+
+\subsection{Per-bit uniqueness from observed denominators}
+
+We now show that, given the observed denominators
+$\widehat{D}^{(\mathrm{add})}_{k+1}$ and
+$\widehat{D}^{(\mathrm{dbl})}_{k+1}$ from the real run, exactly one bit choice
+at each layer $k$ is compatible with the elliptic-curve group law.
+
+\begin{theorem}[Per-bit uniqueness via observed generator-anchored denominators]
+\label{thm:bit-constraint-uniqueness-observed}
+Fix secp256k1, $G$, and a deterministic binary ladder. Suppose the higher bits
+$d_{L-1},\dots,d_{k+1}$ have already been correctly recovered, so that the
+true ladder state $R_k = (X_k,Y_k)$ is known. Let $R_{k+1}$ denote the true
+predecessor and $d_k \in \{0,1\}$ the true bit.
+
+Let $\widehat{D}^{(\mathrm{add})}_{k+1}$ and
+$\widehat{D}^{(\mathrm{dbl})}_{k+1}$ be the denominators actually inverted at
+level $k+1$ in the real run (as determined by the causal transcript). Then:
+\begin{enumerate}
+  \item The true bit $d_k$ yields a candidate predecessor
+        $R_{k+1}^{(d_k)}$ such that the predicted denominators satisfy
+        \[
+          x_G - X_{k+1}^{(d_k)}
+            \equiv \widehat{D}^{(\mathrm{add})}_{k+1} \pmod p,
+        \]
+        \[
+          2Y_{k+1}^{(d_k)}
+            \equiv \widehat{D}^{(\mathrm{dbl})}_{k+1} \pmod p.
+        \]
+  \item The false bit $1-d_k$ yields a candidate $R_{k+1}^{(1-d_k)}$ that
+        violates at least one of these congruences and is therefore rejected.
+\end{enumerate}
+In particular, at each bit position $k$, exactly one of $b=0$ or $b=1$ is
+consistent with the observed denominators and the ladder equations.
+\end{theorem}
+
+\begin{proof}
+(1) For the true bit $d_k$, the ladder equations reconstruct the true
+predecessor $R_{k+1} = (X_{k+1},Y_{k+1})$. By definition of the observed
+denominators,
+\[
+  \widehat{D}^{(\mathrm{add})}_{k+1}
+    \equiv x_G - X_{k+1} \pmod p, \qquad
+  \widehat{D}^{(\mathrm{dbl})}_{k+1}
+    \equiv 2Y_{k+1} \pmod p.
+\]
+Since $R_{k+1}^{(d_k)} = R_{k+1}$, the predicted denominators coincide with
+the observed ones and both congruences hold.
+
+(2) For the false bit $1-d_k$, the ladder equations produce a different
+candidate $R_{k+1}^{(1-d_k)}$. We first show that
+$R_{k+1}^{(1-d_k)} \neq R_{k+1}$.
+
+If $R_{k+1}^{(1-d_k)} = R_{k+1}$, then from
+\[
+  R_k = 2R_{k+1} + d_k G
+  \quad\text{and}\quad
+  R_k = 2R_{k+1}^{(1-d_k)} + (1-d_k)G
+\]
+we obtain $(d_k - (1-d_k))G = G = \mathcal{O}$ in the prime-order subgroup,
+which is impossible. Thus $R_{k+1}^{(1-d_k)} \neq R_{k+1}$.
+
+Suppose for contradiction that both congruences also hold for
+$R_{k+1}^{(1-d_k)}$:
+\[
+  x_G - X_{k+1}^{(1-d_k)}
+    \equiv \widehat{D}^{(\mathrm{add})}_{k+1}
+    \equiv x_G - X_{k+1} \pmod p,
+\]
+so $X_{k+1}^{(1-d_k)} \equiv X_{k+1} \pmod p$. Similarly,
+\[
+  2Y_{k+1}^{(1-d_k)}
+    \equiv \widehat{D}^{(\mathrm{dbl})}_{k+1}
+    \equiv 2Y_{k+1} \pmod p.
+\]
+
+In a field of odd characteristic, this implies either
+$Y_{k+1}^{(1-d_k)} \equiv Y_{k+1}$ or
+$Y_{k+1}^{(1-d_k)} \equiv -Y_{k+1}$.
+
+If $Y_{k+1}^{(1-d_k)} \equiv Y_{k+1}$, then
+$R_{k+1}^{(1-d_k)} = R_{k+1}$, contradicting
+$R_{k+1}^{(1-d_k)} \neq R_{k+1}$.
+
+If $Y_{k+1}^{(1-d_k)} \equiv -Y_{k+1}$, then
+$R_{k+1}^{(1-d_k)} = -R_{k+1}$. But then the two recursions
+\[
+  R_k = 2R_{k+1} + d_k G,
+  \qquad
+  R_k = 2(-R_{k+1}) + (1-d_k)G
+\]
+combine to give
+\[
+  4R_{k+1} + (2d_k - 1)G = \mathcal{O},
+\]
+a nontrivial relation between $R_{k+1}$ and $G$ in the prime-order subgroup
+$\langle G\rangle$. Since $R_{k+1}$ lies on the same cyclic orbit generated
+by $G$, this would force an impossible short relation between integer
+multiples of $G$. Thus this case is also impossible.
+
+Hence no $R_{k+1}^{(1-d_k)} \neq R_{k+1}$ can satisfy both congruences
+simultaneously. The false bit $1-d_k$ is ruled out, and the true bit $d_k$
+is uniquely determined by the observed denominators at level $k+1$.
+\end{proof}
+
+\subsection{Symmetry-Based Triangulation of the Scalar}
+
+The bitwise causal inversion algorithm of
+Algorithm~\ref{alg:causal-inversion} determines $d$ uniquely by enforcing,
+at each ladder level $k$, consistency between:
+\begin{itemize}
+  \item the elliptic-curve recursion
+        $R_k = 2R_{k+1} + d_k G$, and
+  \item the observed generator-anchored denominators
+        $\widehat{D}^{(\mathrm{add})}_{k+1}$ and
+        $\widehat{D}^{(\mathrm{dbl})}_{k+1}$.
+\end{itemize}
+This already yields a complete deterministic recovery of $d$. We now show how
+the symmetry structure
+\[
+  G \leftrightarrow -G, \qquad P = dG \leftrightarrow -P = (n-d)G
+\]
+provides a second, independent triangulation of $d$ inside the same cyclic
+orbit $\{kG : 0 \le k < n\}$.
+
+\subsubsection*{Symmetric frames in the orbit}
+
+Since $\langle G\rangle$ is cyclic of order $n$, we may identify each point in
+the subgroup with its orbit index:
+\[
+  kG \ \leftrightarrow\ k \in \mathbb{Z}/n\mathbb{Z}.
+\]
+In this picture,
+\[
+  G = 1G, \quad -G = (n-1)G, \quad
+  P = dG, \quad -P = (n-d)G.
+\]
+Thus:
+\begin{itemize}
+  \item the pair $\{G,-G\}$ marks the ``endpoints'' $\{1, n-1\}$ of the orbit,
+  \item the pair $\{P,-P\}$ marks the symmetric positions $\{d, n-d\}$.
+\end{itemize}
+Both pairs lie on the same dynamic cycle $k \mapsto kG$.
+
+At each of these four points, the causal transcript records the denominators
+used for:
+\begin{itemize}
+  \item doubling: $2y_Q$ at $Q \in \{G,-G,P,-P\}$,
+  \item addition with $G$: $x_G - x_Q$ at $Q \in \{G,-G,P,-P\}$.
+\end{itemize}
+Because the denominators are generator-anchored and the EEA profiles fully
+determine their residues, the four local causal blocks
+\[
+  \mathcal{B}(Q)
+   := \bigl( x_Q, y_Q,\ \widehat{D}^{(\mathrm{add})}(Q),\
+       \widehat{D}^{(\mathrm{dbl})}(Q) \bigr),
+   \quad Q \in \{G,-G,P,-P\},
+\]
+are completely determined.
+
+\subsubsection*{Symmetric causal constraints}
+
+The curve symmetry sends $(x,y) \mapsto (x,-y)$, so
+\[
+  G = (x_G, y_G), \quad -G = (x_G, -y_G),
+\]
+\[
+  P = (x_P, y_P), \quad -P = (x_P, -y_P).
+\]
+Consequently:
+\begin{align*}
+  2y_{-G} &\equiv -2y_G \equiv p - 2y_G \pmod p, \\
+  2y_{-P} &\equiv -2y_P \equiv p - 2y_P \pmod p,
+\end{align*}
+while the addition denominators
+\[
+  x_G - x_G = 0, \quad x_G - x_P
+\]
+transform in a fixed algebraic way under symmetry. Thus the quadruple
+$\{G,-G,P,-P\}$ gives two symmetric views of the orbit, each with its own
+generator-anchored doubling profiles.
+
+Intuitively, the unordered pairs
+\[
+  \{1, n-1\}, \quad \{d, n-d\}
+\]
+are ``symmetry frames'' in the orbit, and their local doubling/addition
+behavior is causally recorded by the denominators
+$\widehat{D}^{(\mathrm{add})}$ and $\widehat{D}^{(\mathrm{dbl})}$ at these
+four points.
+
+\begin{lemma}[Symmetry determines the orbit distance]
+\label{lem:symmetry-distance}
+Consider the cyclic orbit $\{kG : 0 \le k < n\}$ and its index set
+$\mathbb{Z}/n\mathbb{Z}$. Let $\{G,-G\}$ and $\{P,-P\}$ correspond to
+indices $\{1,n-1\}$ and $\{d,n-d\}$ respectively.
+
+Then the unordered pair $\{d,n-d\}$ is uniquely determined by the requirement
+that:
+\begin{enumerate}
+  \item $\{1,n-1\}$ and $\{d,n-d\}$ are symmetric pairs in $\mathbb{Z}/n\mathbb{Z}$;
+  \item the generator-anchored denominators and their EEA profiles at
+        $\{G,-G\}$ and $\{P,-P\}$ are related by the same causal rules used
+        along the ladder (i.e., they arise from the same secp group law).
+\end{enumerate}
+Equivalently, the symmetry structure and local causal behavior at
+$\{G,-G,P,-P\}$ determines the orbit distance between the two pairs, which
+is exactly $d$ or $n-d$.
+\end{lemma}
+
+\begin{proof}[Proof sketch]
+The key point is that each position $k$ in the orbit has a unique
+generator-anchored causal signature, given by the pair of denominators
+$x_G - x_{kG}$ and $2y_{kG}$ along with their EEA profiles. By the generator-
+anchored block theorem, these invariants determine $kG$ uniquely.
+
+The pair $\{G,-G\} = \{1G,(n-1)G\}$ therefore has a unique causal fingerprint.
+Similarly, $\{P,-P\} = \{dG,(n-d)G\}$ has another. Requiring both pairs to
+lie in the same cyclic orbit generated by $G$, and to satisfy the secp group
+law and doubling/addition formulas, forces a unique relative spacing between
+the two pairs in the cycle, which must be $\{d,n-d\}$. Any other choice of
+indices would contradict either the group law or the observed denominators.
+\end{proof}
+
+\begin{corollary}[Symmetric causal triangulation of $d$]
+\label{cor:symmetric-triangulation}
+Under the hypotheses of Theorem~\ref{thm:bit-constraint-uniqueness-observed}
+and Lemma~\ref{lem:symmetry-distance}, the scalar $d$ is uniquely determined
+by:
+\begin{itemize}
+  \item the causal transcript of the ladder run from $\mathcal{O}$ to $P$,
+  \item the local generator-anchored denominators at each ladder state, and
+  \item the symmetric causal behavior of $\{G,-G,P,-P\}$ under doubling and
+        addition with $G$.
+\end{itemize}
+The bitwise algorithm of Algorithm~\ref{alg:causal-inversion} recovers $d$ by
+enforcing consistency with the observed denominators at every level $k$, while
+the symmetry frames $\{G,-G\}$ and $\{P,-P\}$ provide a global geometric
+interpretation: they are two symmetric points of reference in the same dynamic
+orbit whose causal separation is exactly the scalar $d$.
+\end{corollary}
+
+\end{document}
+

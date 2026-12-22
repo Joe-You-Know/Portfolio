@@ -1,0 +1,196 @@
+{
+  "finite_difference": {
+    "1": {
+      "samples": 5520,
+      "carry_distinct": 3,
+      "carry_min": -1,
+      "carry_max": 1,
+      "resid_abs_mean": 0.3415492540775117,
+      "resid_abs_max": 0.9892562379632082,
+      "post_qr_abs_mean": 0.2528884859665479,
+      "post_qr_abs_max": 0.49969169774934563
+    },
+    "2": {
+      "samples": 5280,
+      "carry_distinct": 5,
+      "carry_min": -2,
+      "carry_max": 2,
+      "resid_abs_mean": 0.599840151475863,
+      "resid_abs_max": 1.9084390997526217,
+      "post_qr_abs_mean": 0.2541696991052637,
+      "post_qr_abs_max": 0.4998880934573149
+    },
+    "3": {
+      "samples": 5040,
+      "carry_distinct": 9,
+      "carry_min": -4,
+      "carry_max": 4,
+      "resid_abs_mean": 1.075760674539255,
+      "resid_abs_max": 3.716655495334135,
+      "post_qr_abs_mean": 0.2508294441072246,
+      "post_qr_abs_max": 0.499931651984944
+    },
+    "4": {
+      "samples": 4800,
+      "carry_distinct": 15,
+      "carry_min": -7,
+      "carry_max": 7,
+      "resid_abs_mean": 2.009546425746551,
+      "resid_abs_max": 7.367087741849208,
+      "post_qr_abs_mean": 0.25139788200742674,
+      "post_qr_abs_max": 0.49984289659311465
+    }
+  },
+  "determinant_qr": {
+    "1": {
+      "samples": 5520,
+      "q_distinct": 3,
+      "q_min": -1,
+      "q_max": 1,
+      "q_alphabet": [
+        -1,
+        0,
+        1
+      ],
+      "mean_abs_normalized_remainder": 0.2528884859665479,
+      "max_abs_normalized_remainder": 0.49969169774934563,
+      "mean_frame_minus_E_bits": 2.136231884057971
+    },
+    "2": {
+      "samples": 5280,
+      "q_distinct": 5,
+      "q_min": -2,
+      "q_max": 2,
+      "q_alphabet": [
+        -2,
+        -1,
+        0,
+        1,
+        2
+      ],
+      "mean_abs_normalized_remainder": 0.2541696991052637,
+      "max_abs_normalized_remainder": 0.4998880934573147,
+      "mean_frame_minus_E_bits": 1.2393939393939395
+    },
+    "3": {
+      "samples": 5040,
+      "q_distinct": 9,
+      "q_min": -4,
+      "q_max": 4,
+      "q_alphabet": [
+        -4,
+        -3,
+        -2,
+        -1,
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "mean_abs_normalized_remainder": 0.2508294441072246,
+      "max_abs_normalized_remainder": 0.499931651984944,
+      "mean_frame_minus_E_bits": 0.47043650793650793
+    },
+    "4": {
+      "samples": 4800,
+      "q_distinct": 15,
+      "q_min": -7,
+      "q_max": 7,
+      "q_alphabet": [
+        -7,
+        -6,
+        -5,
+        -4,
+        -3,
+        -2,
+        -1,
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "mean_abs_normalized_remainder": 0.25139788200742674,
+      "max_abs_normalized_remainder": 0.49984289659311454,
+      "mean_frame_minus_E_bits": -0.44916666666666666
+    }
+  },
+  "predictive": {
+    "r1_b4": {
+      "states": 8,
+      "ambiguous": 8,
+      "deterministic": 0,
+      "max_next": 3
+    },
+    "r1_b8": {
+      "states": 16,
+      "ambiguous": 16,
+      "deterministic": 0,
+      "max_next": 3
+    },
+    "r1_b16": {
+      "states": 32,
+      "ambiguous": 32,
+      "deterministic": 0,
+      "max_next": 3
+    },
+    "r2_b4": {
+      "states": 16,
+      "ambiguous": 16,
+      "deterministic": 0,
+      "max_next": 4
+    },
+    "r2_b8": {
+      "states": 32,
+      "ambiguous": 30,
+      "deterministic": 2,
+      "max_next": 4
+    },
+    "r2_b16": {
+      "states": 61,
+      "ambiguous": 57,
+      "deterministic": 4,
+      "max_next": 4
+    },
+    "r3_b4": {
+      "states": 30,
+      "ambiguous": 28,
+      "deterministic": 2,
+      "max_next": 6
+    },
+    "r3_b8": {
+      "states": 58,
+      "ambiguous": 53,
+      "deterministic": 5,
+      "max_next": 6
+    },
+    "r3_b16": {
+      "states": 112,
+      "ambiguous": 104,
+      "deterministic": 8,
+      "max_next": 6
+    },
+    "r4_b4": {
+      "states": 56,
+      "ambiguous": 54,
+      "deterministic": 2,
+      "max_next": 10
+    },
+    "r4_b8": {
+      "states": 108,
+      "ambiguous": 101,
+      "deterministic": 7,
+      "max_next": 10
+    },
+    "r4_b16": {
+      "states": 206,
+      "ambiguous": 192,
+      "deterministic": 14,
+      "max_next": 9
+    }
+  }
+}

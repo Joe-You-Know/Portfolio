@@ -1,0 +1,562 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{microtype}
+\usepackage{array}
+\usepackage{longtable}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue
+}
+
+\newtheorem{definition}{Definition}[section]
+\newtheorem{axiom}{Axiom}[section]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{corollary}{Corollary}[section]
+\newtheorem{principle}{Principle}[section]
+\newtheorem{remark}{Remark}[section]
+\newtheorem{example}{Example}[section]
+
+\DeclareMathOperator{\dom}{dom}
+\DeclareMathOperator{\cod}{cod}
+\DeclareMathOperator{\Inv}{Inv}
+\DeclareMathOperator{\NAND}{NAND}
+\DeclareMathOperator{\tr}{tr}
+
+\title{Primitive Constructive Algebra: \\ A Pre-Coordinate Algebra of Closure, Projection, Boundary, and Causal Trace}
+\author{Joseph Fredrickson\\Independent Researcher\\Orem, Utah, USA\\\texttt{josephfredrickson@live.com}}
+\date{Draft v0.1 --- June 19, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This paper introduces Primitive Constructive Algebra (PCA), a proposed pre-coordinate algebraic framework in which the primitive objects are not values, points, residues, or bits, but constructive objects whose ordinary mathematical representations are projections. PCA is motivated by the Primitive Measure Theorem, which distinguishes coordinate representation from constructive positive-measure closure and identifies the $n$-simplex as the minimal finite vertex-defined positive-measure primitive in dimension $n$. PCA extends this distinction from geometry into algebra. It reclassifies equality as a graded relation, modular arithmetic as boundary projection with quotient transport lanes, modular inversion as closure repair, powers as closure-depth operations rather than automatic Cartesian squares or cubes, and Boolean gates as causal impulse transformations rather than mere truth-table maps. The central projection-collapse law is: if $\pi(A)=\pi(B)$ for a reporting projection $\pi$, it does not follow that $A=B$ as constructive objects. The paper gives a first formal vocabulary, axioms, examples over small moduli, and an initial bridge to gate-level and cryptographic arithmetic where quotient lanes, timing traces, and residual boundary structure are observable rather than discarded.
+\end{abstract}
+
+\tableofcontents
+
+\section{Introduction}
+
+Mathematics usually begins after projection. A number, point, residue, bit, or coordinate tuple is treated as the object of study:
+\[
+0,\quad 1,\quad 2,\quad x,\quad (x,y),\quad a \bmod n,\quad b\in\{0,1\}.
+\]
+Primitive Constructive Algebra begins one layer earlier. It asks what constructive object, closure event, boundary interaction, causal path, or physical process existed before the value was reported.
+
+The guiding thesis is that ordinary equality is often projection equality. Two objects may report the same value while carrying different quotient lanes, boundary residues, closure histories, geometric bases, gate routes, or timing traces. Thus the central law of this paper is
+\begin{equation}
+\pi(A)=\pi(B)\not\Rightarrow A=B,
+\label{eq:projection-collapse}
+\end{equation}
+where $\pi$ is a reporting projection from constructive objects into ordinary coordinate, modular, Boolean, or point-valued representations.
+
+This paper is a first formal draft. It does not claim to replace standard algebra, number theory, geometry, or logic. Instead, it proposes an additional algebraic layer underneath coordinate representation. Standard mathematics remains valid inside its declared projection grammar. PCA studies the information discarded by that projection grammar.
+
+\section{Motivation from Primitive Measure}
+
+The Primitive Measure Theorem distinguishes coordinate representation from constructive contribution. A point may locate, index, or parameterize, but it does not consume length, area, or volume. A finite or countable aggregation of zero-measure primitives does not construct positive measure by ordinary addition. Therefore, if a primitive is required to contribute positive $n$-dimensional measure as a finite vertex-defined closed object, it must already possess $n$-dimensional closure. The minimal such primitive is the $n$-simplex. In two dimensions this is the triangle; under maximal balance, the equilateral triangle. In three dimensions this is the tetrahedron; under maximal balance, the regular tetrahedron \cite{fredrickson2026primitive}.
+
+PCA generalizes this correction from geometry into algebra. If points are not constructive positive-measure primitives, then point-valued and coordinate-valued algebra may be a reporting layer rather than the full constructive object. Likewise, if modular reduction reports only a remainder, then ordinary modular arithmetic may hide quotient-lane structure. If a Boolean gate reports only a final bit, the truth table may hide impulse position, route, and timing.
+
+\section{Scope and Non-Claims}
+
+The following limitations are essential.
+
+\begin{enumerate}[label=NC\arabic*.]
+\item PCA does not claim that ordinary algebra is false.
+\item PCA does not claim that modular arithmetic, finite fields, or group theory are invalid.
+\item PCA does not claim that Boolean logic is invalid as a projected truth-value calculus.
+\item PCA does not claim that Cartesian coordinates are useless or false.
+\item PCA does not claim that every coordinate-equal object must be physically distinguishable in every implementation.
+\item PCA claims only that projection equality is not, by itself, constructive identity.
+\end{enumerate}
+
+The framework is therefore conservative in one sense and radical in another. It preserves standard mathematics as a projection grammar while denying that projection grammar is automatically ontologically complete.
+
+\section{Constructive Objects and Projection}
+
+\begin{definition}[Constructive object]
+A constructive object is an element $C$ of a pre-coordinate domain $\mathcal C$ equipped with some or all of the following structure:
+\[
+C=(\mu,\partial,\Omega,\tau,I,R,\gamma,\ldots),
+\]
+where $\mu$ is measure contribution, $\partial$ is boundary, $\Omega$ is orientation or bivector state, $\tau$ is causal transition trace, $I$ is impedance or resistance state, $R$ is residual structure, and $\gamma$ is construction history or path.
+\end{definition}
+
+\begin{definition}[Reporting projection]
+A reporting projection is a map
+\[
+\pi:\mathcal C\to X,
+\]
+where $X$ is a familiar representation domain, such as $\mathbb Z$, $\mathbb R$, $\mathbb F_p$, $\{0,1\}$, or a coordinate space.
+\end{definition}
+
+\begin{example}[Common projections]
+Typical projections include
+\[
+\pi_{\rm coord}(C)=x,
+\]
+\[
+\pi_{\rm point}(C)=(x,y),
+\]
+\[
+\pi_{\rm bit}(C)\in\{0,1\},
+\]
+\[
+\pi_{r,n}(C)=r\quad \text{where}\quad C=qn+r.
+\]
+\end{example}
+
+\begin{axiom}[Projection is lossy unless proven otherwise]
+A reporting projection $\pi$ is not assumed to be injective. Therefore
+\[
+\pi(A)=\pi(B)
+\]
+does not imply
+\[
+A=B.
+\]
+\end{axiom}
+
+\begin{principle}[Projection-collapse principle]
+Ordinary mathematical equality is often equality after projection. PCA studies the pre-projection information that may be collapsed by the chosen reporting map.
+\end{principle}
+
+\section{Graded Equality}
+
+Ordinary equality is too coarse for constructive objects. We therefore introduce graded equality.
+
+\begin{definition}[Projection equality]
+For a projection $\pi$, define
+\[
+A =_{\pi} B
+\]
+if and only if
+\[
+\pi(A)=\pi(B).
+\]
+\end{definition}
+
+\begin{definition}[Boundary equality]
+For a modulus or boundary $n$, define
+\[
+A =_{\bmod n} B
+\]
+if and only if
+\[
+\pi_{r,n}(A)=\pi_{r,n}(B).
+\]
+\end{definition}
+
+\begin{definition}[Constructive equality]
+Objects $A$ and $B$ are constructively equal, written
+\[
+A=_{\mathcal C}B,
+\]
+when they have the same reported value and the same relevant closure, boundary, and construction structure under the equivalence relation declared for the system.
+\end{definition}
+
+\begin{definition}[Causal equality]
+Objects $A$ and $B$ are causally equal, written
+\[
+A=_{\tau}B,
+\]
+when they have the same reported value, same constructive closure state, and same causal transition trace up to declared trace equivalence.
+\end{definition}
+
+These relations form a refinement hierarchy:
+\begin{equation}
+A=_{\tau}B\Rightarrow A=_{\mathcal C}B\Rightarrow A=_{\bmod n}B\Rightarrow A=_{\pi}B,
+\end{equation}
+but the reverse implications do not hold in general.
+
+\section{Modulus as Boundary Projection}
+
+Ordinary modular arithmetic writes
+\[
+a\bmod n=r.
+\]
+PCA instead begins with the full boundary decomposition
+\begin{equation}
+a=qn+r,
+\label{eq:quotient-lane}
+\end{equation}
+where $r$ is the visible residue and $q$ is the quotient transport lane.
+
+\begin{definition}[Constructive modulus projection]
+The constructive modulus projection is
+\[
+\Pi_n(a)=(q,r),
+\]
+where
+\[
+q=\left\lfloor \frac{a}{n}\right\rfloor,
+\qquad
+r=a-qn.
+\]
+The ordinary modular residue is the secondary projection
+\[
+\pi_{r,n}(a)=r.
+\]
+\end{definition}
+
+\begin{principle}[Quotient-lane preservation]
+A modular reduction is not constructively complete unless the quotient lane $q$ is either preserved, bounded, or explicitly declared irrelevant.
+\end{principle}
+
+This principle is useful in modular computation. For example, in SHA-256-style word arithmetic a reduced 32-bit sum may be written as
+\[
+\mathrm{raw}=r+q2^{32}.
+\]
+If the raw sum contains only a small number of 32-bit terms, then the quotient lane $q$ is sharply bounded. This converts a final remainder condition into a reverse constraint rather than an unconstrained avalanche \cite{fredrickson2026sha}.
+
+\begin{example}[Same residue, different quotient lane]
+Let $n=7$. Then
+\[
+3=0\cdot 7+3,
+\]
+\[
+10=1\cdot 7+3,
+\]
+\[
+17=2\cdot 7+3,
+\]
+\[
+24=3\cdot 7+3.
+\]
+Therefore
+\[
+3\equiv 10\equiv 17\equiv 24\pmod 7,
+\]
+but
+\[
+\Pi_7(3)=(0,3),\quad
+\Pi_7(10)=(1,3),\quad
+\Pi_7(17)=(2,3),\quad
+\Pi_7(24)=(3,3).
+\]
+Thus they are residue-equal but not constructively identical as boundary events.
+\end{example}
+
+\section{Modular Inversion as Closure Repair}
+
+Ordinary modular inversion defines $x=a^{-1}\bmod n$ by
+\[
+ax\equiv 1\pmod n.
+\]
+PCA writes the full event as
+\begin{equation}
+ax=1+kn.
+\label{eq:inverse-closure}
+\end{equation}
+The inverse is therefore a closure-restoring partner, not merely a scalar quotient.
+
+\begin{definition}[Closure-restoring inverse]
+Let $a$ be a boundary-admissible object under modulus $n$. A closure-restoring inverse is an object $x$ such that
+\[
+\Pi_n(a\star x)=(k,1)
+\]
+for some quotient lane $k$, where $\star$ is the declared constructive product. We write
+\[
+x=\Inv_n(a).
+\]
+\end{definition}
+
+\begin{example}[Inversion modulo 7]
+Modulo $7$,
+\[
+3^{-1}\equiv 5
+\]
+because
+\[
+3\cdot 5=15=2\cdot 7+1.
+\]
+Thus
+\[
+\Pi_7(15)=(2,1).
+\]
+Similarly,
+\[
+2^{-1}\equiv 4
+\]
+because
+\[
+2\cdot 4=8=1\cdot 7+1,
+\]
+so
+\[
+\Pi_7(8)=(1,1).
+\]
+Both inversions report residue $1$, but they are not the same closure event:
+\[
+(2,1)\neq(1,1).
+\]
+\end{example}
+
+At the implementation level, inversion is also not merely syntactic reversal. NAND-time analysis of elliptic-curve arithmetic treats modular inversion as a fourth-order or higher causal process because the iteration length and internal arithmetic depend on higher-order causal-time structure \cite{fredrickson2025nand}.
+
+\section{Reclassifying Powers, Squares, Cubes, and Hypercubes}
+
+Ordinary coordinate algebra often identifies powers with Cartesian shapes:
+\[
+x^2\leftrightarrow \text{square},\qquad x^3\leftrightarrow \text{cube}.
+\]
+Primitive measure reclassifies this. The square and cube are coordinate reporting frames, not minimal finite constructive closures. The primitive two-dimensional closure is triangular, and the primitive three-dimensional closure is tetrahedral \cite{fredrickson2026primitive}.
+
+\begin{definition}[Coordinate power]
+A coordinate power is the ordinary symbolic expression
+\[
+x^n_{\rm coord}=\underbrace{x\cdot x\cdots x}_{n\text{ times}},
+\]
+interpreted inside a chosen coordinate grammar.
+\end{definition}
+
+\begin{definition}[Constructive closure power]
+A constructive closure power $x^n_{\mathcal C}$ denotes an $n$th-order closure operation in the constructive basis declared for the system. It is not automatically Cartesian.
+\end{definition}
+
+Thus, generally,
+\begin{equation}
+x^n_{\rm coord}\neq x^n_{\mathcal C}
+\end{equation}
+unless a projection or equivalence map has been explicitly declared.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lll}
+\toprule
+Object & Coordinate reading & Constructive reading \\
+\midrule
+$x^1$ & length or scalar extension & direct extension relation \\
+$x^2$ & square area & second-order closure; triangular basis in 2D \\
+$x^3$ & cube volume & third-order closure; tetrahedral basis in 3D \\
+$x^4$ & hypercube coordinate measure & recurrence/state-through-closure layer \\
+\bottomrule
+\end{tabular}
+\caption{Initial reclassification of powers under PCA.}
+\end{table}
+
+\section{Gates as Causal Impulse Transformations}
+
+A Boolean NAND gate is usually defined by the truth table
+\[
+\NAND(a,b)=\neg(a\land b).
+\]
+This is a projection-level statement. In a physical or constructive model, the inputs are not merely values but weighted impulses, routed transitions, and state changes.
+
+\begin{definition}[Positional impulse]
+A positional bit impulse is denoted
+\[
+1_i:=2^i.
+\]
+Although all $1_i$ project to Boolean value $1$, they are distinct constructive impulses when $i\neq j$.
+\end{definition}
+
+\begin{definition}[Constructive gate]
+A constructive gate is a map of the form
+\[
+G:(\mathcal I_i,\mathcal I_j)\to (\mathcal I_k,\Delta T,\partial R,\Omega),
+\]
+where $\mathcal I_i$ and $\mathcal I_j$ are input impulse objects, $\mathcal I_k$ is the output impulse object, $\Delta T$ is transition cost, $\partial R$ is boundary residue, and $\Omega$ is route or orientation state.
+\end{definition}
+
+The Boolean truth table is then
+\[
+\pi_{\rm bit}(G(\mathcal I_i,\mathcal I_j)).
+\]
+It need not determine the full constructive gate event.
+
+\begin{example}[Same Boolean output, different causal gate event]
+Both
+\[
+\NAND(1_2,1_5)
+\]
+and
+\[
+\NAND(1_3,1_4)
+\]
+may project to Boolean output $0$. However, they have different positional impulse weights, different route interactions, and potentially different transition costs. Therefore
+\[
+\pi_{\rm bit}(G_1)=\pi_{\rm bit}(G_2)=0
+\]
+does not imply
+\[
+G_1=_{\tau}G_2.
+\]
+\end{example}
+
+This is consistent with NAND-time analysis in which digital operations are reduced to NAND transitions and their causal costs. Addition, multiplication, field multiplication, and modular inversion occupy increasingly higher causal orders \cite{fredrickson2025nand}.
+
+\section{Point Mathematics as Projection}
+
+A point is a powerful coordinate report, but not a positive-measure primitive. Therefore PCA treats point mathematics as a projection layer unless an underlying constructive object has been specified.
+
+For elliptic-curve scalar multiplication, the standard report is
+\[
+Q=dG=(x_Q,y_Q).
+\]
+A constructive reading instead emphasizes the generator-indexed orbit
+\[
+d\mapsto dG\mapsto x_d,
+\]
+with $y_d$ acting as branch information rather than an independent causal coordinate. In the $x,d$ projection law, the $x$-coordinate sequence can be studied as a generator-seeded recurrence, and the inverse scalar problem can be reframed as phase recovery on a recurrence cycle \cite{fredrickson2026xprojection}.
+
+PCA therefore distinguishes
+\[
+P=(x,y)
+\]
+from the constructive orbit state whose projection is $P$.
+
+\section{Primitive Constructive Algebra: First Formal Object}
+
+We now state the minimal algebraic structure proposed in this draft.
+
+\begin{definition}[Primitive Constructive Algebra]
+A Primitive Constructive Algebra is a tuple
+\[
+\mathfrak A_{\rm PCA}=(\mathcal C,\Pi,\partial,\mu,\Omega,\tau,\star,\oplus,\mathcal E),
+\]
+where:
+\begin{itemize}
+\item $\mathcal C$ is a domain of constructive objects;
+\item $\Pi$ is a family of projections, including coordinate, modular, point, and Boolean projections;
+\item $\partial$ assigns boundaries;
+\item $\mu$ assigns constructive measure or contribution status;
+\item $\Omega$ assigns orientation, bivector, or route state;
+\item $\tau$ assigns causal transition trace;
+\item $\star$ is a closure-compatible product;
+\item $\oplus$ is constructive aggregation;
+\item $\mathcal E$ is a declared family of equivalence relations, including projection, boundary, constructive, and causal equality.
+\end{itemize}
+\end{definition}
+
+\begin{axiom}[Positive-measure closure]
+If $C\in\mathcal C$ is claimed to construct positive $n$-dimensional measure, then
+\[
+\mu_n(C)>0
+\]
+and $C$ must contain or be reducible to an $n$-dimensional closure primitive.
+\end{axiom}
+
+\begin{axiom}[Boundary residue]
+A failed or incomplete constructive product is not automatically zero or noise. It may return a boundary residue:
+\[
+A\star B=\partial R.
+\]
+\end{axiom}
+
+\begin{axiom}[Partiality of closure product]
+The closure product $\star$ need not be total. It may be defined only for closure-compatible objects:
+\[
+A\star B=
+\begin{cases}
+C, & \text{closed constructive product},\\
+\partial R, & \text{boundary residue},\\
+\bot, & \text{no admissible closure}.
+\end{cases}
+\]
+\end{axiom}
+
+\section{First Theorems}
+
+\begin{theorem}[Projection-Collapse Law]
+Let $\pi:\mathcal C\to X$ be a non-injective reporting projection. Then there exist $A,B\in\mathcal C$ such that
+\[
+\pi(A)=\pi(B)
+\]
+but
+\[
+A\neq B.
+\]
+\end{theorem}
+
+\begin{proof}
+Since $\pi$ is not injective, by definition there exist distinct $A,B\in\mathcal C$ with the same image under $\pi$. Therefore $\pi(A)=\pi(B)$ while $A\neq B$ in $\mathcal C$.
+\end{proof}
+
+\begin{theorem}[Residue Equality Does Not Imply Constructive Boundary Equality]
+Let $n\geq 2$. If $a,b\in\mathbb Z$ satisfy
+\[
+a\equiv b\pmod n,
+\]
+then they have the same residue. However, if
+\[
+a=q_a n+r,
+\qquad
+b=q_b n+r,
+\]
+and $q_a\neq q_b$, then
+\[
+\Pi_n(a)\neq\Pi_n(b).
+\]
+\end{theorem}
+
+\begin{proof}
+The congruence implies equal residue $r$. The constructive boundary projection records both quotient and residue:
+\[
+\Pi_n(a)=(q_a,r),\qquad \Pi_n(b)=(q_b,r).
+\]
+If $q_a\neq q_b$, the ordered pairs are unequal.
+\end{proof}
+
+\begin{corollary}
+Ordinary modular equality is a quotient-lane collapse.
+\end{corollary}
+
+\section{Implications and Research Path}
+
+PCA suggests several research directions.
+
+\begin{enumerate}
+\item \textbf{Constructive modular arithmetic.} Retain quotient lanes and analyze modular systems as boundary transport systems.
+\item \textbf{Constructive gate algebra.} Rebuild Boolean operations as positional impulse transformations with timing and residue.
+\item \textbf{Constructive powers.} Replace automatic square/cube interpretation with closure-depth classification.
+\item \textbf{Point-to-orbit reclassification.} Treat coordinate points as reports of constructive recurrence or closure states.
+\item \textbf{Residual mathematics.} Treat failed products, timing leaks, and side-channel differences as structured boundary residues rather than noise.
+\end{enumerate}
+
+\section{Conclusion}
+
+Primitive Constructive Algebra begins from a simple but disruptive observation: the reported value is not necessarily the constructive object. The equation $\pi(A)=\pi(B)$ may certify only projection equality, not constructive identity. From this point, modular arithmetic becomes boundary projection with quotient transport lanes, modular inversion becomes closure repair, powers become closure-depth operations, gates become causal impulse transformations, and points become locators or orbit reports rather than positive-measure primitives.
+
+This draft provides only the first formal layer. The next stage is to develop worked algebras over small finite systems, then extend the framework to NAND gate networks, modular hash rounds, elliptic-curve recurrence projections, and simplex-native geometric computation.
+
+\begin{thebibliography}{9}
+
+\bibitem{fredrickson2026primitive}
+Joseph Fredrickson.
+\newblock \emph{The Primitive Measure Theorem: Constructive Measure and Minimal Simplex Closure}.
+\newblock Independent Researcher, revised June 11, 2026.
+
+\bibitem{fredrickson2026sha}
+Joseph Fredrickson.
+\newblock \emph{Reverse Remainder-Band Constraints in SHA-256}.
+\newblock Working manuscript, 2026.
+
+\bibitem{fredrickson2025nand}
+Joseph Fredrickson.
+\newblock \emph{Causal Reconstruction of secp256k1 Operations from NAND-Time}.
+\newblock Working manuscript, November 17, 2025.
+
+\bibitem{fredrickson2026xprojection}
+Joseph Fredrickson.
+\newblock \emph{The x,d Projection Law of Elliptic-Curve Scalar Orbits: Delayed Reduction, y-Elimination, and Phase Recovery in Generator-Seeded Recurrences}.
+\newblock Working technical manuscript, 2026.
+
+\bibitem{fredrickson2025cim}
+Joseph Fredrickson.
+\newblock \emph{The Causal Impedance Model: Unifying Gravitational and Quantum Phenomena via Interaction Resistance}.
+\newblock Working manuscript, 2025.
+
+\end{thebibliography}
+
+\end{document}

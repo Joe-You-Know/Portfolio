@@ -1,0 +1,171 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.70in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,microtype,longtable}
+\usepackage[colorlinks=true,urlcolor=blue]{hyperref}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\scrS}{\mathsf S}
+\title{The Enlarged Tangent--Secant Determinant\\and the Oriented Dyadic Partial-Block Correction}
+\author{Constructive integer quotient--remainder audit}
+\date{24 October 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For dyadic anchors $L=2^i$, $U=2L$, we calculate the true point-addition determinant at the composite measuring boundaries $M_k=2^kp$, rather than dividing a point producer computed only at $p$. We cross-cancel two oriented secant determinants, derive their complete adjacent-boundary quotient carries, and ask whether a measured determinant quotient identifies or bounds the partial-block quotient for an unknown position $d=L+a$. The direct quotient equality fails on every tested regular sample. Nevertheless the enlarged determinant supplies an exact \emph{public one-step correction}: its point target, compared with the next public lift, yields the oriented producer increment and an exact quotient--remainder transport. The initial oriented quotient is not determined by this increment. Eight small-curve families and a top-level secp256k1 check are included.
+\end{abstract}
+
+\section{Anchors and admissible public data}
+Let $E:y^2=x^3+7$ over a prime field of odd characteristic, let $G$ have odd order $n$, and let $P=[d]G$ be supplied. For a specified dyadic band choose
+\[
+L=2^i,\quad U=2L<n,\quad R=P-[L]G,\quad S=[U]G-P,
+\quad R+S=[L]G.
+\]
+For checking the claimed interval only, write $d=L+a$ with $0\le a\le L$. The integer $a$ is \emph{not} an input of any determinant computation. The interval gives two oriented distances $a,L-a$, and every tested lifting rule must preserve their fixed sum.
+
+At precision $k=i+2$, the literal measuring boundary is $M_k=p2^k=4Lp$. The smooth $2$-power component of the curve is represented in the infinity chart by the even parameter $t$ and the integral equation
+\[
+ w=t^3+7w^3,\qquad (X:Y:Z)=(1-7w^2:-(1-7w^2):t).
+\]
+Let $\scrS_k(Q)$ be an \emph{explicit public section} of an original field point $Q$. In our two controls its infinity parameter is
+\[
+ t_k(Q)=2+4x_Q\quad\text{or}\quad t_k(Q)=2+4x_Q+4y_Q,
+\]
+with canonical remainder in $[0,2^k)$. The point at infinity uses $t_k(O)=0$. The field coordinate and the auxiliary infinity-chart coordinate are combined by an exact CRT equation; they are not asserted to be the unique enlarged lift of $Q$.
+
+Write $g_k=\scrS_k(G)$, $A_k=[L]g_k$, $B_k=[2L]g_k$, and define the publicly computable co-moving auxiliary states
+\[
+ r_k=\scrS_k(P)-A_k,\qquad s_k=B_k-\scrS_k(P),\qquad
+ r_k+s_k=[L]g_k.
+\]
+The original field components are $R,S$ above. In particular \emph{the known anchors} are orbit-attached to the known scalar-one seed; no hidden $d$ is used. Replacing these known anchor lifts by $\scrS_k([L]G)$ and $\scrS_k([U]G)$ changes the producers by explicit public anchor corrections, considered below.
+
+\section{The actual composite-boundary tangent--secant determinant}
+At the $p$-component, for two regular field points $Q=(x,y)$ and $H=(x',y')$, use the tangent numerator and denominator when $Q=H$ and the secant quantities otherwise:
+\[
+ (A_p,B_p)=\begin{cases}(3x^2,2y),&Q=H,\\(y'-y,x'-x),&Q\ne H.\end{cases}
+\]
+When $B_p$ is a unit, define $D_p=B_p^2$, $N_p=A_p^2-D_p(x+x')$. The ordinary chord equation implies $D_p x_{Q+H}=N_p$ in the prime-field component. The tangent is included as the repeated-point case.
+
+On the even-parameter infinity chart, let $w(t)$ denote the unique truncated integral solution of $w=t^3+7w^3$. Its divided-difference chord has integer coefficients
+\[
+ \lambda(t,u)=\frac{w(t)-w(u)}{t-u},\qquad
+ \nu=w(t)-\lambda t.
+\]
+Here the first expression denotes the \emph{integral polynomial divided difference}; no inverse of $t-u$ is taken. The exact formal group law is
+\[
+ t_{Q+H}=t+u+21\lambda^2\nu D_2^{-1},\quad
+ D_2=1+7\lambda^3,\quad
+ N_2=D_2(t+u)+21\lambda^2\nu.
+\]
+$D_2$ is odd, hence invertible at $2^k$. All computations occur at the chosen composite boundary. Join the two chord systems by canonical CRT representatives
+\[
+ D=\operatorname{CRT}(D_p,D_2),\quad
+ N=\operatorname{CRT}(N_p,N_2),\quad
+ X=\operatorname{CRT}(x_{Q+H},t_{Q+H}),
+\]
+with $0\le D,N,X<M_k$. They satisfy the exact integer quotient equation
+\begin{equation}\boxed{DX-N=M_k q_{Q,H}.}\tag{1}\end{equation}
+The mixed $x/t$ coordinate $X$ is an intentionally specified pair of smooth local arithmetic charts, not a globally single affine $x$ coordinate. In particular (1) is a genuine componentwise tangent--secant witness \emph{at $M_k$}, not a prime-field producer subsequently divided by $M_k$.
+
+Apply (1) to the lower oriented addition $R+G$, upper oriented subtraction $S-G$, and scalar-one tangent $G+G$. Each is public, apart from separately flagged field identity/opposite-point charts. Let their records be $(D_-,N_-,X_-,q_-)$ and $(D_+,N_+,X_+,q_+)$. Then the determinant cross-cancellation is
+\begin{equation}
+\boxed{D_-D_+(X_--X_+)-D_+N_-+D_-N_+=M_k(D_+q_- -D_-q_+).}\tag{2}
+\end{equation}
+No $a$ occurs on either side. The opposite shifts preserve $R+S=[L]G$ exactly.
+
+\begin{proposition}[Adjacent-boundary integer carry]
+Suppose the compatible canonical records at $M$ and $2M$ obey
+\[
+ D'=D+Me_D,\quad N'=N+Me_N,\quad X'=X+Me_X,
+ \qquad e_D,e_N,e_X\in\{0,1\}.
+\]
+Then the actual chord quotient obeys
+\begin{equation}\boxed{2q'=q+D e_X+X e_D-e_N+M e_D e_X.}\tag{3}\end{equation}
+\end{proposition}
+\begin{proof}
+Expand $D'X'-N'$ and compare the integer equalities $DX-N=Mq$ and $D'X'-N'=2Mq'$. There is no dropped carry or approximate division.
+\end{proof}
+
+\section{The oriented partial quotient and its exact public bound}
+The maximal-order chosen scalar-one auxiliary point has order $T=2^{k-1}=2L$. Write the integer generator phases of the known orbit-attached lower anchor and public section as $\alpha=L$ and $\rho(P)\in[0,T)$. Their oriented left and right producers in the $T$-QR frame are
+\begin{equation}
+\boxed{z_\leftarrow(a)=\alpha+a-\rho(P),\qquad
+ z_\rightarrow(a)=\rho(P)+L-a-\beta,\quad\beta=0,}
+\tag{4}
+\end{equation}
+where $z_\leftarrow+z_\rightarrow=\alpha+L-\beta$ is known. The original independently section-lifted anchor chart is recovered simply by replacing $\alpha=L$ by $\alpha_{\scrS}=\phi(\scrS_k([L]G))$ and $\beta=0$ by $\beta_{\scrS}=\phi(\scrS_k([2L]G))$; these are \emph{known} gauge shifts, not hidden source indices.
+
+Since $0\le a\le L$, the exact maximal and minimal \emph{permitted} oriented quotient values from public data alone are
+\begin{equation}
+\boxed{
+ \left\lfloor\frac{\alpha-\rho}{T}\right\rfloor
+ \le q_\leftarrow(a)\le
+ \left\lfloor\frac{\alpha+L-\rho}{T}\right\rfloor.
+}\tag{5}
+\end{equation}
+This bound is sharp \emph{for the interval arithmetic alone}: endpoint candidates attain both extrema. The chord quotient $q_-$ from (1) is a different integer producer. Neither (1)--(3) nor (5) supplies an equality $q_-=q_\leftarrow$ or a source-position-sensitive sharpening of (5).
+
+\section{Positive result: the determinant yields the oriented increment}
+Let $P^+=P+G$, and let $\rho^+=\phi(\scrS_k(P^+))$, using the same generator-phase coordinate. The lower chord in (1), evaluated in the $2$-power chart, supplies the actual co-moving point $r_k+g_k$ from its publicly computed $N_2,D_2$. Compare it with the public lifted successor:
+\[
+ r_k^+=\scrS_k(P^+)-[L]g_k,\qquad
+ C_k(P,G)=(r_k+g_k)-r_k^+.
+\]
+This is the \emph{public}, section-dependent addition correction. Its phase $c=\phi(C_k(P,G))$ belongs to $[0,T)$, and ordinary integer QR gives a signed wrapping quotient $h$ such that
+\begin{equation}
+\boxed{\rho(P)+1-\rho(P^+)=c+Th.}\tag{6}
+\end{equation}
+No source scalar is used to evaluate $c$ or $h$.
+
+\begin{proposition}[Oriented producer transport from the chord]
+For any hypothetical consecutive source positions $a$ and $a+1$,
+\begin{align}
+\boxed{z_\leftarrow(a+1;P^+)-z_\leftarrow(a;P)=c+Th,}\tag{7a}\\
+\boxed{z_\rightarrow(a+1;P^+)-z_\rightarrow(a;P)=-c-Th.}\tag{7b}
+\end{align}
+Let $z_\leftarrow=Tq+r$ and divide $r+c=Tj+r'$ with $0\le r'<T$. Then
+\begin{equation}\boxed{q_\leftarrow^+=q_\leftarrow+h+j,\qquad r_\leftarrow^+=r'.}\tag{8}\end{equation}
+The right oriented producer obeys the corresponding subtraction carry.
+\end{proposition}
+\begin{proof}
+Equation (7a) follows by subtracting the two definitions (4) for $a,a+1$ and substituting (6); (7b) has the opposite sign by the fixed-gap sum. Substituting the exact QR $z_\leftarrow=Tq+r$ into (7a), and dividing $r+c$ by $T$, proves (8). Every term $c,h$ is computed from public $P,P^+$ and the actual enlarged chord. The initial $q,r$ in (8) are still needed to determine their successors.
+\end{proof}
+
+\section{Reproducible measurements}
+Eight qday curve fixtures of subgroup sizes 17--24 bits were tested. For each, 27 regular known-source public points in its dyadic band were selected, including positions near both endpoints, midpoint transitions and seeded independent positions. Both public sections were tested. The scalar used to construct a fixture's $P$ appears \emph{only} in the checking columns and in evaluation of the true oriented $a$; no determinant or public correction consumes it. The straight secant field charts that fail at endpoints or opposite points are explicitly skipped rather than assigned an invented affine inverse.
+
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Audit & Result \\
+\midrule
+Regular composite-boundary measurements & $432$ \\
+Independent public points & $216$ \\
+Exact cross-level determinant carries (3) & $1296/1296$ \\
+Exact determinant/fixed-gap equalities (1),(2) & $432/432$ \\
+Oriented increment/carry checks (6)--(8) & $432/432$ \\
+Raw determinant quotient equal to left partial quotient & $0/432$ \\
+Equality with previous section-lifted anchor quotient & $0/432$ \\
+Public phase bound (5) fixes quotient independently of $a$ & $204/432$ \\
+Determinant-difference parity changed with public section & $111/216$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+For the 17-bit curve $p=65647,n=65173$, the known $L=16384$ and audited source $d=16385$ yield, using section $2+4x$,
+\[
+ \alpha=16384,\qquad\rho=29829,\qquad
+ q_\leftarrow^{\mathrm{oracle}}=-1,\qquad
+ q_-=1933121574,\qquad q_+=1133721083.
+\]
+The very same public $P$, with the alternate section $2+4x+4y$, has $q_-=301916968$ and \emph{different} partial quotient $q_\leftarrow^{\mathrm{oracle}}=0$. Neither raw quotient identifies the oriented one. At the original section-lifted-anchor convention, the left partial quotient in the first section is $0$, again not $q_-$. The enormous scale difference is not by itself proof of impossibility for other normalized combinations, but disproves the proposed \emph{literal} equality in these instances.
+
+As a direct control for half-interval classification, for the $216$ first-section public inputs the agreement of the parity of $q_-$ with the true half is $102/216$; for the parity of $q_--q_+$ it is $108/216$. Thus neither parity was a reliable half-selector on these fixtures. Importantly, this is an exact finite falsification of those proposed rules, \emph{not} a claim that no other public determinant invariant can help.
+
+The largest independent check sets $L=2^{254}$ on secp256k1 and computes the co-moving actual secant at $M=2^{256}p$ and $2M=2^{257}p$. Both CRT component equations and the adjacent-boundary carry (3) pass with binary new layers $(e_D,e_N,e_X)=(0,1,0)$. This checks the exact enlarged determinant at the top dyadic scale but does not purport to compute the source phase there.
+
+\section{Status and next cancellable object}
+The actual enlarged tangent--secant determinant \emph{does} carry a nontrivial public quotient record and supplies the exact signed \emph{increment} of both oriented partial corrections. It does \emph{not}, in the tested direct forms, furnish their missing \emph{initial quotient}. The fixed-gap sum eliminates the unknown $a$ and therefore cannot restore it. The precise next target is an independent point-arithmetic boundary condition fixing one initial oriented correction, or a certified interval restriction on it, without evaluating $[a]G$ from guessed candidates. The current results do not prove a sub-square-root blind inversion.
+
+\paragraph{Reproduction.} Run \texttt{python audit.py} and \texttt{python secp\_top\_check.py}. The package retains complete integer determinant quotients, section comparisons, successor carries, exceptional cases and all previous cited local arithmetic dependencies. No enumeration of source positions is performed by the public determinant evaluator.
+\end{document}

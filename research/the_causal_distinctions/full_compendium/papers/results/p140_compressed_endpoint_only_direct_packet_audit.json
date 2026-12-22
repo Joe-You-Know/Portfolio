@@ -1,0 +1,329 @@
+{
+  "title": "Direct block packet from compressed endpoint decompositions only",
+  "compressed_endpoint_schema": {
+    "large_integers": [
+      "N",
+      "R0",
+      "Rplus",
+      "Rminus"
+    ],
+    "small_orientation": [
+      "sign(Q0)",
+      "sign(Qplus)",
+      "sign(Qminus)",
+      "pivot_index",
+      "pivot_sign"
+    ],
+    "large_integer_count": 4,
+    "full_six_vieta_large_integer_count": 12
+  },
+  "derivation": {
+    "Qi": "sheet_i * isqrt(Ri^2-4N)",
+    "edge_products": "(Ri+Qi)/2 and (Ri-Qi)/2 for the three opposite-edge branches",
+    "vertex_recovery": "recover one pivot square from exact edge-product quotient, apply stored pivot sign, then recover other vertices by exact edge quotients",
+    "six_vieta_faces": "rebuild from the recovered typed tetrahedron",
+    "block_packet": "QR_n(Phi(D_B)-Phi(D_A))"
+  },
+  "depths": [
+    0,
+    512,
+    1024,
+    2048,
+    4096,
+    8192,
+    16384,
+    32768,
+    65536,
+    131072,
+    262144,
+    524288,
+    1048576
+  ],
+  "compile_rows": [
+    {
+      "k": 0,
+      "decode_exact": true,
+      "big_integer_count": 4,
+      "sheet_trits": 3,
+      "pivot_index_bits": 2,
+      "pivot_sign_bits": 1,
+      "pivot": 0,
+      "tetra_bits": [
+        259,
+        255,
+        259,
+        254
+      ],
+      "N_bits": 1026,
+      "R_bits": [
+        515,
+        518,
+        515
+      ]
+    },
+    {
+      "k": 512,
+      "decode_exact": true,
+      "big_integer_count": 4,
+      "sheet_trits": 3,
+      "pivot_index_bits": 2,
+      "pivot_sign_bits": 1,
+      "pivot": 0,
+      "tetra_bits": [
+        258,
+        252,
+        258,
+        255
+      ],
+      "N_bits": 1021,
+      "R_bits": [
+        512,
+        515,
+        512
+      ]
+    },
+    {
+      "k": 1024,
+      "decode_exact": true,
+      "big_integer_count": 4,
+      "sheet_trits": 3,
+      "pivot_index_bits": 2,
+      "pivot_sign_bits": 1,
+      "pivot": 0,
+      "tetra_bits": [
+        256,
+        255,
+        256,
+        254
+      ],
+      "N_bits": 1020,
+      "R_bits": [
+        508,
+        511,
+        508
+      ]
+    },
+    {
+      "k": 2048,
+      "decode_exact": true,
+      "big_integer_count": 4,
+      "sheet_trits": 3,
+      "pivot_index_bits": 2,
+      "pivot_sign_bits": 1,
+      "pivot": 0,
+      "tetra_bits": [
+        259,
+        253,
+        259,
+        255
+      ],
+      "N_bits": 1024,
+      "R_bits": [
+        513,
+        517,
+        513
+      ]
+    },
+    {
+      "k": 4096,
+      "decode_exact": true,
+      "big_integer_count": 4,
+      "sheet_trits": 3,
+      "pivot_index_bits": 2,
+      "pivot_sign_bits": 1,
+      "pivot": 0,
+      "tetra_bits": [
+        255,
+        256,
+        257,
+        255
+      ],
+      "N_bits": 1022,
+      "R_bits": [
+        511,
+        511,
+        512
+      ]
+    },
+    {
+      "k": 8192,
+      "decode_exact": true,
+      "big_integer_count": 4,
+      "sheet_trits": 3,
+      "pivot_index_bits": 2,
+      "pivot_sign_bits": 1,
+      "pivot": 0,
+      "tetra_bits": [
+        259,
+        255,
+        259,
+        256
+      ],
+      "N_bits": 1027,
+      "R_bits": [
+        514,
+        517,
+        512
+      ]
+    },
+    {
+      "k": 16384,
+      "decode_exact": true,
+      "big_integer_count": 4,
+      "sheet_trits": 3,
+      "pivot_index_bits": 2,
+      "pivot_sign_bits": 1,
+      "pivot": 0,
+      "tetra_bits": [
+        255,
+        251,
+        254,
+        257
+      ],
+      "N_bits": 1016,
+      "R_bits": [
+        511,
+        509,
+        511
+      ]
+    },
+    {
+      "k": 32768,
+      "decode_exact": true,
+      "big_integer_count": 4,
+      "sheet_trits": 3,
+      "pivot_index_bits": 2,
+      "pivot_sign_bits": 1,
+      "pivot": 0,
+      "tetra_bits": [
+        260,
+        256,
+        260,
+        254
+      ],
+      "N_bits": 1029,
+      "R_bits": [
+        515,
+        519,
+        515
+      ]
+    },
+    {
+      "k": 65536,
+      "decode_exact": true,
+      "big_integer_count": 4,
+      "sheet_trits": 3,
+      "pivot_index_bits": 2,
+      "pivot_sign_bits": 1,
+      "pivot": 0,
+      "tetra_bits": [
+        257,
+        250,
+        257,
+        255
+      ],
+      "N_bits": 1018,
+      "R_bits": [
+        511,
+        514,
+        512
+      ]
+    },
+    {
+      "k": 131072,
+      "decode_exact": true,
+      "big_integer_count": 4,
+      "sheet_trits": 3,
+      "pivot_index_bits": 2,
+      "pivot_sign_bits": 1,
+      "pivot": 0,
+      "tetra_bits": [
+        259,
+        255,
+        259,
+        255
+      ],
+      "N_bits": 1026,
+      "R_bits": [
+        512,
+        518,
+        512
+      ]
+    },
+    {
+      "k": 262144,
+      "decode_exact": true,
+      "big_integer_count": 4,
+      "sheet_trits": 3,
+      "pivot_index_bits": 2,
+      "pivot_sign_bits": 1,
+      "pivot": 0,
+      "tetra_bits": [
+        257,
+        253,
+        251,
+        255
+      ],
+      "N_bits": 1014,
+      "R_bits": [
+        509,
+        505,
+        511
+      ]
+    },
+    {
+      "k": 524288,
+      "decode_exact": true,
+      "big_integer_count": 4,
+      "sheet_trits": 3,
+      "pivot_index_bits": 2,
+      "pivot_sign_bits": 1,
+      "pivot": 0,
+      "tetra_bits": [
+        258,
+        257,
+        259,
+        256
+      ],
+      "N_bits": 1027,
+      "R_bits": [
+        512,
+        516,
+        515
+      ]
+    },
+    {
+      "k": 1048576,
+      "decode_exact": true,
+      "big_integer_count": 4,
+      "sheet_trits": 3,
+      "pivot_index_bits": 2,
+      "pivot_sign_bits": 1,
+      "pivot": 0,
+      "tetra_bits": [
+        256,
+        256,
+        255,
+        254
+      ],
+      "N_bits": 1020,
+      "R_bits": [
+        511,
+        511,
+        511
+      ]
+    }
+  ],
+  "validation": {
+    "compressed_endpoint_decodes_all_exactly": true,
+    "endpoint_pairs_tested": 78,
+    "packet_mismatches_vs_full_endpoint_faces": 0,
+    "inverse_packet_failures": 0,
+    "cocycle_triples_tested": 286,
+    "cocycle_failures": 0,
+    "serialize_reload_pair_failures": 0
+  },
+  "construction_uses_full_EC_points_after_compilation": false,
+  "construction_uses_child_edges": false,
+  "construction_uses_block_length": false
+}

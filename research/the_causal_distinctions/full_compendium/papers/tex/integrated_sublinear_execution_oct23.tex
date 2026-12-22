@@ -1,0 +1,185 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.82in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,tabularx,longtable,microtype,xcolor,hyperref,mathrsfs}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\newcommand{\F}{\mathbb F}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\tO}{\widetilde O}
+\newcommand{\QR}{\operatorname{QR}}
+\newcommand{\Norm}{\operatorname{Norm}}
+\newcommand{\remn}{\operatorname{Rem}}
+\title{Integrated Execution of Factorized Complementary-Norm Coefficient States\\
+\large Fast Multipoint Normalizers, Full v47 Leaf/Correction Evaluation, Exact QR Accounting, and Exceptional-Chart Certification}
+\author{Causal Mathematics --- independent implementation audit}
+\date{October 23, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We implement the October 22--23 implicit coefficient-state proposal as a single reproducible calculation, rather than separately validating its algebraic components. The implementation retains a theorem-certified lazy doubling circuit; computes each next normalizer with a balanced baby/giant vertical-progression evaluator; uses balanced polynomial-pair products, Kronecker-packed multiplication, Newton power-series division, and product/remainder-tree multipoint evaluation; and evaluates the full v47 cross-scale correction with the two collapsed $B=1$ leaf progressions. Ordinary points, reflected sheets, zero-producing roots, the neutral-point pole, and cancellation-source certificates are tested in signed Laurent quotient--remainder (QR) states. Forty width-stage comparisons, fourteen isolated benchmark cases, 192 vertical Laurent charts, 161 full norm charts, 48 nonresidue coordinate queries, 18 larger charts, and six on-demand cancellation-family checks all pass in the retained records. A separate 17-bit witness replays 173,192 field reductions, 19,993 Euclidean quotient steps, and 2,196 packed digit extractions. The measured point-visit counts show clear square-root-like reduction, and implicit preparation uses less space than dense coefficient output. However, on this pure-Python implementation the full optimized evaluation has higher field QR traffic than direct traversal, and no unconditional sublinear \emph{bit-cost} or discrete-log inversion result follows.
+\end{abstract}
+
+\section{Precisely defined task and source equations}
+Fix $E_b:y^2=x^3+b$ over prime $\F_p$, generator $G$ of odd prime order $n$, and $F_m(X)=\prod_{j=1}^m(X-x_{[j]G})$. The coefficient-only manuscript and factorized circuit manuscript establish the identity, for $U_m=[m]G=(u_m,v_m)$,
+\begin{align}
+ t&=(X-u_m)^2,\quad s=u_mX(X+u_m)+2b,\quad W=s-2v_mY,\notag\\
+ H_m(X,Y)&=t^m F_m(W/t),\notag\\
+ \Norm(H_m)&=K_m(X-u_m)^{2m-1}F_{2m}(X),\label{eq:norm}\\
+ K_m&=-4v_m^2F_m'(u_m)^2\ne0.\notag
+\end{align}
+The polynomial $H_m$ is defined by homogeneous substitution; no inverse of $t$ occurs in the construction. The new state is an \emph{operator description}
+\begin{equation}
+ \boxed{\mathscr F_{2m}=\operatorname{ExactQuotient}
+  \bigl(\Norm(\operatorname{HomogSub}(\mathscr F_m)),K_m(X-u_m)^{2m-1}\bigr),}
+\end{equation}
+where ``ExactQuotient'' is a theorem-certified constructor, \emph{not} a constant-time division of an expanded polynomial. An update also retains $U_{2m}=2U_m$ and a nonzero $K_{2m}$. This is the same polynomial identity as coefficient-only doubling but without demanding its $2m+1$ dense coefficients.
+
+The fast normalizer in the v47 manuscript is
+\begin{equation}
+ \boxed{K_{2m}=-4v_{2m}^2\cV_{2m-1}(G,G;u_{2m})^2,\quad
+ \cV_N(P,Q;a)=\prod_{j=0}^{N-1}(x_{P+[j]Q}-a).}\label{eq:Kfast}
+\end{equation}
+Source bounds used for full cross-scale norm tests are $8L<n$; nonzero normalizers and distinct point inputs are checked before every inverse. No private query scalar is passed into the online preparation, evaluation, or exception finder. Test fixtures construct labelled $P=[d]G$ solely to supply independent truth.
+
+\section{Actual optimized multipoint engine}
+Write $N=mh+r$ with $m=\lceil\sqrt N\rceil$, $0\le r<m$. For babies $P_i=P+[i]Q=(a_i,b_i)$ and giant centers $R_k=[mk]Q=(X_k,Y_k)$, use
+\begin{equation}
+ L_i(X,Y)=Xa_i(X+a_i)+2b-2b_iY-a(X-a_i)^2.
+\end{equation}
+A balanced tree multiplies the quadratic-algebra pairs $L_i$ into $A_m(X)+YB_m(X)$ and the denominator
+$D_m(X)=\prod_i(X-a_i)^2$. On nonsingular giant charts, the whole block has the exact value
+\begin{equation}
+ \frac{A_m(X_k)+Y_kB_m(X_k)}{D_m(X_k)}.
+\end{equation}
+The implementation \emph{actually} computes all the regular giant values by a balanced product/remainder tree. Polynomial remainders use reversed-polynomial Newton-series inversion; sufficiently long polynomial products use exact carry-free Kronecker packing and built-in integer multiplication, with every extracted digit field-reduced by a retained QR cut. Short products use classical coefficient multiplication. The initial giant $R_0=\OO$, denominator coincidences, true point zeros, and neutral points are handled before evaluating rational denominators. Source-index matching uses a baby table and known giant shifts, and only affected blocks are rebuilt as direct signed factors. The ordinary and exceptional points use the same $\cV$ entry point.
+
+For every factor, the signed local pair $(\nu,u)$ is retained using $dt=dx/(2y)$ at finite points and $t_{\OO}=-x/y$ at the neutral point:
+\begin{center}
+\begin{tabular}{lrrl}\toprule
+Position $P+[j]Q$ & order $\nu$ & leading unit $u$ & typed event \\\midrule
+$A=(a,b)$ & $+1$ & $2b$ & plus \\
+$-A$ & $+1$ & $-2b$ & minus \\
+$\OO$ & $-2$ & $1$ & neutral/pole \\
+other finite point & $0$ & $x_{P+[j]Q}-a$ & ordinary \\\bottomrule
+\end{tabular}
+\end{center}
+Products add valuations and multiply \emph{nonzero} units. The source-index packet is preserved independently of net order, and negative powers invert only certified units. The negation pullback acts on the local parameter by $t\mapsto-t$. An initially detected unit-sign error at $P=\OO$ was corrected by multiplying the pulled-back $H(-P)$ unit by $(-1)^{\nu(H(-P))}$ before forming the norm. Afterwards the predicted monic leading unit at $\OO$ is exactly one across every tested width.
+
+\section{Full query evaluation: correction, leaves, and norm}
+For $L=2^d$ and $B=1$, the October 22 leaf cancellation supplies the two retained vertical progressions
+\begin{equation}
+ \prod_{k=0}^{L-1}H_1(P+[2k]G)=
+ \cV_L(P,[2]G;u_1)^2\cV_L(P+G,[2]G;u_1).
+\end{equation}
+With $M_\ell=2^\ell$, $N_\ell=L/(2M_\ell)$, $e_0=1$ and $e_\ell=2M_\ell+1$ for $\ell\ge1$, the \emph{actual executed} v47 correction is
+\begin{equation}
+ \boxed{R_{L,1}(P)=
+ \frac{(x_P-u_L)^{2L}\prod_{\ell=0}^{d-1}
+  \cV_{N_\ell}(P+[2M_\ell]G,[4M_\ell]G;u_{M_\ell})^{e_\ell}}
+ {\cV_{L/2}(P,[4]G;u_1)^2\prod_{\ell=0}^{d-1}K_{M_\ell}^{N_\ell}}.}\label{eq:R}
+\end{equation}
+Thus $H_L(P)=R_{L,1}(P)$ times the two leaf carriers, and
+\begin{equation}
+ \boxed{F_{2L}(x_P)=\frac{H_L(P)H_L(-P)}{K_L(x_P-u_L)^{2L-1}}.}\label{eq:full}
+\end{equation}
+Equations \eqref{eq:R}--\eqref{eq:full} are \emph{not} naively evaluated at zeros. Every multiplicative term first yields $(\nu,u,\mathcal I)$, after which signed orders and nonzero units compose. The already cancelled even-source families are retained in $O(\log L)$ symbolic records $(M,N,4M,M,2M,j\leftrightarrow2j)$. The optional audit recovers their exceptional indices by the same baby/giant matcher, explicitly records the positive/negative cancellation witnesses, and checks that both order and unit cancel to $(0,1)$.
+
+A separate point-only shortcut evaluates any $F_L(x_P)$ directly by
+\begin{equation}
+ F_L(x_P)=(-1)^L\cV_L(G,G;x_P).
+\end{equation}
+The query input is the public point (or an $x$ whose cubic value is a quadratic nonresidue); no scalar is used by this evaluator. At a field $x$ with no rational sheet, the scalar polynomial value is still obtained without fabricating a point. If a coordinate does have a rational sheet, the authentic public point is supplied to retain source-labelled zero information.
+
+\section{Audit protocol and exact correctness results}
+Every state was generated first using only the previously retained circuit state and known generator anchors. Independently generated dense coefficient products, direct orbit products, and direct signed Laurent factor traversals were then used as oracles. Every individual field inverse was preceded by a nonzero test. Results:
+\begin{center}\small
+\begin{tabularx}{\linewidth}{Xrr}\toprule
+Check & Executions & Failures \\\midrule
+Width-stage, integrated source-atom-free state and fast $F_L$ equality (deep suite) & 40 & 0 \\
+Isolated stage/fast-query/dense-query metered comparisons & 14 & 0 \\
+Direct vs fast $(\nu,u,\mathcal I)$ vertical charts & 192 & 0 \\
+Full v47 norm against independently calculated value/leading unit & 161 & 0 \\
+Arbitrary nonsquare cubic-coordinate reports, polynomial value & 48 & 0 \\
+Additional wide regular/root/neutral norm charts & 18 & 0 \\
+On-demand source cancellation descriptor checks & 6 & 0 \\\bottomrule
+\end{tabularx}
+\end{center}
+The controls comprise the supplied 17-, 18-, and 19-bit prime-order $x^3+7$ fixtures and secp256k1. The smaller-curve width audit reaches $L=4096$ with $8L<n$; secp256k1 reaches $L=1024$ for metered normalizer/evaluation paths. The signed full-correction test reaches $L=256$ on the 17-bit curve and $L=128$ on secp256k1. The complete norm checks include $P=\OO$, $P=\pm[L]G$, $P=\pm G$, and regular public inputs. At $P=\OO$, the Laurent result has order $-4L$ and unit $1$, matching a monic degree-$2L$ polynomial in a local coordinate with $x\sim t^{-2}$. At a simple source root $P$ it has order $+1$ and independent leading unit
+\begin{equation}
+ (2y_P)\prod_{j\ne k}(x_P-x_{[j]G}),
+\end{equation}
+where $k$ denotes the unique positive source-index root in the tested interval. This is a more discriminating check than merely confirming output zero.
+
+\paragraph{Replayable retained quotients and remainders.}
+A standalone 17-bit witness of a complete 1024-width preparation and fast public query records $173{,}192$ field QR decompositions, $19{,}993$ Euclidean divisions, and $2{,}196$ Kronecker extraction QR decompositions. Each row was re-read and verified as $z=qB+r$, $0\le r<B$ for its named divisor. This 6.14 MB text record can be streamed to disk; it is not counted as persistent circuit memory. A smaller 0.18 MB end-to-end Laurent witness checks $5{,}919$ field reductions and $2{,}349$ Euclidean divisions. The normal benchmark retains aggregated counters rather than this complete transient arithmetic record.
+
+\section{Metered field and group work}
+One \emph{single successor doubling edge} and one \emph{independent regular public query} are shown below. Each measured call includes certified field inversions and the multipoint engine's QR cuts. State preparation is incremental from a previously prepared $F_{L/2}$ circuit, while dense coefficient construction outputs a fresh full polynomial---the two have different output contracts. Query oracles traverse the explicit source orbit rather than using a dense preconstructed coefficient vector.
+\begin{center}\small
+\begin{tabular}{lrrrrrr}\toprule
+Curve & $L$ & Edge point & Edge QR & Query point & Query QR & Dense-orbit QR \\\midrule
+17-bit & 64 & 199 & 9,263 & 65 & 5,074 & 898 \\
+17-bit & 256 & 434 & 38,506 & 124 & 18,942 & 3,586 \\
+17-bit & 1024 & 888 & 116,458 & 239 & 42,159 & 14,338 \\
+17-bit & 4096 & 1,780 & 291,302 & 466 & 95,973 & 57,346 \\
+secp256k1 & 256 & 434 & 38,506 & 124 & 18,942 & 3,586 \\
+secp256k1 & 1024 & 888 & 116,458 & 239 & 42,159 & 14,338 \\\bottomrule
+\end{tabular}
+\end{center}
+The point reduction on the 17-bit system from $L=256$ to $L=4096$ follows the expected square-root scaling closely: $434\to888\to1780$ across successive fourfold widths for one normalizer edge. The field QR traffic grows appreciably faster because it includes polynomial arithmetic, multipoint remainder trees, and inverse certificates. These numeric results \emph{do not} show uniformly cheaper field arithmetic than a direct traversal.
+
+\begin{center}\small
+\begin{tabular}{llrrrr}\toprule
+Curve & $L$ & Lazy edge (s) & Dense state (s) & Fast query (s) & Direct orbit (s) \\\midrule
+17-bit & 256 & 0.052 & 0.022 & 0.025 & 0.005 \\
+17-bit & 1024 & 0.167 & 0.106 & 0.059 & 0.020 \\
+17-bit & 4096 & 0.399 & 0.614 & 0.134 & 0.115 \\
+secp256k1 & 256 & 0.090 & 0.076 & 0.040 & 0.027 \\
+secp256k1 & 1024 & 0.272 & 0.722 & 0.108 & 0.101 \\\bottomrule
+\end{tabular}
+\end{center}
+These are particular raw Python timing samples, not a controlled cross-machine performance theorem. For more stable queries, seven repeated regular-target evaluations gave 17-bit $L=4096$ median times $0.1321$ s (fast) versus $0.0874$ s (direct); secp256k1 $L=1024$ gave $0.1118$ s (fast) versus $0.1124$ s (direct). The latter are effectively tied at this measurement resolution. Dense coefficient Horner queries are extremely cheap \emph{after} their entire coefficient array is prepared; this is relevant for repeated queries.
+
+\section{Bit accounting, QR source cost, and peak memory}
+The raw JSON separates scalar field multiplications, field adds/subtractions, nonzero inversions, extended-Euclid quotient steps, field QR cuts, multipoint operations, polynomial products, wide packed integer multiplication operands, and shift/extraction copies. Because CPython performs built-in big integer products and divisions, their internal bit-operation counts are not observable in this audit. As a transparent \emph{modelled} upper-work proxy, the script accumulates
+\begin{align}
+ B_{\rm mul}^{\rm school}&=\sum_{\rm executed\ products}(\text{operand bits}_1)(\text{operand bits}_2),\notag\\
+ B_{\rm QR}^{\rm school}&=\sum_{z=qB+r}(\text{divisor bits})\max(1,\text{dividend bits}-\text{divisor bits}+1),\notag\\
+ B_{\rm aggregate}&=B_{\rm mul}^{\rm school}+B_{\rm QR}^{\rm school}
+ +B_{\rm add}+B_{\rm packed\ shifts}.
+\end{align}
+These are comparative bit-work \emph{proxies}, not exact measured bit instructions or proven bounds for all Python object allocations and packing construction. A separate $t\log t\log\log t$ multiplication-size proxy is also retained. Actual elapsed time is the empirical end-to-end check.
+\begin{center}\small
+\begin{tabular}{llrrr}\toprule
+Curve & Width/operation & Wide products & Estimated bit-work & Peak multiplication operand \\
+ & & (count) & (million proxy units) & (bits) \\\midrule
+17-bit & $4096$ lazy edge & 83 & 341.1 & 2,897 \\
+17-bit & $4096$ fast query & 46 & 211.5 & 2,854 \\
+17-bit & $4096$ dense state & 127 & 19,278.6 & 98,305 \\
+17-bit & $4096$ direct query & 0 & 10.4 & 17 \\
+secp256k1 & $1024$ lazy edge & 17 & 10,575.7 & 18,456 \\
+secp256k1 & $1024$ fast query & 17 & 6,816.1 & 17,936 \\
+secp256k1 & $1024$ dense state & 31 & 142,494.4 & 268,289 \\
+secp256k1 & $1024$ direct query & 0 & 657.0 & 256 \\\bottomrule
+\end{tabular}
+\end{center}
+Under separate \texttt{tracemalloc} runs the $L=4096$ 17-bit fast query peaked at $101{,}760$ traced bytes, versus $1{,}005{,}145$ for dense coefficient construction. The secp256k1 $L=1024$ comparison was $96{,}060$ versus $637{,}820$ traced bytes. The tracemalloc-instrumented runtimes should not be compared with uninstrumented timing tables. The symbolic high-level circuit has $O(\log L)$ permanent nodes (each retaining constant many field/group words), while the polynomial working trees require transient storage. A full streamed QR proof transcript is separately unbounded in the number of executed operations.
+
+\section{Verdict and reproducible boundary}
+\textbf{Established by the integrated implementation:} (i) one successor normalized factorized state can be created without visiting the $m$ old source atoms or materializing $F_{2m}$ coefficients; (ii) its fast normalizer uses a real batched polynomial/multipoint engine rather than a quadratic Horner surrogate; (iii) the complete v47 correction and collapsed two-progression leaves can be evaluated from public inputs; (iv) the neutral, root and source-cancellation charts preserve valuations and source-index witnesses; and (v) observed point visits scale sublinearly in the width on the tested fixtures. This closes the \emph{implementation} gate left by the October 23 addendum.
+
+\textbf{Not established:} an unconditional sublinear bit bound for the particular Python code; a universal runtime win over direct elliptic-point traversal; sublinear time to explicitly emit all $2m+1$ coefficients; independence from the exceptional-source cardinality hypotheses; or any scalar-blind discrete-log inversion algorithm. The conditional $\tO(\sqrt L)$ arithmetic model is consistent with the measured point counts and the tree organization, but the full bit-accounting proxies still favor direct traversal for an isolated coordinate query. The practical choice depends on whether the requested output is a re-usable implicit \emph{state}, a one-off coordinate value, or a dense array for many queries.
+
+\paragraph{Repeatable commands.} Extract the research archive with \texttt{curves\_qday.json} next to the \texttt{integrated\_oct23} directory and run on Windows with \texttt{py}:\newline
+\texttt{py integrated\_oct23/integrated\_fast\_circuit.py --deep}\newline
+\texttt{py integrated\_oct23/benchmark\_and\_exception\_audit.py}\newline
+\texttt{py integrated\_oct23/extended\_validation.py}\newline
+\texttt{py integrated\_oct23/generate\_packed\_witness.py}\newline
+\texttt{py integrated\_oct23/repeated\_timing.py}
+
+The execution host was Linux x86-64, CPython 3.13.5, AMD EPYC virtual CPU. Source papers: \emph{Coefficient-Only Complementary-Norm Doubling} (October 22); \emph{Factorized Complementary-Norm Circuits} (October 22); \emph{Complementary-Norm Doubling v47}; and \emph{Fast Normalizer Factorized-State Addendum} (October 23). Recorded source and output JSON files, two QR witnesses, and isolated benchmark runs are bundled with this manuscript.
+\end{document}

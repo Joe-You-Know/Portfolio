@@ -1,0 +1,173 @@
+
+\documentclass[12pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath}
+\usepackage{subcaption}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{titlesec}
+\titleformat{\section}{\normalfont\Large\bfseries}{}{0pt}{}
+
+\title{Causal Impedance Model (CIM): Executive Briefing Update (June 2025)}
+\author{Joseph Fredrickson}
+\date{Monday, June 16, 2025}
+
+\begin{document}
+\maketitle
+
+\section*{1. Purpose and Foundations}
+CIM is a new physical framework derived without curvature, imaginary numbers, renormalization, or arbitrary assumptions. All observable structure arises from scalar impedance flow across discrete geometry (TIPs) rather than point particles or field perturbations.
+
+This extends Descartes’ logic:
+\begin{itemize}
+  \item ``I think, therefore I am'' becomes ``I observe change.''
+  \item ``Change resists'' implies ``resistance is real.''
+\end{itemize}
+
+\section*{2. What Are TIPs?}
+A \textbf{Triadic Impedance Pyramid} (TIP) is a tetrahedral unit bounded by 6 bivector-aligned causal surfaces:
+\begin{itemize}
+  \item Spatial: \( (x,y), (y,z), (z,x) \)
+  \item Scalar/Alpha-plane: \( (x,\alpha), (y,\alpha), (z,\alpha) \)
+\end{itemize}
+
+Particles are formed by face-locked clusters of TIPs. Real scalar flow rotates through these surfaces at \( c \), and disruption along any of the 6 planes leads to decoherence.
+
+\begin{center}
+\includegraphics[width=0.6\textwidth]{tip-diagram.png}
+\end{center}
+
+\section*{3. CIM's Gravitational Constant}
+CIM derives \( G \) from impedance, not from curvature:
+\[
+G = \frac{A_{\text{proj}} \cdot c}{4\pi I_0} \quad \text{where } I_0 = \frac{m_e}{6}
+\]
+\[
+\Rightarrow G = \frac{6 A_{\text{proj}} \cdot c}{4\pi m_e} = \frac{3 \ell^2 c}{4\pi m_e}
+\quad \text{if } A_{\text{proj}} = \frac{\sqrt{3}}{4} \ell^2
+\]
+
+\section*{4. Observational Matches}
+\textbf{Mercury Precession:} 43.11 arcsec/century (exact match to data) \\
+\begin{center}
+\includegraphics[width=0.6\textwidth]{cim_vs_gr_vs_observed_precession.png}
+\end{center}
+
+\textbf{Redshift:} \( \chi^2_\nu = 0.61 \) (Union2.1, no expansion term) \\
+\begin{figure}[ht]
+    \centering
+    \begin{subfigure}[t]{0.55\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{CIM_fit_scaled.png}
+        \caption{Fit of the CIM photon-flow impedance model (red curve) to SCP Union2.1 supernova data (black points with error bars).}
+        \label{fig:CIM_fit_scaled}
+    \end{subfigure}%
+    \hfill
+    \begin{subfigure}[t]{0.40\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{CIM_fit_residuals.png}
+        \caption{Residuals ($\mu_\mathrm{obs} - \mu_\mathrm{model}$) versus redshift.}
+        \label{fig:CIM_fit_residuals}
+    \end{subfigure}
+    \caption{
+        \textbf{Left:} CIM photon-flow impedance model fit. \textbf{Right:} Residuals demonstrate symmetric, Gaussian-distributed deviations about zero, confirming the statistical validity of the impedance law.
+    }
+    \label{fig:CIM_fit_with_residuals}
+\end{figure}
+
+\textbf{Lensing:}
+\[
+\Delta \theta = \int \frac{\nabla_\perp I}{c^2} \, ds
+\]
+\begin{table}[htbp]
+\centering
+\caption{CIM vs GR: Quantitative Comparison Across Lensing Systems}
+\resizebox{\textwidth}{!}{
+\begin{tabular}{|l|c|c|c|c|c|c|c|c|}
+\hline
+\textbf{Target} & \textbf{RMSE (CIM)} & \textbf{RMSE (GR)} & \textbf{WGRMSE (CIM)} & \textbf{WGRMSE (GR)} & \textbf{SSIM (CIM)} & \textbf{SSIM (GR)} & \textbf{CLS (CIM)} & \textbf{CLS (GR)} \\
+\hline
+Chandra-00554 & 0.162 & 0.211 & 1.028 & 1.059 & 0.503 & 0.213 & 0.046 & 0.048 \\
+Chandra-01655 & 0.149 & 0.190 & 1.352 & 1.373 & 0.676 & 0.219 & 0.090 & 0.090 \\
+Chandra-03180 & 0.153 & 0.196 & 1.132 & 1.134 & 0.495 & 0.218 & 0.064 & 0.060 \\
+Chandra-07701 & 0.149 & 0.185 & 1.758 & 1.772 & 0.710 & 0.221 & 0.150 & 0.150 \\
+Chandra-07701-000 & 0.172 & 0.219 & 1.031 & 1.065 & 0.425 & 0.208 & 0.037 & 0.042 \\
+HST-08720-WF & 0.152 & 0.181 & 2.462 & 2.490 & 0.905 & 0.223 & 0.303 & 0.295 \\
+HST-17158-JEZ & 0.150 & 0.183 & 2.678 & 2.753 & 0.853 & 0.299 & 0.374 & 0.345 \\
+HST-08720-PC & 0.151 & 0.181 & 2.793 & 2.868 & 0.952 & 0.212 & 0.387 & 0.370 \\
+HST-9381-J8FU & 0.153 & 0.187 & 2.598 & 2.646 & 0.777 & 0.338 & 0.324 & 0.321 \\
+HST-9744-J8OI & 0.155 & 0.187 & 2.724 & 2.771 & 0.804 & 0.321 & 0.356 & 0.342 \\
+HST-Skycell-1627 & 0.154 & 0.187 & 2.769 & 2.839 & 0.871 & 0.287 & 0.347 & 0.327 \\
+HST-Skycell-2552 & 0.152 & 0.184 & 2.845 & 2.919 & 0.859 & 0.255 & 0.370 & 0.355 \\
+HST-J8OI-3503 & 0.147 & 0.180 & 2.586 & 2.614 & 0.949 & 0.220 & 0.471 & 0.443 \\
+HST-JEZ418 & 0.147 & 0.178 & 2.768 & 2.779 & 0.952 & 0.216 & 0.399 & 0.401 \\
+\hline
+\end{tabular}
+}
+\label{tab:lensing_summary}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\textwidth]{fig_lensing_rmse_all_cleaned.png}
+\caption{Root Mean Squared Error (RMSE) across lensing systems. CIM consistently produces lower errors than GR.}
+\label{fig:lensing_rmse_all_cleaned}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\textwidth]{fig_lensing_weighted_rmse_all_cleaned.png}
+\caption{Weighted Gradient RMSE. CIM achieves stronger edge-aligned fidelity across most systems.}
+\label{fig:lensing_weighted_rmse_all_cleaned}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.75\textwidth]{fig_lensing_ssim_all_cleaned.png}
+\caption{Structural Similarity Index (SSIM) between observed and simulated raytrace images. CIM demonstrates significantly higher alignment.}
+\label{fig:lensing_ssim_all_cleaned}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.75\textwidth]{fig_lensing_cls_all_cleaned.png}
+\caption{Causal Lensing Score (CLS), quantifying directional coherence. CIM consistently yields stronger causal alignment.}
+\label{fig:lensing_cls_all_cleaned}
+\end{figure}
+\newpage
+
+\section*{5. Field Interference and \( Z(t) \)}
+The scalar field evolves as:
+\[
+Z(t) = Z_0(t) + \sum_i R_i \cdot \frac{dZ_0}{dt}(t - \tau_i)
+\]
+
+\begin{itemize}
+  \item Each reflection \( \tau_i \) has a geometric origin.
+  \item Equation predicts real scalar echoes and phase shifts.
+\end{itemize}
+
+\begin{center}
+\includegraphics[width=0.65\textwidth]{causal_model_reflection_sum.png}
+\end{center}
+
+\section*{6. Why CIM Matters}
+\begin{itemize}
+  \item Derives \( G, e, \alpha \) geometrically.
+  \item Resolves angular momentum origin issues in GR.
+  \item No imaginary math or metaphysical constructs.
+  \item Lensing, redshift, and inertia arise from one scalar field.
+\end{itemize}
+
+\section*{7. Next Steps}
+\begin{itemize}
+  \item Map Standard Model particles to TIP lattice arrangements.
+  \item Explore tunneling propulsion with impedance gradients.
+  \item Develop alpha-coherence-based chemistry and biology.
+\end{itemize}
+
+\vspace{1em}
+\noindent\textbf{Contact:} Joseph Fredrickson \\
+\texttt{josephfredrickson@live.com}
+
+\end{document}

@@ -1,0 +1,345 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,mathtools,microtype}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\usepackage{amsthm}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{observation}[theorem]{Computational Observation}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{Complete QR Atlas for Scalar Transport}
+\fancyhead[R]{Causal Mathematics}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\headheight}{14pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em}
+\setcounter{page}{32}
+\setcounter{section}{13}
+\setcounter{subsection}{1}
+\begin{document}
+
+The scalar recursion invokes the half resolver at most $b$ times. Hence
+\[
+\boxed{T_{\rm recover}(b)=O\!\left(b^2M(b)\log b\right)} \tag{57b}
+\]
+is a conservative bound that does not assume the empirical constant join depths. With schoolbook multiplication this is $O(b^4\log b)$, and therefore
+\[
+\boxed{T_{\rm recover}(n)=\operatorname{polylog}(n)=o(\sqrt n).} \tag{57c}
+\]
+When the observed depth-$4/6$ acceleration applies, the paired Euclidean work collapses to a constant number of local joins. Those constants are performance refinements; (57b) is the algebraic-completeness bound.
+
+\subsection{Fast step}
+For the previously closed fixed-depth fast path, the measured average arithmetic was approximately
+\[
+\boxed{13M+6A+4D_{\rm exact}+4.09QR}
+\]
+plus a small constant number of comparisons/dispatches, giving roughly thirty high-level primitives per fast transition. The QR component combines the instruction-relative phase transducer and the short Diophantine inversion. The precise count of an adaptive-depth implementation can vary by chart and by whether cached Bezout data are precomputed for the small instruction alphabet.
+
+\subsection{Legacy ordinary step}
+For comparison with the earlier two-chart implementation, the legacy ordinary/fallback path at 20 bits measured approximately
+\[
+\boxed{19M+16A+4D_{\rm exact}+32.17QR}
+\]
+or about $71.2$ arithmetic/QR primitives before trivial control overhead. Thus a fast transition has a high-level arithmetic count about $2.6\times$ smaller than the legacy ordinary path under this convention. In the completed paired-neighbor architecture this comparison concerns constants only; correctness and asymptotic completion no longer depend on atlas density or fallback return times.
+
+\subsection{Inverse-free shell resolution and local recovery closure}
+\label{sec:shell-resolver}
+This subsection records an independent local resolver obtained from exact inverse-free doubling ledgers. It is not required by the paired-neighbor/half/source-discriminator proof spine above. Its purpose is to show that a second public point-side route also contracts to a bounded quotient packet followed by one retained-remainder comparison, and to state precisely what remains before this route can be used as an alternative source-recovery step.
+
+\subsubsection*{Centered ordinate normalization and inverse-free producers}
+Let
+\[
+P_i=(x_i,\widetilde y_i),\qquad P_{i+1}=2P_i,
+\qquad -\frac p2<\widetilde y_i\le\frac p2,
+\]
+and put $U_i=x_i^3+7$.  The exact inverse-free doubling ledgers are
+\begin{align}
+pQ^x_i&=U_i(x_i-4x_{i+1})-63x_i, \tag{S1}\\
+pQ^y_i&=2\widetilde y_i\widetilde y_{i+1}
+-\left(x_i^3-3x_i^2x_{i+1}-14\right). \tag{S2}
+\end{align}
+The centered ordinate is essential: reflection $P\mapsto-P$ changes every $\widetilde y_i$ by sign, so the product $2\widetilde y_i\widetilde y_{i+1}$ and therefore $Q^y_i$ are reflection invariant.  The nonnegative representative $y\in[0,p)$ introduces an avoidable full-width orientation term.
+
+Define the two successive discrepancies
+\[
+E_x=Q^x_1-8Q^x_0,
+\qquad
+E_y=Q^y_1-2Q^y_0,
+\]
+and the public $x$ frame
+\[
+B_x=4(U_1+8U_0).
+\]
+The weight-$8$ $x$ discrepancy has the centered ternary quotient established by the inverse-free point-transport ledger.  The signed-$y$ discrepancy is treated jointly below rather than by an independent loose bound.
+
+\subsubsection*{The dangerous shell}
+Set
+\[
+S=x_1^2+6x_0^2.
+\]
+The only region requiring the refined local resolver is
+\[
+\boxed{S<p.} \tag{S3}
+\]
+Inside this shell the two candidate $y$ frames collapse to the single exact branch
+\[
+\boxed{B_y=4p+S.} \tag{S4}
+\]
+Indeed, the competing branch $2p+3x_1^2+2x_0^2$ is smaller whenever $S<p$.
+
+Write
+\[
+A_i=x_i^3-3x_i^2x_{i+1}-14,
+\qquad
+Z=2\widetilde y_1(\widetilde y_2-2\widetilde y_0),
+\]
+so that
+\[
+pE_y=Z+P_x,
+\qquad
+P_x:=2A_0-A_1.
+\]
+Also write $X:=pE_x$ and define the shell threshold integer
+\[
+\boxed{\mathcal J:=-(B_xP_x+B_yX),\qquad G:=B_xp^2.} \tag{S5}
+\]
+
+\begin{theorem}[Five-symbol shell quotient]
+For every integer $p>66$ and every integer shell state with $0\le x_2<p$ and $S=x_1^2+6x_0^2<p$,
+\[
+\boxed{-\frac12<\frac{\mathcal J}{G}<4.} \tag{S6}
+\]
+Consequently the centered QR decomposition
+\[
+\mathcal J=\alpha G+r_J,
+\qquad
+-\frac G2<r_J\le\frac G2,
+\]
+has the exact alphabet
+\[
+\boxed{\alpha\in\{0,1,2,3,4\}.} \tag{S7}
+\]
+\end{theorem}
+
+\textit{Proof status.}
+Both inequalities are affine in $x_2$, so it suffices to check the endpoints $x_2=0$ and $x_2=p$.  For the upper bound, $4G-\mathcal J$ is positive at both endpoints after the substitution $p=S+t$, $t>0$, by grouping the resulting homogeneous terms into positive blocks.  For the lower bound, $2\mathcal J+G$ is treated similarly.  For $S\ge400$, coefficient bounds give uniform positivity.  The finite base region $S<400$ contains 142 nonnegative integer pairs $(x_0,x_1)$; the two endpoint quadratics are checked exactly for all integer $t\ge\max(1,67-S)$.  The smallest lower-bound endpoint value is $951226$, at $(x_0,x_1,S,t,x_2)=(1,1,7,60,0)$.  The accompanying verification script reproduces this finite base check with exact integer arithmetic.
+
+\subsubsection*{Finite quotient machine}
+Centered-QR the signed-$y$ bilinear term by $p^2$:
+\[
+Z=\tau p^2+r_Z,
+\qquad
+-\frac{p^2}{2}<r_Z\le\frac{p^2}{2}.
+\]
+Because $|\widetilde y_i|\le(p-1)/2$, one has $|Z|<3p^2/2$, hence
+\[
+\boxed{\tau\in\{-1,0,1\}.} \tag{S8}
+\]
+Next define the shell-centering carry by
+\[
+2r_J-pB_xS=2\beta G+r_\beta,
+\qquad
+-G<r_\beta\le G.
+\]
+Since $0<S<p$ and $|r_J|\le G/2$,
+\[
+\boxed{\beta\in\{-1,0\}.} \tag{S9}
+\]
+The lower threshold quotient is therefore
+\[
+\boxed{q_-:=\alpha-2+\beta\in\{-3,-2,-1,0,1,2\}.} \tag{S10}
+\]
+The lower half-cell is decided immediately unless
+\[
+\boxed{\tau=q_-.} \tag{S11}
+\]
+Given (S7)--(S9), exactly six quotient triples satisfy (S11):
+\[
+\boxed{
+\begin{aligned}
+&(1,0,-1),\quad(2,0,0),\quad(3,0,1),\\
+&(2,-1,-1),\quad(3,-1,0),\quad(4,-1,1).
+\end{aligned}} \tag{S12}
+\]
+
+\begin{observation}[Reachability audit]
+Targeted lawful doubling searches realize all thirty nominal triples
+\[
+(\alpha,\beta,\tau)\in\{0,1,2,3,4\}\times\{-1,0\}\times\{-1,0,1\}.
+\]
+Thus the contraction in (S12) is a control-flow contraction, not a reachability theorem eliminating nominal quotient states.  The rare $\alpha=4$ sectors require targeted rather than small-field searches.  This is computational evidence, not part of the exact proof of (S7)--(S12).
+\end{observation}
+
+\subsubsection*{The $\chi$ carry and its exact restriction}
+On a quotient tie, define
+\[
+K=B_xr_Z-r_J=\chi G+r_K,
+\qquad
+-\frac G2<r_K\le\frac G2.
+\]
+Hence $\chi\in\{-1,0,1\}$.  Normalize
+\[
+u=\frac{r_J}{G},\qquad v=\frac{r_Z}{p^2},\qquad s=\frac Sp.
+\]
+The definition of $\beta$ is the centered quotient of $u-s/2$.  If $\beta=-1$, then
+\[
+u\le-\frac{1-s}{2}<0.
+\]
+Since $v>-1/2$, it follows that $v-u>-1/2$, so the $\chi=-1$ cell is impossible.  Therefore
+\[
+\boxed{
+\begin{array}{c|c}
+\beta & \text{lawful }\chi\text{ alphabet}\\
+\hline
+0 & \{-1,0,1\}\\
+-1 & \{0,1\}
+\end{array}} \tag{S13}
+\]
+The allowed values in both rows have been witnessed in lawful targeted searches.  The exclusion of $-1$ in the second row is exact.
+
+Only the subfiber $\chi=-\beta$ reaches the last remainder comparison.  Thus each of the six quotient ties has exactly one surviving $\chi$ subfiber.
+
+\subsubsection*{Exact collapse of the six final fibers}
+Set
+\[
+\eta:=\frac{E_xB_y+E_yB_x}{B_xB_y},
+\qquad
+k:=\frac{r_K}{G},
+\qquad
+s:=\frac Sp.
+\]
+On the final tie one has $\tau=\alpha-2+\beta$ and $\chi=-\beta$.  Using
+\[
+\frac{\mathcal J}{G}=\frac{Z}{p^2}-(4+s)\eta
+\]
+and $v-u=\chi+k$ gives the common law
+\[
+\boxed{\eta=\frac{k-2}{4+s}.} \tag{S14}
+\]
+Hence all six terminal label fibers have the same decision rule
+\[
+\boxed{\eta>-\frac12\iff 2k+s>0.} \tag{S15}
+\]
+The labels $(\alpha,\beta,\tau,\chi)$ no longer appear in (S14)--(S15).
+
+One may introduce a further binary carry by centered-QR of $k+s/2$, but it is not necessary.  The direct remainder compiler below eliminates both $k$ and the extra carry.
+
+\subsubsection*{Direct terminal compiler}
+Define the lower half-cell margin
+\[
+M_-:=B_xB_y+2(E_xB_y+E_yB_x).
+\]
+Then $\eta>-1/2$ exactly when $M_->0$.  From (S5), (S8), and the quotient-tie identity (S11), direct cancellation gives
+\[
+\boxed{pM_-=2B_xr_Z-r_\beta.} \tag{S16}
+\]
+Therefore the entire terminal shell decision is
+\[
+\boxed{\eta>-\frac12\iff 2B_xr_Z>r_\beta.} \tag{S17}
+\]
+This comparison uses only remainders already emitted by the preceding public QR transcript.
+
+The finite quotient symbols alone are not sufficient.  Lawful states exist with the same complete bounded label packet $(\alpha,\beta,\tau,\chi,\psi)$ and opposite signs of the final margin.  Thus retaining the bounded remainders in (S16) is mathematically necessary for this compiler; replacing them by a finite symbol lookup would lose information.
+
+\subsubsection*{Recovery interpretation}
+Equation (S17) closes the \emph{local point-side selector}: from public points $P_0,P_1,P_2$, centered ordinate lifts, and retained inverse-free producer QR ledgers, the shell branch has a unique arithmetic output with no candidate enumeration and no unbounded Euclidean tail.
+
+This does not, by itself, identify the output of (S17) with a scalar-side half bit or source-sector bit.  The existing Atlas recovery spine uses the independent adjacent $n/p$ half resolver and the labelled mixed-ledger source discriminator.  If (S17) is to replace either stage, a separate source-attachment theorem must prove equality between the terminal shell sign and the corresponding source predicate.  The local closure and the global attachment question are therefore kept separate.
+
+\section{What is proved, what is measured, and what remains to reproduce}
+\subsection{Exact algebraic statements}
+The exact statements used by the original reconstruction spine remain:
+\begin{enumerate}[leftmargin=1.8em]
+\item primitive endpoint columns and finite Euclidean termination;
+\item terminal-lane reconstruction and complete-cone center rigidity;
+\item the adjacent $n/p$-straddling identities, including the secp256k1 empty $W=0$ fiber;
+\item the recursive identity $2^jd=K_jn+d_j$ and the public interval state;
+\item the terminal-boundary $2\times2$ reconstruction, including (TB6);
+\item four-chart paired-neighbor completeness by Euclidean termination;
+\item the full-quotient source displacement $K_{j,\epsilon}=q^E_j-\mu_j\epsilon$;
+\item public construction of the mixed ledger and transition word;
+\item the labelled Euclidean source-sector discriminator and deterministic logarithmic depth bound.
+\end{enumerate}
+The revision adds the following independent exact local statements:
+\begin{enumerate}[leftmargin=1.8em,start=10]
+\item reflection-invariant centered-$y$ inverse-free doubling ledgers (S1)--(S2);
+\item the dangerous-shell reduction $S<p$ and exact branch $B_y=4p+S$;
+\item the shell interval (S6) and the resulting alphabets $\alpha\in\{0,1,2,3,4\}$, $\beta\in\{-1,0\}$, $\tau\in\{-1,0,1\}$;
+\item the exact six quotient-tie fibers (S12), the $\beta=-1\Rightarrow\chi\ne-1$ restriction, and the terminal collapse (S14)--(S15);
+\item the direct bounded-remainder compiler $pM_-=2B_xr_Z-r_\beta$.
+\end{enumerate}
+
+\subsection{Exhaustive and sampled evidence}
+The original terminal-boundary identity was checked on $2{,}647{,}394$ exhaustive states across the 17--22-bit controls with zero failures, including $253{,}655$ cancellation-sector states.  The completed adaptive selector has zero unhandled transitions on those controls.  The measured depth-four boundary and depth-six interior joins are acceleration evidence; they are not assumed in the algebraic termination theorem.
+
+For the new shell channel, targeted lawful searches were used to distinguish proof from reachability.  All thirty nominal $(\alpha,\beta,\tau)$ triples were witnessed; all algebraically allowed $\chi$ values in (S13) were witnessed; and the six terminal fibers share the same exact law (S14).  The supplied qday control family is unusually sparse in the dangerous shell, so broad and targeted lawful searches are more informative for reachability than those controls alone.  These searches support reachability statements only; they are not used to prove the finite alphabets or the terminal compiler.
+
+\subsection{Publicity audit}
+Two implementation mistakes would invalidate the intended security interpretation even if all local equations numerically pass on planted controls:
+\begin{enumerate}[leftmargin=1.8em]
+\item computing a half packet from a scalar label rather than from public neighboring points and public straddling QR lanes;
+\item computing the source transition word from planted $K_j$ or $\kappa_j$ rather than from the public point-operation ledgers.
+\end{enumerate}
+The shell channel adds a third audit condition: $Q^x_i,Q^y_i$, $\alpha,\beta,\tau$, $r_Z$, and $r_\beta$ must be compiled from the public point chain and retained integer identities.  No source scalar, planted half bit, or hidden orientation label may be used to choose a representative or a shell branch.
+
+For independent reproduction, planted scalar fields should be deleted from runtime objects before any public compiler is executed. The scalar may then be reintroduced only after the run for audit comparison.
+
+\subsection{Claim boundary}
+The algebra in this manuscript establishes a point-only construction under the declared retained-QR algorithms. Because the consequence bears directly on the classical hardness assumption underlying elliptic-curve cryptography, an independently implemented secp256k1 run that logs every public input, quotient, centering carry, half bit, interval endpoint, source-word symbol, and shell remainder remains essential. Finite controls and internal self-consistency do not substitute for independent reproduction.
+
+The inverse-free shell channel should not be read as an additional global inversion theorem.  Its local point-side selector is closed by (S17), but source attachment of that selector is a separate interface question.  The original Atlas half resolver and source-sector discriminator remain the recovery spine unless and until such an attachment theorem is proved.
+
+\section{Discussion}
+The completed atlas changes the role of the earlier coverage measurements. The original 35--36\% figure measured only the frequency with which the absolute interior/start-boundary coordinates were immediately available. Once Euclidean termination itself is admitted as boundary information, early termination is a coordinate rather than a failure, and the terminal-boundary and midpoint charts complete the paired computation algebraically.
+
+The half resolver and the source-sector discriminator solve different projection problems. The half resolver reads a reflection-odd orientation from two adjacent $n/p$ lanes. The source discriminator retains the full quotient of a mixed coordinate transition and removes centering ambiguity by $K=q-c$. Keeping these stages distinct makes the public interfaces auditable.
+
+The new shell channel supplies a third lesson.  A finite quotient alphabet need not mean that the terminal decision is a function of quotient labels alone.  Centered QR compresses the large producer differences to the bounded packet $(\alpha,\beta,\tau)$ and then to six tie fibers, but two states with identical finite labels can still have opposite terminal signs.  The missing information is not another unbounded search tree; it is the sign of one retained bounded-remainder combination, compiled exactly by (S16).
+
+Centered ordinate normalization is also substantive.  Using $y\in[0,p)$ injects a representative-dependent reflection term into the signed-$y$ quotient ledger.  Using $\widetilde y\in(-p/2,p/2]$ makes the signed producer reflection invariant and exposes the shell structure without orientation artifacts.
+
+Thus three kinds of closure should be kept separate: finite quotient-state closure, bounded-remainder closure, and source attachment.  The shell analysis closes the first two locally.  The source attachment of this independent local selector remains the next mathematical interface if it is to participate directly in recursive scalar recovery.
+
+\section{Conclusion}
+A compact quotient--remainder reconstruction architecture remains after the independent structural developments are separated from the omnibus draft.
+
+The paired-neighbor atlas is complete in four charts. Primitive endpoint words terminate; one-sided termination enters the terminal-boundary chart; the endpoint equations determine the terminal remainder uniquely; and the reflection midpoint is represented explicitly rather than counted as an instruction failure.
+
+For secp256k1 the adjacent $n/p$ straddling packet compresses the half decision to a bounded integer $W$, two normalization carries, and one lane-width comparison. Repeated public doubling supplies the half decisions required by the recursion $2^jd=K_jn+d_j$, while the full interval state is public after each call.  The mixed source ledger retains a second exact quotient coordinate, and the public transition-word compiler distinguishes its two labelled source candidates without importing a planted selector.
+
+The October 2026 revision adds an independent inverse-free local channel.  Centered signed ordinates reduce the only dangerous two-doubling geometry to the shell $S=x_1^2+6x_0^2<p$.  Inside that shell, exact QR bounds give $\alpha\in\{0,1,2,3,4\}$, $\beta\in\{-1,0\}$, and $\tau\in\{-1,0,1\}$.  Only six quotient ties survive; their next carry is further constrained; and all six final label fibers collapse to a single remainder law.  The terminal decision itself is the direct public comparison
+\[
+\boxed{2B_xr_Z\gtrless r_\beta.}
+\]
+This is a local recovery closure: it removes candidate branching and the apparent full-width state $k$ from the point-side decision.  It does not yet identify that decision with a scalar-side source predicate.  The next mathematical target for this channel is therefore source attachment, not another quotient reduction.
+
+The remaining empirical constant-depth results are acceleration observations. The correctness spine uses Euclidean termination, exact QR identities, explicit public generation, deterministic depth bounds, and retained bounded remainders where quotient labels cease to be sufficient. The next decisive implementation task remains independent end-to-end reproduction on secp256k1 with all planted scalar fields removed from runtime state.
+
+\appendix
+\section{Reproducibility checklist}
+A reproducing implementation should record, at minimum:
+\begin{enumerate}[leftmargin=1.8em]
+\item public curve parameters $(p,n,G)$ and input point $Q$;
+\item each neighboring point used by the paired atlas;
+\item all primitive endpoint columns and complete Euclidean quotient/remainder words;
+\item the straddling lane remainders, normalization carries, determinant, carrier $W$, and half bit;
+\item the public recursive state $(Q_j,K_j,j)$ and interval endpoints;
+\item for every fixed-chain point operation, the retained inversion/slope/coordinate ledger;
+\item every quotient and centering carry emitted by the public transition-word compiler and the resulting source word;
+\item the two labelled source-candidate words and their first differing symbol;
+\item for the shell channel, the centered points $(P_0,P_1,P_2)$, $Q^x_i,Q^y_i$, $B_x,B_y,S$, $\mathcal J$, $(\alpha,r_J)$, $(\tau,r_Z)$, $(\beta,r_\beta)$, and the sign of $2B_xr_Z-r_\beta$;
+\item the planted scalar, if present for a control, only in a separate audit record inaccessible to all public constructors.
+\end{enumerate}
+
+\section{Companion-paper material removed from this version}
+The earlier omnibus source also contained a dyadic unit/complement local inverse for one point doubling; generator-relative translation squares and block composition; a rectangle determinant ladder with ternary carries; and Pascal circuit/cocircuit duality of the normalized carry field. Those results are not required by the proof dependency of the present paired-neighbor/half/source-discriminator architecture and remain companion material.  The inverse-free shell resolver added in Section~\ref{sec:shell-resolver} is retained here because its terminal compiler clarifies the distinction between quotient-state closure, remainder closure, and source attachment.
+
+\end{document}

@@ -1,0 +1,174 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=0.82in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref,array}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=blue}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newcommand{\Rem}{\operatorname{Rem}}
+\newcommand{\QR}{\operatorname{QR}}
+\title{Literal Integer--Point Power Phases: Source-Lift Obstruction, Canonical Bounds, and Signed-Secant Tests}
+\author{Causal Mathematics research note, v40}
+\date{October 22, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We test whether publicly constructed elliptic signed secants and retained point-operation ancestry determine the three literal integer power phases introduced in the v39 paired construction. The exact answer separates an unbounded integer source from its canonical group representative. A point-only transcript cannot preserve the full unbounded power winding when $\Rem_p(g^n)\ne1$, but a certified scalar \emph{interval} can determine the three-way canonical phase without constructing the unknown integer. We give exact quotient--remainder proofs, a lower bound for direct rational-function realizations, exhaustive 17--19-bit audits, and a bounded-input Puzzle 140 result. Neither result is a new discrete-logarithm algorithm.
+\end{abstract}
+
+\section{The typed paired object and its phase}
+Let $E/\mathbb F_p$ be a curve with a generator $G$ of exact order $n$. The literal integer source $z$ and its point are related by the \emph{typed} report
+\[
+ z\mathrel{=\!@\!=}P_z=[z]G.
+\]
+It does not identify an integer with a point. Separately, fix a nonzero field multiplier $g$ and construct the literal power ledger
+\[
+ g^z=p A_z+H_z,\qquad 0<H_z<p.
+\]
+For cryptographic-size $z$, this ledger may be executed by a sequence of exact repeated-squaring quotient--remainder steps rather than materializing $g^z$. Set $\tau=\Rem_p(g^n)$, with a retained exponentiation ledger. For a public anchor $A=[t]G$, $0<t<n/2$, retain
+\begin{equation}
+ z+t=q_+n+r_+,\qquad z-t=q_-n+r_-,\qquad 0\le r_+,r_-<n. \tag{1}
+\end{equation}
+The paired power transports are
+\begin{equation}
+ \Rem_p(H_zH_t)=\Rem_p(H_{r_+}\tau^{q_+}),\qquad
+ \Rem_p(H_zH_t^{-1})=\Rem_p(H_{r_-}\tau^{q_-}). \tag{2}
+\end{equation}
+The inverses are ordinary field inverses with exact integer QR witnesses. The \emph{combined} phase is $\Phi(z;t)=\Rem_p(\tau^{q_++q_-})$. Formula (2) is source-labelled: the separate $H_{r_\pm}$ have to be supplied or constructed; the public points $P_{r_\pm}$ do not themselves supply those powers.
+
+\begin{theorem}[Canonical three-phase interval law]
+For $0\le z<n$ and $0<t<n/2$, the exact combined quotient $\sigma=q_++q_-$ is
+\[
+\begin{array}{c|ccc}
+\text{source interval}&[0,t)&[t,n-t)&[n-t,n)\\ \hline
+\sigma&-1&0&1\\
+\Phi(z;t)&\tau^{-1}&1&\tau
+\end{array}
+\tag{3}
+\]
+where $\tau^{-1}$ denotes its retained field inverse and hence its canonical $p$-remainder.
+\end{theorem}
+\begin{proof}
+The first division in (1) has quotient one exactly when $z\ge n-t$, otherwise zero. The second has quotient minus one exactly when $z<t$, otherwise zero. Since $2t<n$ those conditions do not overlap. Every case follows from exact integer QR.
+\end{proof}
+
+\section{Why point-only ancestry cannot preserve an unbounded source lift}
+\begin{theorem}[Failure of literal-power descent]
+Suppose $\tau\ne1$. There is no single-valued function of the public elliptic point and deterministic point-only signed-secant transcript that equals $H_z$ for \emph{every literal integer lift} $z$ of that point.
+\end{theorem}
+\begin{proof}
+The elliptic point and every deterministic field-QR or signed-secant construction from that point agree for $z$ and $z+n$, since
+\[
+ P_{z+n}=P_z.
+\]
+The literal power reports instead satisfy $H_{z+n}=\Rem_p(H_z\tau)$, which differs from $H_z$ because $H_z\ne0$ and $\tau\ne1$. This contradicts any point-only single-valued assignment. The same argument holds for any number of additional endomorphism images or deterministic neighboring points constructed solely from the public point.
+\end{proof}
+For the combined phase, both source quotients increase by one under $z\mapsto z+n$; hence
+\begin{equation}
+ \Phi(z+n;t)=\Rem_p(\Phi(z;t)\tau^2). \tag{4}
+\end{equation}
+In particular, if $\tau^2\ne1$, the same point cannot specify the \emph{unbounded source-labelled} combined phase. A sharp example is $z=1$ versus $z=n+1$ when $1<t<n/2$: their quotient sums are $-1$ and $+1$ and their phases are $\tau^{-1}$ and $\tau$.
+
+\textbf{Scope.} The theorem does \emph{not} prohibit a single-valued function on the \emph{canonical} representatives $0\le z<n$. Each point has exactly one such representative. It establishes that the original integer power ledger, with its unrestricted lift, is extra source data; a canonical phase selector remains a scalar-interval membership problem.
+
+\begin{proposition}[No nontrivial globally multiplicative point lift]
+If $\tau\ne1$, no nonzero field-valued function $F$ on the subgroup can obey $F(P+G)=gF(P)$ at \emph{every} subgroup point.
+\end{proposition}
+\begin{proof}
+Compose the supposed relation through $n$ generator edges. It gives $F(P)=\Rem_p(g^nF(P))=\Rem_p(\tau F(P))$. Since $F(P)\ne0$ this forces $\tau=1$, a contradiction. In particular, if $\gcd(n,p-1)=1$ and $g\ne1$, Fermat's law and the multiplicative order of $g$ imply $\tau\ne1$.
+\end{proof}
+
+\section{A degree bound for a direct secant rational-function selector}
+These statements do not rule out deep quotient--remainder algorithms. They do constrain attempts to identify a \emph{single low-degree rational function} in public point coordinates with the wanted report.
+
+\begin{theorem}[Rational-function degree obligations]
+Suppose a rational function $F\in\mathbb F_p(E)$ has no poles at the $n$ subgroup points and agrees there with $H_d=\Rem_p(g^d)$ for canonical $0\le d<n$, where $\tau\ne1$. If $D$ is the degree of its polar divisor, then
+\begin{equation}
+ D\ge\left\lceil\frac{n-1}{2}\right\rceil. \tag{5}
+\end{equation}
+If instead a rational function $\Psi$ is regular on those points and agrees with the canonical three-phase report (3), and $\tau\ne1$, then its polar degree satisfies
+\begin{equation}
+ \deg_{\infty}(\Psi)\ge n-2t. \tag{6}
+\end{equation}
+\end{theorem}
+\begin{proof}
+For (5), $F(P+G)-gF(P)$ vanishes at $n-1$ successive generator points but is nonzero at $P=-G$, where its value is $1-\tau$. Its polar-divisor degree is at most $2D$, so a nonzero rational function cannot have $n-1$ distinct zeros unless $2D\ge n-1$. For (6), $\Psi-1$ is nonzero, has the same polar degree as $\Psi$, and vanishes on all $n-2t$ subgroup points in the central interval of (3). The zero/pole degree equality gives the bound.
+\end{proof}
+A high-degree expression can sometimes be evaluated by a short circuit. These are \emph{degree} bounds, not lower bounds on all QR circuits or general algorithms. They apply to the stated rational-function model and a fixed $t$.
+
+\section{Independent controls and secant transcript collisions}
+The executable audit recomputes all canonical power remainders and both paired phases by exact integer QR, then verifies the $z\mapsto z+n$ lift. It also evaluates a public signed-secant signature using (i) the sign of the centered paired determinant quotient, (ii) the sign of the neighboring-abscissa difference, and (iii) one inverse-lift quotient parity. The verification scalar is not fed into that signature.
+\begin{center}\small
+\begin{tabular}{rrrrrrrr}
+\toprule
+bits & $n$ & $t$ & $\tau$ & $\sigma=-1$ & $\sigma=0$ & $\sigma=1$ & failures\\
+\midrule
+17&65173&10862&63561&10862&43449&10862&0\\
+18&130579&21763&53239&21763&87053&21763&0\\
+19&262567&43761&90675&43761&175045&43761&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+All 458,319 canonical-point checks and corresponding second-source lift checks passed, with zero phase reconstruction errors. The number of public signature classes was 10, 8, and 8; respectively 8, 8, and 8 of those signature classes had collisions across distinct canonical phase values. These collisions reject \emph{that particular small secant signature}; they do not establish an impossibility for richer public QR programs.
+
+On the 17-bit curve $z=1$ and $z=65174$ have precisely the same point, neighboring secants, and all point-derived quotient transcripts, but their source-labelled combined phases are, respectively, $23823=\tau^{-1}$ and $63561=\tau$. Their integer quotients are $(0,-1)$ and $(1,0)$.
+
+\section{A bounded three-root phase report without scalar reconstruction}
+For curves with the order-three endomorphism $\phi$, retain the three \emph{distinct} canonical source indices $z_0,z_1,z_2$ of the public points $Q,\phi(Q),\phi^2(Q)$. Their exact integer construction gives $z_0+z_1+z_2=n$ or $2n$. Let $\sigma_i$ be the three-way phase exponent from (3) for each index, at a \emph{common fixed} $t$. This is not a multiplicative discrete logarithm of any coordinate.
+\begin{theorem}[Small primary source restricts the three-root phase sum]
+If $0<z_0<t$ and $2t+z_0<n$, then
+\begin{equation}
+ \boxed{\sigma_0+\sigma_1+\sigma_2\in\{-2,-1,1\}.} \tag{7}
+\end{equation}
+More precisely, the sum is $+1$ when $z_0+z_1+z_2=2n$, and belongs to $\{-2,-1\}$ when the index sum is $n$.
+\end{theorem}
+\begin{proof}
+The primary phase exponent is $\sigma_0=-1$. If the index sum is $2n$, each of $z_1,z_2$ is strictly larger than $n-z_0>n-t$, hence $\sigma_1=\sigma_2=1$. If the index sum is $n$, we have $z_1+z_2=n-z_0>2t$. Neither $z_1,z_2$ can both lie in the low interval, and neither can both lie in the high interval. If both lie in the central interval, their phase sum is zero. Otherwise one lies below $t$ and the other is either central or high; their phase sum is $-1$ or $0$. Adding $\sigma_0=-1$ yields the two stated possibilities.
+\end{proof}
+\begin{center}\small
+\begin{tabular}{rrrrr}
+\toprule
+bits & tested low source indices & $\sum\sigma_i=-2$ & $\sum\sigma_i=-1$ & $\sum\sigma_i=1$\\
+\midrule
+17&10861&1808&8148&905\\
+18&21762&3624&16325&1813\\
+19&43760&7294&32820&3646\\
+\bottomrule
+\end{tabular}
+\end{center}
+All $76,383$ oracle instances obeyed (7), with no failures. Since the three public endomorphism points share their ordinate, they also share the choice $t=\lfloor|p-2y|/4\rfloor$. On Puzzle 140, its existing source bound implies $z_0<t$ and $2t+z_0<n$, so the three-root \emph{aggregate} phase belongs to $\{\tau^{-2},\tau^{-1},\tau\}$. This remains a three-element bounded set: it does not choose $z_1,z_2$ or their individual phase orientations.
+
+\newpage
+\section{Bound-only determination on the Puzzle 140 public point}
+For the supplied secp256k1 Puzzle 140 public point, with the known source interval $2^{139}\le z<2^{140}$, construct using \emph{only the public ordinate}
+\[
+ a=|p-2y_Q|,\qquad t=\left\lfloor\frac a4\right\rfloor.
+\]
+The exact public $t$ is
+\[
+ \begin{split}
+ 27457810674552072186858242321753748727358296\\
+ 248431167228568276882676415534696.
+ \end{split}
+\]
+A direct integer comparison proves $2^{140}<t<n/2$. Theorem 1 now determines $q_+=0$, $q_-=-1$ and $\Phi=\tau^{-1}$ for \emph{all} integers in the independently known range. The control program computes $\tau=\Rem_p(3^n)$ through 192 field multiplies and 256 field squarings, each retaining its integer QR step. A separate public signed-secant complementary determinant identity also passes. No unknown Puzzle scalar or $H_z$ is constructed.
+
+This success uses \emph{source bounds}, not an extraction of winding from secants. It gives no further subdivision of the advertised interval and no resolution of the three-root v37 orientation assignments.
+
+\section{Research consequence}
+The missing carrier is a \emph{source-lift or canonical-section obligation}. Purely public secant operations cannot reconstruct a winding-sensitive report for all integer lifts. On canonical indices the phase is exactly a three-region membership report; known source bounds sometimes decide it, while a generic point-only efficient selector remains unproved. Any proposed PCL shortcut must either (i) exhibit an independently constructible witness choosing a canonical interval, or (ii) construct a verifiably faster high-degree or QR circuit, and measure its work separately from preparation and source provenance.
+\subsection*{Constructive input audit}
+\begin{center}\small
+\begin{tabular}{p{0.31\linewidth}p{0.29\linewidth}p{0.32\linewidth}}
+\toprule
+Available input & Certified phase result & Unresolved obligation\\
+\midrule
+$P_z$, generator, and public signed secants only & Exact secant coordinate and $p$-QR producers & Choosing the canonical source-order interval\\
+$P_z$ together with a certified bound wholly within one region of (3) & One of $\tau^{-1},1,\tau$ & No unknown $z$ is needed for this phase\\
+Same data plus the three endomorphism points and low-source inequality & Aggregate phase belongs to $\{\tau^{-2},\tau^{-1},\tau\}$ & Selecting the independent $z_1,z_2$ orientations\\
+Literal power ledger $H_z$ and both canonical $H_{r_\pm}$ & Individual phases recovered by exact QR & These ledgers are additional source data, not coordinate consequences\\
+\bottomrule
+\end{tabular}
+\end{center}
+The tests distinguish a legitimate \emph{source-provenance witness} from numerical reuse of a public coordinate. A future proposed asymmetric secant selector is falsifiable: it must produce an independently evaluated canonical-interval restriction that passes all known-scalar controls and does not smuggle in the unknown source index through preprocessing.
+
+\end{document}

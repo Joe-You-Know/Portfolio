@@ -1,0 +1,115 @@
+\documentclass[10pt]{article}
+\usepackage[letterpaper,margin=.78in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,microtype,xcolor,hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue}
+\setlist[itemize]{topsep=2pt,itemsep=1pt,leftmargin=17pt}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newcommand{\remp}{\operatorname{Rem}_p}
+\newcommand{\qr}{\operatorname{QR}}
+\title{\vspace{-1.0cm}\textbf{Inverse-First Propagation Complexes}\\\large A Non-Area, Quotient--Remainder Topography for Multiplicative Phase Orbits (v6.43)}
+\author{Causal Mathematics --- exploratory mathematical note}
+\date{5 November 2026}
+\begin{document}
+\maketitle\vspace{-1.1cm}
+\begin{abstract}
+We replace the linear ordering and Euclidean area of earlier orbit-window certificates with a relational geometry specified by field multiplication, inversion, squaring, and full integer quotient--remainder (QR) witnesses. We derive exact nonlinear inverse conjugacy and two QR face identities (multiplication--squaring and inversion--squaring), test these identities on the original 256-bit field, and measure graph distances on a prime-order toy subgroup. The new graph is far shorter in path distance, but an experiment using canonical-integer greedy navigation fails on most target states. These are exact structural results, \emph{not} a discrete-logarithm inversion or a complexity improvement.
+\end{abstract}
+
+\section{Changing the primitive object}
+Let $p$ be an odd prime, and define $\remp(A)=R$ by the \emph{complete integer division} $A=Qp+R$, $0\le R<p$. Every field operation may retain both $Q$ and $R$. For $x\in\mathbb F_p^\times$, its inverse $u=J(x)$ is defined constructively by the exact Bezout QR witness
+\begin{equation}\label{eq:inverse}
+  xu=1+\kappa_xp,\qquad 1\le x,u<p.
+\end{equation}
+The topology is not a picture of canonical integers on a line. A \emph{propagation complex} is a set of states $V$, lawful labeled transformations $E$, commuting-path conditions $F$ (faces), and an external observation $\Omega$ (for instance, a high-bit threshold). Its cells are defined by transformations and their mutually compatible QR witnesses. In this grammar, integer order is a \emph{measurement of} states, not the adjacency rule generating the geometry.
+
+For the ambient projective field, introduce $T_a(x)=\remp(x+a)$, $D_b(x)=\remp(bx)$, and inversion $J$. The formal point at infinity closes exceptional inversions; all fractional expressions below are interpreted on the projective field, with the usual exceptional states included.
+
+\begin{proposition}[Nonlinear inverse conjugacy]\label{prop:mobius}
+For nonzero $b$,
+\begin{equation}
+ F_a=J\circ T_a\circ J,\qquad F_a(x)=\frac{x}{1+ax},\qquad
+ F_a\circ F_c=F_{a+c},\qquad
+ D_b\circ F_a=F_{a/b}\circ D_b.
+\end{equation}
+\end{proposition}
+\begin{proof} Invert $x$, add $a$, and invert again. Substituting the resulting rational expression into itself proves the composition law; multiplying the numerator by $b$ proves the scaled-conjugacy law. Clearing denominators verifies each identity at regular points; the projective extension includes the exceptional states.\end{proof}
+
+If $x+a=cp+y$, with $xu=1+kp$ and $yv=1+\ell p$, cross-multiplication gives the full \emph{inverse-translation face}
+\begin{equation}\label{eq:invtranslate}
+ \boxed{a u v-u+v=p(\ell u+cuv-kv).}
+\end{equation}
+This identity retains the overflow $c$, both inverse lifts $k,\ell$, and the product correlation $uv$. It is not a relation among reduced remainders alone.
+
+\section{Native multiplicative-subgroup geometry}
+Fix the original field element $d$ of multiplicative order $q$, and the subgroup $\mathcal G=\langle d\rangle$. For $x\in\mathcal G$ introduce
+\begin{equation}\label{eq:actions}
+ A_a(x)=\remp(d^a x),\qquad S(x)=\remp(x^2),\qquad J(x)=x^{-1}\text{ in }\mathcal G.
+\end{equation}
+These operations remain inside $\mathcal G$, unlike arbitrary additive shifts of field coordinates. If $q$ is odd, squaring has an explicit inverse $R(x)=x^{(q+1)/2}$, again without an unknown phase index.
+
+\begin{theorem}[Dyadic--inverse propagation grammar]\label{thm:grammar}
+For every nonnegative integer $a$ and $x\in\mathcal G$,
+\begin{equation}\label{eq:grammar}
+ \boxed{S\circ A_a=A_{2a}\circ S,\qquad
+ J\circ A_a=A_{-a}\circ J,\qquad
+ J\circ S=S\circ J.}
+\end{equation}
+\end{theorem}
+\begin{proof} The corresponding unreduced field products are respectively $(d^ax)^2=d^{2a}x^2$, $(d^ax)^{-1}=d^{-a}x^{-1}$, and $(x^2)^{-1}=(x^{-1})^2$. The canonical QR reduction of identical field products has identical remainders.\end{proof}
+
+The grammar defines dyadic diamonds, inversive reflections, and multiple admissible routes to the same state. It is a \emph{different adjacency structure}, not a proof that its inverse addressing problem is easy.
+
+\begin{theorem}[Exact multiplication--squaring QR face]\label{thm:sq}
+Take the \emph{canonical} representative $b=\remp(d^a)$ and write four complete divisions:
+\[
+ bx=pq_0+y,\quad x^2=pq_1+z,\quad y^2=pq_2+w,\quad b^2z=pq_3+w.
+\]
+Then the integer face defect vanishes exactly:
+\begin{equation}\label{eq:diamond}
+ \boxed{q_2+2bxq_0-pq_0^2=b^2q_1+q_3.}
+\end{equation}
+\end{theorem}
+\begin{proof} Substitute $y=bx-pq_0$ into $y^2$, and $z=x^2-pq_1$ into $b^2z$. Both have the same canonical terminal remainder $w$. Cancel $b^2x^2$ and divide the remaining exact identity by $p$.\end{proof}
+
+\begin{theorem}[Exact inversion--squaring QR face]\label{thm:invsq}
+Let $xu=1+kp$, and form $x^2=pq_x+z$, $u^2=pq_u+v$, and $zv=1+k_zp$. Then
+\begin{equation}\label{eq:invsq}
+ \boxed{k_z=2k+pk^2-q_xv-q_uz-pq_xq_u.}
+\end{equation}
+\end{theorem}
+\begin{proof} Expand $(pq_x+z)(pq_u+v)=(1+kp)^2$ and subtract the exact terminal inverse witness $zv=1+k_zp$.\end{proof}
+
+The three boxed QR faces are \emph{native consistency tests}. If a purported coarse lift packet does not satisfy them, it is impossible. If all canonical point values are already known, these identities are consequences of those values and therefore do not themselves supply new information about an unknown discrete-log index.
+
+\section{A controlled change-of-topography experiment}
+The original-field randomized audit uses the unchanged 256-bit prime and original $\texttt{q\_generator}$ from \texttt{public\_phase\_packet\_v57.json}. For 600 seeded source states, it verified all of (\ref{eq:invtranslate}), (\ref{eq:diamond}), and (\ref{eq:invsq}) plus nonlinear conjugacy, composition, and scaled-conjugacy, with zero observed mismatches.
+
+We also built the complete prime-order subgroup $\mathcal G\subset\mathbb F_{607}^\times$ with $q=101,d=64$, and tested a geometric graph. The ``linear'' graph uses $A_{+1},A_{-1}$; the dyadic graph adds $S,R,J$. All 101 vertices and all ordered source--target pairs were included.
+\begin{center}
+\begin{tabular}{lrrr}\toprule
+Adjacency choice & Diameter & Mean shortest path & Worst mean path \\\midrule
+Multiplicative successors & 50 & 25.2475 & 25.2475 \\
+Dyadic and inverse edges & 7 & 3.5224 & 5.1089 \\\bottomrule
+\end{tabular}
+\end{center}
+The shorter distance is an exact graph result, not an inversion algorithm. A greedy navigator allowed to visit only a never-before-visited neighbor that strictly decreases the \emph{canonical integer} distance to $1$ reached $1$ from just 4 of the 101 vertices. The test directly illustrates the failure of imposing a linear-sort heuristic on the nonlinear graph.
+
+For a separate full-field boundary-cut test in $\mathbb F_{101}$, the same 50-element upper region has 2 crossing edges under additive successor, 50 under multiplication by 2, and 46 under inversion. The same set has radically different boundaries under different adjacency actions. The additive operation is not guaranteed to preserve a smaller multiplicative subgroup; this experiment is a geometric diagnostic, not a group-internal search result.
+
+\section{Candidate inverse-native sorter and limits}
+A proposed sorter operates on \emph{candidate relational fibers}, not an ordered list of integers:
+\begin{enumerate}[leftmargin=18pt,topsep=3pt,itemsep=2pt]
+\item Attach public states and legal dyadic/inverse actions; retain exact QR witnesses on visited edges.
+\item Generate small commuting diamonds and inversion faces using (\ref{eq:grammar})--(\ref{eq:invsq}); discard candidate fibers that violate simultaneous faces.
+\item Refine geometrically where fibers remain ambiguous; optionally attach a numeric observation $\Omega$ only when the requested answer needs one.
+\item Charge every field operation, projection, data structure, precomputed table, and candidate branching step. A small graph diameter alone is not evidence of low total inversion work.
+\end{enumerate}
+
+\textbf{Unresolved research question.} Find a \emph{source-blind, independently computable coarse QR face} that eliminates a nontrivial fraction of possible phase attachments per dyadic refinement without enumerating group states or assuming the desired index. The field identities above define the lawful geometry, but do not yet prove candidate contraction, a bounded certificate, or any improvement over baby-step/giant-step. A linear-order observable, including a high-bit count, must still be attached explicitly when that is the quantity being requested.
+
+\section*{Reproducibility}
+The accompanying Python scripts \texttt{native\_inverse\_diamonds.py} and \texttt{native\_affine\_graph.py} use exact arbitrary-precision integer quotient--remainder computations and a fixed random seed. Run with \texttt{py native\_inverse\_diamonds.py} and \texttt{py native\_affine\_graph.py}; no external packages are required. Results include a zero-failure randomized identity audit and an exhaustive all-pairs toy-group graph check.
+\end{document}

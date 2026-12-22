@@ -1,0 +1,542 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,graphicx,booktabs,float,microtype,xcolor}
+\usepackage[letterpaper,margin=1in]{geometry}
+\definecolor{teal}{HTML}{006D69}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,bookmarksnumbered=true]{hyperref}
+\setlength{\emergencystretch}{3em}
+\setlength{\parskip}{3pt}
+\raggedbottom
+\setcounter{tocdepth}{1}
+\title{\sffamily\color{teal}Interference and measurement across three detector models}
+\author{Joseph Fredrickson}
+\date{Consolidated research edition}
+\begin{document}
+\maketitle
+\begin{abstract}
+A detector can change the apparent structure of a signal in three ways. It can integrate delayed responses, admit only a fraction of the incoming paths or associate separate timestamps into pairs. We trace these operations through the scalar field notes, the May 2026 double-slit simulation and the June 2026 Bell timing reconstruction. A numerical check reconciles two different visibility values printed for the same slit run. Across all eighteen rows of the two sweeps, the first row of each table supplies a normalization that recovers global visibility to within 0.000081. In the timing study, a channel-dependent residual limits the interpretation of an unusually large effective rate. Both examples show why the observation rule must accompany the reported number.
+\end{abstract}
+
+\tableofcontents\clearpage
+\section{What a delayed signal records}
+In Fredrickson's \emph{Z(t) Field Model in CIM}, a source history $Z_0$ generates a scalar response
+\[
+ Z_{\rm scalar}(t)=Z_0(t)+\sum_i R_i Z_0'(t-\tau_i).
+\]
+Geometry sets the delays $\tau_i$. Impedance and incidence conditions supply the response weights. A constant source contributes nothing through the derivative terms. A pulse produces contributions of opposite signs on its rising and falling edges, even with a fixed positive weight. Two equally weighted arrivals straddling a symmetric maximum can thus cancel in the derivative sum while leaving the direct signal intact. If $t$ is dimensional, each $R_i$ carries units of time or requires an explicit time scale.
+
+
+The proposed planetary extension writes
+\[
+ A_{\rm interference}=f_{\rm scalar}\ell_{\rm geo,TIP} N
+ (R_{\oplus}+R_p+R_{\odot}).
+\]
+The count $N$ measures coupled cycles, the length describes the prism scale and the three amplitudes refer to Earth, planet and Sun. The system-specific empirical response $f_{\rm scalar}$ still needs an independent calibration and a torque law to predict precession.
+
+\subsection{Two versions of the waveform}
+The four-region fit in \emph{Final Unified Model for $Z(t)$} reports the following coefficients. Its oscillation arguments use the numerical time convention of the fit.
+\begin{center}
+\resizebox{.96\linewidth}{!}{$\displaystyle
+\begin{aligned}
+Z_1(t) &= -1.70 \cdot e^{-\frac{(t - 1440.65)^2}{2 \cdot 69.49^2}} \cdot \cos\left(8.11 \times 10^{-4} \cdot (t - 1440.65) - 1.59\right) \\[0.5em]
+Z_2(t) &= -7.16 \times 10^{-4} \cdot e^{-\frac{(t - 2548.73)}{1580.11}} \\[0.5em]
+Z_3(t) &= -0.0356 \cdot \exp\left(-\frac{(t - 7187.59)^2}{2 \cdot (136.21)^2}\right) \cdot \cos\left(0.01645 \cdot (t - 7187.59) + 5.233\right) \\[0.5em]
+Z_4(t) &=\phantom{+}0.00673 \cdot \cos\left(0.00947 \cdot (t - 10000) + 2.792\right) \\
+&\quad + 0.00411 \cdot \cos\left(0.01378 \cdot (t - 10000) - 0.538\right) \\
+&\quad + 0.00353 \cdot \cos\left(0.01120 \cdot (t - 10000) - 3.075\right) \\
+&\quad + 0.00320 \cdot \cos\left(0.00861 \cdot (t - 10000) + 2.593\right) \\
+&\quad + 0.00314 \cdot \cos\left(0.00345 \cdot (t - 10000) + 2.365\right)
+\end{aligned}
+$}
+\end{center}
+The centers locate the Gaussian envelopes. They leave transition times undetermined. A separate segmented draft specifies the first two intervals as $[0,3000)$ and $[3000,5500)$. On successive intervals starting at 5501, 6100, 6500 and 6900, that draft gives different functions. With $u=t-6100$, $v=t-6275$ and $h=\exp(141-t/50)$ these are
+\[
+\begin{aligned}
+ {}[5501,6100)\quad &0.016 e^{-0.0025u}\cos(0.045u+2.1),\\
+ {}[6100,6500)\quad &0.014 e^{-0.000018v^2}\cos(0.045v),\\
+ {}[6500,6900)\quad &1.576(0.000006t-0.042)\cos(0.042t),\\
+ {}[6900,8250)\quad &\frac{7h+10}{10(h+1)}S_{3,4}(t).
+\end{aligned}
+\]
+The function $S_{3,4}$ interpolates extrema. A seven-point spline resumes at 8800 and piecewise cubics in $t-t_i$ follow from 10000, with a further break at 15000. The intervals $[5500,5501)$ and $[8250,8800)$ remain unspecified, as do the spline coefficients. Transplanting these boundaries into the cosine fit would conflate two different models. A test of the derivative model would instead fix its delays from geometry and predict a second trace.
+
+\section{How the slit simulation selects paths}
+The May study, \emph{Deterministic Decoherence and Fringe-Spacing Mode Selection}, sections 2--4, places packets on cells indexed by three coordinates and orientation parity. At each outgoing face $f\in\{0,1,2,3\}$ a six-label recurrence supplies the current index $\operatorname{idx}(B)$. For an impedance increment $\Delta I$ the native coordinate advances by
+\[
+ \Delta\chi=\frac16+\frac{f-3/2}{48}+\frac{\operatorname{idx}(B)}{72}+0.035\Delta I .
+\]
+Keep the quotient and remainder $\chi=q+r$ with $q$ integral and $0\leq r<1$. The signed alignment is $A(\chi)=1-4r$ below $r=1/2$ and $-3+4r$ thereafter. At zero impedance difference the transmission
+\[
+ R=\frac{0.85+0.10A(\chi+f/6)}{1+|\Delta I|}
+\]
+ranges from 0.75 to 0.95. Two branches that repeatedly encounter opposite extremes for ten transitions would differ in amplitude by a factor $(0.95/0.75)^{10}$, about 10.6, all other factors equal. This conditional example explains why applying alignment only at readout changes the experiment.
+
+Let $m$ indicate a measurement cell, $\eta$ denote measurement impedance and $\Delta\alpha$ the cell difference $\alpha_1-\alpha_0$ used in the coherence rule. The updates can be collected as
+\[
+\begin{aligned}
+ s_\alpha&=(\Delta I\,\Delta\alpha)^2+0.75m\eta^2,\\
+ \rho&=\exp(-2.25s_\alpha)\max(0,1-0.65m\eta),\\
+ a'&=aR\rho\max(0.05,1-0.60m\eta),\qquad
+ \kappa'=\kappa\rho .
+\end{aligned}
+\]
+Amplitude $a$ and coherence $\kappa$ therefore respond differently to the same cell. The validation loop rejects wall entries outright. Using the optional wall multiplier of 0.10 would admit a different population.
+
+The reported run used a $241\times401\times2$ lattice, 801 packets, 260 steps, a branch cap of 256 and a cutoff of $10^{-80}$. Branching allows the detector event count to exceed the source packet count. A ratio of detected events to initial packets cannot serve as a single-packet survival probability.
+
+
+In the May 7 simulation, the native cycle visits $B(a),B(\beta),B(b),B(\gamma),B(c),B(\alpha)$ and then returns to $B(a)$. Slit half-height was four bins. The detector uses the signed alignment of each arrival with an impulse response. The waveform coefficients above are an independent fit and are not assumed to be the detector kernel.
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.76\linewidth,height=.34\textheight,keepaspectratio]{figures09/09-3-26.png}
+\caption{Projected sample paths. The simulator advances native faces before drawing Cartesian paths.}\end{figure}
+\section{Which spacing is calibrated?}
+For an arrival from slit coordinate $y_s$ to detector coordinate $y$, the readout adds $\sqrt{L^2+(y-y_s)^2}/\lambda$ to the native recurrence. Optical geometry thus enters the recorded signal explicitly. Taking $L=1$ m, $\lambda=6.5\times10^{-7}$ m and physical separation $d=2.5\times10^{-4}$ m gives
+\[
+ \Delta b=\frac{\lambda L/d}{0.05\,{\rm m}/401}=20.852
+\]
+bins. The native gap parameter $g$ remains adjustable. In the geometry sweep, $g=24$ selects peaks 166 and 186, a spacing error of 4.09\%. At $g=40$ the peaks move to 157 and 191. Visibility rises from 0.6393 to 0.9769 while the error rises to about 63\%. Optimizing contrast alone would favor the poorer calibration.
+
+\begin{center}\small\setlength{\tabcolsep}{4pt}\begin{tabular}{rrrrrrrl}\toprule
+$g$ & Events & $V_g$ & Signal & Entropy & Bins & Error & Peaks\\\midrule
+24 & 110336 & 0.6393 & 13.0328 & 0.00500064 & 20.0 & 4.09\% & [166, 186]\\
+28 & 109824 & 0.7226 & 14.6379 & 0.00500064 & 13.667 & 34.46\% & [157, 169, 188, 198]\\
+32 & 111104 & 0.7353 & 14.2674 & 0.00500064 & 15.667 & 24.87\% & [157, 169, 192, 204]\\
+36 & 104960 & 0.9164 & 8.8007 & 0.00500064 & 24.5 & 17.49\% & [157, 194, 206]\\
+40 & 110592 & 0.9769 & 8.1419 & 0.00500064 & 34.0 & 63.05\% & [157, 191]\\
+44 & 109312 & 0.9989 & 10.5332 & 0.00500064 & 43.0 & 106.22\% & [157, 200]\\
+\bottomrule\end{tabular}\end{center}
+For a multi-peak row the table reports mean adjacent spacing. At $g=28$ the successive gaps are 12, 19 and 10, averaging $41/3$. This average conceals distinct separations. At $g=36$ a mean of 24.5 combines gaps of 37 and 12.
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.47\linewidth,height=.34\textheight,keepaspectratio]{figures09/09-3-1.png}
+\includegraphics[width=0.47\linewidth,height=.34\textheight,keepaspectratio]{figures09/09-3-2.png}
+\par\smallskip
+\includegraphics[width=0.47\linewidth,height=.34\textheight,keepaspectratio]{figures09/09-3-3.png}
+\caption{Support profiles at gaps 24, 32 and 40.}\end{figure}
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.47\linewidth,height=.34\textheight,keepaspectratio]{figures09/09-3-4.png}
+\includegraphics[width=0.47\linewidth,height=.34\textheight,keepaspectratio]{figures09/09-3-5.png}
+\par\smallskip
+\includegraphics[width=0.47\linewidth,height=.34\textheight,keepaspectratio]{figures09/09-3-6.png}
+\caption{Detector strips for the same three gaps.}\end{figure}
+\clearpage
+\section{Reconciling two measurements of visibility}
+The full broad and fine sweeps from the May study hold $g=24$ fixed. Here $N$ counts detector events, $S$ is signal, $V_l$ measures contrast on surviving support and $V_g$ weights that contrast globally.
+\paragraph{Broad sweep.}\begin{center}\small\setlength{\tabcolsep}{4pt}\begin{tabular}{rrrrrrrl}\toprule
+$\eta$ & $N$ & $V_g$ & $V_l$ & $S$ & Entropy & Bins & Peaks\\\midrule
+0.000 & 110336 & 0.6393 & 0.6393 & 13.0328 & 0.00500064 & 20.0 & [166, 186]\\
+0.001 & 110336 & 0.6814 & 0.7024 & 12.6445 & 0.00500064 & 21.0 & [167, 188]\\
+0.005 & 102400 & 0.5920 & 0.6205 & 13.3989 & 0.00500068 & 21.0 & [167, 188]\\
+0.010 & 97792 & 0.5713 & 0.6605 & 12.7205 & 0.00500079 & 22.0 & [166, 188]\\
+0.020 & 63744 & 0.4104 & 0.6812 & 13.5908 & 0.00500115 & 21.0 & [169, 190]\\
+0.050 & 21760 & 0.1001 & 0.6703 & 9.8667 & 0.00500295 & 33.0 & [163, 196]\\
+0.100 & 14592 & 0.0364 & 0.5392 & 6.6593 & 0.00500912 & 21.0 & [163, 184]\\
+\bottomrule\end{tabular}\end{center}
+\paragraph{Fine sweep.}\begin{center}\small\setlength{\tabcolsep}{4pt}\begin{tabular}{rrrrrrrl}\toprule
+$\eta$ & $N$ & $V_g$ & $V_l$ & $S$ & Entropy & Bins & Peaks\\\midrule
+0.0350 & 35584 & 0.6100 & 0.6100 & 11.5606 & 0.00500190 & 30.0 & [166, 196]\\
+0.0375 & 34560 & 0.5573 & 0.6153 & 10.7816 & 0.00500205 & 30.0 & [166, 196]\\
+0.0400 & 30464 & 0.4752 & 0.6526 & 9.8331 & 0.00500221 & 27.0 & [169, 196]\\
+0.0425 & 26112 & 0.4229 & 0.6589 & 10.1120 & 0.00500238 & 30.0 & [166, 196]\\
+0.0450 & 24576 & 0.5407 & 0.7382 & 12.2606 & 0.00500256 & 30.0 & [166, 196]\\
+0.0475 & 22272 & 0.3693 & 0.7061 & 9.6618 & 0.00500275 & 31.0 & [165, 196]\\
+0.0500 & 21760 & 0.3498 & 0.6703 & 9.8667 & 0.00500295 & 33.0 & [163, 196]\\
+0.0525 & 19200 & 0.2438 & 0.6814 & 7.6656 & 0.00500317 & 33.0 & [163, 196]\\
+0.0550 & 19200 & 0.2456 & 0.6792 & 7.7484 & 0.00500339 & 33.0 & [163, 196]\\
+0.0575 & 18432 & 0.2367 & 0.6875 & 7.6826 & 0.00500363 & 32.0 & [163, 195]\\
+0.0600 & 17664 & 0.2135 & 0.6912 & 7.1937 & 0.00500388 & 23.0 & [163, 186]\\
+\bottomrule\end{tabular}\end{center}
+
+
+At $\eta=0.050$ both tables give peaks 163 and 196 and entropy 0.00500295. Only global visibility differs. The equality $V_g=V_l$ at the start of each sweep suggests testing
+\[
+ \widehat V_g=V_l\frac{N}{N_{\rm first}}\frac{S}{S_{\rm first}} .
+\]
+The common numerator $0.6703(21760)(9.8667)$ divided by $110336(13.0328)$ gives 0.1000795. Dividing by $35584(11.5606)$ gives 0.3498363. Applying this rule to all seven broad and eleven fine rows gives a maximum absolute discrepancy below 0.000081 using printed precision. This arithmetic check identifies a consistent reporting convention. It cannot verify the underlying propagation code. To put the fine series on the broad scale, multiply its global values by $35584(11.5606)/[110336(13.0328)]$.
+
+Normalization alone cannot change the ranking of peaks within a profile. Smooth differential attenuation of competing maxima can.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.47\linewidth,height=.34\textheight,keepaspectratio]{figures09/09-3-7.png}
+\includegraphics[width=0.47\linewidth,height=.34\textheight,keepaspectratio]{figures09/09-3-8.png}
+\par\smallskip
+\includegraphics[width=0.47\linewidth,height=.34\textheight,keepaspectratio]{figures09/09-3-9.png}
+\caption{Broad sweep of global contrast, local contrast and entropy.}\end{figure}
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.47\linewidth,height=.34\textheight,keepaspectratio]{figures09/09-3-10.png}
+\includegraphics[width=0.47\linewidth,height=.34\textheight,keepaspectratio]{figures09/09-3-11.png}
+\caption{Broad sweep spacing and heatmap.}\end{figure}
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.47\linewidth,height=.34\textheight,keepaspectratio]{figures09/09-3-12.png}
+\includegraphics[width=0.47\linewidth,height=.34\textheight,keepaspectratio]{figures09/09-3-13.png}
+\par\smallskip
+\includegraphics[width=0.47\linewidth,height=.34\textheight,keepaspectratio]{figures09/09-3-14.png}
+\caption{Fine sweep entropy, detector heatmap and spacing. A gradual entropy increase coexists with discrete peaks.}\end{figure}
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.47\linewidth,height=.34\textheight,keepaspectratio]{figures09/09-3-15.png}
+\includegraphics[width=0.47\linewidth,height=.34\textheight,keepaspectratio]{figures09/09-3-16.png}
+\caption{Global and local visibility during the fine sweep.}\end{figure}
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.47\linewidth,height=.34\textheight,keepaspectratio]{figures09/09-3-17.png}
+\includegraphics[width=0.47\linewidth,height=.34\textheight,keepaspectratio]{figures09/09-3-18.png}
+\par\smallskip
+\includegraphics[width=0.47\linewidth,height=.34\textheight,keepaspectratio]{figures09/09-3-19.png}
+\caption{Support profiles at measurement impedances 0.04, 0.05 and 0.06.}\end{figure}
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.47\linewidth,height=.34\textheight,keepaspectratio]{figures09/09-3-20.png}
+\includegraphics[width=0.47\linewidth,height=.34\textheight,keepaspectratio]{figures09/09-3-21.png}
+\par\smallskip
+\includegraphics[width=0.47\linewidth,height=.34\textheight,keepaspectratio]{figures09/09-3-22.png}
+\caption{Detector strips in the same order.}\end{figure}
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.47\linewidth,height=.34\textheight,keepaspectratio]{figures09/09-3-23.png}
+\includegraphics[width=0.47\linewidth,height=.34\textheight,keepaspectratio]{figures09/09-3-24.png}
+\par\smallskip
+\includegraphics[width=0.47\linewidth,height=.34\textheight,keepaspectratio]{figures09/09-3-25.png}
+\caption{Raw detector curves before support smoothing.}\end{figure}
+\clearpage
+
+\subsection{A discrete test of peak selection}
+Let \(p_1<\cdots<p_k\) be the retained maxima of a profile, in
+bin units. The mean adjacent separation is
+\[
+ D=\frac{\sum_{i=1}^{k-1}(p_{i+1}-p_i)}{k-1}
+   =\frac{p_k-p_1}{k-1},\qquad k\ge2 .
+\]
+For fewer than two maxima the spacing is unavailable. At fixed \(k\)
+this statistic cannot resolve rearrangements of the interior maxima.
+Conversely, an interior shoulder admitted as one more peak changes
+\(D\) by the factor \((k-1)/k\) without moving either endpoint.
+This is one explicit route to a discontinuous reported spacing.
+
+For the eleven fine rows the selected spacing sequence is
+\(30,30,27,30,30,31,33,33,33,32,23\). The left index changes
+four times and the right index twice. Of the total absolute change
+of \(19\) bins, \(9\) occur in the final step. Both final rows
+contain exactly two retained peaks. The endpoint shift in that
+step therefore cannot be explained by the interior-shoulder count
+alone. The event count simultaneously drops by
+\(18432-17664=768\), or one part in 24. The maximum locations
+and event loss measure distinct properties of the surviving population.
+
+An evaluation of the proposed filtering mechanism must retain the
+unsmoothed profile, smoothing rule, prominence cutoff, effective slit
+centers and peak identifiers. First rerun the selection at fixed
+arrival data with a range of cutoffs. Then fix the selection rule and
+vary the branch cap and amplitude threshold. A jump that survives
+only the first test could originate in propagation truncation.
+The reported tables do not separately identify those sensitivities.
+
+\section{Coincidence data as a second measurement problem}
+The slit experiment selected peaks after accumulating arrivals. The June 2026 Bell study starts with separate station records. Here the observation rule must first decide which arrivals belong together. We retain the study's proposed physical interpretation alongside its statistical checks. A rate defined from a timestamp pair has different evidential requirements from an independently timed transmission.
+
+
+A clock records the accumulation of changes in a reference process.
+For two stations the corresponding records have to be aligned before
+their difference can enter either interpretation. We start
+from the same timestamp difference and ask what each interpretation
+adds to the observed pair.
+
+\subsection{Standard Interpretive Layer}
+
+In the standard framework, Bell-test timing records are interpreted using:
+\begin{itemize}
+    \item fixed invariant speed \(c\);
+    \item relativistic clock synchronization;
+    \item probabilistic quantum state resolution;
+    \item nonlocal correlations without controllable superluminal signaling.
+\end{itemize}
+
+Within that framework, the clock record is treated as an externally consistent reference layer. Apparent faster-than-\(c\) coordination is therefore categorized as correlation rather than signal propagation.
+
+\subsection{Causal Impedance Model Interpretation}
+
+CIM instead models the record as causal progression through impedance. Let \(d_{\mathrm{geo}}\) be the fixed measured geometric separation between stations. CIM does not shorten this distance. The trace is taken seriously as evidence that the causal event spans the measured distance.
+
+The variable quantity is the impedance-dependent causal progression interval:
+\[
+v_{\mathrm{eff}}=\frac{d_{\mathrm{geo}}}{\Delta s_I},
+\]
+where \(\Delta s_I\) is the causal progression interval under effective impedance \(I\).
+
+Define relative impedance:
+\[
+I_{\mathrm{rel}}=\frac{c}{v_{\mathrm{eff}}}.
+\]
+Then:
+\[
+I_{\mathrm{rel}}<1
+\]
+corresponds to progression faster than the ordinary vacuum photon benchmark, without implying violation of causal closure.
+
+The CIM claim is therefore:
+\[
+I_{\mathrm{eff}}\downarrow \quad \Rightarrow \quad \Delta s_I\downarrow \quad \Rightarrow \quad v_{\mathrm{eff}}\uparrow.
+\]
+
+\section{Constructive Closure Basis}
+
+A central correction introduced here is that Cartesian square and cubic coordinates are not treated as primitive geometric construction. CIM uses constructive closure primitives.
+
+The primitive line is:
+\[
+L=1.
+\]
+
+The primitive area closure is not the Cartesian right-triangle expression \(A=\frac12 x^2\), since that assumes a square and introduces a diagonal closure constraint not equal to the primitive unit. Instead, the minimum regular area closure is the equilateral triangular relation:
+\[
+3A=1,
+\]
+so that
+\[
+A=\frac13
+\]
+in closure-normalized primitive units.
+
+Likewise, primitive three-dimensional closure is not a Cartesian cube. The regular tetrahedral closure is the primitive volumetric transition:
+\[
+4V=1,
+\]
+so that
+\[
+V=\frac14
+\]
+in closure-normalized primitive units.
+
+Thus, Cartesian density is treated as a coordinate report, not the primitive causal container. A measured energy density \(u\) may be reported in \(\mathrm{J/m^3}\), but CIM converts that report into tetrahedral closure cells:
+\[
+E_{\mathrm{tet}}=u\,V_{\mathrm{tet}},
+\]
+where
+\[
+V_{\mathrm{tet}}=\frac{L^3}{4}.
+\]
+
+This prevents artificial loss introduced by projecting a causal signal onto the wrong primitive measurement basis. In CIM terms, decoherence can appear lossy when the signal is measured in a coordinate geometry that did not carry the causal progression.
+
+\section{CMB as Base Vacuum Impedance}
+
+The cosmic microwave background (CMB) is used as a measurable nonzero base vacuum state. The observed vacuum is not empty; it contains background radiation energy density, pressure, equivalent mass density, and photon number density.
+
+Using \(T_{\mathrm{CMB}}=2.72548\,\mathrm{K}\), the radiation energy density is:
+\[
+u_{\mathrm{CMB}}\approx 4.17\times10^{-14}\,\mathrm{J/m^3}.
+\]
+
+The corresponding radiation pressure is:
+\[
+P_{\mathrm{CMB}}=\frac{u_{\mathrm{CMB}}}{3}\approx 1.39\times10^{-14}\,\mathrm{Pa}.
+\]
+
+This establishes an observed base impedance state:
+\[
+I_{\mathrm{base}}=I_{\mathrm{CMB}},
+\]
+rather than a metaphysical empty vacuum. Mechanical closure can then be expressed as:
+\[
+\text{energy density} \rightarrow \text{radiation pressure} \rightarrow \text{momentum flux} \rightarrow F=ma.
+\]
+
+In the constructive closure basis, the CMB background is interpreted as energy distributed through tetrahedral causal closure cells, not as primitive Cartesian cubic space.
+
+\section{Dataset and Reconstruction Pipeline}
+
+\subsection{Dataset}
+
+The analysis uses publicly available Bell-test event logs containing timestamped Alice and Bob event streams. Each event includes:
+\begin{itemize}
+    \item a timestamp;
+    \item a channel identifier;
+    \item station assignment through the Alice/Bob file structure.
+\end{itemize}
+
+\subsection{Pairing Strategies}
+
+To test pairing dependence, multiple event pairing strategies were evaluated:
+\begin{itemize}
+    \item nearest-neighbor pairing;
+    \item random pairing within the coincidence window;
+    \item first-match pairing;
+    \item last-match pairing.
+\end{itemize}
+
+The purpose was not to assume a single reconstruction, but to determine whether timing structure persisted across pairing methods.
+
+\subsection{Delay Models}
+
+Three correction layers were applied.
+
+First, an additive channel delay model:
+\[
+\Delta t_{\mathrm{obs}}=D_A+D_B+\epsilon.
+\]
+
+Second, a full joint-pair delay model:
+\[
+\Delta t_{\mathrm{obs}}=D_{A,B}+\epsilon.
+\]
+
+Third, residual extraction:
+\[
+\Delta t_{\mathrm{residual}}=\Delta t_{\mathrm{obs}}-D_{A,B}.
+\]
+
+This ensures that any remaining timing structure is not merely the median delay associated with a specific Alice--Bob channel pair.
+
+\section{Results of delay correction}
+
+\subsection{Raw Channel Structure}
+
+Initial reconstruction revealed strong channel-dependent timing structure. The raw channel matrix is shown in Figure~\ref{fig:raw-matrix}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.72\linewidth,height=.42\textheight,keepaspectratio]{figures09/09-4-1.png}
+\caption{Raw/windowed channel-pair count matrix. The raw record contains strong channel structure, indicating that event channels include apparatus-level information rather than pure physical outcome labels alone.}
+\label{fig:raw-matrix}
+\end{figure}
+
+Balancing surviving joint pairs reduces count dominance and allows residual timing structure to be tested more fairly.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.72\linewidth,height=.42\textheight,keepaspectratio]{figures09/09-4-2.png}
+\caption{Balanced channel-pair matrix. Balancing equalizes surviving joint channel pairs for residual testing.}
+\label{fig:balanced-matrix}
+\end{figure}
+
+\subsection{Joint Delay Correction}
+
+A full joint-pair delay matrix was computed and subtracted. This model removes the median delay for each Alice--Bob channel pair.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.72\linewidth,height=.42\textheight,keepaspectratio]{figures09/09-4-3.png}
+\caption{Joint channel delay heatmap. Each Alice--Bob channel pair has its own fitted median timing delay.}
+\label{fig:joint-delay}
+\end{figure}
+
+After subtraction, high-count pairs collapsed to residuals at the detector-jitter scale. Remaining residual structure localized to channel-0-involving event classes.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.72\linewidth,height=.42\textheight,keepaspectratio]{figures09/09-4-4.png}
+\caption{Residual distribution after joint-delay subtraction before excluding channel 0. Residual structure is localized rather than global.}
+\label{fig:residual-before}
+\end{figure}
+
+\subsection{Channel-0 Localization}
+
+When channel 0 was excluded, residual timing structure vanished. The Kruskal and permutation tests became statistically consistent with random residual variation, and predictive lift collapsed.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.72\linewidth,height=.42\textheight,keepaspectratio]{figures09/09-4-5.png}
+\caption{Residual distribution after excluding channel 0. The remaining residuals collapse to narrow detector-scale jitter.}
+\label{fig:residual-no0}
+\end{figure}
+
+The before/after comparison is shown in Figure~\ref{fig:before-after}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.72\linewidth,height=.42\textheight,keepaspectratio]{figures09/09-4-6.png}
+\caption{Residual structure before and after excluding channel 0. The apparent anomaly is localized to channel-0 event classes.}
+\label{fig:before-after}
+\end{figure}
+
+\subsection{Constructive CIM Trace Result}
+
+The constructive closure test preserved the fixed geometric distance:
+\[
+d_{\mathrm{geo}}=580\,\mathrm{m}.
+\]
+
+The ordinary photon benchmark delay is:
+\[
+\Delta t_c=\frac{580}{c}\approx 1.934672\times 10^{-6}\,\mathrm{s}.
+\]
+
+Using the reconstructed event trace, the median effective progression was:
+\[
+\mathrm{median}\left(\frac{v_{\mathrm{eff}}}{c}\right)\approx 8448.
+\]
+
+The corresponding median relative impedance was:
+\[
+\mathrm{median}(I_{\mathrm{rel}})\approx 1.18\times10^{-4}.
+\]
+
+This is interpreted as:
+\[
+\text{fixed distance} + \text{lower impedance} \Rightarrow \text{shorter causal progression interval}.
+\]
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.72\linewidth,height=.42\textheight,keepaspectratio]{figures09/09-4-7.png}
+\caption{Median effective progression rate relative to \(c\) by joint pair. Distance is not shortened; the computed rate reflects the causal progression interval associated with each trace.}
+\label{fig:rate-over-c}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.72\linewidth,height=.42\textheight,keepaspectratio]{figures09/09-4-8.png}
+\caption{Median relative impedance \(I_{\mathrm{rel}}=c/v_{\mathrm{eff}}\) by joint pair. Lower values correspond to lower effective impedance and faster causal progression.}
+\label{fig:relative-impedance}
+\end{figure}
+
+\section{The historical impedance interpretation}
+The next calculation is conditional on interpreting a paired delay as a propagation time. We test that premise in the following section.
+
+\subsection{Causal Traceability Does Not Imply Fixed-\(c\) Ontology}
+
+The fact that an event is traceable does not imply that it propagated at the ordinary vacuum photon benchmark. It implies causal closure.
+
+In CIM, the trace is not external to the event. The timestamp record is produced within the same causal progression being measured. Therefore, clock consistency cannot be used by itself to prove that the underlying causal progression was fixed at \(c\).
+
+\subsection{Entanglement as Reduced-Impedance Causal Progression}
+
+Within CIM, entanglement is not interpreted as acausal nonlocality. It is interpreted as causal photon progression through a reduced-impedance relation. The event remains:
+\begin{itemize}
+    \item distance-spanning;
+    \item traceable;
+    \item causally closed;
+    \item clock-consistent.
+\end{itemize}
+
+The difference is that the causal progression interval is reduced relative to ordinary photon-mediated propagation.
+
+\subsection{Interpretive Equivalence}
+
+This dataset does not uniquely determine ontology. It is compatible with:
+\begin{itemize}
+    \item standard fixed-\(c\) relativistic interpretation;
+    \item CIM variable causal progression interpretation.
+\end{itemize}
+
+The result is therefore not a contradiction of existing theory. It is evidence that fixed-\(c\) ontology is not uniquely forced by the record.
+
+\section{When a time difference describes a pair}
+Fredrickson's \emph{Causal Reconstruction of Bell-Test Timing Data}, sections 2--6, compares nearest, random, first and last eligible pairings within a coincidence window. For Alice channel $i$ and Bob channel $j$, write $\delta=t_B-t_A$. An additive model subtracts $D_A(i)+D_B(j)$ with signs absorbed into the offsets. A separate joint fit subtracts the median for each channel pair. The joint fit permits interactions that the additive model cannot express. Its training residuals necessarily have zero median within each fitted pair. A meaningful test must therefore ask whether distributional structure persists or offsets transfer to later records.
+
+Section 14.1 of the October CIM revision preserves a separation of 580 m and a reported median effective rate ratio near 8448. Its reciprocal, approximately $1.18\times10^{-4}$, gives the corresponding relative impedance convention. Dividing the baseline by a paired time difference assumes a connection between the endpoints. Two records of detections at separate stations do not establish a departure at one station followed by arrival at the other. A small coincidence difference alone can produce a very large ratio.
+
+After joint correction the residual structure concentrated in classes involving channel zero. With those classes excluded the reported rank and permutation checks were consistent with variation and predictive lift collapsed. The result supports an apparatus explanation for the observed structure. It neither establishes a propagation speed nor decides a Bell inequality. A stronger replication would estimate delays on an early block, freeze the pairing rule and report later results with all channels and with the prespecified exclusion side by side.
+
+\section{Conditions for carrying the results forward}
+Section 14.2 of the October revision retains the slit experiment as a benchmark awaiting replay under simultaneous contact and exclusion. The decisive comparison holds the detector, normalization and peak finder fixed while changing the propagation rule. Single-slit and blocked-slit controls test the path population. Removing face compatibility, randomizing face transitions and randomizing detector recurrence separately test where contrast originates. In each case the retained evidence should include arrivals before aggregation. Those records make it possible to change the observation rule while keeping the physical history fixed, the same comparison needed to separate detector timing from the choice of coincidence pairs.
+
+\subsection{Audit records}
+
+The original timing analysis reports the following intermediate records.
+\begin{itemize}
+    \item raw/windowed channel-pair matrices;
+    \item balanced channel-pair matrices;
+    \item joint-delay heatmaps;
+    \item residual distributions before and after excluding channel 0;
+    \item constructive closure trace summaries;
+    \item relative impedance plots;
+    \item effective progression rate plots.
+\end{itemize}
+
+\end{document}

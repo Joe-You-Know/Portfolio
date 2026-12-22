@@ -1,0 +1,296 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,xcolor}
+\usepackage[margin=1in]{geometry}
+\definecolor{sea}{HTML}{006D69}
+\usepackage[colorlinks,linkcolor=sea,urlcolor=sea]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\theoremstyle{definition}
+\newtheorem{principle}[theorem]{Principle}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\setlength{\emergencystretch}{4em}
+\setcounter{tocdepth}{1}
+\raggedbottom
+\title{\sffamily\color{sea}Primitive Measure, Balanced Rings and Circle Closure}
+\author{Joseph Fredrickson\\\small Causal Mathematics $\cdot$ Integrated research edition}
+\date{\small December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+How much area can be certified from a count of equal boundary lines? The answer depends on what else was constructed. A finite carrier gives exact counts of whole triangles and exposed edges. A balanced hinge recurrence gives a perimeter bracket and, with an explicit covering argument, an area bracket. Combining the revised Primitive Measure Theorem with the two July 2026 ring papers separates these results. At seventeen boundary constraints the comparison carrier has forty-nine triangles and nineteen exposed edges. We derive that difference, identify a four-sector ambiguity in the proposed uniqueness proof and show why it leaves the numerical stabilization bounds unchanged.
+\end{abstract}
+
+
+\tableofcontents
+\section{From a finite enclosure to a circle report}
+A boundary of seventeen unit edges can enclose many different areas. To answer an area question we must specify how the boundary turns, which cells may occupy its interior and whether area means counting covered cells or evaluating a coordinate formula. We use three constructions, each with a separate test of completion. A simplex encloses a positive measure. A hexagonal comparison shell counts whole cells at an assigned boundary budget. A sequence of regular polygons admits perimeter and area estimates in a common coordinate frame. The last estimate requires a covering argument, even after the shell count is known.
+
+Fix an absolute line length $L>0$. A completed edge has two ordered endpoint roles and length $L$. An edge reversal interchanges its roles. Record each placement as a separate event even if a later placement has the same coordinate report. We work in units $L=1$ except when dimensions are material. Return to physical lengths by multiplying lengths by $L$ and areas by $L^2$. No stage reduces $L$.
+
+A count records completed occurrences. Disjointly joining two collections adds their counts. Making $q$ independent copies of an $n$-edge collection contributes $qn$ occurrences. Coincident geometric supports need an incidence rule to decide whether two occurrences give one shared edge. Keeping both the event list and the realized incidences prevents counting an internal edge as two exterior ones.
+
+
+\section{What contributes positive measure?}
+The June 11 revision of Fredrickson's \emph{Primitive Measure Theorem}, especially sections 11--13, concerns finite vertex-defined closures. Its measure argument has two logically separate parts. First, if $\mu(E_i)=0$ for each of a countable collection of measurable sets, countable subadditivity gives
+\[
+ 0\leq\mu\left(\bigcup_i E_i\right)\leq\sum_i\mu(E_i)=0 .
+\]
+This covers a finite collection as well. It imposes no corresponding restriction on an uncountable union. Filling a hull is itself an additional operation beyond collecting its vertices.
+
+Second, consider solid convex hulls of finitely many vertices in dimension $d$. Relative to one chosen vertex, $k$ vertices supply at most $k-1$ independent differences. When $k\leq d$ the hull lies in a proper affine subspace and has zero $d$-dimensional volume. With $d+1$ affinely independent vertices $v_0,\ldots,v_d$, the simplex has volume
+\[
+ \frac{|\det(v_1-v_0,\ldots,v_d-v_0)|}{d!}>0 .
+\]
+Thus the triangle and tetrahedron attain the minimum vertex counts in dimensions two and three. Equal edge lengths require an added symmetry condition. Minimal vertex count alone would also admit a long, thin triangle. A least positive contribution of one complete regular triangle is a choice of construction unit, distinct from a universal lower bound on Euclidean area.
+
+
+\subsection{Dimensional closure, symmetry and orientation}
+The following table separates the minimum independent data from its balanced realization. A vertex is a carrier for zero-dimensional counting measure. Its length in dimension one vanishes.
+\begin{center}
+\begin{tabular}{@{}clll@{}}
+\toprule
+Dimension & Minimum vertices & Finite hull & Equal edge report\\
+\midrule
+0 & 1 & point & one occurrence\\
+1 & 2 & segment & $L$\\
+2 & 3 & triangle & $\sqrt{3}L^2/4$\\
+3 & 4 & tetrahedron & $\sqrt{2}L^3/12$\\
+$d\ge1$ & $d+1$ & simplex & $L^d\sqrt{d+1}/(2^{d/2}d!)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the last column, require that the construction treat every pair of distinct vertices equivalently. This condition makes every edge length $L$. Write $a_i=v_i-v_0$ for $1\le i\le d$. Expanding $|a_i-a_j|^2=L^2$ gives $a_i\cdot a_j=L^2/2$ for $i\ne j$. The Gram matrix is $L^2(\mathrm{Id}+\mathbf1\mathbf1^\top)/2$. Its eigenvalues are $L^2(d+1)/2$ on the constant direction and $L^2/2$ on the $d-1$ complementary directions. Taking the positive square root of the determinant and dividing by $d!$ gives the displayed volumes. Positivity also ensures existence of a Euclidean realization. The Gram data determine it up to rigid motion and reflection.
+
+In dimension two the oriented area is represented by $(a_1\wedge a_2)/2$. Interchanging the edge labels reverses the bivector without changing its magnitude. In three dimensions the corresponding determinant divided by six distinguishes the oriented tetrahedra. An area-only report cannot recover which way a boundary was traversed. This is why a later gluing operation retains the edge order. A physically accessible region would require an additional rule about permitted transitions, even when its coordinate volume is known.
+
+\subsection{What a limiting operation costs}
+For $m$ finite contributions a weighted sum of literal zero measures remains zero. On a partition $a=x_0<\cdots<x_m=b$ a Riemann sum instead uses
+\[
+ \sum_{i=1}^m f(t_i)(x_i-x_{i-1}),\qquad t_i\in[x_{i-1},x_i].
+\]
+At every finite stage the widths are positive. When $f=1$, telescoping gives $b-a$ for every $m$. Setting each width to zero beforehand destroys that identity. Likewise the difference quotient $(f(x+h)-f(x))/h$ needs $h\ne0$ before a derivative can be inferred. The constructive restriction is to provide the finite objects and a rule for changing resolution before using their limiting reports. Ordinary calculus remains valid on its own domain.
+
+Here the distinction can be made quantitative. A positive cluster of whole unit triangles has area at least $\sqrt3/4$ in the original frame. Relative to a region of span $v$, one triangle contributes only $\sqrt3/(4v^2)$ in squared-span units. That report can tend to zero as $v$ grows. Even in this regime the incidence ledger must still decide whether to count the whole triangle. Minimal vertex closure and isoperimetric optimization are different problems. A smooth disk or ball cannot replace the finite input to the first problem by appeal to the second.
+
+
+\section{Counting faces and measuring exposed perimeter}
+In \emph{Constructive Ring and Circle Closure} v0.14, sections 3--6, a simple equal-line boundary is a core. A carrier records the available whole triangles, their source paths, incompatible placements and full-edge adjacencies. For a realized face-to-face complex with no overlapping interiors let $N$ count triangles, $I$ count shared edges and $P$ count exposed edges, including any facing holes. Counting incidences gives
+\[
+ 3N=2I+P .
+\]
+A new triangle sharing $j$ exposed edges removes those $j$ and contributes $3-j$ new ones. Consequently $\Delta P=3-2j$. A triangle can add one unit of area count while decreasing perimeter. This local check also detects a missed adjacency in a proposed construction.
+
+
+\subsection{Feasibility before counting}
+For an oriented core of $n$ edges define a finite carrier
+\[
+ {\cal R}=(\Gamma,\mathrm{Adj},\mathrm{Inc},\mathrm{Src},\partial^-,\partial^+).
+\]
+The candidate set $\Gamma$ names all permitted whole triangle positions. The two boundaries declare the region under comparison. The adjacency relation records permitted shared edges and the incompatibility relation excludes overlaps and other forbidden pairs. Each candidate retains every valid parent path from the boundary, and $\mathrm{Src}(t)$ is the set of its source edges. An admissible $K\subseteq\Gamma$ contains no incompatible pair, connects every selected cell to a seed by selected adjacencies, gives each shared edge opposite incident orientations and retains the witnesses. The empty subset is allowed. These conditions apply on either side of a core.
+
+\begin{theorem}[Finite capacity and source transport]
+The maximum count $M_\Delta({\cal R})$ and rooted capacities
+\[
+ M_\Delta=\max_K |K|,\qquad
+ c_e=\max_K |\{t\in K:e\in\mathrm{Src}(t)\}|
+\]
+exist. Each carrier automorphism preserves the first and carries $c_e$ to the capacity of the transported edge.
+\end{theorem}
+\begin{proof}
+The finite power set contains a nonempty family of admissible subsets. Enumerate that family and retain a witness attaining the greatest count for each objective. An automorphism transports the seed, paths, incompatibilities and orientations, hence induces a bijection of the admissible subsets. Both objective counts are preserved under this transport.
+\end{proof}
+A greedy procedure need not attain the maximum. In a finite abstract carrier with three independently seeded candidates, let the middle candidate conflict with both outer ones and allow the outer ones together. Admitting the middle first leaves a maximal singleton, whereas the other choice reaches two. Similarly, one candidate reached from two sources contributes to both capacities. Adding the capacities can overcount the union.
+
+On a chosen side of each exposed edge there is exactly one regular unit triangle directly supported by it. Its third vertex lies on the perpendicular bisector at distance $\sqrt3/2$ from the midpoint on that side. Record $\chi(e)=1$ if this first cell is blocked, incompatible or outside the carrier, and zero otherwise. The first-frontier count obeys $0\le b(C)=\sum_e\chi(e)\le n$, even if several edges refer to the same cell. It counts obligations. It gives no bound on the total number of deeper inaccessible cells.
+
+Divide the maximum count by the number of source constraints and retain the record
+\[
+ M_\Delta=q_\Delta n+\tau_\Delta,\qquad 0\le\tau_\Delta<n.
+\]
+An entire group contains $n$ triangles. Neither an incomplete group nor the resulting quotient licenses a division of an individual face.
+
+\subsection{Complete milestones}
+
+
+For a complete hexagonal carrier $H_q$, six radial sectors each contain $1+3+\cdots+(2q-1)=q^2$ triangles. Its six sides each expose $q$ edges. Hence $N(H_q)=6q^2=qP(H_q)$ and $P(H_q)=6q$. The next layer contributes six disjoint strips of $(q+1)^2-q^2=2q+1$ triangles each. Their common radial edges carry adjacency information even though no triangle belongs to two strips.
+
+\section{The comparison shell at an arbitrary constraint count}
+For $n\geq6$ retain both integers in $n=6q+r$, $0\leq r<6$. Start with $H_q$ and attach one strip in each of $r$ selected sectors. Write $S_n$ for the resulting triangle count and $d_6(n)$ for the distance in constraints to a nearest complete milestone. Sections 7--8 of v0.14 give
+\[
+\begin{aligned}
+ S_n&=6q^2+r(2q+1), & d_6(n)&=\min\{r,6-r\},\\
+ S_n-6q^2&=r(2q+1), &6(q+1)^2-S_n&=(6-r)(2q+1).
+\end{aligned}
+\]
+The smaller difference is $G_n=d_6(n)(2q+1)$. At $r=3$ both descriptions apply. These equalities count all triangles available in the selected strips. They provide no maximum over unrestricted fillings of an arbitrary polygon.
+
+
+To prove attainment in the comparison carrier, allow exactly the $H_q$ cells and the selected strips, keeping all inherited radial adjacencies and source paths. Within each enlarged equilateral sector the new outer row alternates $q+1$ outward and $q$ inward triangles. Each inward triangle adjoins the previous row. Each outward triangle is connected through an inward neighbor when $q\ge1$. All strips therefore attach to the inner complex. The full candidate set is admissible, and its own cardinality bounds every subset. The comparison shell realizes the maximum. Its differences from the two milestones count actual symmetric differences because the three cell sets are nested.
+
+Here $q$ indexes the milestone, whereas $q_\Delta$ counts groups of $n$ faces. For example, at $n=17$ the first division gives $17=6(2)+5$ and the second gives $49=17(2)+15$. The nearest milestone is one constraint away, and the shell misses five cells. The four remainders answer distinct questions.
+
+
+\subsection{An exposed-edge check at seventeen constraints}
+Let $\varepsilon_i$ indicate whether sector $i$ receives its next strip, with $\varepsilon_7=\varepsilon_1$. The six outer sides supply $\sum_i(q+\varepsilon_i)=n$ edges. At each change of strip height the longer radial boundary exposes one extra unit. For the radial construction this gives
+\[
+ P_{\rm shell}=n+\sum_{i=1}^6|\varepsilon_{i+1}-\varepsilon_i|.
+\]
+At $17=6(2)+5$ the word $111110$ has two changes. Five outer sides have length three and one has length two. The two radial steps bring the perimeter to 19. The carrier has $24+5(5)=49$ triangles, five short of the next milestone of 54. The incidence identity gives $I=(147-19)/2=64$. The balanced ring still has exactly 17 constraints. Transferring the carrier's exposed-edge count to that ring would change the question.
+
+\subsection{A correction to the four-sector case}
+Definition 6.6 of v0.14 requires cyclic gaps between occupied positions to differ by at most one. Lemma 6.7 claims uniqueness up to rotations and reflections. Consider two words with four occupied sectors.
+\begin{center}
+\begin{tabular}{ccc}
+\toprule
+Word & Successive occupied spacings & Shorter vacant spacing\\
+\midrule
+$110110$ & $1,2,1,2$ & 3\\
+$111010$ & $1,1,2,2$ & 2\\
+\bottomrule
+\end{tabular}
+\end{center}
+Both satisfy the gap test. Rotations and reflections preserve the shorter separation of the vacant pair, so they cannot identify these words. A sufficient extra convention, used here, is to require the vacant positions also to satisfy the gap test when $r=4$. This forces opposite vacancies, recovering the complement chosen in the source proof. Without that convention the labeled carrier is ambiguous even after the stated symmetries. The counts $S_n$ and $G_n$ use only the number of packets and remain exact for either choice.
+
+
+For zero or six occupied positions the word is constant. For one or five, naming the unique exceptional position fixes the word up to rotation. At two, the two spacings sum to six and differ by at most one, forcing $3,3$. At three the only possible spacings are $2,2,2$. At four the additional vacant-position condition gives the complement of the two-position solution. Thus each repaired choice is unique up to the stated symmetries. An implementation may use the representatives
+\[
+ 000000,\quad100000,\quad100100,\quad101010,\quad
+ 110110,\quad111110,\quad111111 .
+\]
+The last is the same completed layer as the next milestone. These representatives are labels for comparisons. Moving from three to four occupied sectors can require relocation because the alternating triple cannot be contained in the chosen quadruple. The stage maps must allow a fresh allocation.
+
+
+
+\subsection{Exhausting the finite allocation choices}
+For a word with \(r>0\) occupied positions, list their labels
+\(p_1<\cdots<p_r\) and close the list by \(p_{r+1}=p_1+6\).
+Compare the largest and smallest successive differences.
+The empty word passes by convention. Compute a representative
+by taking the least printed word among the six cyclic starts
+of both traversals. This last operation tests equality under
+the declared symmetries only. It has no physical role in allocating
+a first sector. Testing all \(2^6\) words gives the following counts.
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Occupied count &0&1&2&3&4&5&6\\\midrule
+Occupied gaps pass &1&6&3&2&9&6&1\\
+Symmetry classes &1&1&1&1&2&1&1\\
+Both gap tests pass &1&6&3&2&3&6&1\\
+Remaining classes &1&1&1&1&1&1&1\\
+\bottomrule
+\end{tabular}
+\end{center}
+Among the nine admissible four-sector words, opposite vacancies
+give three choices of an undirected diameter. Separating the two
+vacancies by two steps gives six choices of the intervening
+position. Adjacent vacancies would give a gap of three together
+with gaps of one and fail the initial test. This accounts for all
+nine cases without relying on the enumeration. It also shows why
+excluding the second class changes the allocation rule even though
+the total number of contributed triangles is unchanged.
+
+\section{Balance and the meaning of stabilization}
+
+An abstract cyclic orientation register stores $j=an+b$, $0\le b<n$, after $j$ forward steps. Its successor increases $b$ by one or completes a turn and resets $b$ to zero. The first positive return to the initial orientation occurs at $n$, when the full-turn counter becomes one. Every cycle generated by a single successor of exact order $n$ is identified with this one by following the orbit of a chosen start. Changing the start rotates the labels. Reversing the successor reverses the traversal.
+
+
+The balanced boundary requires a common geometric successor, beyond a cyclic numbering of edges. Suppose a planar rotation $Q$ of order $d>1$ advances each edge vector to the next. The sum $v+Qv+\cdots+Q^{d-1}v$ is fixed by $Q$, hence zero. If $d<n$ the path returns early and repeats vertices, contradicting simplicity. For order $n$ a positive uniform turn of $k$ primitive steps accumulates $k$ complete turns around the path. A simple positively oriented polygon has turning number one, forcing $k=1$. Equal lengths now give the regular polygon up to rigid motion and choice of starting vertex. Reversal changes the orientation. This identifies the target under the stated hypothesis. It supplies no collision-free deformation algorithm for every initial core.
+
+For each positive integer $m$ choose $q\geq2m$. Then
+\[
+ md_6(n)\leq3m<n,\qquad
+ mG_n\leq m(6q+3)\leq3q^2+\tfrac32q<6q^2\leq S_n .
+\]
+The first comparison counts constraints and the second counts triangles. Adding these defects would lose their units. The same inequalities hold on every unbounded increasing subsequence. With the sector convention fixed and inherited stage maps as in v0.14 section 9, two such subsequences admit their increasing union as a common refinement. This is the sense in which they share a circle class. Physical size grows throughout. A fixed-radius drawing requires a subsequent change of reporting scale.
+
+
+\subsection{The comparison maps}
+A stage record $\Sigma_n$ includes the oriented boundary, the full division $(q,r)$, selected word, carrier and the two typed defects. In the ordered system $(\Sigma_n)_{n\ge6}$ fix one comparison from each stage to its successor. Adjoin a constraint, recompute the allocation, and realize the balanced target up to the declared symmetries. This compares completed stages without prescribing a physical motion. Longer comparisons compose these elementary ones. Every diagram on increasing indices commutes because both routes traverse the same elementary comparisons. Reflexivity and symmetry of common refinement follow from the definition. For transitivity take the sorted union of all three index sets and inherit the comparisons from the full system. The component bounds hold there as well. The resulting equivalence class depends on using the same system. It makes no assertion about unrelated deformations or refinements.
+
+
+\section{A separate perimeter calculation from complete hinges}
+Version 0.8, sections 4--6, studies the subsequence $P_k=6\cdot2^k$. To avoid confusion with shell counts, denote its support span by $s_k$ and vertex span by $v_k$. Start with $s_0^2=3$, $1<s_0<2$, $v_0=2$. The composition
+\[
+ H(a,b)\circ H(c,d)=H(ac-bd,ad+bc)
+\]
+multiplies squared weights $a^2+b^2$ and $c^2+d^2$ by direct expansion. Positive orientation equivalence requires zero cross product and positive dot product. Requiring two new hinges $H(X,1)$ to agree in orientation with one old $H(s_k,1)$ gives
+\[
+ X^2-1=2s_kX,\qquad (X-s_k)^2=s_k^2+1 .
+\]
+On $X>s_k$ the left square increases strictly from zero without bound. The unique completion is $s_{k+1}=s_k+v_k$, with $v_{k+1}>0$ fixed by $v_{k+1}^2=s_{k+1}^2+1$. Every new edge is a whole unit.
+
+
+To check that squaring the new hinge preserves the required direction, use $H(X,1)^2=H(X^2-1,2X)=2XH(s_k,1)$. The positive multiplier preserves orientation as well as collinearity. The weight identity is
+\[
+ (ac-bd)^2+(ad+bc)^2=(a^2+b^2)(c^2+d^2).
+\]
+At the six-edge base a unit equilateral triangle gives a doubled altitude of squared length three and a doubled circumradius of two for the regular hexagon. The recurrence chooses positive spans throughout. Replication doubles the number of edges. It also changes the radius, so this construction must be distinguished from bisecting a fixed-radius boundary.
+
+
+Put $L_k=P_k/v_k$ and $U_k=P_k/s_k$. Since $s_{k+1}>2s_k$, the upper bound decreases. Also $v_{k+1}^2=2v_k(v_k+s_k)<4v_k^2$, so the lower bound increases. Factoring $v_k^2-s_k^2=1$ and using $s_k\geq P_k/(2s_0)$ gives
+\[
+ 0<U_k-L_k=\frac{P_k}{s_kv_k(s_k+v_k)}
+ <\frac{12s_0}{P_k^2}<\frac{24}{P_k^2}.
+\]
+Thus the brackets select one real report $\pi_C$. Independently define $\pi_A$ as twice the first positive zero of analytic cosine. At $x_k=\pi_A/P_k$, the reports $\cot x_k$ and $1/\sin x_k$ have the stated initial values and satisfy the same recurrence by the angle addition identities. The inequalities $\sin x_k<x_k<\tan x_k$ place $\pi_A$ inside every bracket. Hence $\pi_C=\pi_A$. This identifies the constant after constructing the brackets.
+
+
+For clarity, choose analytic sine and cosine as the solutions of $y''+y=0$ with initial pairs $(0,1)$ and $(1,0)$, respectively. On $0<x<\pi_A/2$ the differences $x-\sin x$ and $\tan x-x$ start at zero with positive derivatives $1-\cos x$ and $\tan^2 x$. This proves the bracket inequalities used above. The double-angle identity gives $\cot(x/2)=\cot x+1/\sin x$, verifying the positive branch. Finally the unit-speed parametrization $(\cos t,\sin t)$ traverses the conventional unit circle in an interval of length $2\pi_A$. Its length divided by diameter is $\pi_A$. This proves agreement with the conventional Euclidean report $\pi_E$ after the coordinate frame has been introduced.
+
+
+\section{Area and the cost of keeping triangles whole}
+With reporting radius $R_k=v_k/2$, a fan from the center gives $A_k=P_ks_k/4$. Consequently
+\[
+ \frac{A_k}{R_k^2}=\frac{P_k}{v_k}\frac{s_k}{v_k}\longrightarrow\pi_C
+\]
+because $1-(s_k/v_k)^2=1/v_k^2$. To verify this using whole cells, take a complete unit-triangle tiling. Count fully contained triangles as $T^-$ and all triangles meeting the closed region as $T^+$. Each of the $B=T^+-T^-$ uncertain triangles meets a boundary edge. A triangle touching one unit edge lies in a $3$ by $2$ rectangle about that edge because its diameter is one. With area $s_0/4$ per triangle and $s_0>12/7$, fourteen such triangles would exceed area six. Thus $B\leq13P_k$, independently of tiling placement. The normalized area bracket has width
+\[
+ \frac{s_0 B}{v_k^2}\leq\frac{13s_0U_0}{v_k},
+\]
+which vanishes. This covering proof connects whole-cell counts to area. The shell difference $G_n$ alone cannot replace it.
+
+
+For each placement $\omega$, including rotation and offset, the count densities are $\Theta^\pm=4T^\pm/v_k^2$. Their difference is $4B/v_k^2$, so both converge uniformly in placement to $4\pi_C/s_0$. In whole-count form choose $k$ with $v_k>13mU_0$. Then $mB\le13mP_k<v_k^2$ for every later stage as well. Multiplication by the projected area $s_0/4$ per cell gives $\pi_C$ in squared-radius units, or $\pi_C R^2$ at a reported radius $R$.
+
+\section{Computational checks and their interpretation}
+The hinge audit in v0.8 used 140-decimal working precision for 25 stages. It squared each new hinge, tested the oriented proportionality and the one-unit invariant, checked both endpoint sequences and compared the spans with separate analytic and regular-polygon calculations. The largest proportionality and invariant residuals reported were $9.24\cdot10^{-128}$ and $3.70\cdot10^{-127}$. Both span checks agreed within $2.21\cdot10^{-133}$. Selected rows follow. At large counts rounded endpoints may coincide even though their unrounded difference is positive.
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Edges & Lower & Upper & Width & Normalized area\\
+\midrule
+6&3.000000000&3.464101615&0.464101615&2.598076211\\
+24&3.132628613&3.159659942&0.027031329&3.105828541\\
+96&3.141031951&3.142714600&0.001682649&3.139350203\\
+1536&3.141590463&3.141597034&0.000006571&3.141583892\\
+393216&3.141592654&3.141592654&$1.002668\,10^{-10}$&3.141592653\\
+\bottomrule
+\end{tabular}\end{center}
+The final stage with 100,663,296 edges reported
+\[
+ 3.14159265358979272848<\pi_C<3.14159265358979425843
+\]
+and width $1.52995032348\cdot10^{-15}$. These are archived numerical estimates. The analytic squeeze establishes equality independently of rounded endpoints.
+
+The area audit recorded 128 orientation and offset trials through 768 edges, four more at 1536 and 20 independently checked cases. For each finite polygon, enumerate full triangles in a bounding rectangle enlarged by one cell diameter. Inner inclusion follows by testing all three vertices against the convex polygon. For outer inclusion test for a nonempty intersection, allowing boundary touches. A triangle can contain a polygon vertex without any of its own vertices lying inside the polygon. A vertex-only outer test would miss such possibilities. Multiply counts by $s_0/v_k^2$ to obtain the following archived area reports.
+\begin{center}\small
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+Edges & Min.\ inner & Polygon & Max.\ outer & Max.\ gap & Max.\ $B$ & Max.\ $B/v_k^2$\\
+\midrule
+24 &2.301710&3.105829&4.072256&1.593491&54&0.920003\\
+48 &2.741318&3.132629&3.608167&0.800168&108&0.461977\\
+96 &2.933387&3.139350&3.337608&0.389388&210&0.224813\\
+192 &3.038501&3.141032&3.255040&0.197528&426&0.114043\\
+384 &3.091799&3.141452&3.193352&0.098075&846&0.056624\\
+768 &3.117094&3.141558&3.166626&0.049212&1698&0.028413\\
+1536 &3.129077&3.141584&3.153915&0.024563&3390&0.014181\\
+\bottomrule
+\end{tabular}\end{center}
+At 24 edges the difference between the two extreme reports is $1.770546$, exceeding the maximum single-placement gap $1.593491$. The two extremes need not occur in the same trial. The latter gap agrees with $s_0B/v_k^2$ for the largest band after rounding. The maximum band of 54 is below the uniform bound $13(24)=312$. The measured decline in fractional area uncertainty is consistent with a first-order bound in inverse span. The hinge bracket has a stronger inverse-square bound because it compares two exact support spans without introducing uncertain boundary cells.
+
+\section{Scope and provenance}
+The finite measure argument integrates Joseph Fredrickson's \emph{The Primitive Measure Theorem}, revised June 11, 2026. The hinge recurrence, area placement study and numerical records come from \emph{Constructive Ring and Circle Closure}, v0.8, July 8, 2026. The carrier, source, incidence and cofinal comparison arguments use v0.14, July 10, 2026. The four-sector correction, exposed radial edge formula and distinction between separate placement extrema and a paired gap qualify the corresponding conclusions. The abstract shell result concerns the declared carrier. The analytic projection and area estimates use the additional planar hypotheses stated above.
+\end{document}

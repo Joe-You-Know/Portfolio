@@ -1,0 +1,84 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=0.79in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,microtype}
+\usepackage[T1]{fontenc}
+\usepackage{hyperref}
+\hypersetup{hidelinks}
+\title{Shared Baby/Giant Tables, Quadratic-Pair Trees, and Source Events\\for Sliding Quotient--Remainder Correction Circuits}
+\author{Causal Mathematics --- independently replayable implementation note}
+\date{October 23, 2026}
+\newtheorem{proposition}{Proposition}
+\begin{document}
+\maketitle
+\begin{abstract}
+We integrate a public relative-translation orbit, reusable baby/giant tables, anchor-dependent quadratic-pair trees, anchor-independent denominators, and indexed exceptional-event lookup into the existing zero-safe v44/v47 sliding correction/leaf evaluator. The result is exact at the level of Laurent order, nonzero leading unit, and signed source-event list. Across seven comparisons covering two different-order 17-bit curves, an 18-bit control, and secp256k1, 592 correction-and-leaf comparisons were identical to the previous optimized evaluator. Including normalizer and orbit preparation, the shared implementation reduced measured QR cuts from 360,849 to 173,533 and finite group operations from 36,816 to 3,455; cumulative traced execution time changed from 5.6123 to 1.6237 seconds. Peak traced memory rose by roughly 2.1--2.4 times per case. A separate literal-source evaluator verified 128 checks, including source-event cancellation. These are bounded-input benchmark results, not a constant-work inverse or a full bit-complexity theorem.
+\end{abstract}
+
+\section{Public state and exact quotient--remainder discipline}
+On $E_b:y^2=x^3+b$ over a prime field, let $G$ have odd prime order $n$. The input is a public point $P_0$; no scalar $d$ with $P_0=[d]G$ is given to the evaluator. For a finite declared range $0\le j\le J<n$, precompute the public table
+\[
+\mathcal T(j)=P_0+[j]G,\qquad \mathcal I(\mathcal T(j))=j.
+\]
+Distinctness in this range makes $\mathcal I$ well-defined; its output is the \emph{relative translation index}, not the unknown absolute scalar label. All field producers $Z$ undergo the exact integer cut $Z=qp+r$, $0\le r<p$. Multiplicative inverses are applied only to certified nonzero units; the audit checks inverse identities $uv=1+ap$.
+
+At scale $m=2^\ell$ the v44/v47 correction contains three retained vertical products
+\[
+V_N(P_j,[4m]G;u_{2m}),\quad
+V_N(P_j+[2m]G,[4m]G;u_m),\quad
+V_N(P_j,[4m]G;u_m),
+\quad N=\frac{L}{2m},\quad P_j=P_0+[2j]G.
+\]
+The first product carries exponent $4m$, the second exponent $1$, and the third exponent $-2m$. The $K_m^{-N}$ normalizer is public. Signed root/pole provenance belongs to the original three products and must be retained even when their net order vanishes.
+
+\section{Four exact forms of reuse}
+\begin{proposition}[Translation, baby/giant, and event table sharing]
+Fix a query batch and a set of scales. The following caches preserve every vertical product and its signed zero/pole history.
+\begin{enumerate}
+\item A single table $\mathcal T(j)$ supplies the point $P_0+[j]G$ to all scales. The reversed table $\mathcal I$ supplies exact relative source positions for exceptional equality events.
+\item For any regular source segment with start $a$, step $s$, and baby width $w$, the point tuple $\bigl(\mathcal T(a+is)\bigr)_{0\le i<w}$ depends only on $(a,s,w)$ and can be reused regardless of the target anchor.
+\item The baby denominator $D(X)=\prod_{i=0}^{w-1}(X-x_{\mathcal T(a+is)})^2$ depends only on the same triple. A quadratic pair numerator $A(X)+B(X)Y$ additionally depends on the target abscissa $u$, and is therefore cached by $(a,s,w,u)$. Numerators for \emph{different} $u$ are not presumed equal.
+\item For a vertical product on indices $a+sk$, $0\le k<N$, exceptional indices are found by looking up $U_m$, $-U_m$ and the typed neutral point in $\mathcal I$, then applying exact quotient and remainder to their offsets relative to $a$ and step $s$. Cached Laurent atoms are keyed by $(j,m)$ and preserve signed source occurrences.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Every reused point is the same elliptic sum, so its coordinate report and signed sheet agree. The denominator is a product of identical factors and is independent of the chosen anchor. The quadratic-pair numerators arise by applying the same exact product tree to identical labelled baby points and a fixed anchor. A possible exceptional source is precisely a point equal to $\pm U_m$ or $O$; the public lookup tests those equalities without identifying $d$. Each event is retained before any Laurent unit inversion. Hence cache hits replace evaluations by exactly the same previously certified values and source lists.
+\end{proof}
+
+On a nonsingular ordinary chart, product values are read from a quadratic pair and shared denominator. If an intermediate giant-addition chart is singular, the affected block is reconstructed from its already cached \emph{actual translated points}; a true zero/pole enters the Laurent ledger. This is not cancellation of a zero-valued field report.
+
+\section{Sliding and neighboring seed windows}
+For each constituent window of length $N$, step $4m$, and query shift $2j$, the $j\to j+2m$ update is an exact outgoing/incoming factor replacement. Written without inverse assumptions,
+\[
+V_{j+2m}\,f_{j}=V_j\,f_{j+L},
+\]
+where $f_j$ and $f_{j+L}$ are the same labelled vertical factor at the leaving and entering positions. Laurent orders add, certified nonzero leading units multiply, and the event multiset removes and inserts the corresponding indexed occurrence; opposing event weights are never erased merely because their sum vanishes.
+
+A batch of overlapping seed windows with public offsets $h_1,\dots,h_t$ and local length $M$ can be evaluated as one union of relative queries $0\le j< M+\max h_i$ (when the offsets start at zero). Its already computed records are sliced at $j=h_i,\ldots,h_i+M-1$. To compare independent local source-event ledgers against the union ledger, translate their relative event indices by $2h_i$. This is a change of public relative origin, not a scalar-recovery operation.
+
+\section{Audits and unified accounting}
+\begin{center}\small
+\begin{tabular}{lrrrr}
+\toprule
+End-to-end category & Previous & Shared & Change\\
+\midrule
+Field QR cuts & 360,849 & 173,533 & $-51.9\%$\\
+Field inversions & 44,733 & 7,550 & $-83.1\%$\\
+Group add/double operations & 36,816 & 3,455 & $-90.6\%$\\
+Elapsed time, sum of traced cases & 5.6123 s & 1.6237 s & $-71.1\%$\\
+Division operand-width proxy & 8.610 billion & 4.042 billion & $-53.1\%$\\
+\bottomrule
+\end{tabular}
+\end{center}
+All totals cover the same seven parameter sets. Unlike evaluation-only figures, these numbers \emph{include both normalizer preparation and the shared point-orbit table}. Shared setup is charged as ordinary field/group operations. The quotient-width workload proxy is a sum of integer input widths multiplied by the field-prime bit width; it is \emph{not} measured CPU bit operations, and the costs of Python integer inversion and memory movement remain separate.
+
+For the seven cases, 592 correction/$H_L$ transcript comparisons matched exactly, including their indexed event histories. The shared code recorded 59 hits on already constructed quadratic pairs and 141 denominator-product cache hits, beyond its point-table and giant-table reuse. Four additional independent direct-source cases checked 128 correction/$H_L$ values, with 0 discrepancies. Across those independent cases, 90 exceptional source records were verified, including 10 finite values with nonempty, internally cancelling histories.
+
+Three overlapping length-32 windows (offsets $0,12,24$) were also checked against independent evaluators. The single shared computation covered 56 unique positions instead of separately repeating 96 query positions. Their event-index conversions agreed with independent ledgers. For the 17-bit $b=7$ example with query source $0$, repeated-window QR cuts fell from 134,808 to 22,027 during evaluation (preparation excluded in this \emph{specific} neighbor comparison).
+
+\paragraph{Memory.} Across the seven end-to-end cases the shared method had about $2.1$--$2.4$ times the traced Python peak of the old method (for instance at $L=128$ on the 17-bit $b=7$ curve: 550 KB versus 226 KB). These are peak allocations observed by Python's tracer for a single invocation, not maximum resident-set sizes of the process.
+
+\section{Scope and next gate}
+The present table covers only a declared finite query batch; its construction is $\Theta(J)$ in public point visits and storage, and a precomputed full progression is not a substitute for a source-label inversion on an arbitrary input. Cache benefits are strongest across related query windows. In particular, the code preserves a complete labelled Laurent history but does not prove an asymptotic single-query sublinear cost. The immediate next benchmark should vary the table budget, comparing full orbit precomputation with sparse, segmented public-point caches and memory-bounded polynomial subproduct reuse, while keeping exact exceptional-state checks.
+
+\paragraph{Reproducibility.} Run \texttt{python shared\_tables\_v47\_pipeline.py} for the seven shared-vs-existing comparisons and three neighboring-window comparisons; then run \texttt{python audit\_shared\_tables\_v47\_end\_to\_end.py} for full preparation-inclusive metering and independent literal-source checks. Both scripts use \texttt{curves\_qday.json} and the previously verified v44/v47 engine scripts available in the same research directory.
+\end{document}

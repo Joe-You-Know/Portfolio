@@ -1,0 +1,1054 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+%
+\documentclass[
+  10pt,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=0.78in]{geometry}
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\newenvironment{Shaded}{}{}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{\textbf{#1}}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  colorlinks=true,
+  linkcolor={Maroon},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+{
+\hypersetup{linkcolor=}
+\setcounter{tocdepth}{3}
+\tableofcontents
+}
+\section{Phase 89 - PCL Machine-Limb Every-Carry Audit of
+secp256k1}\label{phase-89---pcl-machine-limb-every-carry-audit-of-secp256k1}
+
+\textbf{Date:} July 14, 2026\\
+\textbf{Audit basis:} \emph{Primitive Constructive Logic, Complete Proof
+v1.0}\\
+\textbf{Depends on:} Phase 88, \emph{Bottom-Up Every-Quotient Audit of
+Point Mathematics and secp256k1}\\
+\textbf{Executable:}
+\texttt{secp256k1\_pcl\_machine\_limb\_audit\_phase89.py}
+
+\subsection{Executive verdict}\label{executive-verdict}
+
+Phase 88 stopped at exact integer quotient-remainder identities
+
+\[
+A=q_Ap+r_A,
+\qquad 0\le r_A<p.
+\]
+
+Phase 89 lowers those integer constructions into machine-word carriers.
+A 256-bit field report is represented by indexed limbs in base
+
+\[
+B=2^w,
+\qquad
+w\in\{32,64\}.
+\]
+
+For \(w=32\), a field element has eight limbs. For \(w=64\), it has
+four. The same field value therefore has different positional extraction
+ledgers, carry chains, borrow chains, multiplication routes, and
+normalization traces even though both carriers report the same residue.
+
+The audit reaches five central conclusions.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{A field element is a positional report over a chosen limb
+  carrier.} The 32-bit and 64-bit representations are not constructively
+  identical, even when their recomposed integer values agree.
+\item
+  \textbf{A machine carry or borrow is a quotient lane.} Each word
+  operation is an exact division state by \(B\), not an implementation
+  detail outside the mathematics.
+\item
+  \textbf{Schoolbook multiplication is a nested quotient ledger.} Every
+  multiply-accumulate produces one remainder limb and one carry
+  quotient.
+\item
+  \textbf{Pseudo-Mersenne reduction preserves an exact global quotient.}
+  Every fold contributes a public integer quotient \(H_i\), and their
+  sum reconstructs \(\lfloor X/p\rfloor\).
+\item
+  \textbf{Word size changes construction cost without changing field
+  semantics.} The 32-bit run required 112,373 word multiply-accumulates;
+  the 64-bit run required 29,364, while all endpoint field and point
+  reports were identical.
+\end{enumerate}
+
+This is the first audit layer where the distinction between a
+mathematical quotient and a physical representation quotient becomes
+explicit.
+
+\subsection{1. Scope and non-claims}\label{scope-and-non-claims}
+
+This audit covers a mathematical machine-limb model. A limb is an
+integer word in
+
+\[
+\{0,1,\ldots,2^w-1\}.
+\]
+
+A multiply-accumulate event is modeled by a \(w\)-by-\(w\) product
+accumulated into a \(2w\)-bit temporary and divided by \(2^w\). The
+audit does not yet claim to model:
+
+\begin{itemize}
+\tightlist
+\item
+  a specific processor instruction set;
+\item
+  instruction scheduling or pipeline timing;
+\item
+  register allocation;
+\item
+  memory hierarchy or cache behavior;
+\item
+  compiler transformations;
+\item
+  side-channel leakage;
+\item
+  constant-time masking;
+\item
+  specialized assembly reduction sequences.
+\end{itemize}
+
+Those are lower implementation layers. The present layer is exact enough
+to expose every positional quotient, carry, borrow, partial product,
+pseudo-Mersenne fold, and canonical subtraction needed by a standard
+multi-precision implementation.
+
+\subsection{2. Primitive limb carrier}\label{primitive-limb-carrier}
+
+Let
+
+\[
+B=2^w,
+\qquad
+L=256/w.
+\]
+
+A canonical field report \(x\), with \(0\le x<p<2^{256}\), is decomposed
+by repeated complete extraction:
+
+\[
+x_i=B x_{i+1}+\ell_i,
+\qquad
+0\le \ell_i<B,
+\]
+
+starting with \(x_0=x\). After \(L\) stages,
+
+\[
+x=\sum_{i=0}^{L-1}\ell_iB^i.
+\]
+
+The limb \(\ell_i=0\) is an indexed zero-position report. It is not
+absence. Its position remains necessary to reconstruct the integer.
+
+The two audited carriers are:
+
+\begin{longtable}[]{@{}lrr@{}}
+\toprule\noalign{}
+Carrier & Base & Limbs per field element \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+32-bit & \(2^{32}\) & 8 \\
+64-bit & \(2^{64}\) & 4 \\
+\end{longtable}
+
+The recomposition map is value-preserving, but it erases the chosen word
+width and all extraction occurrences.
+
+\subsection{3. Addition carries as quotient-remainder
+states}\label{addition-carries-as-quotient-remainder-states}
+
+For limb position \(i\), let \(a_i,b_i\) be input limbs and \(c_i\) the
+incoming carry. Construct
+
+\[
+t_i=a_i+b_i+c_i.
+\]
+
+The output limb and next carry are the unique quotient-remainder state
+
+\[
+t_i=Bc_{i+1}+r_i,
+\qquad
+0\le r_i<B.
+\]
+
+Thus a carry is literally the quotient
+
+\[
+c_{i+1}=\left\lfloor\frac{a_i+b_i+c_i}{B}\right\rfloor.
+\]
+
+The projected machine result retains \(r_i\) in the output word and
+transports \(c_{i+1}\) to the next indexed position. Dropping the carry
+before it is transported is not an approximation; it changes the
+constructed integer.
+
+The audit records at every position:
+
+\[
+(a_i,b_i,c_i,t_i,c_{i+1},r_i).
+\]
+
+\subsection{4. Subtraction borrows as signed quotient
+lanes}\label{subtraction-borrows-as-signed-quotient-lanes}
+
+For fixed-width subtraction, construct
+
+\[
+s_i=a_i-b_i-\beta_i.
+\]
+
+If \(s_i\ge0\), then
+
+\[
+r_i=s_i,
+\qquad
+\beta_{i+1}=0.
+\]
+
+If \(s_i<0\), the machine reports
+
+\[
+r_i=s_i+B,
+\qquad
+\beta_{i+1}=1.
+\]
+
+Equivalently,
+
+\[
+a_i-b_i-\beta_i=r_i-B\beta_{i+1}.
+\]
+
+The borrow is therefore a signed quotient lane. The fixed-width output
+alone reports the difference modulo \(B^L=2^{256}\).
+
+For secp256k1,
+
+\[
+2^{256}=p+C,
+\qquad
+C=2^{32}+977.
+\]
+
+When a field subtraction \(a-b\) borrows, the wrapped word result is
+
+\[
+W=2^{256}+a-b.
+\]
+
+The canonical field result is obtained by the exact correction
+
+\[
+W-C=a-b+p.
+\]
+
+So a negative field difference is repaired by subtracting the
+pseudo-Mersenne complement \(C\), not by treating the wrapped output as
+the field result.
+
+\subsection{5. Schoolbook multiplication down to every
+multiply-accumulate}\label{schoolbook-multiplication-down-to-every-multiply-accumulate}
+
+Let
+
+\[
+a=\sum_{i=0}^{L-1}a_iB^i,
+\qquad
+b=\sum_{j=0}^{L-1}b_jB^j.
+\]
+
+The executable uses the classic row-wise schoolbook construction. For
+each pair \((i,j)\), with output position \(k=i+j\), form
+
+\[
+u_{i,j}
+=
+R_k+a_ib_j+c_{i,j},
+\]
+
+where \(R_k\) is the output limb already accumulated at that position
+and \(c_{i,j}\) is the incoming row carry. Split it exactly:
+
+\[
+u_{i,j}=Bc_{i,j+1}+R_k',
+\qquad
+0\le R_k'<B.
+\]
+
+Every event retains:
+
+\begin{itemize}
+\tightlist
+\item
+  both source limbs;
+\item
+  the pre-existing destination limb;
+\item
+  the incoming carry;
+\item
+  the complete temporary integer;
+\item
+  the outgoing carry quotient;
+\item
+  the output remainder limb.
+\end{itemize}
+
+For both word sizes, every temporary satisfied
+
+\[
+0\le u_{i,j}<B^2,
+\]
+
+so it fits the declared \(2w\)-bit mathematical temporary.
+
+The product closure is verified by recomposition:
+
+\[
+\sum_kR_kB^k=ab.
+\]
+
+No field reduction occurs until this full integer product has been
+constructed.
+
+\subsection{6. The secp256k1 pseudo-Mersenne
+boundary}\label{the-secp256k1-pseudo-mersenne-boundary}
+
+The prime is
+
+\[
+p=2^{256}-2^{32}-977.
+\]
+
+Define
+
+\[
+C=2^{32}+977.
+\]
+
+Then
+
+\[
+2^{256}=p+C.
+\]
+
+For any nonnegative integer \(X\), split at the 256-bit boundary:
+
+\[
+X=L+H2^{256},
+\qquad
+0\le L<2^{256}.
+\]
+
+Replacing the high part by \(HC\) gives
+
+\[
+X'=L+HC.
+\]
+
+The fold is not merely a congruence. It has the exact quotient identity
+
+\[
+\boxed{X=X'+Hp.}
+\]
+
+Therefore the high component \(H\) is the exact quotient contribution
+transported by that fold.
+
+If \(X'\) still exceeds the 256-bit carrier, split and fold again:
+
+\[
+X_i=X_{i+1}+H_ip.
+\]
+
+After \(t\) folds,
+
+\[
+X_0=X_t+p\sum_{i=0}^{t-1}H_i.
+\]
+
+Since the final folded value is below \(2^{256}=p+C\), at most one final
+subtraction of \(p\) is needed. If \(\delta\in\{0,1\}\) records that
+subtraction, then
+
+\[
+X_0
+=
+\left(\sum_iH_i+\delta\right)p+r,
+\qquad
+0\le r<p.
+\]
+
+Hence
+
+\[
+\boxed{
+\left\lfloor\frac{X_0}{p}\right\rfloor
+=
+\sum_iH_i+\delta.
+}
+\]
+
+The audit verifies this equality for every multiplication, square,
+addition overflow, and inversion step. The composed fold quotient agreed
+with Python's independent Euclidean quotient in all 3,084 audited
+carrier-specific reduction runs combined.
+
+\subsection{7. Fold depth observed}\label{fold-depth-observed}
+
+Each carrier performed the same 1,542 field reductions because the field
+algorithm was identical. Their fold-depth histogram was also identical:
+
+\begin{longtable}[]{@{}rr@{}}
+\toprule\noalign{}
+Fold rounds & Number of reductions \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+0 & 13 \\
+1 & 250 \\
+2 & 1,279 \\
+\end{longtable}
+
+Total fold events per carrier:
+
+\[
+250+2(1279)=2808.
+\]
+
+No tested reduction required a third fold. Only three reductions per
+carrier required the final conditional subtraction of \(p\).
+
+This equality across word sizes is expected: fold depth is determined by
+the integer magnitude relative to the 256-bit boundary, not by whether
+that integer is stored in four or eight words.
+
+\subsection{8. Exact field operations}\label{exact-field-operations}
+
+\subsubsection{8.1 Addition}\label{addition}
+
+The limb adder constructs the full integer
+
+\[
+S=a+b.
+\]
+
+If a 257th bit is produced, it is represented as an additional indexed
+limb and folded using the same pseudo-Mersenne identity. The final
+report satisfies
+
+\[
+S=q_Sp+r_S.
+\]
+
+\subsubsection{8.2 Subtraction}\label{subtraction}
+
+The limb subtractor first constructs the fixed-width report modulo
+\(2^{256}\). A terminal borrow selects the exact correction by \(C\).
+The result satisfies
+
+\[
+a-b=q_Dp+r_D,
+\]
+
+where \(q_D\in\{-1,0\}\) for canonical inputs.
+
+\subsubsection{8.3 Multiplication and
+square}\label{multiplication-and-square}
+
+The full schoolbook product is constructed before reduction:
+
+\[
+M=ab.
+\]
+
+Pseudo-Mersenne folding then produces
+
+\[
+M=q_Mp+r_M.
+\]
+
+Squaring is retained as a typed multiplication occurrence with equal
+source reports. The present executable does not yet use a
+symmetry-optimized squaring algorithm, so it preserves the same
+schoolbook shape as multiplication.
+
+\subsection{9. Inversion without an unlowered multi-limb division
+primitive}\label{inversion-without-an-unlowered-multi-limb-division-primitive}
+
+Phase 88 audited inversion through the Extended Euclidean Algorithm.
+Lowering a fast multi-limb EEA requires a separate audit of normalized
+long division, quotient estimation, correction, and signed coefficient
+growth.
+
+Phase 89 instead constructs an end-to-end machine-limb inverse using
+Fermat's relation
+
+\[
+a^{-1}\equiv a^{p-2}\pmod p,
+\qquad a\ne0.
+\]
+
+The fixed exponent \(p-2\) is itself decomposed by repeated
+quotient-remainder extraction in base two. A left-to-right
+square-and-multiply recurrence then uses only the already audited limb
+multiplication and pseudo-Mersenne reduction.
+
+For each inversion:
+
+\begin{itemize}
+\tightlist
+\item
+  256 indexed exponent bits are extracted;
+\item
+  256 field squares are performed;
+\item
+  one field multiplication is performed for each one-bit;
+\item
+  a final audited product verifies \(aa^{-1}=1\).
+\end{itemize}
+
+The test performed three inversions in each carrier:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  one standalone field inverse;
+\item
+  the denominator inverse for \(17G+29G\);
+\item
+  the tangent denominator inverse for \(2(17G)\).
+\end{enumerate}
+
+All inverses matched independent modular-reference results.
+
+\subsection{10. Affine point arithmetic from limb operations
+only}\label{affine-point-arithmetic-from-limb-operations-only}
+
+The point audit uses no opaque field division or \texttt{\%\ p}
+operation inside the audited path.
+
+For addition,
+
+\[
+\lambda=(y_2-y_1)(x_2-x_1)^{-1},
+\]
+
+\[
+x_3=\lambda^2-x_1-x_2,
+\]
+
+\[
+y_3=\lambda(x_1-x_3)-y_1.
+\]
+
+Every subtraction is a borrow ledger, every inverse is a Fermat limb
+ledger, every multiplication is a schoolbook/fold ledger, and every
+output is canonically normalized.
+
+For doubling on secp256k1,
+
+\[
+\lambda=3x_1^2(2y_1)^{-1}.
+\]
+
+The coefficient three is constructed by two audited additions:
+
+\[
+x_1^2+x_1^2,
+\qquad
+2x_1^2+x_1^2.
+\]
+
+The executable verified:
+
+\[
+17G+29G=46G,
+\]
+
+\[
+2(17G)=34G,
+\]
+
+and audited the curve-equation closure of both outputs in both limb
+carriers.
+
+\subsection{11. Comparative results}\label{comparative-results}
+
+\subsubsection{11.1 Complete event counts}\label{complete-event-counts}
+
+\begin{longtable}[]{@{}lrr@{}}
+\toprule\noalign{}
+Measure & 32-bit carrier & 64-bit carrier \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Field limbs & 8 & 4 \\
+Total events & 206,703 & 91,392 \\
+Limb extractions & 40,380 & 20,190 \\
+Limb additions & 23,800 & 12,539 \\
+Limb subtractions & 200 & 100 \\
+Multiply-accumulates & 112,373 & 29,364 \\
+Multiplication carry propagations & 12,226 & 11,475 \\
+Pseudo-Mersenne folds & 2,808 & 2,808 \\
+Field reductions & 1,542 & 1,542 \\
+Field operations & 1,556 & 1,556 \\
+Exponent-bit extractions & 768 & 768 \\
+Inversions & 3 & 3 \\
+Point operations & 2 & 2 \\
+Failed identities & 0 & 0 \\
+\end{longtable}
+
+The 32-bit event ledger was
+
+\[
+\frac{206703}{91392}=2.26171875
+\]
+
+times larger overall.
+
+The multiply-accumulate ratio was
+
+\[
+\frac{112373}{29364}\approx3.82690.
+\]
+
+This approaches the expected quadratic dependence on limb count: an
+eight-by-eight multiplication has four times as many base partial
+products as a four-by-four multiplication, with deviations caused by
+short fold operands and carry propagation.
+
+\subsubsection{11.2 Carry and borrow
+counts}\label{carry-and-borrow-counts}
+
+\begin{longtable}[]{@{}lrr@{}}
+\toprule\noalign{}
+Measure & 32-bit & 64-bit \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Addition carries & 6,539 & 3,093 \\
+Multiplication carries & 100,048 & 27,822 \\
+Subtraction borrows & 55 & 35 \\
+Conditional subtractions of \(p\) & 3 & 3 \\
+\end{longtable}
+
+These counts are representation-dependent construction statistics. They
+are not properties of the final field residues alone.
+
+\subsubsection{11.3 Verification results}\label{verification-results}
+
+All tests passed in both carriers:
+
+\begin{itemize}
+\tightlist
+\item
+  generator curve membership;
+\item
+  standalone addition;
+\item
+  borrowing subtraction;
+\item
+  full multiplication;
+\item
+  standalone inversion;
+\item
+  point-addition endpoint;
+\item
+  point-doubling endpoint;
+\item
+  output curve membership;
+\item
+  every limb identity;
+\item
+  every carry/borrow identity;
+\item
+  every schoolbook product closure;
+\item
+  every pseudo-Mersenne quotient composition;
+\item
+  every canonical range condition.
+\end{itemize}
+
+\subsection{12. Projection hierarchy exposed by the
+audit}\label{projection-hierarchy-exposed-by-the-audit}
+
+The construction now has at least four distinct report layers:
+
+\[
+\Lambda_{\mathrm{MAC}}
+\longrightarrow
+\Lambda_{2^w}
+\longrightarrow
+\Lambda_{p}
+\longrightarrow
+(x,y).
+\]
+
+\subsubsection{12.1 Multiply-accumulate
+report}\label{multiply-accumulate-report}
+
+A single event retains
+
+\[
+(a_i,b_j,R_k,c_{in},u,c_{out},R_k').
+\]
+
+Projecting to \(R_k'\) alone erases the carry quotient and source
+product.
+
+\subsubsection{12.2 Limb-array report}\label{limb-array-report}
+
+The array
+
+\[
+(\ell_0,\ldots,\ell_{L-1})
+\]
+
+preserves the integer value relative to a declared base and index order,
+but erases the operation route that constructed those limbs.
+
+\subsubsection{12.3 Field report}\label{field-report}
+
+The canonical residue
+
+\[
+r\in\mathbb F_p
+\]
+
+erases:
+
+\begin{itemize}
+\tightlist
+\item
+  the word width;
+\item
+  the limb array;
+\item
+  all carry and borrow lanes;
+\item
+  all schoolbook partial products;
+\item
+  all fold highs;
+\item
+  the Euclidean field quotient;
+\item
+  the reduction schedule.
+\end{itemize}
+
+\subsubsection{12.4 Point report}\label{point-report}
+
+The affine point additionally erases the entire collection of
+field-operation ledgers that constructed its coordinates.
+
+Thus two implementations can produce the same affine point while
+differing at every machine-limb layer.
+
+\subsection{13. Formal preservation
+results}\label{formal-preservation-results}
+
+\subsubsection{Theorem 13.1 - Limb
+recomposition}\label{theorem-13.1---limb-recomposition}
+
+For a declared base \(B\) and indexed limb list \((\ell_i)\), repeated
+quotient-remainder extraction and positional recomposition are inverse
+on the bounded carrier:
+
+\[
+x=\sum_i\ell_iB^i.
+\]
+
+This preserves integer value but not the extraction history.
+
+\subsubsection{Theorem 13.2 - Carry-chain
+preservation}\label{theorem-13.2---carry-chain-preservation}
+
+If every addition lane satisfies
+
+\[
+a_i+b_i+c_i=Bc_{i+1}+r_i,
+\]
+
+then the recomposed output and terminal carry satisfy the exact
+whole-integer addition identity.
+
+\subsubsection{Theorem 13.3 - Borrow-chain
+preservation}\label{theorem-13.3---borrow-chain-preservation}
+
+If every subtraction lane satisfies
+
+\[
+a_i-b_i-\beta_i=r_i-B\beta_{i+1},
+\]
+
+then the recomposed fixed-width output equals the source difference
+modulo \(B^L\), and the terminal borrow records whether the source
+difference was negative.
+
+\subsubsection{Theorem 13.4 - Schoolbook
+closure}\label{theorem-13.4---schoolbook-closure}
+
+If every multiply-accumulate is split by \(B\) with its carry
+transported to the next indexed position, recomposition of the output
+limbs equals the unreduced integer product.
+
+\subsubsection{Theorem 13.5 - Fold quotient
+composition}\label{theorem-13.5---fold-quotient-composition}
+
+For the recurrence
+
+\[
+X_i=X_{i+1}+H_ip
+\]
+
+and final normalization
+
+\[
+X_t=\delta p+r,
+\qquad \delta\in\{0,1\},
+\]
+
+we have
+
+\[
+X_0=
+\left(\sum_iH_i+\delta\right)p+r.
+\]
+
+Therefore the global Euclidean quotient is the exact sum of the retained
+local fold quotients and final normalization event.
+
+\subsection{14. What Phase 89 corrects}\label{what-phase-89-corrects}
+
+A common implementation description says that secp256k1 reduction is
+cheap because the prime is close to \(2^{256}\). The bottom-up statement
+is more exact:
+
+\begin{quote}
+The field boundary admits a quotient-transport compiler in which every
+high 256-bit block becomes a small multiplication by \(C=2^{32}+977\),
+and the discarded multiple of the field prime is retained as the
+high-block quotient.
+\end{quote}
+
+Likewise, saying that 64-bit arithmetic is faster because it uses fewer
+limbs is only a projection-level summary. The audit identifies the exact
+avoided construction:
+
+\begin{itemize}
+\tightlist
+\item
+  half as many positional extraction occurrences;
+\item
+  approximately one quarter as many base multiply-accumulates for full
+  products;
+\item
+  fewer addition carries and subtraction borrows;
+\item
+  the same field quotient and fold count.
+\end{itemize}
+
+\subsection{15. Limitations and next lower
+boundary}\label{limitations-and-next-lower-boundary}
+
+The present executable uses straightforward schoolbook multiplication
+and generic pseudo-Mersenne folding. Production secp256k1 libraries
+frequently use specialized unrolled multiplication, optimized squaring,
+redundant limb ranges, delayed carries, Montgomery-style
+representations, or custom assembly.
+
+Those representations require their own PCL audit because they
+deliberately alter:
+
+\begin{itemize}
+\tightlist
+\item
+  limb radix and limb count;
+\item
+  allowed noncanonical limb ranges;
+\item
+  timing of carry propagation;
+\item
+  fold grouping;
+\item
+  normalization frequency;
+\item
+  temporary-width obligations.
+\end{itemize}
+
+The next lower audit should therefore be an \textbf{instruction-faithful
+secp256k1 implementation audit}, selecting one concrete implementation
+and retaining:
+
+\[
+\text{instruction inputs}
+\rightarrow
+\text{flags/carries}
+\rightarrow
+\text{register state}
+\rightarrow
+\text{limb report}.
+\]
+
+A particularly useful target would be the 5-by-52 or 10-by-26 field
+representation used in optimized secp256k1 software, followed by a
+comparison with the present canonical 4-by-64 and 8-by-32 carriers.
+
+\subsection{16. Reproducibility}\label{reproducibility}
+
+Run:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{py }\OperatorTok{.}\NormalTok{\textbackslash{}secp256k1\_pcl\_machine\_limb\_audit\_phase89}\OperatorTok{.}\FunctionTok{py}\NormalTok{ \textasciigrave{}}
+  \OperatorTok{{-}{-}}\NormalTok{out }\OperatorTok{.}\NormalTok{\textbackslash{}secp256k1\_pcl\_machine\_limb\_audit\_phase89}\OperatorTok{.}\FunctionTok{json}\NormalTok{ \textasciigrave{}}
+  \OperatorTok{{-}{-}}\NormalTok{summary{-}out }\OperatorTok{.}\NormalTok{\textbackslash{}secp256k1\_pcl\_machine\_limb\_audit\_phase89\_summary}\OperatorTok{.}\FunctionTok{json}
+\end{Highlighting}
+\end{Shaded}
+
+Deterministic transcript:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{475530b6a1e30bb52e092fab90a678f8d845ae1f99dfcd243a07d14ffd265056}
+\end{Highlighting}
+\end{Shaded}
+
+\subsection{17. Final conclusion}\label{final-conclusion}
+
+Phase 89 verifies the complete constructive chain
+
+\[
+\boxed{
+\text{word product}
+\rightarrow
+\text{carry/borrow ledger}
+\rightarrow
+\text{limb array}
+\rightarrow
+\text{pseudo-Mersenne quotient transport}
+\rightarrow
+\text{field residue}
+\rightarrow
+\text{affine point report}.
+}
+\]
+
+Every level is exact. Every projection is declared. The final residue
+and point remain valid reports, but they no longer stand in for the
+machine construction that produced them.
+
+\end{document}

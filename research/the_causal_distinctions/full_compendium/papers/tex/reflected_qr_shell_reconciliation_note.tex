@@ -1,0 +1,971 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{booktabs,longtable,array}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{verbatim}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{Reflected QR Shell Reconciliation}
+\rhead{Working Note}
+\cfoot{\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,parsep=0pt}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,parsep=0pt}
+
+\newcommand{\cRem}{\operatorname{cRem}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\QR}{\operatorname{QR}}
+\newcommand{\F}{\mathbf F}
+\newcommand{\Ocal}{\mathcal O}
+\newcommand{\Tcal}{\mathcal T}
+\newcommand{\Ecal}{\mathcal E}
+\newcommand{\boxedtext}[1]{\boxed{\text{#1}}}
+
+\title{\textbf{Reflected Quotient--Remainder Shell Reconciliation in Mixed Elliptic-Curve Ledgers}\\[4pt]
+\large Working derivation from shell comparators to inter-edge seam quotients}
+\author{Causal Mathematics\\Working research note}
+\date{October 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This note records a sequence of quotient--remainder (QR) reductions developed around a reflected mixed-coordinate elliptic-curve ledger.  The starting point is a centered shell comparator
+\[
+C_{\rm shell}=2B_xr_Z-r_\beta,
+\]
+whose sign decides the lower shell cell on the terminal quotient-tie fiber.  A first attempt to recover this sign from a single transported remainder produces a ternary carrier \(\omega_j^*\), but exact counterexamples show that an entire lawful fixed addition chain may remain in the zero cell.  Reflection pairing does not repair this universally: both \(P\) and \(-P\) may have all-zero \(\omega_j^*\) chains.
+
+The successful algebraic move is instead to retain both reflected post-carry remainders \(e_j^+,e_j^-\).  Their paired determinant
+\[
+e_j^+r_j^- - e_j^-r_j^+=C_{\rm shell}(e_j^+-e_j^-)
+\]
+removes the common large producer exactly.  This isolates one exceptional fiber, \(e_j^+=e_j^-\).  We derive an exact affine reflection law for the Atlas primitive coordinate,
+\[
+K_j^- = C_j-K_j^+,
+\qquad
+C_j=q_j^{E,+}+q_j^{E,-}-\mu_j,
+\]
+and convert the equality fiber into a public affine congruence in consecutive primitive coordinates.  On the coefficient-opposition chart the congruence reduces to a public reflection-constant condition.  We then cross-cancel the reflected PL5/PL6/PL7/PL8 ledgers, use the same \(n/p\)-straddling frame on the resulting three-step quantities, and reduce the dangerous condition to equality of two integer quotients.  Finally, overlapping PL5 packets are expanded edge-by-edge.  The shared-edge overlap does not telescope by itself, but the actual edge adjacency does remove the preceding producer and leaves a new primitive inter-edge seam quotient \(\chi_k\).  This \(\chi\)-lane is the next unresolved object.
+
+Throughout, algebraic identities are distinguished from finite computational controls.  The note should therefore be read as a proof ledger plus a record of counterexamples and surviving exceptional fibers, not as a claim that the final exceptional fiber has already been eliminated.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+\section{Scope and proof-status convention}
+
+The public mixed-ledger formulas used here are the PL1--PL8 and KS1--KS17 constructions of the \emph{Complete QR Atlas for Scalar Transport} \cite{atlas}.  In particular, the Atlas treats each public edge by exact integer quotient identities, forms the mixed public quantities \(C_{\rm inv},C_\lambda,D_j^C,E_j^C\), centers \(E_j^C\) modulo \(p\), and defines the primitive coordinate by subtracting the source-centering carry.  The public transition word is then the canonical centered-Euclidean word of the primitive coordinate pair.
+
+This note uses three labels:
+\begin{itemize}
+\item \textbf{Identity / theorem:} derived exactly from declared integer equations and centered-QR uniqueness.
+\item \textbf{Counterexample:} one exact lawful control is enough to refute a universal statement.
+\item \textbf{Empirical control:} finite search evidence only.  Such evidence is never promoted to a theorem.
+\end{itemize}
+
+\section{Public mixed ledger and primitive coordinate}
+
+Let a public affine edge have slope denominator \(D\), slope numerator \(N\), inverse representative \(v=D^{-1}\bmod p\), reduced slope \(\lambda\), input points with affine coordinates \((x_1,y_1),(x_2,y_2)\), and output \(P'=(x',y')\).  Retain the exact integer ledger
+\begin{align}
+Dv &= 1+mp, \tag{PL1}\\
+Nv &= \lambda+q_\lambda p, \tag{PL2}\\
+\lambda^2-x_1-x_2 &= x'+q_xp, \tag{PL3}\\
+\lambda(x_1-x')-y_1 &= y'+q_yp. \tag{PL4}
+\end{align}
+
+For the two-edge composition used by the mixed ledger,
+\begin{align}
+C_{\rm inv} &= m_2-v_2q_{x,1},\tag{PL5a}\\
+C_\lambda &= q_{\lambda,2}+v_2(\lambda_1q_{x,1}-q_{y,1}),\tag{PL5b}\\
+D_j^C &= (L+1)C_{\rm inv}-LC_\lambda,\tag{PL6}\\
+E_j^C &= D_{j+1}^C-\mu_jD_j^C.\tag{PL7}
+\end{align}
+The centered \(p\)-QR is
+\begin{equation}
+E_j^C=q_j^Ep+r_j^E,
+\qquad -\frac p2<r_j^E\le \frac p2. \tag{PL8}
+\end{equation}
+
+For source sector \(\varepsilon\in\{0,1\}\), the Atlas re-centering law gives
+\[
+K_{j,\varepsilon}=q_j^E-\mu_j\varepsilon.
+\]
+For the actual source carry \(\kappa_j\in\{0,1\}\),
+\begin{equation}
+\boxed{K_j=q_j^E-\mu_j\kappa_j},
+\qquad
+\boxed{\mu_j\kappa_j=q_j^E-K_j}. \tag{2.1}
+\end{equation}
+The complete public transition word is the centered-Euclidean word
+\[
+T_j=\mathcal Q(K_j,K_{j-1}).
+\]
+These are source-paper identities, not new claims of this note \cite{atlas}.
+
+\section{Shell comparator and the terminal tie fiber}
+
+Let the first three doubling-chain \(x\)-coordinates be
+\[
+a=x_0,\qquad b=x_1,\qquad c=x_2,
+\]
+and put
+\[
+S=b^2+6a^2.
+\]
+On the dangerous centered shell
+\[
+\boxed{S<p,\qquad 2c>p},
+\]
+one has
+\[
+B_y=4p+S.
+\]
+The lower half-cell is decided by
+\[
+M_-:=B_xB_y+2(E_xB_y+E_yB_x),
+\qquad
+\eta>-\frac12\iff M_->0.
+\]
+
+After the centered shell reductions, define
+\[
+J=\alpha G+r_J,
+\qquad
+G=B_xp^2,
+\]
+then
+\[
+2r_J-pB_xS=\beta(2G)+r_\beta,
+\]
+and
+\[
+Z=\tau p^2+r_Z.
+\]
+The terminal quotient tie is
+\[
+\tau=\alpha-2+\beta.
+\]
+On that tie, the shell sign is carried by
+\begin{equation}
+\boxed{C_{\rm shell}:=2B_xr_Z-r_\beta},
+\qquad
+\boxed{pM_-=C_{\rm shell}}. \tag{3.1}
+\end{equation}
+Thus
+\[
+C_{\rm shell}>0\iff M_->0,
+\qquad
+C_{\rm shell}<0\iff M_-<0.
+\]
+The shell quantity is reflection-even.
+
+\section{Single-orientation transported carrier and its failure}
+
+Let a centered-Euclidean primitive pair be
+\[
+R_0=K_j,\qquad R_1=K_{j-1},
+\]
+with
+\[
+R_{t-1}=a_tR_t+R_{t+1},
+\qquad
+-\frac{|R_t|}{2}<R_{t+1}\le\frac{|R_t|}{2}.
+\]
+Transport the remainders through the \(n\)-frame by
+\begin{equation}
+\boxed{d_t:=\cRem_n(\Delta R_t)},
+\qquad \Delta=p-n. \tag{4.1}
+\end{equation}
+Then exactly
+\begin{equation}
+\boxed{d_{t-1}-a_td_t=\lambda_tn+d_{t+1}}. \tag{4.2}
+\end{equation}
+Let
+\[
+t_*:=\min\{t:\lambda_t\ne0\},
+\qquad
+e_j:=d_{t_*+1}.
+\]
+Define the shell cross-carrier
+\begin{equation}
+\Omega_j^*:=C_{\rm shell}-2B_xp\,e_j. \tag{4.3}
+\end{equation}
+Center against \(2G\), \(G=B_xp^2\):
+\begin{equation}
+\Omega_j^*=2G\omega_j^*+r_j^*,
+\qquad -G<r_j^*\le G. \tag{4.4}
+\end{equation}
+Because \(|e_j|\le n/2\), the quotient is ternary:
+\[
+\boxed{\omega_j^*\in\{-1,0,1\}}.
+\]
+Moreover
+\[
+\omega_j^*=+1\Longrightarrow C_{\rm shell}>0,
+\qquad
+\omega_j^*=-1\Longrightarrow C_{\rm shell}<0.
+\]
+Only \(\omega_j^*=0\) is unresolved.
+
+\subsection{Empirical control before the counterexample}
+
+On one terminal-tie transition control set, nonzero \(\omega_j^*\) occurred on 37 of 98 mixed transitions, with no wrong-sign nonzero event.  On ten oriented terminal-tie states in the corresponding complete-chain control, every state had at least one resolving transition.  This was evidence only.
+
+\subsection{Exact counterexample to universal one-sided escape}
+
+The universal statement
+\[
+\exists j:\omega_j^*\ne0
+\]
+is false.  A prime-order, cofactor-one control is
+\[
+p=463891,
+\qquad
+n=462673,
+\qquad
+P=(16,62297).
+\]
+The shell chain begins
+\[
+x_0=16,\qquad x_1=117,\qquad x_2=211354,
+\]
+and lies on the terminal tie
+\[
+(\alpha,\beta,\tau)=(2,0,0).
+\]
+For the canonical binary fixed chain, all ten tested mixed transitions satisfy
+\[
+\boxed{\omega_j^*=0}.
+\]
+Reflection of the same point does produce nonzero \(\omega^*\) transitions, which motivated a paired-orientation conjecture.
+
+\section{Paired reflection and its own counterexample}
+
+Write
+\[
+e_j^+=e_j(P),\qquad e_j^-=e_j(-P).
+\]
+The stronger conjecture
+\[
+\exists\sigma\in\{\pm1\},\exists j:\omega_j^*(\sigma P)\ne0
+\]
+is also false.
+
+An exact counterexample is
+\[
+p=598651,
+\qquad
+n=597523,
+\qquad
+P=(17,376212),
+\]
+with terminal-tie label
+\[
+(\alpha,\beta,\tau)=(1,0,-1).
+\]
+For the canonical chain,
+\[
+\omega_j^*(P)=0
+\quad\text{and}\quad
+\omega_j^*(-P)=0
+\]
+for every usable mixed transition.  The same conclusion survives the fixed-generator interpretation, where \(-P=[n-1]G\).
+
+This closes the strategy of requiring either orientation to escape the zero cell individually.
+
+\section{Paired sum/difference and the exact determinant}
+
+Define
+\[
+S_j:=e_j^++e_j^-,
+\qquad
+D_j:=e_j^+-e_j^-.
+\]
+Since \(e_j^\pm\in(-n/2,n/2]\),
+\begin{equation}
+\boxed{|S_j|+|D_j|=2\max(|e_j^+|,|e_j^-|)\le n}. \tag{6.1}
+\end{equation}
+Hence centered \(n\)-QR gives a five-state quotient packet:
+\[
+S_j=\sigma_jn+s_j,
+\qquad
+D_j=\delta_jn+d_j,
+\]
+with
+\[
+\boxed{(\sigma_j,\delta_j)\in\{(0,0),(1,0),(-1,0),(0,1),(0,-1)\}}.
+\]
+
+On the paired-all-zero fiber, define
+\[
+r_j^\pm:=C_{\rm shell}-2B_xp\,e_j^\pm.
+\]
+Then the large producer cancels in the determinant:
+\begin{align}
+e_j^+r_j^- - e_j^-r_j^+
+&=e_j^+(C_{\rm shell}-2B_xpe_j^-)
+-e_j^-(C_{\rm shell}-2B_xpe_j^+)\\
+&=\boxed{C_{\rm shell}(e_j^+-e_j^-)}. \tag{6.2}
+\end{align}
+Therefore, whenever \(D_j\ne0\),
+\begin{equation}
+\boxed{
+C_{\rm shell}
+=
+\frac{e_j^+r_j^- - e_j^-r_j^+}{e_j^+-e_j^-}
+}. \tag{6.3}
+\end{equation}
+This is an exact reconstruction, not a statistical classifier.
+
+\subsection{Empirical equality audit}
+
+In the control search reported during this derivation, no equality event
+\[
+e_j^+=e_j^-
+\]
+was observed among 1535 usable paired transitions through the tested prime-order controls with \(p<10^7\).  The closest observed gap in that search was small, showing that no coarse fixed-gap argument is available.  This remains finite evidence, not a theorem.
+
+\section{Exact affine reflection law for the primitive coordinate}
+
+Let a chain multiplier \(k<n\) satisfy
+\[
+kz=q_k^+n+U_k^+,
+\qquad 0<U_k^+<n.
+\]
+For the reflected scalar \(n-z\),
+\[
+k(n-z)=kn-(q_k^+n+U_k^+)
+=(k-1-q_k^+)n+(n-U_k^+),
+\]
+so
+\begin{equation}
+\boxed{q_k^-=k-1-q_k^+,
+\qquad
+U_k^-=n-U_k^+.} \tag{7.1}
+\end{equation}
+For a chain operation \(a+b=c\),
+\[
+U_a^++U_b^+=\kappa_j^+n+U_c^+,
+\]
+which gives
+\begin{equation}
+\boxed{\kappa_j^-=1-\kappa_j^+.} \tag{7.2}
+\end{equation}
+Using the Atlas primitive coordinate
+\[
+K_j^\pm=q_j^{E,\pm}-\mu_j\kappa_j^\pm,
+\]
+we obtain
+\begin{align}
+K_j^-
+&=q_j^{E,-}-\mu_j(1-\kappa_j^+)\\
+&=q_j^{E,+}+q_j^{E,-}-\mu_j-K_j^+.
+\end{align}
+Thus define the public reflection constant
+\begin{equation}
+\boxed{C_j:=q_j^{E,+}+q_j^{E,-}-\mu_j}, \tag{7.3}
+\end{equation}
+and conclude
+\begin{equation}
+\boxed{K_j^-=C_j-K_j^+.} \tag{7.4}
+\end{equation}
+This is the desired affine-complement law.
+
+The constant is ledger-native.  Since
+\[
+E_j^{C,\pm}=q_j^{E,\pm}p+r_j^{E,\pm},
+\]
+one has
+\begin{equation}
+\boxed{
+C_j=
+\frac{E_j^{C,+}+E_j^{C,-}-r_j^{E,+}-r_j^{E,-}}{p}
+-\mu_j.
+} \tag{7.5}
+\end{equation}
+
+\section{The equality fiber becomes a public affine line}
+
+At the relevant centered-Euclidean depth, write
+\[
+R_j^\pm=u_j^\pm K_j^\pm+v_j^\pm K_{j-1}^\pm.
+\]
+Because
+\[
+e_j^\pm=\cRem_n(\Delta R_j^\pm)
+\]
+and \(\gcd(\Delta,n)=1\),
+\begin{equation}
+\boxed{e_j^+=e_j^-\iff R_j^+\equiv R_j^-\pmod n}. \tag{8.1}
+\end{equation}
+Using \(K_t^-=C_t-K_t^+\), equality becomes
+\begin{equation}
+\boxed{
+A_jK_j^+ + B_jK_{j-1}^+\equiv H_j\pmod n,
+} \tag{8.2}
+\end{equation}
+where
+\begin{align}
+A_j&:=u_j^++u_j^-,\\
+B_j&:=v_j^++v_j^-,\\
+H_j&:=u_j^-C_j+v_j^-C_{j-1}.
+\end{align}
+Hence the equality fiber is one public affine line modulo \(n\) in the primitive pair.
+
+\section{Coefficient-opposition cell}
+
+The degenerate coefficient cell is
+\[
+(A_j,B_j)=(0,0),
+\]
+equivalently
+\begin{equation}
+\boxed{(u_j^-,v_j^-)=-\,(u_j^+,v_j^+)}. \tag{9.1}
+\end{equation}
+This cell is reachable under centered Euclid; Euclidean geometry alone does not exclude it.
+
+On this cell,
+\[
+R_j^--R_j^+=-\bigl(u_j^+C_j+v_j^+C_{j-1}\bigr),
+\]
+so
+\begin{equation}
+\boxed{
+e_j^+=e_j^-
+\iff
+H_j^{(0)}:=u_j^+C_j+v_j^+C_{j-1}\equiv0\pmod n.
+} \tag{9.2}
+\end{equation}
+Thus \(H_j^{(0)}\) is the exact dangerous-fiber obstruction on coefficient opposition.
+
+\subsection{Depth-two opposition chart}
+
+If opposition occurs after the second centered-Euclidean quotient, write the plus prefix as
+\[
+a_0^+=a,\qquad a_1^+=s.
+\]
+The coefficient vector is
+\[
+(u^+,v^+)=(-s,1+as).
+\]
+Let the reflected prefix be \(a_0^-=b,a_1^-=t\).  Opposite coefficient vectors require
+\[
+t=-s,
+\qquad
+2=s(b-a).
+\]
+Since the second centered-Euclidean quotient has magnitude at least two,
+\[
+\boxed{s=2\varepsilon,\qquad \varepsilon\in\{-1,+1\}},
+\]
+and
+\[
+\boxed{b=a+\varepsilon}. \tag{9.3}
+\]
+Therefore
+\[
+(u^+,v^+)=(-2\varepsilon,1+2\varepsilon a).
+\]
+Let
+\[
+\gamma_j:=2a+\varepsilon.
+\]
+Then
+\begin{equation}
+\boxed{
+H_j^{(0)}\equiv0
+\iff
+2C_j\equiv\gamma_jC_{j-1}\pmod n.
+} \tag{9.4}
+\end{equation}
+The coefficient \(\gamma_j\) is odd.
+
+\section{Reflection constants from PL7--PL8}
+
+Let
+\[
+S_t:=D_t^{C,+}+D_t^{C,-},
+\qquad
+R_t:=r_t^{E,+}+r_t^{E,-}.
+\]
+Summing PL7 over reflection gives
+\[
+E_t^{C,+}+E_t^{C,-}=S_{t+1}-\mu_tS_t.
+\]
+But
+\[
+E_t^{C,+}+E_t^{C,-}=(q_t^{E,+}+q_t^{E,-})p+R_t,
+\]
+so using \(C_t=q_t^{E,+}+q_t^{E,-}-\mu_t\),
+\begin{equation}
+\boxed{
+pC_t=S_{t+1}-\mu_tS_t-R_t-\mu_tp.
+} \tag{10.1}
+\end{equation}
+Substitute this into the depth-two dangerous relation \(2C_j-\gamma_jC_{j-1}\).  Define
+\[
+\Tcal_j[X]:=
+2X_{j+1}-(2\mu_j+\gamma_j)X_j+\gamma_j\mu_{j-1}X_{j-1}.
+\]
+Then the dangerous numerator is
+\begin{equation}
+\boxed{
+\Psi_j
+=
+\Tcal_j[S]
+-2R_j+\gamma_jR_{j-1}
++p(\gamma_j\mu_{j-1}-2\mu_j).
+} \tag{10.2}
+\end{equation}
+The dangerous fiber is \(\Psi_j\equiv0\pmod n\).
+
+\section{Reflected PL5 cross-cancellation}
+
+For one PL5 composition, put
+\[
+I_t:=C_{{\rm inv},t}^++C_{{\rm inv},t}^-,
+\qquad
+\Lambda_t:=C_{\lambda,t}^++C_{\lambda,t}^-.
+\]
+Then
+\begin{equation}
+\boxed{S_t=(L+1)I_t-L\Lambda_t}. \tag{11.1}
+\end{equation}
+Reflection removes the second-edge slope quotient \(q_{\lambda,2}\) identically from \(\Lambda_t\).  After one further PL3--PL4 substitution, the first-edge \(q_y\) lane disappears as well.  Hence the full dangerous numerator may be written in quotient-free reflected edge coordinates plus the centered PL8 remainders.
+
+Define
+\[
+X:=\Tcal_j[I],
+\qquad
+Y:=\Tcal_j[\Lambda].
+\]
+Then
+\[
+\Tcal_j[S]=(L+1)X-LY.
+\]
+
+\section{Common \(n/p\)-straddling QR of the three-step quantities}
+
+Use the same adjacent \(L,L+1\) \(p\)-QR frame on \(X\) and \(Y\):
+\begin{align}
+LX&=s_Xp+t_X,&(L+1)X&=s_X^+p+t_X^+,\\
+LY&=s_Yp+t_Y,&(L+1)Y&=s_Y^+p+t_Y^+,
+\end{align}
+with \(0\le t<p\).  Define
+\[
+h_X=s_X^+-s_X,
+\qquad
+h_Y=s_Y^+-s_Y,
+\]
+and the bounded adjacent-lane determinants
+\[
+J_X=Ls_X^+-(L+1)s_X,
+\qquad
+J_Y=Ls_Y^+-(L+1)s_Y.
+\]
+Then
+\[
+s_X=Lh_X-J_X,
+\qquad
+s_X^+=(L+1)h_X-J_X,
+\]
+and likewise for \(Y\).
+
+Set
+\[
+P_j:=2h_X-h_Y,
+\qquad
+D_h:=h_X-h_Y,
+\qquad
+D_J:=J_X-J_Y.
+\]
+For
+\[
+Z_j:=(L+1)X-LY
+\]
+center the cross-lane remainder
+\[
+t_X^+-t_Y=\kappa p+r,
+\qquad -\frac p2<r\le\frac p2.
+\]
+Its \(p\)-quotient is
+\begin{equation}
+\boxed{q_Z=P_j+(L-1)D_h-D_J+\kappa}. \tag{12.1}
+\end{equation}
+Equivalently,
+\begin{equation}
+\boxed{P_j=q_Z-(L-1)D_h+D_J-\kappa}. \tag{12.2}
+\end{equation}
+So PL5 plus the common straddling frame forces an exact affine relation between \(P_j\) and \(D_h\).
+
+Let
+\[
+\eta:=p-L\Delta,
+\qquad 0<\eta<\Delta.
+\]
+Substitution into the dangerous residual gives the key cancellation
+\[
+(L-1)\Delta+\eta=p-\Delta=n.
+\]
+Therefore the entire \(D_h\)-lane becomes an exact \(n\)-quotient and disappears modulo \(n\).
+
+Define
+\[
+c_j:=\gamma_j\mu_{j-1}-2\mu_j,
+\qquad
+Q_j:=q_Z+c_j.
+\]
+The dangerous residual becomes
+\begin{equation}
+\boxed{
+\mathcal R_j
+=Q_j\Delta+r-2R_j+\gamma_jR_{j-1}.
+} \tag{12.3}
+\end{equation}
+
+\section{Reduction to equality of two quotients}
+
+Let
+\[
+M_j:=2R_j-\gamma_jR_{j-1}.
+\]
+Centered \(p\)-QR gives
+\[
+M_j=A_jp+\rho_j,
+\qquad -\frac p2<\rho_j\le\frac p2.
+\]
+The exact PL7--PL8 identity forces
+\[
+M_j\equiv r\pmod p.
+\]
+Since \(r\) is already centered, uniqueness gives
+\begin{equation}
+\boxed{\rho_j=r}. \tag{13.1}
+\end{equation}
+Hence
+\[
+M_j=A_jp+r.
+\]
+Then
+\begin{align}
+\mathcal R_j
+&=Q_j\Delta+r-(A_jp+r)\\
+&=(Q_j-A_j)\Delta-A_jn.
+\end{align}
+Thus
+\begin{equation}
+\boxed{\mathcal R_j\equiv(Q_j-A_j)\Delta\pmod n}. \tag{13.2}
+\end{equation}
+Since \(\gcd(\Delta,n)=1\),
+\begin{equation}
+\boxed{
+\text{dangerous fiber}
+\iff
+Q_j\equiv A_j\pmod n.
+} \tag{13.3}
+\end{equation}
+Moreover
+\begin{equation}
+\boxed{F_j:=2C_j-\gamma_jC_{j-1}=Q_j-A_j}. \tag{13.4}
+\end{equation}
+This is the primitive endpoint of the downward QR reductions.
+
+The remainder-side quotient is itself finite-state.  Center each \(R_t\):
+\[
+R_t=\sigma_tp+\bar R_t,
+\qquad \sigma_t\in\{-1,0,1\}.
+\]
+Then
+\[
+2\bar R_j-\gamma_j\bar R_{j-1}=\tau_jp+r,
+\]
+so
+\begin{equation}
+\boxed{A_j=2\sigma_j-\gamma_j\sigma_{j-1}+\tau_j}. \tag{13.5}
+\end{equation}
+Thus \(A_j\) is bounded, but \(Q_j-A_j\) need not be small relative to \(n\).  The coincidence problem is genuinely modular.
+
+\section{Overlapping PL5 packets}
+
+The next attempt expands three consecutive reflected PL5 packets sideways.
+For one orientation, define
+\begin{align}
+U_k^\sigma&:=(L+1)m_k^\sigma-Lq_{\lambda,k}^\sigma,\\
+H_k^\sigma&:=(L+1)q_{x,k}^\sigma
++L(\lambda_k^\sigma q_{x,k}^\sigma-q_{y,k}^\sigma).
+\end{align}
+Then
+\begin{equation}
+\boxed{D_t^{C,\sigma}=U_{t+1}^\sigma-v_{t+1}^\sigma H_t^\sigma}. \tag{14.1}
+\end{equation}
+Reflection-sum the receiver and producer terms:
+\[
+\bar U_k:=U_k^++U_k^-,
+\]
+\[
+\bar V_{k,k-1}:=v_k^+H_{k-1}^++v_k^-H_{k-1}^-.
+\]
+Then
+\begin{equation}
+\boxed{S_t=\bar U_{t+1}-\bar V_{t+1,t}}. \tag{14.2}
+\end{equation}
+Therefore
+\begin{align}
+\Tcal_j[S]
+={}&2\bar U_{j+2}-(2\mu_j+\gamma_j)\bar U_{j+1}
++\gamma_j\mu_{j-1}\bar U_j\\
+&-2\bar V_{j+2,j+1}
++(2\mu_j+\gamma_j)\bar V_{j+1,j}
+-\gamma_j\mu_{j-1}\bar V_{j,j-1}. \tag{14.3}
+\end{align}
+The same edge appears as a receiver in one packet and as a producer in the next.  These are not equal algebraic monomials, so raw overlap alone does not telescope.
+
+\section{Same-edge reflected seam}
+
+Define the same-edge seam
+\[
+\mathfrak E_k^\sigma:=pU_k^\sigma-pH_k^\sigma.
+\]
+After substituting PL1--PL4 and reflection, all quotient labels \(m,q_\lambda,q_x,q_y\) can be eliminated from
+\[
+\Sigma_k:=\mathfrak E_k^++\mathfrak E_k^-.
+\]
+The surviving seam is a genuine polynomial defect of the edge rather than another QR artifact.  In particular, a lawful curve edge need not make \(\Sigma_k\) vanish.  Thus same-edge reflection reaches an algebraic endpoint: further progress must use adjacency between successive edges.
+
+\section{Inter-edge adjacency cancellation}
+
+This is the strongest new cancellation in the present note.
+Define the point functional
+\begin{equation}
+\boxed{\Phi(x,y):=Ly-(L+1)x}. \tag{16.1}
+\end{equation}
+PL3--PL4 imply the exact producer split
+\begin{equation}
+\boxed{pH_t=\Theta_t+\Phi(P_t')}, \tag{16.2}
+\end{equation}
+where
+\begin{equation}
+\boxed{
+\Theta_t=
+((L+1)+L\lambda_t)(\lambda_t^2-x_{1,t}-x_{2,t})
+-L\lambda_t x_{1,t}+Ly_{1,t}.
+} \tag{16.3}
+\end{equation}
+The output \(P_t'\) is exactly the input of the next edge.
+
+PL1--PL2 give
+\begin{equation}
+\boxed{
+pU_{t+1}
+=
+v_{t+1}((L+1)D_{t+1}-LN_{t+1})
++L\lambda_{t+1}-(L+1).
+} \tag{16.4}
+\end{equation}
+Hence
+\begin{equation}
+\boxed{
+pD_t^C=L\lambda_{t+1}-(L+1)+v_{t+1}G_{t+1}}, \tag{16.5}
+\end{equation}
+with
+\begin{equation}
+\boxed{
+G_{t+1}:=(L+1)D_{t+1}-LN_{t+1}-\Theta_t-\Phi(P_t').
+} \tag{16.6}
+\end{equation}
+At this point the explicit PL5 quotient lanes have disappeared.
+
+\subsection{Ordinary-addition receiver}
+
+If the next edge adds \(A=P_t'\) to a second public input \(B\), then
+\[
+D=x_B-x_A,
+\qquad
+N=y_B-y_A,
+\]
+and
+\[
+(L+1)D-LN=\Phi(A)-\Phi(B).
+\]
+Therefore
+\begin{equation}
+\boxed{G^+=-\Theta_t^+-\Phi(B^+)}. \tag{16.7}
+\end{equation}
+Reflection leaves \(D,v\) fixed.  Define the exact seam quotient
+\begin{equation}
+\boxed{
+\chi_{t+1}^{\rm add}:=
+\frac{G^++G^--2(L+1)D}{p}.
+} \tag{16.8}
+\end{equation}
+Using \(Dv=1+mp\), the reflected packet sum becomes
+\begin{equation}
+\boxed{
+S_t=Ls+2(L+1)m+v\chi_{t+1}^{\rm add}.
+} \tag{16.9}
+\end{equation}
+Thus the previous-edge producer has been absorbed completely into one exact integer quotient \(\chi\).
+
+\subsection{Doubling receiver}
+
+If the next edge doubles \(A=P_t'=(x,y)\), then
+\[
+D=2y,
+\qquad
+N=3x^2,
+\]
+and
+\begin{equation}
+\boxed{G^+=T(A^+)-\Theta_t^+}, \tag{16.10}
+\end{equation}
+where
+\begin{equation}
+\boxed{T(x,y)=(L+2)y+(L+1)x-3Lx^2}. \tag{16.11}
+\end{equation}
+Reflection gives \(v^-=p-v\).  Define
+\begin{equation}
+\boxed{
+\chi_{t+1}^{\rm dbl}:=
+\frac{G^+-G^--2(L+1)D}{p}.
+} \tag{16.12}
+\end{equation}
+Then
+\begin{equation}
+\boxed{
+S_t=Ls+G^-+2(L+1)m+v\chi_{t+1}^{\rm dbl}.
+} \tag{16.13}
+\end{equation}
+
+\subsection{Unified inter-edge law}
+
+Let
+\[
+\delta_{t+1}=\begin{cases}
+0,&\text{addition receiver},\\
+1,&\text{doubling receiver}.
+\end{cases}
+\]
+Then
+\begin{equation}
+\boxed{
+S_t
+=
+Ls_{t+1}
++2(L+1)m_{t+1}
++v_{t+1}\chi_{t+1}
++\delta_{t+1}G_{t+1}^-.
+} \tag{16.14}
+\end{equation}
+The overlapping PL5 producer has disappeared.  The genuinely new object is the inter-edge seam quotient \(\chi_{t+1}\), produced only after both reflection and edge adjacency have been consumed.
+
+\section{Current proof boundary}
+
+The sequence of reductions has removed, in order:
+\begin{enumerate}
+\item the shell centering ambiguity, leaving \(C_{\rm shell}\);
+\item the one-sided transported producer on nonzero \(\omega^*\) cells;
+\item the paired reflected producer through the determinant identity;
+\item the reflected primitive coordinate through the affine complement \(K_j^-=C_j-K_j^+\);
+\item the primitive coordinates on coefficient opposition, leaving \(H_j^{(0)}\);
+\item the full PL5 slope and coordinate quotient labels in the reflected seam;
+\item the \(L\)-amplified producer difference in the common \(n/p\) straddling frame;
+\item the remainder combination, leaving the quotient difference \(Q_j-A_j\);
+\item the explicit previous-edge producer, after using actual edge adjacency, leaving \(\chi_j\).
+\end{enumerate}
+
+What remains unresolved is therefore not another version of an already-reduced quantity.  The next object is
+\[
+\boxed{\chi_j}
+\]
+and, specifically, its behavior across consecutive receiver edges:
+\[
+\boxed{\chi_j,\ \chi_{j+1},\ \chi_{j+2}}.
+\]
+A useful next question is whether these seam quotients admit their own bounded centered-QR recurrence or a cross-cancellation tied to the chain operation types \(\mu_j\).
+
+\section{Empirical findings and counterexample ledger}
+
+\begin{longtable}{@{}p{0.22\textwidth}p{0.68\textwidth}@{}}
+\toprule
+\textbf{Finding} & \textbf{Status and role}\\
+\midrule
+\endhead
+First-event triple \((t_*,\lambda_{t_*},a_{t_*})\) & Empirically insufficient: opposite shell signs occur under the same triple; even adding the sign of the post-carry remainder does not eliminate all collisions.\\
+\addlinespace
+Single-orientation \(\omega_j^*\) & Exact ternary carrier; nonzero values resolve the shell sign.  Universal nonzero escape is false.\\
+\addlinespace
+\(p=463891,n=462673\) & Exact counterexample with one orientation all-zero across the canonical mixed chain.\\
+\addlinespace
+Paired reflection & Universal ``one orientation resolves'' statement is false.\\
+\addlinespace
+\(p=598651,n=597523\) & Exact paired-all-zero counterexample: both orientations remain in the individual \(\omega^*=0\) cell across the canonical chain.\\
+\addlinespace
+Paired determinant & Exact: if \(e_j^+\ne e_j^-\), then \(C_{\rm shell}\) is recovered by one determinant ratio.\\
+\addlinespace
+Equality audit & In the reported finite controls through \(p<10^7\), no usable transition had \(e_j^+=e_j^-\).  This is empirical only.\\
+\addlinespace
+Coefficient opposition & Reachable abstractly and in actual mixed-ledger controls.  It is not an impossible Euclidean cell.\\
+\addlinespace
+Simultaneous dangerous fiber & Not observed in the reported actual mixed-ledger controls; no universal proof yet.\\
+\addlinespace
+PL5 quotient difference & Can be many multiples of \(n\); no \(|Q_j-A_j|<n\) shortcut is available.\\
+\addlinespace
+Inter-edge adjacency & Exact cancellation leaves the new seam quotient \(\chi\); this is the current frontier.\\
+\bottomrule
+\end{longtable}
+
+\section{Conclusion}
+
+The main lesson is that repeated QR reduction is useful only when each new reduction consumes genuinely new structure.  Several natural candidate theorems failed because the corresponding zero cells were real: a fixed chain can remain in the one-sided zero cell, and both reflected orientations can do so simultaneously.  The paired determinant then provided the first exact algebraic closure, reducing the unresolved case to equality of reflected transported remainders.
+
+Reflection gives an exact affine complement for the primitive mixed coordinate,
+\[
+K_j^-=C_j-K_j^+,
+\]
+which converts equality of transported remainders into a public affine congruence.  On coefficient opposition the condition becomes a relation among consecutive public reflection constants.  PL5/PL7/PL8 cross-cancellation and the common \(n/p\)-straddling frame then reduce the dangerous fiber to the quotient congruence
+\[
+Q_j\equiv A_j\pmod n.
+\]
+No additional downward QR of this identity creates new information.
+
+The productive direction is sideways through the overlapping edge ledger.  Raw PL5 overlap does not telescope because a shared edge appears in inequivalent receiver and producer roles.  Once the actual adjacency \(P_t'=P_{t+1,\rm in}\) is consumed, however, the preceding producer disappears and the reflected packet sum reduces to a new primitive seam quotient \(\chi_{t+1}\).  This is the first surviving object whose definition already includes reflection, PL1--PL4, PL5, and inter-edge adjacency.  It is therefore the natural next carrier to study.
+
+\appendix
+\section{Key identities in compact form}
+
+For convenient continuation, the current chain of exact identities is:
+\begin{align*}
+C_{\rm shell}&=2B_xr_Z-r_\beta,\\
+\Omega_j^*&=C_{\rm shell}-2B_xp\,e_j,\\
+e_j^+r_j^- - e_j^-r_j^+&=C_{\rm shell}(e_j^+-e_j^-),\\
+K_j^-&=C_j-K_j^+,\\
+C_j&=q_j^{E,+}+q_j^{E,-}-\mu_j,\\
+e_j^+=e_j^-&\iff
+A_jK_j^++B_jK_{j-1}^+\equiv H_j\pmod n,\\
+(A_j,B_j)=(0,0)&\iff (u_j^-,v_j^-)=-\,(u_j^+,v_j^+),\\
+H_j^{(0)}&=u_j^+C_j+v_j^+C_{j-1},\\
+pC_t&=S_{t+1}-\mu_tS_t-R_t-\mu_tp,\\
+F_j&=2C_j-\gamma_jC_{j-1}=Q_j-A_j,\\
+\text{dangerous fiber}&\iff Q_j\equiv A_j\pmod n,\\
+D_t^{C,\sigma}&=U_{t+1}^\sigma-v_{t+1}^\sigma H_t^\sigma,\\
+pH_t&=\Theta_t+\Phi(P_t'),\\
+pD_t^C&=L\lambda_{t+1}-(L+1)+v_{t+1}G_{t+1},\\
+S_t&=Ls_{t+1}+2(L+1)m_{t+1}+v_{t+1}\chi_{t+1}+\delta_{t+1}G_{t+1}^-.
+\end{align*}
+
+\begin{thebibliography}{9}
+\bibitem{atlas}
+Joseph Fredrickson, \emph{A Complete Quotient--Remainder Atlas for Elliptic-Curve Scalar Transport: Paired-Neighbor Completion, Public Half Resolution, Recursive Contraction, and Exact Source-Sector Discrimination}, Causal Mathematics, September 2026.  Project source file: \texttt{complete\_qr\_atlas\_scalar\_transport\_public\_word.pdf}.
+\end{thebibliography}
+
+\end{document}

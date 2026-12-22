@@ -1,0 +1,155 @@
+{
+  "fixtures": 2000,
+  "pairs": 136000,
+  "public_failures": {},
+  "scalar_failures": 0,
+  "det_zero": 0,
+  "source_pair_counts": {
+    "01": 34144,
+    "11": 33680,
+    "00": 34011,
+    "10": 34165
+  },
+  "exact_identities": {
+    "quotient_frame0": "Aa*X0+Ba*Y0=a0*D",
+    "quotient_frame1": "Aa*X1+Ba*Y1=a1*D",
+    "raw_frame": "Araw=AN+p*Aa, Braw=BN+p*Ba",
+    "slope_cross": "N1*v1*lambda0-N0*v0*lambda1=p*(qlambda1*lambda0-qlambda0*lambda1)"
+  },
+  "observed": {
+    "qAN_range": [
+      -12026,
+      55199
+    ],
+    "qBN_range": [
+      -28712,
+      15165
+    ],
+    "qAa_range": [
+      -9842,
+      2878
+    ],
+    "qBa_range": [
+      -4711,
+      10046
+    ],
+    "qS2_values": [
+      -1,
+      0,
+      1
+    ],
+    "qSR3_values": [
+      -3,
+      -2,
+      -1,
+      0,
+      1,
+      2,
+      3
+    ],
+    "qZ252_values": [
+      -70,
+      -68,
+      -31,
+      -29,
+      -24,
+      -20,
+      -16,
+      -14,
+      -13,
+      -11,
+      -7,
+      -6,
+      -5,
+      -4,
+      -3,
+      -2,
+      -1,
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      12,
+      15,
+      18,
+      19,
+      33,
+      38,
+      40,
+      83
+    ],
+    "a_bit_range": [
+      223,
+      258
+    ]
+  },
+  "fibers_h0": {
+    "N_cramer_pair": {
+      "classes": 3389,
+      "mixed_fibers": 877,
+      "rows_in_mixed_fibers": 133143
+    },
+    "a_cramer_pair": {
+      "classes": 2174,
+      "mixed_fibers": 563,
+      "rows_in_mixed_fibers": 134148
+    },
+    "both_cramer_pairs": {
+      "classes": 10488,
+      "mixed_fibers": 2002,
+      "rows_in_mixed_fibers": 126643
+    },
+    "crossed_quotient_det_252": {
+      "classes": 599,
+      "mixed_fibers": 247,
+      "rows_in_mixed_fibers": 135573
+    },
+    "slope_cross_second": {
+      "classes": 3,
+      "mixed_fibers": 3,
+      "rows_in_mixed_fibers": 136000
+    },
+    "raw_slope_cross_third": {
+      "classes": 7,
+      "mixed_fibers": 7,
+      "rows_in_mixed_fibers": 136000
+    },
+    "N_cramer_plus_slope2": {
+      "classes": 3880,
+      "mixed_fibers": 986,
+      "rows_in_mixed_fibers": 132715
+    },
+    "N_cramer_plus_raw_slope3": {
+      "classes": 4385,
+      "mixed_fibers": 1157,
+      "rows_in_mixed_fibers": 132352
+    },
+    "both_cramer_plus_slope2": {
+      "classes": 11347,
+      "mixed_fibers": 2163,
+      "rows_in_mixed_fibers": 125857
+    },
+    "both_cramer_plus_raw_slope3": {
+      "classes": 12906,
+      "mixed_fibers": 2474,
+      "rows_in_mixed_fibers": 124526
+    },
+    "euclid_a_first": {
+      "classes": 20,
+      "mixed_fibers": 15,
+      "rows_in_mixed_fibers": 135988
+    }
+  },
+  "fibers_pair": {
+    "both_cramer_plus_slope2": {
+      "classes": 11347,
+      "mixed_fibers": 2575,
+      "rows_in_mixed_fibers": 126879
+    }
+  }
+}

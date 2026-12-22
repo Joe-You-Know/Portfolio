@@ -1,0 +1,120 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.82in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,tabularx,hyperref,xcolor}
+\hypersetup{colorlinks=true,linkcolor=blue!55!black,urlcolor=blue!55!black}
+\setlength{\parskip}{0.45em}\setlength{\parindent}{0pt}
+\newtheorem{prop}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newcommand{\F}{\mathbb F}
+\newcommand{\QR}{\operatorname{QR}}
+\newcommand{\V}{\mathcal V}
+\newcommand{\CC}{\mathcal C}
+\title{\bfseries Fast Multipoint Quotient--Remainder Transport and Blind Scalar-Index Fibers\\[0.2em]\large Implementation Constants, Peak Working Memory, Certified Exceptional Charts, and a Discrete-Log Baseline}
+\author{Causal Mathematics---Independent computational audit}
+\date{23 October 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We optimize the previously integrated source-atom-free complementary-norm circuit in two independent directions: reducing the arithmetic and working memory of the implicit polynomial evaluator, and asking which unknown scalar-index information a public evaluation can expose. An exact denominator-square identity replaces a degree-$2h$ polynomial by a degree-$h$ one. A batched Jacobian progression removes many Euclidean inversions, while an optional query-local reciprocal cache shares polynomial-divisor Newton inverses across the three multipoint streams. In five-run secp256k1 benchmarks at width $8{,}192$, the old engine, low-memory engine, and cached engine have median query times $0.350$, $0.310$, and $0.246$ seconds, with measured traced peaks $290$, $272$, and $311$ KiB, respectively. Exact paired-output tests cover 540 original/optimized signed cases plus 104 extended off-curve and full-norm checks, with no mismatches. In a separate blind-input experiment, a labelled exceptional event recovers the precise scalar index if its public point lies in a tested prefix or its reflection. A deterministic sorted baby-step/giant-step baseline recovers the positive-prefix indices much faster; therefore no sub-square-root discrete-log algorithm is established. The optimized arithmetic reduces constants but does not improve the previously conditional exponent of the bit-complexity bound.
+\end{abstract}
+
+\section{Scope and primitive conventions}
+The current system studies $E_b:y^2=x^3+b$ over $\F_p$ with a point $G$ of known odd prime order $n$. A field producer is recorded through the exact Euclidean division $Z=pq+r$, $0\le r<p$. A nonzero inverse is certified by $rv=1+kp$; a zero remainder is not inverted. Neutral points, reflected points, and source roots are typed occurrences. No online routine accepts the unknown scalar $d$: it receives only public $P$, $G$, $p$, $n$, and declared interval size $L$.
+
+For $F_L(X)=\prod_{j=1}^{L}(X-x_{[j]G})$, the previous v44/v47 norm circuit keeps only logarithmically many high-level operator nodes. Its numeric public evaluation uses a baby/giant vertical progression
+\[
+\V_L(P,Q;A)=\prod_{i=0}^{L-1}\bigl(x_{P+[i]Q}-x_A\bigr),
+\]
+with separate valuation, leading unit, and index-event channels when a factor is zero or a point is neutral. This report improves that \emph{numeric evaluation}, not the algebraic state definition.
+
+\section{Exact denominator-square cancellation}
+In each regular giant block with baby points $T_i=(x_i,y_i)$, the existing quadratic-algebra pair gives numerator polynomials $B,C$ and the denominator
+\[
+D(Z)=\prod_{i=0}^{h-1}(Z-x_i)^2.
+\]
+Define instead $d(Z)=\prod_{i=0}^{h-1}(Z-x_i)$. The exact identity
+\begin{equation}\label{eq:square}
+\boxed{D(Z)=d(Z)^2}
+\end{equation}
+reduces the denominator degree from $2h$ to $h$. The multipoint remainder tree now evaluates $B,C,d$ at each regular giant abscissa $z_k$, and the evaluated denominator is $d(z_k)^2$. By construction, the old numerator and the new denominator agree with their originals at every regular $z_k$. The exceptional test rejects every $d(z_k)=0$ before any inverse and evaluates that block by the certified signed atomic path. Thus the change preserves both field values and exceptional-chart semantics.
+
+The earlier evaluator explicitly constructed $D$ through quadratic factors. Equation~\eqref{eq:square} avoids that polynomial completely. The new method also eliminates its repeated large polynomial products and halves the denominator input degree in multipoint remainder propagation. Its asymptotic exponent remains unchanged.
+
+\section{Jacobian point progression and batched normalization}
+The original giant and baby lists were built mostly with affine additions, each involving a certified field inverse. We implemented the standard $a=0$ Jacobian group law as a \emph{local, exact representation} of those same public point operations. An entire baby or giant progression is constructed without individual affine inverses, then converted using a prefix-product inversion batch. Every nonzero affine conversion is given a shared nonzero-product certificate. Neutral projective points are mapped to the separate neutral chart without inversion.
+
+Regular-block denominators are also inverted by one Montgomery prefix-product batch. The existing source-index exceptional lookup remains deterministic, using a sorted point-key list and binary search. If a baby or giant point lands in the exceptional channel, the evaluator retains its Laurent order, leading unit, and signed index event.
+
+\section{Query-local multipoint reciprocal sharing}
+The remainder tree evaluates three polynomial streams $B,C,d$ against identical monic tree divisors. The old Newton polynomial division repeatedly constructed the reversed-divisor reciprocal for each stream. We retain the reciprocal once for each \emph{identical divisor object}, using its exact tree-node identity as a cache key; because all tree nodes remain alive during the query, identities cannot be recycled during that query. When the required reciprocal length is shorter, the already constructed series is truncated. The cache is discarded at the end of the multipoint call.
+
+At $L=4096$, the instrumented evaluator recorded 122 reciprocal-cache hits on both tested curve families. Caching trades temporary memory for fewer polynomial multiplications. It does not change the quotient--remainder semantics or justify treating polynomial arithmetic as unit cost.
+
+\section{Independent correctness checks}
+We compare $(\nu,u,\Lambda)$, meaning the signed valuation $\nu$, leading field unit $u$, and full sorted signed event list $\Lambda$. This is stronger than comparing only whether the result vanishes.
+\begin{center}
+\begin{tabular}{@{}p{0.68\linewidth}r@{}}\toprule
+Test protocol & Passing cases\\\midrule
+Three-way prior / square / square-plus-Jacobian across four curves, nine lengths and five point cases & 540\\
+Cached/uncached signed, neutral-start, and off-curve nonresidue comparisons, including full-norm equality & 104\\
+Blind prefix and reflected-prefix inputs (used only for independent audit after public query) & 64\\
+Original/cached v47 full-norm comparisons within the extended suite & 24\\\bottomrule
+\end{tabular}
+\end{center}
+All recorded assertions passed. The larger signed-chart suite includes full v47 norm checks on the 17-bit control and secp256k1 at lengths $16,64,256$. The experiments do not exhaust all points on secp256k1, and they do not replace a formal implementation proof.
+
+\section{Performance and peak working memory}
+For each query configuration below we ran five independently instantiated measurements without allocation tracing and report the median, then measured peak Python allocation separately with \texttt{tracemalloc}. The different tracing mode explains why earlier instrumented single-run times are larger. Fixed public test points, lengths, code paths, and curve fixtures were identical across variants.
+\begin{center}
+\begin{tabular}{@{}llrr@{}}\toprule
+Curve and $L$ & Engine & Median, seconds & Traced peak, KiB\\\midrule
+17-bit, $2048$ & prior & 0.1116 & 71.5\\
+ & square + Jacobian & 0.1100 & 66.6\\
+ & square + Jacobian + reciprocal cache & \textbf{0.0954} & 77.2\\[0.15em]
+17-bit, $8192$ & prior & 0.2510 & 145.2\\
+ & square + Jacobian & 0.2452 & \textbf{135.2}\\
+ & square + Jacobian + reciprocal cache & \textbf{0.1878} & 163.1\\[0.15em]
+secp256k1, $2048$ & prior & 0.1541 & 142.1\\
+ & square + Jacobian & 0.1440 & \textbf{132.9}\\
+ & square + Jacobian + reciprocal cache & \textbf{0.1300} & 148.0\\[0.15em]
+secp256k1, $8192$ & prior & 0.3498 & 289.9\\
+ & square + Jacobian & 0.3095 & \textbf{271.8}\\
+ & square + Jacobian + reciprocal cache & \textbf{0.2461} & 311.4\\\bottomrule
+\end{tabular}
+\end{center}
+At secp256k1 length $8192$, the cached evaluator reduced the measured median by about $29.6\%$ relative to the prior engine while increasing traced peak memory by about $7.4\%$. The low-memory variant reduced traced peak by about $6.2\%$ and median time by about $11.5\%$. These percentages are measurements of these implementations, not hardware-independent constants.
+
+\textbf{Arithmetic event accounting (secp256k1, $L=4096$).} The prior engine recorded 94,685 field QR cuts, 49,792 Euclidean divisions, and 335 inversions. The square-plus-Jacobian path recorded 93,496 cuts, 21,131 Euclidean divisions, and 145 inversions. Its denominator polynomial degree fell from 128 to 64. The extra QR cuts from Jacobian multiplies coexist with the large reduction in Euclidean work. Total bit cost must price both streams, and the Python times do not constitute a machine-independent bit-cost proof.
+
+\section{Blind unknown-scalar-index experiment}
+\begin{prop}[Public root predicate and signed labelled index]
+Let $P=[d]G$ be an arbitrary public subgroup point, with $1\le L$ and $2L<n$. Then
+\[
+ F_L(x_P)=0
+ \quad\Longleftrightarrow\quad
+ P=[j]G\text{ or }P=-[j]G\text{ for a unique }1\le j\le L.
+\]
+A certified source-labelled exception event that identifies a public equality $P=\pm[j]G$ therefore recovers either $d=j$ or $d=n-j$ exactly.
+\end{prop}
+\begin{proof}
+A source polynomial vanishes precisely at a listed source abscissa. On an odd-characteristic short-Weierstrass curve, two nonneutral subgroup points with the same abscissa are reflections. If distinct $j_1,j_2$ in $[1,L]$ had equal points up to sign, then $j_1=j_2$ or $j_1+j_2=n$. The second possibility is excluded by $2L<n$. The signed public equality determines the sector and hence the exact canonical index. No hidden scalar was used to construct the event.
+\end{proof}
+
+We generated 64 test points using planted labels, removed the labels from the online inputs, and independently audited each recovered result. Tests cover both the 17-bit control and secp256k1 at $L=128,512,2048,8192$, with 8 targets per configuration: in-range positive, reflected in-range, and out-of-range. All were correctly classified and all labelled recoveries were exact. The test generator used each planted label solely to prepare a public point; online evaluation used only $P,G,p,n,L$.
+
+\textbf{But the matching event is a baby/giant point-equality lookup.} A deterministic sorted baby-step/giant-step baseline on the same public points and positive index range was faster on every tested configuration. At secp256k1 $L=8192$, its timing was approximately $0.010$--$0.022$ seconds versus about $0.289$--$0.315$ seconds for the norm-and-event evaluator. The former does not use polynomial arithmetic. In this regime the norm evaluator provides a source-preserving certificate of the match, but no new square-root exponent or faster index recovery.
+
+\section{Output fibers versus scalar information}
+The coefficient/normalizer circuit $\CC_L(G)$ depends only on $G$, the curve, and $L$. It contains \emph{zero information about a previously unseen target scalar} until evaluated at that target. Furthermore, the projected result $F_L(x_P)$ is a deterministic function of the public abscissa $x_P$, and is not guaranteed to be injective. It can expose a useful \emph{predicate} without increasing the information already present in the full public point.
+
+For the first 8,192 positive indices of the 17-bit control, the abscissae were all distinct. The exact field outputs of $F_8,F_{16},F_{64}$ had respectively 7,681, 7,677, and 7,650 distinct values. Their zero fibers had sizes 8, 16, and 64. Retaining only the remainder after division of an output by 256 gave exactly 256 occupied lanes for each polynomial, with 32 sampled source indices per lane on average. Lookup-table identification from such fibers would require precomputed scalar labels; uniqueness of a longer transcript does not constitute a fast public decoder.
+
+\section{Complexity boundary and next target}
+The lower-degree denominator and batch conversions improve constants; reciprocal caching reduces repeated Newton work. None changes the asymptotic exponent of the underlying baby/giant point progression or multipoint polynomial algorithm. In particular, no unconditional sub-square-root scalar inversion algorithm follows from the output-fiber tests. The existing conditional sublinear bit-cost update theorem depends on the field-bit-width regime and on its explicit multiplication/division bounds; these optimizations preserve, rather than strengthen, those hypotheses.
+
+The next potentially significant target is not a larger collision-free word. It is a \emph{public coefficient transport that predicts an index band without constructing or matching approximately $\sqrt L$ source-related points}. Such a producer must be compared directly with the sorted baby/giant baseline, report its whole bit cost, and remain correct at root, reflection, and neutral charts.
+
+\section*{Reproducibility}
+The accompanying archive includes the two prior implementation files, \texttt{next\_engine.py}, scripts for comparisons, five-run timings, full norm and off-curve checks, scalar-blind recovery experiments, all JSON outputs, and the fixed curve fixtures. The public-facing online functions contain no parameter named for the target scalar. Windows commands use \texttt{py} and require no third-party dependencies. The complete unmodified prior engine is included for independent side-by-side execution.
+\end{document}

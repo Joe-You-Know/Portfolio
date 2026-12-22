@@ -1,0 +1,2132 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=0.94in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,tabularx,array}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{positioning}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage{lastpage}
+\definecolor{navy}{HTML}{173552}
+\definecolor{teal}{HTML}{147D79}
+\definecolor{muted}{HTML}{526477}
+\hypersetup{colorlinks=true,linkcolor=navy,urlcolor=teal,citecolor=navy,pdftitle={Power-Remainder Foundations of Literal Discrete Logarithms},pdfauthor={Joseph Fredrickson}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=1.5em}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,leftmargin=1.7em}
+\allowdisplaybreaks[1]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\QR}{\mathrm{QR}}
+\newcommand{\pair}[1]{\left(#1\right)}
+\newcommand{\boxedlaw}[1]{\begin{equation}\boxed{#1}\end{equation}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{muted} CAUSAL MATHEMATICS \enspace/\enspace RESEARCH NOTE}
+\fancyhead[R]{\footnotesize\color{muted} NOVEMBER 2026}
+\fancyfoot[L]{\footnotesize\color{muted} Power--remainder foundations}
+\fancyfoot[R]{\footnotesize\color{muted} \thepage\ / \pageref{LastPage}}
+\renewcommand{\headrulewidth}{0.35pt}
+\begin{document}
+\begin{center}
+{\color{navy}\LARGE\bfseries Power--Remainder Foundations of\\[3pt] Literal Discrete Logarithms\par}
+\vspace{7pt}
+{\large Paired Prime-Boundary Rails, Exact Quotient Transport,\\ Sublinear Power-Block QR, Neighboring Boundaries, Sliding Transport, Disjoint-Block Atlases, and Cross-Cancelled Reverse QR, Order-Factor Terminal Selection, and Complementary Smooth-Source Index Recovery\par}
+\vspace{10pt}
+{\large Joseph Fredrickson\par}
+{\small Causal Mathematics \quad $\bullet$ \quad 1 November 2026 \quad $\bullet$ \quad Research note, version 2.4\par}
+\vspace{8pt}
+{\color{teal}\rule{0.85\textwidth}{0.9pt}}
+\end{center}
+\begin{abstract}
+\noindent
+We construct the ordinary integer-power discrete-logarithm problem from finite power boundaries rather than taking a residue-only equality as the primitive object. For prime $p$ and integer $1<d<p$, the unique adjacent powers $d^k<p<d^{k+1}$ yield complementary integer power remainders $A=p-d^k$ and $B=d^{k+1}-p$. Given an exponent-indexed integer equality $d^x=Q_xp+h$, the two public power remainders generate exactly complementary quotient--remainder rails: $Bd^t=V_tp+h$ and $Ad^{t+1}=U_tp+(p-h)$ when $x=k+1+t$. We prove their quotient cross-cancellation and bounded-carry recurrence, derive a finite exact inversion test for bounded quotient sectors, and prove a binomial composition law generating directly recognizable exponent families even when the full quotient is large. Exact integer tests reproduce four finite-prime control counts, the first $1{,}172$ direct exponent--remainder pairs, and an extended 41,546-pair forward atlas over 20,000 boundary indices for base $2$ against the secp256k1 \emph{field prime}. Recursive block composition produces distant remainders in logarithmic depth for a supplied index. For this particular prime, the boundary base has the full period of base $2$; both reverse-root parity choices remain group-valid, producing $2^L$ distinct branches through depth $L$ below the period bound. We then derive an exact public index-location certificate by paired power blocks, proving candidate-preserving recovery over any declared finite exponent band with square-scale meet-in-the-middle work. A no-go theorem shows that index parity without a declared representative interval is not a function of the remainder when the return period is odd; a canonical parity oracle suffices to reconstruct the full index. A new finite Gaussian-binomial and geometric-convolution compiler evaluates an $s$-factor block zero-remainder predicate with $\widetilde O(\sqrt{s})$ arithmetic work and without materializing the individual factors. Verified cross-checks include 600 randomized product tests and bounded-band index recovery over two prime systems. A further paired-boundary theorem for $p-1$ and $p+1$ isolates one integer CRT lift; centered products of two block remainders admit exact signed reconstruction. A product-and-derivative compiler then enables constant-field-operation updates for one-step overlapping windows after a sublinear initialization, even when a zero factor enters or leaves. A new shared-coefficient geometric convolution computes all base-block products over a declared horizon with $\widetilde O(b+J)$ field operations; zero-tolerant prefix QR then answers each aligned disjoint-block product query in constant field work after preprocessing. We further derive a target-independent universal geometric-factor polynomial that attaches a selected distant block by one public anchor and one convolution, with $\widetilde O(\sqrt{s}+\log(a+1))$ field work independent of intervening exponent positions. A sparse multipoint remainder tree evaluates arbitrary remote block selections without a contiguous target-dependent atlas; 470 single-block and 999 sparse-block exact audits passed. An order-factor terminal selector now reconstructs the exponent phase using finite prime-power QR digits when the multiplicative return length has accessible factors; a separate recursive polynomial certificate locates a target inside a declared index interval without a candidate-by-candidate scan. Neither route establishes a sub-square-root unrestricted DLP algorithm or an elliptic-curve scalar inverse.  Version 2.1 additionally extends source-independent complementary smooth calibration via bounded large-prime graph cycles, verifies complete factor-base index systems on prime-order controls up to 62 bits and 258 blinded target recoveries, and records a negative 100,000-probe constructed-smooth experiment on the secp256k1 field prime. Structured dyadic and binary-lift smooth-complement sieves further improve exact 62-bit calibration, while the best 256-bit smooth-complement probe still leaves a 174-bit cofactor. Version 2.4 also establishes a graph-preserving quotient--remainder factor sieve on cross-paired signed residuals, verifies full 303-coordinate calibration and 43 blind recoveries at 62 bits, and proves a small-residual matching obstruction for the 256-bit boundary. Version 2.2 tests the factorized dyadic family $(2^m-a)(2^m+a)+(a^2-B)$ with independently measured relation rank. Joint elimination of the three factor residuals completes a 303-coordinate calibration in a 48-bit safe-prime control, and 43 blind reconstructions pass; the 62-bit control remains rank-deficient and the 256-bit field-prime probes find no qualifying complete relations.
+\end{abstract}
+\vspace{2pt}
+\noindent\textbf{Version 2.4, November 1, 2026.}\quad\textbf{Keywords.} primitive constructive logic; integer powers; quotient and remainder; paired power boundary; finite discrete logarithm; binomial lifting; recursive remainder carrier.
+
+\section{Purpose, constructive convention, and scope}
+The object under investigation is the \emph{complete} integer equality
+\begin{equation}\label{eq:full}
+ d^x=Q_xp+h,\qquad Q_x\in\ZZ_{\ge0},\quad 1\le h<p.
+\end{equation}
+The ordinary discrete-logarithm input retains $d,p,h$ but does not supply $x$ or $Q_x$. Equation \eqref{eq:full} is an exact integer equality; the remainder $h$ is a projection of the full multiplication. Every division in this note retains its quotient and its remainder. A zero remainder, when it occurs in an auxiliary division, does not erase the accompanying quotient.
+
+Our geometric motivation is the distinction in Primitive Constructive Logic between a completed scalar cell count and the coordinate geometry in which cells are drawn. A grid of completed rhombic cells and a grid of completed square cells with corresponding integer indices have the same \emph{cell-count scalar} by definition; this does not require a primitive orthogonality premise. Here the ensuing number-theoretic results use only finite multiplication, ordering, subtraction, and complete quotient--remainder extraction. They do not depend on a physical metric-area claim or a real-valued root.
+
+\textbf{Scope.} We study the multiplicative, prime-boundary integer DLP first. The secp256k1 example below uses its \emph{field prime as the integer boundary with base $2$}; it does not identify these integer exponent positions with scalars multiplying an elliptic-curve generator. We keep exact identities, finite experiments, and outstanding inversion problems separate.
+
+\section{Primitive power remainders}
+\begin{definition}[Adjacent integer-power boundaries]
+For integers $N\ge1$, $m\ge1$, the $m$th-power boundary report is the unique $a\ge0$ with
+\[
+ a^m\le N<(a+1)^m,
+ \qquad R_-=N-a^m,\quad R_+=(a+1)^m-N.
+\]
+It obeys $N=a^m+R_-=(a+1)^m-R_+$ and $R_-+R_+=(a+1)^m-a^m$.
+\end{definition}
+For example, $17=4^2+1=5^2-8$ and $1+8=9$. In this account the square remainder is a retained difference of completed integer-square counts, not a claim that the side length is $4+\tfrac14$. The general identity follows directly by subtracting the two boundary powers.
+
+\begin{theorem}[Prime's power boundary]\label{thm:boundary}
+Let $p$ be prime and $1<d<p$ integer. There is a unique $k\ge1$ satisfying
+\begin{equation}\label{eq:bounds}
+ d^k<p<d^{k+1}.
+\end{equation}
+Define the \emph{lower} and \emph{upper} power remainders by
+\begin{equation}\label{eq:AB}
+ A=p-d^k,\qquad B=d^{k+1}-p.
+\end{equation}
+Then $A,B$ are positive and public from $(p,d)$, and
+\begin{equation}\label{eq:boundary_sum}
+ A+B=(d-1)d^k,\qquad dA+B=(d-1)p.
+\end{equation}
+\end{theorem}
+\begin{proof}
+The positive integer powers of $d$ strictly increase, starting below $p$ and eventually exceeding it. Equality $d^j=p$ cannot occur because $p$ is prime and $1<d<p$. Hence the strict adjacent boundary exists and is unique. Substitute \eqref{eq:AB} and cancel the two integer powers to obtain both identities in \eqref{eq:boundary_sum}.
+\end{proof}
+
+A further literal extraction may be retained:
+\begin{equation}\label{eq:digit}
+ p=ad^k+r,\qquad 1\le a<d,\quad 0<r<d^k,
+\end{equation}
+which makes $A=(a-1)d^k+r$ and $B=(d-a)d^k-r$. No approximation is required to construct $k,a,r,A,B$.
+
+\section{The two power-remainder rails and their cross-cancellation}
+\begin{theorem}[Paired standard-remainder theorem]\label{thm:rails}
+Let $(p,d,k,A,B)$ be as in Theorem~\ref{thm:boundary}. For $t\ge0$, put $x=k+1+t$ and define $Q_x,h_t$ by the exact division $d^x=Q_xp+h_t$, $1\le h_t<p$. Then there exist unique nonnegative integers $V_t,U_t$ such that
+\begin{align}
+ Bd^t&=V_tp+h_t,\label{eq:upper}\\
+ Ad^{t+1}&=U_tp+(p-h_t).\label{eq:lower}
+\end{align}
+Moreover,
+\begin{align}
+ U_t+V_t&=(d-1)d^t-1,\label{eq:sumquot}\\
+ Q_x&=d^t+V_t=d^{t+1}-U_t-1.\label{eq:fullquot}
+\end{align}
+\end{theorem}
+\begin{proof}
+The identity $d^{k+1}=p+B$ gives $d^x=d^tp+Bd^t$. Exact division of $Bd^t$ by $p$ yields \eqref{eq:upper}, and comparison with $Q_xp+h_t$ gives the first formula for $Q_x$. Similarly $d^k=p-A$ gives $d^x=d^{t+1}p-Ad^{t+1}$. Rearranging shows $Ad^{t+1}=(d^{t+1}-Q_x)p-h_t$. Since $0<h_t<p$, the canonical remainder of this positive integer is $p-h_t$, yielding \eqref{eq:lower} and the second formula for $Q_x$. Finally, multiply $dA+B=(d-1)p$ by $d^t$, substitute \eqref{eq:upper}--\eqref{eq:lower}, and cancel $h_t$ against $p-h_t$ to obtain \eqref{eq:sumquot}.
+\end{proof}
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=stealth, every node/.style={font=\small}, node distance=9mm]
+\node[draw=navy,rounded corners=3pt,align=center,minimum width=34mm,minimum height=11mm] (boundary) {$p=d^k+A$\\$d^{k+1}=p+B$};
+\node[draw=teal,rounded corners=3pt,align=center,right=13mm of boundary,minimum width=39mm,minimum height=11mm] (upper) {$Bd^t=V_tp+h_t$\\upper rail};
+\node[draw=teal,rounded corners=3pt,align=center,below=8mm of upper,minimum width=39mm,minimum height=11mm] (lower) {$Ad^{t+1}=U_tp+(p-h_t)$\\lower rail};
+\node[draw=navy,rounded corners=3pt,align=center,right=12mm of upper,yshift=-8mm,minimum width=30mm,minimum height=13mm] (join) {$U_t+V_t$\\$=(d-1)d^t-1$};
+\draw[->,thick,navy] (boundary.east) -- (upper.west);
+\draw[->,thick,navy] (boundary.south) |- (lower.west);
+\draw[->,thick,teal] (upper.east) -- (join.north west);
+\draw[->,thick,teal] (lower.east) -- (join.south west);
+\end{tikzpicture}
+\caption{Public complementary power boundaries attach to the same reported remainder and cross-cancel in one exact quotient identity.}
+\end{figure}
+
+\paragraph{Worked example.}
+For $d=5$, $p=23$, we have $k=1$, $A=18$, $B=2$. At $t=0$, the exponent is $x=2$ and $h_0=2$:
+\[
+ 2=0(23)+2,\qquad 90=3(23)+21,
+ \qquad U_0+V_0=3=(5-1)5^0-1.
+\]
+At $t=2$, $x=4$, $h_2=4$, giving $50=2(23)+4$ and $2250=97(23)+19$; $97+2=99=4(25)-1$. These are exact whole-integer equalities, not residue-only assertions.
+
+\section{Paired carries and the cyclic projection}
+\begin{theorem}[Bounded paired-carry transport]\label{thm:carries}
+Let $h_t,U_t,V_t$ be as in Theorem~\ref{thm:rails}. Divide $dh_t$ exactly by $p$:
+\begin{equation}\label{eq:carry}
+ dh_t=c_tp+h_{t+1},\qquad 0\le c_t\le d-1,\quad 1\le h_{t+1}<p.
+\end{equation}
+Then
+\begin{equation}\label{eq:carry_transport}
+ \boxed{\begin{aligned}
+ V_{t+1}&=dV_t+c_t,\\
+ U_{t+1}&=dU_t+(d-1-c_t),\\
+ h_{t+1}&=dh_t-c_tp.
+ \end{aligned}}
+\end{equation}
+In particular, the two quotient carries are complementary and sum to $d-1$.
+\end{theorem}
+\begin{proof}
+Multiply \eqref{eq:upper} by $d$ and replace $dh_t$ with \eqref{eq:carry} to obtain the first and third recurrence. Multiply \eqref{eq:lower} by $d$ and use
+\[
+ d(p-h_t)=(d-1-c_t)p+(p-h_{t+1})
+\]
+to obtain the second recurrence. The bounds follow from $0<h_t<p$.
+\end{proof}
+The initial rail state is explicitly known: $h_0=B$, $V_0=0$, and $U_0=d-2$. Thus forward propagation requires no unknown starting quotient. However, a reported target $h$ alone does not identify its unknown place in that forward trajectory.
+
+\begin{corollary}[Full integer powers do not repeat with the remainder]\label{cor:cycle}
+Suppose $T>0$ is a return length satisfying $d^T=Cp+1$ for some positive integer $C$. If $d^x=Q_xp+h$, then
+\begin{equation}\label{eq:period}
+ Q_{x+T}=d^TQ_x+Ch,\qquad h_{x+T}=h.
+\end{equation}
+\end{corollary}
+\begin{proof}
+Multiply the two exact integer equations and collect terms in $p$.
+\end{proof}
+Thus the remainder report can be cyclic while the full unreduced multiplication and its quotient are strictly growing. Nothing in this observation supplies the return phase from $h$ alone.
+
+\section{Finite quotient-sector inversion}
+\begin{theorem}[Candidate certification from a bounded rail]\label{thm:inverse}
+For a reported $1\le h<p$, fix any nonnegative integer budget $M$. Every exponent $x$ whose upper rail has $0\le V_t\le M$ is found by checking $V=0,1,\ldots,M$ in
+\begin{equation}\label{eq:inverse-upper}
+ \boxed{\frac{Vp+h}{B}=d^t\in\ZZ_{\ge1},\qquad x=k+1+t.}
+\end{equation}
+Every exponent $x\ge k$ whose lower rail has $0\le U\le M$ is found by checking $U=0,1,\ldots,M$ in
+\begin{equation}\label{eq:inverse-lower}
+ \boxed{\frac{(U+1)p-h}{A}=d^s\in\ZZ_{\ge1},\qquad x=k+s.}
+\end{equation}
+A candidate is accepted only after exact division followed by a finite integer-power test. For each accepted candidate, $d^x=Qp+h$ follows exactly.
+\end{theorem}
+\begin{proof}
+The forward implications are rearrangements of \eqref{eq:upper}--\eqref{eq:lower}. Conversely, if \eqref{eq:inverse-upper} holds then $Bd^t=Vp+h$, and $d^{k+1+t}=d^tp+Bd^t=(d^t+V)p+h$. If \eqref{eq:inverse-lower} holds then $Ad^s=(U+1)p-h$, and $d^{k+s}=d^sp-Ad^s=(d^s-U-1)p+h$. Exact division by $d$ repeatedly down to $1$ certifies whether a positive integer is a nonnegative integer power of $d$.
+\end{proof}
+\begin{remark}[What the budget does and does not bound]
+The enumeration count is at most $2(M+1)$ quotient candidates, plus initial powers $x\le k$. This is a valid bounded-sector inverse, \emph{not} a bound on the unknown target's actual quotient. Without a public bound on $U$ or $V$, scanning a small $M$ need not reach the target. Nor does the test automatically identify the least exponent in an entire return cycle if it certifies a later equivalent position.
+\end{remark}
+
+\section{Composition across entire power boundaries}
+The bounded inverse checks small $U,V$. A different, stronger phenomenon occurs when a \emph{large quotient is explicitly compilable} from powers of the known boundary remainder.
+\begin{theorem}[Upper binomial power cells]\label{thm:binomial}
+Put $w=k+1$, so that $d^w=p+B$. For integers $m,r\ge0$,
+\begin{equation}\label{eq:binomial-full}
+ d^{mw+r}=p\left(d^r\sum_{j=1}^{m}\binom mj p^{j-1}B^{m-j}\right)+B^md^r.
+\end{equation}
+Whenever $B^md^r<p$, the standard reported remainder is exactly
+\begin{equation}\label{eq:binomial-h}
+ \boxed{h=B^md^r,\qquad x=mw+r.}
+\end{equation}
+For a fixed canonical range $0\le r<w$, if $B>1$ then $\gcd(B,d)=1$ and distinct pairs $(m,r)$ give distinct integers $B^md^r$. In this sector the exponent can be recognized by exact extraction of the powers of $d$ and $B$ from $h$.
+\end{theorem}
+\begin{proof}
+Expand $(p+B)^m$ by the finite binomial theorem, isolate the $j=0$ term $B^m$, and multiply by $d^r$. If $B^md^r<p$, this term is already the canonical remainder. Also, $\gcd(B,d)=\gcd(d^{k+1}-p,d)=\gcd(p,d)=1$. As $B>1$ and $d>1$, equality $B^md^r=B^{m'}d^{r'}$ forces $m=m'$ and $r=r'$ by coprimality and unique integer factorization.
+\end{proof}
+\textbf{Exceptional boundary.} If $B=1$, $B^m$ does not distinguish $m$, so the direct family remains an exact forward identity but does not by itself recover the multiplier $m$.
+
+\begin{theorem}[Lower signed power cells]\label{thm:lowercells}
+For $x=mk+r$, with $m\ge1$ and $r\ge0$, expand $d^x=(p-A)^m d^r$. If $A^md^r<p$, then
+\begin{equation}\label{eq:lower-cell}
+ h=\begin{cases}A^md^r,&m\text{ even},\\p-A^md^r,&m\text{ odd}.\end{cases}
+\end{equation}
+The remaining terms are complete multiples of $p$ and therefore form its retained quotient.
+\end{theorem}
+\begin{proof}
+Apply the finite binomial theorem to $(p-A)^m$, retain the last signed term $(-A)^m$, and extract one complete $p$ if that term is negative.
+\end{proof}
+
+\paragraph{Large quotient, directly recognizable remainder.}
+With $p=65{,}647$ and $d=2$, the lower boundary is $2^{16}=p-111$. Thus
+\begin{equation}\label{eq:toy32}
+ 2^{32}=(p-111)^2=65{,}425\,p+12{,}321,
+ \quad 12{,}321=111^2.
+\end{equation}
+The quotient is not small, yet the exponent $32=2\cdot16$ is recognizable from the structured remainder under this construction. This is a finite family recognition result; it is not an arbitrary-target inverse.
+
+\section{Exact control experiments}
+All counts below were regenerated from the accompanying integer-only Python test script. For each $p,d$, the complete multiplicative return cycle beginning at remainder $1$ was visited and the candidate test in Theorem~\ref{thm:inverse} applied with $M=3$. Every accepted exponent was checked against its full integer-power QR; there were no false candidates among accepted tests.
+
+\begin{table}[ht]
+\centering
+\caption{Complete-cycle control: exponent positions with at least one certified bounded-quotient inverse candidate.}
+\label{tab:controls}
+\begin{tabular}{rrrrr}
+\toprule
+$p$ & $d$ & Return-cycle length & Positions covered & Coverage \\
+\midrule
+65,647 & 2 & 4,689 & 28 & 0.597\% \\
+65,521 & 2 & 1,170 & 31 & 2.650\% \\
+65,647 & 3 & 65,646 & 14 & 0.021\% \\
+65,647 & 5 & 21,882 & 9 & 0.041\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The low coverage demonstrates why the unbounded sector of the inverse remains the essential problem. Additional exhaustive checks of the lower signed power cells gave 13 cells for $(p,d)=(65{,}647,2)$ (10 at $m=1$ and 3 at $m=2$), 2 cells for $(65{,}521,2)$, and 3 cells for $(65{,}647,3)$ under the script's declared $m$ and $r$ ranges.
+
+\paragraph{Carry-word injectivity is not phase recovery.}
+For $\ell\ge1$, repeatedly applying \eqref{eq:carry} gives
+\begin{equation}\label{eq:carryword}
+ d^\ell h=p\sum_{j=0}^{\ell-1}c_jd^{\ell-1-j}+h_\ell.
+\end{equation}
+Thus the whole carry word is the quotient $\lfloor d^\ell h/p\rfloor$. If $d^\ell\ge p$, it distinguishes all $1\le h<p$, since increasing $h$ by one changes the unreduced numerator by at least $p$. This is a direct \emph{input-remainder encoder}; it does not determine the unknown exponent phase. The 65,647 control generated all 4,689 base-2 return residues and found distinct words at $\ell=17$, while the shorter $\ell=16$ quotient labels had one excess collision count (number of residues minus number of distinct labels).
+
+\section{secp256k1 field-prime power cells: exact audit}
+Take the secp256k1 field prime, not its subgroup order,
+\begin{equation}\label{eq:secp}
+ p=2^{256}-2^{32}-977,
+ \qquad d=2,\qquad w=256,\qquad B=2^{32}+977=4{,}294{,}968{,}273.
+\end{equation}
+The exact known boundary is $2^{256}=p+B$. For $0\le m\le7$, the cells $h=B^m2^r<p$, $0\le r<256$, form the following families.
+
+\begin{table}[ht]
+\centering
+\caption{Exact, nonoverlapping upper-binomial cells for base $2$ and the secp256k1 field prime.}
+\label{tab:secp}
+\begin{tabular}{rrrr}
+\toprule
+$m$ & Allowed $r$ & Exponent range $x=256m+r$ & Count \\
+\midrule
+0 & $0\ldots255$ & $0\ldots255$ & 256 \\
+1 & $0\ldots223$ & $256\ldots479$ & 224 \\
+2 & $0\ldots191$ & $512\ldots703$ & 192 \\
+3 & $0\ldots159$ & $768\ldots927$ & 160 \\
+4 & $0\ldots127$ & $1024\ldots1151$ & 128 \\
+5 & $0\ldots95$ & $1280\ldots1375$ & 96 \\
+6 & $0\ldots63$ & $1536\ldots1599$ & 64 \\
+7 & $0\ldots31$ & $1792\ldots1823$ & 32 \\
+\midrule
+\multicolumn{3}{r}{Total:} & \textbf{1,152} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+At the next power boundary, exact integer arithmetic gives
+\begin{equation}\label{eq:C}
+ B^8=p+C,\qquad 0<C<p,
+ \qquad C\cdot 2^{19}<p\le C\cdot2^{20}.
+\end{equation}
+Since $2^{2048}=(p+B)^8$, all terms except $B^8$ contribute complete multiples of $p$. Extracting the additional $p$ in \eqref{eq:C} leaves the remainder $C$. Hence, for $0\le r\le19$,
+\begin{equation}\label{eq:secpC}
+ \boxed{2^{2048+r}=Q_{8,r}p+C2^r.}
+\end{equation}
+The script checked each reported remainder against direct exact integer division of $2^x$ by $p$, verified that all 20 new values are distinct from the previous 1,152, and returned
+\[
+ \boxed{1{,}152+20=1{,}172\ \text{distinct verified exponent--remainder pairs}.}
+\]
+These are 1,172 \emph{constructed and tested} members of a finite power-cell atlas. They are not a claim that arbitrary field residues, or arbitrary elliptic-curve public points, can be inverted.
+
+\section{Recursive remainder interface and the remaining question}
+The special boundary in \eqref{eq:C} suggests the general recurrence. Let $w=k+1$ and retain, for each $m\ge0$, the complete QR of $B^m$:
+\begin{equation}\label{eq:Bm}
+ B^m=J_mp+C_m,\qquad 0\le C_m<p,
+ \quad (J_0,C_0)=(0,1).
+\end{equation}
+Perform one smaller prime-boundary extraction
+\begin{equation}\label{eq:cm}
+ BC_m=a_mp+C_{m+1},\qquad 0\le C_{m+1}<p.
+\end{equation}
+Then the \emph{full} quotient and remainder transport is
+\begin{equation}\label{eq:recursive}
+ \boxed{J_{m+1}=BJ_m+a_m,\qquad C_{m+1}=BC_m-a_mp.}
+\end{equation}
+For any nonnegative $r$, one further extraction
+\begin{equation}\label{eq:twolevel}
+ C_md^r=v_{m,r}p+h_{m,r},\qquad 0\le h_{m,r}<p
+\end{equation}
+proves that the remainder reported by $d^{mw+r}$ is $h_{m,r}$. The full quotient is obtained by composing the binomial quotient with $J_m d^r+v_{m,r}$. When $C_md^r<p$, the remainder is \emph{directly} $C_md^r$, defining another recognizable cell.
+
+\textbf{The next paper's inversion target} is to compile the unknown cell index $m$ (and inner position $r$) from a given $h$ without enumerating the trajectory $C_0,C_1,\ldots,C_m$. A recursively described \emph{forward} state is not an inverse until it supplies an independent public, candidate-preserving location rule whose total work is bounded. The paired rails offer useful exact algebra, but their deterministic cross-cancellation does not itself provide this missing index.
+
+\section{Recursive composition without enumerating intervening power indices}
+The one-step recurrence~\eqref{eq:recursive} is exact but still uses $m$ successive multiplications to reach $C_m$. A block-composition law avoids that traversal when the \emph{index is supplied}. In the following, all quotient and remainder symbols denote full integer extractions, never an unrecorded residue-only operation.
+
+\begin{theorem}[Two-block power-remainder composition]\label{thm:blocks}
+Suppose $B^a=J_ap+C_a$ and $B^b=J_bp+C_b$, with $0\le C_a,C_b<p$. Extract
+\[
+ C_aC_b=t_{a,b}p+C_{a+b},\qquad 0\le C_{a+b}<p.
+\]
+Then the full quotient is
+\begin{equation}\label{eq:blocks}
+ \boxed{J_{a+b}=pJ_aJ_b+J_aC_b+J_bC_a+t_{a,b}.}
+\end{equation}
+In particular, if $C_m^2=t_mp+C_{2m}$, then
+\begin{equation}\label{eq:doubling}
+ \boxed{J_{2m}=pJ_m^2+2J_mC_m+t_m,\qquad C_{2m}=C_m^2-t_mp.}
+\end{equation}
+For an odd index, the preceding even block is followed by
+\[
+ BC_{2m}=a_{2m}p+C_{2m+1},\qquad J_{2m+1}=BJ_{2m}+a_{2m}.
+\]
+\end{theorem}
+\begin{proof}
+Multiply the two given full integer equations and collect the resulting complete $p$ products:
+\[
+ B^{a+b}=p(pJ_aJ_b+J_aC_b+J_bC_a)+C_aC_b.
+\]
+Substitute the final product extraction. The double and odd-step cases follow directly.
+\end{proof}
+
+\begin{remark}[Fast evaluation and output size]
+Starting from $C_0=1$, $C_1=B$, the remainder-only portion of \eqref{eq:doubling} can be evaluated using binary index decomposition in $O(\log m)$ prime-boundary multiplication/extraction steps, with operand width bounded by the width of $p$. The complete integer $J_m$ has $\Theta(m\log B)$ output bits for $B>1$, so writing it out cannot take polylogarithmic time in $m$. Full quotient preservation is possible \emph{symbolically} through a shared expression ledger, but a compact representation must not be confused with an expanded quotient whose digits have all been computed. In neither presentation does fast \emph{forward} evaluation recover unknown $m$ from $C_m$.
+\end{remark}
+
+\section{Prime-field period and the strength of the recursive index problem}
+A decisive structural fact occurs for the secp256k1 field prime. Its integer QR relative to $8$ is
+\begin{equation}\label{eq:8q7}
+ p=8q+7,
+ \qquad q=\frac{p-7}{8},\qquad p=2^{256}-2^{32}-977.
+\end{equation}
+Write $N=(p-1)/2=4q+3$, which is \emph{odd}. Consider the set of $N$ positive integers $1,\ldots,N$. Multiplication by $2$ followed by choosing a signed representative in $[-N,N]$ permutes the nonzero absolute representative labels. Its sign changes exactly at $i>p/4$, so the number of negative signed representatives is
+\[
+ N-\left\lfloor\frac p4\right\rfloor=(4q+3)-(2q+1)=2q+2,
+\]
+which is even. Multiply the resulting signed integer relationships and cancel the nonzero product $1\cdot2\cdots N$ across the prime boundary. The exact finite conclusion is that
+\begin{equation}\label{eq:twohalf}
+ 2^N=Ep+1
+\end{equation}
+for a nonnegative integer $E$. This is the elementary finite-product proof that $2$ is a quadratic residue for this prime; it needs no continuously valued root.
+
+\begin{theorem}[Full-period transport from $2$ to the boundary base]\label{thm:period-preserve}
+Let $T$ be the least positive exponent for which $2^T=Fp+1$. With $p$ as in \eqref{eq:8q7} and $B=2^{256}-p$, one has
+\begin{equation}\label{eq:order}
+ \boxed{T\mid N,\qquad T\text{ is odd},\qquad
+ \operatorname{ord}_p(B)=T.}
+\end{equation}
+Here $\operatorname{ord}_p(B)$ names the least positive return index of the full QR remainder of $B^m$ to $1$.
+\end{theorem}
+\begin{proof}
+Divide $N=aT+r$ with $0\le r<T$. Because \eqref{eq:twohalf} reports remainder $1$ and $T$ is the first return, $r=0$, so $T$ divides odd $N$. Now $B$ is the remainder of $2^{256}$ against $p$. Thus a positive integer $m$ returns $B^m$ to remainder $1$ exactly when $2^{256m}$ does so, equivalently when $T$ divides $256m$. Since $T$ is odd, it has no common factor greater than one with $256$, and hence $T$ divides $m$. The first return of the boundary base is therefore exactly $T$.
+\end{proof}
+
+\textbf{Interpretation.} In this particular prime field, moving from exponent $x$ of $2$ to boundary index $m$ of $B$ does \emph{not} shorten the cyclic inverse problem: the index orbit has exactly the same length. This is a theorem about the present boundary and base, not a generic impossibility theorem for all prime fields or for additional independently supplied information.
+
+\section{An exact reverse root, and why its bit decision is not automatic}
+Define $\mathcal H=\langle B\rangle$, the finite group of remainders generated by repeated complete QR of powers of $B$, and retain $T$ as its odd return length. Every $z\in\mathcal H$ has a unique \emph{square root within $\mathcal H$}.
+
+\begin{theorem}[Deterministic root inside the odd-order power-remainder orbit]\label{thm:root}
+For $z\in\mathcal H$ define
+\begin{equation}\label{eq:root}
+ \boxed{S(z):=R\text{ where }z^{(p+1)/4}=Qp+R,\quad 0<R<p.}
+\end{equation}
+Then $S(z)\in\mathcal H$, and $S(z)^2=up+z$ for a uniquely determined nonnegative quotient $u$. Moreover, $S(z)$ is the unique member of $\mathcal H$ with this square remainder.
+\end{theorem}
+\begin{proof}
+The integer $(p+1)/4=(N+1)/2$ exists because $p=8q+7$. Every $z\in\mathcal H$ has $z^N$ reporting remainder $1$, by Theorem~\ref{thm:period-preserve}. Consequently $z^{N+1}$ reports the same remainder as $z$, and $S(z)^2$ does so as well. The new value remains in $\mathcal H$ because it is a power of $z$. If two members of this odd-order group have the same square remainder, their quotient has square equal to the group identity. Such a quotient must be the identity: an element with return length $2$ cannot belong to an odd-order group. Thus the root is unique within $\mathcal H$.
+\end{proof}
+
+We can compute an inverse multiplier for $B$ once from a public Euclidean ancestry, retaining
+\[
+ Bv=sp+1,\qquad 1\le v<p.
+\]
+Now take any $z\in\mathcal H$ and form \emph{both} reverse hypotheses:
+\begin{equation}\label{eq:evenodd}
+ \boxed{\begin{aligned}
+ E(z)&=S(z), & E(z)^2&=e_zp+z,\\
+ O(z)&=S(zv\text{ after complete }p\text{-QR}),
+ & BO(z)^2&=o_zp+z.
+ \end{aligned}}
+\end{equation}
+Their output coordinates are valid members of $\mathcal H$ for \emph{every} valid input $z$. For a known even exponent $m=2j$, $E(B^m)$ recovers $B^j$. For a known odd exponent $m=2j+1$, $O(B^m)$ recovers $B^j$. Yet if $m$ is hidden, neither branch can be rejected simply by requiring a complete QR equality, group membership, or a valid square root: both satisfy these conditions.
+
+\begin{theorem}[Exact two-branch growth without an index selector]\label{thm:branch}
+Start from any $z=B^m$ with unknown index $m$ in its return cycle. At each reverse step choose either $E$ or $O$ in \eqref{eq:evenodd}. After $L$ reverse steps, if $2^L\le T$, all $2^L$ binary histories give distinct, valid elements of $\mathcal H$.
+\end{theorem}
+\begin{proof}
+For an index $e$, the two transitions are characterized by $2e'=e-b$ in the cyclic exponent relation of length $T$, with $b=0$ for $E$ and $b=1$ for $O$. Since $T$ is odd, each equation has exactly one cyclic solution. For an $L$-step bit word $(b_0,\ldots,b_{L-1})$ set $b=\sum_{j=0}^{L-1} b_j2^j$. The final index $e_L$ satisfies
+\[
+ 2^Le_L=m-b\quad\text{in the cyclic exponent relation of length }T.
+\]
+If two different bit words reached the same element, $T$ would divide their nonzero integer difference $b-b'$. But $|b-b'|<2^L\le T$, an impossibility. Every produced state belongs to $\mathcal H$ by Theorem~\ref{thm:root}, so all $2^L$ remain admissible.
+\end{proof}
+
+This theorem identifies the exact missing interface: a candidate-preserving \emph{public parity/sector selector} or a different block method that avoids branching. It does not imply that every possible auxiliary QR observable must fail; it says that the present square-root and group-membership tests alone do not discriminate exponent-index bits.
+
+\section{Unique local reverse carries do not identify the global phase}
+There is also a fully deterministic reverse step that needs no index parity hypothesis at all. Its limitation is the length of the backward path to a chosen anchor.
+
+\begin{theorem}[One-step reverse carry from public Euclidean ancestry]\label{thm:reversecarry}
+Let $1<d<p$ with $p$ prime. Compute $p=qd+s$, $1\le s<d$, and fixed public integers $e,\lambda$ such that $se=1+\lambda d$, $1\le e<d$. For a target remainder $1\le y<p$, compute
+\[
+ ey=ad+\rho,\qquad 0\le\rho<d,
+\qquad
+ c=\begin{cases}0,&\rho=0,\\d-\rho,&\rho>0.\end{cases}
+\]
+Then the exact reverse predecessor is
+\begin{equation}\label{eq:reversecarry}
+ \boxed{h_{\mathrm{prev}}=\frac{cp+y}{d}\in\{1,\ldots,p-1\},\qquad
+ d h_{\mathrm{prev}}=cp+y.}
+\end{equation}
+Both $c\in\{0,\ldots,d-1\}$ and $h_{\mathrm{prev}}$ are unique. In particular, for base $2$ and odd $p$:
+\begin{equation}\label{eq:reverse2}
+ \boxed{h_{\mathrm{prev}}=\begin{cases}
+ y/2,&y\text{ even},\\(y+p)/2,&y\text{ odd}.
+ \end{cases}}
+\end{equation}
+\end{theorem}
+\begin{proof}
+The retained equality $se=1+\lambda d$ shows that $cp+y$ is divisible by $d$ precisely when $c+ey$ is divisible by $d$. The latter property uniquely fixes $c$ by the QR of $ey$. As $0<y<p$ and $0\le c<d$, the resulting complete quotient satisfies $0<h_{\mathrm{prev}}<p$. Any two valid carries would differ by a nonzero multiple of $d$ inside an interval of width smaller than $d$, which is impossible.
+\end{proof}
+
+The local reverse step is exact and nonbranching, but successive application to reach the anchor $B$ can still require a return-cycle-scale number of steps. A unique local inverse is therefore not yet a fast inverse for the \emph{unknown count of iterations}.
+
+\section{Extended recursive audits and an index-phase control}
+The accompanying script \path{power_remainder_recursive_audit.py} uses only integer arithmetic and complete quotient--remainder extraction; exponentiation with a known integer power is used to certify reported results. On the 16-bit control $p=65{,}519$, the finite prime-field return counts were
+\[
+ d=2,\quad w=16,\quad B=17,\quad T=\operatorname{ord}_p(17)=32{,}759.
+\]
+For the target produced at $x=101$, namely the remainder of $2^{101}$, \emph{all sixteen} possible canonical inner positions $r\in\{0,\ldots,15\}$ admit a boundary-base index $m$ within the complete $B$ cycle. Only one has a combined exponent $16m+r$ in the target's chosen $[0,T)$ canonical interval, namely $(r,m)=(5,6)$. Membership alone cannot select it.
+
+For five planted boundary indices $m\in\{0,1,2,43,1024\}$ on each of $p=65{,}519$ and the secp256k1 field prime, all $2^{10}=1{,}024$ states in the depth-10 reverse-root tree were distinct and passed every applicable complete-QR and group-membership check. The actual finite data thus verify Theorem~\ref{thm:branch} at ten tested roots per system.
+
+The forward sparse cells can be extended past the original first $1{,}172$ examples. For each index $m$ compute $C_m$ by the exact recurrence and count the values $0\le r<256$ for which $C_m2^r<p$. Every reported integer $C_m2^r$ was compared with the literal remainder of $2^{256m+r}$. The results for $0\le m<20{,}000$ are:
+
+\begin{table}[ht]
+\centering
+\caption{secp256k1 prime-field forward atlas: exact integer-power cells, not target-local inversion.}\label{tab:recursivecounts}
+\begin{tabular}{rrrrr}
+\toprule
+$m$ range & Indices & Direct pairs & Mean per index & Maximum \\
+\midrule
+$0\ldots7$ & 8 & 1,152 & 144.000 & 256\\
+$8$ & 1 & 20 & 20.000 & 20\\
+$9\ldots255$ & 247 & 505 & 2.045 & 7\\
+$256\ldots1{,}023$ & 768 & 1,603 & 2.087 & 13\\
+$1{,}024\ldots19{,}999$ & 18,976 & 38,266 & 2.017 & 15\\
+\midrule
+\multicolumn{2}{r}{\textbf{Total}} & \textbf{41,546} & & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+There were zero repeated remainder reports among these 41,546 constructed pairs, and every value passed the direct power check. For comparison, $m=8$ gives $C_8=B^8-p$ (bit length 237), with precisely the previously reported 20 allowable $r$ positions. The following indices have direct-cell counts $7,5,1,1,1,1,1,3,1,1,3$ for $m=9,\ldots,19$ respectively.
+
+\textbf{Interpretation.} The early 1,172 reports exploit the unusually small first power remainder $B$; subsequent cells continue to exist but do not inherit the early broad ranges of $r$. The 41,546-member atlas was generated \emph{by scanning its 20,000 boundary indices}. This audit establishes neither a constant-size inversion certificate nor the ability to locate the correct $m$ from an arbitrary $h$ without such a scan.
+
+\section{A public index-location certificate by paired power blocks}
+The previous recursion supplies fast forward evaluation of $B^m$ for a given $m$, but not its unknown index. We now give an exact \emph{public, target-local, candidate-preserving} location certificate for a declared finite exponent band. This construction is a power-boundary version of meet-in-the-middle (baby-step/giant-step); it is not a new asymptotic discrete-logarithm algorithm. Its value here is a rigorous finite QR interface against which more compressed carriers can be measured.
+
+Fix the same public $p,d,w,B$, with $d^w=p+B$. Let the desired exponent satisfy $0\le x<X$ for a public integer bound $X$. For $x\ge0$, write the two exact integer decompositions
+\begin{equation}\label{eq:v12split}
+ x=wm+r,\quad 0\le r<w,\qquad m=aL+b,\quad0\le b<L,
+\end{equation}
+for any chosen positive integer block parameter $L$. Setting $s=wL$ gives $x=as+(wb+r)$, where $0\le wb+r<s$.
+
+\begin{definition}[Public short and long power-block packets]\label{def:v12packet}
+For $0\le j<s$, compute the complete QR of the short power
+\begin{equation}\label{eq:v12baby}
+ d^j=F_jp+f_j,\qquad 1\le f_j<p.
+\end{equation}
+For each nonnegative $a$ such that $as<X$, construct the long power remainder and its public inverse lift:
+\begin{equation}\label{eq:v12giant}
+ d^{as}=G_ap+g_a,\qquad
+ g_av_a=1+\lambda_ap,\qquad 1\le g_a,v_a<p.
+\end{equation}
+Finally extract from the target alone, once per long block,
+\begin{equation}\label{eq:v12target}
+ hv_a=q_ap+z_a,\qquad 0\le z_a<p.
+\end{equation}
+The finite equality $z_a=f_j$ is called a public power-block match.
+\end{definition}
+\begin{theorem}[Exact finite-band index recovery]\label{thm:v12meet}
+Suppose $1\le h<p$ is a reported power remainder of $d$. For each block match $z_a=f_j$ with $0\le j<s$ and $as+j<X$, the integer
+\begin{equation}\label{eq:v12answer}
+ \boxed{x=as+j=w(aL+b)+r,\qquad j=wb+r}
+\end{equation}
+is an exact exponent witness: for a uniquely determined nonnegative integer $Q_x$,
+\[
+ d^x=Q_xp+h.
+\]
+Conversely, every exponent $0\le x<X$ producing $h$ yields a match. Thus the construction returns all and only valid exponents in the declared band, without traversing the complete power sequence.
+\end{theorem}
+\begin{proof}
+From a match $z_a=f_j$ and \eqref{eq:v12target}, $hv_a=q_ap+f_j$. Multiplying by $g_a$ and substituting \eqref{eq:v12giant} gives the literal integer equality
+\[
+ h(1+\lambda_ap)=q_ag_ap+g_af_j,
+\]
+so
+\begin{equation}\label{eq:v12cross}
+ \boxed{g_af_j=h+(\lambda_ah-q_ag_a)p.}
+\end{equation}
+As $1\le g_af_j$ and $1\le h<p$, the coefficient of $p$ in \eqref{eq:v12cross} is a nonnegative integer. Multiplication of the two full power QR equations \eqref{eq:v12baby} and \eqref{eq:v12giant} now shows that $d^{as+j}$ has remainder $h$ and a nonnegative full quotient, whose explicit integer expression includes $G_aF_jp+G_af_j+F_jg_a+\lambda_ah-q_ag_a$. Conversely, if $d^{as+j}$ reports $h$, its remainder is the remainder of $g_af_j$. Multiply the exact equality $g_af_j=tp+h$ by $v_a$, use $g_av_a=1+\lambda_ap$, and compare the unique canonical remainders: the remainder of $hv_a$ must equal $f_j$. Every $x<X$ admits a unique ordinary division $x=as+j$, $0\le j<s$, so all target positions are included.
+\end{proof}
+
+\begin{remark}[No unknown-period assumption]
+The certificate only requires a public exponent bound $X$, not the period $T$. A universal finite bound may be supplied by the usual prime-field permutation argument, giving $X=p-1$ as a band containing at least one representative of every reachable nonzero remainder. If $d$ has smaller return period, the algorithm correctly reports multiple exponents within this larger band. When $X\le T$, at most one exponent report can occur. A declared restricted interval is also permissible; absence of a match then certifies nonmembership in that interval, not nonmembership in the entire group.
+\end{remark}
+
+\begin{corollary}[Bit-cost and arithmetic-work separation]\label{cor:v12cost}
+The short table uses at most $s=wL$ remainders and the long scan at most $\lceil X/s\rceil$ tested blocks. Apart from the cost of constructing the public inverses and the bit cost of field-sized integer arithmetic, the lookup work is
+\begin{equation}\label{eq:v12cost}
+ \boxed{O\!\left(s+\left\lceil\frac{X}{s}\right\rceil\right),\qquad \text{table size }O(s).}
+\end{equation}
+Choosing $s=wL$ nearest a square-scale split of $X$ (when $X$ is sufficiently large relative to $w^2$) gives $O(\sqrt X)$ group-size QR operations and storage. This is precisely the familiar meet-in-the-middle tradeoff, not a sub-square-root result. Retaining the full quotient on each public arithmetic step is compatible with the certificate; explicitly writing the immense quotient of $d^x$ is not required to certify the bounded reported remainder.
+\end{corollary}
+\begin{proof}
+At most $s$ successive short-power remainders are generated; long-block inverses can be updated from one fixed public inverse of $d^s$ by one prime-boundary multiplication and extraction per block. A dictionary of short remainders permits each comparison to be performed as a lookup. Minimizing $s+X/s$ among positive block lengths gives the square-scale choice. Each arithmetic operand in the reduced public comparison has $O(\log p)$ bits, while the full quotient of $d^x$ has size proportional to $x$ and is retained as a symbolic identity rather than printed in expanded positional form.
+\end{proof}
+
+\subsection{Exact finite-prime verification}
+For $p=65{,}519$, $d=2$, the public power boundary is
+\[
+ 2^{16}=65{,}536=p+17,\qquad w=16,\ B=17.
+\]
+The first-return period is $T=32{,}759$; this value is used here only to define a canonical test interval. With $X=T$ and $L=12$, the block size is $s=192$. The procedure constructs 192 short remainders and performs 171 long-block comparisons. The independent test recovered the exact unique exponents of all twelve target reports, including $x=101,1024,4096,12345,32758$, with no incorrect matches. For the target at $x=101$ the reported remainder is $h=64{,}236$; the certificate is $a=0$, $j=101$, $x=192(0)+101$. For $x=12{,}345$, the match is $(a,j)=(64,57)$.
+
+With the universally public bound $X=p-1=65{,}518$, the same algorithm uses $s=256$ short remainders and 256 long comparisons. For the target $h$ produced at $x=101$, it correctly returns \emph{both} $x=101$ and $x=32{,}860$, which differ by the measured first-return period. This is not an error: both are valid exponents in that declared band.
+
+\section{Why a universal reverse parity selector cannot be a residue property}
+The earlier backward square-root recursion left two group-valid candidate predecessors at each stage. The ambiguity is not merely a deficiency of a particular formula: for an odd return period, an unrestricted integer-exponent parity cannot even be defined as a single-valued function of the reported remainder.
+
+\begin{theorem}[Odd-period parity obstruction]\label{thm:v12parity}
+Let $B$ have odd least positive return period $T>1$ against prime boundary $p$, so $B^T=J_Tp+1$. There is no function $\pi$ of the public remainder report alone satisfying
+\[
+ \pi(C_m)=\text{parity of }m
+\]
+for \emph{all} nonnegative integer indices $m$, where $B^m=J_mp+C_m$, $1\le C_m<p$.
+\end{theorem}
+\begin{proof}
+$C_0=C_T=1$, but $0$ is even and $T$ is odd. A single input $C=1$ would require two different outputs. Thus no such function exists without additionally declaring a representative interval or another index-specific constraint.
+\end{proof}
+
+For the secp256k1 field prime and $B=2^{256}-p$, Theorem~\ref{thm:period-preserve} establishes precisely this odd-period condition. The statement does \emph{not} rule out a canonical-parity function for an explicitly declared band $0\le m<T$; it proves that this additional index convention is indispensable.
+
+\begin{theorem}[Canonical parity decoding is sufficient for full index recovery]\label{thm:v12parityoracle}
+Assume the odd period $T$ is known and suppose an oracle, given any $z=C_m$ with canonical index $0\le m<T$, returns the parity of that canonical $m$. Then $m$ can be reconstructed with at most $\lceil\log_2 T\rceil$ oracle calls and the same number of applications of the exact reverse-root operations $E,O$ from \eqref{eq:evenodd}, using only complete QR integer arithmetic.
+\end{theorem}
+\begin{proof}
+Let $z_0=C_m$. On the $j$th call, suppose $z_j=C_{\lfloor m/2^j\rfloor}$. If the reported parity is $b_j$, apply $E$ for $b_j=0$ and $O$ for $b_j=1$. The reverse-root identities give $z_{j+1}=C_{\lfloor m/2^{j+1}\rfloor}$, preserving the bounded canonical index rather than merely producing a cyclic square root. The recovered bits therefore satisfy $m=\sum_{j\ge0}b_j2^j$; at most $\lceil\log_2 T\rceil$ bits are required. The work is a reduction from full index inversion to canonical parity decisions; it does not establish that the latter are easy to compute.
+\end{proof}
+
+\textbf{Consequence.} A fast, publicly computable parity selector for the canonical group index would itself be a fast discrete-logarithm decoder after logarithmically many calls. This is why the already known complementary QR rails and automatically satisfied root equations do not supply the missing bit for free. A genuinely new scalar-location rule must provide additional \emph{independently discriminating} information, not merely re-express the same target remainder.
+
+\section{A single zero-remainder predicate for an entire power block}
+The exact QR matching condition of Theorem~\ref{thm:v12meet} can itself be combined into one \emph{block-membership} statement. The underlying finite integer product must be distinguished from any claim of free or constant-time evaluation.
+
+Let $f_j$ be the short-block remainder of $d^j$ against $p$. For an integer interval $I=[u,v)$ and a public target-side remainder $z$, form the full integer product and its complete prime-boundary QR:
+\begin{equation}\label{eq:v12product}
+ \mathcal P_I(z)=\prod_{j=u}^{v-1}(z-f_j)=K_I(z)p+\rho_I(z),\qquad0\le\rho_I(z)<p.
+\end{equation}
+\begin{theorem}[Exact block membership and recursive localization]\label{thm:v12product}
+For prime $p$ and $0\le f_j,z<p$,
+\begin{equation}\label{eq:v12blockzero}
+ \boxed{\rho_I(z)=0\quad\Longleftrightarrow\quad
+ \text{some }j\in I\text{ satisfies }z=f_j.}
+\end{equation}
+For a nonempty interval with zero-remainder report, splitting $I$ into consecutive halves and computing their two product-remainder reports selects at least one half retaining a match. Continued subdivision reaches a matching exponent index in $O(\log |I|)$ \emph{selection levels}, while total evaluation work remains separately accounted.
+\end{theorem}
+\begin{proof}
+If $z=f_j$, the indicated product has an integer zero factor. Conversely, if its product is an integer multiple of the prime $p$, the prime-divisor property forces at least one integer factor $z-f_j$ to be a multiple of $p$. Since $|z-f_j|<p$, that factor is literally zero. If the parent product is zero, at least one of the two child products is zero, giving the recursive localization rule. This uses no continuous root, completion, or approximation.
+\end{proof}
+
+For source-preserving symbolic composition, define the homogeneous power-block product
+\[
+ \Phi_s(Z,W)=\prod_{j=0}^{s-1}(Z-Wd^j).
+\]
+Its exact split law is
+\begin{equation}\label{eq:v12phisplit}
+ \boxed{\Phi_{a+b}(Z,W)=\Phi_a(Z,W)\,\Phi_b(Z,Wd^a).}
+\end{equation}
+This avoids divisions and retains the index location of every factor. After complete prime-boundary extraction, the zero-remainder predicate of $\Phi_s(z,1)$ equals the block-membership predicate in \eqref{eq:v12blockzero}. However, evaluating the product or all coefficients may still require work proportional to the number of factors. The compact written split law \eqref{eq:v12phisplit} is \emph{not} an algorithmic improvement unless a separate public coefficient/evaluation compiler reduces its total cost.
+
+On the $p=65{,}519$, $d=2$, $s=192$ control, exact product zero tests localized five matching indices $j=0,5,17,101,191$ and correctly rejected four target remainders absent from the block. This is a functional correctness check for the block predicate, not evidence of speedup over the short-power dictionary. The new compression question is whether the homogeneous product response can be generated or evaluated on a target at sublinear cost in $s$ while preserving its zero-remainder equivalence.
+
+\section{Sublinear compilation of the block-product zero-remainder response}\label{sec:sublinear}
+The preceding block certificate reduced exponent location to exact membership in a finite power interval. We now construct that membership \emph{without traversing every power in the queried block}. Throughout this section, arithmetic uses whole-integer quotient--remainder extraction; a field-valued coefficient means the retained canonical remainder of its complete integer producer.
+
+\begin{definition}[Canonical remainder operator]
+For integer $Z$ and prime $p$, let $\mathcal R_p(Z)$ be the unique integer $R$ from the complete division $Z=Qp+R$ with $0\le R<p$. The accompanying quotient $Q$ is determined by the same operation and may be retained in an implementation ledger. For $0<W,z<p$, $1<d<p$ and $s\ge0$, define
+\begin{equation}\label{eq:v13Phi}
+\Phi_s(z,W)=\prod_{j=0}^{s-1}(z-Wd^j),\qquad
+\Phi_s(z,W)=K_sp+\rho_s,\quad 0\le\rho_s<p.
+\end{equation}
+The problem is to produce the target remainder $\rho_s$, especially its exact zero predicate, without constructing the full product or each of its $s$ factors.
+\end{definition}
+
+\subsection{Finite block decomposition}
+Choose a positive integer $b$, and perform the complete extraction
+\begin{equation}\label{eq:v13split}
+s=ab+r,\qquad 0\le r<b.
+\end{equation}
+For the fixed target $z$, define a polynomial in a finite integer coefficient carrier,
+\begin{equation}\label{eq:v13F}
+F_b(X)=\prod_{j=0}^{b-1}(z-d^jX)=\sum_{k=0}^{b}f_kX^k.
+\end{equation}
+The unreduced whole-integer identity is
+\begin{equation}\label{eq:v13blockproduct}
+\boxed{\Phi_s(z,W)=\left[\prod_{i=0}^{a-1}F_b(Wd^{bi})\right]
+\left[\prod_{j=0}^{r-1}(z-Wd^{ab+j})\right].}
+\end{equation}
+After extracting polynomial coefficients against $p$, this equality continues to hold at the canonical remainder level, because a finite product or sum of integers differs from the corresponding operation on their canonical remainders by an integer multiple of $p$. No step assumes equality of the unreduced constructions themselves after quotient projection.
+
+\subsection{Linear coefficient compilation by Gaussian-binomial QR}
+For a base $d$ whose first $b$ positive powers have not returned to one against $p$, define $G_0=1$ and construct $G_k$ by the exact remainder-zero relation
+\begin{equation}\label{eq:v13gaussian}
+(1-d^k)G_k-(1-d^{b-k+1})G_{k-1}=E_kp,\qquad 1\le k\le b.
+\end{equation}
+The coefficient of $G_k$ is invertible against $p$ under the stated condition. Its inverse is certified by an ordinary Euclidean equality $(1-d^k)v_k=1+\lambda_kp$. The resulting short-polynomial coefficients are
+\begin{equation}\label{eq:v13coeff}
+\boxed{f_k=\mathcal R_p\!\left((-1)^kz^{b-k}d^{k(k-1)/2}G_k\right),\qquad 0\le k\le b.}
+\end{equation}
+This is the finite Gaussian-binomial coefficient identity. It follows by multiplying the $b$ factors formally, or by induction using the coefficient update $f_k^{(b+1)}=zf_k^{(b)}-d^bf_{k-1}^{(b)}$ and the corresponding finite Gaussian-binomial recurrence. It does not require a continuous or completed exponent.
+
+All the inverse coefficients $v_k$ can be computed with one Euclidean inversion and linear many products: take prefix products of the $b$ invertible factors $1-d^k$, invert their total product once, and propagate inverse prefixes backward. Thus the complete $b+1$ coefficients require $O(b)$ field products and one Euclidean inverse, with every division admitting its quotient certificate. If some $1-d^k$ has zero canonical remainder, do \emph{not} divide by it: instead construct $F_b$ with a balanced binary polynomial product tree. This fallback remains correct for arbitrary finite multiplicative periods.
+
+\subsection{All block evaluations as one convolution}
+Let
+\begin{equation}\label{eq:v13qh}
+q=\mathcal R_p(d^b),\qquad
+C_k=\mathcal R_p\!\left(f_k W^k q^{-\binom{k}{2}}\right),\qquad
+H_j=\mathcal R_p\!\left(q^{\binom{j}{2}}\right),
+\end{equation}
+where a negative integer power denotes the repeatedly constructed Euclidean inverse carrier, not an unevaluated real-valued power. Since $1<d<p$ and $p$ is prime, the inverse of $q$ exists. The elementary whole-integer identity
+\begin{equation}\label{eq:v13chirpexp}
+\binom{i+k}{2}-\binom{i}{2}-\binom{k}{2}=ik
+\end{equation}
+gives the exact canonical-remainder evaluation
+\begin{equation}\label{eq:v13chirp}
+\boxed{\mathcal R_p(F_b(Wq^i))
+=\mathcal R_p\!\left(q^{-\binom{i}{2}}\sum_{k=0}^{b}C_kH_{i+k}\right).}
+\end{equation}
+To compute all the inner sums at once, form the two short coefficient arrays
+\begin{equation}\label{eq:v13conv}
+\mathcal C(X)=\sum_{k=0}^{b}C_kX^{b-k},\qquad
+\mathcal H(X)=\sum_{j=0}^{a+b-1}H_jX^j.
+\end{equation}
+Their polynomial product has coefficient
+\begin{equation}\label{eq:v13coefmatch}
+[X^{b+i}]\bigl(\mathcal C(X)\mathcal H(X)\bigr)
+=\sum_{k=0}^{b}C_kH_{i+k},\quad 0\le i<a.
+\end{equation}
+Thus \emph{one} finite polynomial multiplication produces all $a$ complete-block evaluations. Multiply their canonical remainders, then multiply the $r$ tail factors, retaining a quotient--remainder pair at each multiplication. By \eqref{eq:v13blockproduct}, the final remainder is precisely $\rho_s$.
+
+\begin{theorem}[Sublinear finite block-product compiler]\label{thm:v13compiler}
+For any prime $p$, any integer $1<d<p$, any $0<W<p$, any $0\le z<p$, and any finite $s\ge0$, the above procedure returns the canonical remainder $\rho_s$ of the literal integer product $\Phi_s(z,W)$. It generates at most $b+1$ short-polynomial coefficients, one convolution of arrays whose combined length is $O(a+b)$, $a$ full-block responses, and $r<b$ tail factors. With $b=\lceil\sqrt s\rceil$, the total number of coefficient positions and explicit block responses is $O(\sqrt s)$. Using a fast polynomial multiplier with cost $M_p(n)$ for length-$n$ arrays, the general arithmetic work is
+\begin{equation}\label{eq:v13complex}
+\boxed{O\!\left(M_p(\sqrt{s})\log(s+1)+\sqrt{s}\right),}
+\end{equation}
+while the nonexceptional Gaussian-binomial path needs $O(M_p(\sqrt{s})+\sqrt{s})$ operations plus one Euclidean inversion and logarithmic powering, rather than $s$ individual-factor multiplications. The exact zero-remainder equivalence is
+\begin{equation}\label{eq:v13zero}
+\boxed{\rho_s=0\quad\Longleftrightarrow\quad
+\text{some }0\le j<s\text{ satisfies }z=\mathcal R_p(Wd^j).}
+\end{equation}
+\end{theorem}
+\begin{proof}
+Equation \eqref{eq:v13blockproduct} is the partition of the integer factors into consecutive blocks. Equation \eqref{eq:v13coeff} is the finite expansion of one short block. Equation \eqref{eq:v13chirp} follows from \eqref{eq:v13chirpexp}; equation \eqref{eq:v13coefmatch} is ordinary polynomial coefficient multiplication. Every substitution is an exact integer equality followed by an explicit $p$-QR extraction. Therefore the final canonical remainder agrees with the unreduced whole product. For the zero predicate, primality of $p$ forces a zero product remainder to come from at least one zero factor remainder. Since both $z$ and $\mathcal R_p(Wd^j)$ lie between $0$ and $p-1$, their difference can have zero remainder only when the two are equal as integers. Finally, $a\le s/b$ and $r<b$; choosing $b=\lceil\sqrt s\rceil$ bounds both $a$ and $b$ by $O(\sqrt s)$. Fast polynomial multiplication gives the stated general complexity, with the exceptional coefficient-generation product tree contributing the logarithmic factor. When all Gaussian-binomial denominators are invertible, that tree is replaced by one linear coefficient recurrence and the logarithmic multiplication factor disappears.
+\end{proof}
+
+\paragraph{Exact convolution via a single integer multiplication.}
+A portable implementation need not assume a fast Fourier transform field. Let $n$ bound the two input coefficient lengths and choose a binary digit width $\ell$ so that
+\[
+ 2^\ell>n(p-1)^2.
+\]
+Pack each coefficient array as digits in base $2^\ell$, multiply the resulting two nonnegative \emph{integers}, and repeatedly extract the coefficients by complete QR against $2^\ell$. No coefficient carry can leak into its neighbor because each unprojected convolution coefficient is smaller than $2^\ell$. Each extracted coefficient is then divided against $p$, retaining the appropriate quotient and remainder. This is an exact Kronecker-substitution implementation of the one convolution; it does not numerically approximate any quantity.
+
+\subsection{Public localization and total inversion cost}
+For a target $h$ and exponent interval $[u,u+s)$, take $z=h$ and $W=\mathcal R_p(d^u)$. The compiler's zero response tests whether \emph{any} index in the interval produces $h$. Recursively split a positive interval and test each child as necessary. To retain every candidate, explore both positive children; to recover the least matching index, choose the leftmost positive child. Complete the result with the integer certificate $d^x=Qp+h$.
+
+The membership compiler is sublinear in its \emph{block length}, but a top-level interval of width $X$ still costs approximately $\widetilde O(\sqrt X)$ operations, and the subsequent dyadic interval tests form a decreasing geometric series of such costs. This agrees with the square-root-scale inversion baseline rather than proving a sub-square-root discrete-logarithm solver. The compiler does not recover the enormous unreduced quotient $K_s$ of the entire product; it produces the exact zero-relevant remainder and can retain the local QR quotient certificates for its coefficient and block operations.
+
+\subsection{Independent computational verification}\label{sec:v13audit}
+The two companion exact-integer scripts \path{power_remainder_sublinear_compiler.py} and \path{power_remainder_sublinear_audit.py} compared the compiler with direct factor multiplication on 600 randomized cases across 24 prime--base controls, including 386 exact-zero products. All 600 remainders matched; 244 cases exercised the exceptional product-tree route and 356 used the Gaussian-binomial coefficient route. Seven declared-band exponent indices were recovered over $p=65{,}519$, base $2$; a further six indices, including $x=65{,}535$, were recovered in the declared $[0,65{,}536)$ band for base $2$ against the secp256k1 \emph{field prime}. The tests also included a negative block and a target with multiple valid exponents in the larger public band. These are finite-control checks, not substitute proofs of large-domain runtime.
+
+\begin{center}
+\small
+\begin{tabular}{@{}r r r r r@{}}
+\toprule
+$s$ & $b$ & Full blocks & Compiled (s) & Direct (s)\\
+\midrule
+8,192 & 91 & 90 & 0.00080 & 0.00202\\
+32,768 & 182 & 180 & 0.00250 & 0.00828\\
+65,536 & 256 & 256 & 0.00475 & 0.01610\\
+262,144 & 512 & 512 & 0.01695 & 0.06517\\
+1,048,576 & 1,024 & 1,024 & 0.06284 & 0.24696\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent\emph{Table:} median of five single-process Python measurements in the current execution environment for $p=65{,}519$, $d=2$, $W=7$, $z=12{,}345$. These environment-dependent timings illustrate this implementation; the complexity claim follows from the algebraic operation counts, not from a benchmark ratio.
+
+\textbf{Proven boundary.} The former open product-compiler question is now settled affirmatively for sublinear \emph{block evaluation}. The larger research objective---an inverse for arbitrary $h$ with demonstrably smaller total work than square-root-scale search, or a public elliptic-curve scalar inverse---is not established by this result.
+
+
+\section{Post-certificate compression target}
+The public block certificate settles the \emph{existence} of a finite target-local inverse with sublinear work in a declared exponent band. The product membership predicate is now compiled with sublinear cost in the block size. The remaining research target is stronger:
+\begin{equation}\label{eq:v12next}
+ \boxed{\begin{gathered}
+ \text{Construct a public QR summary of a block of }B\text{-powers}\\
+ \text{that tests membership or returns matching indices without}\\
+ \text{materializing each short-power report or each long-block comparison.}
+ \end{gathered}}
+\end{equation}
+The requirements are (i) exact preservation of all candidate indices; (ii) a computable block boundary response from $p,d,h$; (iii) a proved bound on the number and bit widths of retained quotient/remainder lanes; and (iv) measured total work against the $O(\sqrt X)$ public block baseline. Neither the forward QR recurrence nor the complementary power-remainder identity alone has yet supplied this compression.
+
+\section{Paired neighboring integer boundaries $p-1$ and $p+1$}\label{sec:neighbor-boundaries}
+This section tests whether remainders observed at the immediately neighboring integer boundaries can reduce the cost of evaluating consecutive power-block zero predicates. The comparison is carried out on the \emph{same unreduced integer producer}; changing the boundary must not silently change the producer. Quotients are retained in every extraction.
+
+\begin{theorem}[Three-boundary determinant and exact quotient correction]\label{thm:threeboundary}
+For an arbitrary integer producer $X$ and odd prime $p$, define
+\[
+X=Q_-(p-1)+R_-=Q_0p+R_0=Q_+(p+1)+R_+,
+\]
+with $0\le R_-<p-1$, $0\le R_0<p$, and $0\le R_+<p+1$. Then
+\begin{align}
+ X&=pQ_-+(R_--Q_-)=pQ_++(R_++Q_+),\label{eq:threebdry1}\\
+ R_--Q_-&=(Q_0-Q_-)p+R_0,\label{eq:threebdry2}\\
+ R_++Q_+&=(Q_0-Q_+)p+R_0.\label{eq:threebdry3}
+\end{align}
+In particular, the $p$-remainder of $X$ equals the $p$-remainder of either $R_--Q_-$ or $R_++Q_+$.
+\end{theorem}
+\begin{proof} Substitute $p-1=p-1$ and $p+1=p+1$ into the retained neighboring decompositions, then equate them to $Q_0p+R_0$; the quotient correction terms remain explicit. \end{proof}
+
+\begin{theorem}[Paired-remainder Chinese-remainder carrier]\label{thm:pairCRT}
+Define $u=(p-1)/2$, $v=(p+1)/2$ and $M=u(p+1)=(p^2-1)/2$. A pair of neighboring remainders $(R_-,R_+)$ can arise from a common integer exactly when their parities agree. Put
+\[
+ \delta=(R_+-R_-)/2,
+ \qquad -\delta=Jv+t,\quad 0\le t<v,
+\]
+and define
+\begin{equation}\label{eq:CRTlift}
+ \boxed{X_0=R_-+(p-1)t,\qquad 0\le X_0<M.}
+\end{equation}
+The complete nonnegative integer fiber sharing these two neighboring remainder reports is
+\begin{equation}\label{eq:CRTfiber}
+ \boxed{X=X_0+jM,\qquad j\in\ZZ_{\ge0}.}
+\end{equation}
+If $X_0=Q_*p+r_*$, then the missing central remainder is the remainder in
+\begin{equation}\label{eq:CRTcentral}
+ \boxed{r_*+ju=C_jp+R_0,\qquad 0\le R_0<p.}
+\end{equation}
+Thus the exact obstruction is a single integer lift $j$, not an independent family of neighboring residue choices.
+\end{theorem}
+\begin{proof}
+The two neighboring boundaries are $2u$ and $2v$, with $v=u+1$, hence $\gcd(2u,2v)=2$ and their least positive common repetition is $2uv=M$. Write $X=R_-+2ut=R_++2vs$. The resulting equality $ut-vs=\delta$ implies $-t=\delta-v(t-s)$, so complete quotient--remainder extraction of $-\delta$ against $v$ determines the unique $t$ in $[0,v)$. The resulting $X_0$ lies in $[0,M)$ and has both stated remainders. All other common solutions differ by integer multiples of $M$. Finally $M=up+u$, and regrouping the full $p$-quotient yields \eqref{eq:CRTcentral}.
+\end{proof}
+
+\begin{corollary}[Identical neighboring remainders]\label{cor:identical}
+When $R_-=R_+=r$, the canonical joint representative collapses to $X_0=r$; the full integer fiber is $X=r+jM$. The middle remainder is thereby constrained by
+\[
+ r+ju=Cp+R_0.
+\]
+In particular, identical neighboring zero reports imply $X=jM$, and the middle remainder is zero exactly when $p$ divides $j$, because $\gcd(p,u)=1$. Conversely, as $j$ runs through $0,1,\ldots,p-1$, the middle remainder runs through \emph{every} value $0,1,\ldots,p-1$ exactly once. Thus even identical neighboring remainders impose no restriction on the middle remainder unless the constructive lift $j$ is bounded or otherwise attached.
+\end{corollary}
+
+\paragraph{Unconditional middle-zero inference fails.}
+The literal power-block producer $\Phi_2(z,W)=(z-W)(z-Wd)$ with $(p,d,z,W)=(7,2,2,5)$ equals $24$. Its neighboring remainders are both zero:
+\[
+24=4\cdot6+0=3\cdot7+3=3\cdot8+0.
+\]
+Conversely, with the same $(p,d,W)$ but $z=3$, the producer is $14$:
+\[
+14=2\cdot6+2=2\cdot7+0=1\cdot8+6.
+\]
+Therefore neither neighboring-zero agreement nor neighboring-zero disagreement alone decides the middle zero predicate.
+
+\begin{theorem}[Unique neighboring reconstruction at a centered binary join]\label{thm:centerjoin}
+Let $a,b$ be centered canonical $p$-remainders satisfying $-u\le a,b\le u$, and put $X=ab$. Given only the complete neighboring remainder pair for this \emph{normalized product} $X$, Theorem~\ref{thm:pairCRT} determines the exact signed integer $X$ uniquely, because
+\[
+ |X|\le u^2<u(u+1)=M/2.
+\]
+Explicitly, construct $X_0\in[0,M)$ from \eqref{eq:CRTlift}. Then $X=X_0$ when $X_0<M/2$, and $X=X_0-M$ when $X_0>M/2$. If the two neighboring remainders are identical at $r$, then $X=r$ and the central $p$-remainder is also $r$.
+\end{theorem}
+\begin{proof} The fiber \eqref{eq:CRTfiber} has successive representatives separated by $M$, so the open centered interval $(-M/2,M/2)$ contains at most one. Both $X=ab$ and its recovered representative lie there. When $R_-=R_+=r$, Corollary~\ref{cor:identical} gives $X_0=r<M/2$, whence $X=r$.
+\end{proof}
+
+\textbf{Work qualification.} Theorem~\ref{thm:centerjoin} closes a binary \emph{join} from two neighboring remainder reports, but the child remainders must first be available. If the children are already known as centered $p$-reports, one direct product followed by $p$-QR also closes the join and is simpler. A new asymptotic saving would require a demonstrably cheaper procedure generating the paired neighboring response for the \emph{unknown child blocks}. For a raw $s$-factor product the integer height is generally much greater than $M$, so the lift $j$ in \eqref{eq:CRTfiber} is not uniformly bounded.
+
+\paragraph{Neighboring integer values versus neighboring exponent positions.}
+If instead $p-1$ and $p+1$ are used as \emph{exponent shifts}, the exact prime-field return equality $d^{p-1}=Cp+1$ (for $1<d<p$) yields $R_{x+p-1}=R_x$, and $R_{x+p+1}$ is the remainder of $d^2R_x$ after complete $p$-QR. These are valid return and two-step transport identities, but do not identify the canonical exponent phase. Both interpretations of the neighboring values therefore require a genuine inverse attachment, not a zero-response assumption.
+
+\section{Shared response for adjacent overlapping power windows}\label{sec:sliding}
+The adjacent-boundary audit suggests looking for common integer factors \emph{between adjacent index windows}, where a genuine cancellation is available independently of the boundary $p\pm1$. Put
+\[
+ f_j(Z)=Z-Wd^j,\qquad P_i(Z)=\prod_{j=i}^{i+s-1}f_j(Z).
+\]
+There is a literal polynomial identity
+\begin{equation}\label{eq:shiftcross}
+ \boxed{f_i(Z)P_{i+1}(Z)=f_{i+s}(Z)P_i(Z).}
+\end{equation}
+It holds before any boundary extraction, because the consecutive windows share $s-1$ complete factors. At a fixed public target $z$, all factors and their full $p$-remainders are publicly constructible by binary exponentiation.
+
+\begin{theorem}[Sublinear product-and-derivative initialization]\label{thm:derivativeinit}
+For $1\le z<p$, the value $P_0(z)$ and its formal derivative $P_0'(z)$ can be constructed together in $\widetilde O(\sqrt{s})$ field arithmetic operations. The same Gaussian-binomial coefficients and geometric chirp sequence of Section~\ref{sec:sublinear} suffice; only a second geometric convolution is required.
+\end{theorem}
+\begin{proof}
+Let $F_b(X;z)=\sum_{k=0}^{b}f_k(z)X^k$ denote the short-block polynomial in Section~\ref{sec:sublinear}. Its coefficient $f_k(z)$ is proportional to $z^{b-k}$, hence, since $z$ is a nonzero $p$-remainder with a Euclidean inverse certificate,
+\begin{equation}\label{eq:derivcoef}
+ \frac{d}{dz}f_k(z)=(b-k)f_k(z)z^{-1}
+\end{equation}
+in the exact $p$-QR field report. Substituting this second coefficient array into the same chirp convolution evaluates $\partial_zF_b(Wd^{bi};z)$ for every short block simultaneously. Assemble the full product and derivative by the exact paired recurrence $(P,D)\mapsto(Pv,Dv+P\dot v)$, beginning at $(1,0)$. The final short tail is handled by the same recurrence. This is two rather than one sublinear convolutions, together with $O(\sqrt{s})$ field operations and one additional Euclidean inverse certificate. The exceptional Gaussian coefficient route is handled by the same product tree as before.
+\end{proof}
+
+\begin{theorem}[Exact constant-field-operation sliding update including a zero factor]\label{thm:sliding}
+Let $T$ be the least positive return index of $d$ under $p$-QR and suppose $1\le s\le T$, $W\ne0$, and $z\ne0$. At most one factor in each length-$s$ window has zero $p$-remainder. From the public initial pair $P_0(z),P_0'(z)$, define the finite state $(\nu_0,U_0)$ by
+\[
+(\nu_0,U_0)=
+\begin{cases}
+(0,P_0(z)),&P_0(z)\ne0,\\
+(1,P_0'(z)),&P_0(z)=0.
+\end{cases}
+\]
+Then $U_0$ is the product of precisely the nonzero factor remainders, and $\nu_0$ counts the zero factors. For an index shift $i\mapsto i+1$, let $e_i$ and $a_i$ be the outgoing and incoming factor remainders. Perform the following two finite updates, retaining Euclidean inverse certificates for nonzero factors:
+\begin{align*}
+ e_i=0 &: \nu\leftarrow\nu-1, & e_i\ne0 &: U\leftarrow U e_i^{-1},\\
+ a_i=0 &: \nu\leftarrow\nu+1, & a_i\ne0 &: U\leftarrow U a_i.
+\end{align*}
+All products are completely reduced by $p$-QR. The next block-product remainder is exactly $0$ when $\nu>0$, and $U$ when $\nu=0$. Each index shift takes a constant number of field operations plus a Euclidean inversion of the outgoing factor when nonzero, with no re-evaluation of the length-$s$ polynomial.
+\end{theorem}
+\begin{proof}
+Because $d$ has least return index $T$ and $W$ is nonzero, the remainders of $Wd^i,\ldots,Wd^{i+s-1}$ are all distinct for $s\le T$; hence at most one equals $z$. In the no-zero case $P_0(z)$ is the nonzero-factor product. In the one-zero case the derivative of a product of linear factors evaluated at that simple root equals the product of the other, nonzero, factors; therefore $P_0'(z)=U_0\ne0$. Removing an outgoing zero reduces only the zero count, while removing an outgoing nonzero factor divides the nonzero product using its exact Euclidean inverse. Adding the incoming factor is the complementary operation. Induction establishes the invariant for every shifted window. The output is zero if and only if a factor with zero remainder survives. This uses no reconstruction of the unknown target index.
+\end{proof}
+
+\textbf{Complexity boundary.} Initialization costs $\widetilde O(\sqrt{s})$ field operations, followed by $O(1)$ field operations and one ordinary Euclidean inversion per unit index shift. A sequence of $J$ \emph{overlapping one-step windows} therefore costs $\widetilde O(\sqrt{s})+O(J)$ field operations/inversions, instead of $J$ independent $\widetilde O(\sqrt{s})$ compilations. The theorem does \emph{not} imply an $O(1)$ jump between disjoint blocks $[i,i+s)$ and $[i+s,i+2s)$: such a jump changes all $s$ factors, and the stated sliding update requires $s$ successive shifts. Likewise, two neighboring $p\pm1$ remainders do not on their own produce the initial derivative carrier.
+
+\subsection{Exact computational audits}
+The independent program \path{power_remainder_adjacent_boundary_audit.py} checked 10,000 triple-QR/CRT identities, 11,000 centered binary-join reconstructions, and the explicit geometric-product counterexamples. It also compared the neighboring zero responses against $p$ across 4,500 finite geometric-product examples; matching the neighboring zero flags did not reliably predict the middle zero flag. The program \path{power_remainder_sliding_block_compiler.py} checked 300 initial product-and-derivative pairs and 4,500 subsequent sliding-window product remainders (including 2,090 zero outputs), all against independent direct multiplication. On a $p=65{,}519$, $d=2$, $s=3{,}000$ control, 1,000 sliding updates took approximately $0.0023$ seconds following a one-time initial compilation of approximately $0.0007$ seconds, against approximately $0.397$ seconds for 1,000 independent recompilations in the same run. The roughly $175$-fold measured per-shift benefit is implementation-dependent; the proven improvement is the avoidance of repeated $\widetilde O(\sqrt{s})$ reconstruction for overlapping windows.
+
+\textbf{Status.} Paired $p-1,p+1$ QR establishes an exact jointly lifted carrier and a unique signed binary-join report under centering; it does not, without a lift bound or public child-report compiler, close arbitrary large-block zero membership. The overlapping-window composition theorem does achieve constant-field-operation response transport \emph{after one sublinear initialization}. The disjoint-block inverse and unrestricted exponent index remain open.
+
+
+\section{Shared-coefficient jumps between disjoint recursive power blocks}\label{sec:disjoint-jumps}
+
+The preceding constant-cost sliding result advances a window by one factor. A full block-width jump from $[i,i+s)$ to $[i+s,i+2s)$ has no overlapping factors and is \emph{not} a consequence of the sliding theorem alone. A genuinely different reusable object is available: the coefficients of one short geometric-factor polynomial. Evaluating that same polynomial simultaneously along a geometric progression gives the zero responses of many consecutive disjoint base blocks. A zero-count prefix and a nonzero-product prefix then compile all \emph{aligned unions} of those blocks into constant-work queries.
+
+\subsection{The shared polynomial and the disjoint evaluation lattice}
+Fix an odd prime $p$, $1<d<p$, a nonzero public block scale $W$, and a target remainder $0\le z<p$. Take a positive base-block width $b$ and set $q$ by the complete prime-boundary QR of $d^b$. Construct the polynomial
+\[
+F_b(X)=\prod_{j=0}^{b-1}(z-d^jX)=\sum_{k=0}^{b} f_k X^k.
+\]
+The full integer expression of the $i$th disjoint base block is
+\[
+\mathcal E_i=\prod_{j=0}^{b-1}(z-Wd^{bi+j}),\qquad
+\mathcal E_i=J_ip+E_i,\qquad 0\le E_i<p.
+\]
+Because $Wd^{bi+j}=Wq^i d^j$ after retaining the appropriate full QR lifts, the reported remainder $E_i$ equals the $p$-QR remainder of $F_b(Wq^i)$. No distinct $b$-factor polynomial is required for another index $i$.
+
+Since $d$ and $q$ have Euclidean inverse certificates against prime $p$, define the short coefficient rails by their exact field-representative QR reports
+\[
+C_k=f_kW^kq^{-k(k-1)/2},\qquad H_t=q^{t(t-1)/2}.
+\]
+Here negative powers mean finite repetitions of the certified inverse representative, \emph{not} an appeal to nonconstructive exponents. The elementary integer identity
+\[
+\frac{(i+k)(i+k-1)}2-\frac{k(k-1)}2-\frac{i(i-1)}2=ik
+\]
+proves the evaluation law
+\begin{equation}\label{eq:disjoint-chirp}
+\boxed{
+E_i=\operatorname{QRrem}_p\!\left(
+q^{-i(i-1)/2}\sum_{k=0}^{b}C_kH_{i+k}
+\right).}
+\end{equation}
+The sums for $i=0,\ldots,J-1$ are consecutive coefficients of \emph{one} polynomial convolution of the reversed $(C_0,\ldots,C_b)$ and $(H_0,\ldots,H_{J+b-1})$. A Gaussian-binomial QR recurrence or exact product tree computes the $f_k$ as described in Section~\ref{sec:sublinear}. Therefore all $J$ block responses are constructed with $\widetilde O(b+J)$ field operations, assuming a quasi-linear polynomial-multiplication routine. The complete $p$-quotient of the enormous unreduced $\mathcal E_i$ is not represented by $E_i$, and is not claimed to be recovered.
+
+\subsection{Zero-tolerant prefix composition and constant-work interval queries}
+Set $Z_0=0$ and $P_0=1$. For each block report $E_i$, form the exact next prefix pair by QR:
+\begin{align*}
+Z_{i+1}&=Z_i+\mathbf 1[E_i=0],\\
+P_{i+1}&=\begin{cases}
+P_i,&E_i=0,\\
+\operatorname{QRrem}_p(P_iE_i),&E_i\ne0.
+\end{cases}
+\end{align*}
+Each $P_i$ is a nonzero prime-field representative. Compute $P_J^{-1}$ using one Euclidean inverse certificate and then reconstruct \emph{all} inverse prefixes backwards:
+\[
+P_i^{-1}=\begin{cases}
+P_{i+1}^{-1},&E_i=0,\\
+\operatorname{QRrem}_p(P_{i+1}^{-1}E_i),&E_i\ne0.
+\end{cases}
+\]
+This avoids an inverse operation for each interval query.
+
+\begin{theorem}[Shared disjoint-block QR atlas]\label{thm:shared-disjoint}
+Under the hypotheses above, once $E_i$, $Z_i$, $P_i$, and $P_i^{-1}$ have been computed through $J$ base blocks, the product report for \emph{any} interval of complete base blocks $[u,v)$, $0\le u\le v\le J$, is
+\begin{equation}\label{eq:disjoint-interval}
+\boxed{
+\rho_{u,v}=\begin{cases}
+0,&Z_v>Z_u,\\
+\operatorname{QRrem}_p(P_vP_u^{-1}),&Z_v=Z_u.
+\end{cases}}
+\end{equation}
+The query takes constant field-operation work, independent of the number of blocks in the interval; it is correct even when one or multiple base-block reports are zero.
+\end{theorem}
+\begin{proof}
+The global product of the represented prime-field elements for $[u,v)$ is zero if and only if at least one of $E_u,\ldots,E_{v-1}$ is zero. The difference $Z_v-Z_u$ counts these zero blocks exactly. In the absence of zeros, the finite product of the nonzero block representatives between $u$ and $v-1$ equals the product of the two prefix reports $P_v$ and $P_u^{-1}$ after one complete prime-boundary QR. The inverse has a Euclidean certificate because the prefix products exclude zero factors. All conclusions are exact finite integer statements.
+\end{proof}
+
+\textbf{Disjoint recursive windows.} If a desired recursive-window width $s$ is divisible by the base width $b$, then its $K$ consecutive disjoint interval responses are
+\[
+\rho_i=\rho_{\,i(s/b),\,(i+1)(s/b)}\qquad(0\le i<K).
+\]
+After one shared compilation, each such window report costs $O(1)$ field operations. For $N=Ks$, the preprocessing and all $K$ outputs together require
+\[
+\boxed{\widetilde O\!\left(b+\frac{Ks}{b}+K\right)}
+\]
+field operations, with $b\mid s$. For dyadic $s$, choosing a dyadic divisor $b$ near $\min\{s,\sqrt{Ks}\}$ approaches the balanced cost, without a per-window $\widetilde O(\sqrt{s})$ reconstruction. The input-dependent atlas has $O(b+Ks/b)$ working-state size. The asymptotic expression is for field operations and omits the bit cost of giant integer multiplications in the particular Kronecker-convolution implementation.
+
+\textbf{Scope.} The $O(1)$ query bound requires that the target $z$, scale $W$, prime $p$, base $d$, and precompiled horizon remain fixed. It also requires base-block alignment; an arbitrary unaligned interval needs its boundary fragments compiled separately or an additional multipoint structure. A single isolated disjoint jump \emph{without} shared lookahead need not cost $O(1)$, and the pair $(P_i(z),P_i'(z))$ alone is not a substitute for this coefficient atlas. The cost of constructing the atlas must be charged to the inversion procedure. Thus this result is a reusable, target-dependent \emph{forward membership compiler}, not a sub-square-root arbitrary-target DLP inverse.
+
+\subsection{What the neighboring $p-1,p+1$ rails do not determine}
+\begin{theorem}[Unbounded neighboring lifts do not constrain the middle remainder]\label{thm:neighbor-no-filter}
+For odd prime $p$, fixing the canonical remainder reports of a nonnegative integer $X$ against $p-1$ and $p+1$ does not restrict the possible canonical remainder of $X$ against $p$, unless an independent bound restricts its remaining common integer lift.\end{theorem}
+
+\begin{proof}
+The previous paired-boundary construction returns a common producer as
+\[
+X=X_0+jM,\qquad M=\frac{p^2-1}{2},\qquad j\ge0.
+\]
+One may ask whether the two neighboring remainders alone restrict the middle $p$-remainder enough to select a disjoint-block zero response. They do not, unless the lift index $j$ is independently restricted. Indeed, let $u=(p-1)/2$, so that the full QR of $M$ against $p$ is
+\[
+M=up+u,\qquad 0<u<p.
+\]
+Because $p$ is prime, $u$ has an inverse certificate; hence the $p$-remainders of $X_0+jM$, for $0\le j<p$, traverse \emph{every} possible $p$-remainder exactly once. Therefore a pair of unaccompanied neighboring boundary remainders cannot determine whether the middle remainder vanishes. The shared-coefficient atlas succeeds by retaining a separately constructed block producer and its boundary QR, rather than treating the neighboring rails as an independent hidden selector.
+\end{proof}
+
+\subsection{Independent finite controls and implementation boundary}
+The companion script \path{power_remainder_disjoint_batch_compiler.py} independently checked 7,290 base-block and arbitrary aligned-interval product reports over 150 randomly generated atlas instances on 10 odd prime controls with bases $2,3,5$. This included 2,105 zero-response interval cases, all correct. A further eight disjoint blocks were checked directly against the secp256k1 \emph{field prime} $2^{256}-2^{32}-977$. The atlas also localized and independently certified 30/30 blind exponent positions inside a declared 32,768-position finite-prime interval and 12/12 inside a declared 65,536-position interval against the 256-bit field prime. The recovery uses additional within-base-block refinement; it is not a new asymptotic inversion result.
+
+\begin{center}\small
+\begin{tabular}{rrrrrrr}
+\toprule
+$p$ bits & $s$ & $K$ & $b$ & $J$ & shared (s) & independent (s)\\
+\midrule
+16 & 1,024 & 16 & 64  & 256 & 0.00140 & 0.00276\\
+16 & 1,024 & 64 & 256 & 256 & 0.00467 & 0.01117\\
+16 & 4,096 & 32 & 256 & 512 & 0.00867 & 0.01548\\
+256 & 1,024 & 16 & 64 & 256 & 0.05125 & 0.05352\\
+256 & 16,384 & 32 & 256 & 2,048 & 2.32359 & 1.64086\\
+\bottomrule
+\end{tabular}
+\end{center}
+These measurements are medians of three executions using the existing Python big-integer Kronecker compiler. The 16-bit control is $p=65{,}519$; the 256-bit control is the secp256k1 field prime. In the final row the shared compiler is \emph{slower}: its giant integer convolution dominates. The algebraic field-operation reduction is proved, but a consistent practical speedup at large field widths is not established. The exact measured results and source code are provided in \path{power_remainder_disjoint_batch_results.txt} and the companion script.
+
+\section{Random-access remote blocks without a target-dependent atlas}\label{sec:remote}
+
+Section~\ref{sec:disjoint-jumps} amortized a target-dependent coefficient atlas over a contiguous, predeclared horizon. We now remove that horizon entirely. A selected remote block, specified by its \emph{integer start index} $a$ and length $s$, has a complete prime-boundary zero response that can be compiled directly from a smaller \emph{target-independent} polynomial carrier. A subsequent sparse multipoint construction combines arbitrarily separated remote blocks without filling in the intervening indices. No step presumes that the unknown DLP exponent or a secret block index has already been obtained.
+
+\subsection{The remote power block and its exact normalization}
+
+Let $p$ be an odd prime, $1<d<p$, and choose a nonzero scale $W$ with $0<W<p$. For any integer $a,s\ge0$ and target $0\le z<p$, define the literal integer product and its complete prime-boundary extraction
+\begin{equation}\label{eq:remote-def}
+ \mathcal B_{a,s}(z,W)=\prod_{j=0}^{s-1}(z-Wd^{a+j})=K_{a,s}p+\rho_{a,s},\qquad 0\le\rho_{a,s}<p.
+\end{equation}
+The empty product is one. We do \emph{not} assert that our compiler materializes the astronomically large quotient $K_{a,s}$; it retains the local QR quotients accompanying every field operation used to construct $\rho_{a,s}$.
+
+Suppose $z\ne0$. Construct the ordinary Euclidean inverse certificate and the remote anchor by complete QR:
+\begin{equation}\label{eq:remote-anchor}
+ zv=1+\lambda p,\qquad W\operatorname{QRrem}_{p}(d^a)v=\gamma+\mu p,\qquad 0\le\gamma<p.
+\end{equation}
+All powers $d^a$ in this interface are evaluated by repeated squaring, retaining the quotient and remainder at each multiplication, in $O(\log(a+1))$ arithmetic operations. In particular, computing $\gamma$ does not require constructing the integer $d^a$.
+
+Define the universal degree-$b$ power-block polynomial
+\begin{equation}\label{eq:univ-poly}
+ \mathcal U_b(T)=\prod_{j=0}^{b-1}(1-Td^j)=\sum_{k=0}^{b}c_{b,k}T^k,
+ \qquad c_{b,k}\in\{0,\ldots,p-1\}\quad\text{after full $p$-QR}.
+\end{equation}
+Its coefficients depend \emph{only} on $(p,d,b)$, never on the target $z$, scale $W$, or remote index $a$.
+
+\begin{theorem}[Remote power-block normalization]\label{thm:remote-normal}
+For all nonzero $z$ as above,
+\begin{equation}\label{eq:remote-normal}
+ \boxed{\rho_{a,s}=\operatorname{QRrem}_{p}\!\left(z^s\prod_{j=0}^{s-1}(1-\gamma d^j)\right).}
+\end{equation}
+In particular, $\rho_{a,s}=0$ if and only if the normalized product has zero prime-boundary remainder. The entire dependence on the distant index $a$ is carried by the single public residue $\gamma$.
+\end{theorem}
+\begin{proof}
+Let $r_a$ be the retained remainder of the binary QR construction of $d^a$. Since $d^a=q_ap+r_a$ as an integer equality, it suffices to compare all factor products after division by $p$. From $zv=1+\lambda p$ and $Wr_av=\gamma+\mu p$ we obtain the literal integer identity
+\[
+ z\gamma=Wr_a+p(\lambda Wr_a-z\mu).
+\]
+Hence $z(1-\gamma d^j)$ and $z-Wd^{a+j}$ have identical prime-boundary remainders, for each finite $j$. Taking their finite product and performing complete QR proves \eqref{eq:remote-normal}. The equality is between retained remainder reports, not between the two generally different unreduced integer products.
+\end{proof}
+
+If $z=0$, all factors are nonzero prime-field units and no zero response occurs; their exact projected product is instead obtained without factor traversal:
+\begin{equation}\label{eq:z0-short}
+ \rho_{a,s}=\operatorname{QRrem}_{p}\!\left((-W)^s d^{as+s(s-1)/2}\right),\qquad s>0.
+\end{equation}
+This exceptional chart uses only repeated squaring and QR. The cases $s=0$ and $W=0$ are elementary but are kept separate; our stated interface requires $W\ne0$.
+
+\subsection{A target-independent coefficient packet}
+
+The finite Gaussian-binomial coefficient recurrence from Section~\ref{sec:sublinear}, now with target normalized to one, reads
+\begin{equation}\label{eq:univ-coeff}
+ c_{b,0}=1,\qquad
+ (1-d^k)c_{b,k}=-d^{k-1}(1-d^{b-k+1})c_{b,k-1},\quad 1\le k\le b.
+\end{equation}
+When the factors $1-d^k$ are prime-boundary units, Euclidean inverse certificates and one batched inversion construct the complete coefficient packet in $O(b)$ field operations. If any $d^k$ has remainder one, division through that factor is disallowed and the exact finite product tree for \eqref{eq:univ-poly} constructs the coefficients in $\widetilde O(b)$ field operations with a fast polynomial multiplication implementation. Thus the universal packet can be prepared \emph{once per $(p,d,b)$} and reused for completely unrelated targets or starting indices.
+
+For one selected remote block choose $b=\lceil\sqrt{s}\rceil$ by integer comparison, and decompose the \emph{length} (not the index)
+\[
+ s=Jb+r,\qquad 0\le r<b,\qquad q=\operatorname{QRrem}_{p}(d^b).
+\]
+Its normalized response is
+\begin{equation}\label{eq:remote-block-factor}
+ \prod_{j=0}^{s-1}(1-\gamma d^j)
+ =\left[\prod_{i=0}^{J-1}\mathcal U_b(\gamma q^i)\right]
+ \left[\prod_{j=0}^{r-1}(1-\gamma d^{Jb+j})\right]
+ \quad\text{after $p$-QR}.
+\end{equation}
+Only the last $r<b$ factors need explicit treatment. All $J$ complete-block evaluations are compiled with a single chirp convolution, not $J$ separate degree-$b$ Horner evaluations.
+
+Indeed, with $q^{-1}$ certified by a Euclidean identity, define
+\begin{equation}\label{eq:remote-chirp}
+ C_k=c_{b,k}\gamma^k q^{-k(k-1)/2},\qquad H_t=q^{t(t-1)/2}.
+\end{equation}
+Then
+\begin{equation}\label{eq:remote-conv}
+ \boxed{\mathcal U_b(\gamma q^i)
+ =q^{-i(i-1)/2}\sum_{k=0}^{b}C_kH_{i+k}.}
+\end{equation}
+The sum for every $0\le i<J$ occurs as one reversed-array polynomial convolution, followed by complete QR. The input sequence $H_t$ and universal coefficients $c_{b,k}$ are target-independent; $C_k$ is generated using only the single remote anchor $\gamma$.
+
+\begin{theorem}[Atlas-free remote block compiler]\label{thm:remote-compiler}
+For any specified remote start $a$ and block length $s$, the canonical $p$-remainder $\rho_{a,s}$ and its zero/nonzero response can be computed without constructing the intervening exponent states $0,1,\ldots,a-1$ or an atlas extending to $a+s$. The algorithm uses $O(\log(a+1))$ field operations to construct the anchor, a universal polynomial of degree $b\asymp\sqrt{s}$, one geometric convolution of length $O(b+s/b)$, and fewer than $b$ tail-factor operations. With quasi-linear field polynomial multiplication, its arithmetic operation count is
+\[
+ \boxed{\widetilde O\!\left(\sqrt{s}+\log(a+1)\right).}
+\]
+This bound counts field operations, not the bit complexity of an arbitrary giant-integer Kronecker implementation. It is a random-access \emph{forward zero-response certificate} for a publicly chosen block, not a public oracle returning the unknown exponent's block index.
+\end{theorem}
+\begin{proof}
+Theorem~\ref{thm:remote-normal} reduces the distant product to a normalized product depending on $\gamma$. Equation~\eqref{eq:remote-block-factor} divides its length into $J$ complete blocks and a tail. Equation~\eqref{eq:remote-conv} evaluates all $J$ blocks through one convolution. Every field multiplication is implemented as an exact quotient--remainder extraction, and every inverse has a Euclidean certificate. With $b\asymp\sqrt{s}$, both $b$ and $J$ are $O(\sqrt{s})$. The starting index appears only in binary QR exponentiation to compute $d^a$, giving the stated bound.
+\end{proof}
+
+\subsection{Zero and nonzero response certificates}
+A nonzero computed result $\rho_{a,s}$ may be accompanied by an ordinary Euclidean inverse certificate
+\[
+ \rho_{a,s}v_{a,s}=1+\eta_{a,s}p.
+\]
+Because the prime boundary has no zero divisors, this certifies that \emph{none} of the block factors has zero remainder. Conversely, if $\rho_{a,s}=0$, at least one factor has zero remainder. Repeatedly halve the declared remote interval, applying Theorem~\ref{thm:remote-compiler} to each chosen half, until a singleton $j$ is found with $a\le j<a+s$ and
+\begin{equation}\label{eq:remote-witness}
+ \boxed{\operatorname{QRrem}_{p}(Wd^j)=z.}
+\end{equation}
+The witness is an exact finite repeated-squaring QR transcript (or, for small $j$, a full integer equality $Wd^j=Qp+z$). Locating it by this bisection costs $\widetilde O(\sqrt{s}+\log s\log(a+s+1))$ field operations with independently compiled halves; no cyclic orbit enumeration is required. Repeated roots, when the block length exceeds the multiplicative period, do not invalidate the existence or the isolation procedure.
+
+\paragraph{Worked remote index.}
+For $p=65{,}519$, $d=2$, $W=7$, $a=10^{18}+12{,}345$, and $s=200$, choose $z=10{,}410$. The direct compiler uses $b=15$, $J=13$, $r=5$, gives $\gamma=47{,}809$, and reports $\rho_{a,200}=0$. Binary refinement recovers the exact witness $j=10^{18}+12{,}392=a+47$. For the adjacent target $z=10{,}411$ the same interface gives $\gamma=60{,}114$ and $\rho_{a,200}=38{,}566$, with inverse certificate
+\[
+ 38{,}566\cdot24{,}418=14{,}373\cdot65{,}519+1.
+\]
+The positive and negative responses are both independently checked against full factor-by-factor multiplication over the \emph{200-factor block}, never over the $10^{18}$ preceding exponent states.
+
+\subsection{Sparse distant blocks: one universal polynomial, no global horizon}
+
+A stronger amortized rule applies to $K$ chosen starting indices $a_1,\ldots,a_K$, which may be arbitrarily far apart and need not form an arithmetic progression. Fix a common length $s$ and the same $(p,d,z,W)$, with $z\ne0$. Let
+\[
+ \gamma_\ell=\operatorname{QRrem}_{p}(Wd^{a_\ell}z^{-1}),\qquad
+ s=Jb+r,\qquad q=\operatorname{QRrem}_{p}(d^b).
+\]
+For each remote interval, form the $J$ publicly specified evaluation points
+\[
+ \mathcal X=\{\gamma_\ell q^i:1\le\ell\le K,\ 0\le i<J\}.
+\]
+The universal polynomial $\mathcal U_b$ is evaluated at all $KJ$ points by a finite \emph{subproduct/remainder tree}. At each leaf the monic factor $T-\xi$ gives $\mathcal U_b(\xi)$ as the retained constant remainder. No inverse of pairwise point differences is needed; duplicate points remain lawful. If $r>0$, the universal tail polynomial $\mathcal U_r$ is similarly evaluated at the $K$ endpoints $\gamma_\ell q^J$. Multiply the resulting block reports and the scalar unit $z^s$ to obtain every original remote block remainder.
+
+\begin{theorem}[Sparse random-access multipoint compilation]\label{thm:sparse}
+With fast polynomial multiplication and fast polynomial remainder division, the $K$ arbitrary remotely indexed blocks of common length $s$ admit complete zero-response evaluation in
+\[
+ \boxed{\widetilde O\!\left(b+\frac{Ks}{b}+K+\sum_{\ell=1}^{K}\log(a_\ell+1)\right)}
+\]
+field operations, for $1\le b\le s$; in addition, coefficient packets for $\mathcal U_b$ and $\mathcal U_r$ are reusable independently of $(z,W,a_1,\ldots,a_K)$. Choosing $b$ near $\min\{s,\sqrt{Ks}\}$ gives a near-$\sqrt{Ks}$ response compilation when $K\le s$, and $\widetilde O(s+K)$ polynomial work when $K>s$, apart from exponent-anchor construction. No contiguous atlas, target-dependent predeclared horizon, or traversal between the $a_\ell$ is required.
+\end{theorem}
+\begin{proof}
+Each interval's $J$ block evaluations are evaluations of the \emph{same} degree-$b$ polynomial at $KJ$ explicitly given prime-field points. An exact subproduct tree builds the product of monic linear factors. Its corresponding remainder tree evaluates the universal polynomial at each point. With quasi-linear polynomial multiplication and division, both tree stages cost $\widetilde O(b+KJ)$ field operations, including the case $KJ>b$. A second degree-$r$ tree handles the $K$ tails within the same asymptotic bound. Multiplying the $J$ values for each of $K$ intervals costs $O(KJ)$. Binary QR exponentiation constructs each remote anchor independently in $O(\log(a_\ell+1))$ operations. The full product reports then follow from Theorem~\ref{thm:remote-normal}.
+\end{proof}
+
+\textbf{Complexity distinction.} The \emph{reference} sparse implementation uses Kronecker multiplication for its subproduct tree but ordinary monic long division for polynomial remainders. This is exact, but does \emph{not} implement the fast remainder-tree arithmetic assumed in the theorem's complexity statement. Its measured runtime must not be used as proof of the asymptotic bound or of a practical speedup.
+
+\subsection{Independent exact computational audit}\label{sec:remote-audit}
+The companion script \path{power_remainder_remote_sparse_compiler.py} was checked against explicit factor-by-factor products for 470 independently chosen remote single blocks spanning 12 prime boundaries, with 47 valid prime/base combinations from bases $2,3,5,7$. Remote starts included integers near $10^{18}$. All 470 projected remainders agreed exactly; 342 were zero responses, and all 342 had a separately located and certified exponent witness. A further 999 sparse remote block comparisons agreed exactly. They include 12 width-512 blocks against the 256-bit secp256k1 \emph{field prime}, with starts near $10^{80}$.
+
+\begin{center}\small
+\begin{tabular}{@{}lr@{}}\toprule
+Audit & Exact successes\\\midrule
+Single selected remote block products & $470/470$\\
+Zero-factor witness certificates & $342/342$\\
+Sparse remote interval products & $999/999$\\
+256-bit prime, distant-start sparse subtest & $12/12$\\\bottomrule
+\end{tabular}
+\end{center}
+For the 12-block, length-512, 256-bit test, the reference monic-long-division sparse evaluator took approximately $0.0802$ seconds against $0.0060$ seconds for direct factor multiplication within the \emph{short} blocks on that particular execution. It was slower in elapsed time. The results establish correct random-access attachment and reusable target-independent coefficients, not a practical sparse-evaluation advantage in this unoptimized implementation. The complete numerical output is retained in \path{power_remainder_remote_sparse_results.txt}.
+
+\paragraph{Remaining inverse interface.}
+The selected start $a$ is \emph{an input to this compiler}. The paper has not established how to recover the target-containing remote start from $(p,d,h)$ in sub-square-root work. Therefore Theorems~\ref{thm:remote-compiler} and~\ref{thm:sparse} extend the public membership grammar and eliminate the need for a complete target-dependent atlas, but do not establish an unrestricted sub-square-root discrete logarithm inverse.
+
+
+\section{Cross-cancelling reverse power lifting against the original power boundary}\label{sec:cross-reverse}
+
+The preceding remote-block construction assumes that a candidate exponent block is specified. We now cross-cancel the deterministic reverse quotient--remainder construction from a public target $h$ against the initial power-boundary remainder $B=d^w-p$. The resulting quotient is bounded by $B$, regardless of the unknown exponent. This is a new exact representation of the reverse orbit, not by itself a rule for selecting the unknown orbit index.
+
+\subsection{The first public cross-cancellation and its bounded quotient}
+Let $p$ be prime, $1<d<p$, and put $w=k+1$, so that
+\begin{equation}\label{eq:v17-boundary}
+ d^w=p+B,\qquad 0<B<d^w,\qquad \gcd(B,p)=1.
+\end{equation}
+The inequality $B<p$ holds automatically for $d=2$, but need not hold for larger bases. Let $h$ satisfy $0<h<p$. Since $p$ and $d$ are coprime, the following reverse division is uniquely constructed for every integer $r\ge0$:
+\begin{equation}\label{eq:v17-reverse}
+ d^r K_r=q_rp+h,\qquad 0\le q_r<d^r,\qquad 1\le K_r<p.
+\end{equation}
+Existence follows by selecting the unique $q_r$ for which $q_rp+h$ is divisible by $d^r$; the quotient $K_r$ is then strictly between zero and $p$. For $r=0$ we have $q_0=0$ and $K_0=h$.
+
+\begin{theorem}[Cross-cancelled bounded reverse quotient]\label{thm:v17-cross}
+For the known power-boundary length $w$, the reverse state $K_w$ and quotient $q_w$ satisfy the exact integer identity
+\begin{equation}\label{eq:v17-cross}
+ \boxed{B K_w=V_0p+h,\qquad V_0=q_w-K_w,\quad 0\le V_0<B.}
+\end{equation}
+Moreover $V_0$ is computable directly from $(p,B,h)$ using only an inverse certificate against $B$ and one complete quotient--remainder extraction:
+\begin{equation}\label{eq:v17-small-carry}
+ pu=1+\lambda B,\qquad -hu=tB+V_0,\quad 0\le V_0<B,\qquad
+ K_w=\frac{V_0p+h}{B}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+Substitute $d^w=p+B$ from \eqref{eq:v17-boundary} into \eqref{eq:v17-reverse} at $r=w$:
+$(p+B)K_w=q_wp+h$. Cancelling the common $pK_w$ term yields \eqref{eq:v17-cross}. Since $1\le K_w<p$ and $0<h<p$, the relation $B K_w=V_0p+h$ is its complete positive $p$-QR, so $0\le V_0<B$. Finally $p u=1+\lambda B$ gives $-h u$ the same $B$-remainder as $V_0$; normalization into $[0,B)$ produces the unique $V_0$ and exact division produces $K_w$.
+\end{proof}
+
+For the secp256k1 \emph{field prime} and base $d=2$, the public boundary is
+\begin{equation}
+ p=2^{256}-2^{32}-977,\quad w=256,\quad B=2^{32}+977=4{,}294{,}968{,}273.
+\end{equation}
+Consequently the one-block quotient $V_0$ is at most 33 bits, while the normalized companion state $K_w$ generally remains 256 bits. Bounded quotient width must not be confused with bounded total state information.
+
+\subsection{Cross-cancelling the complementary lower boundary in the same frame}
+The original power boundary also provides $A=p-d^{w-1}$, with the exact public identity $dA+B=(d-1)p$. Define the earlier reverse state $L_1=K_{w-1}$ and its full reverse quotient $q_-$ by
+\begin{equation}
+ d^{w-1}L_1=q_-p+h,\qquad 0\le q_-<d^{w-1},\quad 1\le L_1<p.
+\end{equation}
+Substitution of $d^{w-1}=p-A$ and re-centering the nonzero complement gives
+\begin{equation}\label{eq:v17-lower}
+ \boxed{A L_1=U p+(p-h),\qquad U=L_1-q_--1,\quad 0\le U<A.}
+\end{equation}
+As with the upper boundary, the lower quotient can be constructed directly from $(p,A,h)$: if $pu_A=1+\lambda_A A$, then $-(p-h)u_A=t_A A+U$ with $0\le U<A$, and $L_1=(Up+p-h)/A$.
+
+\begin{theorem}[Complementary reverse-rail conservation]\label{thm:v17-complement}
+The two reverse states and their one-step bridge satisfy
+\begin{equation}\label{eq:v17-onestep}
+ dK_w=c p+L_1,\qquad 0\le c<d.
+\end{equation}
+The resulting three-way integer cross-cancellation is
+\begin{equation}\label{eq:v17-dual}
+ \boxed{U+V_0+cA+1=(d-1)K_w.}
+\end{equation}
+For $d=2$, the right side is just $K_w$ and the bridge carry is binary:
+\begin{equation}
+ \boxed{K_w=U+V_0+cA+1,\qquad c\in\{0,1\}.}
+\end{equation}
+\end{theorem}
+\begin{proof}
+The reverse states $K_w$ and $K_{w-1}$ differ by one application of the exact division identity \eqref{eq:v17-reverse}; its one-step quotient carry is $c$ and lies in $[0,d)$. Multiplying $dK_w=cp+L_1$ by $A$ and adding the upper equality $BK_w=V_0p+h$ gives
+\[
+ (dA+B)K_w=(cA+U+V_0+1)p.
+\]
+The source boundary gives $dA+B=(d-1)p$. Exact integer cancellation of the common positive $p$ yields \eqref{eq:v17-dual}.
+\end{proof}
+
+\textbf{Neighbor-boundary improvement.} In base $2$, the lower remainder always satisfies $A\le(p-1)/2$, since $p<2^w$ and $2^{w-1}<p$. Consequently the producer $AL_1$ is below $M=(p^2-1)/2$ and is uniquely determined by its canonical $(p-1)$ and $(p+1)$ remainders, without an undetermined CRT lift. The upper producer $BK_w$ has the same property whenever $B\le(p-1)/2$, as in the secp256k1 field-prime case. Both neighboring reconstructions are exact, but all their inputs are already public derivations from $h$.
+
+
+\subsection{Composition into a finite base-$B$ digit stream}
+At each multiple of $w$ define $E_j:=K_{jw}$, with $E_0=h$. Apply Theorem~\ref{thm:v17-cross} to the input remainder $E_j$. This constructs the unique digit $V_j$ such that
+\begin{equation}\label{eq:v17-step}
+ \boxed{B E_{j+1}=V_jp+E_j,\qquad 0\le V_j<B,\quad 1\le E_{j+1}<p.}
+\end{equation}
+Every digit can be computed from the current public $E_j$ through the fixed Euclidean inverse of $p$ against $B$:
+\begin{equation}\label{eq:v17-v-digit}
+ -uE_j=t_jB+V_j,\qquad E_{j+1}=\frac{V_jp+E_j}{B},\qquad pu=1+\lambda B.
+\end{equation}
+
+\begin{theorem}[Full-quotient cross-cancellation across $m$ blocks]\label{thm:v17-digits}
+For every integer $m\ge0$,
+\begin{equation}\label{eq:v17-mblocks}
+ \boxed{B^mE_m=p\sum_{j=0}^{m-1} V_j B^j+h.}
+\end{equation}
+The quotient $Q_m^{(B)}=\sum_{j=0}^{m-1}V_jB^j$ is the unique complete $p$-quotient of the integer $B^mE_m$, and its digits are all bounded by $B-1$. Furthermore, if the full reverse quotient at $mw$ is defined by $d^{mw}E_m=q_{mw}p+h$, then
+\begin{equation}\label{eq:v17-large-quot-cancel}
+ \boxed{q_{mw}-Q_m^{(B)}=E_m\sum_{j=1}^{m}\binom{m}{j}p^{j-1}B^{m-j}.}
+\end{equation}
+\end{theorem}
+\begin{proof}
+Multiply \eqref{eq:v17-step} by successive powers of $B$ and substitute inductively. Since $E_m<p$, the $p$-QR of $B^mE_m$ has the displayed remainder $h$. The digit bounds make the displayed sum an exact base-$B$ integer placement (with $B=1$ treated as a trivial zero-quotient case). Finally subtract $B^mE_m=Q_m^{(B)}p+h$ from $(p+B)^mE_m=q_{mw}p+h$, expand the finite binomial product and divide its exact difference by $p$.
+\end{proof}
+
+\subsection{A remote-index certificate without an intervening atlas}
+Because $B$ and $p$ are coprime, the $m$-block reverse state can alternatively be constructed at an arbitrary \emph{specified} index using binary exponentiation:
+\begin{equation}\label{eq:v17-jump}
+ \boxed{E_m=\operatorname{QRrem}_p(h\,B^{-m}),}
+\end{equation}
+where $B^{-m}$ means the $m$-fold product of the uniquely certified Euclidean inverse of $B$ against $p$. The operation count is $O(\log(m+1))$ field operations plus an inverse, and the algorithm need not construct any prior $E_1,\ldots,E_{m-1}$.
+
+\begin{theorem}[Exact public block-index membership certificate]\label{thm:v17-terminal}
+For every publicly specified $m\ge0$ and $0\le r<w$, the original target equality
+\begin{equation}
+ d^{mw+r}=Qp+h,\qquad Q\ge0,\quad 0<h<p
+\end{equation}
+holds if and only if the state computed by \eqref{eq:v17-jump} equals the ordinary integer $d^r$:
+\begin{equation}\label{eq:v17-terminal}
+ \boxed{E_m=d^r.}
+\end{equation}
+\end{theorem}
+\begin{proof}
+The boundary construction gives $d^r<p$ for every $0\le r<w$. From $d^w=p+B$, multiplying $d^{mw+r}$ and $B^md^r$ produces equal $p$-remainders. Thus any valid target gives $B^md^r=Q'p+h$; multiplying by the inverse of $B^m$ and normalizing in $[0,p)$ yields $E_m=d^r$. Conversely, $E_m=d^r$ and \eqref{eq:v17-mblocks} give $B^md^r=Q'p+h$. The binomial expansion of $(p+B)^md^r$ changes only its $p$-quotient, proving the target equality for exponent $mw+r$.
+\end{proof}
+
+This is an exact, independently certifiable \emph{selected-index} test. It does not select $m$ from $h$; choosing all possible $m$ still incurs the cost of the number of tested blocks. A short list $1,d,\ldots,d^{w-1}$ can be precomputed once, but its existence does not make the unknown block index public.
+
+\subsection{Terminal zero-digit window and the neighboring-boundary attachment}
+Suppose a valid exponent is represented as $x=mw+r$, and the integer condition $B^Ld^r<p$ holds for some $L\le m$. Then the last $L$ reverse block carries before the terminal state vanish:
+\begin{equation}\label{eq:v17-zero-word}
+ E_{m-j}=B^jd^r,\quad V_{m-j}=0\qquad(1\le j\le L).
+\end{equation}
+Indeed $E_m=d^r$ by Theorem~\ref{thm:v17-terminal}, and the preceding states are the canonical remainders of the integer products $B^jd^r<p$. This creates a known terminal carry pattern without presuming that its position $m$ can already be located.
+
+We can also attach the previously derived $p-1,p+1$ CRT reconstruction to the smaller cross-cancelled producer $X=BE_1$. For odd $p$, put $M=(p^2-1)/2$. If
+\begin{equation}\label{eq:v17-CRT-bound}
+ \boxed{B<\frac{p-1}{2},}
+\end{equation}
+then $0<X=B E_1<Bp<M$. The two canonical remainder reports
+\begin{equation}
+ X=Q_-(p-1)+R_-,\qquad X=Q_+(p+1)+R_+
+\end{equation}
+therefore identify $X$ \emph{uniquely as an integer}, rather than merely up to a free CRT lift. Explicitly, set
+\begin{equation}\label{eq:v17-crt}
+ \frac{R_--R_+}{2}=q\frac{p+1}{2}+t,\quad 0\le t<\frac{p+1}{2},\qquad
+ \boxed{X=R_-+(p-1)t.}
+\end{equation}
+This bounded-lift theorem applies to the secp256k1 field prime with $B=2^{32}+977$. It is a stronger \emph{attachment} than a pair of unbounded neighboring remainders, but does not add independent input information: the bounded producer $X$ was already constructed from $(p,B,h)$ by \eqref{eq:v17-small-carry}.
+
+\subsection{Exact numerical audit and proof boundary}
+The companion executable \path{power_remainder_cross_cancel_audit.py} applies complete integer QR to five coprime $(p,d)$ controls, including the secp256k1 field prime. In 900 randomized trials, the one-block cancellation, two-block quotient reconstruction, terminal exponent certificate and remote jump each matched independent integer identities, with zero failures. There were an additional 1,000 exact lower/upper reverse-rail cross-cancellations, 500 bounded-sector neighboring-CRT reconstructions, 800 further lower-rail CRT reconstructions, 800 further upper-rail CRT reconstructions, and 18 independently checked terminal zero-digit reports. For $p=65{,}519$, $d=2$, the known $2^{16}=p+17$ and the planted exponent $x=12{,}345$ give
+\begin{equation}
+ x=771\cdot16+9,\quad h=26{,}986,\quad E_{771}=512=2^9,\quad E_{770}=8{,}704=17\cdot512.
+\end{equation}
+A declared canonical scan over the $2{,}048$ blocks covering $0\le x<32{,}759$ found exactly one match, at $m=771,r=9$. A separately constructed secp256k1-field example used $x=10^{18}+12{,}345$ and recovered the terminal $E_m=2^{57}$ at the directly specified remote index $m=3{,}906{,}250{,}000{,}000{,}048$, without walking the intervening blocks.
+
+\textbf{Proof-status boundary.} The new bounded quotient, its base-$B$ composition, the remote specified-index certificate, terminal zero-digit law and bounded neighboring-CRT reconstruction are exact identities. Their verification does not establish a public selector for the unknown $m$, nor a sub-square-root unrestricted discrete-logarithm algorithm. In particular the full-width state $E_j$ must not be discarded merely because the digit $V_j$ is small.
+
+
+
+\section{Order-projected selection of the terminal reverse-digit state}\label{sec:order-selector}
+The previous section constructs the bounded reverse-digit stream exactly, but its alphabet bound alone does not locate the terminal index. This section introduces a separate \emph{public finite-return constraint} and derives an index selector. In classical number theory the resulting digit method is a form of the Pohlig--Hellman algorithm; our contribution here is its explicit attachment to the already established reverse quotient--remainder carrier. Its efficiency depends on the factors of the finite return length, not on bounded digit width alone.
+
+\subsection{Terminal zero-digit intervals are exact but nonunique}
+Fix the recurrence \eqref{eq:v17-step}. Suppose a lawful target exponent has the finite integer decomposition $x=wm+r$, $0\le r<w$. Then $E_m=d^r$ and, for every positive $L\le m$,
+\begin{equation}\label{eq:v18-zero-iff}
+ \boxed{V_{m-L}=\cdots=V_{m-1}=0\quad\Longleftrightarrow\quad B^Ld^r<p.}
+\end{equation}
+\begin{proof}
+If all $L$ digits vanish, repeated substitution into $BE_{j+1}=V_jp+E_j$ gives $E_{m-L}=B^LE_m=B^Ld^r<p$. Conversely, if $B^Ld^r<p$, each of the $L$ intermediate positive products $B^jd^r$ also lies below $p$, so their complete $p$-QR quotients vanish and the reverse transitions are forced. This is finite integer multiplication and comparison.
+\end{proof}
+A long zero run is a narrow \emph{state-value} condition, not an index oracle. For the control $p=65519$, $d=2$, $w=16$, $B=17$, and $h=26986$, the canonical block interval $0\le m<2048$ has 131 positions supporting a one-digit zero run and eight supporting a two-digit zero run. Its true terminal $(m,r)=(771,9)$ supports only one zero digit. Therefore requiring more than one terminal zero digit would incorrectly reject this target.
+
+\subsection{A finite return transforms the unknown index into independent QR digits}
+Let $T$ be a \emph{certified} multiplicative return length of $d$: the complete integer QR of $d^T$ against $p$ has remainder $1$, and the remainder of $d^{T/\ell}$ differs from $1$ for every prime factor $\ell$ of $T$. These tests certify that $T$ is the least positive return length. Its factorization is an explicit input to the selector, not a cost-free consequence of the bounded carry stream.
+
+\begin{theorem}[Public order-factor terminal-index condition]\label{thm:v18-order}
+Let $p$ be prime, $1<d<p$, and let $T$ be its certified return length. For a prime factor $\ell$ of $T$, define $H=T/\ell$ and the two public $p$-QR reports
+\[
+ d^H=Q_gp+g,\qquad h^H=Q_zp+z,\qquad 1\le g,z<p.
+\]
+Then $g$ has exact order $\ell$ under prime-boundary multiplication. Consequently exactly one $c_\ell\in\{0,\ldots,\ell-1\}$ satisfies the complete QR equality
+\begin{equation}\label{eq:v18-small-digit}
+ \boxed{g^{c_\ell}=Q_\ell p+z.}
+\end{equation}
+Every target exponent $x$ obeys the \emph{integer} quotient--remainder constraint
+\begin{equation}\label{eq:v18-scalar-cell}
+ \boxed{x=a_\ell\ell+c_\ell,\qquad x=wm+r,\quad 0\le r<w.}
+\end{equation}
+Equivalently, $wm+r=a_\ell\ell+c_\ell$. Thus each extracted digit restricts the candidate block index $m$ without scanning candidate $m$ positions.
+\end{theorem}
+\begin{proof}
+By the certified order condition $d^T$ has remainder $1$, while $d^{T/\ell}$ does not. The $\ell$th power of $g$ has remainder $1$, so $g$ has exact order $\ell$. The defining target equality $d^x=Q_xp+h$ may be raised to the positive integer $H$ and expanded by finite multiplication: its $p$-remainder agrees with that of $d^{xH}$. Hence $z$ is the $p$-remainder of $g^x$. The $\ell$ distinct reports $1,g,\ldots,g^{\ell-1}$ therefore identify a unique integer digit $c_\ell$. Complete integer division $x=a_\ell\ell+c_\ell$ establishes \eqref{eq:v18-scalar-cell}. The boundary equation $d^w=p+B$ ensures that $(p+B)^m d^r$ and $B^md^r$ have the same $p$-remainder, attaching the extracted digit directly to the terminal state $E_m=d^r$.
+\end{proof}
+\paragraph{Direct connection to the bounded reverse-digit stream.}
+The earlier exact identity $B^mE_m=pQ_m^{(B)}+h$ gives the equality of the $p$-remainders of $(B^mE_m)^H$ and $h^H$. At terminal closure $E_m=d^r$, and $B=d^w-p$, the same remainder is produced by $d^{(wm+r)H}$. Thus the order-factor extraction cross-cancels the entire accumulated bounded digit word and retains only the finite phase digit $c_\ell$.
+
+\subsection{Prime-power digits and integer assembly}
+If $\ell^e$ divides the return length, the least-significant digit can be extended to $e$ digits. Suppose $a_j$ has been constructed with $0\le a_j<\ell^j$ and $x=a_j+\ell^j q_j$. Obtain the Euclidean inverse certificate $d\widehat d=1+\lambda p$ and form the complete $p$-QR report
+\begin{equation}\label{eq:v18-lift}
+ Y_j=\operatorname{QRrem}_p\!\left((h\widehat d^{a_j})^{T/\ell^{j+1}}\right).
+\end{equation}
+The same order-$\ell$ generator $g$ satisfies $Y_j=\operatorname{QRrem}_p(g^{c_j})$ for a unique $c_j\in\{0,\ldots,\ell-1\}$, because $x-a_j=\ell^j q_j$. Then
+\begin{equation}\label{eq:v18-digit-lift}
+ \boxed{a_{j+1}=a_j+c_j\ell^j,\qquad 0\le a_{j+1}<\ell^{j+1}.}
+\end{equation}
+After every prime-power factor $\ell_i^{e_i}$ has yielded an indexed remainder $a_i$, combine the mutually coprime integer divisors $L_i=\ell_i^{e_i}$ by Euclidean quotient--remainder assembly. For two constraints $x=a+Mu=b+Nv$, construct $t$ by
+\[
+ (b-a)M^{-1}=qN+t,\quad 0\le t<N,\qquad x_0=a+Mt,\quad 0\le x_0<MN.
+\]
+Here $M^{-1}$ denotes the unique fixed Euclidean inverse certificate against $N$ and is not a primitive reciprocal. Iteration returns $x_0$ within the product of the extracted prime-power divisors. If that product equals the certified full return length $T$, $x_0$ is the unique canonical exponent and $m,r$ follow by one exact division $x_0=wm+r$.
+
+The order-$\ell$ subproblem can be solved by a finite table of $\ell$ reports, or by a baby-step/giant-step QR equality test costing $O(\sqrt\ell)$ group operations and memory per digit. Excluding factorization and order certification, a standard implementation uses $O(\sum_i e_i(\log T+\sqrt{\ell_i}))$ field operations up to constant factors. This bound is not polynomial in $\log p$ when a large prime-order factor remains. No asymptotic breakthrough over existing finite-field discrete-logarithm methods is claimed.
+
+\subsection{Exact public recovery on the finite-prime control}
+For $p=65519$, $d=2$, one has
+\[
+ 2^{16}=65519+17,\quad w=16,\quad B=17,\quad T=32759=17\cdot41\cdot47.
+\]
+The three elementary return tests certify that $T$ is exact. For the public target $h=26986$, the three QR order projections yield the finite index digits
+\begin{equation}\label{eq:v18-fixture}
+ \begin{aligned}
+ x&=17a+3,\\
+ x&=41b+4,\\
+ x&=47c+31.
+ \end{aligned}
+\end{equation}
+Euclidean assembly gives
+\begin{equation}
+ \boxed{x=12345=771\cdot16+9,\qquad E_{771}=2^9=512.}
+\end{equation}
+No search over the 2048 possible block indices is required. The audited implementation uses at most $5$, $7$, and $7$ baby reports for the three order factors, with small giant-step corrections. For $p=65647$, $d=2$, $T=4689=3^2\cdot521$, the same method recovered $x=3123$ by two base-three digits and one order-521 digit. Five finite-prime planted-target controls passed their exact canonical-index certificates.
+
+\subsection{256-bit field-prime limitation and a second non-scanning route}
+For the secp256k1 \emph{field prime} $p=2^{256}-2^{32}-977$, the finite report $2^{(p-1)/14}$ has remainder $1$. With this certified return \emph{multiple} $T_0=(p-1)/14$, the factors $3$ and $13441$ each give a nontrivial, exact order-factor projection. The audited target $x=10^{18}+12345$ yielded
+\[
+ x=3a+1,\qquad x=13441b+12618,
+\]
+and hence
+\begin{equation}
+ \boxed{x=40323q+26059.}
+\end{equation}
+This is a genuine public reduction of the candidate exponent family, but an unresolved large return-order factor remains. It is \emph{not} a full-scale 256-bit discrete-logarithm inversion, nor an elliptic-curve point-scalar result.
+
+An alternative that requires no return-order factorization follows by cross-cancelling the terminal factors over an \emph{entire candidate block-index interval}. For integers $a\ge0$, $s\ge1$ define
+\begin{equation}\label{eq:v18-interval-poly}
+ \Theta_{a,s}(h):=\prod_{j=a}^{a+s-1}\prod_{r=0}^{w-1}(h-B^j d^r).
+\end{equation}
+Because $B^jd^r$ and $d^{wj+r}$ have the same $p$-remainder, its $p$-QR remainder is zero exactly when at least one exponent in $[aw,(a+s)w)$ produces the target $h$. It is thus precisely the remote consecutive-power product of Section~\ref{sec:remote}, with starting exponent $aw$ and length $sw$. Our existing target-independent polynomial compiler evaluates it in $\widetilde O(\sqrt{sw}+\log(aw+1))$ field operations under fast-polynomial-arithmetic assumptions. After a zero response, recursively split the interval; each split retains the entire lawful candidate set, and the total work along one successful branch remains square-root-scale in the declared exponent interval.
+
+This second route requires no scan of the candidate block indices, but does not improve the asymptotic general inversion bound over the previous version of this paper. It should not be conflated with the order-factor route, which is faster only for favorable return-order arithmetic.
+
+\subsection{Numerical verification and limits}
+The independently executable \path{power_remainder_order_selector_v1_8.py} uses complete \texttt{divmod} equalities, Euclidean inverse certificates, repeated-squaring QR, and finite subgroup lookup. It verified five planted finite-prime canonical exponents, the partial two-factor secp256k1-field phase, and five full-interval product-certificate recoveries. Two of the latter used length-$65536$ intervals over the 256-bit field prime, one beginning at $10^{18}$; both recovered the planted exponent. Measured runtimes of the reference Python implementation are implementation-dependent and not evidence of a new complexity class.
+
+\textbf{Proof-status boundary.} An order-factor terminal selector is now explicit and fully certified when the multiplicative return factorization is sufficiently accessible. The underlying subgroup-digit method is known in classical finite-field algorithms; the new attachment is to the retained power--remainder and bounded reverse-quotient ledgers. For a large unfactored return factor, the remaining inverse problem persists. Further work should investigate whether a \emph{different, genuinely public QR invariant} reduces that large-order phase without reintroducing linear index enumeration or hidden candidate labels.
+
+\section{Source-free complementary smooth power-remainder relations}\label{sec:smooth-index}
+The preceding order-factor method recovers phase digits when the return length has accessible factors.  This section records a different, exact large-prime-order selector: build logarithmic \emph{index coordinates} of a small multiplicative factor base from integer decompositions of the public prime itself.  In classical terminology this is an elementary index-calculus construction.  The constructive addition is the deliberate use of both sides of the $p$-remainder boundary, with the source power index eliminated before target reconstruction.  The result is complete on the safe-prime controls below, but its smoothness-enumeration cost is not established as polynomial for arbitrary large primes.
+
+\subsection{Prime-order setting and squared factor-base indices}
+For this section assume $p=2q+1$, with $p,q$ odd primes, and assume $d$ has multiplicative return length $q$ against $p$.  Choose a finite factor base $\mathcal F=\{\ell_1,\dots,\ell_s\}$ consisting of primes smaller than $p$.  Because $p-1=2q$, each square $\ell_i^2$ lies in the order-$q$ subgroup generated by $d$.  Define its canonical index $\lambda_i\in[0,q)$ by the unique positive-quotient--remainder equality
+\begin{equation}\label{eq:v19-factor-index}
+ \ell_i^2=Q_i p+r_i,\qquad d^{\lambda_i}=H_i p+r_i,\qquad 0<r_i<p.
+\end{equation}
+The $\lambda_i$ are initially unknown \emph{public-factor-base coordinates}; they are not supplied as private target information.  The power indices $a$ constructed in advance, when used, must be distinct from the unknown target index $x$.
+
+\begin{theorem}[Complementary smooth-source elimination]\label{thm:v19-smoothzero}
+Suppose $R,S$ are positive integers satisfying the \emph{ordinary integer equality} $R+S=p$ and both factor entirely over $\mathcal F$:
+\[
+ R=\prod_{i=1}^s\ell_i^{e_i},\qquad
+ S=\prod_{i=1}^s\ell_i^{f_i}.
+\]
+Then there exists an integer $K$ satisfying the exact index-lane equation
+\begin{equation}\label{eq:v19-zero-relation}
+ \boxed{\sum_{i=1}^s(e_i-f_i)\lambda_i=Kq.}
+\end{equation}
+It contains no unknown source exponent and requires no power-orbit enumeration to construct.
+\end{theorem}
+\begin{proof}
+The two positive decompositions give $R=p-S$, hence $R^2-S^2=p(R-S)$.  Thus both squares have the same canonical $p$-remainder.  Factor the exact squares into $\ell_i^{2e_i}$ and $\ell_i^{2f_i}$, then use \eqref{eq:v19-factor-index}.  The corresponding powers of $d$ have equal $p$-remainders and the assumed return length is exactly $q$.  The two integer exponent counts therefore differ by a whole number $K$ of completed $q$-periods.  No reciprocal of a fraction, continuous logarithm, or quotient-erasing reduction is used.
+\end{proof}
+
+\textbf{Construction without power scans.}  Enumerate all $\mathcal F$-smooth positive integers below $p$ by finite prime-power products, keep their exact factor exponent vectors, and locate every pair $R,S$ with $R+S=p$ by complementary lookups.  Each pair contributes one homogeneous integer row \eqref{eq:v19-zero-relation}.  These rows alone cannot set the absolute scale of $\boldsymbol\lambda$: multiplying an index solution by an integer scalar preserves all homogeneous rows.  Thus a nonzero \emph{anchored} relation is necessary.
+
+\subsection{One known power boundary fixes the factor-base scale}
+Assume the original finite power boundary $d^w=p+B$ has a $\mathcal F$-smooth upper remainder,
+\begin{equation}\label{eq:v19-power-anchor}
+ B=\prod_{i=1}^s\ell_i^{b_i}.
+\end{equation}
+Squaring both sides and using the same fixed prime-boundary field gives one public inhomogeneous row
+\begin{equation}\label{eq:v19-anchor}
+ \boxed{\sum_{i=1}^s b_i\lambda_i=2w+K_Bq.}
+\end{equation}
+The $K_B$ is a retained integer quotient count in the exponent-index carrier.  In particular, if the homogeneous rows together with \eqref{eq:v19-anchor} form a full-rank $s\times s$ matrix over the prime-order index field $\ZZ/q\ZZ$, finite Euclidean elimination uniquely constructs all $\lambda_i$.  The full-rank condition is a checkable \emph{certificate}, not an assumed consequence of smoothness.
+
+\begin{theorem}[Smooth-target phase selector]\label{thm:v19-phase}
+Suppose the $\lambda_i$ have been uniquely determined using the public zero-source rows and the boundary anchor.  Given only a target remainder $h$ in the subgroup generated by $d$, choose a public nonnegative shift $t$ and construct
+\begin{equation}\label{eq:v19-target-qr}
+ hd^t=Q_tp+R_t,\qquad S_t=p-R_t,\qquad 0<R_t<p.
+\end{equation}
+If either $R_t$ or $S_t$ factors over $\mathcal F$, write its factor exponents as $g_i$.  Then the unique canonical target exponent $x\in[0,q)$ is determined by
+\begin{equation}\label{eq:v19-target-phase}
+ \boxed{\sum_i g_i\lambda_i=2(x+t)+K_tq.}
+\end{equation}
+An exact Euclidean inversion of the coefficient $2$ against odd prime $q$, followed by a full quotient--remainder extraction, gives $x$.  The candidate is independently certified by constructing $d^x=Qp+h$.
+\end{theorem}
+\begin{proof}
+By the defining DLP equality $d^x=Q_xp+h$, the integers $h$ and $d^x$ share the same canonical $p$-remainder.  After the known shift, $hd^t$ and $d^{x+t}$ have equal $p$-remainders.  The selected smooth side $R_t$ or $-S_t$ has the same remainder as $hd^t$.  Squaring cancels the possible negative sign, so the square of the selected smooth side and $d^{2(x+t)}$ have equal $p$-remainders.  Factoring that square and substituting the calibrated factor-base indices yields \eqref{eq:v19-target-phase}.  Since $q$ is odd, the coefficient $2$ has a Euclidean inverse, and the canonical index follows uniquely.  Final direct exponentiation certifies the recovered index.
+\end{proof}
+
+\subsection{Numerical control: a 21-bit prime return factor}\label{sec:v19-audit}
+The most illustrative supplied control is
+\begin{equation}\label{eq:v19-control}
+ \boxed{p=4{,}194{,}287=2^{22}-17,\quad d=2,\quad q=2{,}097{,}143.}
+\end{equation}
+Both $p$ and $q$ were independently checked prime; the base $2$ has return length $q$.  The public power boundary yields $B=17$, hence $\lambda_{17}=44$ (in the canonical range).  Take the $25$ primes not exceeding $97$ as $\mathcal F$.  One especially transparent smooth complementary pair is
+\begin{equation}\label{eq:v19-example}
+ 4{,}194{,}287=7+2^3\cdot5\cdot23\cdot47\cdot97.
+\end{equation}
+It supplies the exact homogeneous index relation
+\[
+ \lambda_7+2q=3\lambda_2+\lambda_5+\lambda_{23}+\lambda_{47}+\lambda_{97}.
+\]
+There were $165{,}899$ distinct positive $97$-smooth integers below $p$ and $1{,}511$ complementary unordered smooth pairs.  In canonical increasing-pair order, the \emph{first 24 pairs} contributed independent homogeneous rows; together with the single $B=17$ boundary row, they made a $25\times25$ full-rank index system.  Every recovered $\lambda_i$ was independently checked by a direct integer power QR comparison against $\ell_i^2$.
+
+For one of the target controls, the public remainder was $h=1{,}497{,}954$.  A 91-step public shift gives $R_{91}=2{,}221{,}462$ and its complementary remainder
+\[
+ S_{91}=4{,}194{,}287-2{,}221{,}462=1{,}972{,}825=5^2\cdot23\cdot47\cdot73.
+\]
+Thus $2(x+91)$ is obtained directly from $2\lambda_5+\lambda_{23}+\lambda_{47}+\lambda_{73}$ through one $q$-QR and gives $\boxed{x=12{,}345}$.  The target exponent was not used in the decoder: it was retained only for independent forward certification.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Boundary-anchored, zero-source complementary-smooth audits.  No consecutive powers of $d$ were enumerated to calibrate the factor-base indices.  The target decoder may use short publicly chosen shifts.}
+\label{tab:v19-tests}
+\begin{tabular}{@{}rrrrrr@{}}\toprule
+$p$ & $q$ & factor-base size & smooth pairs used & recovered targets & max shift\\\midrule
+65,063 & 32,531 & 15 & 14 & 43/43 & 49\\
+262,127 & 131,063 & 15 & 14 & 43/43 & 131\\
+4,194,287 & 2,097,143 & 25 & 24 & 43/43 & 197\\\bottomrule
+\end{tabular}
+\end{table}
+
+The complete calibration used only the $p,d$ power boundary and finite smooth complements of $p$; a validation routine separately constructed $d^{\lambda_i}$ to check each solution.  All $129$ target candidates independently reproduced their respective $h$.  In an auxiliary forward-power comparison on the largest control, one-sided smooth relation collection required $2{,}707$ power positions, and two-sided collection required $1{,}792$; the present complement-pair construction required \emph{zero} such positions during factor-base calibration, though it enumerated $165{,}899$ smooth integer values instead.  Those two enumeration costs are not interchangeable or directly comparable as runtimes.
+
+\subsection{Scope, limitations, and the 256-bit boundary}
+This is a positive, exact public phase selector for the tested prime-order multiplicative subgroups, requiring neither a scan of candidate exponent blocks nor a factorization of the large prime return length $q$.  It is an instance of \emph{index calculus} based on smooth relations, not a proof of a new general cryptographic break.  Its costs include constructing and storing smooth numbers below $p$, finding enough independent complementary pairs, solving their factor-base system, and seeking a smooth shifted target remainder.  No polynomial upper bound in $\log p$ is established for those steps, and the tested digit-scale speed does not extrapolate to 256-bit primes.
+
+For the secp256k1 \emph{field prime}, the original upper power remainder does factor exactly,
+\begin{equation}\label{eq:v19-secp}
+ 2^{256}=p+B,\quad B=2^{32}+977=3^3\cdot23\cdot79\cdot87547.
+\end{equation}
+This is one authentic public smooth relation, but it does \emph{not} supply the other independent factor-base relations or a full exponent decoder.  At that scale the chosen small-prime smooth-complement enumeration is not demonstrated feasible.  Likewise the integer multiplicative DLP analyzed here is not the elliptic-curve point DLP.  The new result resolves the \emph{source-independence} of factor-base calibration on the controls, not the unrestricted large-scale complexity boundary.
+
+
+\section{Scaling source-free smooth complements with large-prime cycles}\label{sec:v20scale}
+
+This section extends the finite source-independent calibration of
+the complementary-smooth construction of version 1.9.  Its central
+improvement is \emph{constructing one smooth summand by design} and retaining
+partial factorizations of the other summand.  The resulting large-prime
+transcripts form a graph; its closed paths cross-cancel all unknown
+large-prime indices.  This is an exact quotient--remainder formulation of
+the known single- and double-large-prime variants of index calculus, rather
+than a new general complexity theorem.
+
+\begin{theorem}[Complementary partial-smooth graph relation]\label{thm:v20graph}
+Let $p=2q+1$ with $p,q$ prime, and let $d$ have multiplicative return
+length $q$ against the prime boundary.  Fix a small-prime factor base
+$\mathcal F=\{\ell_1,\dots,\ell_s\}$.  For every prime $L$ distinct
+from $p$, define the unique canonical index $\lambda_L$ by retaining
+\[
+ L^2=H_Lp+r_L,\qquad d^{\lambda_L}=G_Lp+r_L,
+ \qquad 0\le\lambda_L<q.
+\]
+For any publicly constructed positive pair $R+S=p$ with complete finite
+factorizations
+\[
+ R=L_R\prod_i\ell_i^{u_i},\qquad
+ S=L_S\prod_i\ell_i^{v_i},
+\]
+where each $L_R,L_S$ is either $1$ or one prime outside $\mathcal F$,
+there exists an integer $K$ satisfying
+\begin{equation}\label{eq:v20edge}
+ \boxed{\lambda_{L_R}-\lambda_{L_S}
+ +\sum_{i=1}^s(u_i-v_i)\lambda_{\ell_i}=Kq,}
+\end{equation}
+with $\lambda_1=0$.  Along every closed path in the graph of leftover
+primes, adding the signed edge equalities cancels all unknown
+$\lambda_{L}$ and leaves a homogeneous linear equation on the small
+factor-base coordinates alone.
+\end{theorem}
+\begin{proof}
+Since $R+S=p$, their squares have the same complete $p$-remainder,
+because $R^2-S^2=(R-S)p$.  Every nonzero square is a power of $d$ in
+the subgroup of order $q$, so the two factorizations yield the same
+$q$-remainder index.  Their exponent-index difference is an integer
+multiple of $q$, proving \eqref{eq:v20edge}.  A signed sum along a
+closed graph path contains every vertex index equally often with
+opposite coefficients, leaving only the factor-base coordinates.
+All steps are finite integer operations and retain their quotient counts.
+\end{proof}
+
+\paragraph{Source-free construction and rank.}
+Select primes $\ell_i\le Y$ and produce
+$R=\prod\ell_i^{u_i}<p$ by finite random multiplication, rejecting
+any factor that would cross $p$.  Set $S=p-R$ exactly.  Strip all
+$\ell_i$ from $S$ by ordinary QR.  Accept the equation if the
+remaining cofactor is either $1$ or a certified prime $L\le50{,}000$.
+An accepted cofactor $L$ gives an edge between $L$ and $1$.  The graph
+stores the exact coefficient-vector difference from each vertex to its
+spanning-tree root.  When another edge connects vertices already in
+the same component, the two path reports cross-cancel and contribute
+one homogeneous factor-base row.  QR Gaussian elimination over the
+prime return-length boundary $q$ retains only independent rows.
+For $d=2$, the public base anchor is simply $\lambda_2=2$; this
+requires neither the unknown $x$ nor a walk along the power orbit.
+Other bases require an independently justified anchor.
+
+\paragraph{Why targeted smoothness changes the experiment.}
+In an unrestricted random complementary probe, both $R$ and $p-R$
+must happen to leave admissible cofactors.  Constructing $R$ over the
+small factor base makes its cofactor $1$ \emph{by definition}, so only
+the complement is tested.  The sampler is deliberately nonuniform;
+its observed acceptance rates are empirical and must not be interpreted
+as probabilities for independent uniformly sampled integers.
+
+\begin{table}[htbp]
+\centering\scriptsize
+\caption{Constructed-smooth-summand calibration.  The factor-base
+size, independent row rank without large primes, and rank after
+cycle elimination are all reported.  Every complete solution was
+independently checked by powering each factor-base prime.}
+\label{tab:v20targeted}
+\begin{tabular}{@{}rrrrrrrr@{}}\toprule
+Bits & $|\mathcal F|$ & Smooth $R$ trials & Fully smooth $S$ & One large prime & Direct rank & Cycle rank & Targets \\\midrule
+40 &168&100{,}000&688&4{,}651&168&168&43/43\\
+48 &168&100{,}000&82&867&83&168&43/43\\
+52 &303&300{,}000&342&2{,}139&303&303&43/43\\
+56 &303&500{,}000&181&1{,}536&182&303&43/43\\
+60 &303&1{,}500{,}000&203&1{,}887&204&303&43/43\\
+62 &303&2{,}000{,}000&168&1{,}495&169&303&43/43\\
+\bottomrule\end{tabular}
+\end{table}
+
+The exact prime boundaries in ascending bit order were
+\[
+\begin{aligned}
+ p_{40}&=1{,}099{,}511{,}615{,}303,&
+ p_{48}&=281{,}474{,}976{,}705{,}359,\\
+ p_{52}&=4{,}503{,}599{,}627{,}370{,}023,&
+ p_{56}&=72{,}057{,}594{,}037{,}925{,}687,\\
+ p_{60}&=1{,}152{,}921{,}504{,}606{,}841{,}127,&
+ p_{62}&=4{,}611{,}686{,}018{,}427{,}376{,}319.
+\end{aligned}
+\]
+In every case $q=(p-1)/2$ is prime, and base $2$ has return length
+$q$.  The factor-base ceilings were $997$ for the 40- and 48-bit
+constructed-summand runs, and $1999$ for the remaining runs; the
+leftover-prime ceiling was $50{,}000$.  There were $43$ independent
+blinded target exponents per control, for \textbf{258/258} exact
+recoveries, with fresh public shift searches and independent forward
+power-QR verification.  The largest observed target shifts were,
+respectively, $1189$, $8104$, $4378$, $19{,}222$, $62{,}077$, and
+$124{,}388$.  Thus target-remainder smoothness becomes an increasing
+cost even after all small factor-base indices are calibrated.
+
+\paragraph{Unrestricted-probe comparison.}
+At $48$ bits, $10^6$ uniformly selected complementary pairs with
+factor base through $1999$ and the same large-prime ceiling produced
+only $5$ fully smooth pairs and $227$ partial pairs; their graph gave
+rank $7/303$.  In contrast, $100{,}000$ constructed smooth summands
+using factor base through $1999$ gave $277$ fully smooth complements
+and $1567$ single-large-prime complements, achieving rank $303/303$.
+The independently repeated 48-bit targeted run with the smaller
+factor base through $997$ achieved $168/168$ using $82$ fully smooth
+and $867$ partial relations.  This separates the gain from targeted
+candidate generation from changes in the linear system's dimension.
+
+\paragraph{Large-scale boundary and honest failure report.}
+For the secp256k1 \emph{integer field prime}
+$p=2^{256}-2^{32}-977$, constructing $100{,}000$ distinct $1999$-smooth
+summands produced \emph{zero} complementary cofactors that were either
+$1$ or a prime no larger than $50{,}000$.  The smallest residual cofactor
+among those examined still had $191$ binary digits.  The one public
+power-boundary remainder
+$B=2^{32}+977=3^3\cdot23\cdot79\cdot87547$
+remains valid, but does not supply enough independent smooth-complement
+rows.  Accordingly neither an asymptotically efficient 256-bit
+calibration nor an elliptic-curve discrete-logarithm inversion is
+established by these finite controls.
+
+\paragraph{Computational interpretation.}
+The graph eliminates nuisance large-prime coordinates exactly;
+it does not bypass the cost of finding a sufficiently connected
+graph, solving the factor-base system, or locating a smooth shifted
+target.  The observed 62-bit success is a measured finite result,
+not an extrapolation to cryptographic-sized inputs.  Source-free
+calibration means that \emph{target exponents were never used in the
+relation collection}; it does not mean the algorithm has no
+preprocessing cost.  The scaling scripts, fixed seeds, rank audits,
+full recovered-coordinate certificates, and data tables accompany
+this manuscript.
+
+\section{Structured dyadic and binary-lift complementary sieving}\label{sec:structured-dyadic}
+The preceding section generated $R$ from a small-prime factor base, but it did not impose divisibility on the complementary summand $S=p-R$.  The public dyadic shape of the secp256k1 \emph{field prime},
+\begin{equation}\label{eq:v21p}
+ p=2^{256}-B,\qquad B=2^{32}+977=3^3\cdot23\cdot79\cdot87547,
+\end{equation}
+permits two fully finite refinements: deterministic dyadic splitting, and an exact QR-constrained selection of smooth $R$.
+
+\begin{theorem}[Dyadic complementary split]
+For any integer $t$ with $33\le t<256$, define
+\begin{equation}\label{eq:v21dyad}
+ R_t=2^t(2^{256-t}-1),\qquad S_t=2^t-B.
+\end{equation}
+Then $R_t,S_t>0$ and $R_t+S_t=p$.  All factors extracted from $2^{256-t}-1$ are also factors of $R_t$, and every exact factor extracted from $2^t-B$ is a factor of $S_t$.  Neither summand requires reconstructing an exponent of an unknown DLP target.
+\end{theorem}
+\begin{proof}
+The first summand is $2^{256}-2^t$.  Adding the second cancels $2^t$ and leaves $2^{256}-B=p$.  Since $t\ge33$, $2^t>B$, and since $t<256$, $2^{256}-2^t>0$.
+\end{proof}
+
+The complete integer audit of all $223$ eligible values of $t$ used the $303$ primes $\ell\le1999$ and treated a complementary residual as usable only when it was $1$ or a proved prime at most $50{,}000$.  There were $33$ splits with at least one qualifying summand, but \emph{no} split with both summands qualified.  The smallest sum of the two residual binary lengths was $156$; this occurred at $t=76$ with residual lengths $80$ and $76$, and is \emph{not} a usable one-large-prime relation under the declared ceiling.  These are measurements of cofactor sizes, not complete factorizations of the large residuals.
+
+\begin{theorem}[Smooth correction with imposed complementary divisor]
+Let $p$ be an odd prime, $M>1$ a positive integer, and $\mathcal F$ a fixed finite prime factor base.  Construct a positive $\mathcal F$-smooth $U$ with $\gcd(U,M)=1$, and a positive correction product $C$ made from $\mathcal F$.  Compute the exact quotient--remainder of $pU^{-1}$ against $M$, where $U^{-1}$ is constructed by a Euclidean inverse certificate.  If the retained remainder of $C$ against $M$ equals that of $pU^{-1}$, and $R=UC<p$, then
+\begin{equation}\label{eq:v21force}
+ \boxed{p=R+MT,\qquad R=UC,\quad T=(p-R)/M>0.}
+\end{equation}
+The summand $R$ is fully $\mathcal F$-smooth by construction, while the factor $M$ of $S=p-R$ is certified before factoring the remaining quotient $T$.
+\end{theorem}
+\begin{proof}
+Write $UV=1+HM$ for the Euclidean inverse certificate.  The stated equality of remainders gives $C=pV+LM$ for an integer $L$.  Multiplication by $U$ yields
+\[
+ UC=pUV+LUM=p+(pH+LU)M.
+\]
+Thus $p-UC$ is an integer multiple of $M$.  The assumed strict upper bound $UC<p$ makes its quotient $T$ positive.  All steps are exact integer equalities.
+\end{proof}
+
+For the specific boundary \eqref{eq:v21p}, take $M=2^e$, $1\le e\le32$.  Since $2^{256}$ and $2^{32}$ are both exact multiples of $2^e$, the imposed divisibility becomes an explicit binary condition:
+\begin{equation}\label{eq:v21binary}
+ \boxed{R+977=2^eZ,\qquad
+ S=2^e\bigl(2^{256-e}-2^{32-e}-Z\bigr).}
+\end{equation}
+Hence the low $e$ binary quotient--remainder digits of $R$ can be chosen to match the \emph{complement} of the public constant $977$; the lowest $e$ binary digits of $S$ are then zero as an exact consequence.  In the trials below, an odd smooth seed $U$ and two odd factor-base primes $\ell_1,\ell_2$ were selected so that $R=U\ell_1\ell_2$ satisfied the required QR class.  The finite lookup of the prime-pair products was target-independent.  This uses no unknown power index.
+
+\paragraph{Independent 62-bit calibration controls.}
+For $p=4{,}611{,}686{,}018{,}427{,}376{,}319$ with prime return order $q=(p-1)/2$, base $2$, the factor base of $303$ primes through $1999$, and a single-large-prime ceiling $50{,}000$, the fixed-seed results were:
+\begin{table}[htbp]\centering\small
+\caption{Candidate attempts and source-free 62-bit factor-base rank.}\label{tab:v21rank}
+\begin{tabular}{@{}p{0.35\textwidth}rrrr@{}}\toprule
+Method & Attempts & Strict rows & Partial rows & Rank / 303 \\\midrule
+Unforced smooth $R$ (v2.0) &220{,}000& --- & --- &26\\
+Odd factor $15015\mid S$ &220{,}000&228&1{,}292&303\\
+Binary factor $2^{16}\mid S$ &150{,}000&329&1{,}908&303\\
+\bottomrule\end{tabular}
+\end{table}
+The unforced control yielded $184$ qualifying edges in $220{,}000$ trials; the other two rows had $1{,}520$ and $2{,}237$ usable edges, respectively.  Both imposed-factor calibrations independently passed $43/43$ blinded target reconstructions, using only target remainders and their calibrated public factor-base coordinates.  The binary run additionally completed the calibration using its $329$ fully smooth complementary equations \emph{without requiring} the large-prime cycles.  The counts compare candidate attempts, not equal-cost computational steps; the imposed-divisor generation uses additional QR lookups.
+
+\paragraph{256-bit field-prime probe.}
+The same fixed-base stripping and residual criterion were applied directly to \eqref{eq:v21p}.  The table reports the \emph{smallest binary length of the residual cofactor of $S$} after removing every prime at most $1999$; no row asserts that this remaining cofactor is prime.
+\begin{table}[htbp]\centering\small
+\caption{Structured complementary sieving at the secp256k1 field prime.}\label{tab:v21p256}
+\begin{tabular}{@{}p{0.32\textwidth}rrrr@{}}\toprule
+Imposed factor of $S$ & Attempts & \shortstack{Accepted\\smooth $R$} & \shortstack{Best cofactor\\bits} & Usable pairs\\\midrule
+$255255$ &150{,}000&29{,}552&182&0\\
+$2^{16}$ &100{,}000&72{,}410&174&0\\
+$2^{20}$ &150{,}000&11{,}489&188&0\\
+$2^{24}$ &150{,}000&678&186&0\\
+$2^{16}\cdot15015$ &120{,}000&2{,}787&175&0\\
+\bottomrule\end{tabular}
+\end{table}
+The hybrid row used a three-prime meet-in-the-middle correction table and imposed both binary and odd-prime factors on the same complementary summand.  It did \emph{not} beat the observed $174$-bit binary-only residual minimum.  The original 100,000-candidate unforced smooth-summand control of the earlier source-free scaling section had a minimum residual of $191$ bits; that comparison uses different sampling populations and cannot be interpreted as a controlled complexity ratio.
+
+\paragraph{Status.}
+The proof establishes exact public divisor imposition and complete QR factor transport.  The experiments establish a useful improvement in finite 62-bit relation collection and calibration.  They do \emph{not} exhibit a complete qualifying smooth-complement relation on the 256-bit field prime under these factor bounds, much less a general 256-bit inverse or an elliptic-curve scalar decoder.  The remaining cofactor sizes still obstruct the current index-calculus graph.  Future work would need improved large-cofactor elimination or an algebraic relation generator, and must count the cost of relation generation, calibration, and target smoothness together.
+
+
+\section{Factorized dyadic family and independently measured rank}\label{sec:factorized-dyadic}
+\paragraph{Exact three-factor transport.}
+Fix an integer $m\ge1$, let $T=2^m$, and suppose the public prime boundary has the form $p=T^2-B$ with $B>0$. For any integer $a$ satisfying $B<a^2<T^2$, retain all three completed integers
+\[
+ U_a=T-a,\qquad V_a=T+a,\qquad S_a=a^2-B.
+\]
+Their complete integer conservation law is
+\begin{equation}\label{eq:v22factor}
+ \boxed{U_aV_a+S_a=p.}
+\end{equation}
+The three producers may be divided independently by chosen small primes, with each extracted quotient and remainder retained. This is not an approximation to a square root; the chosen integer $a$ and all three products are completed finite integers.
+
+\begin{theorem}[Source-free factorized dyadic relation]\label{thm:v22factor}
+Suppose $p=2q+1$ and both $p$ and $q$ are prime, and the complete return length of $2$ at boundary $p$ is $q$. For every positive integer $z<p$, let $\lambda_z$ denote the unique return index in $0\le\lambda_z<q$ such that the retained remainder of $2^{\lambda_z}$ against $p$ equals that of $z^2$. Write exact integer factorizations
+\[
+ U_a=\prod_{\ell}\ell^{u_\ell},\quad
+ V_a=\prod_{\ell}\ell^{v_\ell},\quad
+ S_a=\prod_{\ell}\ell^{s_\ell}.
+\]
+Then for some integer $K_a$,
+\begin{equation}\label{eq:v22sourcefree}
+ \boxed{\sum_{\ell}(u_\ell+v_\ell-s_\ell)\lambda_\ell=K_aq.}
+\end{equation}
+All coefficients in this relation are constructed from the public prime boundary and the selected $a$; no unknown target exponent occurs.
+\end{theorem}
+\begin{proof}
+Equation~\eqref{eq:v22factor} gives $U_aV_a+S_a=p$ and hence $U_aV_a$ and $-S_a$ have the same prime-boundary remainder. Their integer squares also have the same prime-boundary remainder. Each square of a nonzero prime factor belongs to the unique order-$q$ subgroup (the quadratic-residue subgroup), generated by $2$ by hypothesis. Replacing each factor-square by its power-index QR certificate and applying uniqueness of the subgroup return index yields~\eqref{eq:v22sourcefree}. No quotient count is discarded: the integer $K_a$ records the exact multiple of the return length.\end{proof}
+
+\paragraph{A directly certified strict relation.}
+For $p=281{,}474{,}976{,}705{,}359=2^{48}-5297$, set $a=240$. Complete factorizations yield
+\begin{align*}
+ 2^{24}-240&=2^4\cdot911\cdot1151,\\
+ 2^{24}+240&=2^4\cdot19\cdot229\cdot241,\\
+ 240^2-5297&=193\cdot271.
+\end{align*}
+Therefore the exact completed equality
+\begin{equation}\label{eq:v22strict}
+ \boxed{2^8\cdot19\cdot229\cdot241\cdot911\cdot1151+193\cdot271=p}
+\end{equation}
+contributes a homogeneous constraint involving only factor-base primes at most $1999$.
+
+\paragraph{Predicted small factors via three simultaneous QR classes.}
+Given pairwise coprime odd integers $u,v,w$, retain the three public QR reports
+\[
+ T=C_uu+r_u,\qquad -T=C_vv+r_v,\qquad B=C_ww+r_B,
+\]
+with $0\le r_u<u$, $0\le r_v<v$, and $0\le r_B<w$. Suppose a square-root digit $b_w$ has been \emph{constructed by finite testing}, with $0\le b_w<w$ and $b_w^2=J_ww+r_B$. Select the integer $a$ by the simultaneous QR conditions
+\begin{equation}\label{eq:v22crt}
+ \boxed{a=J_uu+r_u=J_vv+r_v=J_ww+b_w.}
+\end{equation}
+The indices $J_u,J_v,J_w$ are ordinary signed quotient counts. By construction the complete QR remainders of $U_a$, $V_a$, and $S_a$ against $u,v,w$ respectively are all zero; hence $u\mid U_a$, $v\mid V_a$, and $w\mid S_a$. These divisibility constraints may be combined by ordinary CRT quotient certificates and checked by direct division. However, a large CRT period can force $a$ far beyond the smallest integer above the boundary $a^2>B$, enlarging $S_a$ and worsening its residual smoothness. The sieve must therefore count the actual selected $a$ positions and factor cofactor sizes, not only the guaranteed factors.
+
+\begin{theorem}[Independent-rank test with nuisance-prime elimination]\label{thm:v22rank}
+Fix a prime return length $q$, a factor base with $f$ coordinates, and a finite set of public relations of the form~\eqref{eq:v22sourcefree}. Let $A$ be their coefficient matrix in the $f$ factor-base coordinates and $N$ their coefficient matrix in all additional large-prime coordinates. All matrix entries are processed through complete quotient--remainder extraction against $q$. The number of independent homogeneous constraints on the factor-base coordinates after eliminating every extra large-prime coordinate is exactly
+\begin{equation}\label{eq:v22rank}
+ \boxed{\operatorname{rank}[N\ A]-\operatorname{rank}N.}
+\end{equation}
+An independent public anchor, such as $\lambda_2=2$, is then added and its additional rank checked explicitly, not assumed.
+\end{theorem}
+\begin{proof}
+Consider the row span of $[N\ A]$. Projection onto its $N$-coordinate block has image of dimension $\operatorname{rank}N$. The kernel of this projection consists exactly of row combinations whose nuisance coordinates vanish. By rank--nullity the kernel dimension is~\eqref{eq:v22rank}. Every such kernel vector is an actual source-independent factor-base relation. A public anchor is an additional inhomogeneous row and is independent only if explicit elimination increases rank.
+\end{proof}
+
+\paragraph{Independent numerical audit.}
+The safe-prime controls $p$ and $q=(p-1)/2$ were independently checked prime and the base $2$ verified to have complete order $q$. The table below uses all primes $\ell\le1999$ (303 coordinates), residual primes at most $50{,}000$ and the first indicated number of consecutive choices of $a>\sqrt B$. Pure binary-power $a$ values are excluded to avoid re-counting the earlier simple dyadic splits. ``Graph rank'' uses at most one leftover prime on the product $U_aV_a$ and on $S_a$; ``three-factor rank'' separately retains one leftover prime on each of $U_a,V_a,S_a$, and computes~\eqref{eq:v22rank} by independent sparse QR elimination.
+\begin{table}[htbp]\centering\small
+\caption{Factorized dyadic relation yield and independently verified rank.}\label{tab:v22ranks}
+\begin{tabular}{@{}rrrrrr@{}}\toprule
+$\log_2p$ (bits) & $a$ tested & Graph edges & Graph rank & Three-factor edges & Three-factor rank\\\midrule
+40 &100{,}000&6{,}092&303/303&8{,}287&303/303\\
+48 &120{,}000&2{,}661&302/303&4{,}433&303/303\\
+62 &200{,}000&771&50/303&1{,}721&54/303\\
+\bottomrule\end{tabular}
+\end{table}
+The graph rank includes the public anchor. The three-factor ranks likewise include the anchor, whose independence was checked by an additional pivot. For the 40-bit control, the stated complete graph rank was already reached after processing the first 4,000 of 6,092 qualifying edges; this is a sufficient verified rank witness, not a claim that all 6,092 edges were eliminated. In the 48-bit case, all 4,433 extended relations were processed: 302 independent homogeneous base constraints plus the independently verified anchor give full rank 303. The resulting 303 factor-base indices each passed direct integer-power QR verification. A blind decoder subsequently recovered $43/43$ target exponents using only their public remainders, with maximal forward shift 3,536. The 62-bit three-factor system has only 53 independent homogeneous constraints plus one anchor; it does not complete calibration.
+
+\paragraph{CRT selection and the small-$a$ tradeoff.}
+A separate sieve imposed a small odd divisor in each of $U_a$ and $V_a$ and a constructed square-root divisor in $S_a$ through an exact triple QR/CRT system. The chosen $a$ values were restricted to public near-boundary windows. In a 200,000-position window for the 62-bit control, 52,409 unique CRT-selected $a$ values generated rank 24/303, compared with rank 20/303 for the same number of earliest consecutive $a$ values; screening all 200,000 positions achieved rank 50/303. The smaller selection is therefore modestly more effective per selected factorization but does not beat the complete window's information. On the 48-bit control, 6,732 CRT-selected values gave rank 39/303 versus 31/303 for an equally sized consecutive prefix. Candidate selection itself scans CRT progressions and is a nonzero preprocessing cost.
+
+\paragraph{The 256-bit field-prime boundary.}
+For $p=2^{256}-2^{32}-977$, $T=2^{128}$ and $B=2^{32}+977$, the smallest positive $a$ is $65{,}537$. Trials removed every factor-base prime through $1999$ independently from $T-a$, $T+a$ and $a^2-B$. They used the same $50{,}000$ leftover-prime ceiling, without assuming that the 256-bit field group has prime order.
+\begin{table}[htbp]\centering\small
+\caption{256-bit factorized-dyadic cofactor audit: no qualifying three-factor relation.}\label{tab:v22secp}
+\begin{tabular}{@{}p{0.38\textwidth}rrrr@{}}\toprule
+Selected family & Unique $a$ & Good $S$ & Good $U_aV_a$ & Usable pairs\\\midrule
+Consecutive $a$ near $\sqrt B$ &20{,}000&5{,}610&0&0\\
+$a$ divisible by $256$ &1{,}953&159&0&0\\
+Triple-CRT factor constraints &20{,}000&318&0&0\\
+\bottomrule\end{tabular}
+\end{table}
+In the consecutive family the smallest observed residual of $T-a$ had 64 binary digits and the smallest of $T+a$ had 75; the minima need not occur at the same $a$. The smallest sum of the binary lengths of the combined product's residual and the $S_a$ residual was 188. The forced-factor and CRT families likewise found no complete qualifying relation. The previous version's 174-bit minimum concerned the \emph{other} sieve's single smooth-side complementary cofactor; those figures measure different producers and must not be interpreted as a common benchmark.
+
+\paragraph{Status.}
+The exact factorization law and factor-base rank theorem are proved; the 48-bit full calibration and blind recovery are independently verified. The additional two-factor geometry genuinely supplies new independent equations on that control. At 62 bits it is rank deficient, and at 256 bits no complete relation passed the declared factor bounds. The experiment does not demonstrate an unrestricted prime-field discrete-logarithm speedup and makes no elliptic-curve scalar inversion claim.
+
+\section{Cross-paired dyadic QR histories and factor-free nuisance elimination}\label{sec:cross-index-factorization}
+
+\paragraph{Why the original three-factor condition is stronger than necessary.}
+Section~\ref{sec:factorized-dyadic} retained the separate factorization histories of
+$T-a$, $T+a$, and $a^2-B$, and required their remaining cofactors to be
+small or identifiable.  We can instead preserve the first two integer producers
+as distinct, reusable \emph{public labels} across many complementary identities.
+Their unknown power indices are eliminated by connecting the identities, so
+neither $128$-bit dyadic factor has to be smooth.  Merely storing a QR history
+is not an extra index equation: the independent information comes from
+cycles that cancel the uncalibrated labels.
+
+\begin{theorem}[Cross-paired dyadic determinant]\label{thm:v23det}
+Fix completed integers $T>1$, $B>0$, and $p=T^2-B>0$.
+For indices $0<a<T$ and $0<b<T$, set
+\[
+ U_a=T-a,\qquad V_b=T+b,\qquad
+ S_{a,b}=ab-B+T(a-b).
+\]
+Then all products are completed integers and satisfy
+\begin{equation}\label{eq:v23sum}
+ \boxed{U_aV_b+S_{a,b}=p.}
+\end{equation}
+For any other $a',b'$ within the same range, the four complementary
+remainders obey the \emph{whole-integer} determinant law
+\begin{equation}\label{eq:v23det}
+ \boxed{S_{a,b}S_{a',b'}-S_{a,b'}S_{a',b}
+ =p(a'-a)(b'-b).}
+\end{equation}
+In particular, the complete $p$-QR of the left-hand side has quotient
+$(a'-a)(b'-b)$ and remainder zero.  The signs of the individual $S$
+values are retained; their absolute values may be used in a squared-index
+factorization relation.
+\end{theorem}
+\begin{proof}
+Expand $(T-a)(T+b)=T^2+T(b-a)-ab$ and substitute
+$p=T^2-B$ to obtain~\eqref{eq:v23sum}.  Write
+$S_{a,b}=p-U_aV_b$.  The two rank-one products cancel in the
+$2\times2$ determinant, leaving
+$-p(U_a-U_{a'})(V_b-V_{b'})$.
+Since $U_a-U_{a'}=a'-a$ and $V_b-V_{b'}=b-b'$, the asserted
+whole-integer equality follows.  No residue-only inference or division
+by an unspecified element was made.
+\end{proof}
+
+\paragraph{Independent rails and exact QR provenance.}
+For a selected small prime $\ell$, retain separate completed divisions
+\[
+ U_a=q^U_{a,\ell}\ell+r^U_{a,\ell},\quad
+ V_b=q^V_{b,\ell}\ell+r^V_{b,\ell},\quad
+ |S_{a,b}|=q^S_{a,b,\ell}\ell+r^S_{a,b,\ell},
+ \qquad0\le r^U,r^V,r^S<\ell.
+\]
+The same $U_a$ report is reused at all edges with first index $a$, and
+the same $V_b$ report at all edges with second index $b$.  On a
+qualifying edge, the complete $S$ divisions produce the certified
+prime-exponent vector $\mathbf e_{a,b}$ with
+$|S_{a,b}|=\prod_{\ell\in\mathcal F}\ell^{e_{a,b,\ell}}$.
+The large factors $U_a,V_b$ need not be factored at all. In the numerical rank tests, their complete integer labels and the equality~\eqref{eq:v23sum} were retained and checked for each accepted edge; only the $S$ factor-division histories were materialized. Optional small-prime divisions of $U,V$ are not included in the measured work.
+
+\begin{theorem}[Bipartite cancellation of arbitrary dyadic cofactors]
+\label{thm:v23graph}
+Suppose $p=2q+1$ with $p,q$ prime, and $2$ has return length $q$
+against $p$. For each $z$ not divisible by $p$, let $\lambda_z$
+be the unique index in $[0,q)$ whose power of $2$ has the same
+$p$-QR remainder as $z^2$.  For every qualifying cross-paired edge
+$(a,b)$ with $S_{a,b}\ne0$ and $|S_{a,b}|$ smooth over a declared
+factor base $\mathcal F$, retain the equation
+\begin{equation}\label{eq:v23logrow}
+ \boxed{\alpha_a+\beta_b
+ -\sum_{\ell\in\mathcal F}e_{a,b,\ell}\lambda_\ell=K_{a,b}q,}
+\end{equation}
+where $\alpha_a=\lambda_{U_a}$ and $\beta_b=\lambda_{V_b}$
+are independent unknown nuisance coordinates.  Let $N$ be the edge-by-node
+incidence matrix for the $U$ and $V$ labels, and $A$ the edge-by-factor-base
+coefficient matrix.  The dimension of source-independent homogeneous
+factor-base relations obtained by eliminating all $\alpha,\beta$ is
+\begin{equation}\label{eq:v23rank}
+ \boxed{\operatorname{rank}_q[\,N\ A\,]-\operatorname{rank}_qN.}
+\end{equation}
+A graph-cycle elimination computes these constraints without evaluating
+or factoring either $U_a$ or $V_b$; the public $\lambda_2=2$ anchor
+is appended only afterward and its independence is checked.
+\end{theorem}
+\begin{proof}
+From~\eqref{eq:v23sum}, the $p$-QR remainders of $U_aV_b$
+and $-S_{a,b}$ agree.  Squaring erases the sign.  The squared-index
+map sends products to sums of canonical return indices, with a whole
+quotient multiple of $q$ retained as $K_{a,b}$.  This proves
+\eqref{eq:v23logrow}.  Row combinations that cancel every nuisance
+coordinate are exactly the left-kernel combinations of $N$.
+Their surviving factor-base rows form the intersection of the row
+space of $[N\ A]$ with the factor-base-only coordinate subspace.
+Dimension counting yields~\eqref{eq:v23rank}.
+Orient each $V$ node with opposite sign: every row then connects one
+$U$ node to one $V$ node.  A spanning forest determines the
+uncalibrated node potentials, while every closed even cycle cancels
+them and supplies a factor-base-only row.  Exact QR row elimination
+retains only independent such rows.  The argument does not assume
+smoothness, primality, or even a factorization of either dyadic factor.
+\end{proof}
+
+\paragraph{A fully constructed 62-bit four-corner certificate.}
+For the safe-prime boundary
+\[
+ p=4{,}611{,}686{,}018{,}427{,}376{,}319=2^{62}-11{,}585,
+ \quad T=2^{31},\ B=11{,}585,
+\]
+choose $a=b=468$ and $a'=b'=469$.  The four completed integers are
+\[
+\begin{aligned}
+ S_{468,468}&=207{,}439=283\cdot733,\\
+ S_{468,469}&=-2{,}147{,}275{,}741
+ =-13\cdot127\cdot877\cdot1483,\\
+ S_{469,468}&=2{,}147{,}691{,}555
+ =3^2\cdot5\cdot47\cdot541\cdot1877,\\
+ S_{469,469}&=208{,}376=2^3\cdot7\cdot61^2.
+\end{aligned}
+\]
+All four have complete factorizations over the 303-prime base through
+$1999$.  Their integer cross-product difference is exactly
+$4{,}611{,}686{,}018{,}427{,}376{,}319=p$, independently certifying
+one homogeneous factor-base relation while eliminating both dyadic
+producer labels.
+
+\paragraph{Independent rank and blind-target audits.}
+The two controls below use the same 303-prime base as version 2.2,
+with $b=a+\delta$, consecutive $a$ and the declared finite $\delta$
+range.  The sieve factors only $|S_{a,b}|$ using exact small-prime QR;
+only smooth edges enter the bipartite graph.  The $S$-candidate counts
+include rejected edges, and the reported ranks are independent
+field-row pivots, not raw edge counts.
+\begin{table}[htbp]\centering\small
+\caption{Cross-index factor-free calibration, measured until first full rank.}
+\label{tab:v23ranks}
+\begin{tabular}{@{}rrrrrr@{}}\toprule
+Boundary & $\delta$ range & $S$ tested & Smooth edges & Cycle equations & Rank \\\midrule
+48-bit & $[-5,5]$ & 264{,}072 & 29{,}019 & 1{,}160 & $303/303$\\
+62-bit & $[-30,30]$ & 169{,}912 & 4{,}834 & 399 & $303/303$\\
+\bottomrule\end{tabular}
+\end{table}
+Of the $303$ independent rank coordinates, one is the separately tested
+public anchor and the other $302$ arise from independent homogeneous
+cycle equations.  All recovered factor-base indices were independently
+verified by exact integer-power QR against their small-prime squares.
+A separate blind decoder, given only a fresh target remainder and these
+calibrated coordinates, recovered $43/43$ exponents on each control,
+including the public target generated from $x=12{,}345$.  The largest
+required target shifts were $3{,}864$ and $139{,}900$ respectively.
+For comparison, version 2.2 reached rank only $54/303$ on the 62-bit
+control with $200{,}000$ original three-factor choices.  The present
+experiment used $169{,}912$ individually factored $S$ candidates and
+$4{,}834$ smooth edges, not $169{,}912$ attempts to factor each
+of the three dyadic integers; its different sampling geometry and
+complexity must be counted explicitly.
+
+\paragraph{256-bit boundary and a graph obstruction.}
+For $p=2^{256}-2^{32}-977$, retain $T=2^{128}$ and
+$B=2^{32}+977$.  A quotient--remainder root sieve tested
+$20{,}000$ consecutive $a$-values from $65{,}537$ and
+$\delta\in[-10,10]$: $420{,}000$ signed $S$ candidates.
+The diagonal $\delta=0$ yielded $1{,}626$ fully smooth $S$ values
+and $3{,}984$ values with one qualifying prime cofactor
+$\le50{,}000$.  These diagonal edges have unique $U_a$ and
+$V_a$ labels and generate no graph cycles by themselves.
+Among the other $400{,}000$ off-diagonal values, none was fully
+smooth or had such a qualifying single-prime remainder.  The smallest
+remaining off-diagonal cofactor had $66$ binary digits.
+Thus this finite probe has \emph{no} independent cross-index
+factor-base calibration constraint on the 256-bit field prime.
+No safe-prime or return-order assumption was made at that boundary,
+and no cryptographic-scale DLP or elliptic-curve inversion follows.
+
+\paragraph{Scope and next obstruction.}
+The factor-free dyadic producer cancellation is algebraically proved;
+the calibrated 48- and 62-bit controls and their blind decoders are
+computationally checked.  It is a stronger relation-construction
+architecture than requiring simultaneous smooth factorizations of
+$U_a$, $V_b$, and $S$.  The remaining hard case is the signed
+$S_{a,b}$ producer itself: at the 256-bit boundary, the smallest
+nonzero index difference already introduces a term of roughly
+$2^{128}$, so a new controlled small-cofactor or residual-cancellation
+mechanism is still required.  Cross-index identities do not by
+themselves establish a faster unrestricted discrete-logarithm decoder.
+
+
+\section{Graph-preserving QR factor selection on dyadic residuals}\label{sec:v24-qr}
+This section retains the exact dyadic producer equality from the preceding section, but imposes public small-prime divisors on the \emph{signed residual} before spending any full factor-base trial division. The selection mechanism retains every row and column identifier, allowing its accepted edges to enter exactly the previously verified bipartite cycle-elimination system. The section also identifies an exact graph-connectivity obstruction to overly aggressive imposed divisors and to attempts to make every residual tiny at a 256-bit boundary.
+
+\begin{theorem}[Row--column quotient--remainder edge selection]\label{thm:v24join}
+Let $p=T^2-B$ be prime, with $0<a<T$, $b>0$, and
+\[
+ U_a=T-a,\quad V_b=T+b,\quad
+ S_{a,b}=p-U_aV_b=ab-B+T(a-b).
+\]
+Choose an integer $M$ with $2\le M<p$ and retain all three complete integer divisions
+\[
+ p=q_pM+r_p,\quad U_a=q_aM+u_a,\quad V_b=q_bM+v_b,
+ \qquad 0\le r_p,u_a,v_b<M.
+\]
+Then $S_{a,b}$ is divisible by $M$ exactly when
+\[
+ u_av_b=cM+r_p \quad\text{for an integer }c.
+\]
+If this holds, $u_a$ is coprime to $M$. With the Euclidean inverse certificate
+$u_aw_a=1+\lambda_aM$, the unique eligible column class is
+\[
+ r_pw_a=tM+v_b,\quad 0\le v_b<M,
+ \qquad v_b-T=kM+b_0,\quad 0\le b_0<M,
+ \qquad b=b_0+jM.
+\]
+Hence row $a$ can be joined to all eligible columns in a declared window without constructing or factoring any of the other cross-products $S_{a,b}$.
+\end{theorem}
+\begin{proof}
+Expand $U_aV_b+S_{a,b}=p$ through the three displayed $M$-QR equations and cancel the common whole multiples of $M$. The remaining equality is $u_av_b=cM+r_p$. As $p$ is prime and $M<p$, $r_p$ shares no nontrivial integer divisor with $M$. Any common divisor of $u_a$ and $M$ would also divide $r_p$ if the equality held, a contradiction. Consequently its ordinary Euclidean inverse exists. Multiplying the equality by the inverse certificate and extracting the unique nonnegative $M$-remainder produces $v_b$ and then $b_0$. Conversely, each $b=b_0+jM$ gives precisely the required zero $M$-remainder of $S_{a,b}$. The original complete equality certifies every emitted edge independently.
+\end{proof}
+
+The implementation uses either a row-indexed column QR class, or a cached column lookup keyed by the remainder of $T+b$ against $M$. Separate choices of $M$ may select the same edge; it is factored only once. The complete residual $S_{a,b}$, its sign, each imposed divisor and its exact quotient, and the row/column node labels are retained. A fully smooth residual contributes the edge equation
+\[
+ \Lambda(U_a)+\Lambda(V_b)+\sum_{\ell\in\mathcal F}e_{a,b,\ell}\lambda_\ell=0
+ \quad\text{in the prime-order coordinate ring},
+\]
+where the doubled-index convention removes a negative residual's sign. The \emph{only} small-prime equations retained after nuisance elimination are independent cycle rows. Partial residuals are counted separately; they are not silently promoted into the fully smooth graph.
+
+\begin{theorem}[Single-divisor cycle obstruction]\label{thm:v24degree}
+Fix one imposed divisor $M$ and a permitted column interval of fewer than $M$ successive integer positions. The edge set selected by Theorem~\ref{thm:v24join} has degree at most one at every row node, and therefore has no bipartite cycles.
+\end{theorem}
+\begin{proof}
+Theorem~\ref{thm:v24join} gives a unique column QR class $b=b_0+jM$. Two distinct values in one such class differ by at least $M$, so the permitted interval can contain at most one of them. Every graph cycle would require two incident edges at each participating row. Thus no cycle exists.
+\end{proof}
+This is why obtaining a high count of forced small-prime powers in isolated edges does not imply independent factor-base equations. A mixed collection of smaller, overlapping divisors can populate multiple column classes per row and restore graph cycles.
+
+\paragraph{Matched finite-prime rank audits.}
+The controls use the 303 prime factors through 1999, retain the anchor $\lambda_2=2$, and eliminate only smooth-edge cycles. The second table entry in each row reports the \emph{selected} edges within a fixed window; it is not a claimed number of power-orbit events. The original source-free factor-base coordinates and all blind recoveries are independently certified by ordinary whole-number power QR.
+\begin{table}[htbp]\centering\small
+\caption{QR factor selection and genuine independent rank. The 62-bit window consists of 4000 rows with $61$ possible offsets each.}
+\label{tab:v24rank}
+\begin{tabular}{@{}p{0.45\textwidth}rrr@{}}\toprule
+Selection rule & Selected $S$ & Smooth $S$ & Rank \\\midrule
+62-bit, nine imposed divisors in $[120,1320]$ & 1,256 & 151 & $1/303$\\
+62-bit, sixteen distinct prime divisors $2$ through $53$ & 181,678 & 6,236 & $303/303$\\
+48-bit, sixteen distinct prime divisors $2$ through $53$ & 235,568 & 29,749 & $302/303$\\
+\bottomrule\end{tabular}
+\end{table}
+The successful 62-bit computation stops as soon as its $302$ independent cycle rows plus the anchor give full rank. It therefore factors only \emph{146,386} of its preselected edges and uses 5,112 fully smooth edges before stopping. The 303 reconstructed coordinates all satisfy the independent finite power tests $2^{\lambda_\ell}$ and $\ell^2$ against the same prime boundary. A further $43/43$ blind remainder-to-exponent tests pass; the maximum target shift is $124{,}388$. Earlier unrestricted v2.3 calibration used 169,912 individual $S$-tests before full rank on this 62-bit control. The present experiment reduces that count, but its row-joining overhead is nonzero, and no system-independent runtime advantage follows.
+
+The 48-bit control deliberately records a contrary case. Its fixed 30,000-row window contains 330,000 potential edges. The sixteen-divisor sieve tests 235,568 and reaches only rank $302/303$. Permitting unconditional fallback edges eventually produces full rank and $43/43$ blind recoveries, but only after 311,137 distinct $S$ tests---worse than the earlier full-edge rank-first run, which stopped after 264,072. The saving is therefore \emph{conditional on the selected edge set retaining the last independent cycle}, not guaranteed by divisor density alone.
+
+\begin{theorem}[Small-residual matching obstruction]\label{thm:v24small}
+Consider a collection of signed residual edges $S_{a,b}=p-(T-a)(T+b)$, with $U_a=T-a>0$ and $V_b=T+b>0$. Suppose all retained edges satisfy $|S_{a,b}|\le H$ and every participating row and column satisfies $U_a>2H$ and $V_b>2H$. Then no two retained edges share a row or column. In particular, their bipartite graph is a matching and has no nontrivial cycle relations.
+\end{theorem}
+\begin{proof}
+For fixed $a$ and distinct integer columns $b,b'$,
+\[
+ S_{a,b'}-S_{a,b}=-(T-a)(b'-b),
+\]
+whose magnitude is at least $U_a>2H$. But the triangle inequality bounds the same difference by $|S_{a,b'}|+|S_{a,b}|\le2H$, a contradiction. For fixed $b$ and distinct integer rows, the corresponding difference is
+\[
+ S_{a',b}-S_{a,b}=(T+b)(a'-a),
+\]
+with magnitude at least $V_b>2H$, another contradiction. Thus every retained node has degree at most one.
+\end{proof}
+
+The theorem is an exact obstruction to extracting the required cycles exclusively from the \emph{smallest} signed residuals, even if those residuals could all be factored instantly. For indices $a,b$ much smaller than $T=2^{128}$, the dyadic factors remain roughly $T$; therefore a cyclic edge set must include residuals of order at least roughly $T/2$ somewhere. This does not prevent alternative nuisance-elimination identities, but it excludes the particular all-small-$S$ cycle shortcut.
+
+\paragraph{256-bit centered cancellation and an imposed five-prime certificate.}
+At the secp256k1 field-prime boundary take
+\[
+ T=2^{128},\qquad H_0=2^{64},\qquad B=2^{32}+977,
+ \qquad a=H_0+j,\quad b=a+1.
+\]
+The 128-bit leading term cancels exactly:
+\[
+ \boxed{S_{a,a+1}=(2j+1)2^{64}+j(j+1)-B.}
+\]
+In particular its absolute size near $j=0$ is only roughly 64 bits, rather than roughly 128 bits. A finite QR-root and Chinese-remainder construction imposed five distinct prime divisors $7,13,19,29,31$ on this residual, with common divisor $M=1{,}554{,}371$. Among the sixteen tested combined root classes, the closest-to-center selected index is $j=-27{,}845$. It yields the completely exact certificate
+\[
+\begin{gathered}
+ a=18{,}446{,}744{,}073{,}709{,}523{,}771,\qquad b=a+1,\\
+ S_{a,b}=-1{,}027{,}280{,}730{,}720{,}814{,}739{,}595{,}517,\\
+ S_{a,b}=(-660{,}898{,}029{,}312{,}702{,}527)M,\\
+ |S_{a,b}|=7\cdot13\cdot19\cdot29\cdot31\cdot127
+ \cdot 5{,}203{,}921{,}490{,}651{,}201.
+\end{gathered}
+\]
+The remaining cofactor has 53 binary digits after extracting factors through 1999. The signed producer still satisfies $U_aV_b+S_{a,b}=p$ exactly. This certificate constructs predetermined factors, but the uncalibrated cofactor is neither discarded nor assumed smooth.
+
+A separate 256-bit probe examined 20,001 consecutive row indices around $2^{64}$, with column offsets in $[-1,1]$. Sixteen-prime and fifteen-odd-prime selections were not conflated: the reported selection used the \emph{fifteen odd primes} from 3 through 53. It retained 38,590 of the 60,003 possible edges, with no fully smooth or qualifying single-large-prime residual under the same factor-base ceiling 1999 and cofactor ceiling 50,000. The smallest remaining cofactor had 17 binary digits. The very small $S_{a,a+1}$ edges in this centered family cannot create calibration cycles because Theorem~\ref{thm:v24small} applies; moving the producer to a smaller integer scale does not automatically preserve graph connectivity.
+
+\paragraph{Proof-status and next necessary ingredient.}
+The QR edge criterion, its unique column class, the large-divisor degree obstruction, and the small-residual matching obstruction are algebraic theorems. Both finite-prime rank audits and the 256-bit controlled probes are exact computational results within their declared windows. The 62-bit result establishes a useful \emph{factorization-selection saving}, but the 48-bit rank-deficient case disproves any universal inference that imposing more small divisors produces a faster full calibration. At the 256-bit prime, one must obtain a cycle containing a sufficiently large, factorable or otherwise cancellable signed residual, or derive a new cross-index relation eliminating residual cofactors independently of the original two-node graph. No practical 256-bit discrete-logarithm or elliptic-curve inverse is established.
+
+
+\section{Updated inversion boundary}
+With the order-factor selector of Section~\ref{sec:order-selector}, smooth return-order controls now admit a direct public terminal-index construction. This is a reformulation of the Pohlig--Hellman reduction in retained QR notation, not a claimed new general DLP complexity theorem.\par
+
+The complete constructive state supports (i) exact public extraction of $(k,A,B)$; (ii) paired complementary $p$-QR rails; (iii) bounded carry updates; (iv) logarithmic-depth \emph{forward} remainder composition for an externally given index $m$; (v) unique roots inside the odd-order power orbit; (vi) unique one-step reverse carries; and (vii) a public target-local finite-band index certificate by paired power blocks (Theorem~\ref{thm:v12meet}). The final certificate has square-scale work in the interval length, not logarithmic work.
+
+The cross-cancelled reverse carrier in Section~\ref{sec:cross-reverse} gives a direct bounded quotient digit and a remote index membership test, but does not publicly locate that index. The neighboring-boundary and sliding-window results in Sections~\ref{sec:neighbor-boundaries} and~\ref{sec:sliding} identify exact two-boundary lift constraints and reusable overlap updates, and the shared-coefficient atlas in Section~\ref{sec:disjoint-jumps} now supply exact target-dependent disjoint-block membership responses after a single batch compilation. The random-access construction in Section~\ref{sec:remote} removes that horizon, and its universal coefficients can be reused across targets and distant starting indices; they do not supply an unrestricted sub-square-root inverse. The next question is whether an additional integer power-boundary transcript can replace the explicit short-block table or long-block scan of Theorem~\ref{thm:v12meet} while remaining candidate-preserving. Any claimed reverse-root parity rule must be defined on a declared canonical interval, because Theorem~\ref{thm:v12parity} excludes an unrestricted residue-only parity predicate for this odd-period setting. Numerical compression must be judged against the explicit square-scale baseline, including preprocessing, memory, and bit cost.
+
+
+\section{Conclusion and proof-status ledger}
+The finite power remainders $A$ and $B$ are public functions of $(p,d)$. Their scaled quotient--remainder rails yield exactly complementary reports $h$ and $p-h$, bounded paired carries, and a shared quotient conservation law. Exact binomial composition proves the existence of recognizable exponent families with large full quotients; the supplied tests exhibit 1,172 such pairs for base $2$ against the secp256k1 field prime. A further public block-match law recovers every exponent in a declared interval with a square-scale number of prime-boundary operations, using exact inverse-lift certificates. An entire block can be characterized by one exact product zero-remainder predicate, and a Gaussian-binomial coefficient recurrence plus one geometric convolution now computes that response at sublinear cost in block length. Neighboring boundary reports identify a common producer up to a single exact lift, and centered two-child products admit unique signed reconstruction. Overlapping zero-response windows transport in constant field work per unit shift after sublinear compilation of an initial product and its derivative. A shared geometric-convolution coefficient atlas additionally computes consecutive disjoint base-block responses together; zero-tolerant prefix QR then answers aligned interval queries in constant field work after amortized preprocessing. A universal remote-block polynomial and a sparse multipoint remainder tree additionally evaluate publicly chosen distant blocks without precomputing a global atlas. Cross-cancellation of the reverse $d^w$ quotient against $d^w=p+B$ yields a bounded base-$B$ reverse-digit carrier and a selected-index equality test. The complementary lower rail provides an exact $U+V+cA+1=(d-1)K_w$ conservation law; bounded $p-1,p+1$ reconstruction attaches to its producers. On the three initial prime-order controls, a factor-base index selector was calibrated from source-free complementary smooth pairs plus one power-boundary anchor; all 129 target recoveries passed, without a block-index scan.  A complementary large-prime-cycle graph with deliberately constructed smooth summands now scales that finite calibration to 62-bit prime-order controls, with 258/258 blinded recoveries. Structured binary QR correction now calibrates the same 62-bit control using 150,000 candidate attempts, with 43/43 additional target recoveries, while its 256-bit probe leaves a 174-bit cofactor.  Its cryptographic-size efficiency remains unproved. A new QR edge join enforces chosen factors on each signed cross-paired residual before cofactor testing; on a 62-bit control it reaches full rank after 146,386 selected residual checks, while a 48-bit control shows that sparse selection can suppress a necessary cycle. An exact small-residual theorem precludes cycles when all retained residuals are too small relative to the dyadic producers. Cross-paired dyadic elimination now independently calibrates the 303-prime factor base at both 48 and 62 bits while leaving the large dyadic factors unfactored; its 256-bit off-diagonal probe fails under the tested bounds. Full-interval inversion remains square-root-scale under the factorization-independent product compiler; an additional Pohlig--Hellman-type QR selector reduces complexity for smooth multiplicative return orders, but leaves large-order factors unresolved.
+
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.22\textwidth}X@{}}
+\toprule
+\textbf{Status} & \textbf{Established object or remaining boundary} \\
+\midrule
+Algebraically proved & Cross-cancelled bounded reverse digit, complementary three-way reverse-rail conservation, direct remote-index terminal test, terminal zero-digit window, bounded neighboring-CRT attachment; adjacent integer-power boundary, paired QR rails, carry transport, full-quotient cycle update, bounded-sector candidate certification, finite binomial power cells, recursive block composition, odd-order root extraction, full-period equivalence, deterministic local reverse carry transport, the public finite-band block-index certificate, exact block-product membership, and odd-period parity obstruction. \\
+Computationally checked & 470 selected remote-block equalities, 342 independently certified zero-factor witnesses, 999 sparse remote-block equalities, plus four complete finite-prime bounded-sector counts; lower-binomial examples; 1,152 first-family plus 20 additional early secp256k1 prime-field cells, 41,546 distinct direct pairs from 20,000 boundary indices, root-tree tests at depth 10, 12 exact public block-index recoveries on a finite-prime control, nine initial finite-control block-product membership tests, 600 randomized sublinear compiler comparisons, and 13 additional bounded-band index recoveries. \\
+Not established & A complete qualifying 256-bit smooth-complement relation under the tested bounds; a sub-square-root or polylogarithmic inverse for an arbitrary target $h$; a complexity advantage over existing general DLP algorithms; an elliptic-curve scalar inverse; an independently public canonical root-branch selector; and an arbitrary-target inversion asymptotically faster than the square-root-scale baseline. \\
+\bottomrule
+\end{tabularx}
+
+\appendix
+\section{Reproducibility and exact-integer algorithm}
+All numerical claims are reproducible using the companion file \path{power_remainder_dlp_investigation.py}; a corresponding plain-text output records the counts. The extended audit uses \path{power_remainder_recursive_audit.py} and \path{power_remainder_recursive_results.txt}. The public block-index audit is \path{power_remainder_index_selector_audit.py}. The disjoint coefficient atlas and batch audits use \path{power_remainder_disjoint_batch_compiler.py} and \path{power_remainder_disjoint_batch_results.txt}. The $p\pm1$ audit uses \path{power_remainder_adjacent_boundary_audit.py}, while the derivative and sliding-window compiler uses \path{power_remainder_sliding_block_compiler.py}. The remote selected-block and sparse-target-independent compiler is \path{power_remainder_remote_sparse_compiler.py}, with results in \path{power_remainder_remote_sparse_results.txt}. The sublinear compiler is \path{power_remainder_sublinear_compiler.py} and its independent audit is \path{power_remainder_sublinear_audit.py}. The complementary smooth-source selector adds \path{power_remainder_v1_9/anchor_only_audit.py} and \path{power_remainder_v1_9/anchor_only_results.txt}. The terminal selector adds \path{power_remainder_order_selector_v1_8.py} and \path{power_remainder_order_selector_v1_8_results.txt}, including full and partial return-order experiments and factored/unfactored interval queries. The structured dyadic sieve, forced odd-prime sieve, binary-lift correction, hybrid correction, and independent rank/target audits are provided in the accompanying \path{structured_complementary_sieve/} folder. The script uses Python integer exponentiation, complete \texttt{divmod} quotient--remainder extraction, exact division for candidate certification, finite binomial coefficients, and assertions on full integer identities. It requires no floating-point logarithms, roots, or random sampling.
+
+\medskip
+\noindent\textbf{Bounded-sector inverse algorithm.} Construct $k,A,B$ from $(p,d)$. For each $0\le V,U\le M$, use complete QR to test whether $(Vp+h)/B$ or $((U+1)p-h)/A$ is an exact power of $d$. Certify each result directly. This procedure is limited to the declared quotient sector.
+
+\end{document}

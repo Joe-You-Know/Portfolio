@@ -1,0 +1,149 @@
+\section{Denominator-State Progression Law for secp256k1}
+
+\paragraph{Goal.}
+We rewrite the fixed-step secp progression
+\[
+P_{d+1}=P_d+G
+\]
+as a closed deterministic dynamical system in \emph{denominator state variables}, eliminating the scalar $d$ entirely. The resulting law describes progression as an update on a causal state $(u_d,w_d)$ coupled to the canonical inversion lift.
+
+\paragraph{Setup.}
+Work over $\mathbb{F}_p$ on secp256k1, where the curve equation is
+\[
+y^2 \equiv x^3 + 7 \pmod p,
+\]
+and the generator is $G=(x_G,y_G)$ of prime order $n$. Let
+\[
+P_d=(x_d,y_d)\in\langle G\rangle.
+\]
+Define the constant
+\[
+c \;:=\; 2y_G \pmod p,
+\qquad
+\kappa \;:=\; 2^{-1} \pmod p,
+\]
+so that $\kappa$ is the unique field element with $2\kappa\equiv 1\pmod p$.
+
+\paragraph{Denominator state variables.}
+Define the \emph{addition denominator} (relative to $G$) and the \emph{doubling denominator} by
+\[
+u_d \;:=\; x_G - x_d \pmod p,
+\qquad
+w_d \;:=\; 2y_d \pmod p.
+\]
+These are exactly the denominators appearing in the slope computations for point addition with $G$ and point doubling at $P_d$, respectively.
+
+\paragraph{Slope in denominator variables.}
+For the addition step $P_{d+1}=P_d+G$, the slope is
+\[
+\lambda_d \equiv \frac{y_G-y_d}{x_G-x_d}\pmod p.
+\]
+In terms of $(u_d,w_d)$ this becomes
+\[
+y_G-y_d \equiv \kappa(c-w_d)\pmod p,
+\qquad
+x_G-x_d \equiv u_d\pmod p,
+\]
+hence
+\[
+\boxed{
+\lambda_d \equiv \kappa(c-w_d)\,u_d^{-1}\pmod p.
+}
+\]
+
+\paragraph{Closed recurrence for the next addition denominator $u_{d+1}$.}
+The $x$-update for addition satisfies
+\[
+x_{d+1} \equiv \lambda_d^2 - x_d - x_G \pmod p.
+\]
+Define the next-step denominator
+\[
+u_{d+1} := x_G-x_{d+1}\pmod p.
+\]
+Substituting $x_d=x_G-u_d$ and the expression for $\lambda_d$ yields
+\[
+u_{d+1}
+\equiv 3x_G - u_d - \lambda_d^2 \pmod p
+\equiv 3x_G - u_d - \kappa^2(c-w_d)^2\,u_d^{-2}\pmod p.
+\]
+Therefore,
+\[
+\boxed{
+u_{d+1} \equiv 3x_G - u_d - \kappa^2(c-w_d)^2\,\big(u_d^{-1}\big)^2 \pmod p.
+}
+\]
+
+\paragraph{Closed recurrence for the next doubling denominator $w_{d+1}$.}
+The $y$-update for addition satisfies
+\[
+y_{d+1} \equiv \lambda_d(x_d-x_{d+1}) - y_d \pmod p.
+\]
+Multiply by $2$ to obtain a recurrence for $w_{d+1}=2y_{d+1}$:
+\[
+w_{d+1} \equiv 2\lambda_d(x_d-x_{d+1}) - w_d \pmod p.
+\]
+But
+\[
+x_d-x_{d+1} = (x_G-u_d) - (x_G-u_{d+1}) = u_{d+1}-u_d,
+\]
+so substituting $\lambda_d=\kappa(c-w_d)u_d^{-1}$ gives
+\[
+w_{d+1}
+\equiv 2\kappa(c-w_d)u_d^{-1}(u_{d+1}-u_d) - w_d \pmod p.
+\]
+Since $2\kappa\equiv 1$, this simplifies to
+\[
+\boxed{
+w_{d+1} \equiv (c-w_d)\,u_d^{-1}\,(u_{d+1}-u_d) - w_d \pmod p.
+}
+\]
+
+\paragraph{Denominator-state progression law.}
+Equations above define a closed deterministic dynamical system on the denominator state $(u_d,w_d)$:
+\[
+\boxed{
+\begin{aligned}
+u_{d+1} &\equiv 3x_G - u_d - \kappa^2(c-w_d)^2\,\big(u_d^{-1}\big)^2 \pmod p,\\[4pt]
+w_{d+1} &\equiv (c-w_d)\,u_d^{-1}\,(u_{d+1}-u_d) - w_d \pmod p.
+\end{aligned}}
+\]
+This system contains no scalar $d$ and no direct reference to $(x_d,y_d)$ beyond the denominators $(u_d,w_d)$.
+
+\subsection{Canonical Lift Layer for the Inversion Pipeline}
+
+\paragraph{Canonical inverse and integer lift.}
+Let
+\[
+v_d := u_d^{-1}\bmod p \in \{1,\dots,p-1\}.
+\]
+There exists a unique integer $m_d\ge 0$ such that the exact integer lift holds:
+\[
+\boxed{
+u_d\,v_d = 1 + m_d p.
+}
+\]
+Likewise, when $w_d\not\equiv 0\pmod p$, define
+\[
+t_d := w_d^{-1}\bmod p,
+\]
+and the associated lift index $\mu_d\ge 0$ by
+\[
+\boxed{
+w_d\,t_d = 1 + \mu_d p.
+}
+\]
+
+\paragraph{Progression as a causal microstate update.}
+The denominator-state progression together with the lift indices yields a deterministic causal microstate map
+\[
+(u_d,w_d,m_d,\mu_d)\ \longmapsto\ (u_{d+1},w_{d+1},m_{d+1},\mu_{d+1}),
+\]
+where $(u_{d+1},w_{d+1})$ are computed by the denominator-state law and $(m_{d+1},\mu_{d+1})$ are the unique integers satisfying the corresponding lift equations.
+
+\paragraph{Interpretation.}
+The traditional black-box view treats modular inversion as an instantaneous, opaque primitive. In contrast, the lift indices $(m_d,\mu_d)$ expose a deterministic arithmetic microstructure coupled to causal progression. This provides a natural substrate for lift-aware observables and phase-functional constructions without reference to the scalar $d$.
+
+\subsection{Orientation Completion (Optional but Recommended)}
+
+Because $x(P)=x(-P)$ on short Weierstrass curves, any observation map built solely from $x$-derived quantities is structurally $2$-to-$1$ under $P\leftrightarrow -P$. Denominator states $(u_d,w_d)$ already include $w_d=2y_d$, which breaks this symmetry. Therefore, denominator-state progression is an intrinsically orientation-complete formulation of secp evolution.
+

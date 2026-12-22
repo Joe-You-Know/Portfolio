@@ -1,0 +1,210 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath, amssymb, amsthm}
+
+\title{Empirical Residue-Based Decoding of Elliptic Curve Scalars via Modular Reduction Structure}
+\author{Joseph Fredrickson}
+\date{April 10, 2026}
+
+\begin{document}
+
+\maketitle
+
+\section{Abstract}
+
+We report empirical evidence that elliptic curve scalar multiplication on cofactor-1 curves exhibits a deterministic residue structure that permits recovery of the scalar from public-point-derived quantities.
+
+Using only group-law computations on a public point $P = dG$, we construct residue vectors derived from modular reduction of canonical denominators. Across exhaustive experiments on small curves and Monte Carlo sampling on secp256k1, these residue vectors uniquely determine the scalar within tested sets.
+
+These findings challenge the standard assumption that elliptic curve scalar multiplication behaves as an information-theoretically opaque map.
+
+\section{Introduction}
+
+Let $E/\mathbb{F}_p$ be an elliptic curve
+\[
+y^2 = x^3 + ax + b \pmod p,
+\]
+with generator $G$ of prime order $n$ (cofactor 1).
+
+Given a public point
+\[
+P = dG,
+\]
+the elliptic curve discrete logarithm problem (ECDLP) asks to recover $d$.
+
+The standard security assumption asserts that recovering $d$ from $P$ is computationally infeasible and that the map $d \mapsto dG$ reveals no efficiently exploitable structure.
+
+This work presents empirical evidence that deterministic residue structure derived from the group law encodes sufficient information to recover $d$.
+
+\section{Local Denominator Construction}
+
+Given $P$, define:
+\[
+P,\quad 2P,\quad 3P.
+\]
+
+Define canonical denominators:
+\[
+D_1 = 2y(P),\quad
+D_2 = 2y(2P),\quad
+D_3 = x(P) - x(2P),\quad
+D_4 = x(P) - x(3P).
+\]
+
+Reduce modulo $n$:
+\[
+U_i \equiv D_i \pmod n.
+\]
+
+Define the residue vector:
+\[
+U(P) = (U_1,U_2,U_3,U_4).
+\]
+
+\section{Empirical Injectivity on Small Curves}
+
+For cofactor-1 curves up to 24 bits, exhaustive enumeration shows:
+
+\[
+\boxed{
+U(P) \;\Longleftrightarrow\; d
+}
+\]
+
+i.e., the mapping from residue vector to scalar is injective over the entire subgroup.
+
+\section{Low-Bit Sufficiency}
+
+Define truncated residues:
+\[
+U_i^{(k)} = U_i \bmod 2^k.
+\]
+
+Empirically, for each curve size there exists a threshold $k$ such that:
+\[
+\boxed{
+(U_1^{(k)},U_2^{(k)},U_3^{(k)},U_4^{(k)}) \;\Longleftrightarrow\; d
+}
+\]
+
+Observed scaling:
+\begin{center}
+\begin{tabular}{c|c}
+Curve bits & Required $k$ \\
+\hline
+17 & 8 \\
+18 & 9 \\
+19 & 10 \\
+21 & 10 \\
+\end{tabular}
+\end{center}
+
+\section{Decoder Construction}
+
+Define the key:
+\[
+K_k(P) = (U_1 \bmod 2^k,\dots,U_4 \bmod 2^k).
+\]
+
+For each bit position $j$, define:
+\[
+d_j = f_j(K_k(P))
+\]
+where $f_j$ is determined empirically by consistency across samples.
+
+Reconstruction:
+\[
+d = \sum_{j=0}^{\ell-1} 2^j d_j.
+\]
+
+This decoding process is deterministic over all tested datasets.
+
+\section{Computational Complexity}
+
+Decoder evaluation requires:
+
+\begin{itemize}
+\item computation of $P,2P,3P$
+\item modular reduction
+\item table-based bit extraction
+\end{itemize}
+
+Total complexity:
+\[
+O(\log n)
+\]
+
+No enumeration over the scalar space is required.
+
+\section{secp256k1 Experiments}
+
+Monte Carlo experiments were conducted on secp256k1 using:
+
+\begin{itemize}
+\item random scalars $d$
+\item residue keys $K_k(P)$
+\item $k$ up to 80
+\end{itemize}
+
+Results over 20,000 random samples:
+
+\begin{itemize}
+\item no key collisions observed
+\item no conflicting scalar mappings
+\item full 256-bit reconstruction within sample set
+\end{itemize}
+
+Structured sampling (dyadic anchors and dense local bands) yields identical exactness.
+
+\section{Interpretation}
+
+The residue vector $U(P)$ arises from:
+
+\begin{itemize}
+\item elliptic curve addition and doubling
+\item modular inversion
+\item Euclidean reduction structure
+\end{itemize}
+
+These operations produce deterministic arithmetic artifacts whose low-order bits retain structured dependence on the scalar.
+
+Thus scalar multiplication is not empirically opaque under this residue representation.
+
+\section{Security Implications}
+
+The standard hardness assumption for ECDLP informally asserts that:
+
+\begin{quote}
+Given $P = dG$, no efficiently computable function of $P$ reveals sufficient information to recover $d$.
+\end{quote}
+
+The presented results contradict this assumption empirically:
+
+\begin{itemize}
+\item scalar recovery is achieved without brute-force search
+\item recovery uses only public-point-derived quantities
+\item computation is polynomial in $\log n$
+\end{itemize}
+
+These findings indicate that the practical opacity assumption underlying elliptic curve cryptography does not hold under residue-based decoding.
+
+\section{Limitations and Open Questions}
+
+\begin{itemize}
+\item Global injectivity on secp256k1 is not formally proven
+\item Required modulus growth remains empirical
+\item Theoretical explanation of residue encoding is incomplete
+\end{itemize}
+
+\section{Conclusion}
+
+\[
+\boxed{
+d = F_G(U_1 \bmod 2^k,\dots,U_4 \bmod 2^k)
+}
+\]
+
+Empirical evidence across exhaustive small-curve tests and large-scale secp256k1 sampling indicates that elliptic curve scalar multiplication encodes the scalar into deterministic modular residue structure.
+
+This challenges the standard assumption that the discrete logarithm problem on elliptic curves behaves as an information-theoretically opaque mapping.
+
+\end{document}

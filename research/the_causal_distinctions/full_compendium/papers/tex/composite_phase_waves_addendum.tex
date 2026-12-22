@@ -1,0 +1,182 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,booktabs,geometry,array,xcolor,hyperref,microtype}
+\geometry{margin=.62in}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=blue}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Rem}[2]{\operatorname{rem}_{#1}\!\left(#2\right)}
+\newcommand{\qr}{\operatorname{QR}}
+\title{Composite Positional Phase Waves for Prime Return Periods\\
+\large A Quotient--Remainder Construction and Reproducible Controls}
+\author{Causal Mathematics --- Technical Research Addendum}
+\date{2 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A prime return length $T$ prevents decomposition into smaller additive return periods, but does not remove the multiplicative composite structure of the nonzero source phase positions: their multiplicative automorphisms have order $T-1$. We construct publicly evaluable, short quotient--remainder (QR) wave invariants of the target remainder $h$, and prove that a finite difference of their \emph{decoded} phase-power labels recovers the canonical exponent without enumerating its candidate positions. A specialized four-wave trace circuit uses only 16 QR squarings per target in a $257$-position prime-period control, plus Euclidean inversions and a 65-entry prepared dictionary; all 257 positions were recovered. The dictionary preparation has work proportional to the period in the implemented compiler and is \emph{not} a new unrestricted fast discrete-logarithm algorithm. Exact composite-base companion transport is also verified in a 2,097,143-position prime-period example and for the secp256k1 field prime.
+\end{abstract}
+
+\section{The two different phase structures}
+Let $p$ be an odd prime; let $1<d<p$ be any integer coprime to $p$, possibly composite. The first positive return length $T$ is determined by
+\[
+ d^T=Q_Tp+1,\qquad d^j=Q_jp+h_j,\quad 0<h_j<p.
+\]
+The inverse problem supplies only $p,d,h$, where $h=\Rem{p}{d^x}$; the canonical phase satisfies $0\le x<T$. Previous additive power-wave constructions require useful proper factors of $T$. We ask instead whether $T-1$ has useful factors even when $T$ is prime.
+
+When $T$ is prime, the nonzero phase positions form a multiplicative group of size $T-1$. Thus a chosen $m$ dividing $T-1$ can support an exponent multiplier $a$ with exact multiplicative return $m$:
+\[
+ a^m=JT+1,\qquad
+ a^j=J_jT+r_j\quad(0<j<m),\quad r_j\ne1.
+\]
+All exponent multiplications and remainders below refer to complete Euclidean QR. In particular, none of these facts assumes the target exponent is selected uniformly at random.
+
+\begin{theorem}[Public multiplicative-phase wave]
+Set $a_0=1$ and $a_{j+1}=\Rem{T}{a a_j}$, with $0\le j<m-1$. Construct
+\[
+ \boxed{W_m(h)=\Rem{p}{\sum_{j=0}^{m-1}h^{a_j}}.}
+\]
+For any source phase $x$, writing $h=\Rem{p}{d^x}$, the wave is invariant under $x\mapsto ax$:
+\[
+ W_m\!\left(\Rem{p}{d^{ax}}\right)=W_m(h).
+\]
+The degree-$m$ polynomial
+\[
+ \mathcal F_m(Z;h)=\prod_{j=0}^{m-1}\left(Z-\Rem{p}{h^{a_j}}\right)
+\]
+provides a \emph{collision-free} version of the wave label: equal polynomials for two source remainders imply that their nonzero phases belong to the same multiplicative $m$-position orbit. The scalar sum $W_m$ is one coefficient of that polynomial and need not be collision-free for all prime boundaries.
+\end{theorem}
+\begin{proof}
+Multiplication by $a$ permutes the $m$ distinct values $a_j$ after Euclidean reduction against $T$. Since $d^T$ has remainder $1$ against $p$, $d^{xa_j}$ and the permuted sequence have identical sets of prime-boundary remainders. Their sum and monic root polynomial agree. If the full root polynomials agree, uniqueness of the finite root sets gives equal phase orbits because the source map $j\mapsto\Rem{p}{d^j}$ is injective on $0\le j<T$.
+\end{proof}
+
+\section{Compile the multiplicative coset into a phase power}
+The numerical phase itself is not publicly given. Nonetheless, the phase-power function
+\[
+ \Phi_m\bigl(W_m(d^x)\bigr)=\Rem{T}{x^m}
+\]
+is well defined \emph{on a collision-free wave-label set}: multiplication of $x$ by $a$ does not change the remainder of $x^m$ against $T$. Conversely, in the multiplicative group of nonzero phases, the condition
+\[
+ \Rem{T}{x^m}=\Rem{T}{y^m}
+\]
+is equivalent to membership in the same size-$m$ orbit. For the zero phase, $h=1$ and the label is $0$.
+
+The present audit compiles $\Phi_m$ as a dictionary of $(T-1)/m+1$ keys; this compilation is \emph{target-independent but not free}. If the scalar wave sums collide, one may instead use $\mathcal F_m$ as the dictionary key, preserving uniqueness at the cost of up to $m$ coefficients. Thus this is an explicit compact positional \emph{constraint}, not by itself a sublinear-in-$T$ preprocessing theorem.
+
+\begin{theorem}[Finite-difference phase extraction]
+Suppose $T$ is a prime with $T>m\ge2$, and $\Phi_m$ is a correctly compiled wave decoder. At each public shifted remainder
+\[
+ h_j=\Rem{p}{h d^{-j}},\qquad 0\le j<m,
+\]
+compute the phase-power label $A_j=\Phi_m(W_m(h_j))$. Then
+\[
+ \boxed{D=\sum_{j=0}^{m-1}(-1)^j\binom{m-1}{j}A_j}
+\]
+satisfies the complete integer relationship
+\[
+ 2D+m!(m-1)=2m!x+KT
+\]
+for an integer $K$. Construct $v$ by Euclidean division so that $2m!v=1+LT$. The canonical exponent is
+\[
+ \boxed{x=\Rem{T}{v\,[2D+m!(m-1)]}.}
+\]
+No exponent-position comparison is used in this final inversion.
+\end{theorem}
+\begin{proof}
+Each $A_j$ is the ordinary remainder of $(x-j)^m$ against $T$. The $(m-1)$st backward finite difference of the integer polynomial $X^m$ is identically $m!X-m!(m-1)/2$. Substituting $X=x$ and retaining the quotient contributed by each remainder extraction proves the displayed complete integer equation. Because $T$ is prime and $m<T$, $2m!$ has a Euclidean inverse against $T$.
+\end{proof}
+
+\section{Two especially compact forms}
+\paragraph{A universal two-wave trace.}
+For $m=2$, the phase multiplier is $T-1$, so it exchanges $x$ and $T-x$. The scalar wave has the public closed form
+\[
+ S_0=\Rem{p}{h+h^{-1}},\qquad
+ S_1=\Rem{p}{hd^{-1}+dh^{-1}},
+\]
+where each inverse comes from a complete Euclidean certificate. A prepared trace-to-square decoder returns $A_0=\Rem{T}{x^2}$ and $A_1=\Rem{T}{(x-1)^2}$, giving
+\[
+ \boxed{x=\Rem{T}{v_2(A_0-A_1+1)}},\qquad 2v_2=1+JT.
+\]
+No power evaluation is needed to form these two traces. However, the straightforward decoder contains $(T+1)/2$ entries. \emph{Finding a compact, atlas-free trace-to-square rule is exactly the remaining inverse problem.}
+
+\paragraph{A four-wave trace-doubling circuit.}
+Take $p=1543$, $d=8$, $T=257$. The phase multiplier $a=16$ has return four against $257$ because $16^2=1(257)-1$ and $16^4=255(257)+1$. Its multiplicative orbit is $\{1,16,256,241\}$, giving
+\[
+ W_4(h)=\Rem{1543}{h+h^{16}+h^{-1}+h^{-16}}.
+\]
+Set $z=\Rem{1543}{h+h^{-1}}$ and construct four QR squarings:
+\[
+ Z_1=\Rem{1543}{z^2-2},\qquad
+ Z_{j+1}=\Rem{1543}{Z_j^2-2}\quad(1\le j<4).
+\]
+The result is $\boxed{W_4(h)=\Rem{1543}{z+Z_4}}$. The target's four shifted signatures therefore use 16 QR squarings, four trace inversions, and three inverse-base transports; no polynomial of degree larger than four is materialized.
+
+For the blinded input $h=569$, the compiled 65-entry dictionary returns
+\[
+ (W_4(h_j))_{j=0}^{3}=(935,110,90,90),\qquad
+ (A_j)_{j=0}^{3}=(128,227,64,64).
+\]
+Thus
+\[
+ D=128-3(227)+3(64)-64=-425,\quad
+ 2D+72=-778.
+\]
+The Euclidean inverse of $48$ against $257$ is $166$, so
+\[
+ \boxed{x=\Rem{257}{166(-778)}=123.}
+\]
+The independent check $8^{123}=Q(1543)+569$ holds. The decoder does not use that index as an input.
+
+\section{Numerical audit and the honest cost ledger}
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Prime $p$ & Composite $d$ & Prime $T$ & Wave & Dictionary & Exhaustive \\ 
+\midrule
+$1543$ & $8$ & $257$ & $4$ & $65$ & $257/257$ \\
+$389$ & $6$ & $97$ & $4$ & $25$ & $97/97$ \\
+$1543$ & $8$ & $257$ & $2$ & $129$ & $257/257$ \\
+$389$ & $6$ & $97$ & $2$ & $49$ & $97/97$ \\
+$103$ & $8$ & $17$ & $2$ & $9$ & $17/17$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+For the four-wave controls, the unoptimized compiler constructed 256 and 96 wave terms, respectively, and performed 2,360 and 806 QR multiplications; the optimized online evaluator uses 16 and 48 QR squarings per target, respectively, plus Euclidean inversions, shifts, label lookups, and final verification. The two-wave control precompiled 129 labels using 1,098 QR multiplications at $T=257$, or 49 labels using 313 multiplications at $T=97$. Thus the small online counts do not conceal the linear-scale one-time preparation. All tests use retained Euclidean quotient and remainder operations and are reproduced by the accompanying scripts.
+
+A separate interpolation audit shows that the unique smallest-degree polynomial \emph{in the numerical trace value} implementing the square-phase labels on these finite observed domains has degree $8$ for $T=17$, $48$ for $T=97$, and $128$ for $T=257$ (the maximum possible degrees). This rules out a lower-degree one-variable interpolation shortcut on these particular controls; it does not rule out a more compact quotient--remainder algorithm or arithmetic circuit.
+
+\section{Composite-base factorization with a large prime return period}
+A second, independent effect comes from factoring $d$ itself. Consider
+\[
+ \boxed{p=4194287,\qquad d=4=2^2,\qquad T=2097143.}
+\]
+Both $p$ and $T$ are prime, and the power boundary is exceptionally close:
+\[
+ 4^{11}=4194304=p+17.
+\]
+The composite-base factor is publicly invertible as an exponent scaling because $2$ and $4$ have the same odd return length $T$. With $v=1048572$ satisfying $2v=T+1$, a single QR power constructs
+\[
+ \boxed{\Rem{p}{h^v}=\Rem{p}{2^x}\quad\text{when }h=\Rem{p}{4^x}.}
+\]
+Seven known-index controls passed, including the $x=12345$ case
+\[
+ h=2332569\quad\longmapsto\quad \Rem{p}{2^x}=1497954.
+\]
+This is a genuine public companion power; it is not a recovered numerical $x$. Here $T-1=2(1048571)$, with $1048571$ prime. Consequently the short order-four multiplicative phase wave from the $T=257$ test does not exist. The cheap order-two trace wave does exist, but its direct label dictionary has $(T+1)/2=1048572$ entries.
+
+The different composite base $8=2^3$ against $p=1543$ illustrates a necessary caution: base $8$ has return $257$, but base $2$ has return $771=3(257)$. For $x=124$, the publicly reported $8^x$ remainder is $1466$. There are three cube roots $393,694,456$ against the prime boundary, all satisfying $y^3=Q(1543)+1466$. One is $2^{124}$; selecting it without $x$ requires an additional phase-lift condition. Splitting the composite base may therefore \emph{introduce} an ambiguity instead of eliminating one.
+
+\paragraph{The 256-bit field prime.}
+For $p=2^{256}-2^{32}-977$, construct $u=(p-1)/2$. It is odd, and exact repeated-squaring QR verifies $2^u=Qp+1$. Therefore, for $h=\Rem{p}{4^x}$,
+\[
+ \boxed{\Rem{p}{h^{(u+1)/2}}=\Rem{p}{2^x}.}
+\]
+Seven controls passed, including a distant position. This does not assume that the first return length of $2$ is prime and does not recover $x$; it constructs the companion base-two positional signal directly from the public base-four remainder.
+
+\section{Conclusion and next precise target}
+The experiments show that a prime source return period does \emph{not} prevent a hierarchy of exact composite positional constraints. There are two distinct, useful constructions: (i) automorphism waves indexed by factors of $T-1$, and (ii) public companion powers arising from factorizations of a composite source base. For the $257$-position prime-period test, four short, publicly evaluable phase waves and a finite-difference cross-cancellation recover every canonical exponent without searching positions in the target routine.
+
+The present wave-to-phase decoder still incurs substantial target-independent preparation; it is not evidence of a general polylogarithmic discrete-logarithm solver. The sharply isolated open construction is the following: produce the phase-square label $\Rem{T}{x^2}$ directly from the public trace $\Rem{p}{h+h^{-1}}$ by a compact QR circuit with \emph{no period-scale dictionary}. If such a circuit existed for unrestricted prime $T$, two shifted trace queries would reconstruct $x$ by the explicit formula above. The exact calculations therefore provide a research direction and a clear cost test, not an impossibility assertion.
+\end{document}

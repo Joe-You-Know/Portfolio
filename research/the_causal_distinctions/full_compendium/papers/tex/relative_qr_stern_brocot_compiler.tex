@@ -1,0 +1,761 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,tabularx,array}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{fancyhdr}
+\usepackage{caption}
+
+\hypersetup{colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue}
+\pagestyle{fancy}
+\setlength{\headheight}{14pt}
+\fancyhf{}
+\lhead{Relative QR Compilation}
+\rhead{Stern--Brocot Sign Decisions}
+\cfoot{\thepage}
+
+\newtheorem{proposition}{Proposition}
+\newtheorem{theorem}[proposition]{Theorem}
+\newtheorem{lemma}[proposition]{Lemma}
+\newtheorem{corollary}[proposition]{Corollary}
+\newtheorem{definition}[proposition]{Definition}
+\newtheorem{remark}[proposition]{Remark}
+
+\newcommand{\QR}{\operatorname{QR}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\boxedtext}[1]{\boxed{\text{#1}}}
+
+\lstdefinestyle{pseudo}{
+  basicstyle=\ttfamily\small,
+  frame=single,
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false,
+  breaklines=true,
+  xleftmargin=0.4em,
+  xrightmargin=0.4em,
+  aboveskip=0.8em,
+  belowskip=0.8em
+}
+
+\title{\textbf{Relative Quotient--Remainder Compilation for Stern--Brocot Sign Decisions}\\[0.5em]
+\large Cross-Cancelled Difference Carriers and Typed Euclidean Normalizations}
+\author{}
+\date{September 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Many constructive decision problems require only the sign of a difference $D=X-Y$, not independent reconstruction of $X$ and $Y$. We develop a quotient--remainder (QR) compiler that takes the difference itself as the primitive state. A cell retains an interval $D\in[D_{\min},D_{\max}]$ and a congruence $D\equiv R_D\pmod{M_D}$, equivalently $D=Q_DM_D+R_D$, and terminates as soon as all admissible values have the same sign. Additional information is introduced only through \emph{relative carriers}, i.e. congruences on $D$ itself, and is merged by generalized CRT.
+
+For Stern--Brocot cells, the next branch is determined by a difference $D=vq_N-uq_D$ associated with the cell mediant. We derive exact cross-cancelled relative carriers from a fixed translated-net packet. One normalization yields $D\bmod p$; a second yields $D\bmod(q_0/\gcd(q_0,r_0))$; an alternate normalization yields a third independent carrier. Degenerate quotient charts are typed rather than discarded: if an alternate quotient vanishes while its remainder does not, the same relation determines $D$ exactly by integer division. For the fixed $31/33$ packet over a prime field, we further prove a bounded-depth result: every non-root ordinary Stern--Brocot cell with $\lambda\ge2$ is resolved by the first $p$-carrier, while the complete $\lambda=1$ edge family is resolved by at most one additional shared-factor normalization. Thus ordinary relative-carrier depth is at most two under the stated packet hypotheses.
+
+A complete 23-bit prime-order control run contained 4,197,595 ordinary phases. A literal ambiguity trie of 4,121 Stern--Brocot cells compressed to 708 Euclidean-run cells, of which 680 genuinely straddled zero. The first $p$-carrier left only 55 cells requiring refinement. On the surviving population, a second relative carrier forced the strict sign for approximately $99.997\%$ of valid nonzero member-occurrences, and an alternate third carrier reduced 895 targeted residual occurrences to five degenerate cases. These counts are empirical; the QR, CRT, translated-net, and cross-cancellation identities are exact.
+\end{abstract}
+
+\section{Introduction}
+The Stern--Brocot tree and the Euclidean algorithm describe closely related ways of resolving a rational ratio. A literal Stern--Brocot path records repeated left or right mediant decisions, while maximal same-direction runs recover Euclidean quotients. In many applications, however, the branch decision does not require recovery of the two parent quantities independently.
+
+At a Stern--Brocot cell bounded by Farey neighbors
+\[
+\frac ab<\frac cd,
+\qquad bc-ad=1,
+\]
+the mediant is $(a+c)/(b+d)$. For positive $X,Y$, comparison of $X/Y$ with this mediant depends only on
+\[
+D=(b+d)X-(a+c)Y.
+\]
+Thus the branch is a sign decision on a single integer.
+
+The organizing principle of this paper is therefore
+\[
+\boxed{\text{retain quotient and remainder data for the difference itself, not for its two parents.}}
+\]
+The compiler does not attempt to reconstruct $X$, $Y$, or even $D$ unless a typed chart happens to determine $D$ exactly. It refines the arithmetic progression compatible with $D$ only until its sign is forced.
+
+The main contributions are: (i) a bounded QR state for a difference interval; (ii) exact generalized-CRT refinement on that state; (iii) compression of unary Stern--Brocot ambiguity paths into Euclidean quotient runs; (iv) exact translated-net definitions for the factor packet used to generate relative carriers; (v) two cross-cancelled relative normalizations plus an alternate normalization; and (vi) a typed treatment of degenerate quotient charts.
+
+\section{Stern--Brocot Decisions as Difference Signs}
+Let
+\[
+\frac ab<\frac cd
+\]
+be a Stern--Brocot cell, and put
+\[
+u=a+c,\qquad v=b+d.
+\]
+For positive $X,Y$ define
+\[
+\boxed{D=vX-uY.}
+\]
+Then
+\[
+\frac XY>\frac uv \iff D>0,
+\qquad
+\frac XY<\frac uv \iff D<0.
+\]
+For the application developed below, $X=q_N$ and $Y=q_D$, so
+\[
+\boxed{D=vq_N-uq_D.}
+\]
+The entire next-branch problem is therefore reduced to $\sgn(D)$.
+
+\section{The Relative QR Cell State}
+Assume a public cell interval
+\[
+D_{\min}\le D\le D_{\max}
+\]
+and a relative congruence
+\[
+D\equiv R_D\pmod{M_D},
+\qquad M_D>0,
+\quad 0\le R_D<M_D.
+\]
+Equivalently,
+\[
+D=Q_DM_D+R_D.
+\]
+The admissible quotient interval is
+\[
+Q_{\min}=\ceil{\frac{D_{\min}-R_D}{M_D}},
+\qquad
+Q_{\max}=\floor{\frac{D_{\max}-R_D}{M_D}},
+\]
+and
+\[
+\#Q_D=\max\{0,Q_{\max}-Q_{\min}+1\}.
+\]
+If the set is nonempty, its extremal admissible differences are
+\[
+D^-=R_D+M_DQ_{\min},
+\qquad
+D^+=R_D+M_DQ_{\max}.
+\]
+
+\begin{proposition}[Fixed-sign stopping criterion]
+If $D^->0$, then every compatible difference is positive. If $D^+<0$, then every compatible difference is negative.
+\end{proposition}
+\begin{proof}
+The compatible integers form an ordered arithmetic progression from $D^-$ to $D^+$. The claim follows from the order of its endpoints.
+\end{proof}
+
+The progression \emph{straddles zero} when
+\[
+D^-<0<D^+.
+\]
+Zero itself is compatible only when $0\in[D_{\min},D_{\max}]$ and $R_D=0$. These predicates are distinct: an arithmetic progression can jump from a negative value to a positive value without containing zero.
+
+Accordingly the compiler state is
+\[
+\boxed{\mathfrak C_D=(D_{\min},D_{\max},M_D,R_D,Q_{\min},Q_{\max},\#Q_D,\mathrm{straddles}_0,\mathrm{contains}_0).}
+\]
+Only a straddling cell requires another carrier.
+
+\section{Generalized CRT Refinement}
+Suppose the current state has
+\[
+D\equiv R_D\pmod{M_D}
+\]
+and a new relative carrier gives
+\[
+D\equiv r\pmod m.
+\]
+Let $g=\gcd(M_D,m)$. Compatibility is equivalent to
+\[
+R_D\equiv r\pmod g.
+\]
+When compatible, write $M_D=ga$, $m=gb$. Then
+\[
+at\equiv \frac{r-R_D}{g}\pmod b.
+\]
+Since $\gcd(a,b)=1$, the solution exists uniquely modulo $b$. The merged state is
+\[
+M_D'=\operatorname{lcm}(M_D,m)=\frac{M_Dm}{g},
+\]
+\[
+R_D'=R_D+M_Dt\pmod{M_D'}.
+\]
+The interval $[D_{\min},D_{\max}]$ is unchanged; only the arithmetic progression is refined.
+
+\section{Collapse of Parent QR Rails}
+If initially
+\[
+X=Q_Xm+R_X,\qquad Y=Q_Ym+R_Y,
+\]
+with canonical remainders, define
+\[
+b=\mathbf 1[R_X<R_Y].
+\]
+Then for $D=X-Y$,
+\[
+\boxed{R_D=R_X-R_Y+bm,}
+\qquad
+\boxed{Q_D=Q_X-Q_Y-b.}
+\]
+After this transition, no absolute $X$- or $Y$-rail is required by the sign compiler.
+
+\section{Euclidean Compression of Stern--Brocot Ambiguity}
+Literal Stern--Brocot traversal represents a Euclidean quotient as repeated identical moves. A maximal completed run
+\[
+LLLL\cdots L
+\]
+of length $q$ is compressed to $L^q$, and similarly for $R^q$. An unresolved run at the end of a truncated or still-ambiguous path is stored as an active direction together with a quotient prefix; it is not mislabeled as a completed quotient.
+
+Thus a compressed ancestry has the form
+\[
+(Q_1,Q_2,\ldots,Q_j;\ \text{active direction},\ Q_{\mathrm{prefix}}).
+\]
+Compression preserves the terminal Farey cell and hence preserves the terminal difference $D=vq_N-uq_D$.
+
+\section{Exact Translated-Net Packet and Factor-Complete QR Definitions}
+\label{sec:translated-net}
+We now define the exact public packet used by the carrier propositions.
+
+Let $(W_t)_{t\in\Z}$ denote the normalized elliptic divisibility sequence attached to the public generator $G$. For a public point $K=[k]G$, define the translated-net evaluation
+\[
+\boxed{
+T_K(j)=F_j(k)=\frac{W_{k+j}W_k^{\,j-1}}{W_{k+1}^{\,j}}.
+}
+\]
+Let the reflected lane be
+\[
+\boxed{K^\vee=[-k-1]G.}
+\]
+For the fixed $L=64$ Ward node used in the control experiment, the two retained translated-net indices are $31$ and $33$. We take canonical field representatives in $\{0,1,\dots,p-1\}$ and define
+\[
+\boxed{
+A=T_K(31),\qquad
+B=T_K(33),\qquad
+C=T_{K^\vee}(31),\qquad
+D_f=T_{K^\vee}(33).
+}
+\]
+The subscript in $D_f$ distinguishes this translated-net factor from the Stern--Brocot difference $D$.
+
+The two parent source products are divided by the public field modulus $p$:
+\[
+\boxed{AB=q_Np+r_N,\qquad 0\le r_N<p,}
+\]
+\[
+\boxed{CD_f=q_Dp+r_D,\qquad 0\le r_D<p.}
+\]
+Thus $q_N$ and $q_D$ are the two public Euclidean quotient coordinates used by the terminal Stern--Brocot comparison.
+
+\subsection{First shared-factor normalization}
+Cross the inner factors $B$ and $C$:
+\[
+\boxed{BC=q_0p+r_0,\qquad 0\le r_0<p.}
+\]
+Now divide the two residual products in matched-remainder form:
+\[
+\boxed{r_0A=q_Ap+s_A,}
+\qquad
+\boxed{Cr_N=\alpha_Np+s_A,}
+\]
+\[
+\boxed{r_0D_f=q_f p+s_D,}
+\qquad
+\boxed{Br_D=\alpha_Dp+s_D,}
+\]
+where the second pair uses the same remainder $s_A$ and the fourth pair the same remainder $s_D$. Define
+\[
+\boxed{\beta_A=q_A-\alpha_N,}
+\qquad
+\boxed{\beta_D=q_f-\alpha_D.}
+\]
+Here $q_f$ is the integer quotient in $r_0D_f=q_fp+s_D$; it is not the parent quotient $q_D$.
+
+The shared remainders immediately give
+\[
+\boxed{\beta_Ap=Ar_0-Cr_N,}
+\qquad
+\boxed{\beta_Dp=D_fr_0-Br_D.}
+\]
+Multiplying the first identity by $B$ and the second by $C$, then using $AB=q_Np+r_N$, $CD_f=q_Dp+r_D$, and $BC=q_0p+r_0$, yields
+\[
+\boxed{r_0q_N-q_0r_N=B\beta_A,}
+\qquad
+\boxed{r_0q_D-q_0r_D=C\beta_D.}
+\]
+These are the first factor-complete cross-cancellations.
+
+\subsection{Alternate shared-factor normalization}
+A second chart crosses the outer factors:
+\[
+\boxed{AD_f=q_0'p+r_0',\qquad 0\le r_0'<p.}
+\]
+Define
+\[
+\boxed{
+\beta_N'=\frac{Br_0'-D_fr_N}{p},
+}
+\qquad
+\boxed{
+\beta_D'=\frac{Cr_0'-Ar_D}{p}.
+}
+\]
+The numerators are exact multiples of $p$. Equivalently,
+\[
+\beta_N'=D_fq_N-Bq_0',
+\qquad
+\beta_D'=Aq_D-Cq_0'.
+\]
+Therefore
+\[
+\boxed{r_0'q_N-q_0'r_N=A\beta_N',}
+\qquad
+\boxed{r_0'q_D-q_0'r_D=D_f\beta_D'.}
+\]
+These identities define the alternate cross-factor chart used below.
+
+\section{Cross-Cancelled Relative Carriers}
+Let a terminal compressed Stern--Brocot cell have mediant coefficients
+\[
+u=a+c,\qquad v=b+d,
+\]
+so
+\[
+\boxed{D=vq_N-uq_D.}
+\]
+
+\begin{proposition}[First cross-cancelled difference identity]
+With the definitions of Section~\ref{sec:translated-net},
+\[
+\boxed{
+r_0D=q_0(vr_N-ur_D)+vB\beta_A-uC\beta_D.
+}
+\]
+\end{proposition}
+\begin{proof}
+Multiply $r_0q_N-q_0r_N=B\beta_A$ by $v$, multiply $r_0q_D-q_0r_D=C\beta_D$ by $u$, and subtract. The left side becomes $r_0(vq_N-uq_D)=r_0D$.
+\end{proof}
+
+\subsection{Carrier 1: the field modulus}
+When $r_0\not\equiv0\pmod p$ and $p$ is prime,
+\[
+\boxed{
+D\equiv
+r_0^{-1}\bigl[q_0(vr_N-ur_D)+vB\beta_A-uC\beta_D\bigr]\pmod p.
+}
+\]
+This is the first relative carrier, with $M_1=p$.
+
+\begin{corollary}[Width criterion]
+If
+\[
+D_{\max}-D_{\min}<p,
+\]
+then a known residue $D\bmod p$ leaves at most one compatible integer in the cell interval.
+\end{corollary}
+\begin{proof}
+Two distinct integers with the same residue modulo $p$ differ by at least $p$.
+\end{proof}
+
+\subsection{Carrier 2: the first quotient modulus}
+Reducing the same identity modulo $q_0$ gives
+\[
+r_0D\equiv vB\beta_A-uC\beta_D\pmod{q_0}.
+\]
+Let $g_2=\gcd(r_0,q_0)$. After division by $g_2$,
+\[
+\boxed{M_2=\frac{q_0}{g_2},}
+\]
+and, for $M_2>1$,
+\[
+\boxed{
+D\equiv
+\left(\frac{r_0}{g_2}\right)^{-1}
+\frac{vB\beta_A-uC\beta_D}{g_2}
+\pmod{M_2}.
+}
+\]
+This carrier is relative: the parent quotients no longer appear as independent state variables.
+
+\begin{proposition}[Alternate cross-cancelled difference identity]
+For the outer-factor normalization,
+\[
+\boxed{
+r_0'D=q_0'(vr_N-ur_D)+vA\beta_N'-uD_f\beta_D'.
+}
+\]
+\end{proposition}
+\begin{proof}
+Multiply $r_0'q_N-q_0'r_N=A\beta_N'$ by $v$, multiply $r_0'q_D-q_0'r_D=D_f\beta_D'$ by $u$, and subtract.
+\end{proof}
+
+\subsection{Carrier 3: the alternate quotient modulus}
+Let
+\[
+g_3=\gcd(r_0',q_0'),
+\qquad
+M_3=\frac{q_0'}{g_3}.
+\]
+When $M_3>1$,
+\[
+\boxed{
+D\equiv
+\left(\frac{r_0'}{g_3}\right)^{-1}
+\frac{vA\beta_N'-uD_f\beta_D'}{g_3}
+\pmod{M_3}.
+}
+\]
+
+\section{Typed Degenerate Charts}
+A vanishing quotient is a change of normalization chart, not automatically a loss of information. From the alternate identity, if
+\[
+q_0'=0,
+\]
+then
+\[
+\boxed{r_0'D=vA\beta_N'-uD_f\beta_D'.}
+\]
+Thus if $r_0'\ne0$,
+\[
+\boxed{
+D=\frac{vA\beta_N'-uD_f\beta_D'}{r_0'}.
+}
+\]
+The exact-division chart is accepted only after checking divisibility and the interval condition $D\in[D_{\min},D_{\max}]$.
+
+The alternate normalization therefore dispatches by the raw pair $(q_0',r_0')$:
+\[
+\begin{array}{c|l}
+\toprule
+\text{condition} & \text{compiled information}\\
+\midrule
+q_0'>0,\ M_3>1 & D\equiv R_3\pmod{M_3}\\
+q_0'=0,\ r_0'>0 & D\text{ exactly by integer division}\\
+q_0'=r_0'=0 & \text{typed zero-fiber chart}\\
+q_0'>0,\ M_3=1 & \text{degenerate divisibility chart}\\
+\bottomrule
+\end{array}
+\]
+This distinction is essential because the single label $M_3=1$ conflates structurally different situations.
+
+\section{Bounded Relative-Carrier Depth on Prime-Field Stern--Brocot Cells}
+\label{sec:bounded-depth}
+We now specialize the preceding relative-carrier algebra to the fixed $31/33$ packet over a prime field. This section is algebraic: the conclusions do not depend on the empirical frequencies reported later.
+
+Let
+\[
+\mathcal C=\left[\frac ab,\frac cd\right],
+\qquad bc-ad=1,
+\qquad \frac ab<\frac cd,
+\]
+be a Stern--Brocot cell, with the usual boundary fractions $0/1$ and $1/0$ allowed. Define
+\[
+\boxed{\lambda_{\mathcal C}=\max\{\min(a,c),\min(b,d)\}.}
+\]
+For the fixed packet, $0\le A,B,C,D_f<p$ and hence
+\[
+0\le q_N,q_D\le p-2.
+\]
+Introduce the cell-relative determinant coordinates
+\[
+L=bq_N-aq_D,
+\qquad
+R=cq_D-dq_N.
+\]
+Inside the cell, $L,R\ge0$, and Farey unimodularity gives the inverse relations
+\[
+\boxed{q_N=cL+aR,\qquad q_D=dL+bR.}
+\]
+For the mediant difference $D=(b+d)q_N-(a+c)q_D$, substitution yields
+\[
+\boxed{D=L-R.}
+\]
+Moreover,
+\[
+q_N\ge \min(a,c)(L+R),
+\qquad
+q_D\ge \min(b,d)(L+R),
+\]
+so every non-root cell satisfies
+\[
+\boxed{
+L+R\le \left\lfloor\frac{p-2}{\lambda_{\mathcal C}}\right\rfloor,
+\qquad
+|D|\le \left\lfloor\frac{p-2}{\lambda_{\mathcal C}}\right\rfloor.
+}
+\]
+
+\begin{theorem}[Exact characterization of the $\lambda=1$ cells]
+Every non-root Stern--Brocot cell with $\lambda_{\mathcal C}=1$ belongs to exactly one of the four edge families
+\[
+\boxed{\left[\frac01,\frac1m\right]},\qquad
+\boxed{\left[\frac{m}{m+1},\frac11\right]},\qquad
+\boxed{\left[\frac11,\frac{m+1}{m}\right]},\qquad
+\boxed{\left[\frac m1,\frac10\right]},
+\qquad m\ge1.
+\]
+Thus $\lambda=1$ occurs only on the four one-dimensional fans adjoining $0$, $1$ from the left, $1$ from the right, and $\infty$.
+\end{theorem}
+\begin{proof}
+The condition $\lambda=1$ implies $\min(a,c)\le1$ and $\min(b,d)\le1$, with at least one minimum equal to $1$.
+
+If $a,b,c,d>0$, both minima are at least $1$, hence both are exactly $1$. Thus one of $a,c$ is $1$ and one of $b,d$ is $1$. If $a=b=1$, then $c-d=1$; the condition $\min(b,d)=1$ forces no further restriction and gives $[1/1,(m+1)/m]$. If $c=d=1$, then $b-a=1$, giving $[m/(m+1),1/1]$. The crossed case $a=d=1$ has $bc=2$ and yields only the $m=1$ members already contained in these two families. The remaining positive arrangement $b=c=1$ would force $ad=0$, impossible here.
+
+If $a=0$, Farey adjacency gives $bc=1$, so $b=c=1$ and the cell is $[0/1,1/d]$; excluding the root gives $d\ge1$. If $d=0$, the same argument gives $[a/1,1/0]$ with $a\ge1$. These cases exhaust the possibilities.
+\end{proof}
+
+\begin{theorem}[At most two candidates after the first $p$-carrier]
+Let $\mathcal C$ be any non-root cell. Knowledge of $D\bmod p$ leaves at most two integers compatible with the cell bound. If two survive, they differ by exactly $p$. If $\lambda_{\mathcal C}\ge2$, the first carrier leaves at most one compatible integer.
+\end{theorem}
+\begin{proof}
+Since $\lambda_{\mathcal C}\ge1$,
+\[
+|D|\le p-2,
+\]
+so the public interval $[-(p-2),p-2]$ has width $2p-4<2p$. Three distinct integers in one residue class modulo $p$ would span at least $2p$, hence at most two can occur. If two occur, their nonzero difference is a multiple of $p$ of absolute value less than $2p$, so it is $\pm p$.
+
+If $\lambda_{\mathcal C}\ge2$, then
+\[
+2\left\lfloor\frac{p-2}{\lambda_{\mathcal C}}\right\rfloor<p,
+\]
+so the sharper cell interval has width strictly less than $p$. Therefore a $p$-residue contains at most one compatible integer.
+\end{proof}
+
+\begin{theorem}[Complete second-normalization classification]
+Assume the first shared-factor packet is ordinary, so $B\ne0$ and $C\ne0$. Then $r_0\ne0$, the first $p$-carrier exists, and the second normalization
+\[
+BC=q_0p+r_0,
+\qquad
+r_0D=q_0S+T,
+\]
+with
+\[
+S=vr_N-ur_D,
+\qquad
+T=vB\beta_A-uC\beta_D,
+\]
+has exactly two information-bearing forms:
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+\item if $M_2=q_0/\gcd(q_0,r_0)>1$, it gives the nontrivial congruence $D\bmod M_2$;
+\item if $q_0=0$ or $q_0>0$ with $M_2=1$, it determines $D$ exactly by integer division.
+\end{enumerate}
+The only excluded cases are the typed zero fibers $B=0$ or $C=0$.
+\end{theorem}
+\begin{proof}
+Because $0<B,C<p$ and $p$ is prime, $BC\not\equiv0\pmod p$; hence $r_0\ne0$.
+
+If $q_0=0$, then $BC=r_0>0$ and the cross-cancelled identity reduces to
+\[
+\boxed{D=T/r_0.}
+\]
+
+Now assume $q_0>0$ and put $g=\gcd(q_0,r_0)$. When $M_2=q_0/g>1$, division by $g$ gives the ordinary Carrier-2 congruence already derived above.
+
+If instead $M_2=1$, then $g=q_0$, so $q_0\mid r_0$. Write $r_0=hq_0$. Since $r_0\ne0$, $h\ge1$. The identity
+\[
+hq_0D=q_0S+T
+\]
+forces $q_0\mid T$ and hence
+\[
+\boxed{D=\frac{S+T/q_0}{h}.}
+\]
+Thus the apparently degenerate modulus is an exact-division chart.
+\end{proof}
+
+\begin{theorem}[Two-carrier resolution of ordinary $\lambda=1$ cells]
+Let $\mathcal C$ be a $\lambda_{\mathcal C}=1$ cell for the fixed $31/33$ packet over a prime field, and assume $B,C\ne0$. Then the first $p$-carrier together with the second shared-factor normalization uniquely determines $D$, and therefore determines the next Stern--Brocot branch exactly.
+\end{theorem}
+\begin{proof}
+The first carrier leaves at most two candidates. If one remains, there is nothing to prove. Otherwise write them as $D_1$ and $D_2=D_1\pm p$.
+
+By the preceding theorem, the second normalization either determines $D$ exactly or supplies a nontrivial modulus
+\[
+1<M_2\le q_0\le p-2.
+\]
+In the latter case $\gcd(M_2,p)=1$. If $D_1$ and $D_2$ had the same residue modulo $M_2$, then $M_2\mid(D_2-D_1)=\pm p$, impossible for $1<M_2<p$. Hence Carrier 2 separates the two $p$-separated candidates.
+\end{proof}
+
+\begin{corollary}[Bounded ordinary carrier depth]
+For every non-root Stern--Brocot cell in the ordinary fixed-$31/33$ packet over a prime field,
+\[
+\boxed{\text{relative-carrier depth}\le2.}
+\]
+More precisely,
+\[
+\boxed{\lambda_{\mathcal C}\ge2\Longrightarrow\text{depth }1,}
+\qquad
+\boxed{\lambda_{\mathcal C}=1\Longrightarrow\text{depth }\le2.}
+\]
+The remaining $B=0$ or $C=0$ states are explicit typed translated-net zero fibers rather than generic unresolved cells.
+\end{corollary}
+
+\begin{remark}
+This bounded-depth statement concerns the algebraic relative-carrier compiler once the fixed translated-net packet and its exact QR data are available. It does not by itself supply a complexity theorem for generating that packet on arbitrary large instances, nor does it assert a general discrete-logarithm algorithm.
+\end{remark}
+
+\section{Compiler Pseudocode}
+The compiler operates only on the difference state. Candidate carriers may be generated from any public cross-factor normalization, but are applied only to cells whose current admissible progression still straddles zero.
+
+\begin{lstlisting}[style=pseudo,caption={Relative QR compiler for a Stern--Brocot difference cell.}]
+COMPILE-DIFFERENCE-CELL(Dmin, Dmax, M, R, public_packet):
+    normalize R into [0, M)
+
+    loop:
+        Qmin  = ceil((Dmin - R) / M)
+        Qmax  = floor((Dmax - R) / M)
+
+        if Qmin > Qmax:
+            return INCOMPATIBLE
+
+        Dfirst = R + M*Qmin
+        Dlast  = R + M*Qmax
+        Qcount = Qmax - Qmin + 1
+
+        if Dfirst > 0:
+            return POSITIVE with (M,R,Qmin,Qmax,Qcount)
+        if Dlast < 0:
+            return NEGATIVE with (M,R,Qmin,Qmax,Qcount)
+        if Qcount == 1 and Dfirst == 0:
+            return ZERO
+
+        # Still straddles zero. Synthesize RELATIVE carriers only.
+        candidates = SYNTHESIZE-RELATIVE-CARRIERS(public_packet)
+
+        # Typed charts may return either a congruence or an exact D.
+        ranked = RANK(candidates,
+                      primary   = forces_sign,
+                      secondary = reduction_in_Qcount,
+                      tertiary  = resulting_modulus)
+
+        chosen = first compatible candidate in ranked
+        if no chosen candidate exists:
+            return UNRESOLVED with current state
+
+        if chosen.type == EXACT_VALUE:
+            assert Dmin <= chosen.D <= Dmax
+            return sign(chosen.D)
+
+        # Generalized CRT on D itself.
+        m = chosen.modulus
+        r = chosen.residue mod m
+        g = gcd(M,m)
+        if (r-R) mod g != 0:
+            reject chosen and continue
+
+        a = M/g
+        b = m/g
+        t = inverse(a mod b) * ((r-R)/g) mod b
+        R = (R + M*t) mod lcm(M,m)
+        M = lcm(M,m)
+\end{lstlisting}
+
+For a batch of cells, the outer dispatcher first tests the current zero-straddling predicate and invokes the synthesis routine only for unresolved cells. Thus no new carrier is spent on a sign that has already been determined.
+
+\section{Prime-Order Control Experiment}
+The empirical control used
+\[
+p=4{,}194{,}523,
+\qquad
+n=4{,}197{,}601,
+\]
+with a prime-order elliptic-curve control and a fixed public generator. The public run contained 4,197,595 ordinary phases. For each phase, the fixed $L=64$ packet generated the canonical factors $A,B,C,D_f$ and hence $q_N,q_D$.
+
+At every literal Stern--Brocot cell, the branch difference was
+\[
+D=(b+d)q_N-(a+c)q_D.
+\]
+Repeated unary paths were compressed into Euclidean quotient runs before the relative-carrier refinement experiment.
+
+\begin{table}[ht]
+\centering
+\caption{Summary of the 23-bit public control experiment. Counts involving sign forcing are empirical measurements; the carrier formulas are exact identities.}
+\label{tab:experiment}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X r l@{}}
+\toprule
+\textbf{Stage / statistic} & \textbf{Count} & \textbf{Comment}\\
+\midrule
+Ordinary public phases & 4,197,595 & Complete control run\\
+Literal ambiguous Stern--Brocot cells & 4,121 & Unary mediant representation\\
+Euclidean-run compressed ambiguous cells & 708 & $5.82\times$ compression\\
+Compressed cells genuinely straddling zero & 680 & Input to relative compiler\\
+Cells with $D_{\max}-D_{\min}<p$ & 625 / 680 & $91.91\%$; first carrier leaves $\le1$ compatible integer\\
+Cells requiring refinement after first carrier & 55 & Only these receive later carriers\\
+First-stage overlapping member-occurrences & 36,638,686 & Across the 680 compressed cells\\
+Strict signs forced by first $p$-carrier & 25,792,840 & Approximately $70.40\%$ of first-stage occurrences\\
+Second-stage overlapping member-occurrences & 29,734,543 & Across the 55 surviving cells\\
+Valid nonzero occurrences for Carrier 2 & 29,734,207 & Excludes exact zero / unavailable chart cases\\
+Strict signs forced after Carrier 2 & 29,733,329 & $99.997047\%$ of valid nonzero occurrences\\
+Ordinary nonzero occurrences still ambiguous & 878 & Before alternate Carrier 3\\
+Exact-zero occurrences at second stage & 27 & Kept as equality, not assigned a sign\\
+$q_0=0$ / unavailable Carrier-2 occurrences & 309 & Typed exceptional cases\\
+Targeted occurrences for Carrier 3 & 895 & Survived earlier stages\\
+Strict signs forced by Carrier 3 & 890 / 895 & $99.4413\%$ incremental resolution\\
+Residual occurrences after Carrier 3 & 5 & Degenerate third-carrier charts\\
+Previously surviving cells fully resolved by Carrier 3 & 51 / 55 & Four cells retain at least one residual occurrence\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Interpretation}
+The first carrier is especially effective whenever
+\[
+D_{\max}-D_{\min}<p.
+\]
+This is an exact width criterion, not a statistical approximation. The observed frequency with which compressed cells satisfy the criterion is empirical. On this control, 625 of 680 zero-straddling compressed cells fall into that regime.
+
+Carrier 2 is applied only to the remaining population. Its very high measured forcing rate shows that it contributes substantial arithmetic information beyond the $p$-residue on this control. Carrier 3 is then applied only to the residual targeted states, reducing 895 occurrences to five. Those five motivate the typed degenerate dispatcher above. The exact-division formula is algebraic; resolution of every residual experimental state by that chart should be reported only after a dedicated audit of those five states.
+
+\section{Exact Statements Versus Empirical Observations}
+The following components are exact integer identities or direct consequences of them:
+\begin{itemize}[leftmargin=1.5em]
+\item reduction of a mediant comparison to $D=vX-uY$;
+\item the difference QR state and formulas for $Q_{\min}$, $Q_{\max}$, and $\#Q_D$;
+\item the fixed-sign stopping criterion;
+\item generalized CRT refinement;
+\item collapse of two parent QR rails to a difference rail;
+\item compression of completed repeated Stern--Brocot directions into Euclidean quotients;
+\item the translated-net definitions in Section~\ref{sec:translated-net};
+\item both cross-cancelled identities and their relative carrier formulas;
+\item the exact-division chart for $q_0'=0$, $r_0'\neq0$;
+\item the $\lambda=1$ edge-family characterization and the bounded ordinary carrier-depth theorem of Section~\ref{sec:bounded-depth}.
+\end{itemize}
+
+The following are empirical measurements on the stated control:
+\begin{itemize}[leftmargin=1.5em]
+\item the counts 4,121, 708, and 680;
+\item the $91.91\%$ first-carrier width-resolution frequency;
+\item the $99.997047\%$ Carrier-2 forcing rate;
+\item the reduction of 895 targeted states to five after Carrier 3;
+\item the distribution of residual cells and any extrapolation with field size.
+\end{itemize}
+No universal bounded-depth theorem or general discrete-logarithm result is asserted by these measurements alone.
+
+\section{Scaling and Open Problems}
+The first carrier has modulus $p$, so its deterministic sufficiency on a cell is controlled by
+\[
+\frac{D_{\max}-D_{\min}}{p}.
+\]
+A theorem proving that the relevant difference-cell widths grow more slowly than $p$ would immediately imply eventual one-carrier sign resolution in that regime. The present experiment suggests this as a useful scaling question, but does not prove it.
+
+A second open problem is a complete classification of typed zero and divisibility fibers for every normalization. A third is to characterize independence among cross-factor carrier moduli. Finally, a full complexity statement must account for the public cost of producing the translated-net packet and its cross-factor QR data, separately from the cheap CRT/sign compiler once those values are available.
+
+\section{Conclusion}
+The central transformation of this work is
+\[
+\boxed{
+\begin{aligned}
+\text{absolute parent relations}
+&\longrightarrow D=X-Y\longrightarrow(Q_D,R_D)\\
+&\longrightarrow\text{relative carriers}\longrightarrow\text{CRT}\longrightarrow\sgn(D).
+\end{aligned}}
+\]
+A Stern--Brocot branch is a sign decision on a linear difference. By compiling the difference directly, the method avoids retaining two independent absolute rails and terminates once the compatible arithmetic progression has fixed sign.
+
+The translated-net packet supplies exact cross-factor identities from which relative congruences for $D$ follow. Different normalizations provide different moduli, while degenerate quotient charts may strengthen to exact division. On the reported control, Euclidean compression and successive relative carriers reduce a large ambiguity population to a very small set of typed exceptional cases.
+
+The exact contribution is therefore an algebraic compiler grammar rather than a numerical collision claim: retain the quotient and remainder of the difference itself, refine that difference through relative public carriers, and stop at sign.
+
+\end{document}

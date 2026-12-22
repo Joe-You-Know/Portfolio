@@ -1,0 +1,416 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array,longtable,enumitem,mathtools}
+\usepackage[letterpaper,margin=1.04in,headheight=15pt]{geometry}
+\usepackage{graphicx,xcolor,fancyhdr,microtype}
+\definecolor{ink}{HTML}{162F43}
+\definecolor{accent}{HTML}{006D69}
+\usepackage[colorlinks=true,linkcolor=accent,urlcolor=accent,citecolor=accent,bookmarksnumbered=true]{hyperref}
+\setlength{\emergencystretch}{4em}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\setcounter{tocdepth}{1}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.13}
+\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{accent}CAUSAL MATHEMATICS\quad / \quad \vol}
+\fancyhead[R]{\sffamily\small\color{ink}\shortname}
+\fancyfoot[L]{\small\sffamily Joseph Fredrickson\quad / \quad Integrated edition}
+\fancyfoot[R]{\sffamily\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\opening}[2]{\hypersetup{pdftitle={#1},pdfauthor={Joseph Fredrickson, research compiled with Codex}}\thispagestyle{empty}
+\noindent{\color{accent}\large\sffamily\bfseries CAUSAL MATHEMATICS\hfill PAPER \vol}\par
+\vspace{9mm}\noindent{\color{ink}\sffamily\bfseries\huge #1\par}
+\vspace{3mm}\noindent{\large\color{accent}#2\par}
+\vspace{4mm}\noindent\textbf{Joseph Fredrickson}\quad Original research\par
+\noindent{\small Integrated with Codex \quad 21 December 2026 \quad Private research edition}\par
+\noindent{\color{ink}\rule{\linewidth}{0.7pt}}\par}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+
+
+\def\vol{04}
+\def\shortname{Rotating triangles}
+\begin{document}
+\opening{Primitive Rotating Triangular Algebra}{Full faces, inherited values and competing contact roots}
+\begin{abstract}
+A triangular face can be occupied once and receive many independent contacts. Primitive Rotating Triangular Algebra (PRTA) builds its operations around this distinction. We reconstruct its finite shell construction, separate the counts of occupied faces, contacts and ordered paths, and examine the information needed to reverse each operation. A finite lattice argument extends the regular shell counts recorded in version 0.4. A concave five-face fan shows exactly where a rule for choosing a unique initial contact fails. Its two legitimate starting edges generate different ordered reports from one circular arrangement.
+\end{abstract}
+
+\section{A construction with three rotational families}
+
+The primitive object is a fully occupied equilateral triangular face. Its occurrence has a placement history, three edges, three vertices and a cyclic incidence order. A completed patch has a simple outer boundary, no overlaps or enclosed holes, and six filled sectors around each interior vertex. An operation may attach further information to an existing face without increasing its area. We follow Joseph Fredrickson, \emph{Primitive Rotating Triangular Algebra}, living research manuscript v0.4, 14 November 2026, cited below as [P].
+
+In the reference construction a third-turn about face 1 transports each of the triples $(2,3,4),(5,6,7),\ldots,(35,36,37)$ cyclically. It carries edges, endpoints and contact histories with their faces. The first four triples complete the first shell. Eight more complete the second. The numbers identify placements and acquire no automatic status as carried values.
+
+For a finite patch $C$, let $N_v(C)$ contain every elementary triangular face incident with at least one vertex of $C$. This includes $C$ itself. Set
+\[
+  S_0=\{1\},\qquad S_{j+1}=N_v(S_j),\qquad
+  F_0=S_0,\qquad F_{j+1}=S_{j+1}\setminus S_j .
+\]
+The difference records the new layer while the entire substrate stays occupied. The finite audit of [P, Section 3] gives
+\[
+\begin{array}{c|rrrrr}
+j&0&1&2&3&4\\ \hline
+|S_j|&1&13&37&73&121\\
+|F_j|&1&12&24&36&48\\
+\text{boundary edges}&3&9&15&21&27\\
+\text{interior vertices}&0&3&12&27&48
+\end{array}
+\]
+For any triangulated disk with $f$ faces, $e$ edges, $i$ interior vertices and $b$ boundary edges, double counting and Euler's formula give
+$3f=2e-b$ and $i+b-e+f=1$. Thus $f=2i+b-2$. This identity checks the table without determining its dependence on $j$.
+
+\section{Extending the regular shell count}
+
+[P] leaves the general shell formulas as patterns inferred from finite stages. The following derivation in the regular triangular tiling is an additional argument for this synthesis. It computes the support of a specified operation. Its auxiliary coordinates carry no event histories.
+
+Represent lattice vertices by integer triples with sum one. The three initial vertices are the permutations of $(1,0,0)$. One edge step transfers a unit from one coordinate to another. Write $A_j$ for the vertices of $S_j$. Then
+\[
+ A_j=\{(x,y,z)\in\mathbb Z^3\mid x+y+z=1,\quad
+                -j\le x,y,z\le j+1\}.
+\]
+Indeed, taking every incident triangle adds exactly the one-step neighbors of the old vertices. The bounds follow by induction. Conversely, for $j\ge1$ at most one coordinate can equal $j+1$ and at most one can equal $-j$, by the sum constraint. If both extremes occur, transfer a unit from the maximum to the minimum. If only the upper extreme occurs, decrease it and increase either other coordinate below $j$. If only the lower occurs, increase it and decrease another coordinate above $1-j$. The sum guarantees these choices. Each step reaches the previous bounds. Triples already inside those bounds persist.
+
+Adding $j$ to each coordinate gives three nonnegative integers summing to $3j+1$, each at most $2j+1$. Two simultaneous violations are impossible. Counting the unrestricted triples and subtracting each possible excess gives
+\[
+ |A_j|=\binom{3j+3}{2}-3\binom{j+1}{2}=3(j+1)^2 .
+\]
+For $j\ge1$ consider the convex lattice polygon spanned by $A_{j-1}$. Its sides follow lattice edges because its bounds fix individual coordinates. The three sides at the lower bound have length $j$ each and the three at the upper bound have length $j-1$ each, by varying either remaining coordinate. Zero lengths disappear for $j=1$. Thus its triangulation has $v=3j^2$ vertices, boundary length $b=6j-3$, $e=3v-b-3$ edges and $f=2v-b-2$ faces.
+
+The union of the six incident faces at each of these $v$ vertices is exactly $S_j$. Each adjacent vertex pair shares two incident faces. Each elementary triangle of the polygon contributes a triple intersection. No larger intersection occurs. Inclusion and exclusion now give
+\[
+ |S_j|=6v-2e+f=2v+b+4=1+6j(j+1),\qquad |F_j|=12j .
+\]
+The vertices of $A_{j-1}$ have complete fans. Each vertex in $A_j\setminus A_{j-1}$ lies on an extreme coordinate plane of $A_j$ and hence lacks an outward sector. Thus $i_j=3j^2$. Under the completed-disk condition the incidence identity gives $b_j=6j+3$. These counts concern the regular construction alone.
+
+
+\section{Giving the faces reversible indices}
+The orbit law of 16 November takes the occupied shell as input.
+To keep the frontier \(F_s\) distinct from a cumulative capacity,
+write \(M_s=|S_s|=1+6s(s+1)\). A third-turn fixes no outer
+triangular face. The only face whose center coincides with the
+rotation center is the original one. Thus each outer orbit has
+three members and \(12s\) faces form \(4s\) disjoint orbits.
+If $M_{s-1}<n\le M_s$, write the \emph{full} Euclidean quotient--remainder relation
+\begin{equation}
+ \boxed{n-(M_{s-1}+1)=3j+k,\qquad 0\le j<4s,\quad 0\le k<3.}
+ \label{eq:indexqr}
+\end{equation}
+The quotient $j$ distinguishes one of $4s$ three-face rotational orbits in that shell; the remainder $k$ distinguishes an index position in the selected orbit. These are audit labels for actual two-dimensional occurrences, not a replacement of the underlying geometry by a linear strip. The central occurrence $n=1$ is separately fixed.
+
+\subsection{Four independent authored choices}
+Select one reference triangle $B_{s,o}$ in each actual geometric orbit $o\in\{0,\ldots,4s-1\}$. Let $\mathcal R$ be the rigid one-third-turn incidence-preserving map; $\mathcal R^3$ restores each triangle. An authored indexing grammar chooses:
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item an \emph{orbit permutation} $\pi_s$ of the $4s$ geometric orbit identifiers (cyclic shifts, reversal of orbit order, and general permutations are permitted);
+\item an \emph{origin phase} $\varphi_{s,j}$ for every numbered orbit slot $j$, including any intentionally shifted starting triangle;
+\item a \emph{numbering chirality} $\epsilon_s\in\{+1,-1\}$, giving the forward or opposite successive one-third rotation;
+\item independently for each numerical layer $\mathcal L$, an injection $\sigma_\mathcal L$ from its assigned-value ranks into the completed geometric slots and a bijection $\alpha_\mathcal L$ from its assigned ranks to the desired family values.
+\end{enumerate}
+The fourth choice is deliberately split into \emph{support placement} and \emph{value assignment}: a family may use a value-unassigned occupied triangle without altering the physical shell.
+
+\begin{definition}[Native general index law]
+For $(s,j,k)$ extracted from Eq.~\eqref{eq:indexqr}, retain the quotient and remainder of the turn count:
+\begin{align}
+ t_{s,j,k}&=\varphi_{s,j}+\epsilon_s k=3Q_{s,j,k}+r_{s,j,k},
+ &0\le r_{s,j,k}<3,\\
+ G(s,j,k)&=\boxed{\mathcal R^{\,r_{s,j,k}}B_{s,\pi_s(j)}}.
+ \label{eq:geometrymap}
+\end{align}
+This maps a rank to one actual, fully occupied triangle. Both $Q_{s,j,k}$ and $r_{s,j,k}$ remain valid integer reports. No numerical zero is treated as an empty primitive.
+\end{definition}
+
+The three placements of a selected geometric orbit are explicitly:
+\begin{center}\small
+\begin{tabular}{@{}lccc@{}}\toprule
+Numbering rule & index $k=0$ & index $k=1$ & index $k=2$\\\midrule
+Forward $\epsilon=+1$, $\varphi=0$ & $B$ & $\mathcal R B$ & $\mathcal R^2B$\\
+Opposite $\epsilon=-1$, $\varphi=0$ & $B$ & $\mathcal R^2B$ & $\mathcal R B$\\
+Forward with shift $\varphi=1$ & $\mathcal R B$ & $\mathcal R^2B$ & $B$\\
+Opposite with shift $\varphi=1$ & $\mathcal R B$ & $B$ & $\mathcal R^2B$\\\bottomrule
+\end{tabular}
+\end{center}
+The reverse-index rule is a different \emph{assignment of numbers to unchanged triangles}. It is not a geometric claim that the triangles were reflected, moved, or reconstructed.
+
+\subsection{General orbit shifts and explicit reassignments}
+For a selected orbit-order orientation $d_s\in\{+1,-1\}$ and integer shift $a_s$, form $u_j=j$ when $d_s=+1$ and $u_j=4s-1-j$ when $d_s=-1$. Retain
+\begin{equation}
+ u_j+a_s=(4s)H_{s,j}+o_{s,j},\qquad 0\le o_{s,j}<4s,
+ \qquad \pi_s(j)=o_{s,j}.
+\end{equation}
+This is a useful finite family of orbit permutations, but it does not exhaust them; a user may declare any one-to-one $\pi_s$ outright. Likewise $\varphi_{s,j}$ may vary between different orbit slots. These are legitimate \emph{new authored index laws}, not an assertion of one universally mandated orientation.
+
+\begin{theorem}[Bijection and inverse extraction]
+If $\pi_s$ is a bijection and $\epsilon_s\in\{+1,-1\}$, the shell-indexing law $G(s,j,k)$ is a bijection from the $12s$ index positions to the $12s$ actual frontier faces. Given a face $T$ and the retained grammar, its index is uniquely recovered.
+\end{theorem}
+\begin{proof}
+The $4s$ distinct native rotational orbits are disjoint and cover the whole frontier. The orbit permutation selects each orbit exactly once. Within an orbit, $k=0,1,2$ sends the turn count through all three distinct residues because stepping by either $+1$ or $-1$ permutes the three rotation positions. Consequently all $12s$ target triangles occur exactly once.
+
+For extraction, identify the native orbit $o$ of $T$ and select its unique $j=\pi_s^{-1}(o)$. Relative to the stored representative $B_{s,o}$, let $b\in\{0,1,2\}$ be the observed rotation phase. Retain the quotient--remainder equation
+\[
+ \epsilon_s(b-\varphi_{s,j})=3Q+k,\qquad 0\le k<3.
+\]
+Then $n=M_{s-1}+1+3j+k$ reconstructs the original index. The independent value and support maps are inverted separately. The same construction applies to the central face by the fixed rule $n=1$.
+\end{proof}
+
+
+
+\subsection{Checking opposite traversals}
+Take \(s=2\), \(n=21\). The first available label is 14, so
+\(21-14=3(2)+1\). With forward orbit order and a shift of
+three, \(2+3=8(0)+5\). Select orbit five with zero initial phase.
+Positive chirality sends that slot to phase one. Negative chirality
+gives \(-1=3(-1)+2\), so the physical face moves to phase two.
+Extracting the index there with the negative grammar gives
+\(-2=3(-1)+1\), recovering label 21. Reading the same face
+with the positive grammar instead gives 22. This discrepancy is
+a change in the decoding rule, with no change in occupancy.
+
+For a finite check let \(s\) run from one to four, choose both
+chiralities, each of three constant phase offsets, and each of
+\(4s\) forward orbit shifts. This gives \(24s\) grammars per
+shell, hence 240 tests. Keep other shells at the identity rule.
+Mapping and reversing every label from 1 through 121 gives
+\(240\cdot121=29{,}040\) round trips. The accompanying program
+implements this count and checks every image for collisions.
+It tests the index algebra. The incidence proof above supplies
+the geometric prerequisite.
+\section{Which contacts propagate?}
+
+For $t\in F_j$ and $u\in F_{j+1}$ record their common vertices. The operation $V$ keeps each pair with a nonempty intersection once, including those sharing a whole edge. Define
+\[
+  D_j(u)=\{a\in S_j\mid
+       |\operatorname{Vert}(a)\cap\operatorname{Vert}(u)|=2\}.
+\]
+The operation $E$ keeps the $V$ pairs with $D_j(u)\ne\varnothing$ and retains that anchor set. The anchor can differ from $t$. Shell completion $S$ supplies the full geometry on which both selections operate. The source census [P, Section 5] illustrates how the distinction changes counts.
+\[
+\begin{array}{c|rrr|rr}
+j\to j+1 & V &\text{vertex only}&\text{edge to source}& E &\text{distinct }E\text{ targets}\\ \hline
+0\to1&12&9&3&3&3\\
+1\to2&66&57&9&33&9\\
+2\to3&114&99&15&63&15\\
+3\to4&162&141&21&93&21
+\end{array}
+\]
+Face 2 reaches $15,18,21$ through $V$ and only $15,21$ through $E$. In particular face 12 supplies the edge anchor at 15. An implementation requiring an edge directly from 2 would miss a lawful event.
+
+Reading a word chronologically and keeping the intermediate occurrence gives the following two-step results from 2.
+\[
+\begin{array}{c|rrrr}
+ &VV&VE&EV&EE\\ \hline
+ \text{paths}&11&7&6&4\\
+ \text{distinct terminals}&5&3&5&3
+\end{array}
+\]
+Replacing $VE$ by $EV$ loses one path in the count while gaining two distinct terminals. The observed $VE$ terminal set is a proper subset of the $EV$ set. Rotation carries the example to face 3 with \(V=\{16,19,22\}\)
+and \(E=\{16,22\}\), then to face 4 with \(V=\{14,17,20\}\)
+and \(E=\{14,20\}\). This establishes order dependence for these propagation operations. Multiplication of values on the faces has its own laws.
+
+
+\subsection{Why the anchored and vertex counts differ}
+For each face outside \(S_h\) touching its boundary, let \(e\) count
+old faces sharing a complete edge and \(v\) count those sharing just
+a vertex. Keep each parent separately before counting. An unoccupied
+position proposed by three parents gives three observations about one
+position. Filling the position changes its current status but does not
+erase the observations that preceded the extension.
+
+\begin{theorem}
+For \(h\ge2\) the regular construction gives the following complete
+distribution. The columns count new positions.
+\[
+\begin{array}{c|rrrr}
+(e,v)&(0,2)&(0,3)&(1,3)&(1,4)\\ \hline
+\text{positions}&12&6h-3&12&6h-9
+\end{array}
+\]
+At \(h=1\) the distribution is twelve of type \((0,2)\), three of
+type \((0,3)\), three of type \((1,2)\) and six of type \((1,3)\).
+\end{theorem}
+\begin{proof}
+Every face in \(S_h\) lies in the convex lattice polygon of \(A_h\).
+The polygon has \(3(h+1)^2\) vertices in its triangulation and
+\(6h+3\) boundary edges by the side lengths derived above. Its
+\(2\cdot3(h+1)^2-(6h+3)-2\) elementary faces already equal the
+count of \(S_h\). Thus the polygon is filled. Its six corners have
+two old sectors each. Its \(6h-3\) straight boundary vertices have
+three. At either kind of vertex two exterior sectors are attached
+along the incident boundary edges. The remaining exterior sectors
+touch at that vertex alone. There are two per corner and one per
+straight vertex. Each is counted once, since touching at a second
+vertex would share an edge.
+
+For an exterior face attached along an edge, the old face on that
+edge occurs in the fans of both endpoints. Remove it from both fans
+to count the vertex-only parents. Endpoints with fan sizes \(a,b\)
+therefore give \((1,a+b-2)\). For \(h\ge2\) every side has at least
+two edges. Exactly twelve edges have one corner endpoint, leaving
+\(6h-9\) with neither endpoint at a corner. At \(h=1\) three
+one-edge sides join corner pairs and the other three sides contain
+two edges each. Substitution gives the exceptional row.
+\end{proof}
+
+Summing the columns gives \(12(h+1)\) distinct positions,
+\(6h+3\) edge witnesses and \(42h+15\) vertex-only witnesses.
+Every touching old face is on the frontier because the preceding
+shell already contributed all its incident faces. Hence the total
+\(V\) count is \(48h+18\) for \(h\ge1\). The \(E\) operation
+retains all receipts at an anchored destination, giving
+\(12\cdot4+(6h-9)5=30h+3\) for \(h\ge2\), and \(3\cdot3+6\cdot4=33\)
+at \(h=1\). This explains why an edge-witness count alone fails to
+reproduce the \(E\) column. The single central face is a separate
+base case. The archive's v0.8 typed-absence audit reported the
+histograms through \(h=20\). The proof here uses convexity and the
+regular lattice. It does not extend to a concave boundary.
+
+\section{The contact product and its inverse}
+
+Attach to every host $h\in S_a$ its $b$-step neighborhood. Keep both the union of destinations and the pairs $(h,u)$ that produce it. For this operation the support law observed in [P, Section 6] follows directly. Since incidence with a union is incidence with at least one member, $N_v$ distributes over finite unions. Iterating gives
+\[
+ \bigcup_{h\in S_a}N_v^{\,b}(\{h\})
+ =N_v^{\,b}(S_a)=S_{a+b}.
+\]
+Every host has a congruent neighborhood in the regular tiling, so the pair count is $|S_a||S_b|$. This proof concerns full neighborhoods with no clipping at an external boundary.
+
+The 13-by-13 product has 37 destinations, 24 of them new. The multiplicities $2,3,4,6,7,10,13$ occur respectively at $12,6,6,3,6,3,1$ destinations. Their weighted sum is 169. Exchanging $S_1$ and $S_2$ preserves all 73 destinations and the total of 481 pairs while changing multiplicity at 18 destinations by as much as two. A former orientation shortcut yielded 45 and 85 faces for the two examples and failed a rotation test. [P, Section 9] records the correction to actual host neighborhoods.
+
+Extraction therefore needs the operation type. Peeling $S_2$ back to $S_1$ leaves a remainder of 24 outer occurrences with their interface. For the fully witnessed 13-by-13 product there are zero unaccounted destinations. Inverting a selected $V$ event recovers its recorded source. Given only target 15, the compatible sources are $2,5,9,12$. A valid quotient report retains the alternatives or the evidence selecting one, together with any unextracted contacts needed for reconstruction.
+
+
+\subsection{A reconstruction test for division}
+A division request specifies the forward rule, the operand retained,
+the observed output and the available contact history. For each
+compatible predecessor, replay the rule and subtract witnessed
+receipts by identity with multiplicity. A successful certificate
+must reconstruct the original support and the full multiset of
+receipts when the residual is restored. For \(E\), retain the
+anchor set as well as the common vertex. Otherwise two histories
+using different old edges can pass the same destination test.
+For shell products the residual can contain a missing receipt on
+an already occupied face. Counting only missing faces would certify
+an incomplete history as complete.
+
+As a numerical control, the \(S_2,S_2\) product gives 1,369 receipts
+and 121 occupied faces. The \(S_1,S_3\) and \(S_3,S_1\) products
+each give 949 receipts and the same 121 faces. The visible region
+alone therefore fails to identify even the total number of
+receipts. The ordered product needs more information still, as the
+481-receipt example shows.
+
+\section{Value ownership, circular order and a first contact}
+
+\begin{definition}[Value-bearing occurrence]
+Keep occupancy, owner and received events as separate fields. An
+unassigned value is distinct from a value of zero. A Reference
+records a named source and reads its current owned value when
+resolved. An Echo binds the value at the time of the contact.
+Neither assigns ownership to the receiving occurrence. A Transfer
+moves the owned value. A Join takes a selected ordered family of
+receipts with one common destination and a declared evaluation law.
+The law returns a report. Assigning that report to a destination
+requires a separate rule specifying what happens to an existing owner.
+\end{definition}
+
+At contact $2\to15$ suppose the source owns 3. Doubling before an Echo sends 6. Doubling afterward leaves the snapshot at 3. If ownership subsequently moves, a strict Reference to the old owner becomes unresolved, whereas an earlier Echo survives. Before such a move a live Reference resolves to 6 in either order while the source retains ownership. Transfer moves ownership, making a subsequent doubling at the previous owner undefined. The geometric contact persists throughout. [P, Section 10] tests each action separately on 66 $V$ and 33 $E$ contacts and tests 66 joins with transported order. Each selected transfer starts from fresh state.
+
+With a fixed handedness, follow the destination boundary, recording full-edge receipts at their edges and vertex-only receipts in exterior fan order. Every contact occupies one such position, so traversal defines a unique cyclic successor on the nonempty receipt set. Rotation transports these positions and preserves succession. A first item still requires a root. At 15 the unique edge source 12 gives the traversal
+$12\to2\to5\to9\to12$. With respective values $11,3,5,7$, reversing handedness gives $(11,7,5,3)$ in place of $(11,3,5,7)$. Both sums equal 26. At 17 the cycle through $11,4,7$ lacks an edge root. An initiating event can supply one. Across the three transitions beginning at $S_1,S_2,S_3$, [P, Section 11] reports 108 rotation-consistent $V$ cycles and 45 $E$ cycles, each of the latter with a unique edge root.
+
+
+
+\subsection{What a value operation can consume}
+Write \(O(t)\) for the current owner entry of a face. A strict
+transfer \(s\to t\) requires an occupied owner entry at \(s\) and
+an empty one at \(t\). It clears the first and fills the second in
+one event. Thus the number of owner entries is conserved. The two
+legal geometric destinations 15 and 21 of source 2 cannot both
+receive its one owned value by consecutive strict transfers. The
+first transfer removes the second's prerequisite. A collision at
+the destination also requires a separate operation.
+
+A join of live references to faces 2 and 5 carrying 3 and 5 records
+8. After doubling the value at 2, another evaluation records 11.
+The earlier event retains its own observed sum. Echoes taken before
+the update would still give 8. For an ordered join of the four
+incoming receipts at 15, reversing \((3,5,7,11)\) changes the tuple
+but preserves its sum. A value quotient obtained by splitting that
+sum does not identify a parent. An inverse request must name whether
+it seeks value, contact, support or the original ownership history.
+
+\subsection{Counting oriented contacts}
+On the transition from 13 to 37 faces, the incoming degrees of
+the 24 vertex destinations split as twelve pairs, six triples and
+six quadruples. Their total is \(24+18+24=66\). Restricting to
+the edge-anchored set gives three triples and six quadruples,
+or 33 receipts. Its destinations are
+\(\{14,15,16,20,21,22,29,30,31\}\). Each has one full-edge
+witness. At all other destinations a requirement for an edge root
+would be undefined.
+
+For distinct receipts the reverse of a cycle of length two is a
+cyclic shift. At length at least three reversal exchanges the
+distinct successor and predecessor of each receipt, so no shift
+restores the oriented cycle. This explains the 12 of 24 vertex
+cycles and nine of nine anchored cycles distinguished by reversal.
+For equivariance, a rigid third-turn preserves incidence and
+handedness. Each fan position therefore maps to its corresponding
+position at the rotated destination. Consecutive positions remain
+consecutive. With a transported root this proves the same assertion
+for the resulting linear list. A selector based on the smallest
+printed label has no such guarantee.
+
+\section{A minimal concave fan}
+
+Construct five consecutive sectors at a common vertex using positions $2,3,6,9,12$. The remaining sector opens to the exterior. Filling it at position 1 changes the boundary length from seven to six and completes one interior fan. The new triangle shares edges with both 2 and 3. In the handedness of [P, Section 12] the same cycle gives two pointed traversals,
+\[
+   (3,2,12,9,6),\qquad (2,12,9,6,3).
+\]
+Assigning values in the first order as $(11,3,5,7,13)$ gives sum 39 in either traversal. Forgetting the first contact identifies these reports. A division request attempting to recover the initiating edge needs that lost distinction.
+
+Five supporting faces are necessary. A shortest old edge-contact path between the two supporting neighbors closes through the new triangle to form a simple cycle. In the regular hexagonal face-adjacency graph, a simple cycle has length at least six since each turn has magnitude $60$ degrees and the net turn is a full revolution. At least five faces therefore precede the addition. Three supporting edges would enclose a missing triangle in the original disk, contrary to its topology.
+
+The anchored enumeration in [P] keeps absolute placements and merges only identical occupied regions. For old sizes one through six it reports $3,12,45,168,615,2160$ legal extensions. Of 3,003 events, 2,898 have one edge root and 105 have two, distributed as 15 at size five and 90 at size six. The independent replay begins with one fixed face. At each size
+it visits each distinct occupied set once and tests every exterior
+edge neighbor. An attachment along a connected arc of one or two
+edges preserves the disk. An extra isolated contact at the third
+vertex pinches the boundary and must be rejected. Distinct parent
+sets with identical children remain separate extension events.
+The numbers of parent sets at sizes one through six were
+\(1,3,9,28,90,282\). The replay recovered the stated 3,003 events. The minimality and upper bound follow from geometry independently of the enumeration. A general interface can return the unrooted cycle, all compatible pointed reports, or the one selected by an actual trigger. No single choice of scalar multiplication or division follows from these contact laws.
+
+\section{From named contacts to register histories}
+The PRTA Elf Calculator project supplies an operational test of what a history must retain. Its 48-register machine computes with bounded positive integers. The arithmetic rules admit addition, subtraction, multiplication and exact division subject to validity and range. An instruction reads both operands before writing its destination. A target counts once it has appeared. A final snapshot may therefore erase every trace of a successful intermediate result.
+
+Consider an illustrative fragment with register \(r_1\) already holding 1 and a requested value of 4. Write \(r_2\gets r_1+r_1\), then \(r_3\gets r_2+r_2\), then \(r_3\gets r_1+r_1\). The second event witnesses 4 even though the third overwrites it. If the second instruction writes into \(r_2\) itself, both input edges still point to the first instruction. Connecting them to the new writer would introduce a fictitious cycle.
+
+\begin{proposition}
+For deterministic instructions whose validity depends on the operands and fixed machine rules, retaining the first witness of each achieved target and all its last-writer ancestors preserves those achievements when replayed in order from the same initial state.
+\end{proposition}
+\begin{proof}
+Mark an initial value by its register and every later value by its writing event. For each retained event, its inputs either originate at initialization or have earlier marked writers. No original instruction between such a writer and the read overwrote that register, by definition of the last writer. Deleting instructions cannot insert an intervening write. Induction therefore gives the original inputs, legality and output at every retained event, including the marked witnesses.
+\end{proof}
+This proof assumes that achievement persists and ignores any scoring rule that separately rewards discarded operations. It supplies a sufficient subhistory. A later occurrence may have a cheaper ancestry and another program may achieve several targets with fewer operations. The analogy to the two-root fan is precise only at the level of evidence. The calculator's execution order identifies an actual writer, whereas contact geometry alone can leave two possible roots.
+
+The source for the machine and project status is Joseph Fredrickson, \emph{PRTA Elf Calculator}, GitHub README, file object \texttt{93f801a6a793}. The project reports a strict validator and checked causal pruning. The three-contact construction remains experimental. The preservation argument here gives no optimality or comparative performance guarantee.
+
+\section*{Source record}
+Joseph Fredrickson, \emph{Primitive Rotating Triangular Algebra},
+living manuscript v0.4, 14 November 2026, provides the placement
+and contact data, product controls, irregular extensions and value
+audits. The geometric indexing rule and inverse come from
+\emph{General Index Laws for Primitive Rotating Triangular Algebra},
+v1.0, 16 November 2026, Section 2. The typed observation counts come from the geometric shell study
+in CIM v0.8, file object \texttt{fa7a694afb1d}.
+The program \texttt{check\_shells.py} independently rebuilds the
+incidence histograms through shell 20 and the irregular audit.
+The capacity proof and
+opposite-traversal example make the two descriptions use one
+frontier convention.
+
+\end{document}

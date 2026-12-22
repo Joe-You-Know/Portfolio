@@ -1,0 +1,1653 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+%
+\documentclass[
+  11pt,
+  letterpaper,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+  \setmainfont[]{Noto Serif}
+  \setsansfont[]{Noto Sans}
+  \setmonofont[]{DejaVu Sans Mono}
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{amssymb}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{xurl}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{ragged2e}
+\usepackage{caption}
+\usepackage{etoolbox}
+\setlist{nosep}
+\setlength{\emergencystretch}{3em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small A $p^2$ Quotient-Carrier for Dyadic Gamma Attachment}
+\fancyhead[R]{\small Joseph Fredrickson}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\titleformat{\section}{\Large\bfseries\RaggedRight}{ }{0pt}{}
+\titleformat{\subsection}{\large\bfseries\RaggedRight}{ }{0pt}{}
+\captionsetup{font=small,labelfont=bf}
+\AtBeginEnvironment{longtable}{\small}
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={A p\^{}2 Quotient-Carrier for Dyadic Gamma Attachment on Elliptic-Curve Orbits},
+  pdfauthor={Joseph Fredrickson},
+  colorlinks=true,
+  linkcolor={black},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\title{A \(p^2\) Quotient-Carrier for Dyadic Gamma Attachment on
+Elliptic-Curve Orbits}
+\author{Joseph Fredrickson}
+\date{Working Technical Manuscript - September 5, 2026}
+
+\begin{document}
+\maketitle
+
+{
+\hypersetup{linkcolor=}
+\setcounter{tocdepth}{2}
+\tableofcontents
+}
+\section{Abstract}\label{abstract}
+
+This paper develops a bounded integer carrier for propagating a retained
+multiplicative Gamma state along public dyadic updates of an
+elliptic-curve orbit. The motivating problem is not ordinary point
+halving, which is public in a prime-order group, but attachment and
+propagation of a quotient cell \(q_\Gamma\) associated with the
+scalar-indexed multiplicative lift
+
+\[
+\Gamma_d = K^{2d+1} \pmod p.
+\]
+
+A previously retained midpoint law shows that if \(e\) is the canonical
+group half of \(d\), with \(2e=d+wn\) and \(w=d\bmod 2\), then
+
+\[
+\Gamma_e^2 = K C^w \Gamma_d \pmod p,
+\qquad C=K^{2n}\pmod p.
+\]
+
+When the quotient cell \(q_\Gamma\) is known at a parent and its public
+half, the winding bit is emitted exactly. In an audit over 7,534
+candidate range updates derived from 83 solved controls, the resulting
+range selector produced zero wrong outputs and zero ambiguities. The
+missing step was therefore narrowed to attaching and propagating
+\(q_\Gamma\) from point-native public arithmetic.
+
+The present work connects that Gamma lane to a center-symmetric W-free
+division-polynomial carry. The key construction retains the W-free carry
+modulo \(p^2\) and forms a synchronized Bezout chart across the dyadic
+triple \(h/2,h,2h\). If
+
+\[
+Q_t=b_t p^2+m_t p+r_t,
+\]
+
+and
+
+\[
+r_t=a r_{2t}+s,
+\qquad
+r_{2t}v=1+\mu p,
+\]
+
+then the first omitted \(p\)-adic coefficient satisfies the exact
+congruence
+
+\[
+Q_t v \equiv a+s v+p\tau_W(t,2t) \pmod{p^2},
+\]
+
+with
+
+\[
+\tau_W(t,2t)=a\mu+m_t v \pmod p.
+\]
+
+This produces a two-tap \(p^2\) carrier at adjacent dyadic scales. On
+the complete qday17 control, the pair of adjacent \(\tau_W\)
+coefficients uniquely selected the transported child \(q_\Gamma\) on all
+65,166 nonexceptional states, with zero wrong outputs and zero
+ambiguities. Exact sampled audits on qday18 and qday19 likewise produced
+no failures. The carrier is recursively closed: after one halving, the
+previous left coefficient becomes the next right coefficient, so each
+step requires only one fresh W-free evaluation and one fresh Bezout
+chart. A 32-level recursive audit over 63,968 transitions produced zero
+Gamma-selection failures and zero winding-bit failures.
+
+The same \(p^2\) carrier also attaches the public neighbor \(P-G\) from
+a retained \(q_\Gamma(P)\) and closes the complete bounded-predecessor
+range step. Thus, conditional on one root attachment \(q_\Gamma(P)\),
+the subsequent recursion is finite, bounded, and non-expanding. The
+remaining theorem is now precise: derive a universal algebraic decoder
+from the public root \(p^2\) W-free signature to the initial
+\(q_\Gamma(P)\) cell. Complete qday17 controls show that the root
+\(p^2\) signature is already injective on all regular states, so no
+deeper \(p^3\) carrier is currently required.
+
+\section{1. Purpose and scope}\label{purpose-and-scope}
+
+The ordinary elliptic-curve report
+
+\[
+P=[d]G
+\]
+
+forgets the integer quotients and reduction lanes used by any
+constructive representation of the orbit. Earlier work on
+quotient-remainder carriers, W-free division-polynomial identities, and
+midpoint scaling motivated retaining selected integer lift information
+rather than treating all modularly equal states as constructively
+identical {[}1-4{]}.
+
+This paper isolates one narrow problem:
+
+\begin{quote}
+Given a public point \(P=[d]G\) and a bounded multiplicative Gamma
+quotient cell attached to one orbit state, can that Gamma state be
+transported through public halving, neighbor translation, and
+bounded-predecessor recursion using a finite quotient-remainder carrier
+whose width does not grow with recursion depth?
+\end{quote}
+
+The answer developed here is yes, conditional on the initial/root Gamma
+attachment. The paper also quantifies the public arithmetic required to
+build a root attachment signature and shows that, on the complete qday17
+control, that root signature is already injective before any deeper
+refinement.
+
+The following boundaries are essential.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  The paper does not claim a solved discrete logarithm for secp256k1.
+\item
+  The paper does not claim that the initial map from the public root
+  signature to \(q_\Gamma(P)\) has been algebraically decoded.
+\item
+  Computational audits validate implementations and expose finite-state
+  behavior; they are not substitutes for algebraic proofs of the exact
+  identities.
+\item
+  The current construction deliberately stops at \(p^2\). A \(p^3\) lift
+  is reserved only for an observed collision that cannot be resolved at
+  \(p^2\).
+\end{enumerate}
+
+\section{2. Curve, midpoint, and Gamma
+notation}\label{curve-midpoint-and-gamma-notation}
+
+Let
+
+\[
+E/\mathbf F_p: y^2=x^3+7
+\]
+
+be a short-Weierstrass curve with a distinguished generator \(G\) of odd
+prime order \(n\). The secp256k1 case has cofactor one and odd prime
+subgroup order, as do the principal qday controls used here.
+
+Define
+
+\[
+\nu=\frac{n-1}{2},
+\qquad
+C_E=[\nu]G.
+\]
+
+Then
+
+\[
+[2]C_E=-G.
+\]
+
+To avoid confusing this curve midpoint point with the multiplicative
+Gamma constant below, the elliptic midpoint is denoted \(C_E\)
+throughout.
+
+Let \(K\in\mathbf F_p^\times\) be the retained multiplicative seed and
+define
+
+\[
+\Gamma_d=K^{2d+1}\pmod p,
+\]
+
+\[
+a=K^2\pmod p,
+\]
+
+and
+
+\[
+C_\Gamma=K^{2n}\pmod p.
+\]
+
+The Gamma quotient cell is defined by the canonical integer recurrence
+
+\[
+a\Gamma_d=q_\Gamma(d)p+\Gamma_{d+1},
+\]
+
+where all field residues are lifted canonically to integers in
+\([0,p-1]\) before the quotient is retained.
+
+\section{3. Exact midpoint emission from retained Gamma quotient
+cells}\label{exact-midpoint-emission-from-retained-gamma-quotient-cells}
+
+Let \(P=[d]G\), and let its canonical public half be
+
+\[
+H=[2^{-1}]P=[e]G.
+\]
+
+Because \(n\) is odd, there is a unique \(e\in\{0,\ldots,n-1\}\)
+satisfying
+
+\[
+2e=d+wn,
+\]
+
+where
+
+\[
+w=d\bmod 2.
+\]
+
+The retained Gamma midpoint law is
+
+\[
+\boxed{\Gamma_e^2=K C_\Gamma^w\Gamma_d\pmod p.}
+\]
+
+The same bit has a geometric interpretation. Since
+
+\[
+e=\frac{d+wn}{2},
+\]
+
+we have
+
+\[
+w=\mathbf 1[e>\nu].
+\]
+
+Thus the Gamma winding is exactly the side of the midpoint seam occupied
+by the canonical public half.
+
+For a candidate predecessor update \(\eta\in\{0,1\}\), define
+
+\[
+X_\eta=P-[\eta]G
+\]
+
+and
+
+\[
+H_\eta=[2^{-1}]X_\eta.
+\]
+
+Then
+
+\[
+X_\eta=[d-\eta]G,
+\]
+
+and the candidate carry is
+
+\[
+\kappa_\eta=(d-\eta)\bmod 2.
+\]
+
+The Gamma midpoint emitter applied to the two retained quotient cells
+satisfies
+
+\[
+\boxed{\kappa_\eta=\operatorname{Emit}\bigl(q_\Gamma(X_\eta),q_\Gamma(H_\eta)\bigr).}
+\]
+
+Hence the valid bounded predecessor is the unique update with zero
+carry:
+
+\[
+\boxed{
+\eta_{\mathrm{valid}}
+=
+\operatorname{Unique}
+\left\{
+\eta:\operatorname{Emit}\bigl(q_\Gamma(X_\eta),q_\Gamma(H_\eta)\bigr)=0
+\right\}.
+}
+\]
+
+A direct audit over 7,534 candidate updates produced
+
+\[
+\boxed{0\text{ wrong outputs},\qquad0\text{ ambiguities}.}
+\]
+
+This closes the range decision once the two required Gamma quotient
+cells have been attached.
+
+\section{4. Why terminal J1 coordinates were
+insufficient}\label{why-terminal-j1-coordinates-were-insufficient}
+
+A reconstructed point-native packet \(J_1\) was previously built from
+synchronized W-free reciprocal coarsening, center D/E quotient cells,
+first renormalization carries, and one public-half refinement. On
+complete qday17, \(J_1\) is injective on all 65,172 nonzero group states
+and therefore parity-pure {[}5{]}.
+
+However, direct terminal-coordinate searches do not recover the range
+bit in a simple way. Relative tests between
+
+\[
+J_1(P)
+\quad\text{and}\quad
+J_1(P-G)
+\]
+
+using differences, inequalities, parity, XORs, and an affine GF(2) span
+of 182 features did not close. The best individual feature reached only
+approximately 54.4\% accuracy, and the full affine GF(2) system was
+inconsistent.
+
+This negative result is important. It suggests that \(J_1\) derives its
+strength from joined quotient ancestry rather than from a single
+terminal coordinate or low-complexity Boolean readout.
+
+\section{5. Center channels and the quartic root
+law}\label{center-channels-and-the-quartic-root-law}
+
+The center geometry gives a direct interpretation of the public-half
+refinement.
+
+Let
+
+\[
+H=[2^{-1}]P.
+\]
+
+Then
+
+\[
+\boxed{[2](C_E+H)=P-G}
+\]
+
+and
+
+\[
+\boxed{[2](C_E-H)=-(P+G).}
+\]
+
+Thus the two center channels of the public half are not unrelated
+auxiliary points. They are exact square roots of the immediate
+neighboring points \(P-G\) and \(-(P+G)\).
+
+Let \(R=(z,y)\) satisfy
+
+\[
+[2]R=S=(X,Y).
+\]
+
+On \(y^2=x^3+7\), the doubling \(x\)-projection yields
+
+\[
+X=\frac{z^4-56z}{4(z^3+7)}.
+\]
+
+Therefore \(z\) satisfies the quartic
+
+\[
+\boxed{z^4-4Xz^3-56z-28X\equiv0\pmod p.}
+\]
+
+For odd-order cofactor-one groups, this quartic has exactly one field
+root for a nonidentity target \(S\). Indeed, multiplication by two is
+bijective, so \(S\) has one rational half \(R\) and \(-S\) has half
+\(-R\), and these halves share the same \(x\)-coordinate. A hypothetical
+non-rational field-\(x\) root would force a nontrivial 2-torsion
+contradiction under Frobenius.
+
+The target ordinate further orients the root without a modular square
+root. From the doubling ordinate formula,
+
+\[
+2yY=z^3-3Xz^2-14,
+\]
+
+hence
+
+\[
+\boxed{
+y=\frac{z^3-3Xz^2-14}{2Y}\pmod p.
+}
+\]
+
+This makes the future D/E packet an exact public quotient cell of a
+uniquely determined center root.
+
+\section{6. Quotient-remainder D/E root
+predicate}\label{quotient-remainder-de-root-predicate}
+
+Let a fixed public D/E anchor be
+
+\[
+T=(U,V),
+\]
+
+with
+
+\[
+v_0=G_y,
+\qquad
+\eta=v_0V\pmod p,
+\qquad
+J=v_0y\pmod p.
+\]
+
+For a declared cell width
+
+\[
+W=\left\lceil\frac{2p-1}{16}\right\rceil,
+\qquad
+B=p-1,
+\]
+
+define
+
+\[
+U-z+B=q_DW+r_D,
+\]
+
+\[
+\eta-J+B=q_EW+r_E,
+\]
+
+with
+
+\[
+0\le r_D,r_E<W.
+\]
+
+Writing
+
+\[
+A_D=U+B-q_DW,
+\qquad
+A_E=\eta+B-q_EW,
+\]
+
+we have
+
+\[
+z=A_D-r_D,
+\qquad
+J=A_E-r_E.
+\]
+
+Substituting into the doubling quartic gives an exact remainder
+polynomial
+
+\[
+\begin{aligned}
+\Phi_{X,A}(r)={}&r^4+4(X-A)r^3+6A(A-2X)r^2\\
+&+(-4A^3+12XA^2+56)r\\
+&+A^4-4XA^3-56A-28X.
+\end{aligned}
+\]
+
+Thus
+
+\[
+\boxed{\Phi_{X,A_D}(r_D)\equiv0\pmod p.}
+\]
+
+The E-lane gives
+
+\[
+\boxed{
+(A_E-r_E)^2
+-v_0^2\bigl((A_D-r_D)^3+7\bigr)
+\equiv0\pmod p.
+}
+\]
+
+Retained renormalization carries further restrict the admissible
+intervals. If
+
+\[
+c_D=\left\lfloor\frac{r_D+t_D}{W}\right\rfloor,
+\]
+
+then
+
+\[
+c_DW\le r_D+t_D<(c_D+1)W,
+\]
+
+and similarly for \(r_E\).
+
+Eliminating \(r_E\) does not reduce the intrinsic degree: the resultant
+is the D-remainder quartic squared, up to the expected nonzero factor.
+But because the quartic root is unique in the field, the two-remainder
+existential search collapses to a direct public construction. Exhaustive
+qday17, qday18, and qday19 tests produced zero failures in the quartic
+identity, ordinate reconstruction, carry intervals, and center-root
+relation.
+
+\section{7. Center Gamma identities}\label{center-gamma-identities}
+
+The same center pair has a multiplicative Gamma relation.
+
+Let
+
+\[
+r_+=(\nu+h)\bmod n,
+\qquad
+r_-=(\nu-h)\bmod n,
+\]
+
+where \(H=[h]G\), and let
+
+\[
+w=\mathbf 1[h>\nu].
+\]
+
+Direct exponent arithmetic yields
+
+\[
+\Gamma_{r_+}=K^{n-1}C_\Gamma^{-w}\Gamma_h,
+\]
+
+\[
+\Gamma_{r_-}=K^{n+1}C_\Gamma^w\Gamma_h^{-1}.
+\]
+
+Therefore
+
+\[
+\boxed{\Gamma_{r_+}\Gamma_{r_-}=C_\Gamma.}
+\]
+
+These are the multiplicative counterparts of the two elliptic center
+channels \(C_E\pm H\).
+
+Retaining canonical integer representatives produces bounded quotient
+lifts. If
+
+\[
+A=[K^{n-1}]_p,
+\qquad
+B=[K^{n+1}]_p,
+\]
+
+then
+
+\[
+A\Gamma_h=C_\Gamma^w\Gamma_{r_+}+u p,
+\]
+
+and an analogous inverse-centered relation defines a second signed
+quotient \(v\). Because all canonical residues are less than \(p\),
+these signed quotient lifts have magnitude less than \(p\) and hence
+occupy a constant number of \(W\)-bands.
+
+Direct comparison with ordinary affine addition carries did not produce
+a phasewise identity. Complete-control tests ruled out simple equalities
+between Gamma center carries and elliptic affine center-translation
+carries. Low-degree coordinate-polynomial fits likewise failed. This is
+consistent with the fact that the Gamma progression carries nontrivial
+orbit monodromy \(C_\Gamma\) and therefore cannot be represented by a
+low-degree single-valued rational function on the \(n\)-cycle.
+
+\section{8. Center-symmetric W-free
+carry}\label{center-symmetric-w-free-carry}
+
+The more promising bridge arises from the W-free division-polynomial
+rhombus itself.
+
+Let
+
+\[
+A(P)=D\psi_n(P)
+\]
+
+be the retained division-polynomial derivative amplitude. For public
+points \(P,T\), the W-free rhombus produces an exact integer divisible
+by \(p\), and the retained quotient is denoted
+
+\[
+q_W(P,T).
+\]
+
+The center-symmetric choice
+
+\[
+Q_h:=q_W(C_E,[h]G)
+\]
+
+is particularly natural because the shifted amplitudes in the rhombus
+are exactly those at
+
+\[
+C_E+[h]G
+\quad\text{and}\quad
+C_E-[h]G,
+\]
+
+the same center pair appearing in the Gamma product identity.
+
+The raw W-free carry is larger than one field word but remains bounded.
+Write its canonical base-\(p\) expansion as
+
+\[
+\boxed{Q_h=b_hp^2+m_hp+r_h,}
+\]
+
+with
+
+\[
+0\le r_h,m_h<p,
+\qquad
+0\le b_h<2p.
+\]
+
+The previous quotient-only audit discarded the low residue \(r_h\) and
+retained only bounded cells of the higher digits \(b_h,m_h\) at
+\(h/2,h,2h\). These higher quotient cells, supplemented by two
+reciprocal charts on the middle digits, resolved all 65,166
+nonexceptional qday17 Gamma child fibers, with zero wrong outputs and
+zero ambiguities. Exact sampled audits on qday18 and qday19 likewise
+produced no failures.
+
+However, the quotient-only packet was not globally identical to
+\(q_\Gamma\) and did not uniquely determine the bounded Gamma center
+cocycle. This is desirable: it behaves as a compatibility carrier inside
+a finite Gamma transition fiber rather than as a disguised scalar atlas.
+
+\section{\texorpdfstring{9. Exact \(p^2\) Bezout
+lift}{9. Exact p\^{}2 Bezout lift}}\label{exact-p2-bezout-lift}
+
+The quotient-only result suggests retaining one more exact p-adic layer,
+but no more.
+
+For synchronized phases \(t\) and \(2t\), write
+
+\[
+Q_t=b_tp^2+m_tp+r_t,
+\]
+
+\[
+Q_{2t}=b_{2t}p^2+m_{2t}p+r_{2t}.
+\]
+
+Perform the exact Euclidean division
+
+\[
+r_t=a r_{2t}+s,
+\qquad
+0\le s<r_{2t},
+\]
+
+and the Bezout closure
+
+\[
+\boxed{r_{2t}v=1+\mu p.}
+\]
+
+Since \(r_{2t},v<p\), the product is below \(p^2\) and therefore
+
+\[
+0\le\mu<p.
+\]
+
+Now reduce \(Q_t\) only modulo \(p^2\):
+
+\[
+Q_t\equiv m_tp+r_t\pmod{p^2}.
+\]
+
+Multiplying by \(v\) and substituting the reciprocal relation gives
+
+\[
+\boxed{
+Q_t v
+\equiv
+a+s v+p\tau_W(t,2t)
+\pmod{p^2},
+}
+\]
+
+where the exact second coefficient is
+
+\[
+\boxed{
+\tau_W(t,2t)=a\mu+m_t v\pmod p.
+}
+\]
+
+If desired, retain one final integer quotient
+
+\[
+a\mu+m_tv=\kappa p+\tau_W.
+\]
+
+Thus a full \(p^2\) edge can be represented by
+
+\[
+\boxed{
+\mathcal E(t,2t)=(a,s,v,\mu,\tau_W,\kappa).
+}
+\]
+
+The crucial point is that \(b_t\), the coefficient associated with the
+next \(p^3\) layer, drops out completely. The first useful omitted
+p-adic digit is therefore already closed at \(p^2\).
+
+\section{10. Dyadic Gamma transition
+congruence}\label{dyadic-gamma-transition-congruence}
+
+The Gamma system has a directly analogous two-level p-adic lift.
+
+Let
+
+\[
+e=[2^{-1}]h,
+\qquad
+r=2h\bmod n.
+\]
+
+Define the two winding bits
+
+\[
+\epsilon=h\bmod2,
+\qquad
+\omega=\mathbf1[h>\nu],
+\]
+
+and canonical multipliers
+
+\[
+M_b=[KC_\Gamma^b]_p.
+\]
+
+Retain the exact signed quotient differences
+
+\[
+\boxed{
+\Gamma_e^2=M_\epsilon\Gamma_h+\delta_-p,
+}
+\]
+
+\[
+\boxed{
+\Gamma_h^2=M_\omega\Gamma_r+\delta_+p,
+}
+\]
+
+with
+
+\[
+|\delta_-|,|\delta_+|<p.
+\]
+
+Eliminating the middle state \(\Gamma_h\) gives
+
+\[
+\Gamma_e^4-M_\epsilon^2M_\omega\Gamma_r
+=
+p\left(2\delta_-\Gamma_e^2+M_\epsilon^2\delta_+\right)
+-\delta_-^2p^2.
+\]
+
+Therefore
+
+\[
+\boxed{
+\Gamma_e^4-M_\epsilon^2M_\omega\Gamma_r
+\equiv
+p\tau_\Gamma(h)
+\pmod{p^2},
+}
+\]
+
+where
+
+\[
+\boxed{
+\tau_\Gamma(h)
+\equiv
+2\delta_-\Gamma_e^2+M_\epsilon^2\delta_+
+\pmod p.
+}
+\]
+
+No simple linear or quadratic polynomial relation between
+\(\tau_\Gamma\) and the W-free higher quotient digits was found on
+qday17. The bridge therefore appears to be a finite compatibility
+relation between two exact p-adic transition systems rather than a
+componentwise equality.
+
+\section{\texorpdfstring{11. The \(p^2\) compatibility
+carrier}{11. The p\^{}2 compatibility carrier}}\label{the-p2-compatibility-carrier}
+
+For the dyadic triple
+
+\[
+e=[2^{-1}]h,
+\qquad h,
+\qquad r=2h\bmod n,
+\]
+
+define
+
+\[
+\tau_{W,\mathrm{left}}:=\tau_W(e,h),
+\qquad
+\tau_{W,\mathrm{right}}:=\tau_W(h,r).
+\]
+
+The compact public carrier is
+
+\[
+\boxed{\mathcal T_h=(\tau_{W,\mathrm{left}},\tau_{W,\mathrm{right}}).}
+\]
+
+On complete qday17, the exact pair formed 65,165 classes over 65,166
+nonexceptional states, only one global collision. Yet when intersected
+with the small Gamma child fiber transported from the parent
+\(q_\Gamma\), it resolved every state:
+
+\[
+\boxed{65{,}166/65{,}166}
+\]
+
+with
+
+\[
+\boxed{0\text{ wrong},\qquad0\text{ ambiguous}.}
+\]
+
+Exact sampled candidate-fiber audits produced
+
+\[
+298/298
+\]
+
+correct nonexceptional resolutions on qday18 and
+
+\[
+298/298
+\]
+
+on qday19, again with no wrong outputs or ambiguities.
+
+This is stronger than the previous quotient-only packet. It also
+provides a natural reason not to introduce \(p^3\): the \(p^2\) lift
+already closes the observed Gamma child fiber.
+
+\section{12. Recursive shift-register
+closure}\label{recursive-shift-register-closure}
+
+The \(p^2\) carrier has a particularly simple recursion.
+
+Let
+
+\[
+P_j=[h_j]G,
+\qquad
+h_{j+1}=2^{-1}h_j\pmod n.
+\]
+
+Define
+
+\[
+\theta_j=\tau_W(h_j,2h_j).
+\]
+
+Then the carrier at level \(j\) is
+
+\[
+\boxed{\mathcal T_j=(\theta_{j+1},\theta_j).}
+\]
+
+After one public halving,
+
+\[
+\boxed{\mathcal T_{j+1}=(\theta_{j+2},\theta_{j+1}).}
+\]
+
+Thus the old left coefficient becomes the new right coefficient exactly.
+Only one fresh coefficient must be constructed per level.
+
+Equivalently, retain one exact edge
+
+\[
+\boxed{
+\mathcal E_j=
+\operatorname{Chart}_{p^2}(Q_{j+1},Q_j).
+}
+\]
+
+This edge decodes \(Q_{j+1}\bmod p^2\) exactly. The next edge requires
+only one new outer value \(Q_{j+2}\bmod p^2\). Therefore the operational
+recursive state may be written
+
+\[
+\boxed{
+\mathfrak C_j=(q_{\Gamma,j},\mathcal E_j).
+}
+\]
+
+A direct qday17 edge-decoding audit produced zero edge reconstruction
+failures and zero Gamma-selection failures on all 65,166 regular
+transitions.
+
+A 32-level recursive audit over 2,000 spread starting states produced
+63,968 transitions with
+
+\[
+\boxed{0\text{ Gamma selection failures}}
+\]
+
+and
+
+\[
+\boxed{0\text{ winding-bit failures}.}
+\]
+
+\section[13. Neighbor attachment and the complete bounded-predecessor step]{13. Neighbor attachment and the complete\\bounded-predecessor step}\label{neighbor-attachment-and-the-complete-bounded-predecessor-step}
+
+The bounded range recursion uses the two candidates
+
+\[
+X_0=P,
+\qquad
+X_1=P-G.
+\]
+
+A potential obstruction would be a need to reattach an absolute Gamma
+root at \(P-G\). This does not occur.
+
+Since
+
+\[
+\Gamma_{d-1}=a^{-1}\Gamma_d\pmod p,
+\]
+
+a retained \(q_\Gamma(P)\) gives a finite candidate set for
+\(q_\Gamma(P-G)\). The public \(p^2\) edge at \(P-G\) selects the
+correct candidate. On complete qday17, the single exact \(\tau_W(P-G)\)
+coefficient resolved
+
+\[
+\boxed{65{,}168/65{,}168}
+\]
+
+nonexceptional states, with zero wrong outputs and zero ambiguities.
+
+The full bounded-predecessor step is therefore:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Start from \((P,q_\Gamma(P),\mathcal E(P))\).
+\item
+  Form \(X_0=P\) and \(X_1=P-G\).
+\item
+  Attach \(q_\Gamma(X_1)\) through the finite \(-G\) Gamma transport
+  plus the public \(p^2\) edge at \(X_1\).
+\item
+  Form \(H_\eta=[2^{-1}]X_\eta\) for \(\eta\in\{0,1\}\).
+\item
+  Construct one fresh \(p^2\) edge for each \(H_\eta\).
+\item
+  Select \(q_\Gamma(H_\eta)\) using the adjacent pair of \(\tau_W\)
+  coefficients.
+\item
+  Emit \(\kappa_\eta\) from \(q_\Gamma(X_\eta),q_\Gamma(H_\eta)\).
+\item
+  Keep the unique candidate with \(\kappa_\eta=0\).
+\end{enumerate}
+
+The complete joined qday17 audit resolved 65,164 nonexceptional range
+states with
+
+\[
+\boxed{0\text{ wrong selectors},\quad0\text{ ambiguous selectors},\quad0\text{ wrong children}.}
+\]
+
+The omitted states were known W-free exceptional configurations and did
+not produce false results.
+
+\section{14. Root attachment signature and operation-count
+law}\label{root-attachment-signature-and-operation-count-law}
+
+Once the recursive carrier is closed, only the initial/root attachment
+remains.
+
+Let
+
+\[
+P_0=P,
+\qquad
+P_{-1}=[2]P,
+\qquad
+P_j=[2^{-j}]P\quad(j\ge1),
+\]
+
+and
+
+\[
+Q_j=q_W(C_E,P_j).
+\]
+
+Define adjacent root edges
+
+\[
+\mathcal E_j=
+\operatorname{Chart}_{p^2}(Q_{j+1},Q_j).
+\]
+
+At root depth \(r\), define the public signature
+
+\[
+\boxed{
+\Sigma_r(P)=
+(\mathcal E_{-1},\mathcal E_0,\ldots,\mathcal E_r).
+}
+\]
+
+For a declared scalar domain \(I\), define the Gamma root fiber
+
+\[
+\boxed{
+\mathscr F_r(P;I)
+=
+\left\{
+q_\Gamma(d):
+d\in I,
+\ \Sigma_r([d]G)=\Sigma_r(P)
+\right\}.
+}
+\]
+
+The attachment depth is
+
+\[
+\boxed{
+\rho_\Gamma(P;I)
+=
+\min\{r\ge0:|\mathscr F_r(P;I)|=1\}.
+}
+\]
+
+This is an exact stopping law even though a universal algebraic method
+for evaluating the fiber cardinality without an orbit atlas remains
+open.
+
+The public arithmetic cost is simple. The seed signature \(\Sigma_0\)
+requires only
+
+\[
+Q_1,\quad Q_0,\quad Q_{-1},
+\]
+
+so
+
+\[
+\boxed{N_{q_W}(r)=3+r.}
+\]
+
+It requires
+
+\[
+\boxed{N_{\mathrm{Bezout}}(r)=2+r}
+\]
+
+reciprocal charts,
+
+\[
+\boxed{N_{\mathrm{half}}(r)=1+r}
+\]
+
+public halvings, and one initial doubling.
+
+Thus
+
+\[
+\boxed{
+\operatorname{Cost}_{\Gamma\text{-root}}(r)
+=(3+r)W_F+(2+r)I+(1+r)H+D+C_{\mathrm{decode}},
+}
+\]
+
+where \(W_F\) denotes one center W-free evaluation, \(I\) one reciprocal
+inversion, \(H\) one public half, and \(D\) one public doubling.
+
+Every additional refinement costs exactly
+
+\[
+\boxed{1\,W_F+1\,I+1\,H.}
+\]
+
+There is no branching factor.
+
+On complete qday17, the full root \(p^2\) Bezout signature is already
+injective on all 65,166 regular states. Hence the public fingerprint
+separation depth is
+
+\[
+\boxed{\rho_\Gamma=0}
+\]
+
+for that control. This does not yet provide the algebraic decoder, but
+it demonstrates that no additional \(p^2\) levels are required to
+separate the root phases on qday17.
+
+\section{15. Puzzle-140 public probe}\label{puzzle-140-public-probe}
+
+The same public \(p^2\) carrier can be constructed on the secp256k1
+Puzzle-140 target without knowing the scalar.
+
+For the public point \(P\), the root adjacent p-adic coefficients were
+computed as
+
+\[
+\resizebox{0.94\linewidth}{!}{$\displaystyle
+\tau_-=8389076884972718966670195533878240275111255742012043550920173771698279125745
+$}.
+\]
+
+\[
+\resizebox{0.94\linewidth}{!}{$\displaystyle
+\tau_+=15805857711507042929295986187484075909650333231905747289189379786064133056665
+$}.
+\]
+
+The exact shift law is already visible on the two public candidate
+halves. For
+
+\[
+Q_0=[2^{-1}]P,
+\]
+
+one obtains
+
+\[
+\tau_{\mathrm{right}}(Q_0)=\tau_{\mathrm{left}}(P).
+\]
+
+For
+
+\[
+X_1=P-G,
+\qquad
+Q_1=[2^{-1}](P-G),
+\]
+
+the analogous identity
+
+\[
+\tau_{\mathrm{right}}(Q_1)=\tau_{\mathrm{left}}(X_1)
+\]
+
+also holds exactly.
+
+Thus the recursive public \(p^2\) machinery is already operational on
+the actual Puzzle-140 point. The missing quantity is specifically the
+first \(q_\Gamma(P)\) cell.
+
+\section{16. Computational validation
+summary}\label{computational-validation-summary}
+
+The table below separates exact identities from finite computational
+audits.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2727}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3636}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3636}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Test
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Scope
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Result
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Gamma range discriminator & 7,534 candidate updates & 0 wrong, 0
+ambiguous \\
+Relative terminal \(J_1\) simple-feature test & 798 sampled pairs & best
+about 54.4\%; affine GF(2) inconsistent \\
+Center / quartic / ordinate identities & qday17-19 complete applicable
+controls & 0 identity failures \\
+Future minus D/E pair after current D/E & 458,316 total control states &
+0 wrong, 0 ambiguous \\
+Quotient-only center W-free bridge & qday17 complete & 65,166/65,166
+resolved \\
+Exact \(p^2\) \(\tau\) pair & qday17 complete & 65,166/65,166
+resolved \\
+Exact \(p^2\) \(\tau\) pair & qday18 sample & 298/298 resolved \\
+Exact \(p^2\) \(\tau\) pair & qday19 sample & 298/298 resolved \\
+Single-edge recursive closure & qday17 complete & 65,166/65,166
+transitions \\
+32-level rolling carrier & 63,968 transitions & 0 Gamma / bit
+failures \\
+Neighbor \(P-G\) attachment & qday17 complete applicable & 65,168/65,168
+resolved \\
+Full bounded range step & qday17 complete applicable & 65,164/65,164
+resolved \\
+Root \(p^2\) Bezout signature & qday17 regular states & injective on
+65,166/65,166 \\
+\end{longtable}
+
+The qday18 and qday19 \(p^2\) bridge results are exact sampled
+candidate-fiber tests rather than exhaustive full-orbit W-free scans.
+They should therefore be interpreted as cross-curve validation, not as
+complete enumeration theorems.
+
+\section{17. Implementation cost and inversion
+caching}\label{implementation-cost-and-inversion-caching}
+
+A center W-free evaluation
+
+\[
+q_W(C_E,Q)
+\]
+
+uses derivative amplitudes at
+
+\[
+C_E,\quad Q,\quad C_E+Q,\quad C_E-Q.
+\]
+
+For the three root values \(Q_1,Q_0,Q_{-1}\), the center amplitude is
+shared, so at most ten distinct division-polynomial derivative
+amplitudes are required.
+
+The original recursive derivative evaluator repeatedly inverted the same
+dual denominator associated with
+
+\[
+\psi_2=2y
+\]
+
+inside each even division-polynomial recursion. That inverse is fixed
+for the entire amplitude evaluation. Caching it once reduces the modular
+inversion count from roughly one inversion per even recurrence
+occurrence to one field inversion per amplitude, without changing the
+recurrence algebra. Since all amplitude points are known in advance,
+batch inversion can reduce the denominator inversion layer further.
+
+This optimization changes practical runtime but not the mathematical
+carrier.
+
+\section{\texorpdfstring{18. Why \(p^3\) is currently
+unnecessary}{18. Why p\^{}3 is currently unnecessary}}\label{why-p3-is-currently-unnecessary}
+
+The \(p^2\) construction was chosen for structural rather than empirical
+reasons.
+
+First, the Bezout closure
+
+\[
+r v=1+\mu p
+\]
+
+already satisfies
+
+\[
+r v<p^2,
+\]
+
+so the first quotient lane \(\mu\) is fully captured below \(p^2\).
+
+Second, the exact second coefficient
+
+\[
+\tau_W=a\mu+m v\pmod p
+\]
+
+does not depend on the next base-\(p\) digit \(b\).
+
+Third, the exact \(p^2\) carrier closes all observed Gamma child fibers
+on the complete qday17 control and all sampled qday18/qday19 fibers.
+
+Therefore the current policy is:
+
+\[
+\boxed{
+\text{use }p^2\text{ until an actual unresolved collision forces }p^3.
+}
+\]
+
+The \(p^3\) layer remains available as a reserve, not as part of the
+primary state.
+
+\section{19. Remaining theorem: root
+decoding}\label{remaining-theorem-root-decoding}
+
+All downstream recursion is now conditional on one initial attachment
+
+\[
+\boxed{q_\Gamma(P).}
+\]
+
+The public root \(p^2\) signature
+
+\[
+\Sigma_0(P)
+\]
+
+is already injective on the complete regular qday17 control, so the
+missing information is not additional refinement depth on that control.
+The missing object is an algebraic decoder
+
+\[
+\boxed{
+\operatorname{Decode}_\Gamma:\Sigma_0(P)\longrightarrow q_\Gamma(P).
+}
+\]
+
+Direct low-degree polynomial relations between affine center coordinates
+and Gamma carries have been ruled out on the tested controls. Simple
+equalities between W-free and Gamma p-adic coefficients have likewise
+failed. The evidence instead points to a compatibility theorem between
+two finite integer-lift transition systems.
+
+A promising next target is therefore not another terminal feature
+search, but an exact resultant or quotient congruence that takes the
+finite Gamma root cell and the exact \(p^2\) W-free root edge as inputs
+and proves that only one Gamma cell is compatible.
+
+\section{20. Conclusion}\label{conclusion}
+
+The range problem has been reduced from a parity search to a finite
+quotient-lift transport problem.
+
+The retained Gamma midpoint law provides an exact winding emitter once
+parent and half Gamma quotient cells are known. Center D/E analysis
+explains why public-half refinement works: it is a quartic square-root
+address of immediate neighboring points. More importantly, the
+center-symmetric W-free rhombus supplies the right non-rational integer
+ancestry to couple to the Gamma transition.
+
+At \(p^2\), the W-free carry admits the exact Bezout transition
+
+\[
+Q_t v\equiv a+s v+p\tau_W\pmod{p^2},
+\]
+
+with
+
+\[
+\tau_W=a\mu+m_t v\pmod p.
+\]
+
+Two adjacent coefficients form a rolling two-tap carrier. The carrier
+propagates by one public half with only one fresh W-free evaluation and
+one fresh Bezout chart, attaches the \(P-G\) neighbor, selects the
+correct Gamma half cell, emits the range carry, and recurses without
+state growth. Complete qday17 audits show zero failures throughout these
+stages, and larger-control samples support the same structure.
+
+Accordingly, the constructive architecture is now
+
+\[
+\boxed{
+\begin{aligned}
+P &\xrightarrow{\;p^2\text{ W-free root signature}\;} \Sigma_0(P)\\
+  &\xrightarrow{\;\text{missing root decoder}\;} q_\Gamma(P)\\
+  &\xrightarrow{\;\text{closed }p^2\text{ carrier}\;} \text{recursive bounded predecessor updates}.
+\end{aligned}
+}
+\]
+
+The first arrow is public and implemented. The third arrow is
+algebraically and computationally closed on the tested controls. The
+remaining problem is the middle arrow: decode the first Gamma quotient
+cell from a public root signature that, empirically, already contains
+enough information at \(p^2\).
+
+\section{Appendix A. Core carrier
+formulas}\label{appendix-a.-core-carrier-formulas}
+
+\subsection{A.1 Gamma midpoint}\label{a.1-gamma-midpoint}
+
+\[
+\Gamma_e^2=K C_\Gamma^w\Gamma_d\pmod p,
+\qquad
+2e=d+wn.
+\]
+
+\subsection{A.2 Range emitter}\label{a.2-range-emitter}
+
+\[
+\kappa_\eta
+=
+\operatorname{Emit}
+\left(q_\Gamma(X_\eta),q_\Gamma(H_\eta)\right),
+\]
+
+\[
+X_\eta=P-[\eta]G,
+\qquad
+H_\eta=[2^{-1}]X_\eta.
+\]
+
+\subsection{A.3 Center square roots}\label{a.3-center-square-roots}
+
+\[
+[2](C_E+H)=P-G,
+\]
+
+\[
+[2](C_E-H)=-(P+G).
+\]
+
+\subsection{A.4 Quartic half-root}\label{a.4-quartic-half-root}
+
+\[
+z^4-4Xz^3-56z-28X=0\pmod p.
+\]
+
+\subsection{A.5 Oriented half-root}\label{a.5-oriented-half-root}
+
+\[
+y=\frac{z^3-3Xz^2-14}{2Y}\pmod p.
+\]
+
+\subsection{A.6 Center Gamma product}\label{a.6-center-gamma-product}
+
+\[
+\Gamma_{C_E+H}\Gamma_{C_E-H}=C_\Gamma,
+\]
+
+where the notation denotes the Gamma value of the corresponding
+scalar-indexed center points.
+
+\subsection{\texorpdfstring{A.7 W-free base-\(p\)
+carry}{A.7 W-free base-p carry}}\label{a.7-w-free-base-p-carry}
+
+\[
+Q_t=b_tp^2+m_tp+r_t.
+\]
+
+\subsection{A.8 Bezout chart}\label{a.8-bezout-chart}
+
+\[
+r_t=a r_{2t}+s,
+\]
+
+\[
+r_{2t}v=1+\mu p.
+\]
+
+\subsection{\texorpdfstring{A.9 Exact \(p^2\)
+coefficient}{A.9 Exact p\^{}2 coefficient}}\label{a.9-exact-p2-coefficient}
+
+\[
+\tau_W(t,2t)=a\mu+m_tv\pmod p,
+\]
+
+\[
+Q_t v\equiv a+s v+p\tau_W(t,2t)\pmod{p^2}.
+\]
+
+\subsection{A.10 Rolling carrier}\label{a.10-rolling-carrier}
+
+\[
+\mathcal T_j=(\theta_{j+1},\theta_j),
+\]
+
+\[
+\mathcal T_{j+1}=(\theta_{j+2},\theta_{j+1}).
+\]
+
+\section{Appendix B. Reproducibility
+artifacts}\label{appendix-b.-reproducibility-artifacts}
+
+The computational results in this manuscript were developed from the
+following audit families and scripts produced during the present
+investigation:
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{range\_qgamma\_discriminator.py}
+\item
+  \texttt{range\_qgamma\_discriminator\_audit.json}
+\item
+  \texttt{reconstruct\_j1\_carrier.py}
+\item
+  \texttt{reconstructed\_J1\_carrier\_report.json}
+\item
+  \texttt{j1\_relative\_pair\_parity\_test.json}
+\item
+  \texttt{joint\_j1\_qgamma\_compatibility\_audit.py}
+\item
+  \texttt{gamma\_de\_algebra\_analysis.json}
+\item
+  \texttt{qr\_quartic\_single\_remainder\_audit.json}
+\item
+  \texttt{center\_gamma\_integer\_lift\_bridge\_audit.json}
+\item
+  \texttt{center\_wfree\_integer\_quotient\_gamma\_bridge\_summary.json}
+\item
+  \texttt{wfree\_p2\_gamma\_bridge\_q17.json}
+\item
+  \texttt{p2\_single\_edge\_closure\_q17.json}
+\item
+  \texttt{p2\_recursive\_carrier\_q17.json}
+\item
+  \texttt{p2\_neighbor\_gamma\_q17.json}
+\item
+  \texttt{p2\_full\_range\_step\_q17.json}
+\item
+  \texttt{puzzle140\_p2\_carrier\_probe.json}
+\item
+  \texttt{p2\_root\_attachment\_cost\_law.json}
+\end{itemize}
+
+The exact filenames are provided as reproducibility pointers rather than
+as independent proofs.
+
+\section{References}\label{references}
+
+{[}1{]} J. Fredrickson, \emph{Constructive Midpoint Scaling I: Recursive
+Mersenne Carrier Transport on secp256k1}, August 2026.
+
+{[}2{]} J. Fredrickson, \emph{Primitive Constructive Algebra: A
+Pre-Coordinate Algebra of Closure, Projection, Boundary, and Causal
+Trace}, draft v0.4, June 2026.
+
+{[}3{]} J. Fredrickson, \emph{The x,d Projection Law of Elliptic-Curve
+Scalar Orbits: Delayed Reduction, y-Elimination, and Phase Recovery in
+Generator-Seeded Recurrences}, working technical manuscript, 2026.
+
+{[}4{]} J. Fredrickson, \emph{Constructive Elliptic-Curve Security
+Assumption v3: Transition-Shell Laws, Quotient-Fiber Transport, and
+Public Companion Verifiers before SAT}, June 2026.
+
+{[}5{]} Reconstructed qday17 synchronized reciprocal and first D/E
+renormalization parity audit; see
+\texttt{qday17\_reciprocal\_renorm\_parity\_audit\_summary.json} and
+\texttt{reconstructed\_J1\_carrier\_report.json}.
+
+\end{document}

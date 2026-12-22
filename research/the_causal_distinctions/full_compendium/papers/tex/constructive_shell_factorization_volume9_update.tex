@@ -1,0 +1,533 @@
+
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,longtable,array}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{caption}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\hypersetup{colorlinks=true, linkcolor=black, urlcolor=blue, citecolor=black}
+\setlist[itemize]{topsep=2pt,itemsep=2pt}
+\setlist[enumerate]{topsep=2pt,itemsep=2pt}
+\newtheorem{definition}{Definition}
+\newtheorem{principle}{Principle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{conjecture}{Conjecture}
+\newtheorem{diagnosis}{Diagnosis}
+\newtheorem{hypothesis}{Hypothesis}
+\newtheorem{rulebox}{Rule}
+\newcommand{\Z}{\mathbb{Z}}
+\title{Constructive Shell Factorization\\\large Volume 9 Update: Signed Transport Cusps, Local Route Locators, and the Mobius Hyperbola Divisibility Surface}
+\author{Joseph Fredrickson}
+\date{June 15, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Volume 8 introduced coupled power-shell gating across exponents $e=2,3,4$ as a safer route-promotion rule after v169-v172 exposed the limits of static source-family scoring. Volume 9 records a stronger causal reorientation. Versions v178 and v179 show that true divisor routes are not merely good static candidates: they produce a signed local transport cusp in the remainder-shell defect field. On a real 1,155-case sample drawn from 115,500 cases spanning 128-512 bits and balanced, mixed, and unbalanced semiprimes, the threshold $d1\_rem\_delta\_log\_frac\_A3\ge1.21096039558$ selected 1,155/1,155 truth routes and 0/25,410 deterministic phantom routes. The v179 local locator then found 1,155/1,155 truth-containing route windows and rejected all 2,310 false windows in 49.95 seconds. Versions v180 and v181 identify the next exact generator surface: the factor route lies on a shifted residue-lane hyperbola
+\[
+K_A=Tm-Ad+Rmd,
+\]
+with zero identity failures across all 115,500 cases. Equivalently, the positive lane form is a linear-fractional or Mobius divisibility map
+\[
+d(h)=\frac{K_0-Th}{a_0+Rh},
+\]
+whose integer points are divisor events. The main Volume 9 conclusion is therefore precise: the local transport cusp scales as a verifier/refiner, the Mobius hyperbola is the exact generator surface, and the remaining unsolved law is branch selection on that hyperbola without scanning the full $h$-line.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+\section{Purpose of the Volume 9 update}
+The Volume 8 result was a selector result: higher power-shell orders should gate route promotion instead of acting as raw additive pressure. That was useful, but still static. The v178-v181 sequence changes the center of the paper again. The route should be treated as a local transport object, not only as a point in a feature table.
+
+The new causal chain is:
+\[
+\begin{aligned}
+\text{static route score}
+&\longrightarrow \text{signed local transport cusp}\\
+&\longrightarrow \text{local cusp locator}\\
+&\longrightarrow \text{exact Mobius hyperbola surface}.
+\end{aligned}
+\]
+
+This update does not claim a complete factoring algorithm. It sharpens the decomposition of the remaining problem. The local event detector now works cleanly through 512-bit cases when the route window contains the true factor. The missing global component is the generator that places a small number of windows near divisor-bearing branches on the exact hyperbola.
+
+\section{Continuity with previous volumes}
+The exact factor-square residual and hinge closure laws remain unchanged. For $N=pq$, $p<q$,
+\[
+N-p^2=p(q-p),\qquad q^2-N=q(q-p),
+\]
+so
+\[
+\frac{N-p^2}{q^2-N}=\frac{p}{q}.
+\]
+For arbitrary candidates $a^2<N<b^2$,
+\[
+\frac{N-a^2}{2a}=\frac{b^2-N}{2b}
+\]
+is equivalent to $N=ab$.
+
+The v169-v172 line showed that route generation and route discrimination are different problems. v169 preserved truth-route presence in controlled injected fields, but coherent phantoms still outranked truth. v172 repaired visible top-100 damage with a selective $e=2,3,4$ gate, but it did not solve the global locator. Volume 9 therefore shifts from ranking to local causal response.
+
+\section{Signed local transport across power-shell defects}
+Let $x$ denote a route-derived candidate value, usually
+\[
+x=q_0+hR.
+\]
+Instead of scoring only $x$, test a local neighborhood
+\[
+x-\delta,\quad x,\quad x+\delta.
+\]
+For each exponent $e\in\{2,3,4\}$ and each local value, form a lower-shell state
+\[
+c_e(y)=\lfloor y^{1/e}\rfloor,
+\qquad
+\Delta_e(y)=y-c_e(y)^e,
+\]
+\[
+\kappa_e(y)=\left\lfloor\frac{\Delta_e(y)}{c_e(y)}\right\rfloor,
+\qquad
+\rho_e(y)=\Delta_e(y)\bmod c_e(y).
+\]
+Then define signed local response features. A first response has form
+\[
+D_e(x;\delta)=F_e(x+\delta)-F_e(x-\delta),
+\]
+and a centered acceleration has form
+\[
+A_e(x;\delta)=F_e(x+\delta)-2F_e(x)+F_e(x-\delta).
+\]
+The important remainder-shell version uses
+\[
+r_-(x)=N\bmod(x-\delta),\quad r_0(x)=N\bmod x,
+\quad r_+(x)=N\bmod(x+\delta).
+\]
+At the true factor $x=q$, the center collapses:
+\[
+r_0(q)=0.
+\]
+This creates a sharp second-response event. The truth route is therefore not merely a stable point; it is a local transport cusp.
+
+\begin{definition}[Transport cusp]
+A transport cusp is a local route event where the centered remainder-shell acceleration across $x-\delta,x,x+\delta$ exceeds the scale-normalized threshold in one or more coupled shell orders $e=2,3,4$, and where exact verification confirms $\gcd(N,x)>1$ or $N\bmod x=0$.
+\end{definition}
+
+\section{v178: real-case transport discriminator}
+Version 178 tested the signed local transport idea on real cases rather than only synthetic higher-bit checks. The input file contained 115,500 cases. The diagnostic sampled one case per bit and balance group, giving 1,155 real cases across 128-512 bits and balanced, mixed, and unbalanced families. For each truth route, deterministic phantom routes were generated and compared.
+
+The direct transfer of a previous higher-bit threshold selected 1,047/1,155 truth routes with zero phantoms. A search over real-case transport features then found multiple no-phantom thresholds selecting all truth routes.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Best real-case no-phantom transport thresholds from v178.}
+\label{tab:v178-thresholds}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{llrrr}
+\toprule
+Feature & Direction & Threshold & Truth selected & Phantoms selected \\
+\midrule
+d1\_rem\_delta\_log\_frac\_A3 & >= & 1.21096039558 & 1155 & 0 \\
+d1\_rem\_delta\_log\_frac\_A2 & >= & 0.797849866131 & 1155 & 0 \\
+d1\_rem\_delta\_log\_frac\_A4 & >= & 1.40549649138 & 1155 & 0 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.88\linewidth]{v9_figures/v178_truth_vs_phantom.pdf}
+\caption{v178 real-case transport thresholds. The strongest searched thresholds selected all 1,155 truth routes and zero deterministic phantoms.}
+\label{fig:v178-truth-phantom}
+\end{figure}
+
+\begin{principle}[Transport-over-score principle]
+A true route is distinguished less by static feature magnitude than by its signed local response under route displacement. Coherent phantom routes can look stable at a point, but they do not reproduce the divisor cusp in the centered remainder-shell acceleration field.
+\end{principle}
+
+\section{v179: local transport-cusp locator}
+Version 179 converted the transport discriminator into a local locator/refiner. Given a candidate residue lane and a small $h$-window, v179 scanned
+\[
+x=q_0+hR
+\]
+over a radius-32 window and tested the $e=2,3,4$ transport-cusp thresholds. A candidate was accepted only if the cusp test fired and exact divisibility verified it.
+
+On 1,155 real cases, v179 tested three window groups: a truth-containing window, a far miss window, and a square-root-centered window. The result was clean.
+
+\begin{table}[H]
+\centering
+\caption{v179 window-level local locator result, summed across balances.}
+\label{tab:v179-windows}
+\begin{tabular}{lrrrr}
+\toprule
+Window group & Windows & Found & Cusp candidates & Verified hits \\
+\midrule
+truth\_window & 1155 & 1155 & 1155 & 1155 \\
+sqrt\_window & 1155 & 0 & 0 & 0 \\
+miss\_window\_far & 1155 & 0 & 0 & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.68\linewidth]{v9_figures/v179_window_found.pdf}
+\caption{v179 local locator result. Every truth-containing window was found, while square-root and far-miss windows produced no cusp candidates.}
+\label{fig:v179-window-found}
+\end{figure}
+
+The v179 result proves the local causal stage:
+\[
+\boxed{\text{if a route window contains the true }h\text{, the transport cusp finds it.}}
+\]
+It also proves the limitation:
+\[
+\boxed{\text{square-root-centered windows are not enough.}}
+\]
+Thus the cusp detector is not the remaining bottleneck. The remaining bottleneck is window generation.
+
+\section{Scaling meaning of v178-v179}
+The v179 test scanned
+\[
+1,155\cdot3\cdot65=225,225
+\]
+local positions in 49.95 seconds. This suggests that local cusp detection is practical through 512 bits when the number of proposed windows is small. But a full scan of the $h$-line is still impossible, since
+\[
+h\approx\frac{q}{R}\approx\frac{2^{n/2}}{510510}.
+\]
+The scaling boundary is therefore precise:
+\[
+\boxed{\text{local cusp detection scales if and only if the proposed window count remains small.}}
+\]
+This motivates the v180-v181 search for a route-window law.
+
+\section{v180: the exact shifted route-window hyperbola}
+Version 180 scanned all 115,500 cases and found an exact shifted residue-lane hyperbola. Let $R=510510$ and define the top residue form
+\[
+p=A-mR,
+\qquad
+q=T+dR.
+\]
+Then
+\[
+K_A=\frac{AT-N}{R}
+\]
+and every scanned case satisfies
+\[
+\boxed{K_A=Tm-Ad+Rmd.}
+\]
+Equivalently,
+\[
+d(m)=\frac{Tm-K_A}{A-Rm}.
+\]
+The identity scan reported zero failures across all 115,500 cases.
+
+\begin{theorem}[Shifted residue-lane hyperbola]
+Let $p=A-mR$ and $q=T+dR$ be the shifted top residue-lane coordinates of a semiprime $N=pq$. If $K_A=(AT-N)/R$, then
+\[
+K_A=Tm-Ad+Rmd.
+\]
+\end{theorem}
+
+\begin{proof}
+Since $N=(A-mR)(T+dR)$,
+\[
+N=AT+AdR-TmR-mdR^2.
+\]
+Thus
+\[
+AT-N=R(Tm-Ad+Rmd),
+\]
+and division by $R$ gives the identity.
+\end{proof}
+
+This law means the route generator should not search a free $h$-line. It should search integer neighborhoods on a monotone hyperbola.
+
+\section{Why smooth anchors fail}
+Version 180 also tested simple smooth anchors: square-root lane, $T$-boundary, $N/A$, $N/T$, and bit-derived $q$ anchors. None landed close enough to be a v179 window generator.
+
+\begin{table}[H]
+\centering
+\caption{v180 smooth-anchor test. No non-oracle smooth anchor lands in a practical $h$-window.}
+\label{tab:v180-anchors}
+\begin{tabular}{lrrrr}
+\toprule
+Anchor & within 32 & within 1024 & within 1,048,576 & median $|h-h_*|$ \\
+\midrule
+N\_over\_T & 0 & 0 & 0 & 1.160e+49 \\
+sqrt\_lane & 0 & 0 & 0 & 1.160e+49 \\
+T\_boundary & 0 & 0 & 0 & 1.160e+49 \\
+N\_over\_A & 0 & 0 & 0 & 1.160e+49 \\
+qbit\_mid & 0 & 0 & 0 & 1.665e+48 \\
+qbit\_high & 0 & 0 & 0 & 5.463e+48 \\
+qbit\_low & 0 & 0 & 0 & 5.641e+48 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The precision barrier is severe. A radius-32 $h$-window requires approximately
+\[
+|\delta\alpha|\le \frac{32R}{A}.
+\]
+At 512-bit semiprimes, this requires hundreds of bits of continuous precision.
+
+\begin{table}[H]
+\centering
+\caption{Representative v180 alpha precision required for a radius-32 $h$-window.}
+\label{tab:v180-alpha}
+\begin{tabular}{llr}
+\toprule
+Bits & Balance & Median alpha precision bits \\
+\midrule
+128 & balanced & 39.70 \\
+128 & mixed & 39.72 \\
+128 & unbalanced & 39.64 \\
+256 & balanced & 103.89 \\
+256 & mixed & 103.94 \\
+256 & unbalanced & 103.77 \\
+384 & balanced & 167.85 \\
+384 & mixed & 167.76 \\
+384 & unbalanced & 167.54 \\
+512 & balanced & 231.54 \\
+512 & mixed & 231.54 \\
+512 & unbalanced & 231.83 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\linewidth]{v9_figures/v180_alpha_precision_barrier.pdf}
+\caption{v180 precision barrier for continuous alpha anchors. Precision required grows roughly linearly with semiprime bit length.}
+\label{fig:v180-alpha}
+\end{figure}
+
+\begin{diagnosis}[Smooth-anchor failure]
+The correct window generator cannot be a low-precision continuous approximation to the factor ratio or route position. A scaling generator must use integer structure on the hyperbola.
+\end{diagnosis}
+
+\section{v181: positive hyperbola and Mobius divisibility}
+Version 181 added the positive lane form. Let
+\[
+p=a_0+hR,
+\qquad
+q=T+dR,
+\]
+and
+\[
+K_0=\frac{N-a_0T}{R}.
+\]
+Then every scanned case satisfies
+\[
+\boxed{K_0=Th+a_0d+Rhd.}
+\]
+Solving for $d$ gives the linear-fractional map
+\[
+\boxed{d(h)=\frac{K_0-Th}{a_0+Rh}.}
+\]
+Let
+\[
+p_h=a_0+Rh.
+\]
+Then
+\[
+R(K_0-Th)+T(a_0+Rh)=RK_0+a_0T=N.
+\]
+This yields the central Volume 9 structural law.
+
+\begin{theorem}[Mobius divisibility law]
+For the positive lane map
+\[
+d(h)=\frac{K_0-Th}{a_0+Rh},
+\qquad K_0=\frac{N-a_0T}{R},
+\]
+if $d(h)\in\Z$, then $p_h=a_0+Rh$ divides $N$. Conversely, if $p_h\mid N$ and $\gcd(p_h,R)=1$, then $d(h)\in\Z$.
+\end{theorem}
+
+\begin{proof}
+Let $p_h=a_0+Rh$. The identity
+\[
+R(K_0-Th)+Tp_h=N
+\]
+shows that if $d(h)$ is an integer, then $K_0-Th=d(h)p_h$, and therefore
+\[
+N=R d(h)p_h+Tp_h=p_h(T+Rd(h)).
+\]
+So $p_h\mid N$. Conversely, if $p_h\mid N$ and $\gcd(p_h,R)=1$, then $N=p_h q$ for some integer $q$. Since $p_h\equiv a_0\pmod R$ and $N\equiv a_0T\pmod R$ by the definition of $K_0$, the matching cofactor satisfies $q\equiv T\pmod R$. Hence $q=T+Rd$ for an integer $d$, and substitution gives $d=d(h)$.
+\end{proof}
+
+Therefore integer points on the hyperbola are not merely good route candidates. They are divisor events.
+
+\section{Why the hyperbola is exact but not complete}
+The hyperbola is exact, but it is still one equation in two unknown integers. Selecting the correct integer point is equivalent to selecting the divisor branch unless an independent branch-selection observable is added.
+
+Version 181 tested two tempting branch-selection strategies and both failed as complete generators.
+
+\subsection{Beta precision barrier}
+Using the shifted form and $\beta=d/m$ also requires high precision. Representative beta precision values for radius-32 windows are shown below.
+
+\begin{table}[H]
+\centering
+\caption{Representative v181 beta precision required for a radius-32 window.}
+\label{tab:v181-beta}
+\begin{tabular}{llr}
+\toprule
+Bits & Balance & Median beta precision bits \\
+\midrule
+128 & balanced & 39.68 \\
+128 & mixed & 35.33 \\
+128 & unbalanced & -4.32 \\
+256 & balanced & 103.78 \\
+256 & mixed & 77.77 \\
+256 & unbalanced & 17.34 \\
+384 & balanced & 167.67 \\
+384 & mixed & 163.37 \\
+384 & unbalanced & 39.95 \\
+512 & balanced & 231.24 \\
+512 & mixed & 67.39 \\
+512 & unbalanced & 59.52 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\linewidth]{v9_figures/v181_beta_precision_barrier.pdf}
+\caption{v181 beta precision barrier. Smooth beta anchoring has the same scaling problem as alpha anchoring.}
+\label{fig:v181-beta}
+\end{figure}
+
+\subsection{Raw modular projection preserves the hyperbola}
+Modulo a prime $\ell$, the positive hyperbola becomes
+\[
+Rh d+Th+a_0d-K_0\equiv0\pmod \ell.
+\]
+For almost every $h$ residue there is exactly one $d$ residue. Thus small-prime modularization preserves the curve but does not choose the correct branch.
+
+\begin{table}[H]
+\centering
+\caption{v181 modular hyperbola branch counts.}
+\label{tab:v181-mod}
+\begin{tabular}{rrrr}
+\toprule
+$\ell$ & mean pair count & mean $h$ support frac & mean pair frac of $\ell^2$ \\
+\midrule
+3 & 3.000 & 1.000 & 0.333333 \\
+5 & 5.000 & 1.000 & 0.200000 \\
+7 & 7.000 & 1.000 & 0.142857 \\
+11 & 11.000 & 1.000 & 0.090909 \\
+13 & 13.000 & 1.000 & 0.076923 \\
+17 & 17.000 & 1.000 & 0.058824 \\
+19 & 18.000 & 0.947 & 0.049861 \\
+23 & 22.000 & 0.957 & 0.041588 \\
+29 & 28.000 & 0.966 & 0.033294 \\
+31 & 30.000 & 0.968 & 0.031217 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\linewidth]{v9_figures/v181_modular_branch.pdf}
+\caption{Modulo $\ell$, the hyperbola gives roughly one $d$ residue per $h$ residue. This filters the plane to the curve, but does not select the divisor branch.}
+\label{fig:v181-mod}
+\end{figure}
+
+\section{Current causal architecture}
+The post-v181 architecture is now clear:
+\[
+\boxed{
+\text{Mobius hyperbola surface}
++\text{branch-selection observable}
++\text{local transport cusp verifier}.
+}
+\]
+The first and third components are now concrete. The hyperbola is exact across all cases. The local cusp verifier succeeds across the sampled 128-512 bit field and rejects false windows cleanly. The unsolved component is the branch-selection observable.
+
+\begin{principle}[Branch-selection principle]
+A scaling factor locator must not scan the full $h$-line. It must generate a small number of integer neighborhoods on the Mobius hyperbola, then pass those neighborhoods to the v179 local cusp verifier.
+\end{principle}
+
+\begin{conjecture}[Boundary-collapse branch selector]
+The missing observable is a multiscale signed boundary-collapse response on the hyperbola. It should select branches by how the Mobius denominator $a_0+Rh$ or $A-Rm$ transports shell defects before the exact local divisor cusp is reached.
+\end{conjecture}
+
+\section{Recommended Volume 10 computational path}
+\begin{enumerate}
+\item \textbf{v182: multiscale hyperbola branch probe.} Sample non-oracle hyperbola branches and measure signed transport response before the exact cusp. Search for features that select truth-near branches without using truth windows.
+\item \textbf{v183: modular plus transport branch filter.} Use modular hyperbola residues only to stay on the curve, then apply transport response as the branch-selection signal.
+\item \textbf{v184: adaptive window generator.} Generate windows on $d(m)$ or $d(h)$ where multiscale curvature changes rapidly, then verify with v179.
+\item \textbf{v185: no-oracle locator test.} Disable all truth-centered windows. Report number of proposed windows per case, hit rate, false cusp rate, and runtime by bit and balance group.
+\item \textbf{v186: held-out stress test.} Generate fresh semiprime families and test whether the branch selector generalizes beyond the current case file.
+\end{enumerate}
+
+\section{Limitations and proof status}
+Volume 9 establishes exact identities and strong diagnostics, not a complete polynomial-time factoring algorithm. The limitations are:
+\begin{itemize}
+\item v178 and v179 use candidate or truth-containing windows to test the local transport event;
+\item v179 proves local refinement, not global window generation;
+\item v180-v181 prove the exact hyperbola surface, but not branch selection;
+\item continuous alpha/beta anchoring fails at high bits unless supplied by a deeper integer law;
+\item raw modular projection preserves the hyperbola but does not select the branch;
+\item no claim should be made until a non-oracle branch generator places small windows near the true divisor branch.
+\end{itemize}
+
+\section{Conclusion}
+Volume 9 changes the factorization paper's operational target. The route is not merely a score. It is a local causal transport path. The true route produces a signed remainder-shell acceleration cusp across $e=2,3,4$. The v178 real-case diagnostic selected all 1,155 truth routes and no phantoms under searched thresholds. The v179 local locator found every truth-containing window and rejected every false window in the tested field. The v180-v181 hyperbola identities then exposed the exact generator surface:
+\[
+K_A=Tm-Ad+Rmd,
+\qquad
+K_0=Th+a_0d+Rhd.
+\]
+The Mobius form shows that integer points of the route hyperbola are divisor events. This is powerful, but it also explains why the hyperbola alone cannot finish the locator: branch selection remains the missing causal law.
+
+The working Volume 9 result is therefore:
+\[
+\boxed{
+\text{local cusp detection scales; the exact hyperbola is known; branch selection is the next law.}
+}
+\]
+
+\appendix
+\section{Reproducibility notes}
+The Volume 9 update was generated from the following artifacts:
+\begin{itemize}
+\item \texttt{v178\_real\_cases\_transport\_report.md}
+\item \texttt{v179\_transport\_cusp\_locator\_report.md}
+\item \texttt{v180\_route\_window\_law\_discovery\_report.md}
+\item \texttt{v181\_hyperbola\_deep\_dive\_report.md}
+\item \texttt{v181b\_mobius\_divisibility\_law.md}
+\item the corresponding v178-v181 scripts and CSV outputs bundled with this update.
+\end{itemize}
+
+\section{Core run commands}
+\subsection*{v179 local cusp locator}
+\begin{verbatim}
+py v179_transport_cusp_locator.py ^
+  --cases cases.csv ^
+  --out-dir v179_transport_cusp_locator_run ^
+  --sample-per-bit-balance 1 ^
+  --mode all ^
+  --radius 32 ^
+  --delta 1 ^
+  --threshold-mode any
+\end{verbatim}
+
+\subsection*{v181 hyperbola deep dive}
+\begin{verbatim}
+py v181_hyperbola_deep_dive.py ^
+  --cases cases.csv ^
+  --out-dir v181_hyperbola_deep_dive ^
+  --R 510510 ^
+  --sample-per-bit-balance 1
+\end{verbatim}
+
+\end{document}
